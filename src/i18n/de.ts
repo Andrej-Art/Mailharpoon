@@ -424,6 +424,7 @@ export const de: Dict = {
     message: "inhalt",
     sender: "absender",
     links: "links",
+    wording: "wortwahl",
   },
   signals: signalsDE,
   news: {

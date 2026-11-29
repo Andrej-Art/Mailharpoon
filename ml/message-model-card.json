@@ -1,0 +1,80 @@
+{
+ "name": "Mailharpoon German message classifier",
+ "created": "2026-11-29",
+ "format": 1,
+ "file": "message-model.json",
+ "size_bytes": 1050995,
+ "features": {
+  "word": 15000,
+  "char": 25000
+ },
+ "export_check_max_abs_diff": 2.6327822093552555e-06,
+ "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). The code of Mailharpoon stays MIT; this model file is licensed separately because some training data is non-commercial.",
+ "attribution": [
+  "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0",
+  "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0",
+  "Tatoeba, https://tatoeba.org, CC BY 2.0 FR",
+  "Common Voice Sentence Collector, Mozilla, CC0",
+  "Phishing-Radar der Verbraucherzentrale NRW, https://www.verbraucherzentrale.nrw/phishing-radar (texts used for training under the text and data mining exception, section 44b UrhG)"
+ ],
+ "not_used_for_training": "CodE Alltag (CC BY-SA 4.0) is used only as private test data, never for training, so its share-alike terms do not reach this model.",
+ "intended_use": "One extra, capped signal in Mailharpoon's message check: German messages only, it may only raise the score, and on its own it reaches 'suspicious' at most.",
+ "limitations": [
+  "False alarms on real German business mail (newsletters, invoices, order and refund confirmations) are not measured on real data; formal wording with amounts in EUR raises the score.",
+  "SMS and chat fraud is learned from synthetic examples only.",
+  "Phishing changes; the model needs regular retraining.",
+  "Greetings such as 'hallo' and 'hey' carry some weight towards fraud (from the synthetic family-emergency scams); friendly private messages can score a little higher. The cap keeps this at 'suspicious' at most."
+ ],
+ "training_rows_by_source": {
+  "phishing_pot": 1665,
+  "phishing_radar": 599,
+  "tickets": 3000,
+  "synthetic": 240,
+  "synthetic_scam": 240,
+  "synthetic_private": 300,
+  "tatoeba": 3000,
+  "commonvoice": 1500
+ },
+ "excluded_from_training": [
+  "codealltag"
+ ],
+ "regularisation_C": 10.0,
+ "time_split_test": {
+  "rows": 1175,
+  "roc_auc": 0.9921,
+  "note": "classifier alone; Mailharpoon results are in the workflow report"
+ },
+ "evaluation_in_mailharpoon": {
+  "date": "2026-11-29",
+  "setup": "Mailharpoon message check (content rules and sender analysis), AI and link fetching off; wording layer German only, raise only, weight 1.0, capped at 'suspicious' without other evidence",
+  "german_test_time_split": {
+   "rows": "375 real German phishing mails (Phishing Pot, Phishing-Radar) after the training period, 800 benign German texts (CodE Alltag, not used for training)",
+   "today": {
+    "at_least_suspicious": 0.55,
+    "dangerous": 0.21,
+    "false_suspicious": 0.03,
+    "false_dangerous": 0.0
+   },
+   "with_wording_layer": {
+    "at_least_suspicious": 0.92,
+    "dangerous": 0.55,
+    "false_suspicious": 0.03,
+    "false_dangerous": 0.0
+   }
+  },
+  "de_handcrafted": {
+   "today": {
+    "at_35": 1.0,
+    "at_70": 0.72,
+    "false": 0.0
+   },
+   "with_wording_layer": {
+    "at_35": 1.0,
+    "at_70": 0.84,
+    "false": 0.0
+   },
+   "note": "synthetic SMS fraud used in training resembles some of these messages"
+  },
+  "english_sets": "unchanged (the layer skips non-German text)"
+ }
+}

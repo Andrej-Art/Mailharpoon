@@ -3,6 +3,7 @@
 import { analyzeMessageAi } from "./analyzers/ai";
 import { fuse } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
+import { analyzeWording } from "./analyzers/message-model";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
 import { parseMessage } from "./text/parse";
@@ -40,6 +41,8 @@ export async function runMessageScan(
   push(content);
   const sender = analyzeSender(m, content.data?.claimedBrands ?? []);
   if (sender) push(sender);
+  // Wording typical of phishing and fraud, from the German message model (capped in fusion.ts).
+  push(analyzeWording(m));
 
   // Scan the links (most suspicious-looking first would need a pre-score; the first N are a good proxy).
   const links: LinkSummary[] = [];

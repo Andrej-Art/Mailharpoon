@@ -423,6 +423,7 @@ export const en = {
     message: "content",
     sender: "sender",
     links: "links",
+    wording: "wording",
   },
   signals: signalsEN,
   news: {

@@ -1,4 +1,4 @@
-export type Layer = "intel" | "reputation" | "lexical" | "brand" | "page" | "render" | "visual" | "redirect" | "network" | "ai" | "message" | "sender" | "links";
+export type Layer = "intel" | "reputation" | "lexical" | "brand" | "page" | "render" | "visual" | "redirect" | "network" | "ai" | "message" | "sender" | "links" | "wording";
 
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
 

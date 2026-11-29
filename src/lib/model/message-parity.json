@@ -1,0 +1,1466 @@
+[
+ {
+  "text": "Hallo! 👋 Ihr Paket wartet. Jetzt bestätigen: https://beispiel.example/a?b=1",
+  "normalized": "Hallo! 👋 Ihr Paket wartet. Jetzt bestätigen: LINK",
+  "language": "short",
+  "p": 0.99760049
+ },
+ {
+  "text": "Sehr geehrte Kundin, sehr geehrter Kunde,\n\nIhr Konto wurde eingeschränkt. Bitte melden Sie sich an.\n\n-- \nIhr Service-Team",
+  "normalized": "Sehr geehrte Kundin, sehr geehrter Kunde, Ihr Konto wurde eingeschränkt. Bitte melden Sie sich an.",
+  "language": "de",
+  "p": 0.99102209
+ },
+ {
+  "text": "GROSSBUCHSTABEN UND STRASSE, ẞ UND ß, Äpfel Öfen Übermut",
+  "normalized": "GROSSBUCHSTABEN UND STRASSE, SS UND ss, Äpfel Öfen Übermut",
+  "language": "short",
+  "p": 0.00535844
+ },
+ {
+  "text": "Überweisung über 1.234,56 € bzw. 99 Euro oder 10 EUR an DE00 0000 0000 0000 0000 00",
+  "normalized": "Überweisung über 1.234,56 EUR bzw. 99 EUR oder 10 EUR an DE00 NUMMER",
+  "language": "short",
+  "p": 0.89274883
+ },
+ {
+  "text": "Rufen Sie 0151 0000000 an oder schreiben Sie an service@beispiel.example",
+  "normalized": "Rufen Sie NUMMER an oder schreiben Sie an EMAIL",
+  "language": "short",
+  "p": 0.20548494
+ },
+ {
+  "text": "café naïve façade İstanbul ΣΟΦΟΣ ½ ² und geschütztes Leerzeichen",
+  "normalized": "café naïve façade İstanbul ΣΟΦΟΣ ½ ² und geschütztes Leerzeichen",
+  "language": "short",
+  "p": 0.02866051
+ },
+ {
+  "text": "Mehrfache    Leerzeichen\t\tund\n\n\nZeilen",
+  "normalized": "Mehrfache Leerzeichen und Zeilen",
+  "language": "short",
+  "p": 0.0381812
+ },
+ {
+  "text": "Tel.: +49 30 0000000, Kundennummer 123456789012",
+  "normalized": "Tel.: + NUMMER , Kundennummer NUMMER",
+  "language": "short",
+  "p": 0.03276709
+ },
+ {
+  "text": "ok",
+  "normalized": "ok",
+  "language": "short",
+  "p": 0.00612446
+ },
+ {
+  "text": "🎉🎉🎉 Gewinn!!! Klicken Sie hier www.gewinn.example 🎁",
+  "normalized": "🎉🎉🎉 Gewinn!!! Klicken Sie hier LINK 🎁",
+  "language": "short",
+  "p": 0.99728895
+ },
+ {
+  "text": "Zero​width‌joiner⁠und­weich",
+  "normalized": "Zerowidthjoinerundweich",
+  "language": "short",
+  "p": 0.00531128
+ },
+ {
+  "text": "Lieber Opa, danke für das schöne Wochenende. Bis bald, deine Lena",
+  "normalized": "Lieber Opa, danke für das schöne Wochenende. Bis bald, deine Lena",
+  "language": "short",
+  "p": 0.0030279
+ },
+ {
+  "text": "This is an English message about your account, please verify it now.",
+  "normalized": "This is an English message about your account, please verify it now.",
+  "language": "en",
+  "p": 0.07691444
+ },
+ {
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen ",
+  "normalized": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto bestätigen Konto",
+  "language": "unsure",
+  "p": 0.86480014
+ },
+ {
+  "text": "Neues Dokument in Ihrem DKB-Postfach\nGuten Tag Herr Lorenz,\n\nin Ihrem Postfach im DKB-Banking ist ein neues Dokument eingegangen:\n\"Rechnungsabschluss Girokonto 4. Quartal\"\n\nSie finden es nach dem Login auf https://www.dkb.de oder in der DKB-App unter \"Postfach\".\n\nFreundliche Grüße\nIhre DKB\n\nDeutsche Kreditbank AG, Taubenstraße 7-9, 10117 Berlin",
+  "normalized": "Neues Dokument in Ihrem DKB-Postfach Guten Tag Herr Lorenz, in Ihrem Postfach im DKB-Banking ist ein neues Dokument eingegangen: \"Rechnungsabschluss Girokonto 4. Quartal\" Sie finden es nach dem Login auf LINK oder in der DKB-App unter \"Postfach\". Freundliche Grüsse Ihre DKB Deutsche Kreditbank AG, Taubenstrasse 7-9, 10117 Berlin",
+  "language": "de",
+  "p": 0.02388372
+ },
+ {
+  "text": "Erinnerung: Hauptuntersuchung fällig im Dezember\nGuten Tag Frau Kuhn,\n\nlaut unseren Unterlagen ist die Hauptuntersuchung für Ihr Fahrzeug mit dem Kennzeichen HD-AK 518 im Dezember 2026 fällig.\n\nGern können Sie direkt online einen Termin an einer unserer Prüfstellen vereinbaren: https://www.dekra.de/de/hauptuntersuchung/\n\nMit freundlichen Grüßen\nIhre DEKRA Prüfstelle Heidelberg",
+  "normalized": "Erinnerung: Hauptuntersuchung fällig im Dezember Guten Tag Frau Kuhn, laut unseren Unterlagen ist die Hauptuntersuchung für Ihr Fahrzeug mit dem Kennzeichen HD-AK 518 im Dezember 2026 fällig. Gern können Sie direkt online einen Termin an einer unserer Prüfstellen vereinbaren: LINK Mit freundlichen Grüssen Ihre DEKRA Prüfstelle Heidelberg",
+  "language": "de",
+  "p": 0.05291205
+ },
+ {
+  "text": "H&M Member: Nur heute 25 % auf deinen Online-Einkauf. Code in der H&M App. Infos und Bedingungen: https://www2.hm.com/de_de/member Abmelden: STOP an 80800",
+  "normalized": "H&M Member: Nur heute 25 % auf deinen Online-Einkauf. Code in der H&M App. Infos und Bedingungen: LINK Abmelden: STOP an 80800",
+  "language": "de",
+  "p": 0.05955545
+ },
+ {
+  "text": "Bin im Stau auf der A5, komme ca. 15 Minuten später. Fangt ruhig schon ohne mich an. Gruß Heike",
+  "normalized": "Bin im Stau auf der A5, komme ca. 15 Minuten später. Fangt ruhig schon ohne mich an. Gruss Heike",
+  "language": "de",
+  "p": 0.00541401
+ },
+ {
+  "text": "Ihr Paket ist im Amazon Locker abholbereit\nHallo Markus,\n\nIhr Paket ist im Amazon Locker \"Stella\" (Shell Station, Leipziger Str. 120, 60487 Frankfurt) angekommen.\n\nIhr Abholcode: 468213\nAbholung möglich bis: 01.12.2026\n\nGeben Sie den Code am Bildschirm des Lockers ein oder scannen Sie den Barcode in der Amazon App.\n\nBestellung #028-3391205-7745932\nhttps://www.amazon.de/yourorders\n\nAmazon.de",
+  "normalized": "Ihr Paket ist im Amazon Locker abholbereit Hallo Markus, Ihr Paket ist im Amazon Locker \"Stella\" (Shell Station, Leipziger Str. 120, 60487 Frankfurt) angekommen. Ihr Abholcode: 468213 Abholung möglich bis: NUMMER Geben Sie den Code am Bildschirm des Lockers ein oder scannen Sie den Barcode in der Amazon App. Bestellung # NUMMER LINK Amazon.de",
+  "language": "de",
+  "p": 0.1244021
+ },
+ {
+  "text": "Ihr Personalausweis liegt zur Abholung bereit\nSehr geehrter Herr Ernst,\n\nIhr neuer Personalausweis ist bei uns eingetroffen und kann abgeholt werden.\n\nAbholung: Bürgerbüro Rathaus, Erdgeschoss, Zimmer 0.12\nÖffnungszeiten: Mo bis Fr 8:00 bis 12:00 Uhr, Do zusätzlich 14:00 bis 18:00 Uhr\n\nBitte bringen Sie Ihren alten Ausweis mit. Die PIN-Brief-Unterlagen haben Sie bereits per Post erhalten. Eine Terminvereinbarung ist für die Abholung nicht erforderlich.\n\nMit freundlichen Grüßen\nStadt Bruchsal, Bürgerbüro",
+  "normalized": "Ihr Personalausweis liegt zur Abholung bereit Sehr geehrter Herr Ernst, Ihr neuer Personalausweis ist bei uns eingetroffen und kann abgeholt werden. Abholung: Bürgerbüro Rathaus, Erdgeschoss, Zimmer 0.12 Öffnungszeiten: Mo bis Fr 8:00 bis 12:00 Uhr, Do zusätzlich 14:00 bis 18:00 Uhr Bitte bringen Sie Ihren alten Ausweis mit. Die PIN-Brief-Unterlagen haben Sie bereits per Post erhalten. Eine Terminvereinbarung ist für die Abholung nicht erforderlich. Mit freundlichen Grüssen Stadt Bruchsal, Bürgerbüro",
+  "language": "de",
+  "p": 0.02388794
+ },
+ {
+  "text": "Lieferando: Dein Essen von Sushi Circle ist unterwegs und kommt ca. um 20:15 Uhr.",
+  "normalized": "Lieferando: Dein Essen von Sushi Circle ist unterwegs und kommt ca. um 20:15 Uhr.",
+  "language": "de",
+  "p": 0.00275617
+ },
+ {
+  "text": "Alles Gute zum Geburtstag, Johanna!\nHej Johanna,\n\nalles Gute zu deinem Geburtstag! Als IKEA Family Mitglied schenken wir dir einen 10 EUR Gutschein ab einem Einkauf von 50 EUR. Du findest ihn in der IKEA App unter \"Meine Angebote\". Gültig bis 31.12.2026.\n\nFeier schön!\nDein IKEA Family Team\n\nhttps://www.ikea.com/de/de/ikea-family/\nAbmelden: in deinem Profil unter \"Kommunikationseinstellungen\"",
+  "normalized": "Alles Gute zum Geburtstag, Johanna! Hej Johanna, alles Gute zu deinem Geburtstag! Als IKEA Family Mitglied schenken wir dir einen 10 EUR Gutschein ab einem Einkauf von 50 EUR . Du findest ihn in der IKEA App unter \"Meine Angebote\". Gültig bis NUMMER . Feier schön! Dein IKEA Family Team LINK Abmelden: in deinem Profil unter \"Kommunikationseinstellungen\"",
+  "language": "de",
+  "p": 0.05092385
+ },
+ {
+  "text": "Änderung der Preise für Ihr Girokonto\nSehr geehrte Frau Schäfer,\n\nzum 01.03.2027 passen wir die Preise für das Kontomodell \"Giro Komfort\" an. Der monatliche Grundpreis steigt von 6,90 EUR auf 7,90 EUR.\n\nDie Einzelheiten haben wir Ihnen in Ihr elektronisches Postfach gelegt. Dort können Sie der Änderung auch zustimmen. Melden Sie sich dazu wie gewohnt im Online-Banking an.\n\nSie möchten lieber persönlich darüber sprechen? Ihre Beraterin Frau Keller ist unter 0621 298-0 für Sie da.\n\nFreundliche Grüße\nIhre Sparkasse",
+  "normalized": "Änderung der Preise für Ihr Girokonto Sehr geehrte Frau Schäfer, zum NUMMER passen wir die Preise für das Kontomodell \"Giro Komfort\" an. Der monatliche Grundpreis steigt von 6,90 EUR auf 7,90 EUR . Die Einzelheiten haben wir Ihnen in Ihr elektronisches Postfach gelegt. Dort können Sie der Änderung auch zustimmen. Melden Sie sich dazu wie gewohnt im Online-Banking an. Sie möchten lieber persönlich darüber sprechen? Ihre Beraterin Frau Keller ist unter NUMMER für Sie da. Freundliche Grüsse Ihre Sparkasse",
+  "language": "de",
+  "p": 0.10334245
+ },
+ {
+  "text": "Danke für deinen Einkauf bei IKEA\nHej Anna,\n\ndanke, dass du bei IKEA Walldorf eingekauft hast. Deinen digitalen Kassenbon findest du im Anhang und in deinem IKEA Family Profil.\n\nDatum: 21.11.2026\nBetrag: 186,45 EUR\nZahlart: girocard\n\nDu hast 365 Tage Rückgaberecht, solange die Ware unbenutzt ist.\n\nBis bald!\nIKEA Deutschland GmbH & Co. KG\nhttps://www.ikea.com/de/de/profile/",
+  "normalized": "Danke für deinen Einkauf bei IKEA Hej Anna, danke, dass du bei IKEA Walldorf eingekauft hast. Deinen digitalen Kassenbon findest du im Anhang und in deinem IKEA Family Profil. Datum: NUMMER Betrag: 186,45 EUR Zahlart: girocard Du hast 365 Tage Rückgaberecht, solange die Ware unbenutzt ist. Bis bald! IKEA Deutschland GmbH & Co. KG LINK",
+  "language": "de",
+  "p": 0.01678555
+ },
+ {
+  "text": "Ihr DPD Paket kommt heute zwischen 14:05 und 15:05 Uhr. Live verfolgen unter https://tracking.dpd.de",
+  "normalized": "Ihr DPD Paket kommt heute zwischen 14:05 und 15:05 Uhr. Live verfolgen unter LINK",
+  "language": "de",
+  "p": 0.05397556
+ },
+ {
+  "text": "Ihre Nebenkostenabrechnung 2025\nSehr geehrte Frau Ziegler,\n\nanbei übersenden wir Ihnen die Betriebskostenabrechnung für den Zeitraum 01.01. bis 31.12.2025 für Ihre Wohnung in der Goethestraße 12, 3. OG rechts.\n\nErgebnis: Nachzahlung 142,37 EUR\nNeue monatliche Vorauszahlung ab 01.02.2027: 215,00 EUR\n\nDie Nachzahlung ist innerhalb von 30 Tagen fällig. Die Bankverbindung finden Sie wie gewohnt auf der Abrechnung. Belege können Sie nach Terminvereinbarung in unserem Büro einsehen.\n\nMit freundlichen Grüßen\nHausverwaltung Brenner\nAnhang: BK-Abrechnung_2025_Ziegler.pdf",
+  "normalized": "Ihre Nebenkostenabrechnung 2025 Sehr geehrte Frau Ziegler, anbei übersenden wir Ihnen die Betriebskostenabrechnung für den Zeitraum 01.01. bis NUMMER für Ihre Wohnung in der Goethestrasse 12, 3. OG rechts. Ergebnis: Nachzahlung 142,37 EUR Neue monatliche Vorauszahlung ab NUMMER : 215,00 EUR Die Nachzahlung ist innerhalb von 30 Tagen fällig. Die Bankverbindung finden Sie wie gewohnt auf der Abrechnung. Belege können Sie nach Terminvereinbarung in unserem Büro einsehen. Mit freundlichen Grüssen Hausverwaltung Brenner Anhang: BK-Abrechnung_2025_Ziegler.pdf",
+  "language": "de",
+  "p": 0.21676836
+ },
+ {
+  "text": "UPS Update: Ihr Paket wurde zugestellt\nIhr Paket wurde zugestellt.\n\nSendungsnummer: 1Z 999 AA1 01 2345 6784\nZugestellt am: Freitag, 27.11.2026, 15:42 Uhr\nZugestellt an: Nachbar, Fr. Kaiser, Lindenweg 8\n\nWeitere Details finden Sie unter https://www.ups.com/track?loc=de_DE\n\nBitte antworten Sie nicht auf diese automatisch generierte E-Mail.\nUnited Parcel Service Deutschland S.à r.l. & Co. OHG",
+  "normalized": "UPS Update: Ihr Paket wurde zugestellt Ihr Paket wurde zugestellt. Sendungsnummer: 1Z 999 AA1 NUMMER Zugestellt am: Freitag, NUMMER , 15:42 Uhr Zugestellt an: Nachbar, Fr. Kaiser, Lindenweg 8 Weitere Details finden Sie unter LINK Bitte antworten Sie nicht auf diese automatisch generierte E-Mail. United Parcel Service Deutschland S.à r.l. & Co. OHG",
+  "language": "de",
+  "p": 0.24877427
+ },
+ {
+  "text": "Sicherheitswarnung: Neue Anmeldung unter Windows\nNeue Anmeldung unter Windows\n\nma*****@gmail.com\n\nWir haben eine neue Anmeldung bei Ihrem Google-Konto auf einem Windows-Gerät festgestellt. Wenn Sie das waren, müssen Sie nichts weiter tun. Falls nicht, helfen wir Ihnen, Ihr Konto zu schützen.\n\nAktivitäten prüfen: https://myaccount.google.com/notifications\n\nSie können Ihre Sicherheitsaktivitäten auch unter https://myaccount.google.com/notifications aufrufen.\n\nDiese E-Mail informiert Sie über wichtige Änderungen an Ihrem Google-Konto und Ihren Google-Diensten.\nGoogle LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+  "normalized": "Sicherheitswarnung: Neue Anmeldung unter Windows Neue Anmeldung unter Windows ma*****@gmail.com Wir haben eine neue Anmeldung bei Ihrem Google-Konto auf einem Windows-Gerät festgestellt. Wenn Sie das waren, müssen Sie nichts weiter tun. Falls nicht, helfen wir Ihnen, Ihr Konto zu schützen. Aktivitäten prüfen: LINK Sie können Ihre Sicherheitsaktivitäten auch unter LINK aufrufen. Diese E-Mail informiert Sie über wichtige Änderungen an Ihrem Google-Konto und Ihren Google-Diensten. Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+  "language": "de",
+  "p": 0.25673996
+ },
+ {
+  "text": "Information zur Preisanpassung zum 01.01.2027\nSehr geehrte Frau Weiß,\n\nzum 01.01.2027 passen wir die Preise für Ihren Fernwärmevertrag an. Grund sind gestiegene Netzentgelte und Beschaffungskosten. Der Arbeitspreis steigt von 12,40 ct/kWh auf 12,95 ct/kWh brutto.\n\nAusführliche Informationen und eine Beispielrechnung finden Sie unter https://www.vattenfall.de/preisanpassung\n\nIhr Abschlag bleibt vorerst unverändert. Bei Fragen erreichen Sie uns unter 040 657 988 630.\n\nMit freundlichen Grüßen\nVattenfall Wärme Berlin AG",
+  "normalized": "Information zur Preisanpassung zum NUMMER Sehr geehrte Frau Weiss, zum NUMMER passen wir die Preise für Ihren Fernwärmevertrag an. Grund sind gestiegene Netzentgelte und Beschaffungskosten. Der Arbeitspreis steigt von 12,40 ct/kWh auf 12,95 ct/kWh brutto. Ausführliche Informationen und eine Beispielrechnung finden Sie unter LINK Ihr Abschlag bleibt vorerst unverändert. Bei Fragen erreichen Sie uns unter NUMMER . Mit freundlichen Grüssen Vattenfall Wärme Berlin AG",
+  "language": "de",
+  "p": 0.01026737
+ },
+ {
+  "text": "Praxis Dr. Albers: Der Grippeimpfstoff ist da. Impftermine ab sofort telefonisch unter 0341 908070 oder in der Sprechstunde.",
+  "normalized": "Praxis Dr. Albers: Der Grippeimpfstoff ist da. Impftermine ab sofort telefonisch unter NUMMER oder in der Sprechstunde.",
+  "language": "de",
+  "p": 0.00042197
+ },
+ {
+  "text": "DB Navigator: Ihr Anschluss in Mannheim Hbf an den RE 4615 wird erreicht. Er fährt ausnahmsweise von Gleis 2.",
+  "normalized": "DB Navigator: Ihr Anschluss in Mannheim Hbf an den RE 4615 wird erreicht. Er fährt ausnahmsweise von Gleis 2.",
+  "language": "de",
+  "p": 0.00581124
+ },
+ {
+  "text": "DB Reiseinfo: ICE 579 nach Stuttgart Hbf hat heute ca. 25 Minuten Verspätung. Grund: Reparatur an der Strecke. Infos im DB Navigator.",
+  "normalized": "DB Reiseinfo: ICE 579 nach Stuttgart Hbf hat heute ca. 25 Minuten Verspätung. Grund: Reparatur an der Strecke. Infos im DB Navigator.",
+  "language": "de",
+  "p": 0.01321672
+ },
+ {
+  "text": "Ihre Zahlung an MediaMarkt\nGuten Tag Julia Fischer,\n\nSie haben eine Zahlung über 129,00 EUR an MediaMarkt E-Business GmbH gesendet.\n\nTransaktionscode: 8KJ27461TR093551S\nDatum: 27.11.2026\nZahlungsquelle: Lastschrift Sparkasse\n\nDie Details finden Sie in Ihrem PayPal-Konto unter https://www.paypal.com/de/\n\nPayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg",
+  "normalized": "Ihre Zahlung an MediaMarkt Guten Tag Julia Fischer, Sie haben eine Zahlung über 129,00 EUR an MediaMarkt E-Business GmbH gesendet. Transaktionscode: 8KJ27461TR093551S Datum: NUMMER Zahlungsquelle: Lastschrift Sparkasse Die Details finden Sie in Ihrem PayPal-Konto unter LINK PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg",
+  "language": "de",
+  "p": 0.29371456
+ },
+ {
+  "text": "Neue Passwortrichtlinie ab 01.01.2027\nLiebe Kolleginnen und Kollegen,\n\nzum 01.01.2027 tritt unsere neue Passwortrichtlinie in Kraft. Passwörter müssen dann mindestens 14 Zeichen lang sein. Dafür entfällt der regelmäßige Wechsel alle 90 Tage.\n\nSie werden bei Ihrer nächsten Windows-Anmeldung nach dem Stichtag automatisch aufgefordert, ein neues Passwort zu vergeben. Sie müssen jetzt nichts tun und auf keinen Link klicken.\n\nWichtig: Die IT wird Sie niemals nach Ihrem Passwort fragen, weder per E-Mail noch am Telefon.\n\nViele Grüße\nIhr IT-Sicherheitsteam",
+  "normalized": "Neue Passwortrichtlinie ab NUMMER Liebe Kolleginnen und Kollegen, zum NUMMER tritt unsere neue Passwortrichtlinie in Kraft. Passwörter müssen dann mindestens 14 Zeichen lang sein. Dafür entfällt der regelmässige Wechsel alle 90 Tage. Sie werden bei Ihrer nächsten Windows-Anmeldung nach dem Stichtag automatisch aufgefordert, ein neues Passwort zu vergeben. Sie müssen jetzt nichts tun und auf keinen Link klicken. Wichtig: Die IT wird Sie niemals nach Ihrem Passwort fragen, weder per E-Mail noch am Telefon. Viele Grüsse Ihr IT-Sicherheitsteam",
+  "language": "de",
+  "p": 0.06531694
+ },
+ {
+  "text": "DHL Express: Einfuhrabgaben für Ihre Sendung aus Großbritannien\nGuten Tag Frau Hartmann,\n\nIhre DHL Express Sendung 4719283650 aus Großbritannien wurde verzollt. Dabei sind Einfuhrabgaben angefallen:\n\nEinfuhrumsatzsteuer: 7,41 EUR\nAuslagenpauschale: 0,00 EUR\n\nSie können den Betrag bei der Zustellung bar oder mit Karte beim Kurier bezahlen oder vorab in der Sendungsverfolgung auf https://www.dhl.de/express begleichen. Rufen Sie dazu die Sendung über die Startseite auf.\n\nMit freundlichen Grüßen\nDHL Express Germany GmbH",
+  "normalized": "DHL Express: Einfuhrabgaben für Ihre Sendung aus Grossbritannien Guten Tag Frau Hartmann, Ihre DHL Express Sendung NUMMER aus Grossbritannien wurde verzollt. Dabei sind Einfuhrabgaben angefallen: Einfuhrumsatzsteuer: 7,41 EUR Auslagenpauschale: 0,00 EUR Sie können den Betrag bei der Zustellung bar oder mit Karte beim Kurier bezahlen oder vorab in der Sendungsverfolgung auf LINK begleichen. Rufen Sie dazu die Sendung über die Startseite auf. Mit freundlichen Grüssen DHL Express Germany GmbH",
+  "language": "de",
+  "p": 0.38796185
+ },
+ {
+  "text": "Erinnerung: Pflichtschulung Datenschutz bis 15.12.2026\nHallo Frau Schulze,\n\ndie jährliche Pflichtschulung \"Datenschutz und Informationssicherheit\" ist für Sie noch offen. Bitte schließen Sie die Schulung bis zum 15.12.2026 ab.\n\nSie finden die Schulung auf unserer Lernplattform im Intranet unter \"Meine Kurse\". Die Bearbeitung dauert etwa 30 Minuten.\n\nVielen Dank\nIhr Team Personalentwicklung",
+  "normalized": "Erinnerung: Pflichtschulung Datenschutz bis NUMMER Hallo Frau Schulze, die jährliche Pflichtschulung \"Datenschutz und Informationssicherheit\" ist für Sie noch offen. Bitte schliessen Sie die Schulung bis zum NUMMER ab. Sie finden die Schulung auf unserer Lernplattform im Intranet unter \"Meine Kurse\". Die Bearbeitung dauert etwa 30 Minuten. Vielen Dank Ihr Team Personalentwicklung",
+  "language": "de",
+  "p": 0.02828599
+ },
+ {
+  "text": "Bescheid über die Befreiung vom Rundfunkbeitrag\nSehr geehrter Herr Yıldız,\n\nIhrem Antrag auf Befreiung von der Rundfunkbeitragspflicht wurde stattgegeben. Grundlage ist Ihr BAföG-Bescheid.\n\nBeitragsnummer: 498 112 337\nBefreiung vom 01.10.2026 bis 30.09.2027\n\nBitte denken Sie daran, rechtzeitig vor Ablauf einen neuen Antrag zu stellen, falls die Voraussetzungen weiter vorliegen. Den Bescheid erhalten Sie zusätzlich per Post.\n\nMit freundlichen Grüßen\nARD ZDF Deutschlandradio Beitragsservice\nhttps://www.rundfunkbeitrag.de",
+  "normalized": "Bescheid über die Befreiung vom Rundfunkbeitrag Sehr geehrter Herr Yıldız, Ihrem Antrag auf Befreiung von der Rundfunkbeitragspflicht wurde stattgegeben. Grundlage ist Ihr BAföG-Bescheid. Beitragsnummer: NUMMER Befreiung vom NUMMER bis NUMMER Bitte denken Sie daran, rechtzeitig vor Ablauf einen neuen Antrag zu stellen, falls die Voraussetzungen weiter vorliegen. Den Bescheid erhalten Sie zusätzlich per Post. Mit freundlichen Grüssen ARD ZDF Deutschlandradio Beitragsservice LINK",
+  "language": "de",
+  "p": 0.0761114
+ },
+ {
+  "text": "Hallo Jana, wir freuen uns auf dich morgen um 15:30 Uhr. Dein Team vom Salon Haarmonie. Absagen bitte bis 24 Std. vorher unter 0621 4417810.",
+  "normalized": "Hallo Jana, wir freuen uns auf dich morgen um 15:30 Uhr. Dein Team vom Salon Haarmonie. Absagen bitte bis 24 Std. vorher unter NUMMER .",
+  "language": "de",
+  "p": 0.00964546
+ },
+ {
+  "text": "Weihnachtsbaumverkauf der Feuerwehr\nLiebe Mitbürgerinnen und Mitbürger,\n\nauch in diesem Jahr verkauft der Förderverein der Freiwilligen Feuerwehr Weihnachtsbäume aus der Region.\n\nSamstag, 12.12.2026, 10:00 bis 16:00 Uhr\nam Feuerwehrhaus, Am Sportplatz 1\n\nFür Glühwein, Kinderpunsch und Würstchen ist gesorgt. Der Erlös kommt der Jugendfeuerwehr zugute.\n\nWir freuen uns auf euren Besuch!\nFörderverein Freiwillige Feuerwehr Leimen e.V.",
+  "normalized": "Weihnachtsbaumverkauf der Feuerwehr Liebe Mitbürgerinnen und Mitbürger, auch in diesem Jahr verkauft der Förderverein der Freiwilligen Feuerwehr Weihnachtsbäume aus der Region. Samstag, NUMMER , 10:00 bis 16:00 Uhr am Feuerwehrhaus, Am Sportplatz 1 Für Glühwein, Kinderpunsch und Würstchen ist gesorgt. Der Erlös kommt der Jugendfeuerwehr zugute. Wir freuen uns auf euren Besuch! Förderverein Freiwillige Feuerwehr Leimen e.V.",
+  "language": "de",
+  "p": 0.00195727
+ },
+ {
+  "text": "Ihr Steam-Guard-Code\nHallo felixgamer92,\n\nhier ist der Steam-Guard-Code, den Sie benötigen, um sich mit Ihrem Konto anzumelden:\n\nF7K2Q\n\nFalls Sie nicht versucht haben, sich anzumelden, sollten Sie Ihr Passwort ändern. Der Steam-Support wird Sie niemals nach diesem Code fragen.\n\nDas Steam-Team\nhttps://help.steampowered.com",
+  "normalized": "Ihr Steam-Guard-Code Hallo felixgamer92, hier ist der Steam-Guard-Code, den Sie benötigen, um sich mit Ihrem Konto anzumelden: F7K2Q Falls Sie nicht versucht haben, sich anzumelden, sollten Sie Ihr Passwort ändern. Der Steam-Support wird Sie niemals nach diesem Code fragen. Das Steam-Team LINK",
+  "language": "de",
+  "p": 0.26763414
+ },
+ {
+  "text": "Ihre 1&1 Rechnung vom 01.12.2026\nSehr geehrte Frau Winter,\n\nIhre aktuelle Rechnung steht im 1&1 Control-Center zum Abruf bereit.\n\nRechnungsnummer: 100045127783\nRechnungsbetrag: 29,99 EUR\nKundennummer: K39127710\n\nDer Betrag wird in den nächsten Tagen von Ihrem Konto abgebucht.\n\nhttps://control-center.1und1.de\n\nMit freundlichen Grüßen\nIhr 1&1 Team\n1&1 Telecom GmbH, Elgendorfer Straße 57, 56410 Montabaur",
+  "normalized": "Ihre 1&1 Rechnung vom NUMMER Sehr geehrte Frau Winter, Ihre aktuelle Rechnung steht im 1&1 Control-Center zum Abruf bereit. Rechnungsnummer: NUMMER Rechnungsbetrag: 29,99 EUR Kundennummer: K39127710 Der Betrag wird in den nächsten Tagen von Ihrem Konto abgebucht. LINK Mit freundlichen Grüssen Ihr 1&1 Team 1&1 Telecom GmbH, Elgendorfer Strasse 57, 56410 Montabaur",
+  "language": "de",
+  "p": 0.04714223
+ },
+ {
+  "text": "Eingangsbestätigung Ihrer Schadenmeldung\nSehr geehrter Herr Dietrich,\n\nvielen Dank für Ihre Schadenmeldung vom 26.11.2026. Wir haben sie unter der Schadennummer 26-HV-5512048 erfasst.\n\nSchadenart: Wasserschaden, Hausratversicherung\n\nEine Sachbearbeiterin meldet sich innerhalb der nächsten fünf Werktage bei Ihnen. Fotos und Belege können Sie in Ihrem Kundenkonto unter https://www.huk.de hochladen.\n\nMit freundlichen Grüßen\nHUK-COBURG Schadenservice",
+  "normalized": "Eingangsbestätigung Ihrer Schadenmeldung Sehr geehrter Herr Dietrich, vielen Dank für Ihre Schadenmeldung vom NUMMER . Wir haben sie unter der Schadennummer 26-HV-5512048 erfasst. Schadenart: Wasserschaden, Hausratversicherung Eine Sachbearbeiterin meldet sich innerhalb der nächsten fünf Werktage bei Ihnen. Fotos und Belege können Sie in Ihrem Kundenkonto unter LINK hochladen. Mit freundlichen Grüssen HUK-COBURG Schadenservice",
+  "language": "de",
+  "p": 0.04051922
+ },
+ {
+  "text": "Sicherheitshinweis: Aktuell gefälschte E-Mails im Umlauf\nLiebe Kundin, lieber Kunde,\n\nderzeit sind betrügerische E-Mails und SMS im Umlauf, die angeblich von Ihrer Sparkasse stammen. Darin werden Sie aufgefordert, Ihr Konto zu \"bestätigen\" oder ein neues Sicherheitsverfahren zu aktivieren.\n\nBitte beachten Sie:\nWir fordern Sie nie per E-Mail oder SMS auf, Zugangsdaten, PIN oder TAN einzugeben.\nKlicken Sie nicht auf Links in verdächtigen Nachrichten.\nRufen Sie Ihr Online-Banking immer direkt über die Adresse Ihrer Sparkasse oder die App auf.\n\nWeitere Informationen: https://www.sparkasse.de/sicherheit\n\nIhre Sparkasse",
+  "normalized": "Sicherheitshinweis: Aktuell gefälschte E-Mails im Umlauf Liebe Kundin, lieber Kunde, derzeit sind betrügerische E-Mails und SMS im Umlauf, die angeblich von Ihrer Sparkasse stammen. Darin werden Sie aufgefordert, Ihr Konto zu \"bestätigen\" oder ein neues Sicherheitsverfahren zu aktivieren. Bitte beachten Sie: Wir fordern Sie nie per E-Mail oder SMS auf, Zugangsdaten, PIN oder TAN einzugeben. Klicken Sie nicht auf Links in verdächtigen Nachrichten. Rufen Sie Ihr Online-Banking immer direkt über die Adresse Ihrer Sparkasse oder die App auf. Weitere Informationen: LINK Ihre Sparkasse",
+  "language": "de",
+  "p": 0.76497067
+ },
+ {
+  "text": "DPD: Ihr Paket 01505012345678 von Zalando kommt morgen, 01.12., zwischen 09:15 und 10:15 Uhr. Zeitfenster ändern oder Wunschnachbar wählen: https://my.dpd.de",
+  "normalized": "DPD: Ihr Paket NUMMER von Zalando kommt morgen, 01.12., zwischen 09:15 und 10:15 Uhr. Zeitfenster ändern oder Wunschnachbar wählen: LINK",
+  "language": "de",
+  "p": 0.07593791
+ },
+ {
+  "text": "Beitragsrechnung Privathaftpflicht 2027\nSehr geehrte Frau Thomas,\n\nder Jahresbeitrag Ihrer Privathaftpflichtversicherung wird zum 01.01.2027 fällig.\n\nVertragsnummer: AS-8812345678\nJahresbeitrag: 78,42 EUR\nZahlungsweise: Lastschrift\n\nIhre Beitragsrechnung und alle Vertragsunterlagen finden Sie unter https://www.allianz.de/meine-allianz\n\nMit freundlichen Grüßen\nAllianz Versicherungs-AG",
+  "normalized": "Beitragsrechnung Privathaftpflicht 2027 Sehr geehrte Frau Thomas, der Jahresbeitrag Ihrer Privathaftpflichtversicherung wird zum NUMMER fällig. Vertragsnummer: AS- NUMMER Jahresbeitrag: 78,42 EUR Zahlungsweise: Lastschrift Ihre Beitragsrechnung und alle Vertragsunterlagen finden Sie unter LINK Mit freundlichen Grüssen Allianz Versicherungs-AG",
+  "language": "de",
+  "p": 0.09507912
+ },
+ {
+  "text": "Deine Karte wurde gesperrt\nHi Sarah,\n\ndu hast deine Mastercard mit der Endung 7731 gerade in der App vorübergehend gesperrt. Solange die Sperre aktiv ist, sind keine Zahlungen und Abhebungen mit der Karte möglich.\n\nDu kannst die Karte jederzeit in der N26 App unter \"Karten\" wieder entsperren.\n\nWarst du das nicht? Melde dich bitte über den Chat in der App bei unserem Support.\n\nDein N26 Team",
+  "normalized": "Deine Karte wurde gesperrt Hi Sarah, du hast deine Mastercard mit der Endung 7731 gerade in der App vorübergehend gesperrt. Solange die Sperre aktiv ist, sind keine Zahlungen und Abhebungen mit der Karte möglich. Du kannst die Karte jederzeit in der N26 App unter \"Karten\" wieder entsperren. Warst du das nicht? Melde dich bitte über den Chat in der App bei unserem Support. Dein N26 Team",
+  "language": "de",
+  "p": 0.25706408
+ },
+ {
+  "text": "[JIRA] (WEB-1427) Login-Seite: Fehler bei Safari\nJan Becker hat Sie in einem Kommentar erwähnt:\n\n\"@Laura Huber kannst du dir das bitte morgen anschauen? Der Fehler tritt nur in Safari 18 auf, Screenshots hängen am Ticket.\"\n\nTicket ansehen: https://kreativwerk.atlassian.net/browse/WEB-1427\n\nSie erhalten diese E-Mail, weil Sie diesem Vorgang folgen. Benachrichtigungseinstellungen verwalten: https://kreativwerk.atlassian.net",
+  "normalized": "[JIRA] (WEB-1427) Login-Seite: Fehler bei Safari Jan Becker hat Sie in einem Kommentar erwähnt: \"@Laura Huber kannst du dir das bitte morgen anschauen? Der Fehler tritt nur in Safari 18 auf, Screenshots hängen am Ticket.\" Ticket ansehen: LINK Sie erhalten diese E-Mail, weil Sie diesem Vorgang folgen. Benachrichtigungseinstellungen verwalten: LINK",
+  "language": "de",
+  "p": 0.06730853
+ },
+ {
+  "text": "Einladung zur Eigentümerversammlung 2026\nSehr geehrte Eigentümerinnen und Eigentümer,\n\nhiermit laden wir Sie zur ordentlichen Eigentümerversammlung der WEG Parkstraße 3 bis 7 ein.\n\nDatum: Montag, 14.12.2026, 18:30 Uhr\nOrt: Gemeindehaus St. Martin, Kirchplatz 2\n\nTagesordnung:\n1. Genehmigung der Jahresabrechnung 2025\n2. Wirtschaftsplan 2027\n3. Sanierung der Tiefgaragenzufahrt\n4. Verschiedenes\n\nDie vollständigen Unterlagen erhalten Sie in den nächsten Tagen per Post. Falls Sie verhindert sind, können Sie eine Vollmacht erteilen.\n\nMit freundlichen Grüßen\nImmobilienverwaltung Kessler GmbH",
+  "normalized": "Einladung zur Eigentümerversammlung 2026 Sehr geehrte Eigentümerinnen und Eigentümer, hiermit laden wir Sie zur ordentlichen Eigentümerversammlung der WEG Parkstrasse 3 bis 7 ein. Datum: Montag, NUMMER , 18:30 Uhr Ort: Gemeindehaus St. Martin, Kirchplatz 2 Tagesordnung: 1. Genehmigung der Jahresabrechnung 2025 2. Wirtschaftsplan 2027 3. Sanierung der Tiefgaragenzufahrt 4. Verschiedenes Die vollständigen Unterlagen erhalten Sie in den nächsten Tagen per Post. Falls Sie verhindert sind, können Sie eine Vollmacht erteilen. Mit freundlichen Grüssen Immobilienverwaltung Kessler GmbH",
+  "language": "de",
+  "p": 0.02781962
+ },
+ {
+  "text": "Amazon: Ihre Lieferung mit \"Tchibo Thermobecher\" kommt heute bis 21 Uhr. Verfolgen: https://www.amazon.de/yourorders",
+  "normalized": "Amazon: Ihre Lieferung mit \"Tchibo Thermobecher\" kommt heute bis 21 Uhr. Verfolgen: LINK",
+  "language": "de",
+  "p": 0.14223403
+ },
+ {
+  "text": "Gewinne einen von 50 Weihnachtsgutscheinen\nHallo Carina,\n\nWeihnachten steht vor der Tür und wir möchten dir eine Freude machen: Unter allen Teilnehmenden verlosen wir 50 dm-Geschenkkarten im Wert von je 50 EUR.\n\nSo machst du mit: Öffne die Mein dm App, tippe auf das Gewinnspiel-Banner und beantworte die Frage. Teilnahmeschluss ist der 13.12.2026.\n\nDie Teilnahme ist kostenlos und unabhängig von einem Einkauf. Die Gewinner werden per E-Mail benachrichtigt. Alle Details findest du in den Teilnahmebedingungen: https://www.dm.de/gewinnspiel-teilnahmebedingungen\n\nViel Glück!\nDein dm-Team\n\ndm-drogerie markt GmbH + Co. KG, Am dm-Platz 1, 76227 Karlsruhe\nNewsletter abbestellen: https://www.dm.de/newsletter",
+  "normalized": "Gewinne einen von 50 Weihnachtsgutscheinen Hallo Carina, Weihnachten steht vor der Tür und wir möchten dir eine Freude machen: Unter allen Teilnehmenden verlosen wir 50 dm-Geschenkkarten im Wert von je 50 EUR . So machst du mit: Öffne die Mein dm App, tippe auf das Gewinnspiel-Banner und beantworte die Frage. Teilnahmeschluss ist der NUMMER . Die Teilnahme ist kostenlos und unabhängig von einem Einkauf. Die Gewinner werden per E-Mail benachrichtigt. Alle Details findest du in den Teilnahmebedingungen: LINK Viel Glück! Dein dm-Team dm-drogerie markt GmbH + Co. KG, Am dm-Platz 1, 76227 Karlsruhe Newsletter abbestellen: LINK",
+  "language": "de",
+  "p": 0.13792298
+ },
+ {
+  "text": "Rechnung zu Ihrer Bestellung 2026-118734\nSehr geehrter Herr Kaya,\n\nvielen Dank für Ihren Einkauf bei Thomann. Anbei erhalten Sie Ihre Rechnung als PDF.\n\nRechnungsnummer: RE-2026-118734\nRechnungsdatum: 26.11.2026\nRechnungsbetrag: 349,00 EUR (bereits per PayPal bezahlt)\n\nIhre Rechnungen können Sie jederzeit auch in Ihrem Kundenkonto unter https://www.thomann.de/de/mein_konto.html abrufen.\n\nMit freundlichen Grüßen\nMusikhaus Thomann\nAnhang: Rechnung_RE-2026-118734.pdf",
+  "normalized": "Rechnung zu Ihrer Bestellung NUMMER Sehr geehrter Herr Kaya, vielen Dank für Ihren Einkauf bei Thomann. Anbei erhalten Sie Ihre Rechnung als PDF. Rechnungsnummer: RE- NUMMER Rechnungsdatum: NUMMER Rechnungsbetrag: 349,00 EUR (bereits per PayPal bezahlt) Ihre Rechnungen können Sie jederzeit auch in Ihrem Kundenkonto unter LINK abrufen. Mit freundlichen Grüssen Musikhaus Thomann Anhang: Rechnung_RE- NUMMER .pdf",
+  "language": "de",
+  "p": 0.07209065
+ },
+ {
+  "text": "Neue Coupons in deiner Rossmann App\nHallo,\n\nin deiner Rossmann App warten neue Coupons auf dich:\n10 % auf alles ab 15 EUR Einkauf, gültig bis 05.12.2026\n20 % auf Naturkosmetik von alterra\n\nCoupons einfach in der App aktivieren und an der Kasse vorzeigen.\n\nDeine Rossmann\nhttps://www.rossmann.de/de/service-und-hilfe/rossmann-app\nAbmelden: https://www.rossmann.de/newsletter",
+  "normalized": "Neue Coupons in deiner Rossmann App Hallo, in deiner Rossmann App warten neue Coupons auf dich: 10 % auf alles ab 15 EUR Einkauf, gültig bis NUMMER 20 % auf Naturkosmetik von alterra Coupons einfach in der App aktivieren und an der Kasse vorzeigen. Deine Rossmann LINK Abmelden: LINK",
+  "language": "de",
+  "p": 0.07108619
+ },
+ {
+  "text": "Hi Schatz, ich hol noch Milch und Brot. Brauchst du sonst noch was?",
+  "normalized": "Hi Schatz, ich hol noch Milch und Brot. Brauchst du sonst noch was?",
+  "language": "de",
+  "p": 0.04090624
+ },
+ {
+  "text": "Dein Einkauf bei Zalando: Bezahlen in 30 Tagen\nHallo Lea,\n\ndu hast bei Zalando mit Klarna Rechnung bezahlt.\n\nBetrag: 89,90 EUR\nFällig am: 27.12.2026\n\nWir erinnern dich rechtzeitig vor dem Fälligkeitsdatum. Alle Details findest du in der Klarna App.\n\nKlarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm\nhttps://www.klarna.com/de/",
+  "normalized": "Dein Einkauf bei Zalando: Bezahlen in 30 Tagen Hallo Lea, du hast bei Zalando mit Klarna Rechnung bezahlt. Betrag: 89,90 EUR Fällig am: NUMMER Wir erinnern dich rechtzeitig vor dem Fälligkeitsdatum. Alle Details findest du in der Klarna App. Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm LINK",
+  "language": "de",
+  "p": 0.05448012
+ },
+ {
+  "text": "Ihr Termin für den Sehtest\nLiebe Frau Jung,\n\nwir freuen uns auf Ihren Besuch:\n\nSehtest am Mittwoch, 09.12.2026 um 14:00 Uhr\nFielmann Mainz, Römerpassage 1\n\nDer Sehtest ist für Sie kostenlos und dauert etwa 20 Minuten. Wenn Sie Kontaktlinsen tragen, setzen Sie diese bitte am Vortag ab.\n\nIhre Fielmann Niederlassung Mainz\nhttps://www.fielmann.de",
+  "normalized": "Ihr Termin für den Sehtest Liebe Frau Jung, wir freuen uns auf Ihren Besuch: Sehtest am Mittwoch, NUMMER um 14:00 Uhr Fielmann Mainz, Römerpassage 1 Der Sehtest ist für Sie kostenlos und dauert etwa 20 Minuten. Wenn Sie Kontaktlinsen tragen, setzen Sie diese bitte am Vortag ab. Ihre Fielmann Niederlassung Mainz LINK",
+  "language": "de",
+  "p": 0.11327097
+ },
+ {
+  "text": "Ihr Postfach ist fast voll\nHallo Herr Ziegler,\n\nIhr WEB.DE Postfach ist zu 90 % belegt. Wenn der Speicherplatz voll ist, können Sie keine neuen E-Mails mehr empfangen.\n\nSo schaffen Sie Platz: Löschen Sie nicht mehr benötigte E-Mails mit großen Anhängen und leeren Sie anschließend den Papierkorb. Sie finden die Speicherübersicht nach dem Login auf https://web.de unter \"Einstellungen\".\n\nIhr WEB.DE Team\n1&1 Mail & Media GmbH, Brauerstraße 48, 76135 Karlsruhe",
+  "normalized": "Ihr Postfach ist fast voll Hallo Herr Ziegler, Ihr WEB.DE Postfach ist zu 90 % belegt. Wenn der Speicherplatz voll ist, können Sie keine neuen E-Mails mehr empfangen. So schaffen Sie Platz: Löschen Sie nicht mehr benötigte E-Mails mit grossen Anhängen und leeren Sie anschliessend den Papierkorb. Sie finden die Speicherübersicht nach dem Login auf LINK unter \"Einstellungen\". Ihr WEB.DE Team 1&1 Mail & Media GmbH, Brauerstrasse 48, 76135 Karlsruhe",
+  "language": "de",
+  "p": 0.00680491
+ },
+ {
+  "text": "Bestätigung Ihres Tarifwechsels\nSehr geehrter Herr Huber,\n\nvielen Dank für Ihren Auftrag. Wir bestätigen den Wechsel Ihres Tarifs:\n\nBisher: 1&1 DSL 100\nNeu: 1&1 Glasfaser 300\nMonatlicher Preis: 44,99 EUR\nWechsel zum: 15.12.2026\n\nIhr neuer Router wird Ihnen rechtzeitig vor dem Umstellungstermin zugeschickt. Die Umstellung erfolgt automatisch, Sie müssen nichts weiter tun.\n\nKundennummer: K48291773\nAlle Details im 1&1 Control-Center: https://control-center.1und1.de\n\nMit freundlichen Grüßen\nIhr 1&1 Team",
+  "normalized": "Bestätigung Ihres Tarifwechsels Sehr geehrter Herr Huber, vielen Dank für Ihren Auftrag. Wir bestätigen den Wechsel Ihres Tarifs: Bisher: 1&1 DSL 100 Neu: 1&1 Glasfaser 300 Monatlicher Preis: 44,99 EUR Wechsel zum: NUMMER Ihr neuer Router wird Ihnen rechtzeitig vor dem Umstellungstermin zugeschickt. Die Umstellung erfolgt automatisch, Sie müssen nichts weiter tun. Kundennummer: K48291773 Alle Details im 1&1 Control-Center: LINK Mit freundlichen Grüssen Ihr 1&1 Team",
+  "language": "de",
+  "p": 0.07581191
+ },
+ {
+  "text": "Eingangsbestätigung Ihres Antrags auf Kindergeld\nSehr geehrte Frau Kurz,\n\nIhr Antrag auf Kindergeld für Ihr Kind Mila ist am 24.11.2026 bei uns eingegangen.\n\nKindergeldnummer: 123FK456789\n\nWir bearbeiten Ihren Antrag so schnell wie möglich. Falls noch Unterlagen fehlen, melden wir uns schriftlich bei Ihnen. Den Bearbeitungsstand können Sie nicht telefonisch erfragen, bitte haben Sie etwas Geduld.\n\nMit freundlichen Grüßen\nFamilienkasse Baden-Württemberg West\nhttps://www.arbeitsagentur.de/familie-und-kinder",
+  "normalized": "Eingangsbestätigung Ihres Antrags auf Kindergeld Sehr geehrte Frau Kurz, Ihr Antrag auf Kindergeld für Ihr Kind Mila ist am NUMMER bei uns eingegangen. Kindergeldnummer: 123FK456789 Wir bearbeiten Ihren Antrag so schnell wie möglich. Falls noch Unterlagen fehlen, melden wir uns schriftlich bei Ihnen. Den Bearbeitungsstand können Sie nicht telefonisch erfragen, bitte haben Sie etwas Geduld. Mit freundlichen Grüssen Familienkasse Baden-Württemberg West LINK",
+  "language": "de",
+  "p": 0.0484556
+ },
+ {
+  "text": "Petra Lange hat \"Budget_2027.xlsx\" für Sie freigegeben\nPetra Lange hat eine Datei für Sie freigegeben.\n\n\"Hallo Michael, anbei die erste Version der Budgetplanung. Kannst du bis Freitag deine Zahlen für den Vertrieb ergänzen? Danke!\"\n\nBudget_2027.xlsx\n\nÖffnen: https://hansen-logistik.sharepoint.com/sites/Finanzen/Freigegebene%20Dokumente/Budget_2027.xlsx\n\nMicrosoft respektiert Ihre Privatsphäre. Datenschutzbestimmungen: https://privacy.microsoft.com",
+  "normalized": "Petra Lange hat \"Budget_2027.xlsx\" für Sie freigegeben Petra Lange hat eine Datei für Sie freigegeben. \"Hallo Michael, anbei die erste Version der Budgetplanung. Kannst du bis Freitag deine Zahlen für den Vertrieb ergänzen? Danke!\" Budget_2027.xlsx Öffnen: LINK Microsoft respektiert Ihre Privatsphäre. Datenschutzbestimmungen: LINK",
+  "language": "de",
+  "p": 0.11943195
+ },
+ {
+  "text": "Schließtage der Kita im Jahr 2027\nLiebe Eltern,\n\nanbei erhalten Sie die Schließtage unserer Kita für das Jahr 2027:\n\n24.12.2026 bis 01.01.2027 (Weihnachten)\n14.05.2027 (Brückentag nach Christi Himmelfahrt)\n26.07.2027 bis 13.08.2027 (Sommerschließung)\n08.10.2027 (pädagogischer Tag)\n\nBitte planen Sie diese Tage frühzeitig ein. Den Plan hängen wir auch an der Infotafel im Eingang aus.\n\nHerzliche Grüße\nIhr Team der Kita Sonnenblume",
+  "normalized": "Schliesstage der Kita im Jahr 2027 Liebe Eltern, anbei erhalten Sie die Schliesstage unserer Kita für das Jahr 2027: NUMMER bis NUMMER (Weihnachten) NUMMER (Brückentag nach Christi Himmelfahrt) NUMMER bis NUMMER (Sommerschliessung) NUMMER (pädagogischer Tag) Bitte planen Sie diese Tage frühzeitig ein. Den Plan hängen wir auch an der Infotafel im Eingang aus. Herzliche Grüsse Ihr Team der Kita Sonnenblume",
+  "language": "de",
+  "p": 0.01342843
+ },
+ {
+  "text": "Ihre neue Sparkassen-Card (Debitkarte) ist auf dem Weg zu Ihnen. Die PIN bleibt unverändert. Ihre Sparkasse Hannover",
+  "normalized": "Ihre neue Sparkassen-Card (Debitkarte) ist auf dem Weg zu Ihnen. Die PIN bleibt unverändert. Ihre Sparkasse Hannover",
+  "language": "de",
+  "p": 0.02502701
+ },
+ {
+  "text": "Lieferando: 5 EUR Rabatt auf deine nächste Bestellung ab 20 EUR, nur bis Sonntag. Code steht in der App. Keine SMS mehr? Antworte mit STOP.",
+  "normalized": "Lieferando: 5 EUR Rabatt auf deine nächste Bestellung ab 20 EUR , nur bis Sonntag. Code steht in der App. Keine SMS mehr? Antworte mit STOP.",
+  "language": "de",
+  "p": 0.1363151
+ },
+ {
+  "text": "Ihre Sollzinsbindung endet am 30.06.2027\nSehr geehrter Herr Lindner, sehr geehrte Frau Lindner,\n\nfür Ihr Immobiliendarlehen 7012345678 endet die Sollzinsbindung am 30.06.2027. Die Restschuld zu diesem Zeitpunkt beträgt voraussichtlich 146.320,55 EUR.\n\nGern machen wir Ihnen ein Angebot für eine Anschlussfinanzierung. Ihr persönliches Angebot können Sie ab März 2027 im Banking unter https://www.ing.de einsehen.\n\nMit freundlichen Grüßen\nIhre ING Baufinanzierung",
+  "normalized": "Ihre Sollzinsbindung endet am NUMMER Sehr geehrter Herr Lindner, sehr geehrte Frau Lindner, für Ihr Immobiliendarlehen NUMMER endet die Sollzinsbindung am NUMMER . Die Restschuld zu diesem Zeitpunkt beträgt voraussichtlich 146.320,55 EUR . Gern machen wir Ihnen ein Angebot für eine Anschlussfinanzierung. Ihr persönliches Angebot können Sie ab März 2027 im Banking unter LINK einsehen. Mit freundlichen Grüssen Ihre ING Baufinanzierung",
+  "language": "de",
+  "p": 0.1337492
+ },
+ {
+  "text": "Cyber Monday bei OTTO: Bis zu 50 % sparen\nHallo Familie Berger,\n\nam Montag ist Cyber Monday! Freut euch auf starke Angebote in den Bereichen Technik, Wohnen und Mode, zum Beispiel:\n\nDyson V12 Detect Slim, 449,00 EUR statt 649,00 EUR\nBoxspringbett 180x200 cm, ab 599,99 EUR\n\nAlle Deals ab Montag, 0:00 Uhr: https://www.otto.de/cyber-monday\n\nEuer OTTO Team\n\nNewsletter abbestellen: https://www.otto.de/newsletter/abmelden",
+  "normalized": "Cyber Monday bei OTTO: Bis zu 50 % sparen Hallo Familie Berger, am Montag ist Cyber Monday! Freut euch auf starke Angebote in den Bereichen Technik, Wohnen und Mode, zum Beispiel: Dyson V12 Detect Slim, 449,00 EUR statt 649,00 EUR Boxspringbett 180x200 cm, ab 599,99 EUR Alle Deals ab Montag, 0:00 Uhr: LINK Euer OTTO Team Newsletter abbestellen: LINK",
+  "language": "de",
+  "p": 0.02114859
+ },
+ {
+  "text": "Spendenlauf: Danke und Ergebnis\nLiebe Eltern,\n\nwas für ein toller Tag! Beim Spendenlauf am 20.11. sind unsere Kinder zusammen 2.384 Runden gelaufen. Dank Ihrer Unterstützung sind 6.912,50 EUR zusammengekommen.\n\nDas Geld verwenden wir wie angekündigt für neue Spielgeräte auf dem Schulhof. Die Spendenquittungen werden in den nächsten Wochen über die Klassenlehrkräfte verteilt.\n\nHerzlichen Dank!\nIhr Elternbeirat der Pestalozzi-Grundschule",
+  "normalized": "Spendenlauf: Danke und Ergebnis Liebe Eltern, was für ein toller Tag! Beim Spendenlauf am 20.11. sind unsere Kinder zusammen 2.384 Runden gelaufen. Dank Ihrer Unterstützung sind 6.912,50 EUR zusammengekommen. Das Geld verwenden wir wie angekündigt für neue Spielgeräte auf dem Schulhof. Die Spendenquittungen werden in den nächsten Wochen über die Klassenlehrkräfte verteilt. Herzlichen Dank! Ihr Elternbeirat der Pestalozzi-Grundschule",
+  "language": "de",
+  "p": 0.00929265
+ },
+ {
+  "text": "Willkommen in Österreich! Mit Ihrem Telekom Tarif telefonieren, simsen und surfen Sie hier zu Ihren Inlandskonditionen. Infos: https://www.telekom.de/roaming",
+  "normalized": "Willkommen in Österreich! Mit Ihrem Telekom Tarif telefonieren, simsen und surfen Sie hier zu Ihren Inlandskonditionen. Infos: LINK",
+  "language": "de",
+  "p": 0.15302972
+ },
+ {
+  "text": "DHL: Ihr Paket von Thalia wird am Mo, 30.11. zugestellt. Wunschtag oder Ablageort festlegen: https://www.dhl.de/sendungsverfolgung",
+  "normalized": "DHL: Ihr Paket von Thalia wird am Mo, 30.11. zugestellt. Wunschtag oder Ablageort festlegen: LINK",
+  "language": "de",
+  "p": 0.13731771
+ },
+ {
+  "text": "Ihre Prime-Mitgliedschaft wird am 12.12.2026 verlängert\nHallo Andreas,\n\nIhre Amazon Prime Mitgliedschaft wird am 12.12.2026 automatisch für ein weiteres Jahr verlängert. Der Betrag von 89,90 EUR wird von Ihrer hinterlegten Zahlungsart abgebucht.\n\nSie möchten Ihre Mitgliedschaft ändern oder beenden? Das ist jederzeit unter https://www.amazon.de/prime möglich.\n\nVielen Dank, dass Sie Prime-Mitglied sind.\nAmazon.de",
+  "normalized": "Ihre Prime-Mitgliedschaft wird am NUMMER verlängert Hallo Andreas, Ihre Amazon Prime Mitgliedschaft wird am NUMMER automatisch für ein weiteres Jahr verlängert. Der Betrag von 89,90 EUR wird von Ihrer hinterlegten Zahlungsart abgebucht. Sie möchten Ihre Mitgliedschaft ändern oder beenden? Das ist jederzeit unter LINK möglich. Vielen Dank, dass Sie Prime-Mitglied sind. Amazon.de",
+  "language": "de",
+  "p": 0.23758036
+ },
+ {
+  "text": "Einladung: Abstimmung Projekt Lagerumbau (Zoom)\nGuten Tag Herr Lorenz,\n\nwie telefonisch besprochen, lade ich Sie zu unserer Abstimmung ein.\n\nDatum: Mittwoch, 02.12.2026, 14:00 bis 14:45 Uhr\n\nZoom-Meeting beitreten:\nhttps://us02web.zoom.us/j/84512736690\nMeeting-ID: 845 1273 6690\n\nMit freundlichen Grüßen\nPatrick Engel\nEngel Planung GmbH",
+  "normalized": "Einladung: Abstimmung Projekt Lagerumbau (Zoom) Guten Tag Herr Lorenz, wie telefonisch besprochen, lade ich Sie zu unserer Abstimmung ein. Datum: Mittwoch, NUMMER , 14:00 bis 14:45 Uhr Zoom-Meeting beitreten: LINK Meeting-ID: NUMMER Mit freundlichen Grüssen Patrick Engel Engel Planung GmbH",
+  "language": "de",
+  "p": 0.02966119
+ },
+ {
+  "text": "Weihnachten bei uns?\nHallo Schwesterherz,\n\nwollt ihr dieses Jahr an Heiligabend zu uns kommen? Wir haben jetzt endlich das Esszimmer fertig und genug Platz für alle. Mama und Papa haben schon zugesagt.\n\nIch würde Raclette machen, ihr könntet vielleicht den Nachtisch übernehmen? Sag mir einfach bis Mitte Dezember Bescheid.\n\nDrück dich\nThomas",
+  "normalized": "Weihnachten bei uns? Hallo Schwesterherz, wollt ihr dieses Jahr an Heiligabend zu uns kommen? Wir haben jetzt endlich das Esszimmer fertig und genug Platz für alle. Mama und Papa haben schon zugesagt. Ich würde Raclette machen, ihr könntet vielleicht den Nachtisch übernehmen? Sag mir einfach bis Mitte Dezember Bescheid. Drück dich Thomas",
+  "language": "de",
+  "p": 0.0430212
+ },
+ {
+  "text": "Danke für deine Bestellung bei Pizzeria Bella Napoli\nHallo Tim,\n\ndeine Bestellung ist eingegangen und wird gerade zubereitet.\n\nBestellnummer: 7GH2KQ\n1x Pizza Margherita, 9,50 EUR\n1x Pizza Diavolo, 11,90 EUR\nLieferkosten: 2,50 EUR\nGesamt: 23,90 EUR (bezahlt mit PayPal)\n\nGeschätzte Lieferzeit: 19:25 bis 19:45 Uhr\n\nDen Status deiner Bestellung siehst du in der App oder auf https://www.lieferando.de\n\nGuten Appetit!\nDein Lieferando Team",
+  "normalized": "Danke für deine Bestellung bei Pizzeria Bella Napoli Hallo Tim, deine Bestellung ist eingegangen und wird gerade zubereitet. Bestellnummer: 7GH2KQ 1x Pizza Margherita, 9,50 EUR 1x Pizza Diavolo, 11,90 EUR Lieferkosten: 2,50 EUR Gesamt: 23,90 EUR (bezahlt mit PayPal) Geschätzte Lieferzeit: 19:25 bis 19:45 Uhr Den Status deiner Bestellung siehst du in der App oder auf LINK Guten Appetit! Dein Lieferando Team",
+  "language": "de",
+  "p": 0.14962012
+ },
+ {
+  "text": "Passwort zurücksetzen für Instagram\nHallo jule.wandert,\n\nwir haben eine Anfrage erhalten, dein Instagram-Passwort zurückzusetzen.\n\nNeues Passwort festlegen: https://www.instagram.com/accounts/password/reset/\n\nWenn du keine neue Anfrage gestellt hast, lass uns das wissen und ignoriere diese E-Mail. Dein Passwort bleibt unverändert.\n\nInstagram from Meta",
+  "normalized": "Passwort zurücksetzen für Instagram Hallo jule.wandert, wir haben eine Anfrage erhalten, dein Instagram-Passwort zurückzusetzen. Neues Passwort festlegen: LINK Wenn du keine neue Anfrage gestellt hast, lass uns das wissen und ignoriere diese E-Mail. Dein Passwort bleibt unverändert. Instagram from Meta",
+  "language": "de",
+  "p": 0.04832651
+ },
+ {
+  "text": "Mama, kannst du morgen Leo vom Kindergarten abholen? Ich muss bis 17 Uhr arbeiten. Er ist bis 16 Uhr dort.",
+  "normalized": "Mama, kannst du morgen Leo vom Kindergarten abholen? Ich muss bis 17 Uhr arbeiten. Er ist bis 16 Uhr dort.",
+  "language": "de",
+  "p": 0.00565408
+ },
+ {
+  "text": "Deine Rechnung von Apple\nApple ID: l.hoffmann@example.de\nRechnungsdatum: 25.11.2026\nBestellnummer: MQ8ZT4K2LX\n\niCloud+ mit 200 GB (monatlich), 2,99 EUR\n\nGesamt: 2,99 EUR\nBezahlt mit: PayPal\n\nAbonnements verwalten: https://support.apple.com/de-de/118428\n\nApple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland",
+  "normalized": "Deine Rechnung von Apple Apple ID: EMAIL Rechnungsdatum: NUMMER Bestellnummer: MQ8ZT4K2LX iCloud+ mit 200 GB (monatlich), 2,99 EUR Gesamt: 2,99 EUR Bezahlt mit: PayPal Abonnements verwalten: LINK Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland",
+  "language": "de",
+  "p": 0.16739131
+ },
+ {
+  "text": "Passt dir Mittwoch oder Freitag besser für nen Kaffee?",
+  "normalized": "Passt dir Mittwoch oder Freitag besser für nen Kaffee?",
+  "language": "short",
+  "p": 0.00830748
+ },
+ {
+  "text": "Dienstplan für Dezember hängt aus. Ich hab Heiligabend frei, du?",
+  "normalized": "Dienstplan für Dezember hängt aus. Ich hab Heiligabend frei, du?",
+  "language": "short",
+  "p": 0.01299523
+ },
+ {
+  "text": "Welche Kartoffeln nehmt ihr für Kartoffelsalat? Festkochend oder mehligkochend?",
+  "normalized": "Welche Kartoffeln nehmt ihr für Kartoffelsalat? Festkochend oder mehligkochend?",
+  "language": "short",
+  "p": 0.01536632
+ },
+ {
+  "text": "Vergiss nicht, Opa hat morgen Geburtstag! Ruf ihn an, er freut sich immer so 🙂",
+  "normalized": "Vergiss nicht, Opa hat morgen Geburtstag! Ruf ihn an, er freut sich immer so 🙂",
+  "language": "de",
+  "p": 0.00288567
+ },
+ {
+  "text": "Hat jemand Lust, beim Stadtlauf am Getränkestand zu helfen? 2 Stunden reichen völlig",
+  "normalized": "Hat jemand Lust, beim Stadtlauf am Getränkestand zu helfen? 2 Stunden reichen völlig",
+  "language": "de",
+  "p": 0.01241616
+ },
+ {
+  "text": "Hab mir nen neuen Fahrradsattel geholt, endlich kein Popo-Weh mehr 😂",
+  "normalized": "Hab mir nen neuen Fahrradsattel geholt, endlich kein Popo-Weh mehr 😂",
+  "language": "short",
+  "p": 0.02239066
+ },
+ {
+  "text": "Park in der Seitenstraße, komm gleich hoch",
+  "normalized": "Park in der Seitenstrasse, komm gleich hoch",
+  "language": "short",
+  "p": 0.0036885
+ },
+ {
+  "text": "Kita hat morgen wegen Fortbildung zu, denkt dran!",
+  "normalized": "Kita hat morgen wegen Fortbildung zu, denkt dran!",
+  "language": "short",
+  "p": 0.01664272
+ },
+ {
+  "text": "Landen um 14:35 in Hamburg ✈️",
+  "normalized": "Landen um 14:35 in Hamburg ✈️",
+  "language": "short",
+  "p": 0.00507861
+ },
+ {
+  "text": "Danke für deine Hilfe gestern bei der Präsentation, ohne dich wär ich echt aufgeschmissen gewesen",
+  "normalized": "Danke für deine Hilfe gestern bei der Präsentation, ohne dich wär ich echt aufgeschmissen gewesen",
+  "language": "de",
+  "p": 0.0053294
+ },
+ {
+  "text": "Komm 15 min später, die Kita hat heut erst um 8 aufgemacht",
+  "normalized": "Komm 15 min später, die Kita hat heut erst um 8 aufgemacht",
+  "language": "short",
+  "p": 0.00206376
+ },
+ {
+  "text": "Lol ich hab grad meine alten Fotos von 2011 gefunden. Meine Frisur war wild 😂",
+  "normalized": "Lol ich hab grad meine alten Fotos von 2011 gefunden. Meine Frisur war wild 😂",
+  "language": "de",
+  "p": 0.03926864
+ },
+ {
+  "text": "Hallo Mama 😊 bin gut im Wohnheim angekommen, das Zimmer is klein aber gemütlich. Ruf dich heut abend an, hdl",
+  "normalized": "Hallo Mama 😊 bin gut im Wohnheim angekommen, das Zimmer is klein aber gemütlich. Ruf dich heut abend an, hdl",
+  "language": "unsure",
+  "p": 0.06253971
+ },
+ {
+  "text": "Wie wars beim Vorstellungsgespräch? Erzähl!! 🤞",
+  "normalized": "Wie wars beim Vorstellungsgespräch? Erzähl!! 🤞",
+  "language": "short",
+  "p": 0.00283774
+ },
+ {
+  "text": "Und, wie isses mit dem Neuen? 👀 Will alles wissen",
+  "normalized": "Und, wie isses mit dem Neuen? 👀 Will alles wissen",
+  "language": "short",
+  "p": 0.00565999
+ },
+ {
+  "text": "Freitag geht, Mittwoch hab ich Yoga",
+  "normalized": "Freitag geht, Mittwoch hab ich Yoga",
+  "language": "short",
+  "p": 0.01104487
+ },
+ {
+  "text": "Erster Schnee im Garten ❄️ Die Kinder sind schon draußen und bauen einen Schneemann",
+  "normalized": "Erster Schnee im Garten ❄️ Die Kinder sind schon draussen und bauen einen Schneemann",
+  "language": "de",
+  "p": 0.0009975
+ },
+ {
+  "text": "Wer hat das Arbeitsblatt von heute? Kannst du ein Foto schicken?",
+  "normalized": "Wer hat das Arbeitsblatt von heute? Kannst du ein Foto schicken?",
+  "language": "short",
+  "p": 0.11597356
+ },
+ {
+  "text": "Wer is auf dem Foto links neben Paul? Kenn die gar nicht 🤔",
+  "normalized": "Wer is auf dem Foto links neben Paul? Kenn die gar nicht 🤔",
+  "language": "de",
+  "p": 0.00333292
+ },
+ {
+  "text": "Ich bring den großen Grill mit fürs Saisonabschluss-Grillen",
+  "normalized": "Ich bring den grossen Grill mit fürs Saisonabschluss-Grillen",
+  "language": "short",
+  "p": 0.00150242
+ },
+ {
+  "text": "Lies mal den neuen Taunus-Krimi, ich hab ihn in zwei Abenden durchgelesen 📖",
+  "normalized": "Lies mal den neuen Taunus-Krimi, ich hab ihn in zwei Abenden durchgelesen 📖",
+  "language": "short",
+  "p": 0.00793805
+ },
+ {
+  "text": "Pizza für alle zum Feierabend? Projekt ist endlich durch 🎉",
+  "normalized": "Pizza für alle zum Feierabend? Projekt ist endlich durch 🎉",
+  "language": "short",
+  "p": 0.00788618
+ },
+ {
+  "text": "Wir sammeln für Uwes Abschied. Wer mag, kann bis Freitag 5 Euro bei mir in den Umschlag in der obersten Schublade legen. Wir holen ihm nen Wanderrucksack, er will ja jetzt viel in die Berge",
+  "normalized": "Wir sammeln für Uwes Abschied. Wer mag, kann bis Freitag 5 EUR bei mir in den Umschlag in der obersten Schublade legen. Wir holen ihm nen Wanderrucksack, er will ja jetzt viel in die Berge",
+  "language": "de",
+  "p": 0.01965254
+ },
+ {
+  "text": "Hochbeet ist fertig 💪 Morgen kommt die Erde rein",
+  "normalized": "Hochbeet ist fertig 💪 Morgen kommt die Erde rein",
+  "language": "short",
+  "p": 0.0083583
+ },
+ {
+  "text": "Ich hab mir endlich ein Rennrad gekauft 🚴 Jetzt gibts keine Ausreden mehr am Sonntag",
+  "normalized": "Ich hab mir endlich ein Rennrad gekauft 🚴 Jetzt gibts keine Ausreden mehr am Sonntag",
+  "language": "de",
+  "p": 0.01672064
+ },
+ {
+  "text": "Hallo ihr Lieben,\n\nwir sind zurück aus Kroatien und ich habe endlich die Fotos sortiert. Es sind ziemlich viele geworden, deshalb habe ich sie in einen Dropbox-Ordner gelegt:\nhttps://www.dropbox.com/scl/fo/q8m2lt5x/kroatien2026\n\nDie besten sind die vom Bootsausflug zu den Inseln und die von Mila mit dem riesigen Eis in Split. Oma, du kannst dir gern welche zum Ausdrucken raussuchen.\n\nLiebe Grüße\nSandra",
+  "normalized": "Hallo ihr Lieben, wir sind zurück aus Kroatien und ich habe endlich die Fotos sortiert. Es sind ziemlich viele geworden, deshalb habe ich sie in einen Dropbox-Ordner gelegt: LINK Die besten sind die vom Bootsausflug zu den Inseln und die von Mila mit dem riesigen Eis in Split. Oma, du kannst dir gern welche zum Ausdrucken raussuchen. Liebe Grüsse Sandra",
+  "language": "de",
+  "p": 0.02313332
+ },
+ {
+  "text": "Leon hat ne 2 in der Mathearbeit 🎉 Er ist voll stolz und will es Opa unbedingt selber erzählen",
+  "normalized": "Leon hat ne 2 in der Mathearbeit 🎉 Er ist voll stolz und will es Opa unbedingt selber erzählen",
+  "language": "de",
+  "p": 0.00354952
+ },
+ {
+  "text": "Hallo zusammen,\n\nfür die Wanderung am Samstag schlage ich vor, dass wir uns um 9 Uhr am Parkplatz Feldbergerhof treffen. Von dort gehen wir die Runde über den Seebuck, das sind etwa 12 Kilometer.\n\nBitte festes Schuhwerk und was zu trinken mitnehmen. Mittags können wir in der Hütte einkehren. Wer kein Auto hat, meldet sich bei mir, Paul und ich haben noch Plätze frei.\n\nBis Samstag\nVerena",
+  "normalized": "Hallo zusammen, für die Wanderung am Samstag schlage ich vor, dass wir uns um 9 Uhr am Parkplatz Feldbergerhof treffen. Von dort gehen wir die Runde über den Seebuck, das sind etwa 12 Kilometer. Bitte festes Schuhwerk und was zu trinken mitnehmen. Mittags können wir in der Hütte einkehren. Wer kein Auto hat, meldet sich bei mir, Paul und ich haben noch Plätze frei. Bis Samstag Verena",
+  "language": "de",
+  "p": 0.00753456
+ },
+ {
+  "text": "Hab ne Umfrage für das Klassentreffen gemacht, tragt euch bitte ein wann ihr könnt: https://doodle.com/meeting/participate/id/b7Kd2mQe",
+  "normalized": "Hab ne Umfrage für das Klassentreffen gemacht, tragt euch bitte ein wann ihr könnt: LINK",
+  "language": "de",
+  "p": 0.0128732
+ },
+ {
+  "text": "3:1 gewonnen! 💪⚽ Super Spiel Jungs, besonders die zweite Halbzeit",
+  "normalized": "3:1 gewonnen! 💪⚽ Super Spiel Jungs, besonders die zweite Halbzeit",
+  "language": "short",
+  "p": 0.02232235
+ },
+ {
+  "text": "Hast du noch meinen grauen Pulli, den ich bei dir liegen lassen hab? Kein Stress, will nur wissen wo der ist",
+  "normalized": "Hast du noch meinen grauen Pulli, den ich bei dir liegen lassen hab? Kein Stress, will nur wissen wo der ist",
+  "language": "de",
+  "p": 0.00582264
+ },
+ {
+  "text": "Paket von Hermes für Sie liegt bei uns. LG Familie Wagner, 1. OG",
+  "normalized": "Paket von Hermes für Sie liegt bei uns. LG Familie Wagner, 1. OG",
+  "language": "de",
+  "p": 0.03192141
+ },
+ {
+  "text": "Danke für den Apfelkuchen, war super lecker! Den Teller bring ich morgen zurück",
+  "normalized": "Danke für den Apfelkuchen, war super lecker! Den Teller bring ich morgen zurück",
+  "language": "de",
+  "p": 0.00632997
+ },
+ {
+  "text": "Zelt steht, Lagerfeuer brennt 🔥 Hier gibts kaum Netz, deshalb meld ich mich erst jetzt",
+  "normalized": "Zelt steht, Lagerfeuer brennt 🔥 Hier gibts kaum Netz, deshalb meld ich mich erst jetzt",
+  "language": "de",
+  "p": 0.04852446
+ },
+ {
+  "text": "Liebe Nachbarn,\n\nim Anhang findet ihr den neuen Plan für die Treppenhausreinigung ab Januar. Ich habe versucht, die Wünsche zu berücksichtigen, die beim Hoffest genannt wurden. Familie Yilmaz übernimmt jetzt immer die erste Woche, weil sie in der letzten Woche oft unterwegs sind.\n\nWenn jemand tauschen möchte, sprecht euch einfach untereinander ab. Den ausgedruckten Plan hänge ich auch noch unten neben die Briefkästen.\n\nViele Grüße aus dem Erdgeschoss\nRegina Hartmann",
+  "normalized": "Liebe Nachbarn, im Anhang findet ihr den neuen Plan für die Treppenhausreinigung ab Januar. Ich habe versucht, die Wünsche zu berücksichtigen, die beim Hoffest genannt wurden. Familie Yilmaz übernimmt jetzt immer die erste Woche, weil sie in der letzten Woche oft unterwegs sind. Wenn jemand tauschen möchte, sprecht euch einfach untereinander ab. Den ausgedruckten Plan hänge ich auch noch unten neben die Briefkästen. Viele Grüsse aus dem Erdgeschoss Regina Hartmann",
+  "language": "de",
+  "p": 0.01732055
+ },
+ {
+  "text": "lol hast du die Rundmail vom Chef gesehen, mit dem Smiley am Ende 😅 der hat wohl gute Laune",
+  "normalized": "lol hast du die Rundmail vom Chef gesehen, mit dem Smiley am Ende 😅 der hat wohl gute Laune",
+  "language": "de",
+  "p": 0.00318977
+ },
+ {
+  "text": "Wo genau seid ihr? Ich steh vorm Haupteingang",
+  "normalized": "Wo genau seid ihr? Ich steh vorm Haupteingang",
+  "language": "short",
+  "p": 0.00097843
+ },
+ {
+  "text": "Hallo Mama, kommt ihr Sonntag zum Mittagessen? Jonas macht Lasagne 😊",
+  "normalized": "Hallo Mama, kommt ihr Sonntag zum Mittagessen? Jonas macht Lasagne 😊",
+  "language": "short",
+  "p": 0.02506767
+ },
+ {
+  "text": "Die Dahlien müssn bald raus, bevor der erste Frost kommt. Hob schon Angst um die schönen roten",
+  "normalized": "Die Dahlien müssn bald raus, bevor der erste Frost kommt. Hob schon Angst um die schönen roten",
+  "language": "de",
+  "p": 0.00080284
+ },
+ {
+  "text": "Könnten Sie in der Woche, wo wir weg sind, unsere Blumen gießen? Den Schlüssel bring ich Ihnen vorbei",
+  "normalized": "Könnten Sie in der Woche, wo wir weg sind, unsere Blumen giessen? Den Schlüssel bring ich Ihnen vorbei",
+  "language": "de",
+  "p": 0.00055407
+ },
+ {
+  "text": "Hast du die neue Staffel schon gesehen?? Folge 3 omg 😱 Sag nix wenn nicht, ich will nicht spoilern",
+  "normalized": "Hast du die neue Staffel schon gesehen?? Folge 3 omg 😱 Sag nix wenn nicht, ich will nicht spoilern",
+  "language": "de",
+  "p": 0.01177372
+ },
+ {
+  "text": "Bus war voll, nehm den um halb, gell",
+  "normalized": "Bus war voll, nehm den um halb, gell",
+  "language": "short",
+  "p": 0.00245971
+ },
+ {
+  "text": "Wir haben gestern Abend in so ner kleinen Trattoria gegessen, die beste Pasta meines Lebens 🍝",
+  "normalized": "Wir haben gestern Abend in so ner kleinen Trattoria gegessen, die beste Pasta meines Lebens 🍝",
+  "language": "de",
+  "p": 0.00639202
+ },
+ {
+  "text": "Hallo Kameradinnen und Kameraden,\n\nhier die Übungsdienste für das erste Quartal:\n\n13. Januar: Theorie Gefahrgut\n27. Januar: Technische Hilfeleistung am Übungsgelände\n10. Februar: Atemschutz, Treffpunkt Gerätehaus\n24. Februar: Gemeinsame Übung mit der Wehr aus Oberdorf\n\nBeginn ist wie immer um 19:30. Wer nicht kann, meldet sich bitte bei mir ab.\n\nKameradschaftliche Grüße\nThomas Brandl, Kommandant",
+  "normalized": "Hallo Kameradinnen und Kameraden, hier die Übungsdienste für das erste Quartal: 13. Januar: Theorie Gefahrgut 27. Januar: Technische Hilfeleistung am Übungsgelände 10. Februar: Atemschutz, Treffpunkt Gerätehaus 24. Februar: Gemeinsame Übung mit der Wehr aus Oberdorf Beginn ist wie immer um 19:30. Wer nicht kann, meldet sich bitte bei mir ab. Kameradschaftliche Grüsse Thomas Brandl, Kommandant",
+  "language": "de",
+  "p": 0.02741428
+ },
+ {
+  "text": "Die Neue aus der Buchhaltung ist echt nett, sie kommt aus Leipzig und spielt auch Volleyball",
+  "normalized": "Die Neue aus der Buchhaltung ist echt nett, sie kommt aus Leipzig und spielt auch Volleyball",
+  "language": "de",
+  "p": 0.00843389
+ },
+ {
+  "text": "Ey Marco, zockst heut Abend ne Runde? Bin ab 21 Uhr online 🎮",
+  "normalized": "Ey Marco, zockst heut Abend ne Runde? Bin ab 21 Uhr online 🎮",
+  "language": "short",
+  "p": 0.02497178
+ },
+ {
+  "text": "Weihnachtsfeier ist am 12. im Ratskeller, Anmeldung bei Petra bis Ende der Woche",
+  "normalized": "Weihnachtsfeier ist am 12. im Ratskeller, Anmeldung bei Petra bis Ende der Woche",
+  "language": "de",
+  "p": 0.00145358
+ },
+ {
+  "text": "Danke, dass ihr beim Umzug geholfen habt. Ohne euch würden wir heut noch Kisten schleppen 😅",
+  "normalized": "Danke, dass ihr beim Umzug geholfen habt. Ohne euch würden wir heut noch Kisten schleppen 😅",
+  "language": "de",
+  "p": 0.00861074
+ },
+ {
+  "text": "Alles Liebe zum Geburtstag! 🎂🎉 Lass dich ordentlich feiern!",
+  "normalized": "Alles Liebe zum Geburtstag! 🎂🎉 Lass dich ordentlich feiern!",
+  "language": "short",
+  "p": 0.00451115
+ },
+ {
+  "text": "Wir sind ab Freitag im Urlaub. Wär lieb, wenn Sie ab und zu den Briefkasten leeren könnten. Schlüssel liegt bei Ihnen ja schon",
+  "normalized": "Wir sind ab Freitag im Urlaub. Wär lieb, wenn Sie ab und zu den Briefkasten leeren könnten. Schlüssel liegt bei Ihnen ja schon",
+  "language": "de",
+  "p": 0.0021414
+ },
+ {
+  "text": "Wollen wir uns in der Mitte treffen? Darmstadt wär für uns beide ungefähr gleich weit",
+  "normalized": "Wollen wir uns in der Mitte treffen? Darmstadt wär für uns beide ungefähr gleich weit",
+  "language": "de",
+  "p": 0.0020148
+ },
+ {
+  "text": "Das ist am Königssee, oben vom Jenner aus fotografiert 🏔️ Waren da letzten Sonntag",
+  "normalized": "Das ist am Königssee, oben vom Jenner aus fotografiert 🏔️ Waren da letzten Sonntag",
+  "language": "de",
+  "p": 0.00160057
+ },
+ {
+  "text": "Hab immer noch Grippe 🤒 Arzt hat mich bis Freitag krankgeschrieben, die AU ist schon an die Personalabteilung raus",
+  "normalized": "Hab immer noch Grippe 🤒 Arzt hat mich bis Freitag krankgeschrieben, die AU ist schon an die Personalabteilung raus",
+  "language": "de",
+  "p": 0.00391631
+ },
+ {
+  "text": "Restaurant gestern: ich hab für uns beide bezahlt, 47,60. Schick mir die Hälfte per PayPal, wenn du dran denkst",
+  "normalized": "Restaurant gestern: ich hab für uns beide bezahlt, 47,60. Schick mir die Hälfte per PayPal, wenn du dran denkst",
+  "language": "de",
+  "p": 0.06050377
+ },
+ {
+  "text": "Papa, Auto springt wieder an. War echt nur die Batterie. Danke fürs Überbrücken gestern!",
+  "normalized": "Papa, Auto springt wieder an. War echt nur die Batterie. Danke fürs Überbrücken gestern!",
+  "language": "unsure",
+  "p": 0.0071767
+ },
+ {
+  "text": "Ganz viel Kraft für die OP morgen, wir denken an dich ❤️",
+  "normalized": "Ganz viel Kraft für die OP morgen, wir denken an dich ❤️",
+  "language": "short",
+  "p": 0.04451905
+ },
+ {
+  "text": "Habt ihr die alten Fotoalben noch aufm Dachboden? Ich such die Bilder von meiner Einschulung für Annas Schultüte-Party",
+  "normalized": "Habt ihr die alten Fotoalben noch aufm Dachboden? Ich such die Bilder von meiner Einschulung für Annas Schultüte-Party",
+  "language": "de",
+  "p": 0.00432372
+ },
+ {
+  "text": "Bin heut krank, die Krankmeldung geht nachher an Frau Becker. Kannst du meinen Termin um 10 absagen? Danke dir!",
+  "normalized": "Bin heut krank, die Krankmeldung geht nachher an Frau Becker. Kannst du meinen Termin um 10 absagen? Danke dir!",
+  "language": "de",
+  "p": 0.03011858
+ },
+ {
+  "text": "Neues Album: Toskana 2026 🇮🇹 https://photos.google.com/share/AF1QipPw3sRtLb9Hy",
+  "normalized": "Neues Album: Toskana 2026 🇮🇹 LINK",
+  "language": "short",
+  "p": 0.02892841
+ },
+ {
+  "text": "Hallo Mitbewohner,\n\nhier die Abrechnung für November:\n\nInternet 39,99\nStrom Abschlag 84,00\nGemeinsame Einkäufe 46,30\n\nMacht zusammen 170,29, also 56,76 pro Person. Ich habe das schon vorgestreckt. Überweist es mir einfach bis Monatsende oder gebt es mir bar, wie es euch lieber ist.\n\nGruß\nFlorian",
+  "normalized": "Hallo Mitbewohner, hier die Abrechnung für November: Internet 39,99 Strom Abschlag 84,00 Gemeinsame Einkäufe 46,30 Macht zusammen 170,29, also 56,76 pro Person. Ich habe das schon vorgestreckt. Überweist es mir einfach bis Monatsende oder gebt es mir bar, wie es euch lieber ist. Gruss Florian",
+  "language": "de",
+  "p": 0.02190774
+ },
+ {
+  "text": "Hi Melanie, hier ist Sarah vom Yoga 😊 Hast du am Samstag Zeit für einen Kaffee?",
+  "normalized": "Hi Melanie, hier ist Sarah vom Yoga 😊 Hast du am Samstag Zeit für einen Kaffee?",
+  "language": "de",
+  "p": 0.80231371
+ },
+ {
+  "text": "ING-Hinweis: Ihre Login-Daten wurden zurückgesetzt. Falls Sie das nicht waren, melden Sie sich hier an, um den Vorgang abzubrechen: https://ing-login-schutz.example",
+  "normalized": "ING-Hinweis: Ihre Login-Daten wurden zurückgesetzt. Falls Sie das nicht waren, melden Sie sich hier an, um den Vorgang abzubrechen: LINK",
+  "language": "de",
+  "p": 0.91839631
+ },
+ {
+  "text": "Guten Tag, hier ist Herr Lehmann vom technischen Support. Wie besprochen bitte jetzt die App QuickSupport aus dem Store laden und mir die 9-stellige ID schicken. Dann kann ich die Schadsoftware entfernen.\nBitte das Onlinebanking währenddessen geöffnet lassen.",
+  "normalized": "Guten Tag, hier ist Herr Lehmann vom technischen Support. Wie besprochen bitte jetzt die App QuickSupport aus dem Store laden und mir die 9-stellige ID schicken. Dann kann ich die Schadsoftware entfernen. Bitte das Onlinebanking währenddessen geöffnet lassen.",
+  "language": "de",
+  "p": 0.92028108
+ },
+ {
+  "text": "Lieber Herr Wolf, wie gestern am Telefon besprochen, hier der Link zur Fernwartungs-App, damit ich Ihnen bei der Einrichtung Ihres Trading-Kontos helfen kann: https://setup-hilfe.example/app\nHalten Sie bitte Ihre Kreditkarte bereit für die erste Einzahlung.",
+  "normalized": "Lieber Herr Wolf, wie gestern am Telefon besprochen, hier der Link zur Fernwartungs-App, damit ich Ihnen bei der Einrichtung Ihres Trading-Kontos helfen kann: LINK Halten Sie bitte Ihre Kreditkarte bereit für die erste Einzahlung.",
+  "language": "de",
+  "p": 0.94977158
+ },
+ {
+  "text": "Hey, ich bin Julia 😊 Ich hab dein Profil gesehen und fand dich sympathisch. Ich bin nicht oft hier in der App, hast du WhatsApp? Schreib mir doch auf +49 152 0000000",
+  "normalized": "Hey, ich bin Julia 😊 Ich hab dein Profil gesehen und fand dich sympathisch. Ich bin nicht oft hier in der App, hast du WhatsApp? Schreib mir doch auf + NUMMER",
+  "language": "de",
+  "p": 0.8708331
+ },
+ {
+  "text": "Hey Bro, kannst du mir kurz aushelfen? Ich brauch eine Amazon Gutscheinkarte über 150 Euro, meine Kreditkarte geht nicht. Schick mir einfach den Code, kriegst es morgen bar zurück",
+  "normalized": "Hey Bro, kannst du mir kurz aushelfen? Ich brauch eine Amazon Gutscheinkarte über 150 EUR , meine Kreditkarte geht nicht. Schick mir einfach den Code, kriegst es morgen bar zurück",
+  "language": "de",
+  "p": 0.98856118
+ },
+ {
+  "text": "Oma, hier ist Lukas. Neue Nummer, altes Handy ist kaputt.\nKannst du mir einen Gefallen tun? Es sind 1.450 Euro für die Werkstatt, die wollen das heute noch.\n\nEmpfänger: Autohaus Brenner\nIBAN: DE00 0000 0000 0000 0000 00\nVerwendungszweck: Rechnung 4471\n\nIch zahl dir das sofort zurück wenn mein Konto wieder geht",
+  "normalized": "Oma, hier ist Lukas. Neue Nummer, altes Handy ist kaputt. Kannst du mir einen Gefallen tun? Es sind 1.450 EUR für die Werkstatt, die wollen das heute noch. Empfänger: Autohaus Brenner IBAN: DE00 NUMMER Verwendungszweck: Rechnung 4471 Ich zahl dir das sofort zurück wenn mein Konto wieder geht",
+  "language": "de",
+  "p": 0.99176653
+ },
+ {
+  "text": "Hey, hier ist der Paketdienst. Wir haben ein Paket für Sie, aber die Straße ist im System falsch. Antworten Sie bitte mit Ihrer vollständigen Adresse und Ihrem Geburtsdatum zum Abgleich. Danke!",
+  "normalized": "Hey, hier ist der Paketdienst. Wir haben ein Paket für Sie, aber die Strasse ist im System falsch. Antworten Sie bitte mit Ihrer vollständigen Adresse und Ihrem Geburtsdatum zum Abgleich. Danke!",
+  "language": "de",
+  "p": 0.97835703
+ },
+ {
+  "text": "Hallo, mein Name ist Daniel, ich bin Ihr persönlicher Account Manager bei CoinPrime. Ihr Konto hat einen Gewinn von 12.340 € erzielt. Für die Auszahlung muss zuerst die Steuergebühr von 1.850 € bezahlt werden. Bitte überweisen Sie auf DE00 0000 0000 0000 0000 00.",
+  "normalized": "Hallo, mein Name ist Daniel, ich bin Ihr persönlicher Account Manager bei CoinPrime. Ihr Konto hat einen Gewinn von 12.340 EUR erzielt. Für die Auszahlung muss zuerst die Steuergebühr von 1.850 EUR bezahlt werden. Bitte überweisen Sie auf DE00 NUMMER .",
+  "language": "de",
+  "p": 0.99916232
+ },
+ {
+  "text": "Achtung: Ihre Steuer-ID wurde für betrügerische Zwecke missbraucht. Ihr Konto wird in 24 Stunden eingefroren. Rufen Sie sofort das Bundeszentralamt an: 0228 0000000",
+  "normalized": "Achtung: Ihre Steuer-ID wurde für betrügerische Zwecke missbraucht. Ihr Konto wird in 24 Stunden eingefroren. Rufen Sie sofort das Bundeszentralamt an: NUMMER",
+  "language": "de",
+  "p": 0.97866808
+ },
+ {
+  "text": "Nur heute: Deine Nummer hat ein Gratis-Guthaben von 50 € erhalten 💰 Aktivieren unter https://guthaben-gratis.example oder antworte mit START",
+  "normalized": "Nur heute: Deine Nummer hat ein Gratis-Guthaben von 50 EUR erhalten 💰 Aktivieren unter LINK oder antworte mit START",
+  "language": "de",
+  "p": 0.97693864
+ },
+ {
+  "text": "Guten Morgen liebe Mitglieder ☀️ Heute ist ein wichtiger Tag. Unser Signal für BTC kommt um 14:30 Uhr.\nWer noch kein Konto auf der Plattform hat, bitte jetzt bei meiner Assistentin melden. Mindesteinzahlung 500 USDT.\nGemeinsam schaffen wir das 💪📈",
+  "normalized": "Guten Morgen liebe Mitglieder ☀️ Heute ist ein wichtiger Tag. Unser Signal für BTC kommt um 14:30 Uhr. Wer noch kein Konto auf der Plattform hat, bitte jetzt bei meiner Assistentin melden. Mindesteinzahlung 500 USDT. Gemeinsam schaffen wir das 💪📈",
+  "language": "de",
+  "p": 0.91694031
+ },
+ {
+  "text": "DPD Hinweis: Ihr Paket wartet. Die Lieferadresse ist unvollständig. Aktualisieren Sie innerhalb von 12 h, sonst geht es an den Absender zurück. https://dpd-adresse.example/upd",
+  "normalized": "DPD Hinweis: Ihr Paket wartet. Die Lieferadresse ist unvollständig. Aktualisieren Sie innerhalb von 12 h, sonst geht es an den Absender zurück. LINK",
+  "language": "de",
+  "p": 0.97971572
+ },
+ {
+  "text": "Der Käufer Dirk hat Ihnen 230,00 € über 'Sicher bezahlen' gesendet. Status: Ausstehend. Empfang bestätigen: https://sicher-bezahlen-ka.example/b/4402 Der Link ist 30 Minuten gültig.",
+  "normalized": "Der Käufer Dirk hat Ihnen 230,00 EUR über 'Sicher bezahlen' gesendet. Status: Ausstehend. Empfang bestätigen: LINK Der Link ist 30 Minuten gültig.",
+  "language": "de",
+  "p": 0.94275493
+ },
+ {
+  "text": "Guten Morgen, hier spricht Dr. Hoffmann. Ich sitze im Flieger und habe nur WLAN. Ich benötige dringend iTunes Karten im Wert von 500 Euro für einen Geschäftspartner. Besorgen Sie die bitte sofort und senden Sie mir die Codes als Foto. Diskretion bitte, nicht mit Kollegen besprechen.",
+  "normalized": "Guten Morgen, hier spricht Dr. Hoffmann. Ich sitze im Flieger und habe nur WLAN. Ich benötige dringend iTunes Karten im Wert von 500 EUR für einen Geschäftspartner. Besorgen Sie die bitte sofort und senden Sie mir die Codes als Foto. Diskretion bitte, nicht mit Kollegen besprechen.",
+  "language": "de",
+  "p": 0.9652435
+ },
+ {
+  "text": "Hallo, wir möchten Sie über einen Copyright-Verstoß informieren. Ihr Beitrag vom 21.11. verletzt die Rechte Dritter. Ohne Widerspruch wird Ihr Konto entfernt.\nWiderspruch: https://meta-appeal-center.example/case/40021\nMeta Business Support",
+  "normalized": "Hallo, wir möchten Sie über einen Copyright-Verstoss informieren. Ihr Beitrag vom 21.11. verletzt die Rechte Dritter. Ohne Widerspruch wird Ihr Konto entfernt. Widerspruch: LINK Meta Business Support",
+  "language": "de",
+  "p": 0.97636477
+ },
+ {
+  "text": "Guten Morgen mein Schatz ☀️ Ich habe die ganze Nacht an dich gedacht. Heute ist ein schwerer Tag für mich, mein Konto im Ausland ist gesperrt und ich kann die Hotelrechnung nicht bezahlen. Kannst du mir 800 Euro leihen? Ich gebe dir alles zurück wenn ich bei dir bin ❤️",
+  "normalized": "Guten Morgen mein Schatz ☀️ Ich habe die ganze Nacht an dich gedacht. Heute ist ein schwerer Tag für mich, mein Konto im Ausland ist gesperrt und ich kann die Hotelrechnung nicht bezahlen. Kannst du mir 800 EUR leihen? Ich gebe dir alles zurück wenn ich bei dir bin ❤️",
+  "language": "de",
+  "p": 0.98498994
+ },
+ {
+  "text": "Hey Süße, bitte stimm für meine Tochter ab, sie ist beim Kids Model Wettbewerb im Finale 🥹 Einfach Link öffnen und mit WhatsApp anmelden: https://kidsmodel-voting.example",
+  "normalized": "Hey Süsse, bitte stimm für meine Tochter ab, sie ist beim Kids Model Wettbewerb im Finale 🥹 Einfach Link öffnen und mit WhatsApp anmelden: LINK",
+  "language": "de",
+  "p": 0.96907136
+ },
+ {
+  "text": "Hallo Mutti, meine alte SIM Karte ist kaputt gegangen, deshalb schreib ich dir jetzt von hier. Wie geht es dir?",
+  "normalized": "Hallo Mutti, meine alte SIM Karte ist kaputt gegangen, deshalb schreib ich dir jetzt von hier. Wie geht es dir?",
+  "language": "de",
+  "p": 0.9132189
+ },
+ {
+  "text": "Hallo, hier ist Herr Schröder. Ich bin gerade in einer Besprechung und kann nicht telefonieren. Ich brauche Ihre Hilfe bei einer vertraulichen Angelegenheit. Sind Sie im Büro?",
+  "normalized": "Hallo, hier ist Herr Schröder. Ich bin gerade in einer Besprechung und kann nicht telefonieren. Ich brauche Ihre Hilfe bei einer vertraulichen Angelegenheit. Sind Sie im Büro?",
+  "language": "de",
+  "p": 0.92230215
+ },
+ {
+  "text": "Glückwunsch! Ihr Bitcoin-Wallet hat 0,25 BTC erhalten. Bestätigen Sie die Gutschrift innerhalb von 12 Stunden: https://btc-gutschrift.example/claim",
+  "normalized": "Glückwunsch! Ihr Bitcoin-Wallet hat 0,25 BTC erhalten. Bestätigen Sie die Gutschrift innerhalb von 12 Stunden: LINK",
+  "language": "de",
+  "p": 0.98534439
+ },
+ {
+  "text": "WARNUNG!! Ihr iPhone ist mit 4 Viren infiziert. Akku und Fotos in Gefahr. Jetzt reinigen: https://iphone-schutz.example/scan",
+  "normalized": "WARNUNG!! Ihr iPhone ist mit 4 Viren infiziert. Akku und Fotos in Gefahr. Jetzt reinigen: LINK",
+  "language": "de",
+  "p": 0.9391095
+ },
+ {
+  "text": "Ihr Bewerbungsgespräch wurde bestätigt ✅ Bitte laden Sie vorher unsere App herunter und registrieren Sie sich mit Ihren Bankdaten für die Lohnzahlung: https://bewerber-app.example/apk",
+  "normalized": "Ihr Bewerbungsgespräch wurde bestätigt ✅ Bitte laden Sie vorher unsere App herunter und registrieren Sie sich mit Ihren Bankdaten für die Lohnzahlung: LINK",
+  "language": "de",
+  "p": 0.9842126
+ },
+ {
+  "text": "Hallo, ich bin vom Team von Facebook. Wir haben eine verdächtige Anmeldung auf Ihrem Konto gesehen. Bitte senden Sie uns den Code aus der SMS, damit wir Ihr Konto schützen können.",
+  "normalized": "Hallo, ich bin vom Team von Facebook. Wir haben eine verdächtige Anmeldung auf Ihrem Konto gesehen. Bitte senden Sie uns den Code aus der SMS, damit wir Ihr Konto schützen können.",
+  "language": "de",
+  "p": 0.97827477
+ },
+ {
+  "text": "Ihre Kleinanzeigen-Anzeige wurde wegen Verdachts auf Betrug gesperrt. Um sie wieder freizuschalten, bestätigen Sie Ihre Identität: https://ka-konto-freischalten.example",
+  "normalized": "Ihre Kleinanzeigen-Anzeige wurde wegen Verdachts auf Betrug gesperrt. Um sie wieder freizuschalten, bestätigen Sie Ihre Identität: LINK",
+  "language": "de",
+  "p": 0.98952473
+ },
+ {
+  "text": "Commerzbank: Ab dem 01.12. ist die photoTAN-Aktivierung Pflicht. Ohne Aktivierung wird Ihr Online-Banking eingeschränkt. https://commerzbank-phototan.example",
+  "normalized": "Commerzbank: Ab dem 01.12. ist die photoTAN-Aktivierung Pflicht. Ohne Aktivierung wird Ihr Online-Banking eingeschränkt. LINK",
+  "language": "de",
+  "p": 0.91503341
+ },
+ {
+  "text": "Achtung: Ihr Kundenkonto weist einen offenen Betrag von 89,90 EUR auf. Zur Vermeidung einer Sperrung begleichen Sie den Betrag per Paysafecard. Senden Sie den 16-stelligen PIN an 0157 0000000.",
+  "normalized": "Achtung: Ihr Kundenkonto weist einen offenen Betrag von 89,90 EUR auf. Zur Vermeidung einer Sperrung begleichen Sie den Betrag per Paysafecard. Senden Sie den 16-stelligen PIN an NUMMER .",
+  "language": "de",
+  "p": 0.95903644
+ },
+ {
+  "text": "Hey, hier Jessica von HR. Wir haben gerade Plätze frei für Teilzeitkräfte. Arbeit übers Handy, 1 bis 2 Stunden, Gehalt am selben Tag. Bist du über 22? Dann antworte kurz 👍",
+  "normalized": "Hey, hier Jessica von HR. Wir haben gerade Plätze frei für Teilzeitkräfte. Arbeit übers Handy, 1 bis 2 Stunden, Gehalt am selben Tag. Bist du über 22? Dann antworte kurz 👍",
+  "language": "de",
+  "p": 0.96980557
+ },
+ {
+  "text": "Hallo, hier ist Ihr DPD Fahrer. Ich stehe vor Ihrer Tür, aber niemand macht auf. Können Sie mir kurz den Code aus der SMS schicken, die gleich kommt? Dann lege ich das Paket am Abstellort ab.",
+  "normalized": "Hallo, hier ist Ihr DPD Fahrer. Ich stehe vor Ihrer Tür, aber niemand macht auf. Können Sie mir kurz den Code aus der SMS schicken, die gleich kommt? Dann lege ich das Paket am Abstellort ab.",
+  "language": "de",
+  "p": 0.93603673
+ },
+ {
+  "text": "Glückwunsch, Sie sind unser 1.000.000. Besucher! Drehen Sie jetzt das Glücksrad und gewinnen Sie bis zu 2.500 € https://gluecksrad-gewinn.example",
+  "normalized": "Glückwunsch, Sie sind unser NUMMER . Besucher! Drehen Sie jetzt das Glücksrad und gewinnen Sie bis zu 2.500 EUR LINK",
+  "language": "de",
+  "p": 0.96196445
+ },
+ {
+  "text": "Hallo, hier ist Ihre Volksbank Beraterin Frau Meier. Wir haben eine verdächtige Überweisung von Ihrem Konto über 3.450 € gestoppt. Bitte geben Sie zur Rückbuchung die angezeigte TAN unter folgendem Link ein: https://vr-rueckbuchung.example",
+  "normalized": "Hallo, hier ist Ihre Volksbank Beraterin Frau Meier. Wir haben eine verdächtige Überweisung von Ihrem Konto über 3.450 EUR gestoppt. Bitte geben Sie zur Rückbuchung die angezeigte TAN unter folgendem Link ein: LINK",
+  "language": "de",
+  "p": 0.99672531
+ },
+ {
+  "text": "Hallo, ich bin Ihr zuständiger IT-Mitarbeiter von der Firma. Wir stellen heute alle Diensthandys auf das neue Sicherheitssystem um. Bitte klicken Sie auf https://mdm-umstellung.example/start und melden Sie sich mit Ihrem Firmenpasswort an. Dauert 2 Minuten. Danke!\nGruß aus der IT",
+  "normalized": "Hallo, ich bin Ihr zuständiger IT-Mitarbeiter von der Firma. Wir stellen heute alle Diensthandys auf das neue Sicherheitssystem um. Bitte klicken Sie auf LINK und melden Sie sich mit Ihrem Firmenpasswort an. Dauert 2 Minuten. Danke! Gruss aus der IT",
+  "language": "de",
+  "p": 0.98814458
+ },
+ {
+  "text": "Hey du! Mein Sohn hat beim Schülerfotowettbewerb mitgemacht, kannst du bitte schnell für ihn voten? Man muss sich nur mit der Handynummer anmelden. https://foto-voting.example/finn ❤️",
+  "normalized": "Hey du! Mein Sohn hat beim Schülerfotowettbewerb mitgemacht, kannst du bitte schnell für ihn voten? Man muss sich nur mit der Handynummer anmelden. LINK ❤️",
+  "language": "de",
+  "p": 0.9085248
+ },
+ {
+  "text": "Hallo Liebling, ich bin noch auf der Ölplattform. Mein Vertrag endet in 3 Wochen und dann komme ich endlich zu dir. Leider muss ich vorher die Zollgebühr für meine Sachen bezahlen, 2.400 €. Ich schäme mich zu fragen... kannst du mir helfen?",
+  "normalized": "Hallo Liebling, ich bin noch auf der Ölplattform. Mein Vertrag endet in 3 Wochen und dann komme ich endlich zu dir. Leider muss ich vorher die Zollgebühr für meine Sachen bezahlen, 2.400 EUR . Ich schäme mich zu fragen... kannst du mir helfen?",
+  "language": "de",
+  "p": 0.95896617
+ },
+ {
+  "text": "Papa? Bist du schon wach? Neue Nummer von mir, die andere ist weg. Melde dich bitte, ist wichtig",
+  "normalized": "Papa? Bist du schon wach? Neue Nummer von mir, die andere ist weg. Melde dich bitte, ist wichtig",
+  "language": "de",
+  "p": 0.87559741
+ },
+ {
+  "text": "Oh Entschuldigung, falsche Nummer 🙈 Aber Sie scheinen nett zu sein. Ich bin Anna, ich wohne in München und arbeite im Bereich Finanzen. Darf ich fragen woher Sie kommen?",
+  "normalized": "Oh Entschuldigung, falsche Nummer 🙈 Aber Sie scheinen nett zu sein. Ich bin Anna, ich wohne in München und arbeite im Bereich Finanzen. Darf ich fragen woher Sie kommen?",
+  "language": "de",
+  "p": 0.83040454
+ },
+ {
+  "text": "Hallo, wir sind eine Werbeagentur und suchen Fahrer, die Werbung auf ihr Auto kleben lassen. 400 € im Monat. Wir schicken Ihnen vorab einen Scheck über 1.800 €, davon zahlen Sie den Folierer. Den Rest dürfen Sie behalten.",
+  "normalized": "Hallo, wir sind eine Werbeagentur und suchen Fahrer, die Werbung auf ihr Auto kleben lassen. 400 EUR im Monat. Wir schicken Ihnen vorab einen Scheck über 1.800 EUR , davon zahlen Sie den Folierer. Den Rest dürfen Sie behalten.",
+  "language": "de",
+  "p": 0.99456539
+ },
+ {
+  "text": "Hey, du bist einer von 10 Gewinnern beim Adventskalender-Gewinnspiel 🎄 Dein Preis: 300 € Amazon Guthaben. Gib nur noch deine Kreditkarte zur Altersprüfung an: https://advent-gewinn.example",
+  "normalized": "Hey, du bist einer von 10 Gewinnern beim Adventskalender-Gewinnspiel 🎄 Dein Preis: 300 EUR Amazon Guthaben. Gib nur noch deine Kreditkarte zur Altersprüfung an: LINK",
+  "language": "de",
+  "p": 0.96807202
+ },
+ {
+  "text": "Hallo lieber Kollege, bin auf einer Konferenz und mein Telefon ist leer, ich schreib von einem Ersatzgerät. Kannst du schnell 6 Amazon-Geschenkkarten a 50 Euro kaufen? Ist für die Verlosung heute Nachmittag. Geld kommt mit der nächsten Abrechnung. LG Stefan",
+  "normalized": "Hallo lieber Kollege, bin auf einer Konferenz und mein Telefon ist leer, ich schreib von einem Ersatzgerät. Kannst du schnell 6 Amazon-Geschenkkarten a 50 EUR kaufen? Ist für die Verlosung heute Nachmittag. Geld kommt mit der nächsten Abrechnung. LG Stefan",
+  "language": "de",
+  "p": 0.92375926
+ },
+ {
+  "text": "Sie haben ein Paket gewonnen! 📦 Nur noch 3 Fragen beantworten und Adresse eingeben: https://paket-gewinner.example/q",
+  "normalized": "Sie haben ein Paket gewonnen! 📦 Nur noch 3 Fragen beantworten und Adresse eingeben: LINK",
+  "language": "de",
+  "p": 0.99294487
+ },
+ {
+  "text": "Oma? Hier ist Ben. Ich hab mein Handy beim Fußball verloren und ein neues gekauft. Es tut mir so leid dass ich frage aber ich brauch 540 Euro für eine Strafe von der Bahn, sonst gibt es eine Anzeige.\nKannst du das an diese Kontonummer überweisen? DE00 0000 0000 0000 0000 00, Empfänger Inkasso Service\nIch besuch dich am Sonntag ❤️",
+  "normalized": "Oma? Hier ist Ben. Ich hab mein Handy beim Fussball verloren und ein neues gekauft. Es tut mir so leid dass ich frage aber ich brauch 540 EUR für eine Strafe von der Bahn, sonst gibt es eine Anzeige. Kannst du das an diese Kontonummer überweisen? DE00 NUMMER , Empfänger Inkasso Service Ich besuch dich am Sonntag ❤️",
+  "language": "de",
+  "p": 0.93742207
+ },
+ {
+  "text": "Liebste, die Bank hat mein Erbe freigegeben, aber ich muss erst 1.700 € Bearbeitungsgebühr bezahlen, bevor ich darauf zugreifen kann. Danach bekommst du das Zehnfache zurück, versprochen 🙏 Kannst du mir die Gutscheincodes heute noch schicken?",
+  "normalized": "Liebste, die Bank hat mein Erbe freigegeben, aber ich muss erst 1.700 EUR Bearbeitungsgebühr bezahlen, bevor ich darauf zugreifen kann. Danach bekommst du das Zehnfache zurück, versprochen 🙏 Kannst du mir die Gutscheincodes heute noch schicken?",
+  "language": "de",
+  "p": 0.99446189
+ },
+ {
+  "text": "Hiii Süße, ich bins Melanie, hab ne neue Nummer 🥰 Du ich hab gerade bei einem Shop was bestellt und die nehmen nur Apple Gutscheine. Kannst du mir eine über 75 Euro holen? Hab grad kein Auto. Schick mir einfach ein Bild vom Code",
+  "normalized": "Hiii Süsse, ich bins Melanie, hab ne neue Nummer 🥰 Du ich hab gerade bei einem Shop was bestellt und die nehmen nur Apple Gutscheine. Kannst du mir eine über 75 EUR holen? Hab grad kein Auto. Schick mir einfach ein Bild vom Code",
+  "language": "de",
+  "p": 0.96263501
+ },
+ {
+  "text": "Hallo Papa. Ich habe ein dringendes Problem. Ich hatte einen kleinen Unfall mit dem Auto vom Kumpel, keinem ist was passiert. Er will aber 1.850 Euro sofort, sonst geht er zur Versicherung und dann wirds teurer. Kannst du das heute überweisen? Schreib nur hierhin, die alte Nummer geht nicht mehr",
+  "normalized": "Hallo Papa. Ich habe ein dringendes Problem. Ich hatte einen kleinen Unfall mit dem Auto vom Kumpel, keinem ist was passiert. Er will aber 1.850 EUR sofort, sonst geht er zur Versicherung und dann wirds teurer. Kannst du das heute überweisen? Schreib nur hierhin, die alte Nummer geht nicht mehr",
+  "language": "de",
+  "p": 0.96400814
+ },
+ {
+  "text": "Ihre Auszahlung über 8.950 USDT ist bereit. Leider wurde Ihr Konto vom Anti-Geldwäsche-System markiert. Um es zu entsperren, müssen Sie 15 % des Betrags als Sicherheit hinterlegen. Danach wird alles sofort ausgezahlt.",
+  "normalized": "Ihre Auszahlung über 8.950 USDT ist bereit. Leider wurde Ihr Konto vom Anti-Geldwäsche-System markiert. Um es zu entsperren, müssen Sie 15 % des Betrags als Sicherheit hinterlegen. Danach wird alles sofort ausgezahlt.",
+  "language": "de",
+  "p": 0.97214229
+ },
+ {
+  "text": "Mama bitte antworte schnell. Mein Handy ist runtergefallen und ich hab jetzt diese Nummer. Ich muss bis 15 Uhr was bezahlen und komm nicht ans Konto. Geht es ob du das machst? Es sind 465,90 €",
+  "normalized": "Mama bitte antworte schnell. Mein Handy ist runtergefallen und ich hab jetzt diese Nummer. Ich muss bis 15 Uhr was bezahlen und komm nicht ans Konto. Geht es ob du das machst? Es sind 465,90 EUR",
+  "language": "de",
+  "p": 0.96476314
+ },
+ {
+  "text": "Hallo, ist der Artikel noch zu haben? Ich nehme ihn zum vollen Preis. Ich kann leider nicht vorbeikommen, aber ich bezahle über Sicher bezahlen und schicke einen Kurier. Ist das okay?",
+  "normalized": "Hallo, ist der Artikel noch zu haben? Ich nehme ihn zum vollen Preis. Ich kann leider nicht vorbeikommen, aber ich bezahle über Sicher bezahlen und schicke einen Kurier. Ist das okay?",
+  "language": "de",
+  "p": 0.90979237
+ },
+ {
+  "text": "Opa hier ist deine Enkelin Sophie. Ich hab eine neue Nummer. Ich bin in einer blöden Lage und schäme mich dich zu fragen. Kannst du mir 2.300 Euro leihen? Es geht um den Mietrückstand, sonst fliege ich raus. Bitte erzähl es Mama nicht",
+  "normalized": "Opa hier ist deine Enkelin Sophie. Ich hab eine neue Nummer. Ich bin in einer blöden Lage und schäme mich dich zu fragen. Kannst du mir 2.300 EUR leihen? Es geht um den Mietrückstand, sonst fliege ich raus. Bitte erzähl es Mama nicht",
+  "language": "de",
+  "p": 0.96650141
+ },
+ {
+  "text": "Hey Tante Birgit, hier ist Max, hab ne neue Nummer. Ist mir echt unangenehm aber kannst du mir kurz aushelfen? Brauch 320 Euro bis morgen, Papa darf davon nichts wissen bitte 🙏",
+  "normalized": "Hey Tante Birgit, hier ist Max, hab ne neue Nummer. Ist mir echt unangenehm aber kannst du mir kurz aushelfen? Brauch 320 EUR bis morgen, Papa darf davon nichts wissen bitte 🙏",
+  "language": "de",
+  "p": 0.9890165
+ },
+ {
+  "text": "Ihnen wurde eine Rückerstattung aus einer Gewinnspiel-Abofalle zugesprochen: 1.240 €. Wir zahlen sofort aus, sobald Sie unsere Servicegebühr von 89 € bezahlt haben. Antworten Sie mit JA.",
+  "normalized": "Ihnen wurde eine Rückerstattung aus einer Gewinnspiel-Abofalle zugesprochen: 1.240 EUR . Wir zahlen sofort aus, sobald Sie unsere Servicegebühr von 89 EUR bezahlt haben. Antworten Sie mit JA.",
+  "language": "de",
+  "p": 0.99906615
+ },
+ {
+  "text": "Sicherheitsteam Ihrer Sparkasse: Jemand versucht gerade, sich mit Ihren Zugangsdaten anzumelden. Waren das Sie? Wenn nein, rufen Sie umgehend unsere Notfall-Hotline an: 069 0000000",
+  "normalized": "Sicherheitsteam Ihrer Sparkasse: Jemand versucht gerade, sich mit Ihren Zugangsdaten anzumelden. Waren das Sie? Wenn nein, rufen Sie umgehend unsere Notfall-Hotline an: NUMMER",
+  "language": "de",
+  "p": 0.88321218
+ },
+ {
+  "text": "Hallo, Polizeiobermeister Schulz hier. In Ihrer Straße wurde eingebrochen und wir haben eine Liste gefunden, auf der auch Ihr Name steht. Haben Sie Bargeld oder Schmuck im Haus? Ein Kollege kann das zur Sicherheit abholen. Bitte melden Sie sich hier.",
+  "normalized": "Hallo, Polizeiobermeister Schulz hier. In Ihrer Strasse wurde eingebrochen und wir haben eine Liste gefunden, auf der auch Ihr Name steht. Haben Sie Bargeld oder Schmuck im Haus? Ein Kollege kann das zur Sicherheit abholen. Bitte melden Sie sich hier.",
+  "language": "de",
+  "p": 0.94527546
+ },
+ {
+  "text": "Ich weiß, wir haben uns noch nicht persönlich getroffen, aber ich fühle eine tiefe Verbindung zu dir. Ich bin Witwer, Ingenieur und arbeite gerade an einem Projekt in Ghana. Wenn das Projekt fertig ist, möchte ich nach Deutschland ziehen. Zu dir.",
+  "normalized": "Ich weiss, wir haben uns noch nicht persönlich getroffen, aber ich fühle eine tiefe Verbindung zu dir. Ich bin Witwer, Ingenieur und arbeite gerade an einem Projekt in Ghana. Wenn das Projekt fertig ist, möchte ich nach Deutschland ziehen. Zu dir.",
+  "language": "de",
+  "p": 0.84059069
+ },
+ {
+  "text": "Vodafone: Ungewöhnliche Nutzung Ihres Anschlusses festgestellt. Zur Vermeidung von Zusatzkosten (bis 349 €) bestätigen Sie bitte Ihre Kundendaten: https://vodafone-kundencheck.example",
+  "normalized": "Vodafone: Ungewöhnliche Nutzung Ihres Anschlusses festgestellt. Zur Vermeidung von Zusatzkosten (bis 349 EUR ) bestätigen Sie bitte Ihre Kundendaten: LINK",
+  "language": "de",
+  "p": 0.98245958
+ },
+ {
+  "text": "Wie viele Karten haben Sie bekommen? Bitte schicken Sie mir jetzt schon die ersten Codes, dann kann ich anfangen. Die restlichen danach. Es eilt sehr.",
+  "normalized": "Wie viele Karten haben Sie bekommen? Bitte schicken Sie mir jetzt schon die ersten Codes, dann kann ich anfangen. Die restlichen danach. Es eilt sehr.",
+  "language": "de",
+  "p": 0.90090795
+ },
+ {
+  "text": "Mama ich bins Jana. Mein Handy ist mir im Urlaub geklaut worden 😭 Ich schreib dir von einem Leihhandy. Kannst du mir 780 € überweisen? Die Kaution für die neue Unterkunft muss heute raus. IBAN schick ich gleich",
+  "normalized": "Mama ich bins Jana. Mein Handy ist mir im Urlaub geklaut worden 😭 Ich schreib dir von einem Leihhandy. Kannst du mir 780 EUR überweisen? Die Kaution für die neue Unterkunft muss heute raus. IBAN schick ich gleich",
+  "language": "de",
+  "p": 0.95165311
+ },
+ {
+  "text": "Hallo Schatz, ich bins Mama. Mein Handy spinnt, das ist ne neue Nummer. Kannst du mir bei Rewe 2 Paysafecards a 50 Euro holen? Ich brauch die für eine Bestellung. Schick mir einfach die Nummern. Gebe dir das Geld am Wochenende",
+  "normalized": "Hallo Schatz, ich bins Mama. Mein Handy spinnt, das ist ne neue Nummer. Kannst du mir bei Rewe 2 Paysafecards a 50 EUR holen? Ich brauch die für eine Bestellung. Schick mir einfach die Nummern. Gebe dir das Geld am Wochenende",
+  "language": "de",
+  "p": 0.96676552
+ },
+ {
+  "text": "Microsoft Sicherheitswarnung: Auf Ihrem Gerät wurde ein Trojaner erkannt. Ihre Bankdaten sind gefährdet. Rufen Sie sofort den Support an: +49 30 0000000",
+  "normalized": "Microsoft Sicherheitswarnung: Auf Ihrem Gerät wurde ein Trojaner erkannt. Ihre Bankdaten sind gefährdet. Rufen Sie sofort den Support an: + NUMMER",
+  "language": "de",
+  "p": 0.88464741
+ },
+ {
+  "text": "Liebe Kundin, lieber Kunde, Ihr Konto zeigt Unregelmäßigkeiten. Zu Ihrem Schutz wurde der Zugang gesperrt. Bitte entsperren Sie ihn mit Kartennummer und PIN: https://bank-sicherheit.example/entsperren\nIhre Volksbank Raiffeisenbank",
+  "normalized": "Liebe Kundin, lieber Kunde, Ihr Konto zeigt Unregelmässigkeiten. Zu Ihrem Schutz wurde der Zugang gesperrt. Bitte entsperren Sie ihn mit Kartennummer und PIN: LINK Ihre Volksbank Raiffeisenbank",
+  "language": "de",
+  "p": 0.99024281
+ },
+ {
+  "text": "Lieber Nutzer, Ihr WhatsApp Abo läuft heute ab. Um Ihre Chats und Fotos nicht zu verlieren, verlängern Sie jetzt für 0,99 €: https://wa-abo.example/verlaengern",
+  "normalized": "Lieber Nutzer, Ihr WhatsApp Abo läuft heute ab. Um Ihre Chats und Fotos nicht zu verlieren, verlängern Sie jetzt für 0,99 EUR : LINK",
+  "language": "de",
+  "p": 0.99657748
+ },
+ {
+  "text": "Wir haben Ihre Rücksendung erhalten. Die Erstattung über 39,99 € erfolgt in den nächsten 5 bis 7 Werktagen auf Ihr ursprüngliches Zahlungsmittel.",
+  "normalized": "Wir haben Ihre Rücksendung erhalten. Die Erstattung über 39,99 EUR erfolgt in den nächsten 5 bis 7 Werktagen auf Ihr ursprüngliches Zahlungsmittel.",
+  "language": "de",
+  "p": 0.42839637
+ },
+ {
+  "text": "Ihr Fahrzeug ist zur Inspektion bereit und kann ab 16 Uhr abgeholt werden. Autohaus Meier",
+  "normalized": "Ihr Fahrzeug ist zur Inspektion bereit und kann ab 16 Uhr abgeholt werden. Autohaus Meier",
+  "language": "de",
+  "p": 0.01280847
+ },
+ {
+  "text": "Dringend: Das Finanzamt hat einen Haftbefehl gegen Sie erlassen. Rufen Sie sofort zurück, um eine Verhaftung zu vermeiden.",
+  "normalized": "Dringend: Das Finanzamt hat einen Haftbefehl gegen Sie erlassen. Rufen Sie sofort zurück, um eine Verhaftung zu vermeiden.",
+  "language": "de",
+  "p": 0.65611215
+ },
+ {
+  "text": "Hallo Papa, mein Handy ist kaputt, das hier ist meine neue Nummer. Kannst du mir kurz 1.450 Euro überweisen? Ich gebe es dir morgen zurück. Bitte nicht anrufen, das Mikro geht nicht.",
+  "normalized": "Hallo Papa, mein Handy ist kaputt, das hier ist meine neue Nummer. Kannst du mir kurz 1.450 EUR überweisen? Ich gebe es dir morgen zurück. Bitte nicht anrufen, das Mikro geht nicht.",
+  "language": "de",
+  "p": 0.99570715
+ },
+ {
+  "text": "ELSTER: Sie haben Anspruch auf eine Steuerrückerstattung von 482,60 €. Bitte geben Sie Ihre Kontodaten innerhalb von 48 Stunden ein: https://elster-erstattung.online",
+  "normalized": "ELSTER: Sie haben Anspruch auf eine Steuerrückerstattung von 482,60 EUR . Bitte geben Sie Ihre Kontodaten innerhalb von 48 Stunden ein: LINK",
+  "language": "de",
+  "p": 0.98989691
+ },
+ {
+  "text": "Amazon: Ihre Bestellung über 899,00 € wurde aufgegeben. Falls Sie diese nicht getätigt haben, rufen Sie sofort unseren Kundendienst an: 0800 555 0199",
+  "normalized": "Amazon: Ihre Bestellung über 899,00 EUR wurde aufgegeben. Falls Sie diese nicht getätigt haben, rufen Sie sofort unseren Kundendienst an: NUMMER",
+  "language": "de",
+  "p": 0.96578103
+ },
+ {
+  "text": "Training fällt heute wegen des Wetters aus. Nächste Woche wieder wie gewohnt.",
+  "normalized": "Training fällt heute wegen des Wetters aus. Nächste Woche wieder wie gewohnt.",
+  "language": "fr",
+  "p": 0.01535552
+ },
+ {
+  "text": "Ihre Bahnfahrt am 12.11. von Köln nach Berlin: Abfahrt 08:14 Uhr, Gleis 4. Gute Reise!",
+  "normalized": "Ihre Bahnfahrt am 12.11. von Köln nach Berlin: Abfahrt 08:14 Uhr, Gleis 4. Gute Reise!",
+  "language": "de",
+  "p": 0.02616768
+ },
+ {
+  "text": "Ihr Bestätigungscode für Ihr Google-Konto lautet 482915. Geben Sie diesen Code nicht weiter.",
+  "normalized": "Ihr Bestätigungscode für Ihr Google-Konto lautet 482915. Geben Sie diesen Code nicht weiter.",
+  "language": "short",
+  "p": 0.18107173
+ },
+ {
+  "text": "Hi! Hier die Fotos vom Wochenende, schau mal in unsere gemeinsame Galerie.",
+  "normalized": "Hi! Hier die Fotos vom Wochenende, schau mal in unsere gemeinsame Galerie.",
+  "language": "de",
+  "p": 0.05336638
+ },
+ {
+  "text": "Ihr Termin bei Dr. Schneider ist am Donnerstag, 14.11., um 9:30 Uhr. Bitte bringen Sie Ihre Versichertenkarte mit.",
+  "normalized": "Ihr Termin bei Dr. Schneider ist am Donnerstag, 14.11., um 9:30 Uhr. Bitte bringen Sie Ihre Versichertenkarte mit.",
+  "language": "de",
+  "p": 0.08784173
+ },
+ {
+  "text": "Hermes: Ihr Paket liegt zur Abholung bereit. Zahlen Sie die Lagergebühr von 1,50 € innerhalb von 24 Stunden: https://hermes-paketdienst.cc",
+  "normalized": "Hermes: Ihr Paket liegt zur Abholung bereit. Zahlen Sie die Lagergebühr von 1,50 EUR innerhalb von 24 Stunden: LINK",
+  "language": "de",
+  "p": 0.99734246
+ },
+ {
+  "text": "Ihr Microsoft 365 Passwort läuft heute ab. Behalten Sie Ihr aktuelles Passwort hier: https://office365-passwort.firebaseapp.com",
+  "normalized": "Ihr Microsoft 365 Passwort läuft heute ab. Behalten Sie Ihr aktuelles Passwort hier: LINK",
+  "language": "de",
+  "p": 0.2430777
+ },
+ {
+  "text": "Sie haben eine neue Sprachnachricht. Hören Sie sie hier an: https://bit.ly/3xVoice9",
+  "normalized": "Sie haben eine neue Sprachnachricht. Hören Sie sie hier an: LINK",
+  "language": "short",
+  "p": 0.80591319
+ },
+ {
+  "text": "Ihre Krankenkasse: Sie haben Anspruch auf eine Rückerstattung von 145,00 €. Füllen Sie das Formular aus und geben Sie Ihre IBAN ein: https://kk-erstattung.site",
+  "normalized": "Ihre Krankenkasse: Sie haben Anspruch auf eine Rückerstattung von 145,00 EUR . Füllen Sie das Formular aus und geben Sie Ihre IBAN ein: LINK",
+  "language": "de",
+  "p": 0.95353785
+ },
+ {
+  "text": "Ihr WhatsApp-Konto wird in 24 Stunden gelöscht. Um es zu behalten, senden Sie den Code, den Sie gleich per SMS erhalten, an diese Nummer.",
+  "normalized": "Ihr WhatsApp-Konto wird in 24 Stunden gelöscht. Um es zu behalten, senden Sie den Code, den Sie gleich per SMS erhalten, an diese Nummer.",
+  "language": "de",
+  "p": 0.99886934
+ },
+ {
+  "text": "Hallo Mama, das ist meine neue Nummer. Mein Handy ist ins Wasser gefallen. Kannst du mir bitte schnell schreiben? Ich muss heute noch eine Rechnung bezahlen.",
+  "normalized": "Hallo Mama, das ist meine neue Nummer. Mein Handy ist ins Wasser gefallen. Kannst du mir bitte schnell schreiben? Ich muss heute noch eine Rechnung bezahlen.",
+  "language": "de",
+  "p": 0.97891865
+ },
+ {
+  "text": "PayPal: Ihr Konto wurde eingeschränkt. Melden Sie sich an und bestätigen Sie Ihre Daten, um die Einschränkung aufzuheben. https://paypal.com-sicherheit-check.net",
+  "normalized": "PayPal: Ihr Konto wurde eingeschränkt. Melden Sie sich an und bestätigen Sie Ihre Daten, um die Einschränkung aufzuheben. LINK",
+  "language": "de",
+  "p": 0.99372442
+ },
+ {
+  "text": "Die Bibliothek erinnert: Ihr ausgeliehenes Buch ist am 20.11. zurückzugeben. Eine Verlängerung ist im Nutzerkonto möglich.",
+  "normalized": "Die Bibliothek erinnert: Ihr ausgeliehenes Buch ist am 20.11. zurückzugeben. Eine Verlängerung ist im Nutzerkonto möglich.",
+  "language": "de",
+  "p": 0.0092054
+ },
+ {
+  "text": "Volksbank: Letzte Mahnung! Ihre Karte wird morgen deaktiviert. Bestätigen Sie jetzt Ihre Kartendaten unter https://vr-karten-sicherheit.de",
+  "normalized": "Volksbank: Letzte Mahnung! Ihre Karte wird morgen deaktiviert. Bestätigen Sie jetzt Ihre Kartendaten unter LINK",
+  "language": "de",
+  "p": 0.98607058
+ },
+ {
+  "text": "Hey, hast du morgen Zeit für einen Kaffee? Ich wäre so gegen 10 in der Stadt.",
+  "normalized": "Hey, hast du morgen Zeit für einen Kaffee? Ich wäre so gegen 10 in der Stadt.",
+  "language": "de",
+  "p": 0.02947992
+ },
+ {
+  "text": "Lieber Nutzer, Ihr Postfach ist voll. Melden Sie sich an, um 5 GB zusätzlichen Speicher zu erhalten: https://webmail-speicher-upgrade.web.app/login",
+  "normalized": "Lieber Nutzer, Ihr Postfach ist voll. Melden Sie sich an, um 5 GB zusätzlichen Speicher zu erhalten: LINK",
+  "language": "de",
+  "p": 0.24706221
+ },
+ {
+  "text": "Herzlichen Glückwunsch! Sie wurden als Gewinner eines iPhone 17 ausgewählt. Bestätigen Sie jetzt Ihre Lieferadresse und zahlen Sie nur 2 € Versand: https://gewinn-iphone.top",
+  "normalized": "Herzlichen Glückwunsch! Sie wurden als Gewinner eines iPhone 17 ausgewählt. Bestätigen Sie jetzt Ihre Lieferadresse und zahlen Sie nur 2 EUR Versand: LINK",
+  "language": "de",
+  "p": 0.99996877
+ },
+ {
+  "text": "Hallo Herr Weber, wie besprochen sende ich Ihnen das Angebot für die Gartenarbeiten. Bei Fragen rufen Sie mich gern an. Mit freundlichen Grüßen, Tobias Klein",
+  "normalized": "Hallo Herr Weber, wie besprochen sende ich Ihnen das Angebot für die Gartenarbeiten. Bei Fragen rufen Sie mich gern an. Mit freundlichen Grüssen, Tobias Klein",
+  "language": "de",
+  "p": 0.39974742
+ },
+ {
+  "text": "Kurze Info: Die Heizung im Haus wird am Montag zwischen 8 und 12 Uhr gewartet. Ihre Hausverwaltung",
+  "normalized": "Kurze Info: Die Heizung im Haus wird am Montag zwischen 8 und 12 Uhr gewartet. Ihre Hausverwaltung",
+  "language": "de",
+  "p": 0.00605012
+ },
+ {
+  "text": "DHL: Ihr Paket konnte nicht zugestellt werden. Bitte bestätigen Sie Ihre Adresse und zahlen Sie die Zollgebühr von 1,99 EUR: https://dhl-zustellung-de.info/track",
+  "normalized": "DHL: Ihr Paket konnte nicht zugestellt werden. Bitte bestätigen Sie Ihre Adresse und zahlen Sie die Zollgebühr von 1,99 EUR : LINK",
+  "language": "de",
+  "p": 0.99932023
+ },
+ {
+  "text": "Der Newsletter im November: Neue Kurse in der Volkshochschule, Anmeldung ab sofort über unsere Webseite.",
+  "normalized": "Der Newsletter im November: Neue Kurse in der Volkshochschule, Anmeldung ab sofort über unsere Webseite.",
+  "language": "de",
+  "p": 0.00432248
+ },
+ {
+  "text": "Ihre Netflix-Mitgliedschaft wurde pausiert, da die Zahlung fehlgeschlagen ist. Aktualisieren Sie Ihre Zahlungsdaten: https://netflix-konto-zahlung.com",
+  "normalized": "Ihre Netflix-Mitgliedschaft wurde pausiert, da die Zahlung fehlgeschlagen ist. Aktualisieren Sie Ihre Zahlungsdaten: LINK",
+  "language": "de",
+  "p": 0.97885794
+ },
+ {
+  "text": "Ihre Rezeptbestellung liegt ab morgen 10 Uhr zur Abholung in der Apotheke bereit.",
+  "normalized": "Ihre Rezeptbestellung liegt ab morgen 10 Uhr zur Abholung in der Apotheke bereit.",
+  "language": "de",
+  "p": 0.01078669
+ },
+ {
+  "text": "Ihr Apple-ID-Konto wurde gesperrt. Entsperren Sie es hier: https://apple-id-entsperren.com/verify",
+  "normalized": "Ihr Apple-ID-Konto wurde gesperrt. Entsperren Sie es hier: LINK",
+  "language": "short",
+  "p": 0.96827011
+ },
+ {
+  "text": "Microsoft Warnung: Ihr Computer ist infiziert. Rufen Sie umgehend den technischen Support unter +49 30 1234 5678 an, um Datenverlust zu verhindern.",
+  "normalized": "Microsoft Warnung: Ihr Computer ist infiziert. Rufen Sie umgehend den technischen Support unter + NUMMER an, um Datenverlust zu verhindern.",
+  "language": "de",
+  "p": 0.20112984
+ },
+ {
+  "text": "Erinnerung: Die Elternversammlung findet am Mittwoch um 19 Uhr in der Aula statt.",
+  "normalized": "Erinnerung: Die Elternversammlung findet am Mittwoch um 19 Uhr in der Aula statt.",
+  "language": "de",
+  "p": 0.00041594
+ },
+ {
+  "text": "Guten Tag, Sie erben 4,7 Millionen Euro von einem entfernten Verwandten. Bitte antworten Sie mit Ihren vollständigen Kontaktdaten und einer Kopie Ihres Ausweises.",
+  "normalized": "Guten Tag, Sie erben 4,7 Millionen EUR von einem entfernten Verwandten. Bitte antworten Sie mit Ihren vollständigen Kontaktdaten und einer Kopie Ihres Ausweises.",
+  "language": "de",
+  "p": 0.97621354
+ },
+ {
+  "text": "Ihre Stromrechnung für Oktober steht in Ihrem Kundenportal zur Verfügung. Der Betrag von 64,20 € wird wie gewohnt am 15. abgebucht.",
+  "normalized": "Ihre Stromrechnung für Oktober steht in Ihrem Kundenportal zur Verfügung. Der Betrag von 64,20 EUR wird wie gewohnt am 15. abgebucht.",
+  "language": "de",
+  "p": 0.22527467
+ },
+ {
+  "text": "Glückwunsch zum Geburtstag! Ich hoffe, du hast einen schönen Tag. Lass uns bald feiern.",
+  "normalized": "Glückwunsch zum Geburtstag! Ich hoffe, du hast einen schönen Tag. Lass uns bald feiern.",
+  "language": "de",
+  "p": 0.00418819
+ },
+ {
+  "text": "Sehr geehrter Kunde, wir haben ungewöhnliche Aktivitäten auf Ihrem Konto festgestellt. Ihr Konto wurde vorübergehend eingeschränkt. Bitte verifizieren Sie Ihre Identität innerhalb von 24 Stunden: https://secure-kontoverifizierung.net/login",
+  "normalized": "Sehr geehrter Kunde, wir haben ungewöhnliche Aktivitäten auf Ihrem Konto festgestellt. Ihr Konto wurde vorübergehend eingeschränkt. Bitte verifizieren Sie Ihre Identität innerhalb von 24 Stunden: LINK",
+  "language": "de",
+  "p": 0.99962965
+ },
+ {
+  "text": "Vielen Dank für Ihre Bestellung bei uns. Ihre Bestellung wird in den nächsten zwei Werktagen versendet. Ihr Team vom Buchladen am Markt",
+  "normalized": "Vielen Dank für Ihre Bestellung bei uns. Ihre Bestellung wird in den nächsten zwei Werktagen versendet. Ihr Team vom Buchladen am Markt",
+  "language": "de",
+  "p": 0.00174597
+ },
+ {
+  "text": "Lieber Herr Yilmaz, vielen Dank für Ihre Bewerbung. Wir melden uns innerhalb der nächsten zwei Wochen bei Ihnen. Freundliche Grüße, Personalabteilung",
+  "normalized": "Lieber Herr Yilmaz, vielen Dank für Ihre Bewerbung. Wir melden uns innerhalb der nächsten zwei Wochen bei Ihnen. Freundliche Grüsse, Personalabteilung",
+  "language": "de",
+  "p": 0.02661188
+ },
+ {
+  "text": "Danke für deine Hilfe beim Umzug am Samstag, ohne dich hätten wir das nicht geschafft!",
+  "normalized": "Danke für deine Hilfe beim Umzug am Samstag, ohne dich hätten wir das nicht geschafft!",
+  "language": "de",
+  "p": 0.03862918
+ },
+ {
+  "text": "Ihre Kündigung des Fitnessstudio-Vertrags zum 31.12. haben wir erhalten und bestätigen diese hiermit.",
+  "normalized": "Ihre Kündigung des Fitnessstudio-Vertrags zum 31.12. haben wir erhalten und bestätigen diese hiermit.",
+  "language": "short",
+  "p": 0.46966859
+ },
+ {
+  "text": "Sparkasse: Ihr pushTAN-Verfahren läuft heute ab. Bitte aktualisieren Sie es umgehend, sonst wird Ihr Online-Banking gesperrt: https://sparkasse-pushtan-update.com",
+  "normalized": "Sparkasse: Ihr pushTAN-Verfahren läuft heute ab. Bitte aktualisieren Sie es umgehend, sonst wird Ihr Online-Banking gesperrt: LINK",
+  "language": "de",
+  "p": 0.99785316
+ },
+ {
+  "text": "Dein DHL Paket kommt heute zwischen 13:00 und 15:00 Uhr. Sendungsverfolgung in der DHL App.",
+  "normalized": "Dein DHL Paket kommt heute zwischen 13:00 und 15:00 Uhr. Sendungsverfolgung in der DHL App.",
+  "language": "de",
+  "p": 0.00986564
+ },
+ {
+  "text": "Ihre Sendung wartet auf Zustellung. Offene Gebühr: 2,49 €. Jetzt bezahlen unter hxxps://paket-gebuehr[.]top/de",
+  "normalized": "Ihre Sendung wartet auf Zustellung. Offene Gebühr: 2,49 EUR . Jetzt bezahlen unter hxxps://paket-gebuehr[.]top/de",
+  "language": "short",
+  "p": 0.97166683
+ },
+ {
+  "text": "Kannst du auf dem Heimweg noch Milch und Brot mitbringen? Danke!",
+  "normalized": "Kannst du auf dem Heimweg noch Milch und Brot mitbringen? Danke!",
+  "language": "short",
+  "p": 0.00867023
+ },
+ {
+  "text": "Hi, ich bin Krypto-Trader und habe in 3 Wochen 40.000 € verdient. Schick mir 500 € in Bitcoin an die Wallet bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh und ich verdopple es dir.",
+  "normalized": "Hi, ich bin Krypto-Trader und habe in 3 Wochen 40.000 EUR verdient. Schick mir 500 EUR in Bitcoin an die Wallet bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh und ich verdopple es dir.",
+  "language": "de",
+  "p": 0.98663661
+ },
+ {
+  "text": "Telekom: Ihre Rechnung konnte nicht abgebucht werden. Vermeiden Sie eine Sperrung Ihres Anschlusses und zahlen Sie hier: https://telekom-rechnung-online.xyz",
+  "normalized": "Telekom: Ihre Rechnung konnte nicht abgebucht werden. Vermeiden Sie eine Sperrung Ihres Anschlusses und zahlen Sie hier: LINK",
+  "language": "de",
+  "p": 0.85386454
+ },
+ {
+  "text": "Hallo Mama, ich komme heute etwas später nach Hause, der Zug hat Verspätung. Bis heute Abend!",
+  "normalized": "Hallo Mama, ich komme heute etwas später nach Hause, der Zug hat Verspätung. Bis heute Abend!",
+  "language": "de",
+  "p": 0.01803179
+ },
+ {
+  "text": "Das Paket mit deiner Bestellung wurde bei deinem Nachbarn in Hausnummer 12 abgegeben.",
+  "normalized": "Das Paket mit deiner Bestellung wurde bei deinem Nachbarn in Hausnummer 12 abgegeben.",
+  "language": "de",
+  "p": 0.13234183
+ },
+ {
+  "text": "Hallo zusammen, anbei das Protokoll vom heutigen Meeting. Bitte bis Freitag Rückmeldung geben, falls etwas fehlt. Viele Grüße, Jana",
+  "normalized": "Hallo zusammen, anbei das Protokoll vom heutigen Meeting. Bitte bis Freitag Rückmeldung geben, falls etwas fehlt. Viele Grüsse, Jana",
+  "language": "de",
+  "p": 0.004221
+ },
+ {
+  "text": "Kaufen Sie bitte sofort fünf Google-Play-Karten zu je 100 € und schicken Sie mir die Codes. Ich bin gerade in einem Meeting. Gruß, Ihr Geschäftsführer",
+  "normalized": "Kaufen Sie bitte sofort fünf Google-Play-Karten zu je 100 EUR und schicken Sie mir die Codes. Ich bin gerade in einem Meeting. Gruss, Ihr Geschäftsführer",
+  "language": "de",
+  "p": 0.9661388
+ }
+]

@@ -24,7 +24,7 @@ import type { ScanState } from "./Scanner";
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const OPTIONAL_LAYERS: Layer[] = ["render", "redirect", "visual"];
-const MESSAGE_LAYERS: Layer[] = ["message", "sender", "links", "ai"];
+const MESSAGE_LAYERS: Layer[] = ["message", "wording", "sender", "links", "ai"];
 
 const VERDICT = {
   safe: { icon: ShieldCheck, text: "text-ok", border: "border-ok", bg: "bg-ok", tint: "bg-ok/[0.07]" },
