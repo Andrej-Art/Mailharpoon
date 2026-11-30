@@ -63,6 +63,7 @@ export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; pat
           <Link href={`/${locale}`} className="focus-ring group flex shrink-0 items-center gap-2 px-1.5 py-1">
             <Mark size={22} className="text-fg transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
             <span className="brand-gradient text-[15px] font-semibold drop-shadow-[0_0_10px_rgb(255_46_151/0.35)]">Mailharpoon</span>
+            <span className="border border-line-strong px-1 font-mono text-[10px] uppercase leading-4 tracking-wider text-muted">Beta</span>
           </Link>
           <span className="mx-1 hidden h-4 w-px bg-gradient-to-b from-harpoon to-violet xl:block" />
           <div className="hidden items-center xl:flex">

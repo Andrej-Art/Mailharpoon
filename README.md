@@ -1,4 +1,6 @@
-# <img src="public/logo-160.png" width="64" align="top" /> Mailharpoon 2.0 – Explainable Phishing URL Scanner
+# <img src="public/logo-160.png" width="64" align="top" /> Mailharpoon: Explainable Phishing URL Scanner (Beta)
+
+> **Beta.** Mailharpoon is not officially released yet. Its detection models are in a beta phase: they are retrained and tested continuously, and the measured figures below can change.
 
 Mailharpoon inspects a link live across **eight layers of checks**, plus an optional AI analyst and visual brand check, and fuses the evidence into one explainable 0–100 risk score. You see the verdict and the evidence behind it.
 
@@ -86,14 +88,6 @@ npm run dev                  # http://localhost:3000
 npm test                     # vitest suite (691 tests on 2026-11-29) incl. Python/TS parity of all three models, SSRF guards and the browser egress proxy
 npx tsx scripts/scan-cli.mts https://example.com   # full pipeline in the terminal
 ```
-
-## Deploy to Vercel
-
-1. Push the repo to GitHub and import it at [vercel.com/new](https://vercel.com/new). The framework is detected automatically and needs no `vercel.json`.
-2. Optionally add the environment variables from `.env.example` (Settings → Environment Variables).
-3. Recommended: add Vercel Firewall rate-limit rules for `/api/scan` and `/api/screenshot`. The built-in limiter only works per serverless instance and keys on `x-real-ip`, falling back to `x-forwarded-for`, which is only trustworthy behind Vercel's proxy.
-
-`/api/scan` runs on the Node.js runtime with `maxDuration = 60`, which fits the Hobby plan.
 
 ## The model (`ml/`)
 

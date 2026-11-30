@@ -13,7 +13,7 @@ export interface FeedItem {
   text: string;
 }
 
-const UA = "Mailharpoon/2.0 (+https://mailharpoon.vercel.app; news page)";
+const UA = "Mailharpoon/0.1-beta (+https://mailharpoon.vercel.app; news page)";
 const MAX_TEXT = 1500;
 
 const plain = (html: string) =>

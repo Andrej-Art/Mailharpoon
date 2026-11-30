@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { parse } from "tldts";
 import lexicon from "../src/lib/data/lexicon.json" with { type: "json" };
 
-const UA = "Mailharpoon/2.0 (https://github.com/Andrej-Art/Mailharpoon; brand knowledge base build)";
+const UA = "Mailharpoon/0.1-beta (https://github.com/Andrej-Art/Mailharpoon; brand knowledge base build)";
 
 // Classes queried worldwide (min. 3 sitelinks) and in DACH (all entries).
 const GLOBAL = {

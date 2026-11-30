@@ -31,7 +31,7 @@ async function openPhishFeed() {
 
 async function safeBrowsing(url: string, key: string) {
   const body = {
-    client: { clientId: "mailharpoon", clientVersion: "2.0.0" },
+    client: { clientId: "mailharpoon", clientVersion: "0.1.0-beta" },
     threatInfo: {
       threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
       platformTypes: ["ANY_PLATFORM"],

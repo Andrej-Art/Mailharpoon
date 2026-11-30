@@ -1,4 +1,4 @@
-# Mailharpoon 2.0 – Reverse Engineering & Modernisierungsplan
+# Mailharpoon: Reverse Engineering und Modernisierungsplan
 
 > **Stand 27.11.2026:** Dieses Dokument ist der ursprüngliche Plan und bleibt als Begründung erhalten. Umgesetzt wurde vieles anders. Was heute gilt, steht im README und unter `/methodology`. Die wichtigsten Abweichungen:
 >

@@ -163,7 +163,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     result: fuse(layers),
     layers,
     durationMs: Date.now() - started,
-    version: "2.0.0",
+    version: "0.1.0-beta",
   };
   emit({ type: "report", report });
   return report;

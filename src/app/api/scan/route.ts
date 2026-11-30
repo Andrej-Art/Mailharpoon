@@ -63,5 +63,5 @@ export async function POST(req: Request) {
 }
 
 export function GET() {
-  return Response.json({ service: "mailharpoon", version: "2.0.0", ai: aiEnabled() });
+  return Response.json({ service: "mailharpoon", version: "0.1.0-beta", ai: aiEnabled() });
 }

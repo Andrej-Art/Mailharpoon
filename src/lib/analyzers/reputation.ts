@@ -51,7 +51,7 @@ export interface ReputationData {
 
 const DAY = 86_400_000;
 
-const UA = { "user-agent": "Mailharpoon/2.0 (+https://github.com/Andrej-Art/Mailharpoon)", accept: "application/rdap+json" };
+const UA = { "user-agent": "Mailharpoon/0.1-beta (+https://github.com/Andrej-Art/Mailharpoon)", accept: "application/rdap+json" };
 let bootstrap: { at: number; servers: Map<string, string> } | null = null;
 
 /** IANA RDAP bootstrap (RFC 9224): TLD -> authoritative RDAP base URL. */
