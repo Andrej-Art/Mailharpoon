@@ -15,7 +15,7 @@
   "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0",
   "Tatoeba, https://tatoeba.org, CC BY 2.0 FR",
   "Common Voice Sentence Collector, Mozilla, CC0",
-  "Phishing-Radar der Verbraucherzentrale NRW, https://www.verbraucherzentrale.nrw/phishing-radar (texts used for training under the text and data mining exception, section 44b UrhG)"
+  "Phishing-Radar der Verbraucherzentrale NRW, https://www.verbraucherzentrale.nrw/phishing-radar (public posts, used under the text and data mining exception (section 44b UrhG); no cooperation with or endorsement by the Verbraucherzentrale)"
  ],
  "not_used_for_training": "CodE Alltag (CC BY-SA 4.0) is used only as private test data, never for training, so its share-alike terms do not reach this model.",
  "intended_use": "One extra, capped signal in Mailharpoon's message check: German messages only, it may only raise the score, and on its own it reaches 'suspicious' at most.",
