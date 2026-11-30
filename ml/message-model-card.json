@@ -3,12 +3,12 @@
  "created": "2026-11-30",
  "format": 1,
  "file": "message-model.json",
- "size_bytes": 1052318,
+ "size_bytes": 1057370,
  "features": {
   "word": 15000,
   "char": 25000
  },
- "export_check_max_abs_diff": 3.0784734402766745e-06,
+ "export_check_max_abs_diff": 3.5610863629575995e-06,
  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). The code of Mailharpoon stays MIT; this model file is licensed separately because some training data is non-commercial.",
  "attribution": [
   "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0",
@@ -28,7 +28,7 @@
  ],
  "training_rows_by_source": {
   "phishing_pot": 1798,
-  "phishing_radar": 601,
+  "phishing_radar": 602,
   "tickets": 3000,
   "synthetic": 240,
   "synthetic_scam": 240,
@@ -36,15 +36,15 @@
   "tatoeba": 3000,
   "commonvoice": 1500,
   "fds_business": 2965,
-  "smishing_sms": 475
+  "smishing_sms": 470
  },
  "excluded_from_training": [
   "codealltag"
  ],
- "regularisation_C": 10.0,
+ "regularisation_C": 3.0,
  "time_split_test": {
-  "rows": 1875,
-  "roc_auc": 0.9956,
+  "rows": 1880,
+  "roc_auc": 0.9972,
   "note": "classifier alone; Mailharpoon results are in the workflow report"
  },
  "evaluation_in_mailharpoon": {
@@ -55,13 +55,13 @@
    "today": {
     "at_least_suspicious": 0.45,
     "dangerous": 0.17,
-    "false_suspicious": 0.04,
+    "false_suspicious": 0.02,
     "false_dangerous": 0.0
    },
    "with_wording_layer": {
     "at_least_suspicious": 0.81,
     "dangerous": 0.45,
-    "false_suspicious": 0.04,
+    "false_suspicious": 0.02,
     "false_dangerous": 0.0
    }
   },
@@ -77,14 +77,14 @@
    }
   },
   "sms_time_split": {
-   "rows": "111 real German SMS phishing (reportsmishing, IMC 2025) reported from 2023-04-29 on, after the training period",
+   "rows": "116 real German SMS phishing (reportsmishing, IMC 2025) reported from 2023-04-29 on, after the training period",
    "today": {
-    "at_least_suspicious": 0.2,
-    "dangerous": 0.11
+    "at_least_suspicious": 0.21,
+    "dangerous": 0.09
    },
    "with_wording_layer": {
-    "at_least_suspicious": 0.63,
-    "dangerous": 0.2
+    "at_least_suspicious": 0.61,
+    "dangerous": 0.17
    },
    "note": "no free source of real harmless German SMS exists, so false alarms on harmless SMS are not measured"
   },
@@ -96,13 +96,61 @@
    },
    "with_wording_layer": {
     "at_35": 1.0,
-    "at_70": 0.96,
-    "false": 0.04
-   },
-   "note": "the one false alarm is the confirmation of a cancelled gym contract, rated 'suspicious'"
+    "at_70": 1.0,
+    "false": 0.0
+   }
   },
   "language_check": "with a minimum of 6 words, 82 % of real German SMS are judged German (39 % with 12 words); among more than 30,000 SMS in other languages only some Danish ones (5 %) and Polish ones (1 %) are taken for German",
   "previous_version": "The first version (2026-11-29), trained without real formal business mail, took the polite form 'Sie/Ihr' for a sign of fraud: on 1,887 real authority answers it raised false 'suspicious' verdicts from 6 % to 13 %; on 596 real German SMS it raised detection only from 20 % to 28 %. It was not published.",
-  "english_sets": "unchanged (the layer skips non-German text)"
+  "english_sets": "unchanged (the layer skips non-German text)",
+  "with_ai_layer": {
+   "setup": "same test data and settings, AI layer on (Claude Haiku), run in a container that could reach api.anthropic.com only",
+   "german_test_time_split": {
+    "today": {
+     "at_least_suspicious": 0.97,
+     "dangerous": 0.65,
+     "false_suspicious": 0.0,
+     "false_dangerous": 0.0
+    },
+    "with_wording_layer": {
+     "at_least_suspicious": 0.99,
+     "dangerous": 0.88,
+     "false_suspicious": 0.0,
+     "false_dangerous": 0.0
+    }
+   },
+   "authority_mail_time_split": {
+    "today": {
+     "false_suspicious": 0.03,
+     "false_dangerous": 0.01
+    },
+    "with_wording_layer": {
+     "false_suspicious": 0.03,
+     "false_dangerous": 0.01
+    }
+   },
+   "sms_time_split": {
+    "today": {
+     "at_least_suspicious": 0.49,
+     "dangerous": 0.36
+    },
+    "with_wording_layer": {
+     "at_least_suspicious": 0.65,
+     "dangerous": 0.47
+    }
+   },
+   "de_handcrafted": {
+    "today": {
+     "at_35": 1.0,
+     "at_70": 1.0,
+     "false": 0.0
+    },
+    "with_wording_layer": {
+     "at_35": 1.0,
+     "at_70": 1.0,
+     "false": 0.0
+    }
+   }
+  }
  }
 }
