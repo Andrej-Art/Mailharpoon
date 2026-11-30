@@ -1,66 +1,92 @@
 {
  "name": "Mailharpoon German message classifier",
- "created": "2026-11-29",
+ "created": "2026-11-30",
  "format": 1,
  "file": "message-model.json",
- "size_bytes": 1050995,
+ "size_bytes": 1052318,
  "features": {
   "word": 15000,
   "char": 25000
  },
- "export_check_max_abs_diff": 2.6327822093552555e-06,
+ "export_check_max_abs_diff": 3.0784734402766745e-06,
  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). The code of Mailharpoon stays MIT; this model file is licensed separately because some training data is non-commercial.",
  "attribution": [
   "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0",
   "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0",
   "Tatoeba, https://tatoeba.org, CC BY 2.0 FR",
   "Common Voice Sentence Collector, Mozilla, CC0",
+  "FragDenStaat, Open Knowledge Foundation Deutschland, https://fragdenstaat.de (answers of public authorities; requester texts CC0, authority answers official works under section 5 UrhG)",
+  "Smishing Dataset IMC 2025 by Agarwal et al., https://github.com/reportsmishing/Smishing-Dataset-IMC25, CC BY 4.0",
   "Phishing-Radar der Verbraucherzentrale NRW, https://www.verbraucherzentrale.nrw/phishing-radar (public posts, used under the text and data mining exception (section 44b UrhG); no cooperation with or endorsement by the Verbraucherzentrale)"
  ],
  "not_used_for_training": "CodE Alltag (CC BY-SA 4.0) is used only as private test data, never for training, so its share-alike terms do not reach this model.",
  "intended_use": "One extra, capped signal in Mailharpoon's message check: German messages only, it may only raise the score, and on its own it reaches 'suspicious' at most.",
  "limitations": [
-  "False alarms on real German business mail (newsletters, invoices, order and refund confirmations) are not measured on real data; formal wording with amounts in EUR raises the score.",
-  "SMS and chat fraud is learned from synthetic examples only.",
-  "Phishing changes; the model needs regular retraining.",
-  "Greetings such as 'hallo' and 'hey' carry some weight towards fraud (from the synthetic family-emergency scams); friendly private messages can score a little higher. The cap keeps this at 'suspicious' at most."
+  "Real formal business mail in training comes from public authorities only (FragDenStaat); newsletters, invoices and shop confirmations are not covered by real data.",
+  "Real SMS in training are phishing only; no free source of real harmless German SMS exists, so false alarms on harmless SMS are not measured.",
+  "Phishing changes; the model needs regular retraining."
  ],
  "training_rows_by_source": {
-  "phishing_pot": 1665,
-  "phishing_radar": 599,
+  "phishing_pot": 1798,
+  "phishing_radar": 601,
   "tickets": 3000,
   "synthetic": 240,
   "synthetic_scam": 240,
   "synthetic_private": 300,
   "tatoeba": 3000,
-  "commonvoice": 1500
+  "commonvoice": 1500,
+  "fds_business": 2965,
+  "smishing_sms": 475
  },
  "excluded_from_training": [
   "codealltag"
  ],
  "regularisation_C": 10.0,
  "time_split_test": {
-  "rows": 1175,
-  "roc_auc": 0.9921,
+  "rows": 1875,
+  "roc_auc": 0.9956,
   "note": "classifier alone; Mailharpoon results are in the workflow report"
  },
  "evaluation_in_mailharpoon": {
-  "date": "2026-11-29",
-  "setup": "Mailharpoon message check (content rules and sender analysis), AI and link fetching off; wording layer German only, raise only, weight 1.0, capped at 'suspicious' without other evidence",
+  "date": "2026-11-30",
+  "setup": "Mailharpoon message check (content rules and sender analysis), AI and link fetching off; wording layer German only (at least 6 words), raise only, weight 1.0, capped at 'suspicious' without other evidence",
   "german_test_time_split": {
-   "rows": "375 real German phishing mails (Phishing Pot, Phishing-Radar) after the training period, 800 benign German texts (CodE Alltag, not used for training)",
+   "rows": "389 real German phishing mails (Phishing Pot, Phishing-Radar) after the training period, 807 benign German texts (CodE Alltag, not used for training)",
    "today": {
-    "at_least_suspicious": 0.55,
-    "dangerous": 0.21,
-    "false_suspicious": 0.03,
+    "at_least_suspicious": 0.45,
+    "dangerous": 0.17,
+    "false_suspicious": 0.04,
     "false_dangerous": 0.0
    },
    "with_wording_layer": {
-    "at_least_suspicious": 0.92,
-    "dangerous": 0.55,
-    "false_suspicious": 0.03,
+    "at_least_suspicious": 0.81,
+    "dangerous": 0.45,
+    "false_suspicious": 0.04,
     "false_dangerous": 0.0
    }
+  },
+  "authority_mail_time_split": {
+   "rows": "568 real answers of German public authorities (FragDenStaat) from 2025-01-26 on, after the training period",
+   "today": {
+    "false_suspicious": 0.05,
+    "false_dangerous": 0.01
+   },
+   "with_wording_layer": {
+    "false_suspicious": 0.05,
+    "false_dangerous": 0.01
+   }
+  },
+  "sms_time_split": {
+   "rows": "111 real German SMS phishing (reportsmishing, IMC 2025) reported from 2023-04-29 on, after the training period",
+   "today": {
+    "at_least_suspicious": 0.2,
+    "dangerous": 0.11
+   },
+   "with_wording_layer": {
+    "at_least_suspicious": 0.63,
+    "dangerous": 0.2
+   },
+   "note": "no free source of real harmless German SMS exists, so false alarms on harmless SMS are not measured"
   },
   "de_handcrafted": {
    "today": {
@@ -70,11 +96,13 @@
    },
    "with_wording_layer": {
     "at_35": 1.0,
-    "at_70": 0.84,
-    "false": 0.0
+    "at_70": 0.96,
+    "false": 0.04
    },
-   "note": "synthetic SMS fraud used in training resembles some of these messages"
+   "note": "the one false alarm is the confirmation of a cancelled gym contract, rated 'suspicious'"
   },
+  "language_check": "with a minimum of 6 words, 82 % of real German SMS are judged German (39 % with 12 words); among more than 30,000 SMS in other languages only some Danish ones (5 %) and Polish ones (1 %) are taken for German",
+  "previous_version": "The first version (2026-11-29), trained without real formal business mail, took the polite form 'Sie/Ihr' for a sign of fraud: on 1,887 real authority answers it raised false 'suspicious' verdicts from 6 % to 13 %; on 596 real German SMS it raised detection only from 20 % to 28 %. It was not published.",
   "english_sets": "unchanged (the layer skips non-German text)"
  }
 }

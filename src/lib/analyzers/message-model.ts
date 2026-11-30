@@ -19,7 +19,7 @@ interface MessageModel {
   format: number;
   intercept: number;
   preprocess: { placeholders: string[]; max_chars: number };
-  language: { stopwords: Record<string, string[]> };
+  language: { stopwords: Record<string, string[]>; min_words?: number };
   word: Part;
   char: Part;
 }
@@ -78,7 +78,7 @@ export function detectLanguage(normalized: string): string {
     const len = Array.from(tok).length;
     if (len > 1 && len <= 20 && PLAIN_WORD_RE.test(tok)) words.push(tok);
   }
-  if (words.length < 12) return "short";
+  if (words.length < (M.language.min_words ?? 12)) return "short";
   const scores = Object.entries(STOP).map(([lang, set]) => [lang, words.filter((w) => set.has(w)).length / words.length] as const);
   let best = scores[0];
   for (const s of scores) if (s[1] > best[1]) best = s;
