@@ -118,6 +118,14 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
   // A platform page named exactly after a brand whose owner could not be confirmed
   // (facebook.github.io) stays "suspicious" unless the page asks for data or hard evidence exists.
   if (probability >= 0.7 && unconfirmedBrandPage(signals)) probability = CAPPED;
+  // The wording model (German messages) may raise a message to "suspicious" on its own, never to
+  // "dangerous": red needs evidence from the rules, the sender check, the links or the AI layer.
+  // Measured on real German phishing after the training period: 92 % at least suspicious instead of
+  // 55 %, no additional false alarms; without this cap formal business mail could turn red.
+  if (probability >= 0.7 && !malicious && perLayer.has("wording")) {
+    const wording = Math.max(-4, Math.min(4.5, perLayer.get("wording") ?? 0));
+    if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
+  }
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
   const ok = layers.filter((l) => l.status === "ok").map((l) => l.layer);

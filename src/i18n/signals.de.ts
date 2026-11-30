@@ -111,6 +111,7 @@ export const signalsDE: Record<string, string> = {
   msg_voicemail_lure: "Eine angebliche Sprachnachricht soll über einen Link abgerufen werden.",
   msg_link_text_mismatch: "Ein Link zeigt die Adresse {shown} an, führt tatsächlich aber zu {real}.",
   msg_no_call_to_action: "Die Nachricht enthält weder Links noch Zahlungs- oder Datenanfragen.",
+  msg_wording: "Die Wortwahl ähnelt bekannten Phishing- und Betrugsnachrichten, etwa: {words}. Allein reicht das höchstens für „verdächtig“.",
   sender_dmarc_fail: "Die Absenderprüfung (DMARC) ist fehlgeschlagen. Die E-Mail stammt sehr wahrscheinlich nicht vom angegebenen Absender.",
   sender_auth_fail: "Die technische Absenderprüfung ist fehlgeschlagen (SPF {spf}, DKIM {dkim}).",
   sender_auth_pass: "Die technische Absenderprüfung (SPF, DKIM, DMARC) war erfolgreich.",

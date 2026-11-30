@@ -57,6 +57,16 @@ Besides links, Mailharpoon checks pasted messages. The **content** layer has Ger
 
 Evaluation: `npx tsx scripts/eval-text.mts` (details in `ml/text-eval/README.md`). On a held-out English public corpus (150 phishing or spam, 150 benign), the rules alone catch 5%. Rules plus the Haiku AI layer catch 81% at threshold 50 with 1% false positives. The weights were tuned on a separate dev set.
 
+## Wording model for German messages
+
+A third in-house model reads the wording of German messages (`src/lib/analyzers/message-model.ts`): TF-IDF word and character n-grams with logistic regression, about 1 MB of weights, inferred in TypeScript in about a millisecond. It is one more fusion layer (`wording`) with three limits: it judges German text only, it may only raise the score, and on its own it reaches "suspicious" at most (`fusion.ts`); "dangerous" always needs evidence from the rules, the sender check, the links or the AI layer. The report names the words that weighed most.
+
+Training data (`ml/message-model-card.json`): German mails from Phishing Pot (CC BY-NC 4.0), the Phishing-Radar of Verbraucherzentrale NRW (public posts, used under the text and data mining exception (section 44b UrhG); no cooperation with or endorsement by the Verbraucherzentrale) and German SMS phishing from the IMC 2025 smishing dataset by Agarwal et al. (CC BY 4.0) as phishing; answers of German public authorities from FragDenStaat (requester texts CC0, authority answers official works), synthetic German customer-support tickets (CC BY-NC 4.0), Tatoeba sentences (CC BY 2.0 FR), Common Voice sentences (CC0) and synthetic private messages as benign; synthetic SMS and chat fraud. Phishing data is processed only on a throwaway CI runner without network, never in this repository. The model judges texts of at least 6 words.
+
+Measured with the content and sender checks, AI and link fetching off, on data from after the training period: 389 real German phishing mails and 807 benign German texts, at least suspicious 81 % instead of 45 %, dangerous 45 % instead of 17 %, false alarms unchanged (2 % suspicious, 0 % dangerous); 116 real German scam SMS, at least suspicious 61 % instead of 21 %; 568 real answers of public authorities, false alarms unchanged at 5 % suspicious and 1 % dangerous. On `ml/text-eval/de_handcrafted.jsonl`: 100 % / 100 % at 35 / 70 (72 % without the model), no false positive; the English sets are unchanged. With the Haiku AI layer on (same test data): phishing mails at least suspicious 99 % instead of 97 %, dangerous 88 % instead of 65 %, no false alarms; scam SMS at least suspicious 65 % instead of 49 %; authority mail 3 % false alarms with and without the model. A first version without real formal mail doubled the false alarms on authority mail (13 % instead of 6 %) and was not published. False alarms on newsletters, shop mails and harmless SMS are not measured, which is why the cap exists.
+
+**License:** the model files are CC BY-NC 4.0, not MIT (see `LICENSE.md`).
+
 ## News page (`/de/news`, `/en/news`)
 
 Current phishing and scam warnings from official feeds only (RSS, Atom, Mastodon), no article pages are scraped: Phishing-Radar of Verbraucherzentrale NRW, Watchlist Internet, Mimikama, heise Security, BleepingComputer, The Hacker News and Krebs on Security (`src/lib/news/sources.ts`, add more there). Claude (Sonnet by default, set `NEWS_MODEL` to change it) filters general security news down to what matters to private users, removes duplicate reports, and writes a two-sentence summary in German and English in its own words with a link to the original. Each summary is cached by article link, so only new items cost a call; the page refreshes hourly via ISR. Without an API key, or when a call fails (for example with no API credit left), the consumer warning services are still shown under their own title. `npx tsx scripts/news-probe.mts` prints what the page would show.
@@ -73,7 +83,7 @@ The list also counts how many links per domain OpenPhish and URLhaus currently r
 npm install
 cp .env.example .env.local   # all keys optional
 npm run dev                  # http://localhost:3000
-npm test                     # vitest suite (444 tests on 2026-11-27) incl. Python/TS model parity, SSRF guards and the browser egress proxy
+npm test                     # vitest suite (691 tests on 2026-11-29) incl. Python/TS parity of all three models, SSRF guards and the browser egress proxy
 npx tsx scripts/scan-cli.mts https://example.com   # full pipeline in the terminal
 ```
 

@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Exception: the German message model files `src/lib/model/message-model.json` and
+`src/lib/model/message-parity.json` are not covered by the MIT license above. They are licensed
+under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
+https://creativecommons.org/licenses/by-nc/4.0/), because part of the training data is
+non-commercial. Sources and attribution: `ml/message-model-card.json`.

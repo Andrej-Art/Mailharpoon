@@ -111,6 +111,7 @@ export const signalsEN: Record<string, string> = {
   msg_voicemail_lure: "A supposed voice message is to be accessed via a link.",
   msg_link_text_mismatch: "A link displays the address {shown} but actually leads to {real}.",
   msg_no_call_to_action: "The message contains no links and no requests for payment or data.",
+  msg_wording: "The wording resembles known phishing and scam messages, for example: {words}. On its own this is enough for \"suspicious\" at most.",
   sender_dmarc_fail: "The sender verification (DMARC) failed. The email very likely did not come from the stated sender.",
   sender_auth_fail: "The technical sender verification failed (SPF {spf}, DKIM {dkim}).",
   sender_auth_pass: "The technical sender verification (SPF, DKIM, DMARC) passed.",

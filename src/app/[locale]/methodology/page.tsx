@@ -12,6 +12,7 @@ import {
   KeyRound,
   Layers,
   Link2,
+  MessageSquareText,
   Radar,
   RefreshCw,
   Scale,
@@ -21,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import card from "../../../../ml/model-card.json";
+import wordingCard from "../../../../ml/message-model-card.json";
 import kb from "@/lib/data/brand-kb.json";
 import { evalHistory, latestEval } from "@/lib/eval";
 import { PRIOR, fuse } from "@/lib/analyzers/fusion";
@@ -376,6 +378,55 @@ verdict = dangerous  if p ≥ .70
                 <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] text-dim">
                   {fill(m.modelLine, { trees: card.iterations, features: card.features.length, n: train })}
                 </p>
+              </div>
+            </div>
+          </div>
+        </Window>
+
+        {/* ---------- Wording model for German messages ---------- */}
+        <Window title={m.wordingLabel} bodyClassName="p-0">
+          <div className="grid lg:grid-cols-2 [&>*]:min-w-0">
+            <div className="p-5 sm:p-10">
+              <Kicker icon={MessageSquareText}>{m.wordingLabel}</Kicker>
+              <H2>{m.wordingTitle}</H2>
+              {m.wording.map((p) => (
+                <p key={p} className="mt-4 leading-relaxed text-muted">
+                  {p}
+                </p>
+              ))}
+              <ul className="mt-6 space-y-2">
+                {m.wordingFacts.map((f) => (
+                  <li key={f} className="flex items-stretch border border-line">
+                    <span className="grid w-10 shrink-0 place-items-center border-r border-line text-harpoon">
+                      <ArrowRight className="size-4" aria-hidden />
+                    </span>
+                    <span className="px-4 py-2.5 text-sm text-fg">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+              <div className="border border-line-strong bg-panel/95 p-5">
+                {(() => {
+                  const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
+                  return [
+                    [m.wordingBars.suspicious, g.with_wording_layer.at_least_suspicious, g.today.at_least_suspicious],
+                    [m.wordingBars.dangerous, g.with_wording_layer.dangerous, g.today.dangerous],
+                    [m.wordingBars.falseAlarms, g.with_wording_layer.false_suspicious, g.today.false_suspicious],
+                  ].map(([label, value, before]) => (
+                    <div key={label as string} className="mb-6 last:mb-0">
+                      <p className="flex items-baseline gap-3">
+                        <span className="shrink-0 font-vt text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
+                        <span className="text-sm text-fg">{label}</span>
+                      </p>
+                      <div className="mt-2">
+                        <GrowBar value={value as number} />
+                      </div>
+                      <p className="mt-2 text-[13px] leading-relaxed text-muted">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
+                    </div>
+                  ));
+                })()}
+                <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] text-dim">{m.wordingBars.note}</p>
               </div>
             </div>
           </div>
