@@ -1,16 +1,5 @@
 {
-  "test": {
-    "roc_auc": 0.8518,
-    "pr_auc": 0.7273,
-    "precision": 0.5795,
-    "recall": 0.6384,
-    "f1": 0.6076,
-    "brier": 0.1262,
-    "n": 75279
-  },
-  "tranco_top10k_false_positive_rate": 0.0721,
-  "openphish_fresh_recall": 0.8736,
-  "openphish_fresh_n": 269,
+  "created": "2026-11-30",
   "features": [
     "sld_len",
     "sld_digit_count",
@@ -32,13 +21,67 @@
     "tld_risk",
     "sld_ngram_llr"
   ],
-  "train_size": 301115,
-  "sources": {
-    "phiusiil": "UCI PhiUSIIL (Prasad & Chandra, 2024)",
-    "tranco": "Tranco top 200,000 (legitimate)",
-    "openphish": "OpenPhish public feed (held out, recency test)"
-  },
+  "train_size": 495027,
   "iterations": 250,
+  "sources": {
+    "phiusiil": "UCI PhiUSIIL (Prasad & Chandra, 2024), CC BY 4.0",
+    "tranco": "Tranco top 200,000 plus 60,000 of ranks 200k-600k (legitimate)",
+    "crux_de": "Chrome UX Report top origins visited from Germany, ranks up to 100,000 (legitimate), CC BY 4.0",
+    "phishing_feeds": "OpenPhish, PhishTank, PhishStats, CERT Polska warning list and phishunt.io, collected daily from 2026-09-01, before the test window"
+  },
+  "retraining": "daily on the newest collected data in the private data repository; a person decides when a new model is shipped",
+  "audit": {
+    "date": "2026-11-30",
+    "description": "Shipped model on data it never saw. Phishing: domains first seen 2026-11-17..30 in the worldwide feeds, never seen before, without platform pages and without domains only CERT Polska lists. Legitimate: 20,000 random Tranco domains ranked 600k-1M. Cut-off p >= 0.5.",
+    "own_domain_n": 1935,
+    "own_domain_recall": 0.7437,
+    "own_domain_roc_auc": 0.8682,
+    "legit_n": 20000,
+    "legit_false_positive_rate": 0.1635,
+    "previous_model": {
+      "n_phishing": 1935,
+      "n_legitimate": 20000,
+      "roc_auc": 0.8416,
+      "recall": 0.6894,
+      "false_positive_rate": 0.1605
+    },
+    "german": {
+      "description": "Links with a German connection (.de domain, German page or server in Germany) first seen 2026-11-17..30, against 20,000 domains visited from Germany that nobody trained on (CrUX Germany ranks 500k-1M)",
+      "n_phishing": 272,
+      "n_legitimate": 20000,
+      "roc_auc": 0.8954,
+      "recall": 0.7096,
+      "false_positive_rate": 0.0644,
+      "previous_model": {
+        "n_phishing": 272,
+        "n_legitimate": 20000,
+        "roc_auc": 0.857,
+        "recall": 0.6875,
+        "false_positive_rate": 0.1057
+      },
+      "strictly_german_note": "On the 24 phishing domains that are .de or show a German page, no variant works (ROC-AUC 0.4365): they look like ordinary German domains, so the content, brand and AI checks have to catch them."
+    },
+    "with_cert_pl": {
+      "n_phishing": 10308,
+      "n_legitimate": 20000,
+      "roc_auc": 0.8913,
+      "recall": 0.7712,
+      "false_positive_rate": 0.1635
+    }
+  },
+  "audit_2026_11_14": {
+    "date": "2026-11-14",
+    "description": "Shipped model on data it never saw. Phishing: OpenPhish domains first seen 2026-11-04..14, minus any domain in the training sources. Legitimate: 20,000 random Tranco domains ranked 300k-1M. Cut-off p >= 0.5. Since this audit the model no longer judges pages on free hosting platforms; the platform-label model (ml/platform-model-card.json) does.",
+    "phishing_n": 2299,
+    "phishing_recall": 0.853,
+    "own_domain_n": 821,
+    "own_domain_recall": 0.59,
+    "own_domain_roc_auc": 0.788,
+    "platform_n": 1478,
+    "platform_recall": 1.0,
+    "legit_n": 20000,
+    "legit_false_positive_rate": 0.159
+  },
   "live_eval": {
     "date": "2026-10-30",
     "description": "Full pipeline, threat intel disabled. 40 fresh OpenPhish URLs (distinct domains) vs 40 random Tranco rank 300k-1M domains; disjoint from the set used for weight tuning; measured before final list fixes.",
@@ -59,18 +102,5 @@
         "fpr": 0.0
       }
     ]
-  },
-  "audit": {
-    "date": "2026-11-14",
-    "description": "Shipped model on data it never saw. Phishing: OpenPhish domains first seen 2026-11-04..14, minus any domain in the training sources. Legitimate: 20,000 random Tranco domains ranked 300k-1M. Cut-off p >= 0.5. Since this audit the model no longer judges pages on free hosting platforms; the platform-label model (ml/platform-model-card.json) does.",
-    "phishing_n": 2299,
-    "phishing_recall": 0.853,
-    "own_domain_n": 821,
-    "own_domain_recall": 0.59,
-    "own_domain_roc_auc": 0.788,
-    "platform_n": 1478,
-    "platform_recall": 1.0,
-    "legit_n": 20000,
-    "legit_false_positive_rate": 0.159
   }
 }

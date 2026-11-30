@@ -102,15 +102,15 @@ python -m venv .venv && .venv/bin/pip install scikit-learn pandas tldextract
 .venv/bin/python ml/train.py --phiusiil PhiUSIIL_Phishing_URL_Dataset.csv --tranco top-1m.csv --openphish feed.txt
 ```
 
-- **Data:** PhiUSIIL (UCI, 2024), Tranco top-200k (legitimate), OpenPhish (held out as a recency test).
+- **Data:** PhiUSIIL (UCI, 2024) and phishing domains collected daily from OpenPhish, PhishTank, PhishStats, the CERT Polska warning list and phishunt.io; Tranco top 200k plus long tail and the top origins visited from Germany (CrUX) as legitimate. Retrained daily in the private data repository, where all models are kept and tested; a new model is shipped when it beats the current one.
 - **Key design decision:** every legitimate URL in PhiUSIIL is a bare `https://www.<domain>`, so a model trained on full URLs only learns "has a path → phishing". The model therefore sees only the registrable domain (with private PSL suffixes such as `*.pages.dev`). Path signals are handled by explainable heuristics instead.
 - **Leakage control:** TLD risk and character-trigram likelihood ratios are fitted out-of-fold.
 - **Export:** trees → `src/lib/model/domain-model.json`, inferred in TypeScript in under 1 ms. `parity.json` plus the vitest parity test guarantee identical features and probabilities in both languages.
 
 | Metric (held-out) | Value |
 |---|---|
-| ROC-AUC (domain only) | 0.852 |
-| Recall on fresh OpenPhish domains | 87 % |
+| New phishing domains 2026-11-17..30 (1,935, worldwide feeds without the CERT Polska list) vs 20,000 unknown Tranco domains | ROC-AUC 0.868, recall 74 % (was 69 %), false alarms 16.4 % (was 16.1 %) |
+| Same window, links with a German connection (272) vs 20,000 unknown domains visited from Germany | ROC-AUC 0.895 (was 0.857), recall 71 % (was 69 %), false alarms 6.4 % (was 10.6 %) |
 | Full pipeline, blacklists and AI **off**, weekly live test @ threshold 70 (2026-11-23, 100 + 100) | 84 % recall, 4 % false alarms |
 | Same run, legitimate pages on hosting platforms (174) | 96 % at least suspicious, 6.3 % dangerous |
 
