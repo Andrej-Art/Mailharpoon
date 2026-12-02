@@ -4,6 +4,7 @@ import * as cheerio from "cheerio";
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
+import { pageFeatures } from "./page-features";
 import { isUserContentHost, trancoRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -40,6 +41,8 @@ export interface PageData {
   textSample: string;
   faviconDomain: string | null;
   serverHeader: string | null;
+  /** Input of the page model (page-features.ts), computed from the same document. */
+  modelFeatures: number[] | null;
 }
 
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? null;
@@ -116,6 +119,7 @@ export const emptyPageData = (finalUrl: string, finalDomain: string): PageData =
   textSample: "",
   faviconDomain: null,
   serverHeader: null,
+  modelFeatures: null,
 });
 
 /**
@@ -126,6 +130,9 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   const s: Signal[] = [];
   const P = "page" as const;
   const $ = cheerio.load(html);
+  try {
+    base.modelFeatures = pageFeatures(html, finalUrl);
+  } catch {}
   const pageHost = reg(finalUrl);
   const isExternal = (href: string | undefined) => {
     if (!href) return false;

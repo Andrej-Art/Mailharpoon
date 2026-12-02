@@ -71,6 +71,8 @@ export const signalsEN: Record<string, string> = {
   tech_large_base64_blob: "The source code contains a large encoded block, often a hidden page.",
   meta_refresh_external: "The page automatically redirects to a different domain.",
   js_redirect_stub: "The page is almost empty and serves only as a redirect.",
+  ml_page: "Our page model rates the content of the page as {p} % typical for phishing (forms, where input goes, brands named, structure and scripts taken together).",
+  ml_page_ordinary: "Our page model rates the content of the page as ordinary: only {p} % phishing probability from its forms, brands, structure and scripts.",
   content_rich: "A regular website with extensive content and navigation that does not request personal data.",
   host_phishing_warning: "The hosting provider {provider} has already flagged this site as suspected phishing.",
   prompt_injection: "The page contains hidden instructions aimed at AI scanners, such as a request to rate it as safe. Genuine websites have no reason to do this.",

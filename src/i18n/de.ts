@@ -417,6 +417,7 @@ export const de: Dict = {
     brand: "marken",
     page: "seitenanalyse",
     render: "browser-test",
+    pagemodel: "seitenmodell",
     visual: "markenabgleich",
     redirect: "zielseite",
     network: "verbindung",

@@ -7,6 +7,7 @@ import { analyzeIntel } from "./analyzers/intel";
 import { analyzeLexical } from "./analyzers/lexical";
 import { analyzeNetwork } from "./analyzers/network";
 import { analyzePage, type PageData } from "./analyzers/page";
+import { analyzePageModel } from "./analyzers/page-model";
 import { analyzeRender, type RenderData } from "./analyzers/render";
 import { isUserContentHost, trancoRank } from "./analyzers/reputation";
 import { analyzeReputation } from "./analyzers/reputation";
@@ -110,6 +111,9 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     renderP,
   ]);
   const rendered = render?.status === "ok" ? (render.data as RenderData) : undefined;
+  // The page model reads what the visitor sees: the rendered DOM when the browser ran, else the fetched HTML.
+  const pageModel = analyzePageModel(page as LayerResult<PageData>, render as LayerResult<RenderData> | undefined);
+  if (pageModel.status === "ok") push(pageModel);
 
   // Where the visitor actually lands matters more than the link they clicked (shorteners,
   // open redirects, cloaking). Re-run the offline layers on the destination.

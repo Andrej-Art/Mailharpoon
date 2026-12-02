@@ -1,0 +1,42 @@
+[
+ {
+  "file": "club.html",
+  "url": "https://www.tv-musterstadt.de/"
+ },
+ {
+  "file": "fake-login.html",
+  "url": "http://secure-login-update.example.top/paypal/"
+ },
+ {
+  "file": "redirect-stub.html",
+  "url": "https://bit.example.ly/abc"
+ },
+ {
+  "file": "mailto-form.html",
+  "url": "http://192.0.2.10/webmail/"
+ },
+ {
+  "file": "platform-docs.html",
+  "url": "https://someone.github.io/mylib/"
+ },
+ {
+  "file": "broken.html",
+  "url": "https://sub.mylogin-check.github.io/a?b=c"
+ },
+ {
+  "file": "club.html",
+  "url": "https://tvm.example.com/"
+ },
+ {
+  "file": "fake-login.html",
+  "url": "https://www.paypal.com/signin"
+ },
+ {
+  "file": "platform-docs.html",
+  "url": ""
+ },
+ {
+  "file": "blob.html",
+  "url": "https://cdn-files.example.xyz/x"
+ }
+]

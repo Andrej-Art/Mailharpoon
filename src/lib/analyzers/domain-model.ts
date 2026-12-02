@@ -17,7 +17,7 @@ const M = model as unknown as TreeModel;
 export const rawScore = (x: number[]): number => rawScoreWith(M, x);
 
 /** Sum of the tree outputs for one feature vector, in the order of `m.features`. */
-export function rawScoreWith(m: TreeModel, x: number[]): number {
+export function rawScoreWith(m: Pick<TreeModel, "baseline" | "trees">, x: number[]): number {
   let raw = m.baseline;
   for (const tree of m.trees) {
     let i = 0;

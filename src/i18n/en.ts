@@ -416,6 +416,7 @@ export const en = {
     brand: "brands",
     page: "page-analysis",
     render: "browser-test",
+    pagemodel: "page-model",
     visual: "brand-match",
     redirect: "destination",
     network: "connection",

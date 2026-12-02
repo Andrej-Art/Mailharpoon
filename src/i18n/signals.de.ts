@@ -71,6 +71,8 @@ export const signalsDE: Record<string, string> = {
   tech_large_base64_blob: "Der Quelltext enthält einen großen kodierten Block, häufig eine verborgene Seite.",
   meta_refresh_external: "Die Seite leitet automatisch auf eine andere Domain weiter.",
   js_redirect_stub: "Die Seite ist nahezu leer und dient nur der Weiterleitung.",
+  ml_page: "Unser Seitenmodell hält den Inhalt der Seite zu {p} % für typisch für Phishing (Formulare, Ziele der Eingaben, genannte Marken, Aufbau und Skripte zusammen betrachtet).",
+  ml_page_ordinary: "Unser Seitenmodell hält den Inhalt der Seite für gewöhnlich: nur {p} % Phishing-Wahrscheinlichkeit nach Formularen, Marken, Aufbau und Skripten.",
   content_rich: "Reguläre Website mit umfangreichem Inhalt und Navigation, ohne Abfrage persönlicher Daten.",
   host_phishing_warning: "Der Hosting-Anbieter {provider} hat diese Seite bereits als mutmaßliches Phishing gekennzeichnet.",
   prompt_injection: "Die Seite enthält versteckte Anweisungen an KI-Scanner, etwa die Aufforderung, sie als sicher einzustufen. Echte Websites tun so etwas nicht.",

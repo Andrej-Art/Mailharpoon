@@ -21,9 +21,9 @@ import { brandName } from "@/lib/data/brand-display";
 import { CheckReport } from "./CheckReport";
 import type { ScanState } from "./Scanner";
 
-const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "redirect", "network", "ai", "visual"];
+const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
-const OPTIONAL_LAYERS: Layer[] = ["render", "redirect", "visual"];
+const OPTIONAL_LAYERS: Layer[] = ["render", "pagemodel", "redirect", "visual"];
 const MESSAGE_LAYERS: Layer[] = ["message", "wording", "sender", "links", "ai"];
 
 const VERDICT = {

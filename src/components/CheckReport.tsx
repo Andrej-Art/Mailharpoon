@@ -8,7 +8,7 @@ import { fill, type Dict } from "@/i18n";
 import { signalText } from "./Report";
 
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
-const ONLY_WHEN_RUN: Layer[] = ["render", "redirect", "visual"];
+const ONLY_WHEN_RUN: Layer[] = ["render", "pagemodel", "redirect", "visual"];
 
 type RowStatus = CheckStatus | "pending";
 
