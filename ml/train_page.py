@@ -1,14 +1,15 @@
 """Train and export the Mailharpoon page model (content of the loaded page).
 
 Usage:
-    python ml/train_page.py --zenodo zenodo.jsonl --crawl crawl.jsonl --out <dir> [--ts-parity zenodo-ts.jsonl]
+    python ml/train_page.py --zenodo zenodo.jsonl --crawl crawl.jsonl [crawl2.jsonl ...] --out <dir> [--ts-parity zenodo-ts.jsonl]
 
 Inputs are feature rows only (ml/page_features.py and its TypeScript twin), never HTML:
 - zenodo.jsonl  Zenodo "Phishing Website Dataset" (record 8041387, CC BY 4.0), 2023, one row per
                 page with the Python features of original.html and its URL.
-- crawl.jsonl   pages opened shortly before training by Mailharpoon's own fetch and browser check
-                (fresh phishing from the collected feeds, Tranco domains, platform pages); the
-                TypeScript features of the fetched HTML and of the rendered DOM.
+- crawl*.jsonl  pages opened shortly before training by Mailharpoon's own fetch and browser check
+                (fresh phishing from the collected feeds, Tranco domains, platform pages from GitHub
+                and from the Common Crawl index); the TypeScript features of the fetched HTML and of
+                the rendered DOM.
 Rows are split by a hash of the registrable domain, so no site is in training and test at once.
 
 Outputs (into --out):
@@ -44,11 +45,13 @@ def load(args):
         r = json.loads(line)
         rows.append({"source": "zenodo", "set": "phish" if r["y"] else "legit", "y": r["y"], "domain": r["domain"], "x": r["features"], "variant": "html"})
     crawled = set()
-    for line in open(args.crawl, encoding="utf-8"):
+    for line in (l for f in args.crawl for l in open(f, encoding="utf-8")):
         r = json.loads(line)
         crawled.add(r["domain"])
         # A link whose plain fetch failed is usually down; its page says nothing about the site.
-        if not r["fetched"]:
+        # The same holds for an error page (a platform's "site not found" looks alike for a removed
+        # phishing page and a deleted hobby site).
+        if not r["fetched"] or (r.get("status") or 0) >= 400:
             continue
         for variant in ("fetched", "rendered"):
             if r[variant]:
@@ -75,7 +78,7 @@ def rates(y, p, thr):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zenodo", required=True)
-    ap.add_argument("--crawl", required=True)
+    ap.add_argument("--crawl", required=True, nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--ts-parity")
     args = ap.parse_args()
@@ -139,7 +142,7 @@ def main():
     card["split_counts"] = dict(sorted(used.items(), key=lambda kv: -kv[1]))
     card["sources"] = {
         "zenodo": "Phishing Website Dataset, Zenodo record 8041387 (CC BY 4.0), 2023: 5,151 phishing and 5,244 legitimate pages",
-        "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last 6 days, Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms",
+        "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last days, Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms (GitHub project homepages and sites from the Common Crawl index); error pages left out",
     }
 
     (out / "page-model.json").write_text(json.dumps({
