@@ -50,6 +50,7 @@ const SOURCES = [
   ["USENIX Security 2021", "Lin et al.: Phishpedia, reference-based visual phishing detection", "https://www.usenix.org/conference/usenixsecurity21/presentation/lin"],
   ["USENIX Security 2022", "Liu et al.: PhishIntention, intention-based phishing detection", "https://www.usenix.org/conference/usenixsecurity22/presentation/liu-ruofan"],
   ["USENIX Security 2024", "Li et al.: KnowPhish, LLM and brand knowledge for phishing detection", "https://www.usenix.org/conference/usenixsecurity24/presentation/li-yuexin"],
+  ["Zenodo 2023", "Phishing Website Dataset: 10,395 phishing and legitimate pages with HTML (CC BY 4.0), used for the page model", "https://zenodo.org/records/8041387"],
   ["NDSS 2019", "Le Pochat et al.: Tranco, a research-oriented top sites ranking", "https://tranco-list.eu/"],
   ["arXiv 2026", "Hasan & BusiReddyGari: Benchmarking LLMs for zero- and few-shot phishing URL detection", "https://arxiv.org/abs/2602.02641"],
   ["Unicode UTS #39", "Unicode security mechanisms: confusable characters", "https://www.unicode.org/reports/tr39/"],

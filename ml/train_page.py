@@ -20,13 +20,15 @@ Outputs (into --out):
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from page_features import FEATURE_NAMES, page_features
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the script folder out
+from page_features import FEATURE_NAMES, page_features  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 42
