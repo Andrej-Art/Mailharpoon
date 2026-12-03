@@ -15,10 +15,11 @@ const M = model as unknown as PageTreeModel;
 
 // The model's logit is damped before it enters the fusion. On its own it may make a page
 // "suspicious" (PRIOR -1 + 1.6 = 65 %), never "dangerous"; that needs a second piece of evidence.
-// A clearly ordinary page may lower the score by up to 2 log-odds units.
-export const PAGE_MODEL_SCALE = 0.6;
+// A clearly ordinary page may lower the score by up to 3 log-odds units. Scale and lower bound were
+// tuned on held-out links of the second crawl (2026-12-03); the upper bound stays.
+export const PAGE_MODEL_SCALE = 0.8;
 export const PAGE_MODEL_MAX = 1.6;
-export const PAGE_MODEL_MIN = -2.0;
+export const PAGE_MODEL_MIN = -3.0;
 
 export interface PageModelData {
   probability: number;

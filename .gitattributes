@@ -1,0 +1,2 @@
+# Parity test fixtures: their byte length is a model feature, so no line-ending conversion.
+ml/page-fixtures/*.html -text

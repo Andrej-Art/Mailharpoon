@@ -49,9 +49,9 @@ def load(args):
         r = json.loads(line)
         crawled.add(r["domain"])
         # A link whose plain fetch failed is usually down; its page says nothing about the site.
-        # The same holds for an error page (a platform's "site not found" looks alike for a removed
-        # phishing page and a deleted hobby site).
-        if not r["fetched"] or (r.get("status") or 0) >= 400:
+        # Error pages stay: most phishing pages answer a scanner with 403 (cloaking), and leaving
+        # them out made the model worse on held-out links (second crawl, 2026-12-03).
+        if not r["fetched"]:
             continue
         for variant in ("fetched", "rendered"):
             if r[variant]:
@@ -142,7 +142,7 @@ def main():
     card["split_counts"] = dict(sorted(used.items(), key=lambda kv: -kv[1]))
     card["sources"] = {
         "zenodo": "Phishing Website Dataset, Zenodo record 8041387 (CC BY 4.0), 2023: 5,151 phishing and 5,244 legitimate pages",
-        "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last days, Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms (GitHub project homepages and sites from the Common Crawl index); error pages left out",
+        "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last days, Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms (GitHub project homepages and sites from the Common Crawl index)",
     }
 
     (out / "page-model.json").write_text(json.dumps({

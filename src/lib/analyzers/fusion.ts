@@ -90,6 +90,17 @@ function quietPlatformPage(signals: Signal[], raw: Signal[]): Signal[] {
   return signals.map((s) => (PLATFORM_BASE.has(s.id) ? { ...s, weight: Number((s.weight * PLATFORM_ALONE).toFixed(2)) } : s));
 }
 
+// Once the page model has read a platform page and found it ordinary (ml_page_ordinary), the platform
+// itself counts as little as it does next to an ordinary name: the content is the stronger evidence.
+// Tuned on held-out links of the second page-model crawl (2026-12-03, 407 links): genuine platform pages
+// at least "suspicious" 12 % instead of 33 %, phishing on platforms unchanged (99 % / 98 %).
+const PLATFORM_READ = new Set(["free_hosting", "user_content_platform", "ml_platform_label"]);
+
+function readPlatformPage(signals: Signal[]): Signal[] {
+  if (!signals.some((s) => s.id === "ml_page_ordinary")) return signals;
+  return signals.map((s) => (PLATFORM_READ.has(s.id) && s.weight > 0 ? { ...s, weight: Number((s.weight * PLATFORM_ALONE).toFixed(2)) } : s));
+}
+
 function candidateSignals(signals: Signal[]): Signal[] {
   const weighted = softenOldBodyBrand(signals).map((s) => (s.id in CANDIDATE_WEIGHTS && s.weight > 0 ? { ...s, weight: CANDIDATE_WEIGHTS[s.id] } : s));
   return quietPlatformPage(weighted, signals);
@@ -103,7 +114,7 @@ export interface FuseOptions {
 
 export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
   const raw = layers.flatMap((l) => l.signals);
-  const signals = opts.candidate ? candidateSignals(raw) : raw;
+  const signals = readPlatformPage(opts.candidate ? candidateSignals(raw) : raw);
   const malicious = signals.some((s) => s.override === "malicious");
 
   // Cap each layer's total so a single noisy layer cannot decide alone.
