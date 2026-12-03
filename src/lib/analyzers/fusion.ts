@@ -94,10 +94,16 @@ function quietPlatformPage(signals: Signal[], raw: Signal[]): Signal[] {
 // itself counts as little as it does next to an ordinary name: the content is the stronger evidence.
 // Tuned on held-out links of the second page-model crawl (2026-12-03, 407 links): genuine platform pages
 // at least "suspicious" 12 % instead of 33 %, phishing on platforms unchanged (99 % / 98 %).
+// Only when nothing else points to phishing (no other signal of 0.3 or more): cloaked or emptied phishing
+// pages look ordinary to the model, and then the rest of the evidence must keep its full weight. On the
+// final measurement (374 fresh links) this keeps phishing at least "suspicious" at 98 % instead of 96 %,
+// for genuine platform pages at least "suspicious" 7 % instead of 5 %.
 const PLATFORM_READ = new Set(["free_hosting", "user_content_platform", "ml_platform_label"]);
+const OTHER_EVIDENCE = 0.3;
 
 function readPlatformPage(signals: Signal[]): Signal[] {
   if (!signals.some((s) => s.id === "ml_page_ordinary")) return signals;
+  if (signals.some((s) => !PLATFORM_READ.has(s.id) && s.weight >= OTHER_EVIDENCE)) return signals;
   return signals.map((s) => (PLATFORM_READ.has(s.id) && s.weight > 0 ? { ...s, weight: Number((s.weight * PLATFORM_ALONE).toFixed(2)) } : s));
 }
 

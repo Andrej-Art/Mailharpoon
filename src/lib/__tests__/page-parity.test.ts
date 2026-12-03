@@ -67,4 +67,10 @@ describe("platform page the page model read", () => {
   it("keeps the platform in full when the page model has doubts", () => {
     expect(fuse(hosted(0.2)).logit).toBeCloseTo(-1 + 0.9 + 0.6 + 0.2, 5);
   });
+
+  it("keeps the platform in full when other evidence points to phishing", () => {
+    const layers = hosted(-0.4);
+    layers[0] = { ...layers[0], signals: [...layers[0].signals, signal("lexical", "no_https", 0.4)] };
+    expect(fuse(layers).logit).toBeCloseTo(-1 + 0.9 + 0.4 + 0.6 - 0.4, 5);
+  });
 });
