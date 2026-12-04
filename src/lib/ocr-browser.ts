@@ -2,7 +2,7 @@
 // The image never leaves the browser; engine and German/English models are served from our own
 // origin (public/tesseract/, copied by scripts/copy-tesseract.mjs) and cached by the browser.
 import type { Worker } from "tesseract.js";
-import { cleanOcr, type OcrLine, type OcrText } from "./text/ocr-clean";
+import { cleanOcr, withBreaks, type OcrText } from "./text/ocr-clean";
 
 const BASE = "/tesseract";
 // Long edge for OCR: phone screenshots keep their full size (text about 30–40 px high); small images are
@@ -73,6 +73,6 @@ function greyscale(ctx: CanvasRenderingContext2D, w: number, h: number) {
 export async function readScreenshot(canvas: HTMLCanvasElement): Promise<OcrText> {
   const w = await getWorker();
   const { data } = await w.recognize(canvas, {}, { text: true, blocks: true });
-  const lines: OcrLine[] = (data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => [...p.lines.map((l) => ({ text: l.text, confidence: l.confidence })), { text: "", confidence: 100 }]));
-  return cleanOcr(lines);
+  const lines = (data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
+  return cleanOcr(withBreaks(lines.map((l) => ({ text: l.text, confidence: l.confidence, top: l.bbox.y0, bottom: l.bbox.y1 }))));
 }

@@ -3,7 +3,7 @@
 // read there by the in-browser OCR, and the text that lands in the message field is compared with the
 // original: characters, links, and the message check's verdict (AI and link fetching off).
 // Usage: npm run build && npx next start -p 3005, then
-//        npx tsx scripts/eval-ocr.mts [http://localhost:3005] [--verbose]
+//        npx tsx scripts/eval-ocr.mts [http://localhost:3005] [--verbose] [--de] [--styles sms-light,mail]
 // Needs Playwright with Chromium.
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -21,7 +21,9 @@ const { chromium } = createRequire(import.meta.url)("playwright") as any;
 type Row = { label: number; text: string; lang: "de" | "en" };
 const load = (f: string, lang: "de" | "en") => readFileSync(new URL(`../ml/text-eval/${f}`, import.meta.url), "utf8").trim().split("\n").map((l) => ({ ...JSON.parse(l), lang }) as Row);
 // All German handcrafted messages; the English sample is pre-tokenised spam, so only every 5th row.
-const rows = [...load("de_handcrafted.jsonl", "de"), ...load("en_sample.jsonl", "en").filter((_, i) => i % 5 === 0)];
+const rows = [...load("de_handcrafted.jsonl", "de"), ...(process.argv.includes("--de") ? [] : load("en_sample.jsonl", "en").filter((_, i) => i % 5 === 0))];
+const stylesArg = process.argv.indexOf("--styles");
+const only = stylesArg > 0 ? process.argv[stylesArg + 1].split(",") : null;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const linkify = (s: string) => esc(s).replace(/(https?:\/\/[^\s]+|www\.[^\s]+)/g, '<u style="color:#0a84ff">$1</u>');
@@ -61,8 +63,8 @@ await app.route("**/api/scan", (r: { fulfill: (o: object) => void }) => r.fulfil
 await app.goto(`${base}/de`, { waitUntil: "networkidle" });
 const tmp = mkdtempSync(join(tmpdir(), "ocr-eval-"));
 
-const results: { style: string; label: number; sim: number; urls: number; urlsFound: number; same: boolean; read: boolean; ms: number; orig: string; ocr: string; v0: string; v1: string }[] = [];
-for (const [style, render] of Object.entries(STYLES)) {
+const results: { want: string[]; got: string[]; style: string; label: number; sim: number; urls: number; urlsFound: number; same: boolean; read: boolean; ms: number; orig: string; ocr: string; v0: string; v1: string }[] = [];
+for (const [style, render] of Object.entries(STYLES).filter(([k]) => !only || only.includes(k))) {
   for (const [i, r] of rows.entries()) {
     await shotPage.setContent(render(r.text));
     const h = await shotPage.evaluate(() => document.body.scrollHeight);
@@ -87,7 +89,7 @@ for (const [style, render] of Object.entries(STYLES)) {
     const want = extractUrls(r.text);
     const got = new Set(extractUrls(text));
     const [v0, v1] = [await verdictOf(r.text, r.lang), read ? await verdictOf(text, r.lang) : { verdict: "none", score: 0 }];
-    results.push({ style, label: r.label, sim: similarity(r.text, text), urls: want.length, urlsFound: want.filter((u) => got.has(u)).length, same: v0.verdict === v1.verdict, read, ms, orig: r.text, ocr: text, v0: `${v0.verdict} ${v0.score}`, v1: `${v1.verdict} ${v1.score}` });
+    results.push({ want, got: [...got], style, label: r.label, sim: similarity(r.text, text), urls: want.length, urlsFound: want.filter((u) => got.has(u)).length, same: v0.verdict === v1.verdict, read, ms, orig: r.text, ocr: text, v0: `${v0.verdict} ${v0.score}`, v1: `${v1.verdict} ${v1.score}` });
     // An error message from the last image would end the next wait at once.
     if (!read) await app.goto(`${base}/de`, { waitUntil: "networkidle" });
   }
@@ -98,7 +100,7 @@ rmSync(tmp, { recursive: true, force: true });
 const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}%` : "–");
 console.log(`In-browser OCR, ${rows.length} messages per style (${rows.filter((r) => r.lang === "de").length} German, ${rows.filter((r) => r.lang === "en").length} English); verdict = message check without AI and link fetching\n`);
 console.log("style       read   characters  links found   same verdict  phishing still ≥ suspicious   median ms");
-for (const style of Object.keys(STYLES)) {
+for (const style of Object.keys(STYLES).filter((k) => !only || only.includes(k))) {
   const s = results.filter((r) => r.style === style);
   const phish = s.filter((r) => r.label === 1 && r.v0.split(" ")[0] !== "safe");
   const kept = phish.filter((r) => r.v1.split(" ")[0] === "suspicious" || r.v1.split(" ")[0] === "dangerous");
@@ -109,4 +111,4 @@ for (const style of Object.keys(STYLES)) {
 }
 if (verbose)
   for (const r of results.filter((r) => !r.same || r.urlsFound < r.urls))
-    console.log(`\n[${r.style}] ${r.v0} -> ${r.v1}\n  original: ${r.orig.slice(0, 160)}\n  ocr:      ${r.ocr.replace(/\n/g, " ").slice(0, 160)}`);
+    console.log(`\n[${r.style}] ${r.v0} -> ${r.v1}\n  original: ${r.orig.slice(0, 160)}\n  ocr:      ${r.ocr.replace(/\n/g, " ").slice(0, 160)}${r.urlsFound < r.urls ? `\n  links:    ${r.want.join(" ")} -> ${r.got.join(" ") || "none"}` : ""}`);
