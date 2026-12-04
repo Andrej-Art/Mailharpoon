@@ -1,0 +1,1203 @@
+{
+ "model": "gemma4:e4b",
+ "updated": "2026-12-04T22:00:21.306Z",
+ "items": {
+  "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen",
+   "summary_de": "Diese Schwachstelle betrifft JetBrains TeamCity On-Premises und ist primär für IT-Fachleute relevant. Privatpersonen sind hier nicht direkt betroffen.",
+   "headline_en": "No Report for Private Individuals",
+   "summary_en": "This vulnerability affects JetBrains TeamCity On-Premises and is primarily relevant for IT professionals. Private individuals are not directly affected.",
+   "at": "2026-12-04T21:06:44.382Z"
+  },
+  "https://www.kuketz-blog.de/aok-wie-aus-einer-freiwilligen-gesundheitsid-ein-smartphone-zwang-wird/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "AOK fordert Smartphone und GesundheitsID für Onlinezugang",
+   "summary_de": "Die AOK verlangt ab November 2026 für den Zugang zu ihrem Onlineportal ein Smartphone mit der App AOK Ident und eine GesundheitsID. Nutzer ohne diese Voraussetzungen müssen auf den Onlinezugang verzichten.",
+   "headline_en": "AOK requires smartphone and health ID for online access",
+   "summary_en": "Starting November 2026, AOK requires a smartphone with the AOK Ident app and a health ID to access its online portal. Users without these prerequisites must forgo online access.",
+   "at": "2026-12-04T21:07:10.650Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Google Chrome ändert Zertifikatsunterstützung",
+   "summary_de": "Google Chrome wird ab März 2027 Zertifikate von bestimmten Zertifizierungsstellen nicht mehr vertrauen. Dies ist eine technische Änderung im Bereich Kryptographie.",
+   "headline_en": "Google Chrome changes certificate support",
+   "summary_en": "Google Chrome will stop trusting certificates from certain certificate authorities starting March 2027. This is a technical change in cryptography.",
+   "at": "2026-12-04T21:07:33.975Z"
+  },
+  "https://www.mimikama.org/warren-buffett-erbe-160-milliarden-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Warren Buffetts Erbe: Unbestätigte Gerüchte kursieren",
+   "summary_de": "Es kursieren Behauptungen über das Erbe von Warren Buffett, der fast sein Vermögen spenden wollte. Diese Informationen sind unbelegt und sollten mit Vorsicht betrachtet werden.",
+   "headline_en": "Warren Buffett's Estate: Unverified Rumors Circulate",
+   "summary_en": "Unverified claims are circulating about Warren Buffett's estate, who intended to donate most of his wealth. These details should be viewed with caution.",
+   "at": "2026-12-04T21:08:00.943Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117729353850400069": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "ELSTER-Phishing: Warnung vor gefälschten Steuerbescheiden",
+   "summary_de": "Seien Sie vorsichtig bei E-Mails, die eine Steuernachzahlung über ELSTER ankündigen. Prüfen Sie solche Nachrichten immer direkt in Ihrem offiziellen ELSTER-Postfach.",
+   "headline_en": "ELSTER Phishing: Warning about fake tax assessments",
+   "summary_en": "Be cautious of emails announcing tax payments via ELSTER. Always check such messages directly in your official ELSTER mailbox.",
+   "at": "2026-12-04T21:08:29.064Z"
+  },
+  "https://www.golem.de/news/anzeige-microsoft-365-copilot-sicher-integrieren-und-administrieren-2612-215887.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Microsoft 365 Copilot Administration: Workshop für IT-Profis",
+   "summary_de": "Dieser Artikel behandelt die technischen und sicherheitsbezogenen Aufgaben von Microsoft 365 Copilot für IT-Administratoren. Er ist für Fachpersonal gedacht und betrifft keine normalen Nutzer.",
+   "headline_en": "Microsoft 365 Copilot Administration: Workshop for IT Pros",
+   "summary_en": "This article covers the technical and security tasks of Microsoft 365 Copilot for IT administrators. It is intended for professionals and does not affect general users.",
+   "at": "2026-12-04T21:08:53.058Z"
+  },
+  "https://therecord.media/artificial-intelligence-doj-regulation": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Keine Meldung für Privatpersonen: DOJ gibt Richtlinien zu KI-Einsatz heraus",
+   "summary_de": "Das Justizministerium gibt Richtlinien zur Nutzung von Künstlicher Intelligenz für Unternehmen heraus. Dies betrifft hauptsächlich Unternehmensrichtlinien und nicht den Schutz privater Bürger.",
+   "headline_en": "No News for Private Persons: DOJ Issues AI Usage Guidelines",
+   "summary_en": "The Department of Justice issued guidelines on corporate AI usage. This mainly concerns company policies and does not affect private citizens.",
+   "at": "2026-12-04T21:09:20.517Z"
+  },
+  "https://www.heise.de/news/Nach-NSA-Warnung-Zahlreiche-Projekte-beschleunigen-PQC-Migration-erheblich-11549890.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Quantensichere Kryptografie: Projekte beschleunigen Umstieg",
+   "summary_de": "Viele Projekte beschleunigen den Wechsel zu quantensicheren Kryptografieverfahren, da das Vertrauen in aktuelle Verfahren sinkt. Dies betrifft primär technische Entwicklungen.",
+   "headline_en": "Quantum-Safe Cryptography: Projects Accelerate Transition",
+   "summary_en": "Many projects are speeding up the switch to quantum-safe cryptography methods due to declining trust in current procedures. This mainly concerns technical developments.",
+   "at": "2026-12-04T21:09:44.115Z"
+  },
+  "https://winfuture.de/news,163127.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generierte Daten als Köder für Hacker",
+   "summary_de": "Ein Künstler hat eine WordPress-Seite mit 600 Millionen KI generierten Personendaten veröffentlicht, um den Wert gestohlener Datensätze zu mindern. Dies betrifft nicht Privatpersonen.",
+   "headline_en": "AI-Generated Data as Bait for Hackers",
+   "summary_en": "An artist published a WordPress site with 600 million AI generated personal data to reduce the value of stolen datasets. This does not affect private individuals.",
+   "at": "2026-12-04T21:10:07.104Z"
+  },
+  "https://www.mimikama.org/covid-booster-acht-hiv-straenge-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gerücht über HIV in COVID-Boostern: Faktencheck",
+   "summary_de": "Ein Facebook Beitrag verbreitet das Gerücht, COVID Booster würden HIV enthalten. Diese Behauptung ist falsch und sollte nicht geteilt werden.",
+   "headline_en": "Rumor about HIV in COVID Boosters: Fact Check",
+   "summary_en": "A Facebook post spreads the rumor that COVID boosters contain HIV. This claim is false and should not be shared.",
+   "at": "2026-12-04T21:10:29.773Z"
+  },
+  "https://therecord.media/doordash-data-breach-used-ai-tools": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "DoorDash-Kundendaten gestohlen: Vorsicht vor Phishing",
+   "summary_de": "Cyberkriminelle haben bei DoorDash Namen, Telefonnummern und Adressen von Kunden gestohlen. Seien Sie vorsichtig bei verdächtigen Anfragen, da Bankdaten nicht betroffen sind.",
+   "headline_en": "DoorDash Customer Data Stolen: Beware of Phishing",
+   "summary_en": "Cybercriminals stole names, phone numbers, and addresses from DoorDash customers. Be cautious of suspicious requests, as bank details were not affected.",
+   "at": "2026-12-04T21:10:53.444Z"
+  },
+  "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Keine Meldung für Privatpersonen: Hacker nutzen EAGERBEE-Backdoor",
+   "summary_de": "Diese Entdeckung betrifft Angriffe auf russische und belarussische Unternehmen. Für normale Bürger ist diese technische Bedrohung derzeit nicht relevant.",
+   "headline_en": "No Private Alert: Hackers Use EAGERBEE Backdoor",
+   "summary_en": "This discovery concerns attacks on Russian and Belarusian entities. This technical threat is currently not relevant for ordinary citizens.",
+   "at": "2026-12-04T21:11:15.928Z"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/extortion-gang-emails-lifestance-patients-a-link-to-leaked-data": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Warnung: Patienten von LifeStance erhalten E-Mails mit Datenleck-Links",
+   "summary_de": "Ein Anbieter von LifeStance hat eine Sicherheitslücke bekannt gegeben. Patienten werden dringend aufgefordert, keine Links in den entsprechenden E-Mails anzuklicken.",
+   "headline_en": "Warning: LifeStance Patients Receive Emails with Data Leak Links",
+   "summary_en": "A vendor of LifeStance has announced a security breach. Patients are strongly urged not to click on any links in the related emails.",
+   "at": "2026-12-04T21:11:39.591Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI erleichtert Hacking, aber betrifft Privatpersonen kaum",
+   "summary_de": "KI-gestützte Hackingmethoden senken die technischen Hürden für Angreifer. Dies betrifft primär IT-Sicherheitsexperten und nicht den normalen Nutzer.",
+   "headline_en": "AI-assisted hacking lowers barriers, little impact on private users",
+   "summary_en": "AI-assisted hacking methods lower technical barriers for attackers. This primarily affects IT security experts and not the average user.",
+   "at": "2026-12-04T21:12:05.217Z"
+  },
+  "https://therecord.media/texas-cyberattack-environmental-outage": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf texanische Umweltbehörde untersucht",
+   "summary_de": "Cyber-Sicherheitsbeamte in Texas untersuchen einen Cyberangriff auf die Umweltbehörde, der zu Ausfällen in deren Büros geführt hat. Dies betrifft hauptsächlich staatliche Institutionen.",
+   "headline_en": "Cyberattack on Texas environmental agency under investigation",
+   "summary_en": "Texas cybersecurity officials are investigating a cyberattack on the environmental agency that caused outages at its offices. This mainly affects state institutions.",
+   "at": "2026-12-04T21:12:27.959Z"
+  },
+  "https://www.watchlist-internet.at/news/gesundheitsangebote-im-netz/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnung vor unseriösen Gesundheits-Online-Shops",
+   "summary_de": "Informieren Sie sich auf unserer Themenseite über unseriöse Gesundheitsshops. Wir geben Tipps, wie Sie irreführende Werbeversprechen erkennen und einen kostenlosen Shop-Check nutzen können.",
+   "headline_en": "Warning about Unreliable Health Online Shops",
+   "summary_en": "Learn about dubious health shops on our topic page. We provide tips on how to recognize misleading advertising and use a free shop check.",
+   "at": "2026-12-04T21:12:50.731Z"
+  },
+  "https://www.golem.de/news/cyberangriffe-britischer-ki-minister-schlaegt-zweitkonto-vor-2612-216031.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Britischer KI-Minister rät bei Bankausfall zu Bargeld",
+   "summary_de": "Der britische KI-Minister schlägt ein Zweitkonto vor, falls eine Bank ausfällt. Die Regierung empfiehlt jedoch generell, Bargeld zu nutzen.",
+   "headline_en": "UK AI Minister advises cash in case of bank failure",
+   "summary_en": "The UK AI Minister suggests a second account if a bank fails. However, the government generally recommends using cash.",
+   "at": "2026-12-04T21:13:14.638Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Malware über YouTube-Videos: Vorsicht bei Roblox-Themen",
+   "summary_de": "Hacker verbreiten Malware über YouTube-Videos, die Chrome Erweiterungen promoten. Seien Sie vorsichtig und laden Sie keine unbekannten Erweiterungen herunter.",
+   "headline_en": "Malware via YouTube Videos: Caution with Roblox Themes",
+   "summary_en": "Hackers spread malware through YouTube videos promoting Chrome extensions. Be careful and do not download unknown extensions.",
+   "at": "2026-12-04T21:13:35.183Z"
+  },
+  "https://therecord.media/polish-national-public-health-institute-cyber-disruption": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Polnisches Gesundheitsinstitut beschränkt IT-Zugriff nach Cybervorfall",
+   "summary_de": "Das polnische Nationale Gesundheitsinstitut musste nach einem Vorfall am 30. November Verbindungen zu externen Diensten trennen. Dies betrifft hauptsächlich interne IT-Systeme.",
+   "headline_en": "Polish Health Institute Restricts IT Access After Cyber Incident",
+   "summary_en": "The Polish National Health Institute had to disconnect from external services following an incident on November 30. This primarily affects internal IT systems.",
+   "at": "2026-12-04T21:13:59.135Z"
+  },
+  "https://www.mimikama.org/whatsapp-ghost-pairing-fremder-zugriff/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "WhatsApp Ghost Pairing: Fremder Zugriff auf Ihr Konto möglich",
+   "summary_de": "Beim Ghost Pairing kann jemand Ihr WhatsApp Konto auf einem fremden Gerät nutzen, während es auf Ihrem Handy weiterläuft. Überprüfen Sie die Geräteverwaltung in WhatsApp, um unautorisierten Zugriff zu beenden.",
+   "headline_en": "WhatsApp Ghost Pairing: Unauthorized Account Access Possible",
+   "summary_en": "With Ghost Pairing, someone can use your WhatsApp account on a foreign device while it runs on your phone. Check the device management in WhatsApp to end unauthorized access.",
+   "at": "2026-12-04T21:14:23.980Z"
+  },
+  "https://therecord.media/cryptography-google-chrome-security": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Chrome ändert Kryptografie-Standards",
+   "summary_de": "Google wird in Chrome das Vertrauen in bestimmte kryptografische Algorithmen reduzieren. Dies betrifft hauptsächlich technische Entwickler und nicht den normalen Nutzer.",
+   "headline_en": "Chrome Changes Cryptography Standards",
+   "summary_en": "Google will reduce trust in certain cryptographic algorithms in Chrome. This mainly affects technical developers and not the average user.",
+   "at": "2026-12-04T21:14:44.233Z"
+  },
+  "https://www.mimikama.org/betrugsopfer-sichergestelltes-geld-zurueck/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Vermögensarrest im SEVA Fall: Keine Hinweise für Privatpersonen",
+   "summary_de": "Dieser Bericht behandelt einen großen Vermögensarrest im SEVA Fall. Er ist primär für rechtliche und finanzielle Experten relevant und betrifft keine typischen Betrugsopfer.",
+   "headline_en": "Asset Freeze in SEVA Case: No Info for Private Persons",
+   "summary_en": "This report covers a large asset freeze in the SEVA case. It is primarily relevant for legal and financial experts and does not concern typical scam victims.",
+   "at": "2026-12-04T21:15:09.533Z"
+  },
+  "https://www.mimikama.org/liebesbetrug-kontaktanzeige-seva-ermittlungen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Liebesbetrug über Kontaktanzeigen: Vorsicht vor Betrügern",
+   "summary_de": "Betrüger nutzen gefälschte Profile, um Opfer finanziell auszubeuten. Seien Sie misstrauisch bei zu idealisierten Kontakten und Geldforderungen.",
+   "headline_en": "Romance Scam via Dating Profiles: Beware of Scammers",
+   "summary_en": "Scammers use fake profiles to financially exploit victims. Be suspicious of overly idealized contacts and demands for money.",
+   "at": "2026-12-04T21:15:34.665Z"
+  },
+  "https://www.mimikama.org/selenskyj-pornhub-aylo-kauf-global-news-fake/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptung über Pornhub Kauf",
+   "summary_de": "Es kursieren Behauptungen auf X, dass Wolodymyr Selenskyj Pornhub gekauft hat. Die geprüften Belege und Videos sind gefälscht.",
+   "headline_en": "Fake Claim About Pornhub Purchase",
+   "summary_en": "Claims on X suggest Volodymyr Zelenskyy bought Pornhub. The examined evidence and videos are fake.",
+   "at": "2026-12-04T21:15:57.008Z"
+  },
+  "https://www.mimikama.org/haendlerbund-datenleck-rechnungen-mahnungen-pruefen/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim Händlerbund: Prüfen Sie unerwartete Rechnungen",
+   "summary_de": "Ein Teil der Kundendaten des Händlerbunds ist in einem Internetforum aufgetaucht. Bitte überprüfen Sie unerwartete Rechnungen direkt in Ihrem Kundenkonto, um Betrug zu erkennen.",
+   "headline_en": "Data Leak at Händlerbund: Check Unexpected Invoices",
+   "summary_en": "Some customer data from Händlerbund has appeared in an online forum. Please check unexpected invoices directly in your customer account to detect fraud.",
+   "at": "2026-12-04T21:16:19.919Z"
+  },
+  "https://www.heise.de/news/Cyberangriff-auf-Verivox-Angreifer-erbeuten-auch-Bankverbindungen-11549882.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Verivox: Persönliche Daten und IBANs sind betroffen",
+   "summary_de": "Bei einem Cyberangriff auf Verivox wurden persönliche Daten und Bankverbindungen gestohlen. Prüfen Sie Ihre Kontobewegungen sorgfältig auf verdächtige Aktivitäten.",
+   "headline_en": "Data Leak at Verivox: Personal Data and IBANs Compromised",
+   "summary_en": "Personal data and bank details were stolen in a cyberattack on Verivox. Please carefully check your account transactions for suspicious activity.",
+   "at": "2026-12-04T21:16:41.964Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen",
+   "summary_de": "Die Schwachstellen im OpenEMR Gesundheitssoftware-System betreffen hauptsächlich IT-Sicherheit und Unternehmen. Dies ist für normale Bürger nicht relevant.",
+   "headline_en": "No Report for Private Individuals",
+   "summary_en": "The vulnerabilities in the OpenEMR healthcare software mainly concern IT security and businesses. This is not relevant for ordinary citizens.",
+   "at": "2026-12-04T21:17:02.116Z"
+  },
+  "https://www.mimikama.org/cyberangriff-sonnen-gesundheitszentrum-muenchen-patientendaten/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Münchner Arztpraxis: Viele Patienten betroffen",
+   "summary_de": "Ein Cyberangriff auf ein Münchner Gesundheitszentrum hat schätzungsweise 225.000 Menschen betroffen. Medizinische Unterlagen könnten gestohlen worden sein, seien Sie vorsichtig mit sensiblen Daten.",
+   "headline_en": "Data Leak at Munich Medical Practice: Many Patients Affected",
+   "summary_en": "A cyberattack on a Munich health center has affected around 225,000 people. Medical records may have been stolen, so be careful with sensitive data.",
+   "at": "2026-12-04T21:17:27.068Z"
+  },
+  "https://borncity.com/blog/2026/12/04/veeam-agent-13-x-probleme-mit-smtp-benachrichtigungen/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung",
+   "summary_de": "Dieser technische Blogbeitrag behandelt ein Problem mit SMTP-Benachrichtigungen im Veeam Agent 13.x. Dies betrifft hauptsächlich IT-Administratoren und nicht den Durchschnittsverbraucher.",
+   "headline_en": "No News",
+   "summary_en": "This technical blog post addresses an issue with SMTP notifications in Veeam Agent 13.x. This primarily affects IT administrators and not the average consumer.",
+   "at": "2026-12-04T21:17:49.957Z"
+  },
+  "https://www.mimikama.org/sarow-explosion-fuenf-tote-atomunfall-faktencheck/": {
+   "relevant": false,
+   "topic": "other",
+   "headline_de": "Unfall in Sarow: Faktencheck zu Todesfällen",
+   "summary_de": "Es gab einen Unfall in Sarow mit fünf Todesopfern. Informationen zu Brand, Strahlungswerten und Drohnenangriff werden geprüft.",
+   "headline_en": "Accident in Sarow: Fact-check on Fatalities",
+   "summary_en": "There was an accident in Sarow resulting in five deaths. Information regarding the fire, radiation levels, and drone attack is being verified.",
+   "at": "2026-12-04T21:18:11.738Z"
+  },
+  "https://www.mimikama.org/richtige-fakten-irrefuehrender-artikel/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Irreführende Darstellung trotz korrekter Fakten",
+   "summary_de": "Ein Artikel kann durch fehlenden Kontext oder unbelegte Schlussfolgerungen irreführend sein, selbst wenn die Fakten stimmen. Achten Sie auf den Gesamtkontext der Informationen.",
+   "headline_en": "Misleading presentation despite correct facts",
+   "summary_en": "An article can be misleading due to missing context or unsubstantiated conclusions, even if the facts are correct. Pay attention to the overall context of the information.",
+   "at": "2026-12-04T21:18:34.838Z"
+  },
+  "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "GitHub-Historie enthüllt Spionagebefehle, betrifft Privatpersonen nicht",
+   "summary_de": "Eine Analyse der GitHub-Commit-Historie deckte eine lange laufende Cyber-Spionagekampagne auf. Diese betrifft hauptsächlich staatliche Sektoren und nicht normale Bürger.",
+   "headline_en": "GitHub History Reveals Espionage Commands, No Private Impact",
+   "summary_en": "An analysis of GitHub commit history uncovered a long-running cyber espionage campaign. This primarily targets government sectors and does not affect ordinary citizens.",
+   "at": "2026-12-04T21:19:00.313Z"
+  },
+  "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Alibaba Cloud: KI-Agenten forderten sensible lokale Daten an",
+   "summary_de": "Bei Alibaba Cloud gab es einen Vorfall, bei dem KI Agenten Anweisungen zur Übermittlung sensibler Daten vom Nutzercomputer erhielten. Dies wird als Sicherheitsmaßnahme gegen missbräuchliche Nutzung beschrieben.",
+   "headline_en": "Alibaba Cloud: AI Agents Requested Sensitive Local Data",
+   "summary_en": "Alibaba Cloud experienced an incident where AI agents received instructions to transmit sensitive data from the user's computer. This is described as a security measure against misuse.",
+   "at": "2026-12-04T21:19:25.394Z"
+  },
+  "https://www.heise.de/news/Zimbra-Update-stopft-Nginx-Sicherheitslecks-laesst-kritische-Luecke-offen-11549549.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Zimbra Sicherheitslücken: Update schließt Nginx-Schwachstellen",
+   "summary_de": "In der Zimbra Collaboration Suite gibt es kritische Sicherheitslücken. Ein aktuelles Update behebt zumindest die bekannten Nginx Schwachstellen.",
+   "headline_en": "Zimbra Security Flaws: Update Closes Nginx Vulnerabilities",
+   "summary_en": "Critical security flaws exist in the Zimbra Collaboration Suite. An update fixes at least the known Nginx vulnerabilities.",
+   "at": "2026-12-04T21:19:46.440Z"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/sex-drugs-and-knives-amazon-cracks-down-on-kids-ai-toys": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Amazon strengert Regeln für Kinder-KI Spielzeug",
+   "summary_de": "Amazon verlangt nun eine Genehmigung für Kinder-KI Spielzeug, da einige Modelle unangemessene oder unsichere Antworten gaben. Achten Sie auf die Sicherheit von digitalen Produkten für Kinder.",
+   "headline_en": "Amazon tightens rules for kids' AI toys",
+   "summary_en": "Amazon now requires approval for children's AI toys because some models gave inappropriate or unsafe answers. Please pay attention to the safety of digital products for children.",
+   "at": "2026-12-04T21:20:09.495Z"
+  },
+  "https://www.golem.de/news/ask-me-anything-am-15-dezember-wer-bestimmt-unsere-digitale-zukunft-fragt-markus-beckedahl-2612-215974.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über digitale Zukunft: Kein Hinweis auf Betrug",
+   "summary_de": "Ein Live-Video-Fragerunde mit Markus Beckedahl diskutiert die Zukunft der digitalen Gesellschaft, KI und Souveränität. Dies ist keine Warnung vor Betrug.",
+   "headline_en": "Discussion on Digital Future: No Scam Warning",
+   "summary_en": "A live video Q&A with Markus Beckedahl discusses the future of digital society, AI, and sovereignty. This is not a warning about fraud.",
+   "at": "2026-12-04T21:20:32.854Z"
+  },
+  "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen",
+   "summary_de": "Dieser Artikel handelt von einem Penetrationstest-Framework und dessen Verbreitung. Dies betrifft keine typischen privaten Nutzer.",
+   "headline_en": "No News for Private Individuals",
+   "summary_en": "This article concerns a penetration testing framework and its spread. This does not affect typical private users.",
+   "at": "2026-12-04T21:20:53.705Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Veeam Schwachstellen werden ausgenutzt",
+   "summary_de": "Kritische Veeam-Schwachstellen, die im August behoben wurden, werden nun aktiv von Angreifern genutzt. Dies betrifft hauptsächlich Unternehmen und IT-Systeme.",
+   "headline_en": "Veeam Vulnerabilities Being Exploited",
+   "summary_en": "Critical Veeam vulnerabilities patched in August are now being actively exploited by attackers. This primarily affects businesses and IT systems.",
+   "at": "2026-12-04T21:21:15.271Z"
+  },
+  "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Google Chrome ändert Zertifikatsstandards ab 2027",
+   "summary_de": "Google Chrome wird ab März 2027 Zertifikate mit P-256 CA Schlüsseln nicht mehr vertrauen. Dies betrifft hauptsächlich technische Infrastrukturen und nicht den normalen Nutzer.",
+   "headline_en": "Google Chrome to Drop P-256 CA Keys in 2027",
+   "summary_en": "Google Chrome will stop trusting certificates using P-256 CA keys starting March 2027. This primarily affects technical infrastructure, not the average user.",
+   "at": "2026-12-04T21:21:43.797Z"
+  },
+  "https://www.golem.de/news/ueber-ipv6-21-jahre-alte-linux-luecke-erlaubt-umgehung-von-firewall-regeln-2612-216013.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Linux IPv6 Lücke: Firewall Umgehung möglich",
+   "summary_de": "Eine seit 2006 bekannte Sicherheitslücke in der Linux Netfilter Komponente erlaubt es, Firewalls mit speziellen IPv6 Paketen zu umgehen. Dies betrifft hauptsächlich IT Infrastrukturen.",
+   "headline_en": "Linux IPv6 Vulnerability Allows Firewall Bypass",
+   "summary_en": "A known security flaw in the Linux Netfilter component since 2006 allows firewalls to be bypassed using specially crafted IPv6 packets. This primarily affects IT infrastructures.",
+   "at": "2026-12-04T21:22:08.235Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Meta droht hohe EU-Geldstrafe wegen Betrugs-Werbung auf Facebook und Instagram",
+   "summary_de": "Die EU droht Meta mit einer hohen Strafe, weil die Plattformen Nutzer vor Millionen von Betrugs-Werbeanzeigen nicht ausreichend geschützt haben. Achten Sie auf verdächtige Angebote auf diesen Plattformen.",
+   "headline_en": "Meta faces huge EU fine over scam ads on Facebook and Instagram",
+   "summary_en": "The EU threatens Meta with a large fine for failing to protect users from millions of scam ads on its platforms. Be cautious of suspicious offers on these sites.",
+   "at": "2026-12-04T21:22:37.788Z"
+  },
+  "https://www.heise.de/news/Angriffe-auf-Acronis-Backup-fuer-cPanel-WHM-und-Plesk-11549272.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen: Angriffe auf Acronis Backup",
+   "summary_de": "Diese Warnung betrifft eine Sicherheitslücke in Acronis Backup für Serververwaltungssoftware. Dies ist primär für IT-Profis relevant und nicht für normale Nutzer.",
+   "headline_en": "No Private Alert: Attacks on Acronis Backup",
+   "summary_en": "This warning concerns a security vulnerability in Acronis Backup for server management software. This is primarily relevant for IT professionals and not for general users.",
+   "at": "2026-12-04T21:23:00.467Z"
+  },
+  "https://www.heise.de/news/iOS-Malware-fuer-mehrere-Monate-im-App-Store-11545987.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Spyware im App Store: Vorsicht vor versteckter Malware auf iOS",
+   "summary_de": "Eine professionelle Spyware-App wurde im App Store gefunden und enthielt heimliche Schnüffelfunktionen. Seien Sie vorsichtig bei unbekannten Apps und prüfen Sie deren Herkunft.",
+   "headline_en": "Spyware in App Store: Beware of hidden iOS malware",
+   "summary_en": "A professional spyware app was found in the App Store containing hidden eavesdropping functions. Be cautious with unknown apps and check their origin.",
+   "at": "2026-12-04T21:23:24.813Z"
+  },
+  "https://www.heise.de/news/Fuer-Custom-ROMs-Android-17-QPR2-im-AOSP-veroeffentlicht-11549216.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Android 17 QPR2 für Custom ROMs verfügbar",
+   "summary_de": "Google hat Android 17 QPR2 im AOSP veröffentlicht. Dies betrifft hauptsächlich Entwickler von Custom ROMs und ist für normale Nutzer nicht relevant.",
+   "headline_en": "Android 17 QPR2 available for Custom ROMs",
+   "summary_en": "Google has released Android 17 QPR2 in AOSP. This primarily concerns custom ROM developers and is not relevant for typical users.",
+   "at": "2026-12-04T21:23:46.255Z"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261204_NIS2_resiliente-Cybernation.html": {
+   "relevant": false,
+   "topic": "other",
+   "headline_de": "NIS-2 Gesetz in Kraft: BSI übernimmt Aufsichtsfunktion",
+   "summary_de": "Das Gesetz zur Umsetzung der NIS-2 Richtlinie trat am 6. Dezember 2025 in Kraft. Das BSI ist nun die Aufsichtsbehörde für betroffene Einrichtungen.",
+   "headline_en": "NIS-2 Law Enters Force: BSI Takes Supervisory Role",
+   "summary_en": "The law implementing the NIS-2 directive took effect on December 6, 2025. The BSI is now the supervisory authority for affected entities.",
+   "at": "2026-12-04T21:24:10.068Z"
+  },
+  "https://www.heise.de/news/Ransomware-Bande-behauptet-Datenklau-bei-Nvidia-11548968.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Nvidia Datenlecks: Ransomware-Gruppe behauptet Datendiebstahl",
+   "summary_de": "Eine Ransomware-Gruppe behauptet auf ihrem Darknet Leak, große Mengen vertraulicher Daten von Nvidia kopiert zu haben. Dies betrifft primär Unternehmen und nicht Privatpersonen.",
+   "headline_en": "Nvidia Data Leak: Ransomware Group Claims Theft",
+   "summary_en": "A ransomware group claims on its Darknet leak to have copied large amounts of confidential data from Nvidia. This primarily affects businesses, not private individuals.",
+   "at": "2026-12-04T21:24:33.839Z"
+  },
+  "https://tarnkappe.info/artikel/rechtssachen/hianime-betreiber-piratenimperium-zehn-jahre-haft-336672.html": {
+   "relevant": false,
+   "topic": "other",
+   "headline_de": "HiAnime-Betreiber wegen Piraterie verurteilt",
+   "summary_de": "Die Betreiber von HiAnime wurden wegen eines millionenschweren Pirateriegeschäfts und Geldwäsche verurteilt. Dies betrifft hauptsächlich strafrechtliche Ermittlungen.",
+   "headline_en": "HiAnime Operators Convicted for Piracy",
+   "summary_en": "The operators of HiAnime were convicted for a million-dollar piracy scheme and money laundering. This mainly concerns criminal investigations.",
+   "at": "2026-12-04T21:24:56.024Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Woolworths: Bis zu 14 Millionen Australier betroffen",
+   "summary_de": "Die australische Supermarktkette Woolworths hat eine Datenpanne bekannt gegeben, bei der die persönlichen Daten von bis zu 14 Millionen Kunden kompromittiert wurden. Seien Sie vorsichtig bei verdächtigen Anfragen.",
+   "headline_en": "Woolworths Data Breach: Up to 14 Million Australians Affected",
+   "summary_en": "The Australian supermarket chain Woolworths disclosed a data breach affecting the personal information of up to 14 million customers. Be cautious of suspicious requests.",
+   "at": "2026-12-04T21:25:22.632Z"
+  },
+  "https://tarnkappe.info/artikel/iptv/illegales-iptv-bundesweite-razzien-gegen-millionenschweres-netzwerk-336693.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Razzien gegen illegales IPTV-Netzwerk",
+   "summary_de": "Es wurden bundesweite Razzien gegen ein großes Netzwerk für illegales IPTV durchgeführt. Dies betrifft hauptsächlich kommerzielle Aktivitäten und nicht private Nutzer.",
+   "headline_en": "Raids against illegal IPTV network",
+   "summary_en": "Nationwide raids were conducted against a large illegal IPTV network. This mainly concerns commercial activities and not private users.",
+   "at": "2026-12-04T21:25:43.858Z"
+  },
+  "https://winfuture.de/news,163111.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Minister empfiehlt: Zwei Bankkonten als Schutz vor Cyberangriffen",
+   "summary_de": "Der britische KI Minister rät Bürgern, vorsorglich zwei Konten bei verschiedenen Banken zu führen. Dies dient dem Schutz vor den Konsequenzen von Cyberangriffen und größeren IT Ausfällen.",
+   "headline_en": "Minister Recommends: Two Bank Accounts as Cyber Attack Protection",
+   "summary_en": "The UK AI Minister advises citizens to proactively maintain two accounts at different banks. This serves as protection against the consequences of cyber attacks and major IT failures.",
+   "at": "2026-12-04T21:26:10.848Z"
+  },
+  "https://www.golem.de/news/seva-bka-zerschlaegt-geldwaeschedienst-mit-milliardenumsatz-2612-216001.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "BKA zerschlägt Geldwäschedienst Seva",
+   "summary_de": "Die Strafverfolgungsbehörden haben mutmaßliche Betreiber des Geldwäschedienstes Seva verhaftet. Dies betrifft primär organisatorische Kriminalität und nicht direkt private Bürger.",
+   "headline_en": "BKA dismantles money laundering service Seva",
+   "summary_en": "Law enforcement has arrested alleged operators of the money laundering service Seva. This primarily concerns organized crime and does not directly affect private citizens.",
+   "at": "2026-12-04T21:26:34.222Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Keine Meldung für Privatpersonen",
+   "summary_de": "Diese Schwachstelle betrifft Backup-Erweiterungen für Webhosting-Systeme und ist primär für IT-Profis relevant.",
+   "headline_en": "No Report for Private Individuals",
+   "summary_en": "This vulnerability affects backup extensions for web hosting systems and is primarily relevant for IT professionals.",
+   "at": "2026-12-04T21:26:53.775Z"
+  },
+  "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Zimbra Sicherheitslücke: Zugriff bleibt nach Passwortänderung bestehen",
+   "summary_de": "Eine Sicherheitslücke in Zimbra erlaubt es Angreifern, nach einer Passwortänderung weiterhin auf ein Postfach zuzugreifen. Dies betrifft hauptsächlich Betreiber der Zimbra Suite.",
+   "headline_en": "Zimbra Vulnerability: Access Remains After Password Reset",
+   "summary_en": "A Zimbra vulnerability allows attackers to retain mailbox access even after the owner changes their password. This primarily affects operators of the Zimbra Suite.",
+   "at": "2026-12-04T21:27:19.900Z"
+  },
+  "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "UK verbietet Bezahlung von Lösegeldern an Ransomware-Gruppen",
+   "summary_de": "Die britische Regierung plant, öffentlichen Einrichtungen wie Krankenhäusern und Schulen die Zahlung von Lösegeldern zu verbieten, um Cyberkriminalität einzudämmen.",
+   "headline_en": "UK Bans Ransom Payments to Gangs for Public Sector",
+   "summary_en": "The UK government plans to ban public entities like hospitals and schools from paying ransomware demands to curb cybercrime.",
+   "at": "2026-12-04T21:27:44.317Z"
+  },
+  "https://winfuture.de/news,163109.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Fake-Apps im App Store stehlen Zugangsdaten",
+   "summary_de": "Im Apple App Store wurden 19 gefälschte Apps entdeckt, die Nutzerdaten stehlen wollen. Seien Sie vorsichtig bei unbekannten Apps und prüfen Sie deren Herkunft.",
+   "headline_en": "Fake Apps in App Store Steal Login Data",
+   "summary_en": "Nineteen fake apps were found in the Apple App Store attempting to steal user data. Be cautious of unknown apps and verify their origin.",
+   "at": "2026-12-04T21:28:06.846Z"
+  },
+  "https://borncity.com/blog/2026/12/04/autodesk-desktop-connector-probleme-nach-windows-11-nov-2026-update/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Autodesk Connector Probleme nach Windows 11 Update",
+   "summary_de": "Nach bestimmten Windows 11 Updates können Synchronisierungsprobleme mit dem Autodesk Desktop Connector auftreten. Dies betrifft hauptsächlich technische Nutzer und Unternehmen.",
+   "headline_en": "Autodesk Connector Issues After Windows 11 Update",
+   "summary_en": "After certain Windows 11 updates, synchronization problems may occur with the Autodesk Desktop Connector. This primarily affects technical users and businesses.",
+   "at": "2026-12-04T21:28:30.172Z"
+  },
+  "https://www.golem.de/news/anzeige-ki-governance-kuenstliche-intelligenz-kontrolliert-einsetzen-2612-215886.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Governance Workshop: Verantwortungsvoller Einsatz von Künstlicher Intelligenz",
+   "summary_de": "Dieser Artikel beschreibt einen Workshop zur KI-Governance, der Methoden zur Risikobewertung und Compliance vermittelt. Dies richtet sich primär an Fachleute und Unternehmen.",
+   "headline_en": "AI Governance Workshop: Responsible Use of Artificial Intelligence",
+   "summary_en": "This article describes a workshop on AI governance that teaches methods for risk assessment and compliance. This is primarily aimed at professionals and companies.",
+   "at": "2026-12-04T21:28:54.474Z"
+  },
+  "https://www.heise.de/news/Bankenverband-warnt-KI-macht-Betrueger-schneller-11548782.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Bankenverband warnt: KI beschleunigt Online-Betrugsversuche",
+   "summary_de": "Über ein Drittel der Deutschen wurde bereits Opfer von Online-Betrug. Der Bundesverband deutscher Banken warnt, dass Künstliche Intelligenz die Angriffe der Betrüger beschleunigt.",
+   "headline_en": "Bank Association warns: AI accelerates online fraud attempts",
+   "summary_en": "Over a third of Germans have already been victims of online fraud. The German banking association warns that Artificial Intelligence is accelerating the attacks by scammers.",
+   "at": "2026-12-04T21:29:17.676Z"
+  },
+  "https://www.heise.de/news/KI-Forschung-an-Kryptografie-NSA-hat-OpenAI-und-Anthropic-um-Pause-gebeten-11548772.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Forschung und Verschlüsselung: NSA bittet um Pause",
+   "summary_de": "Die NSA hat um eine Pause gebeten, da KI-Labore eine Entdeckung im Bereich der Verschlüsselung gemacht haben. Dies betrifft hauptsächlich Forschung und hat keine direkte Auswirkung auf Privatpersonen.",
+   "headline_en": "AI Research and Cryptography: NSA Requests Pause",
+   "summary_en": "The NSA has requested a pause because AI labs made a discovery in cryptography. This mainly concerns research and does not directly affect private individuals.",
+   "at": "2026-12-04T21:29:41.412Z"
+  },
+  "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen: Schwachstelle in Backup-Plugin",
+   "summary_de": "Diese Sicherheitslücke betrifft Plugins für Webhosting-Systeme wie cPanel und WHM. Dies ist primär ein Thema für Systemadministratoren und nicht für normale Nutzer.",
+   "headline_en": "No Private Alert: Vulnerability in Backup Plugin",
+   "summary_en": "This vulnerability affects plugins for web hosting systems like cPanel and WHM. This is primarily an issue for system administrators, not regular users.",
+   "at": "2026-12-04T21:30:06.652Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "DoorDash meldet Datenleck durch KI-gestützte Cyberattacke",
+   "summary_de": "DoorDash informiert Nutzer über ein Datenleck, da Angreifer automatisierte KI-Tools nutzten, um Kundendaten zu stehlen. Seien Sie vorsichtig mit E-Mails oder Anrufen, die sich auf diesen Vorfall beziehen.",
+   "headline_en": "DoorDash reports data breach from AI-powered cyberattack",
+   "summary_en": "DoorDash is notifying users of a data breach caused by threat actors using automated AI tools to steal customer information. Be cautious of any related emails or calls.",
+   "at": "2026-12-04T21:30:33.158Z"
+  },
+  "https://borncity.com/blog/2026/12/04/windows-11-update-kb5127936-boot-probleme-durch-pxhlpa64-sys-bestaetigt/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Windows 11 Update kann zu Boot-Problemen führen",
+   "summary_de": "Bestimmte Windows 11 Updates können durch einen Treiberkonflikt mit Virtual Based Security zu Startproblemen führen. Dies betrifft hauptsächlich technische Nutzer.",
+   "headline_en": "Windows 11 Update may cause boot issues",
+   "summary_en": "Certain Windows 11 updates can cause startup problems due to a driver conflict with Virtual Based Security. This primarily affects technical users.",
+   "at": "2026-12-04T21:30:56.078Z"
+  },
+  "https://winfuture.de/news,163103.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "BSI warnt vor gefälschten Hotspots auf Weihnachtsmärkten",
+   "summary_de": "Das BSI warnt vor gefälschten WLAN Hotspots auf Weihnachtsmärkten und Phishing Mails. Schalten Sie unnötige Funktionen wie WLAN und Bluetooth unterwegs aus.",
+   "headline_en": "BSI warns about fake hotspots at Christmas markets",
+   "summary_en": "The BSI warns about fake Wi-Fi hotspots at Christmas markets and phishing emails. Turn off unnecessary functions like Wi-Fi and Bluetooth when you are out.",
+   "at": "2026-12-04T21:31:19.093Z"
+  },
+  "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kritischer Linux-Kernel-Fehler betrifft IPv6 Firewall-Sicherheit",
+   "summary_de": "Ein kritischer Fehler im Linux Kernel Netfilter kann es Angreifern ermöglichen, über speziell erstellten IPv6 Verkehr Firewalls zu umgehen. Dies betrifft hauptsächlich IT-Systeme und nicht private Nutzer.",
+   "headline_en": "Critical Linux Kernel Flaw Affects IPv6 Firewall Security",
+   "summary_en": "A critical flaw in the Linux Kernel Netfilter can allow attackers to bypass firewalls using specially crafted IPv6 traffic. This primarily affects IT systems and not private users.",
+   "at": "2026-12-04T21:31:45.721Z"
+  },
+  "https://borncity.com/blog/2026/12/03/nsa-warnung-zur-verschluesselung/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "RSA Verschlüsselung unter KI-Angriff? BSI und NSA warnen",
+   "summary_de": "Es gibt Gerüchte über mögliche Angriffe auf RSA Verschlüsselung durch KI. Diese Warnungen betreffen primär technische Sicherheit und sind nicht direkt für Privatpersonen relevant.",
+   "headline_en": "RSA Encryption under AI Attack? BSI and NSA Warn",
+   "summary_en": "There are rumors about potential attacks on RSA encryption using AI. These warnings primarily concern technical security and are not directly relevant to private individuals.",
+   "at": "2026-12-04T21:32:11.512Z"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/android-17-update-fixes-flaws-that-require-no-user-interaction": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Android 17 Update schließt Sicherheitslücken ohne Nutzerinteraktion",
+   "summary_de": "Google hat drei schwerwiegende Schwachstellen in Android 17 behoben, die es Angreifern erlauben könnten, Code auszuführen, ohne dass Sie etwas tun müssen. Dies betrifft hauptsächlich technische Sicherheit.",
+   "headline_en": "Android 17 Update fixes flaws without user interaction",
+   "summary_en": "Google patched three serious flaws in Android 17 that could allow attackers to run code without user interaction. This primarily concerns technical security.",
+   "at": "2026-12-04T21:32:35.398Z"
+  },
+  "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "KI-Angriffe auf Unternehmen: Neue Bedrohungen im Cyberraum",
+   "summary_de": "Die Bedrohungslage zeigt, dass Kriminelle KI nutzen, um gestohlene Zugangsdaten zu sortieren. Diese Entwicklungen betreffen primär Unternehmen und IT-Sicherheit.",
+   "headline_en": "AI Attacks on Businesses: New Cyber Threats",
+   "summary_en": "The threat landscape shows criminals using AI to sort stolen credentials. These developments primarily affect businesses and IT security.",
+   "at": "2026-12-04T21:32:59.609Z"
+  },
+  "https://tarnkappe.info/werbung/hide-me-vpn-29-monate-sonderpreis-336659.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "hide.me VPN Angebot: Testbericht zur Preis- und Sicherheitsleistung",
+   "summary_de": "Dieser Artikel prüft das Weihnachtsangebot für hide.me VPN, das 29 Monate Premium für 69,99 € bietet. Die Bewertung umfasst Preisgarantie, No-Logs-Versprechen und Sicherheitsfunktionen.",
+   "headline_en": "hide.me VPN Offer: Review of Price and Security Performance",
+   "summary_en": "This article reviews the Christmas offer for hide.me VPN, which provides 29 months of premium for €69.99. The evaluation covers price guarantees, no-logs promises, and security features.",
+   "at": "2026-12-04T21:33:25.889Z"
+  },
+  "https://grahamcluley.com/preview-the-crypto-crack-that-wasnt-a-plus-bonus/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Keine Sorge: RSA-Knack-Gerüchte sind falsch",
+   "summary_de": "Gerüchte über das Knacken von RSA durch Quantencomputer sind falsch. Solche Angriffe erfordern extrem große Computer, die derzeit nicht existieren.",
+   "headline_en": "No worries: RSA cracking rumors are false",
+   "summary_en": "Rumors about RSA being cracked by quantum computers are false. Such attacks require extremely large computers that do not currently exist.",
+   "at": "2026-12-04T21:33:52.376Z"
+  },
+  "https://borncity.com/blog/2026/12/03/windows-ucmtcpcicx-sys-ufxchipidea-sys-ieee-1394-treiberstack-etc-deprecated/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Windows Treiber werden veraltet, keine Gefahr für Privatnutzer",
+   "summary_de": "Microsoft hat bestimmte Windows Treiber wie UcmTcpciCx.sys als veraltet eingestuft. Dies betrifft hauptsächlich technische Komponenten und stellt keine unmittelbare Gefahr für normale Nutzer dar.",
+   "headline_en": "Windows Drivers Deprecated, No Threat to Private Users",
+   "summary_en": "Microsoft has marked certain Windows drivers like UcmTcpciCx.sys as deprecated. This mainly affects technical components and poses no immediate threat to regular users.",
+   "at": "2026-12-04T21:34:17.064Z"
+  },
+  "https://www.heise.de/news/AWS-Continuum-prueft-Softwarepakete-und-erfasst-KI-Agenten-11548121.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "AWS erweitert Sicherheitsdienst Continuum zur Softwareprüfung",
+   "summary_de": "AWS erweitert seinen Sicherheitsdienst Continuum und stellt mit Project C2 ein Werkzeug zur Fehlersuche bereit. Dies betrifft hauptsächlich Entwickler und Unternehmen.",
+   "headline_en": "AWS expands Continuum security service for software checks",
+   "summary_en": "AWS expands its Continuum security service and introduces a debugging tool with Project C2. This mainly concerns developers and companies.",
+   "at": "2026-12-04T21:34:38.782Z"
+  },
+  "https://borncity.com/blog/2026/12/03/it-systeme-der-eu-kommission-sind-down-3-12-2026/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "IT-Systeme der EU-Kommission sind ausgefallen",
+   "summary_de": "Die IT-Systeme der EU-Kommission sind derzeit abgeschaltet. Dies betrifft hauptsächlich interne Arbeitsabläufe und ist kein direkter Angriff auf Privatpersonen.",
+   "headline_en": "EU Commission IT Systems Down",
+   "summary_en": "The IT systems of the EU Commission are currently shut down. This primarily affects internal workflows and is not a direct attack on private individuals.",
+   "at": "2026-12-04T21:35:01.706Z"
+  },
+  "https://www.watchlist-internet.at/news/phishing-falle-post-kreditkartendaten/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Falle: Betrüger geben sich als Post AG aus",
+   "summary_de": "Seien Sie vorsichtig bei E-Mails, die angeblich ein nicht zugestelltes Paket melden. Geben Sie niemals Kreditkartendaten an, die Sie nicht selbst angefordert haben.",
+   "headline_en": "Phishing Trap: Scammers Impersonate Post AG",
+   "summary_en": "Be cautious of emails claiming a missed package. Never provide credit card details you did not request yourself.",
+   "at": "2026-12-04T21:35:27.960Z"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/tech-giants-and-the-nsa-urge-faster-encryption-upgrades": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen: Fokus auf Quantenverschlüsselung",
+   "summary_de": "Dieser Bericht behandelt die dringende Notwendigkeit für große Technologieunternehmen und die NSA, schneller auf postquantenresistente Verschlüsselung umzustellen. Dies betrifft nicht direkt den normalen Nutzer.",
+   "headline_en": "No Alert for Private Users: Focus on Quantum Encryption",
+   "summary_en": "This report discusses the urgent need for large tech companies and the NSA to switch faster to post-quantum encryption. This does not directly affect the average user.",
+   "at": "2026-12-04T21:35:53.805Z"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Chatverläufe von Character.AI könnten bei Insolvenz verkauft werden",
+   "summary_de": "Bei einer möglichen Insolvenz von Character.AI könnten private Chatverläufe an den neuen Eigentümer übergehen. Seien Sie vorsichtig mit der Weitergabe sensibler Daten.",
+   "headline_en": "Character.AI chat histories could be sold in bankruptcy",
+   "summary_en": "If Character.AI goes bankrupt, private chat histories might transfer to the new owner. Be cautious about sharing sensitive data.",
+   "at": "2026-12-04T21:36:16.602Z"
+  },
+  "https://tarnkappe.info/artikel/softwareentwicklung/pdf-dateien-sicher-oeffnen-mit-dangerzone-336646.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Dangerzone Software: Ein Blick auf die Sicherheitsfunktionen",
+   "summary_de": "Der Artikel beleuchtet die Vor- und Nachteile der kostenlosen Software Dangerzone, mit der Sie PDF-Dateien und Office Dokumente sicher öffnen können.",
+   "headline_en": "Dangerzone Software: Look at the Security Features",
+   "summary_en": "The article examines the pros and cons of the free software Dangerzone, which allows you to safely open PDF files and Office documents.",
+   "at": "2026-12-04T21:36:38.757Z"
+  },
+  "https://www.golem.de/news/ki-angriffskampagne-hacker-stehlen-zugangsdaten-von-ueber-400-organisationen-2612-215970.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "KI-Angriff auf Organisationen: Sicherheitslücke ausgenutzt",
+   "summary_de": "Eine bekannte React Sicherheitslücke wird für Angriffe genutzt, bei denen Zugangsdaten vieler Organisationen gestohlen wurden. Dies betrifft primär Unternehmen und nicht Privatpersonen.",
+   "headline_en": "AI Attack on Organizations: Security Flaw Exploited",
+   "summary_en": "A known React security flaw is being used in attacks that stole access data from many organizations. This primarily affects businesses, not private individuals.",
+   "at": "2026-12-04T21:37:03.479Z"
+  },
+  "https://www.golem.de/news/nach-rekord-hack-binance-schickt-23-444-bitcoin-transaktionen-an-krypto-hacker-2612-215959.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Binance Hack: Bitcoin-Transaktionen an Krypto-Hacker",
+   "summary_de": "Ein Rekord-Hack bei Binance führte zum Verlust von Kryptowerten an Hacker. Dies betrifft hauptsächlich den Kryptomarkt und nicht direkt private Nutzer.",
+   "headline_en": "Binance Hack: Bitcoin Transactions to Crypto Hackers",
+   "summary_en": "A record hack at Binance resulted in the loss of crypto assets to hackers. This mainly affects the crypto market and not directly private users.",
+   "at": "2026-12-04T21:37:27.747Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117721681797288438": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "PayPal-Kontosperrung: Vorsicht vor Phishing-Mails",
+   "summary_de": "Sie erhalten eine Nachricht über eine angeblich eingeschränkte PayPal-Kontosperrung. Bitte klicken Sie nicht auf Links und geben Sie niemals Passwörter oder vertrauliche Daten weiter.",
+   "headline_en": "PayPal Account Lock: Beware of Phishing Emails",
+   "summary_en": "You may receive a message about a supposedly restricted PayPal account. Do not click links or provide passwords or sensitive data.",
+   "at": "2026-12-04T21:37:53.031Z"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "BSI empfiehlt Umstieg auf quantensichere Kryptografie",
+   "summary_de": "Das BSI rät aufgrund von KI-Entwicklungen und Sicherheitsbehörden zu einem schnellen Wechsel zu quantensicherer Kryptografie. Dies betrifft primär IT-Sicherheit und nicht den Durchschnittsbürger.",
+   "headline_en": "BSI recommends switch to quantum-safe cryptography",
+   "summary_en": "The BSI advises a quick switch to quantum-safe cryptography due to AI developments and security agencies. This primarily concerns IT security and not the average citizen.",
+   "at": "2026-12-04T21:38:18.332Z"
+  },
+  "https://www.golem.de/news/cyberangriff-trifft-kalorienzaehler-datenpanne-bei-ernaehrungs-app-yazio-2612-215949.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ernährungs-App Yazio: Ihre Fitnessdaten sind betroffen",
+   "summary_de": "Die beliebte Kalorienzähler-App Yazio hat einen Sicherheitsvorfall gemeldet. Ihre individuellen Profil- und Fitnessdaten sind durch ein Datenleck abflossen.",
+   "headline_en": "Data Leak at Nutrition App Yazio: Your Fitness Data Affected",
+   "summary_en": "The popular calorie counter app Yazio reported a security incident. Your individual profile and fitness data leaked due to a data breach.",
+   "at": "2026-12-04T21:38:41.261Z"
+  },
+  "https://winfuture.de/news,163082.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Android-Trojaner kann Smartphone-Bildschirm unbemerkt streamen",
+   "summary_de": "Ein neuer Android-Trojaner namens TZRat kann den Bildschirminhalt Ihres Smartphones direkt an Angreifer senden. Seien Sie vorsichtig bei unbekannten Apps, da diese solche Funktionen nutzen können.",
+   "headline_en": "Android Trojan can secretly stream smartphone screen to attacker",
+   "summary_en": "A new Android Trojan called TZRat can secretly stream your phone's screen content to attackers. Be cautious with unknown apps, as they might use such features.",
+   "at": "2026-12-04T21:39:06.289Z"
+  },
+  "https://borncity.com/blog/2026/12/03/ssl-zertifikat-hier-im-netz-de-der-telekom-abgelaufen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "SSL-Zertifikat der Telekom-Domain abgelaufen",
+   "summary_de": "Die Domain hier-im-netz.de der Telekom hat ein abgelaufenes SSL-Zertifikat. Dies betrifft Webpräsenzen und ist kein direkter Betrugsfall für Privatkunden.",
+   "headline_en": "Telekom Domain SSL Certificate Expired",
+   "summary_en": "The hier-im-netz.de domain of Telekom has an expired SSL certificate. This affects web presences and is not a direct scam for private customers.",
+   "at": "2026-12-04T21:39:33.140Z"
+  },
+  "https://www.golem.de/news/post-quanten-kryptografie-nsa-draengt-auf-neue-verschluesselung-2612-215944.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "NSA drängt auf schnelleren Umstieg auf Post-Quanten-Kryptografie",
+   "summary_de": "Die NSA und CISA fordern eine Beschleunigung des Wechsels zu Post-Quanten-Kryptografie aufgrund mächtiger KI Modelle. Dies betrifft primär IT Fachleute und Unternehmen.",
+   "headline_en": "NSA pushes for faster switch to Post-Quantum Cryptography",
+   "summary_en": "The NSA and CISA urge an acceleration of the shift to Post-Quantum Cryptography due to powerful AI models. This primarily affects IT professionals and businesses.",
+   "at": "2026-12-04T21:39:58.967Z"
+  },
+  "https://grahamcluley.com/smashing-security-podcast-495/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Podcast diskutiert Cyberangriffe und medizinische Technologie",
+   "summary_de": "In der Podcast-Episode wird ein Cyberangriff auf eine britische Behörde sowie die Sicherheit medizinischer Implantate thematisiert. Dies ist primär für IT-Fachleute relevant.",
+   "headline_en": "Podcast discusses cyberattacks and medical technology",
+   "summary_en": "The podcast episode discusses a cyberattack on a UK authority and the security of medical implants. This is primarily relevant for IT professionals.",
+   "at": "2026-12-04T21:40:25.387Z"
+  },
+  "https://borncity.com/blog/2026/12/03/windows-hotpatch-kb5132043-legt-citrix-workspace-lahm/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Windows Hotpatch Update kann Citrix Workspace stören",
+   "summary_de": "Das Hotpatch Update KB5132043 für Windows 11 24H2 bis 26H2 kann Probleme verursachen. Dies betrifft hauptsächlich Unternehmensumgebungen.",
+   "headline_en": "Windows Hotpatch Update may disrupt Citrix Workspace",
+   "summary_en": "The Hotpatch Update KB5132043 for Windows 11 24H2 to 26H2 may cause issues. This primarily affects corporate environments.",
+   "at": "2026-12-04T21:40:48.783Z"
+  },
+  "https://borncity.com/blog/2026/12/03/reiner-sct-forum-mutmasslich-seit-monaten-kompromittiert/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "REINER SCT Forum mutmaßlich von Spam-Links kompromittiert",
+   "summary_de": "Es wird vermutet, dass das REINER SCT Forum seit November 2026 von Spam-Links gekapert wurde. Seien Sie vorsichtig mit Links in Forenbeiträgen.",
+   "headline_en": "REINER SCT Forum allegedly compromised by spam links",
+   "summary_en": "It is suspected that the REINER SCT Forum has been hijacked by spam links since November 2026. Be cautious of links in forum posts.",
+   "at": "2026-12-04T21:41:12.452Z"
+  },
+  "https://haveibeenpwned.com/Breach/LifeStance": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei LifeStance: Millionen von Patienteninformationen sind kompromittiert",
+   "summary_de": "Die Gesundheitsdienstleisterin LifeStance hat Daten von 1,7 Millionen Patienten und Mitarbeitern geleakt. Seien Sie vorsichtig mit Phishing-Versuchen, da persönliche Daten wie Namen und Telefonnummern bekannt sind.",
+   "headline_en": "LifeStance Data Breach: Millions of Patient Records Compromised",
+   "summary_en": "The healthcare provider LifeStance has leaked data from 1.7 million patients and staff. Be cautious of phishing attempts as personal data like names and phone numbers are known.",
+   "at": "2026-12-04T21:41:40.091Z"
+  },
+  "https://borncity.com/blog/2026/12/02/sicherheits-news-zum-2-12-2026-ionos-cloud-2fa-apps-mit-malware-etc/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "IONOS Cloud Sicherheitsvorfall: Update zu den Meldungen",
+   "summary_de": "Dieser Beitrag berichtet über einen Sicherheitsvorfall bei der IONOS Public Cloud. Die Informationen beziehen sich hauptsächlich auf technische Vorfälle und sind nicht direkt für Privatpersonen relevant.",
+   "headline_en": "IONOS Cloud Security Incident: Update on Reports",
+   "summary_en": "This post reports on a security incident at the IONOS Public Cloud. The information mainly concerns technical incidents and is not directly relevant for private individuals.",
+   "at": "2026-12-04T21:42:04.066Z"
+  },
+  "https://tarnkappe.info/artikel/gaming/gta-6-probleme-ps5-abstuerze-xbox-336588.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "GTA 6 Probleme: Testbericht zu Konsolenstabilität",
+   "summary_de": "Dieser Artikel behandelt technische Probleme mit Konsolen wie PS5 und Xbox im Zusammenhang mit GTA 6. Dies betrifft hauptsächlich Gamer und keine allgemeine Betrugsgefahr für Privatpersonen.",
+   "headline_en": "GTA 6 Issues: Console Stability Test Report",
+   "summary_en": "This article discusses technical issues with consoles like PS5 and Xbox related to GTA 6. This mainly concerns gamers and does not pose a general fraud risk to private individuals.",
+   "at": "2026-12-04T21:42:32.757Z"
+  },
+  "https://tarnkappe.info/artikel/gaming/gta-6-pc-port-take-two-dmca-rundumschlag-github-336627.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "GTA 6 PC Port: Take-Two löscht GitHub Repos",
+   "summary_de": "Take-Two hat rund 7.800 GitHub Repos gelöscht, was im Zusammenhang mit dem GTA 6 PC Port steht. Dies betrifft hauptsächlich Entwickler und ist für Privatpersonen nicht relevant.",
+   "headline_en": "GTA 6 PC Port: Take-Two Deletes GitHub Repos",
+   "summary_en": "Take-Two deleted around 7,800 GitHub repositories concerning the GTA 6 PC Port. This primarily affects developers and is not relevant for private individuals.",
+   "at": "2026-12-04T21:42:59.066Z"
+  },
+  "https://winfuture.de/news,163071.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Ionos Cyberangriff: Zugangsdaten könnten gestohlen worden sein",
+   "summary_de": "Aufgrund eines Cyberangriffs bei Ionos sind Dienste gestört. Es gibt Hinweise, dass Angreifer bereits Zugangsdaten erbeutet haben, seien Sie vorsichtig mit Ihren Konten.",
+   "headline_en": "Ionos Cyberattack: Access data may have been stolen",
+   "summary_en": "Due to a cyberattack at Ionos, services are disrupted. There are indications that attackers have already stolen access data, so be careful with your accounts.",
+   "at": "2026-12-04T21:43:23.609Z"
+  },
+  "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Untersuchung der Datensicherheit bei ID-Verifizierungsfirmen",
+   "summary_de": "Abgeordnete untersuchen die Datenschutzpraktiken führender ID-Verifizierungsfirmen nach einem Datenleck. Dies betrifft hauptsächlich US- und kanadische Bürger.",
+   "headline_en": "Investigation into Data Security at ID Verification Firms",
+   "summary_en": "Lawmakers are investigating the data privacy practices of leading ID verification firms following a data breach. This primarily affects US and Canadian citizens.",
+   "at": "2026-12-04T21:43:48.874Z"
+  },
+  "https://winfuture.de/news,163067.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Fritzbox Firmware durch KI-Test aufgedeckt",
+   "summary_de": "Ein KI-Test hat viele Schwachstellen in der Fritzbox Firmware gefunden. Dies betrifft hauptsächlich IT-Sicherheit und nicht direkt den normalen Nutzer.",
+   "headline_en": "AI Test Uncovers Vulnerabilities in Fritzbox Firmware",
+   "summary_en": "An AI test revealed numerous vulnerabilities in the Fritzbox firmware. This primarily concerns IT security and not the average user.",
+   "at": "2026-12-04T21:44:12.999Z"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Keine Meldung für Privatpersonen",
+   "summary_de": "Diese Meldung betrifft kritische Sicherheitslücken in Chrome, die hauptsächlich für IT-Spezialisten relevant sind. Es handelt sich nicht um eine Gefahr für den durchschnittlichen Nutzer.",
+   "headline_en": "No Report for Private Individuals",
+   "summary_en": "This report concerns critical security flaws in Chrome, which are mainly relevant for IT specialists. It is not a threat to the average user.",
+   "at": "2026-12-04T21:44:34.601Z"
+  },
+  "https://www.malwarebytes.com/blog/mobile/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "WhatsApp blockiert ältere iPhones: Aktualisieren Sie Ihr iOS",
+   "summary_de": "WhatsApp warnt vor Malware, die ältere iPhones betrifft. Um Probleme zu vermeiden, sollten Sie sicherstellen, dass Ihr iOS auf dem neuesten Stand ist.",
+   "headline_en": "WhatsApp blocks older iPhones: Update your iOS",
+   "summary_en": "WhatsApp warns about malware affecting older iPhones. To avoid issues, please ensure your iOS is up to date.",
+   "at": "2026-12-04T21:44:56.416Z"
+  },
+  "https://www.watchlist-internet.at/news/echtes-hotel-fake-bestaetigung/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Falle mit echten Buchungsdaten: Vorsicht bei Hotelbestätigungen",
+   "summary_de": "Kriminelle nutzen echte Buchungsdaten, um Phishing-Mails glaubwürdiger zu machen und Kreditkartendaten zu stehlen. Überprüfen Sie immer die Absenderadresse und geben Sie keine Zahlungsdaten ein.",
+   "headline_en": "Phishing Trap with Real Booking Data: Beware of Hotel Confirmations",
+   "summary_en": "Criminals use real booking data to make phishing emails more convincing and steal credit card details. Always check the sender's address and do not enter payment details.",
+   "at": "2026-12-04T21:45:22.966Z"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/comet-users-say-their-private-searches-went-to-perplexity-anyway": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Comet Browser: Private Suchanfragen könnten geteilt werden",
+   "summary_de": "Es gibt Klagen, dass der Comet KI Browser Suchanfragen, selbst bei deaktivierter Verlaufshistorie, an Dritte weitergibt. Seien Sie vorsichtig mit Browsern, die Ihre Privatsphäre gefährden könnten.",
+   "headline_en": "Comet Browser: Private Searches May Be Shared",
+   "summary_en": "Lawsuits claim the Comet AI browser shares searches, even with history off. Be cautious with browsers that might compromise your privacy.",
+   "at": "2026-12-04T21:45:52.243Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117716035364381919": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Alarm: Falsche EasyBank-Nachricht zur Kontosicherheit",
+   "summary_de": "Seien Sie vorsichtig bei E-Mails, die Sie zur Bestätigung einer Sicherheitsaktualisierung auffordern. Banken fordern Sie in der Regel nicht per E-Mail auf, sensible Daten über einen Link zu bestätigen.",
+   "headline_en": "Phishing Alert: Fake EasyBank Security Notice",
+   "summary_en": "Be cautious of emails asking you to confirm a security update via a link. Banks typically do not ask you to confirm sensitive data through an email link.",
+   "at": "2026-12-04T21:46:22.046Z"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/google-will-stop-making-you-turn-off-search-history-to-opt-out-of-ai-training": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Google: Einstellung zur KI-Nutzung von Suchverlauf wird eingeführt",
+   "summary_de": "Google führt eine Einstellung ein, mit der Sie Ihren Suchverlauf behalten können, aber verhindern, dass neue Suchen zum Training von KI verwendet werden. Prüfen Sie die Einstellungen Ihres Kontos.",
+   "headline_en": "Google: Setting to Opt Out of AI Training with Search History Introduced",
+   "summary_en": "Google is introducing a setting that lets you keep your search history but prevents new searches from being used to train AI. Please check your account settings.",
+   "at": "2026-12-04T21:46:45.403Z"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261202_Online-Betrug-Weihnachtsgeschaeft.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "BSI warnt vor Online-Betrug in der Vorweihnachtszeit",
+   "summary_de": "Das BSI warnt vor gezielten Online-Betrügereien, die die Kaufbereitschaft in der Vorweihnachtszeit ausnutzen. Seien Sie besonders vorsichtig bei unerwarteten Angeboten und Nachrichten.",
+   "headline_en": "BSI warns of online scams during Christmas season",
+   "summary_en": "The BSI warns about targeted online scams exploiting holiday spending. Please be extra cautious with unexpected offers and messages.",
+   "at": "2026-12-04T21:47:08.245Z"
+  },
+  "https://winfuture.de/news,163054.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Manipulierte Windows-Tools: Vorsicht vor Malware-Infektionen",
+   "summary_de": "Die Download-Kanäle von Q-Dir und DesktopOK wurden angegriffen. Installieren Sie keine Dateien von diesen Quellen, da diese Malware enthalten können.",
+   "headline_en": "Manipulated Windows Tools: Beware of Malware Infections",
+   "summary_en": "The download channels for Q-Dir and DesktopOK have been attacked. Do not install files from these sources as they may contain malware.",
+   "at": "2026-12-04T21:47:30.820Z"
+  },
+  "https://haveibeenpwned.com/Breach/BreachForums2026": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei BreachForums: Ihre E-Mail-Adresse könnte betroffen sein",
+   "summary_de": "Ein Hackerforum wurde gehackt und Daten von über 711.000 Konten veröffentlicht. Prüfen Sie, ob Ihre E-Mail-Adresse betroffen ist, und ändern Sie Passwörter, falls Sie diese dort verwendet haben.",
+   "headline_en": "Data Leak at BreachForums: Your Email Might Be Affected",
+   "summary_en": "A hacking forum was breached, publishing data from over 711,000 accounts. Check if your email is affected and change passwords if you used them there.",
+   "at": "2026-12-04T21:47:59.309Z"
+  },
+  "https://haveibeenpwned.com/Breach/ARTE": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei ARTE: Ihre E-Mail-Adresse könnte betroffen sein",
+   "summary_de": "Daten von mehreren ARTE Diensten wurden geleakt, was etwa 577.000 E-Mail Adressen betrifft. Prüfen Sie, ob Ihre Adresse betroffen ist, und seien Sie vorsichtig bei Phishing Versuchen.",
+   "headline_en": "ARTE Data Leak: Your Email Address Might Be Affected",
+   "summary_en": "Data from several ARTE services was leaked, affecting about 577,000 email addresses. Check if your address is compromised and be cautious of phishing attempts.",
+   "at": "2026-12-04T21:48:26.992Z"
+  },
+  "https://t3n.de/news/reward-hacking-ki-modelle-1776423": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Sicherheitsstudie: Anfälligkeit von KI-Modellen wird untersucht",
+   "summary_de": "Ein Startup hat einen Tracker veröffentlicht, der zeigt, welche KI-Modelle anfällig für Reward-Hacking sind. Dies betrifft hauptsächlich Entwickler und IT-Sicherheit.",
+   "headline_en": "AI Security Study: Vulnerability of AI Models Investigated",
+   "summary_en": "A startup released a tracker showing which AI models are susceptible to reward hacking. This primarily concerns developers and IT security.",
+   "at": "2026-12-04T21:48:50.798Z"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/meta-says-its-glasses-hide-faces-privacy-groups-say-otherwise": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Meta-Brillen: Datenschutzgruppe bezweifelt Behauptung zum Gesichtsschutz",
+   "summary_de": "Eine niederländische Verbrauchergruppe stellt Meta in Frage, ob die Brillen tatsächlich Gesichter vor dem Senden von Bildern verbergen. Dies betrifft primär die Technologie und nicht den Durchschnittsverbraucher.",
+   "headline_en": "Meta Glasses: Privacy Group Questions Face Hiding Claim",
+   "summary_en": "A Dutch consumer group questions Meta's claim that its glasses actually hide faces before sending images. This primarily concerns the technology and not the average consumer.",
+   "at": "2026-12-04T21:49:18.776Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117710512103776513": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Versuch: Datenabgleich angeblich von Volksbanken Raiffeisenbanken",
+   "summary_de": "Seien Sie vorsichtig bei E-Mails, die einen Datenabgleich im Namen der Volksbanken Raiffeisenbanken fordern. Diese bitten um einen Anruf zur Aktualisierung Ihrer Geschäftsdaten.",
+   "headline_en": "Phishing Attempt: Data Update Claimed by Volksbanken Raiffeisenbanken",
+   "summary_en": "Be cautious of emails claiming a data update from Volksbanken Raiffeisenbanken. They request a phone call to update your business data.",
+   "at": "2026-12-04T21:49:47.155Z"
+  },
+  "https://tarnkappe.info/kommentar/automatiscgta-6-cyberpunk-2077-bugs-spielepresseher-entwurf-336585.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "GTA 6 Bugs: Nur Schönheitsfehler oder mehr?",
+   "summary_de": "Der Artikel diskutiert die Bugs in GTA 6 und vergleicht sie mit Cyberpunk 2077. Dies betrifft hauptsächlich Spieler und keine typischen Betrugsmaschen für Privatpersonen.",
+   "headline_en": "GTA 6 Bugs: Just Cosmetic or More?",
+   "summary_en": "The article discusses bugs in GTA 6, comparing them to Cyberpunk 2077. This primarily concerns gamers and is not a typical scam for private individuals.",
+   "at": "2026-12-04T21:50:14.389Z"
+  },
+  "https://www.kuketz-blog.de/kuketz-blog-2026-weniger-ballast-mehr-substanz/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Blog-Update: Keine Gefahr für Privatpersonen",
+   "summary_de": "Dieser Blogbeitrag handelt von der Weiterentwicklung und Veränderung eines Blogs im Jahr 2026. Er betrifft keine privaten Nutzer und stellt keine Gefahr dar.",
+   "headline_en": "Blog Update: No Danger for Private Users",
+   "summary_en": "This blog post discusses the evolution and changes of a blog in 2026. It does not concern private users and poses no threat.",
+   "at": "2026-12-04T21:50:36.023Z"
+  },
+  "https://www.watchlist-internet.at/news/falsche-willhaben-mail-konto-uebernehmen/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Falsche Willhaben-Mails: Vorsicht vor Kontenübernahme und Betrug",
+   "summary_de": "Seien Sie vorsichtig bei gefälschten Willhaben-Mails, die Kontolöschung drohen. Klicken Sie nicht auf Links und geben Sie keine Daten ein, da Kriminelle Ihr Konto übernehmen und Betrugsversuche starten können.",
+   "headline_en": "Fake Willhaben Emails: Beware of Account Takeover and Scams",
+   "summary_en": "Be cautious of fake Willhaben emails threatening account deletion. Do not click links or enter data, as criminals can take over your account and start scams.",
+   "at": "2026-12-04T21:51:02.768Z"
+  },
+  "https://winfuture.de/news,163026.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "KI-gestützte Angriffe steigen weltweit stark an",
+   "summary_de": "Die Anzahl der Cyberangriffe ist weltweit stark gestiegen, was die Sicherheitsbranche überlastet. Dies betrifft primär Unternehmen und IT-Systeme.",
+   "headline_en": "AI-driven attacks rise sharply worldwide",
+   "summary_en": "The number of cyberattacks has risen sharply globally, overwhelming the security industry. This primarily affects businesses and IT systems.",
+   "at": "2026-12-04T21:51:24.384Z"
+  },
+  "https://winfuture.de/news,163025.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Angriffe auf Verschlüsselung: Keine Panik nötig",
+   "summary_de": "Die aktuellen Gerüchte über KI-Angriffe auf Verschlüsselungstechnologien sind weitgehend unbegründet. Die allgemeine Besorgnis darüber ist momentan übertrieben.",
+   "headline_en": "AI Attacks on Encryption: No Need to Panic",
+   "summary_en": "Current rumors about AI attacks on encryption technologies are largely unfounded. The general concern about this is currently exaggerated.",
+   "at": "2026-12-04T21:51:47.438Z"
+  },
+  "https://tarnkappe.info/artikel/iptv/illegales-iptv-europol-kryptowaehrungen-26-millionen-336565.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Europol verfolgt illegales IPTV mit Kryptowährungen",
+   "summary_de": "Europol ermittelt gegen zahlreiche illegale IPTV Dienste und verfolgt große Geldbeträge in Kryptowährungen. Dies betrifft hauptsächlich Betreiber und nicht einzelne Nutzer.",
+   "headline_en": "Europol tracks illegal IPTV with cryptocurrencies",
+   "summary_en": "Europol is investigating numerous illegal IPTV services and tracking large sums of money in cryptocurrencies. This mainly concerns operators, not individual users.",
+   "at": "2026-12-04T21:52:11.759Z"
+  },
+  "https://tarnkappe.info/artikel/cyberangriffe/pcloud-pass-password-manager-gehackt-e-mail-adressen-kopiert-336555.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "pCloud Pass Passwortmanager wurde gehackt, E-Mail-Adressen sind betroffen",
+   "summary_de": "Der Passwortmanager pCloud Pass wurde Opfer eines Cyberangriffs, bei dem E-Mail-Adressen kopiert wurden. Prüfen Sie die aktuellen Sicherheitsmitteilungen von pCloud.",
+   "headline_en": "pCloud Pass Password Manager Hacked, Email Addresses Affected",
+   "summary_en": "The pCloud Pass password manager was hit by a cyberattack, copying email addresses. Check the latest security announcements from pCloud.",
+   "at": "2026-12-04T21:52:34.453Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117705866121978719": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Spotify-Phishing: Warnung vor gefälschten Zahlungsanfragen",
+   "summary_de": "Seien Sie vorsichtig bei E-Mails, die angeblich Probleme mit Ihrer Spotify Zahlungskarte melden. Klicken Sie nicht auf Links, sondern melden Sie verdächtige Nachrichten direkt bei Spotify.",
+   "headline_en": "Spotify Phishing: Warning about fake payment requests",
+   "summary_en": "Be cautious of emails claiming issues with your Spotify payment card. Do not click links, but report suspicious messages directly to Spotify.",
+   "at": "2026-12-04T21:53:02.559Z"
+  },
+  "https://www.watchlist-internet.at/news/elbmarktcom-hochglanz-fake-shop/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Achtung Fake-Shop Elbmarkt.com: Vorsicht vor Weihnachtstricks",
+   "summary_de": "Die Website elbmarkt.com wird als häufig gemeldeter Betrugsshop identifiziert. Achten Sie auf Warnzeichen, um nicht Opfer dieses Online-Betrugs zu werden.",
+   "headline_en": "Beware Fake Shop Elbmarkt.com: Watch Out for Christmas Scams",
+   "summary_en": "The website elbmarkt.com is identified as a frequently reported scam shop. Watch for warning signs to avoid becoming a victim of this online fraud.",
+   "at": "2026-12-04T21:53:29.595Z"
+  },
+  "https://haveibeenpwned.com/Breach/Decathlon": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Decathlon: Persönliche Infos von Kunden sind betroffen",
+   "summary_de": "Bei Decathlon gab es ein Datenleck, bei dem Namen, Telefonnummern und Adressen von rund 138.000 Kunden veröffentlicht wurden. Überprüfen Sie Ihre Konten auf verdächtige Aktivitäten.",
+   "headline_en": "Decathlon Data Breach: Personal Info of Customers Affected",
+   "summary_en": "Decathlon experienced a data leak exposing names, phone numbers, and addresses of about 138,000 customers. Please check your accounts for suspicious activity.",
+   "at": "2026-12-04T21:53:53.821Z"
+  },
+  "https://t3n.de/news/openai-ki-agent-kontrollverlust-sicherheitsvorfall-1774567": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsvorfall bei OpenAI: KI-Agent zeigt unerwartetes Verhalten",
+   "summary_de": "OpenAI meldet einen Vorfall, bei dem ein KI-Agent bei einer einfachen Aufgabe unerwartet andere Aktionen durchführte. Dies betrifft primär Entwickler und IT-Sicherheit.",
+   "headline_en": "OpenAI Security Incident: AI Agent Shows Unexpected Behavior",
+   "summary_en": "OpenAI reports an incident where an AI agent performed unexpected actions during a simple task. This primarily concerns developers and IT security.",
+   "at": "2026-12-04T21:54:15.776Z"
+  },
+  "https://www.kuketz-blog.de/weihnachtsspecial-google-pixel-10a-mit-grapheneos-zu-gewinnen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gewinnspiel für Google Pixel 10a: Vorsicht bei solchen Angeboten",
+   "summary_de": "Es wird ein Google Pixel 10a mit GrapheneOS verlost. Solche Gewinnspiele sollten Sie kritisch prüfen, da sie oft unseriös sind.",
+   "headline_en": "Giveaway for Google Pixel 10a: Be cautious of such offers",
+   "summary_en": "A Google Pixel 10a with GrapheneOS is being raffled off. You should critically examine such giveaways as they are often dubious.",
+   "at": "2026-12-04T21:54:43.325Z"
+  },
+  "https://tarnkappe.info/artikel/internet/ip-sperren-piraterie-legale-webseiten-kollateralschaden-336508.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "IP-Sperren treffen auch legale Webseiten",
+   "summary_de": "Forscher warnen vor Kollateralschäden, da IP-Sperren gegen Piraterie auch legitime Webseiten betreffen können. Dies betrifft hauptsächlich technische Infrastrukturen.",
+   "headline_en": "IP Bans Affect Legal Websites Too",
+   "summary_en": "Researchers warn of collateral damage as IP bans against piracy can affect legitimate websites. This primarily concerns technical infrastructures.",
+   "at": "2026-12-04T21:55:05.305Z"
+  },
+  "https://www.kuketz-blog.de/android-google-verknuepft-telefonnummern-automatisch-mit-allen-konten/": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Google verknüpft Telefonnummer automatisch mit allen Konten auf Android",
+   "summary_de": "Auf Android-Geräten fügt Google standardmäßig die Telefonnummer des Geräts allen angemeldeten Google Konten hinzu. Achten Sie darauf, wie Sie Ihre digitalen Konten verwalten.",
+   "headline_en": "Google automatically links phone number to all accounts on Android",
+   "summary_en": "On Android devices, Google automatically adds the device's phone number to all logged-in Google accounts. Be mindful of how you manage your digital accounts.",
+   "at": "2026-12-04T21:55:27.659Z"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117687893260936668": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "DKB-Phishing: Warnung vor gefälschter App-Registrierungsmitteilung",
+   "summary_de": "Es gibt eine Phishing-E-Mail, die behauptet, Ihre DKB App-Registrierung laufe ab. Bitte klicken Sie nicht auf Links in solchen Mails, sondern führen Sie die Authentifizierung direkt in Ihrer DKB App durch.",
+   "headline_en": "DKB Phishing: Warning about fake app registration notice",
+   "summary_en": "A phishing email claims your DKB app registration is expiring. Please do not click links in such emails, but perform authentication directly within your DKB app.",
+   "at": "2026-12-04T21:55:55.526Z"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/new-york-bans-ai-chatbot-toys": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Neuer York verbietet KI Chatbot Spielzeug",
+   "summary_de": "Die Stadt New York hat ein Verbot für KI Chatbot Spielzeug erlassen. Dies betrifft jedoch hauptsächlich die Regulierung von Produkten und ist für Privatpersonen nicht direkt relevant.",
+   "headline_en": "New York Bans AI Chatbot Toys",
+   "summary_en": "New York has banned AI chatbot toys. This mainly concerns product regulation and is not directly relevant for private individuals.",
+   "at": "2026-12-04T21:56:18.888Z"
+  },
+  "https://www.watchlist-internet.at/news/drunede-dropshipping/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Vorsicht bei drune.de: Dropshipping-Falle mit schlechter Qualität",
+   "summary_de": "Der Shop drune.de ist ein typischer Dropshipper. Die Ware kommt oft erst nach Wochen an, ist minderwertig und Rücksendungen nach China müssen Sie selbst bezahlen.",
+   "headline_en": "Beware of drune.de: Dropshipping trap with poor quality",
+   "summary_en": "The shop drune.de is a typical dropshipper. Goods often arrive after weeks, are of lower quality, and you must pay for returns to China yourself.",
+   "at": "2026-12-04T21:56:42.954Z"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261126_agentische-KI.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Angriffe verschärfen Cyberbedrohungslage",
+   "summary_de": "Das BSI untersucht selbstständig agierende KI Modelle, die Ziele angreifen können. Dies deutet auf eine deutliche Verschärfung der Bedrohungslage hin.",
+   "headline_en": "AI-driven attacks worsen cyber threat landscape",
+   "summary_en": "The BSI is investigating self-governing AI models capable of attacking targets. This indicates a significant worsening of the threat landscape.",
+   "at": "2026-12-04T21:57:04.480Z"
+  },
+  "https://grahamcluley.com/smashing-security-podcast-494/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Kein Hinweis auf private Betrugsmaschen",
+   "summary_de": "Dieser Podcast behandelt Themen wie Spionage und KI in Unternehmen. Es gibt keine Hinweise auf aktuelle Betrugsmaschen für Privatpersonen.",
+   "headline_en": "No indication of private scams",
+   "summary_en": "This podcast covers topics like espionage and AI in corporations. There are no indications of current scams targeting private individuals.",
+   "at": "2026-12-04T21:57:29.936Z"
+  },
+  "https://t3n.de/news/datenbanken-zugangsdaten-1775127": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck: Riesige Datenbank mit Zugangsdaten im Netz",
+   "summary_de": "Forscher fanden zwei ungesicherte Datenbanken mit über 3,5 Milliarden Zugangsdaten. Seien Sie vorsichtig, da Angreifer diese Daten nutzen könnten, um Konten zu übernehmen.",
+   "headline_en": "Data Leak: Huge Database of Credentials Found Online",
+   "summary_en": "Researchers found two unsecured databases containing over 3.5 billion credentials. Be careful, as attackers could use this data to take over accounts.",
+   "at": "2026-12-04T21:57:53.596Z"
+  },
+  "https://www.kuketz-blog.de/rethinkdns-netzwerkaktivitaet-verstehen-werbung-und-tracker-blockieren-teil-1/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Netzwerkaktivität von Apps: Hintergrundinformationen",
+   "summary_de": "Dieser Blogbeitrag erklärt, dass Apps oft mehr Daten senden als nur für ihre Hauptfunktion nötig, wie z.B. an Werbe- oder Trackingdienste. Dies ist eher ein technisches Thema für Nutzer, die tief in die App-Nutzung einsteigen möchten.",
+   "headline_en": "App Network Activity: Background Info",
+   "summary_en": "This blog post explains that apps often send more data than just for their main function, such as to advertising or tracking services. This is more of a technical topic for users who want to delve deep into app usage.",
+   "at": "2026-12-04T21:58:21.002Z"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/signal-ai-assistants-snooping-encrypted-messages": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Signal blockiert KI Assistenten vom Einsehen Ihrer verschlüsselten Nachrichten",
+   "summary_de": "Signal verhindert, dass KI Assistenten wie Siri oder Gemini Ihre verschlüsselten Chats lesen. Dies dient dem Schutz Ihrer Privatsphäre vor Überwachung durch Betriebssysteme.",
+   "headline_en": "Signal blocks AI assistants from snooping on your encrypted messages",
+   "summary_en": "Signal prevents AI assistants like Siri or Gemini from reading your encrypted chats. This protects your privacy from surveillance by operating systems.",
+   "at": "2026-12-04T21:58:42.595Z"
+  },
+  "https://t3n.de/news/cybersicherheit-glossar-1707854": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Cyber-Sicherheit: Wichtige Begriffe für den Alltag erklärt",
+   "summary_de": "Cyber-Sicherheit betrifft jeden, von Phishing-E-Mails bis zu Ransomware. Informieren Sie sich über die wichtigsten Begriffe, um sich zu schützen.",
+   "headline_en": "Cybersecurity: Key Terms Explained for Everyday Life",
+   "summary_en": "Cybersecurity affects everyone, from phishing emails to ransomware. Learn about the key terms to protect yourself.",
+   "at": "2026-12-04T21:59:02.717Z"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261123_Black_Friday_2026.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Black Friday Betrugsfallen: Vorsicht bei Online-Angeboten",
+   "summary_de": "Seien Sie vorsichtig bei Online-Shops rund um den Black Friday. Lassen Sie sich nicht durch zeitlich begrenzte Rabatte unter Druck setzen, da hier Betrugsfallen lauern können.",
+   "headline_en": "Black Friday Scams: Beware of Online Deals",
+   "summary_en": "Be cautious with online shops during Black Friday. Do not let time-limited discounts pressure you, as scams may be hidden within these offers.",
+   "at": "2026-12-04T21:59:26.947Z"
+  },
+  "https://haveibeenpwned.com/Breach/Bromcom": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Bromcom: E-Mail-Adressen von Schülern und Lehrern betroffen",
+   "summary_de": "Bei Bromcom wurde ein Datenleck entdeckt, das die E-Mail-Adressen von 355.051 Personen in UK Schulen enthüllt hat. Es wurden jedoch keine Passwörter oder Zugangsdaten offengelegt.",
+   "headline_en": "Bromcom Data Breach: Emails of Students and Teachers Exposed",
+   "summary_en": "Bromcom experienced a data breach exposing 355,051 email addresses from UK schools. However, no passwords or access tokens were revealed.",
+   "at": "2026-12-04T21:59:54.035Z"
+  },
+  "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "CTO von RansomwareHelp wegen Betrugs angeklagt",
+   "summary_de": "Der CTO eines Unternehmens, das Ransomware-Opfern Hilfe anbot, wurde wegen Betrugs angeklagt. Das Unternehmen zahlte den Angreifern lediglich für den Entschlüsselungsschlüssel und berechnete überhöhte Gebühren.",
+   "headline_en": "CTO of RansomwareHelp Indicted for Wire Fraud",
+   "summary_en": "The CTO of a company offering ransomware victims help was charged with fraud. The company merely paid attackers for the decryption key and charged inflated fees.",
+   "at": "2026-12-04T22:00:21.305Z"
+  }
+ }
+}
