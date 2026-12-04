@@ -489,7 +489,7 @@ export const de: Dict = {
     title: "Wie Mailharpoon entscheidet",
     description: "Acht Prüfschichten, eigene Modelle für Webadressen und eine wöchentliche Messung an brandneuem Phishing: So bewertet der Mailharpoon Link-Checker einen Link.",
     label: "METHODIK",
-    lead: "Mailharpoon verlässt sich nie auf ein einzelnes Signal. Acht unabhängige Prüfschichten und zwei eigene Modelle für Webadressen bewerten jeden Link. Wie das funktioniert und wie gut es funktioniert, legen wir hier offen.",
+    lead: "Mailharpoon verlässt sich nie auf ein einzelnes Signal. Acht unabhängige Prüfschichten, zwei eigene Modelle für Webadressen und eines für den Seiteninhalt bewerten jeden Link. Wie das funktioniert und wie gut es funktioniert, legen wir hier offen.",
     log: {
       caught: "{pct} der neuen Phishing-Links erkannt",
       falseAlarms: "{pct} der echten Websites ohne rote Warnung",

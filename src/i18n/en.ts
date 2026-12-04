@@ -488,7 +488,7 @@ export const en = {
     title: "How Mailharpoon decides",
     description: "Eight layers of checks, in-house models for web addresses and a weekly test against brand-new phishing: this is how the Mailharpoon link checker rates a link.",
     label: "METHODOLOGY",
-    lead: "Mailharpoon never relies on a single signal. Eight independent layers of checks and two in-house models for web addresses assess every link. Here we show how it works and how well it works.",
+    lead: "Mailharpoon never relies on a single signal. Eight independent layers of checks, two in-house models for web addresses and one for the page content assess every link. Here we show how it works and how well it works.",
     log: {
       caught: "{pct} of new phishing links caught",
       falseAlarms: "{pct} of real websites without a red warning",
