@@ -1,6 +1,7 @@
-// Short summaries of news items in our own words, in German and English, written by Claude.
-// Claude also decides whether an item from a general security feed matters to ordinary users.
-import Anthropic from "@anthropic-ai/sdk";
+// Short summaries of news items in our own words, in German and English, written by a local open
+// model (Gemma via Ollama) in a scheduled GitHub Action (scripts/news-summarize.mts), not on Vercel.
+// The model also decides whether an item from a general security feed matters to ordinary users.
+// The page only reads the finished summaries (loadSummaries), so no AI service is called at render time.
 import { z } from "zod";
 import type { FeedItem } from "./feeds";
 
@@ -9,10 +10,10 @@ export const TOPICS = ["phishing", "scam", "fake_shop", "malware", "account", "d
 const Summary = z.object({
   relevant: z.boolean(),
   topic: z.enum(TOPICS),
-  headline_de: z.string(),
-  summary_de: z.string(),
-  headline_en: z.string(),
-  summary_en: z.string(),
+  headline_de: z.string().min(3).max(140),
+  summary_de: z.string().min(10).max(400),
+  headline_en: z.string().min(3).max(140),
+  summary_en: z.string().min(10).max(400),
 });
 export type Summary = z.infer<typeof Summary>;
 
@@ -38,34 +39,78 @@ relevant is false for items that mainly matter to IT professionals, developers o
 
 Write a headline (at most 80 characters) and a summary of one or two short sentences, at most 200 characters, in German and in English. The summary is shown in full, so it must be complete and easy to read on its own.
 The summary says what is happening and, if the item gives it, how to recognise or avoid it. Use your own words, do not copy sentences, and only state what the item says.
-German: formal "Sie", plain language, correct spelling with hyphenated compounds (E-Mail-Adresse, KI-Schlüssel). Do not use a dash between clauses and no middle dots; use a comma or a new sentence instead.`;
+German: formal "Sie", plain language, correct spelling with hyphenated compounds (E-Mail-Adresse, KI-Schlüssel). Do not use a dash between clauses and no middle dots; use a comma or a new sentence instead.
+Answer with JSON matching the schema only.`;
 
-// Sonnet writes noticeably cleaner German than Haiku; every item is summarised only once.
-const MODEL = process.env.NEWS_MODEL || "claude-sonnet-5-5";
+// Small open model with good German, measured against Haiku on German messages (mailharpoon-data,
+// evals/open-models). Runs on a 4-core CPU runner; a GPU or a Mac can take a larger model via NEWS_MODEL.
+export const DEFAULT_NEWS_MODEL = "gemma4:e4b";
 
 // Dashes and middle dots as punctuation are not part of the site's style.
 const tidy = (s: string) => s.replace(/\s+[–—-]\s+/g, ", ").replace(/\s*[·•]\s*/g, ", ").replace(/[–—]/g, "-").trim();
 
-export async function summarize(item: FeedItem, sourceName: string): Promise<Summary | null> {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
+export function parseSummary(json: unknown): Summary | null {
+  const parsed = Summary.safeParse(json);
+  if (!parsed.success) return null;
+  const s = parsed.data;
+  return { ...s, headline_de: tidy(s.headline_de), summary_de: tidy(s.summary_de), headline_en: tidy(s.headline_en), summary_en: tidy(s.summary_en) };
+}
+
+/** One summary from a local model behind the Ollama API (OLLAMA_HOST, default http://127.0.0.1:11434). */
+export async function summarize(item: FeedItem, sourceName: string, model = process.env.NEWS_MODEL || DEFAULT_NEWS_MODEL): Promise<Summary | null> {
+  const host = (process.env.OLLAMA_HOST || "http://127.0.0.1:11434").replace(/\/$/, "");
+  const content = `<item>\n${JSON.stringify({ source: sourceName, title: item.title, text: item.text })}\n</item>`;
+  const body = (think?: boolean) =>
+    JSON.stringify({
+      model,
+      stream: false,
+      format: SCHEMA,
+      keep_alive: "60m",
+      ...(think === undefined ? {} : { think }),
+      options: { temperature: 0.2, num_ctx: 4096, num_predict: 600 },
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content },
+      ],
+    });
   try {
-    const response = (await client.messages.create({
-      model: MODEL,
-      max_tokens: 2000,
-      system: SYSTEM,
-      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      messages: [{ role: "user", content: `<item>\n${JSON.stringify({ source: sourceName, title: item.title, text: item.text })}\n</item>` }],
-    } as never)) as unknown as Anthropic.Message;
-    if (process.env.NEWS_DEBUG && response.stop_reason !== "end_turn") console.error("stop", response.stop_reason);
-    if (response.stop_reason === "refusal") return null;
-    const text = response.content.find((b) => b.type === "text");
-    const parsed = Summary.safeParse(text && "text" in text ? JSON.parse(text.text) : null);
-    if (!parsed.success) return null;
-    const s = parsed.data;
-    return { ...s, headline_de: tidy(s.headline_de), summary_de: tidy(s.summary_de), headline_en: tidy(s.headline_en), summary_en: tidy(s.summary_en) };
+    const post = (b: string) => fetch(`${host}/api/chat`, { method: "POST", headers: { "content-type": "application/json" }, body: b, signal: AbortSignal.timeout(300_000) });
+    // Thinking off; a model that does not know the flag gets the request without it.
+    let res = await post(body(false));
+    if (res.status === 400) res = await post(body());
+    if (!res.ok) return null;
+    const j = (await res.json()) as { message?: { content?: string } };
+    return parseSummary(JSON.parse(j.message?.content ?? "null"));
   } catch (e) {
     if (process.env.NEWS_DEBUG) console.error("summary failed", e);
     return null;
+  }
+}
+
+/** Stored summaries, keyed by article link (FeedItem.id). */
+export interface SummaryStore {
+  model: string;
+  updated: string;
+  items: Record<string, Summary & { at: string }>;
+}
+
+// Written by .github/workflows/news.yml to the branch news-data; read at render time, so a new
+// summary needs no deployment.
+const DEFAULT_URL = "https://raw.githubusercontent.com/Andrej-Art/Mailharpoon/news-data/news-summaries.json";
+
+export async function loadSummaries(): Promise<Map<string, Summary>> {
+  const url = process.env.NEWS_SUMMARIES_URL || DEFAULT_URL;
+  try {
+    const res = await fetch(url, { next: { revalidate: 900 }, signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return new Map();
+    const store = (await res.json()) as SummaryStore;
+    const out = new Map<string, Summary>();
+    for (const [id, s] of Object.entries(store.items ?? {})) {
+      const p = parseSummary(s);
+      if (p) out.set(id, p);
+    }
+    return out;
+  } catch {
+    return new Map();
   }
 }

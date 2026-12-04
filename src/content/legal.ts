@@ -117,7 +117,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         {
           h: "3. Prüfung von Links, Nachrichten und Screenshots",
           p: [
-            "Wenn Sie einen Link, eine Nachricht oder einen Screenshot prüfen lassen, wird der Inhalt an unseren Server übertragen und dort ausgewertet. Für Links ruft unser Server die Zielseite selbst auf, auch in einem abgeschotteten Browser, damit Ihr Gerät nicht mit ihr in Kontakt kommt. QR-Codes werden direkt auf Ihrem Gerät gelesen.",
+            "Wenn Sie einen Link, eine Nachricht oder einen Screenshot prüfen lassen, wird der Inhalt an unseren Server übertragen und dort ausgewertet. Für Links ruft unser Server die Zielseite selbst auf, auch in einem abgeschotteten Browser, damit Ihr Gerät nicht mit ihr in Kontakt kommt. QR-Codes und der Text von Screenshots werden direkt auf Ihrem Gerät gelesen (Texterkennung Tesseract im Browser); das Bild selbst wird nicht übertragen, nur der erkannte Text wie eine eingefügte Nachricht.",
             "Wir speichern die geprüften Inhalte nicht und verknüpfen sie nicht mit Ihrer IP-Adresse. Nach Abschluss der Prüfung werden sie verworfen. Bitte fügen Sie trotzdem keine Passwörter, PINs oder TANs ein.",
             "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erbringung der von Ihnen angeforderten Prüfung).",
           ],
@@ -137,7 +137,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         {
           h: "5. KI-Analyse",
           p: [
-            "Für die zweite Meinung und das Auslesen von Screenshots nutzen wir das Sprachmodell Claude von Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. Übermittelt werden der Text und Aufbau der geprüften Seite, ein Bildschirmfoto der Zielseite, der Text geprüfter Nachrichten und hochgeladene Screenshots in verkleinerter Form. Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern in Nachrichten entfernen wir vorher automatisch.",
+            "Für die zweite Meinung nutzen wir das Sprachmodell Claude von Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. Übermittelt werden der Text und Aufbau der geprüften Seite, ein Bildschirmfoto der Zielseite und der Text geprüfter Nachrichten. Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern in Nachrichten entfernen wir vorher automatisch.",
             "Anthropic verwendet über die Schnittstelle übermittelte Daten nach eigenen Angaben nicht zum Training seiner Modelle und löscht sie nach kurzer Zeit. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.",
           ],
         },
@@ -165,7 +165,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         {
           h: "9. Aktuelles und externe Links",
           p: [
-            "Die Meldungen unter „Aktuelles“ lädt unser Server aus den öffentlichen Feeds der genannten Quellen und lässt sie von Claude zusammenfassen. Daten von Besuchern sind daran nicht beteiligt.",
+            "Die Meldungen unter „Aktuelles“ lädt unser Server aus den öffentlichen Feeds der genannten Quellen. Zusammengefasst werden sie von einem offenen Sprachmodell (Gemma), das auf einem Server von GitHub läuft, ohne Anfrage an einen KI-Dienst. Daten von Besuchern sind daran nicht beteiligt.",
             "Links zu anderen Websites, zu GitHub oder zu Feed-Readern wie Feedly und Inoreader werden erst aufgerufen, wenn Sie sie anklicken. Dann gilt die Datenschutzerklärung des jeweiligen Anbieters.",
           ],
         },
@@ -206,7 +206,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       {
         h: "3. Checking links, messages and screenshots",
         p: [
-          "When you check a link, a message or a screenshot, the content is sent to our server and analysed there. For links, our server opens the destination itself, including in an isolated browser, so your device never touches it. QR codes are read on your device.",
+          "When you check a link, a message or a screenshot, the content is sent to our server and analysed there. For links, our server opens the destination itself, including in an isolated browser, so your device never touches it. QR codes and the text of screenshots are read on your device (Tesseract text recognition in the browser); the image itself is not sent, only the recognised text, like a pasted message.",
           "We do not store the checked content and do not link it to your IP address. It is discarded once the check is complete. Please still do not paste passwords, PINs or one-time codes.",
           "The legal basis is Art. 6(1)(b) GDPR (providing the check you requested).",
         ],
@@ -226,7 +226,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       {
         h: "5. AI analysis",
         p: [
-          "For the second opinion and for reading screenshots we use the language model Claude by Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. We send the text and structure of the checked page, a screenshot of the destination, the text of checked messages and uploaded screenshots in reduced size. Phone numbers, e-mail addresses, IBANs and card numbers in messages are removed automatically beforehand.",
+          "For the second opinion we use the language model Claude by Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. We send the text and structure of the checked page, a screenshot of the destination and the text of checked messages. Phone numbers, e-mail addresses, IBANs and card numbers in messages are removed automatically beforehand.",
           "According to Anthropic, data sent through its API is not used to train its models and is deleted after a short time. The transfer to the USA is based on the EU standard contractual clauses. The legal basis is Art. 6(1)(b) GDPR.",
         ],
       },
@@ -251,7 +251,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       {
         h: "9. News and external links",
         p: [
-          "Our server loads the items under “News” from the public feeds of the named sources and has Claude summarise them. No visitor data is involved.",
+          "Our server loads the items under “News” from the public feeds of the named sources. They are summarised by an open language model (Gemma) that runs on a GitHub server, without a request to an AI service. No visitor data is involved.",
           "Links to other websites, to GitHub or to feed readers such as Feedly and Inoreader are only opened when you click them. The privacy policy of that provider then applies.",
         ],
       },

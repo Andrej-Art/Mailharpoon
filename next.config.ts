@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  // 'wasm-unsafe-eval' lets the in-browser OCR (Tesseract.js, public/tesseract/) compile WebAssembly; it allows no JavaScript eval.
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
@@ -23,6 +24,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/api/scan": ["./node_modules/@sparticuz/chromium/bin/**"] },
   async headers() {
     return [
+      // OCR engine and models: large, rarely changing, cached for a week.
+      { source: "/tesseract/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
       {
         source: "/:path*",
         headers: [

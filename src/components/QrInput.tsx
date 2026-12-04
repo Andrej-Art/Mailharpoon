@@ -3,8 +3,10 @@
 import { ImageUp, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dict } from "@/i18n";
+import { prepareImage, preloadOcr, readScreenshot } from "@/lib/ocr-browser";
+import { readable } from "@/lib/text/ocr-clean";
 
-// Claude scales larger images down to about this long edge anyway; smaller uploads are faster.
+// Long edge for the preview and the QR decoder; the OCR prepares its own, larger copy.
 const MAX_SIDE = 1568;
 
 async function toCanvas(file: File): Promise<HTMLCanvasElement> {
@@ -27,13 +29,12 @@ async function decodeQr(canvas: HTMLCanvasElement): Promise<string | null> {
   return jsQR(img.data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" })?.data ?? null;
 }
 
-const toBase64 = (canvas: HTMLCanvasElement) => canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
-
 type State = "idle" | "busy" | "reading" | "none" | "unavailable" | "error";
 
 /**
  * One drop zone for images: a QR code is read on the device and its link checked; any other image,
- * typically a screenshot of an email or SMS, has its text read out on the server and is checked as a message.
+ * typically a screenshot of an email or SMS, has its text read on the device (Tesseract.js) and is
+ * checked as a message. The image itself is never uploaded.
  */
 export function QrInput({
   t,
@@ -66,17 +67,16 @@ export function QrInput({
           return onDecoded(qr);
         }
         setState("reading");
-        const res = await fetch("/api/screenshot", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ image: toBase64(canvas), mediaType: "image/jpeg" }),
-        });
-        const body = await res.json().catch(() => ({}));
-        if (res.ok && body.text) {
-          setState("idle");
-          return onText(body.text);
+        let ocr;
+        try {
+          ocr = await readScreenshot(await prepareImage(file));
+        } catch {
+          // Engine could not load (very old browser, blocked WebAssembly): ask for the text instead.
+          return setState("unavailable");
         }
-        setState(body.error === "no_text" ? "none" : body.error === "unavailable" ? "unavailable" : "error");
+        if (!readable(ocr)) return setState("none");
+        setState("idle");
+        return onText(ocr.text);
       } catch {
         setState("error");
       } finally {
@@ -85,6 +85,9 @@ export function QrInput({
     },
     [onDecoded, onText],
   );
+
+  // Load the OCR engine and its models while the user picks an image.
+  useEffect(() => preloadOcr(), []);
 
   // An image pasted elsewhere in the scanner is handed over here.
   useEffect(() => {

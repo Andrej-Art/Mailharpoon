@@ -1,0 +1,83 @@
+name: News summaries (local model)
+
+# Summarises new items for the news page with a local open model (Gemma via Ollama) on the runner's
+# CPU. No AI service is called. The summaries go to news-summaries.json on the branch news-data, which
+# the page reads at render time, so no deployment is needed. Only public feed texts are processed.
+# A push to a claude/** branch that changes this pipeline runs a dry run of five items without storing.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Ollama model (empty: gemma4:e4b)"
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/news.yml", "scripts/news-summarize.mts", "src/lib/news/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-summaries
+  cancel-in-progress: false
+
+env:
+  NEWS_MODEL: ${{ inputs.model || 'gemma4:e4b' }}
+  DRY_RUN: ${{ github.event_name == 'push' && '1' || '' }}
+
+jobs:
+  summarise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out stored summaries (branch news-data)
+        run: |
+          set -eu
+          if git ls-remote --exit-code --heads origin news-data >/dev/null; then
+            git fetch -q --depth=1 origin news-data
+            git worktree add -q news-data FETCH_HEAD
+          else
+            git worktree add -q --detach news-data
+            (cd news-data && git checkout -q --orphan news-data && git rm -rq . && echo '{"model":"","updated":"","items":{}}' > news-summaries.json)
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache the model
+        uses: actions/cache@v4
+        with:
+          path: ~/ollama-models
+          key: ollama-${{ env.NEWS_MODEL }}
+
+      - name: Start Ollama and pull the model
+        run: |
+          set -eu
+          mkdir -p ~/ollama-models
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 -v ~/ollama-models:/root/.ollama ollama/ollama >/dev/null
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version >/dev/null && break; sleep 2; done
+          docker exec ollama ollama pull "$NEWS_MODEL" 2>&1 | tail -2
+          sudo chown -R "$(id -u):$(id -g)" ~/ollama-models
+
+      - name: Summarise new items
+        run: npx tsx scripts/news-summarize.mts news-data/news-summaries.json ${DRY_RUN:+--limit 5} | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Store summaries
+        if: env.DRY_RUN == ''
+        working-directory: news-data
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news-summaries.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "News summaries $(date -u +%Y-%m-%dT%H:%MZ) ($NEWS_MODEL)"
+          git push -q origin HEAD:refs/heads/news-data

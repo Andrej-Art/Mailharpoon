@@ -7,7 +7,6 @@ import { INJECTION_RE } from "@/lib/analyzers/page";
 import { parseTarget } from "@/lib/analyzers/url";
 import { signal, type LayerResult, type Signal } from "@/lib/analyzers/types";
 import { analyzeVisual } from "@/lib/analyzers/visual";
-import { transcriptToMessage } from "@/lib/analyzers/ocr";
 import { evalRow, stripUrl } from "@/lib/eval-record";
 import { wilson } from "@/lib/eval-stats";
 
@@ -197,14 +196,6 @@ describe("brand pages on hosting platforms", () => {
   it("still treats brand plus phishing words as impersonation", () => {
     expect(brandIds("https://paypal-login-secure.github.io/")).toContain("brand_in_host");
     expect(brandIds("https://microsoft-verify.pages.dev/")).toContain("brand_in_host");
-  });
-});
-
-describe("screenshot transcript", () => {
-  it("does not repeat a sender the text already shows and adds links missing from the text", () => {
-    const msg = transcriptToMessage({ kind: "sms", sender: "+49 1577 3920114", text: "+49 1577 3920114\nIhr Paket wartet", urls: ["dhl-info.top/p"] });
-    expect(msg.match(/3920114/g)).toHaveLength(1);
-    expect(msg).toContain("dhl-info.top/p");
   });
 });
 

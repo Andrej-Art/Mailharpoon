@@ -64,3 +64,6 @@ ml/data/
 
 # Promo videos and everything used to make them stay local
 /promo/
+
+# in-browser OCR files, copied from node_modules by scripts/copy-tesseract.mjs
+/public/tesseract/

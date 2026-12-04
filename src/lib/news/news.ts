@@ -1,9 +1,9 @@
-// The news page's data: recent items from all sources, filtered and summarised by Claude.
-// Every summary is cached by article link, so Claude only sees items it has not seen before.
-import { unstable_cache } from "next/cache";
+// The news page's data: recent items from all sources, filtered and summarised by a local open model.
+// The summaries are written ahead of time by a scheduled GitHub Action (scripts/news-summarize.mts)
+// and read here, so rendering the page calls no AI service.
 import { fetchFeed, type FeedItem } from "./feeds";
 import { NEWS_SOURCES } from "./sources";
-import { summarize, type Summary } from "./summarize";
+import { loadSummaries, type Summary } from "./summarize";
 
 export interface NewsItem extends FeedItem {
   sourceName: string;
@@ -14,27 +14,12 @@ export interface NewsItem extends FeedItem {
 }
 
 const MAX_AGE_DAYS = 14;
-// Claude reads the newest items of every source; general feeds need more, most of it is IT news.
+// The model reads the newest items of every source; general feeds need more, most of it is IT news.
 const CANDIDATES = { warnings: 6, general: 10 };
 const PER_SOURCE = 4;
 export const NEWS_LIMIT = 24;
-// New items are summarised for at most this long per render; the rest follow on the next one,
-// so a cold cache with many new items never runs into the function timeout.
-const SUMMARY_BUDGET_MS = 30_000;
 
 const byName = new Map(NEWS_SOURCES.map((s) => [s.id, s]));
-
-// Throws instead of returning null, so a failed call is retried next time and not cached.
-const cachedSummary = (item: FeedItem) =>
-  unstable_cache(
-    async () => {
-      const s = await summarize(item, byName.get(item.source)!.name);
-      if (!s) throw new Error("no summary");
-      return s;
-    },
-    ["news-summary-v4", item.id],
-    { revalidate: false },
-  )().catch(() => null);
 
 export async function pool<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(xs.length);
@@ -85,21 +70,17 @@ export function sameStory(a: Summary, b: Summary): boolean {
 }
 
 export async function getNews(): Promise<NewsItem[]> {
-  const feeds = await Promise.all(NEWS_SOURCES.map(fetchFeed));
+  const [feeds, stored] = await Promise.all([Promise.all(NEWS_SOURCES.map(fetchFeed)), loadSummaries()]);
   const candidates = pickCandidates(feeds.flat());
-  const ai = Boolean(process.env.ANTHROPIC_API_KEY);
-  const deadline = Date.now() + SUMMARY_BUDGET_MS;
-  const summaries = ai
-    ? await pool(candidates, 6, (item) => (Date.now() < deadline ? cachedSummary(item) : Promise.resolve(null)))
-    : candidates.map(() => null);
+  const summaries = candidates.map((item) => stored.get(item.id) ?? null);
 
   const count = new Map<string, number>();
   const out: NewsItem[] = [];
   candidates.forEach((item, i) => {
     const source = byName.get(item.source)!;
     const summary = summaries[i];
-    // Without a summary (no API key, or the call failed) the warning services still show,
-    // under their own title; general security news needs Claude's relevance filter.
+    // Without a summary (not summarised yet, or the model failed) the warning services still show,
+    // under their own title; general security news needs the model's relevance filter.
     const title = item.title || shortTitle(item.text);
     const keep = summary ? summary.relevant || source.warnings : source.warnings && title;
     if (!keep || (count.get(source.id) ?? 0) >= PER_SOURCE) return;
