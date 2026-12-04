@@ -42,7 +42,7 @@ jobs:
             git worktree add -q news-data FETCH_HEAD
           else
             git worktree add -q --detach news-data
-            (cd news-data && git checkout -q --orphan news-data && git rm -rq . && echo '{"model":"","updated":"","items":{}}' > news-summaries.json)
+            (cd news-data && git checkout -q --orphan news-data && git rm -rfq . && echo '{"model":"","updated":"","items":{}}' > news-summaries.json)
           fi
 
       - uses: actions/setup-node@v4
