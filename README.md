@@ -15,6 +15,7 @@ The layers produce their evidence separately, but some build on each other: the 
 | URL + ML | Gradient-boosted domain model (19 features, runs in pure TS) + URL-structure heuristics |
 | Brand | Typosquatting, homoglyphs (Unicode TR39 skeletons), brands in subdomains/paths, mixed scripts |
 | Live page | SSRF-safe fetch: login/card forms, external form targets, Telegram/Discord exfiltration, obfuscation, cloaking, brand-vs-domain mismatch, hosting-provider phishing warnings |
+| Live page: page model | Gradient-boosted model (300 trees, 238 KB, pure TS) on 63 features of the loaded page's HTML; raises a page to "suspicious" at most, can clearly clear an ordinary one |
 | Browser render | Headless Chromium behind a vetted egress proxy: forms built by JavaScript, fake "verifying your browser" gates (waited out once), script redirects, screenshot |
 | Destination | Re-analyses the final URL after redirects (shorteners, open redirects) |
 | Network/TLS | DNS, certificate validity and hostname match, SPF/DMARC, hosting ASN |
@@ -34,6 +35,21 @@ The browser never resolves a host name itself (`--host-resolver-rules`). All tra
 The screenshot goes to Claude together with the page facts. Claude names the brand on screen and what the page asks for. Mailharpoon then checks the landing domain against the curated brand list and `src/lib/data/brand-kb.json`, built from Wikidata's official-website property (P856) by `scripts/build-brand-kb.mts`. A brand login on a foreign domain scores high only when the brand's real domains are on record; the model's own list of official domains can spare a domain but never condemn one, so a page cannot talk its way into "official". This follows the brand-to-domain consistency idea of Phishpedia, PhishIntention, PhishLLM and KnowPhish. The same knowledge base (48,381 organisations, 52,823 domains) also stops the address check from flagging regional brands on their own domains, such as individual Sparkassen.
 
 Evaluation (`scripts/eval-visual.mts`, 1 Nov 2026, AI on, threat lists off, 20 URLs per set): fresh phishing detected at threshold 70 rose from 90 % to 95 %; genuine login pages of well-known brands flagged at 50 fell from 5 % to 0 %; random legitimate sites unchanged at 5 %. Most phishing URLs in the sample had already been replaced by Cloudflare's phishing warning, which is now recognised. The sample is small and the result is a direction, not a precise figure.
+
+## Page model
+
+`src/lib/analyzers/page-model.ts` rates the content of the loaded page, the rendered one when the browser check ran, otherwise the fetched HTML. 63 explainable features (`page-features.ts`: password, card and one-time-code fields, form targets, a brand in the title on a foreign domain, share of external resources, amount of text, redirect stubs and similar) are computed with regular expressions that behave identically in Python (`ml/page_features.py`) and TypeScript; the parity test checks both on synthetic pages, and on 10,309 of 10,315 real pages the vectors were identical. The layer `pagemodel` adds 0.8 × the model's logit, limited to −3 … +1.6, so on its own it raises a page to "suspicious" at most but can clear an ordinary page. When the model reads a platform page (github.io and similar) as ordinary and nothing else points to phishing, the platform signals count for a quarter (`readPlatformPage` in `fusion.ts`).
+
+Training (`ml/train_page.py`, run in the private data repository in a container without network; only features are stored): the Zenodo Phishing Website Dataset (record 8041387, CC BY 4.0, 2023) and pages opened by Mailharpoon's own fetch and browser right before training (phishing from the collected feeds, Tranco domains, real pages on 38 hosting platforms from the Common Crawl index), split by registrable domain. Held out: Zenodo ROC-AUC 0.995, fresh pages 0.964 (`ml/page-model-card.json`).
+
+Measured without AI and threat lists on 3 Dec 2026 (100 fresh OpenPhish links, 100 Tranco domains ranked 300k+, the 174 curated platform pages, none of them used in training or tuning):
+
+| | Phishing ≥ suspicious | Phishing dangerous | Real domains ≥ suspicious | Real domains dangerous | Platform pages ≥ suspicious | Platform pages dangerous | ROC-AUC |
+|---|---|---|---|---|---|---|---|
+| Without page model | 98 % | 89 % | 10 % | 4 % | 96 % | 6 % | 0.971 |
+| With page model | 98 % | 92 % | 6 % | 3 % | 7 % | 2 % | 0.991 |
+
+One measuring day and 100 to 174 links per group: one point is one or two links.
 
 ## Link unwrapping and QR codes
 
