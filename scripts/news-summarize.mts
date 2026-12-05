@@ -1,7 +1,8 @@
 // Summarises news items with a local open model (Ollama) and stores them for the news page.
 // Run by .github/workflows/news.yml on a CPU runner; also works against Ollama on any machine.
-// Usage: npx tsx scripts/news-summarize.mts <news-summaries.json> [--limit N] [--redo] [--items items.json]
+// Usage: npx tsx scripts/news-summarize.mts <news-summaries.json> [--limit N] [--minutes M] [--redo] [--items items.json]
 //        npx tsx scripts/news-summarize.mts --dump-items items.json
+//   --minutes     start no new item after M minutes (a slow model on a CPU runner within the job limit)
 //   --redo        also rewrite stored summaries made by another model (new items first)
 //   --items       summarise these feed items instead of fetching the feeds (model comparisons)
 //   --dump-items  write the current candidates to a file and stop
@@ -15,6 +16,7 @@ import { DEFAULT_NEWS_MODEL, summarize, type SummaryStore } from "../src/lib/new
 const args = process.argv.slice(2);
 const opt = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const LIMIT = Number(opt("--limit") ?? Infinity);
+const deadline = Date.now() + Number(opt("--minutes") ?? Infinity) * 60_000;
 // Older summaries are dropped; the page shows items of the last 14 days only.
 const KEEP_DAYS = 30;
 const model = process.env.NEWS_MODEL || DEFAULT_NEWS_MODEL;
@@ -29,7 +31,7 @@ if (dump) {
   process.exit(0);
 }
 
-const file = args.find((a, i) => !a.startsWith("--") && !["--limit", "--items", "--dump-items"].includes(args[i - 1] ?? ""));
+const file = args.find((a, i) => !a.startsWith("--") && !["--limit", "--minutes", "--items", "--dump-items"].includes(args[i - 1] ?? ""));
 if (!file) throw new Error("usage: news-summarize.mts <news-summaries.json> [--limit N] [--redo] [--items items.json]");
 
 const store: SummaryStore = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { model, updated: "", items: {} };
@@ -42,6 +44,10 @@ console.log(`${candidates.length} candidates, ${fresh.length} new, ${older.lengt
 let ok = 0;
 const times: number[] = [];
 for (const item of todo) {
+  if (Date.now() > deadline) {
+    console.log(`  time budget used, ${todo.length - times.length} left for the next run`);
+    break;
+  }
   const source = NEWS_SOURCES.find((s) => s.id === item.source)!;
   const t0 = Date.now();
   const s = await summarize(item, source.name, model);

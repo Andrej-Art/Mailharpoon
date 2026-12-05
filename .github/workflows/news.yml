@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Ollama model (empty: gemma4:e4b)"
+        description: "Ollama model (empty: gemma4:12b)"
         default: ""
   push:
     branches: ["claude/**"]
@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NEWS_MODEL: ${{ inputs.model || 'gemma4:e4b' }}
+  NEWS_MODEL: ${{ inputs.model || 'gemma4:12b' }}
   DRY_RUN: ${{ github.event_name == 'push' && '1' || '' }}
 
 jobs:
@@ -68,7 +68,8 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" ~/ollama-models
 
       - name: Summarise new items
-        run: npx tsx scripts/news-summarize.mts news-data/news-summaries.json ${DRY_RUN:+--limit 5} | tee -a "$GITHUB_STEP_SUMMARY"
+        # New items first, then summaries written by an earlier model, within 100 minutes per run.
+        run: npx tsx scripts/news-summarize.mts news-data/news-summaries.json --redo --minutes 100 ${DRY_RUN:+--limit 3} | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Store summaries
         if: env.DRY_RUN == ''

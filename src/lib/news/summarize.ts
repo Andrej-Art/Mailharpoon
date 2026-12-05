@@ -2,6 +2,7 @@
 // model (Gemma via Ollama) in a scheduled GitHub Action (scripts/news-summarize.mts), not on Vercel.
 // The model also decides whether an item from a general security feed matters to ordinary users.
 // The page only reads the finished summaries (loadSummaries), so no AI service is called at render time.
+import { Agent, request } from "undici";
 import { z } from "zod";
 import type { FeedItem } from "./feeds";
 
@@ -42,9 +43,11 @@ The summary says what is happening and, if the item gives it, how to recognise o
 German: formal "Sie", plain language, correct spelling with hyphenated compounds (E-Mail-Adresse, KI-Schlüssel). Do not use a dash between clauses and no middle dots; use a comma or a new sentence instead.
 Answer with JSON matching the schema only.`;
 
-// Small open model with good German, measured against Haiku on German messages (mailharpoon-data,
-// evals/open-models). Runs on a 4-core CPU runner; a GPU or a Mac can take a larger model via NEWS_MODEL.
-export const DEFAULT_NEWS_MODEL = "gemma4:e4b";
+// Chosen with .github/workflows/news-models.yml on 5 Dec 2026 (same 8 items, 4-core CPU runner):
+// gemma4:12b wrote the cleanest German within the length limits, about 52 s per item. gemma4:e4b
+// (30 s) wrote clumsier German, gemma3:12b (123 s) ran too long and slow, mistral-nemo:12b (31 s)
+// often left out the advice, and qwen3:14b (98 s) invented a CVE number. Override with NEWS_MODEL.
+export const DEFAULT_NEWS_MODEL = "gemma4:12b";
 
 // Dashes and middle dots as punctuation are not part of the site's style.
 const tidy = (s: string) => s.replace(/\s+[–—-]\s+/g, ", ").replace(/\s*[·•]\s*/g, ", ").replace(/[–—]/g, "-").trim();
@@ -55,6 +58,8 @@ export function parseSummary(json: unknown): Summary | null {
   const s = parsed.data;
   return { ...s, headline_de: tidy(s.headline_de), summary_de: tidy(s.summary_de), headline_en: tidy(s.headline_en), summary_en: tidy(s.summary_en) };
 }
+
+const ollama = new Agent({ headersTimeout: 900_000, bodyTimeout: 900_000 });
 
 /** One summary from a local model behind the Ollama API (OLLAMA_HOST, default http://127.0.0.1:11434). */
 export async function summarize(item: FeedItem, sourceName: string, model = process.env.NEWS_MODEL || DEFAULT_NEWS_MODEL): Promise<Summary | null> {
@@ -74,11 +79,19 @@ export async function summarize(item: FeedItem, sourceName: string, model = proc
       ],
     });
   try {
-    const post = (b: string) => fetch(`${host}/api/chat`, { method: "POST", headers: { "content-type": "application/json" }, body: b, signal: AbortSignal.timeout(300_000) });
+    // Ollama answers only when the summary is complete; a larger model on a CPU runner can need several
+    // minutes, longer than fetch's built-in header timeout, hence undici with its own limits.
+    const post = async (b: string) => {
+      const res = await request(`${host}/api/chat`, { method: "POST", headers: { "content-type": "application/json" }, body: b, dispatcher: ollama, headersTimeout: 900_000, bodyTimeout: 900_000 });
+      return { status: res.statusCode, json: () => res.body.json() };
+    };
     // Thinking off; a model that does not know the flag gets the request without it.
     let res = await post(body(false));
-    if (res.status === 400) res = await post(body());
-    if (!res.ok) return null;
+    if (res.status === 400) {
+      await res.json().catch(() => null);
+      res = await post(body());
+    }
+    if (res.status !== 200) return null;
     const j = (await res.json()) as { message?: { content?: string } };
     return parseSummary(JSON.parse(j.message?.content ?? "null"));
   } catch (e) {
