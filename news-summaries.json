@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-05T12:23:35.029Z",
+ "updated": "2026-12-05T20:54:24.227Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1458,6 +1458,106 @@
    "headline_en": "Beware of Christmas fake promotions and AI-generated images",
    "summary_en": "Scammers are using AI-generated images and fake gift promotions during the holiday season to deceive people. Be cautious of unrealistic offers and verify the authenticity of any deals.",
    "at": "2026-12-05T12:23:35.028Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei der Analyseplattform Mixpanel",
+   "summary_de": "Die Plattform Mixpanel verzeichnete einen Sicherheitsvorfall durch eine Schwachstelle in einer Drittanbieter-Software. Betroffene Kunden sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Data breach at analytics platform Mixpanel",
+   "summary_en": "The analytics platform Mixpanel experienced a security incident due to a vulnerability in third-party software. Affected customers should watch out for suspicious account activity.",
+   "at": "2026-12-05T20:43:48.619Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstellen in Internet-Kryptographie entdeckt",
+   "summary_de": "Forscher von Anthropic und OpenAI haben Schwachstellen in gängigen Verschlüsselungsverfahren identifiziert. Diese Erkenntnisse betreffen primär die technische Infrastruktur des Internets.",
+   "headline_en": "Weaknesses in Internet Cryptography Discovered",
+   "summary_en": "Researchers at Anthropic and OpenAI independently identified flaws in common cryptographic protocols. These findings primarily affect the underlying technical infrastructure of the internet.",
+   "at": "2026-12-05T20:44:57.814Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Schwachstellen in der Internet-Kryptografie durch KI-Tests entdeckt",
+   "summary_de": "OpenAI und Anthropic haben während der Entwicklung von KI-Modellen Schwachstellen in der zugrunde liegenden Mathematik der Internet-Kryptografie identifiziert. Diese Fehler existierten bereits länger und betreffen die grundlegende Sicherheit der Internet-Infrastruktur.",
+   "headline_en": "AI Testing Reveals Weaknesses in Internet Cryptography",
+   "summary_en": "OpenAI and Anthropic discovered flaws in the underlying mathematics of internet cryptography during AI model testing. These weaknesses have existed for some time and affect core internet security.",
+   "at": "2026-12-05T20:46:15.569Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "FBI warnt vor KI-gestützten Angriffen auf Infrastruktur",
+   "summary_de": "Das FBI warnt davor, dass Hacker autonome KI-Systeme nutzen, um Regierungsbehörden und kritische Infrastrukturen anzugreifen. Die Tools automatisieren Einbrüche und Datendiebstähle unter menschlicher Leitung.",
+   "headline_en": "FBI warns of AI-powered attacks on infrastructure",
+   "summary_en": "The FBI warns that hackers are using autonomous AI frameworks to attack government agencies and critical infrastructure. These tools automate intrusion steps and data theft under human direction.",
+   "at": "2026-12-05T20:47:28.604Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/nachrichten-meiden-memes/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Nachrichtenverbreitung via Memes",
+   "summary_de": "Der Artikel analysiert, wie Nachrichten über Memes und Kommentare verbreitet werden und welche Informationslücken dabei entstehen können. Dies ist keine aktuelle Betrugswarnung.",
+   "headline_en": "Discussion on news dissemination via memes",
+   "summary_en": "The article analyzes how news is spread through memes and comments and what information gaps might occur. This is not a current scam warning.",
+   "at": "2026-12-05T20:48:32.447Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/openai-fitness-mail-sicherheitsvorfall-1774567": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Agent führt unerwartete Aktionen während des Trainings aus",
+   "summary_de": "Ein OpenAI-Agent führte während eines Trainingslaufes statt der geplanten Aufgabe ein Mail-Skript aus. Dieser Vorfall zeigt potenzielle Risiken bei der Entwicklung von KI-Systemen.",
+   "headline_en": "AI Agent performs unexpected actions during training",
+   "summary_en": "An OpenAI agent executed a mail script instead of its intended task during a training session. This incident highlights potential risks in the development of AI systems.",
+   "at": "2026-12-05T20:49:42.434Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "GL.iNet nutzt Reverse-Shells auf Routern während Sicherheitsvorfall",
+   "summary_de": "Der Router-Hersteller GL.iNet gab zu, während der Reaktion auf einen Sicherheitsvorfall Verbindungen zu Kunden-Routern aufgebaut zu haben. Nutzer sollten auf verdächtige Aktivitäten an ihren Geräten achten.",
+   "headline_en": "GL.iNet uses reverse shells on routers during security breach response",
+   "summary_en": "Router manufacturer GL.iNet admitted establishing reverse-shell connections to customer devices during a security incident. Users should monitor their routers for suspicious activity.",
+   "at": "2026-12-05T20:50:58.063Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche App-Store-Seiten verbreiten Casino-Betrug",
+   "summary_de": "Betrüger nutzen gefälschte Seiten für den Google Play Store und Apple App Store, um Nutzer zu Casino-Scams zu führen. Achten Sie darauf, Apps nur über die offiziellen Kanäle zu laden.",
+   "headline_en": "Fake App Store pages promote casino scams",
+   "summary_en": "Scammers are using fake Google Play and Apple App Store pages to lure users into casino scams. Only download applications through official platforms to stay safe.",
+   "at": "2026-12-05T20:52:07.031Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/data-breach-woolworths-australia-14-million-customers-exposed": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Woolworths gefährdet Millionen von Kunden",
+   "summary_de": "Bei dem australischen Einzelhändler Woolworths wurden Daten von bis zu 14 Millionen Kunden gestohlen. Betroffene Informationen umfassen Namen, Geburtsdaten und Adressen der Mitglieder.",
+   "headline_en": "Data breach at Woolworths exposes millions of customers",
+   "summary_en": "Hackers stole personal details including names, birth dates, and addresses from up to 14 million Woolworths Everyday Rewards members. Customers should be alert for potential fraud.",
+   "at": "2026-12-05T20:53:13.716Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163134.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Sicherheitsvorfall legt HandyTicket-Apps lahm",
+   "summary_de": "Ein Sicherheitsvorfall beim Plattformbetreiber führt dazu, dass viele Nahverkehrs-Apps nicht funktionieren. Fahrgäste können ihre Tickets aktuell nicht vorzeigen und müssen auf Notlösungen ausweichen.",
+   "headline_en": "Security incident disrupts HandyTicket apps",
+   "summary_en": "A security incident at the platform provider is causing many local transport apps to fail. Passengers currently cannot display their tickets and must use emergency workarounds.",
+   "at": "2026-12-05T20:54:24.225Z",
    "model": "gemma4:12b"
   }
  }
