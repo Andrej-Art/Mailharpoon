@@ -1,6 +1,6 @@
 {
  "model": "gemma4:e4b",
- "updated": "2026-12-04T22:00:21.306Z",
+ "updated": "2026-12-05T03:01:14.539Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1198,6 +1198,60 @@
    "headline_en": "CTO of RansomwareHelp Indicted for Wire Fraud",
    "summary_en": "The CTO of a company offering ransomware victims help was charged with fraud. The company merely paid attackers for the decryption key and charged inflated fees.",
    "at": "2026-12-04T22:00:21.305Z"
+  },
+  "https://borncity.com/blog/2026/12/05/erste-hinweise-auf-windows-11-27h2/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Keine Meldung für Privatpersonen: Neues Windows 11 wird im Herbst 2027 erwartet",
+   "summary_de": "Es gibt Gerüchte über eine neue Windows 11 Build 27H2 im Herbst 2027, die Stabilität verbessern soll. Dies betrifft hauptsächlich IT-Entwickler und nicht den normalen Nutzer.",
+   "headline_en": "No Private Alert: New Windows 11 Expected in Fall 2027",
+   "summary_en": "There are rumors of a new Windows 11 Build 27H2 in Fall 2027, which aims to improve stability. This mainly concerns IT developers and not the average user.",
+   "at": "2026-12-05T02:59:11.825Z"
+  },
+  "https://borncity.com/blog/2026/12/05/ionos-11-phishing-nach-ausfall/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mails im Umlauf nach Störungen bei IONOS/1&1",
+   "summary_de": "Aufgrund aktueller Störungen bei IONOS und 1&1 kursieren vermehrt Spam-Nachrichten. Seien Sie vorsichtig bei unerwarteten E-Mails, die sich auf diese Dienste beziehen.",
+   "headline_en": "Phishing Emails circulating after IONOS/1&1 disruptions",
+   "summary_en": "Due to current disruptions at IONOS and 1&1, spam messages are circulating. Be cautious of unexpected emails related to these services.",
+   "at": "2026-12-05T02:59:36.305Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "G.SKILL-Website gehackt: Malware in Software-Downloads",
+   "summary_de": "Die offizielle G.SKILL-Website wurde gehackt und Malware wurde über Software-Downloads verbreitet. Laden Sie keine Software von der betroffenen Seite herunter, um Ihren Computer zu schützen.",
+   "headline_en": "G.SKILL Website Hacked: Malware in Software Downloads",
+   "summary_en": "The official G.SKILL website was hacked, distributing malware through software downloads. Do not download software from the affected site to protect your computer.",
+   "at": "2026-12-05T03:00:00.001Z"
+  },
+  "https://therecord.media/american-bar-extended-website-outage-ai-attacks": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Keine Meldung für Privatpersonen: ABA-Website durch KI-Angriffe lahmgelegt",
+   "summary_de": "Die ABA-Website ist seit Ende November durch eine hohe Menge an KI gestützter Schadensaktivität offline. Dies betrifft hauptsächlich die Organisation und nicht einzelne Bürger.",
+   "headline_en": "No Private Impact: ABA Website Down Due to AI Attacks",
+   "summary_en": "The ABA website has been offline since late November due to a high volume of AI-powered malicious activity. This primarily affects the organization and not individual citizens.",
+   "at": "2026-12-05T03:00:26.160Z"
+  },
+  "https://borncity.com/blog/2026/12/04/sicherheits-news-zum-4-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe betreffen Gesundheitszentrum und andere Dienste",
+   "summary_de": "Es gab einen Datenabfluss von 225.000 Patienten im Sonnen-Gesundheitszentrum. Seien Sie vorsichtig bei Cybervorfällen und achten Sie auf ungewöhnliche Aktivitäten.",
+   "headline_en": "Cyberattacks affect health center and other services",
+   "summary_en": "There was a data leak of 225,000 patients at the Sonnen Health Center. Be cautious of cyber incidents and watch for unusual activity.",
+   "at": "2026-12-05T03:00:50.461Z"
+  },
+  "https://borncity.com/blog/2026/12/04/daten-von-225-000-patienten-aus-muenchener-sonnen-gesundheitszentrum-abgeflossen/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck in München: 225.000 Patientenakten betroffen",
+   "summary_de": "Bei einem Cyberangriff sind Daten von 225.000 Patienten aus einem Münchner Gesundheitszentrum betroffen. Seien Sie vorsichtig mit sensiblen Gesundheitsinformationen.",
+   "headline_en": "Data Leak in Munich: 225,000 Patient Records Affected",
+   "summary_en": "Data from 225,000 patients at a Munich health center was compromised in a cyberattack. Be cautious with sensitive health information.",
+   "at": "2026-12-05T03:01:14.537Z"
   }
  }
 }
