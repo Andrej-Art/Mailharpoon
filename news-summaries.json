@@ -1,186 +1,206 @@
 {
- "model": "gemma4:e4b",
- "updated": "2026-12-05T03:01:14.539Z",
+ "model": "gemma4:12b",
+ "updated": "2026-12-05T11:50:01.060Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen",
-   "summary_de": "Diese Schwachstelle betrifft JetBrains TeamCity On-Premises und ist primär für IT-Fachleute relevant. Privatpersonen sind hier nicht direkt betroffen.",
-   "headline_en": "No Report for Private Individuals",
-   "summary_en": "This vulnerability affects JetBrains TeamCity On-Premises and is primarily relevant for IT professionals. Private individuals are not directly affected.",
-   "at": "2026-12-04T21:06:44.382Z"
+   "topic": "account",
+   "headline_de": "Schwachstelle in JetBrains TeamCity wird ausgenutzt",
+   "summary_de": "Hacker nutzen eine Sicherheitslücke in der Software JetBrains TeamCity aus, um Build-Agenten zu übernehmen. Diese Meldung betrifft primär IT-Infrastrukturen und Entwicklerumgebungen.",
+   "headline_en": "Critical JetBrains TeamCity Flaw Exploited",
+   "summary_en": "Hackers are exploiting a vulnerability in JetBrains TeamCity to hijack build agents. This issue primarily affects enterprise software and developer environments.",
+   "at": "2026-12-05T10:26:54.732Z",
+   "model": "gemma4:12b"
   },
   "https://www.kuketz-blog.de/aok-wie-aus-einer-freiwilligen-gesundheitsid-ein-smartphone-zwang-wird/": {
    "relevant": true,
    "topic": "phishing",
-   "headline_de": "AOK fordert Smartphone und GesundheitsID für Onlinezugang",
-   "summary_de": "Die AOK verlangt ab November 2026 für den Zugang zu ihrem Onlineportal ein Smartphone mit der App AOK Ident und eine GesundheitsID. Nutzer ohne diese Voraussetzungen müssen auf den Onlinezugang verzichten.",
-   "headline_en": "AOK requires smartphone and health ID for online access",
-   "summary_en": "Starting November 2026, AOK requires a smartphone with the AOK Ident app and a health ID to access its online portal. Users without these prerequisites must forgo online access.",
-   "at": "2026-12-04T21:07:10.650Z"
+   "headline_de": "AOK macht Smartphone-App für Online-Portal zur Pflicht",
+   "summary_de": "Ab November 2026 benötigen Kunden der AOK eine Smartphone-App und eine GesundheitsID für den Zugang zum Online-Portal. Nutzer ohne kompatibles Smartphone können den Dienst dann nicht mehr nutzen.",
+   "headline_en": "AOK makes smartphone app mandatory for online portal",
+   "summary_en": "Starting November 2026, AOK customers will need a smartphone app and a health ID to access the online portal. Users without a compatible smartphone will no longer be able to use the service.",
+   "at": "2026-12-05T10:28:12.313Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Google Chrome ändert Zertifikatsunterstützung",
-   "summary_de": "Google Chrome wird ab März 2027 Zertifikate von bestimmten Zertifizierungsstellen nicht mehr vertrauen. Dies ist eine technische Änderung im Bereich Kryptographie.",
-   "headline_en": "Google Chrome changes certificate support",
-   "summary_en": "Google Chrome will stop trusting certificates from certain certificate authorities starting March 2027. This is a technical change in cryptography.",
-   "at": "2026-12-04T21:07:33.975Z"
+   "topic": "malware",
+   "headline_de": "Google Chrome stellt Zertifikate mit ECDSA P-256 ab 2027 nicht mehr an",
+   "summary_de": "Google Chrome wird ab März 2027 digitale Zertifikate mit ECDSA P-256 Schlüsseln nicht mehr vertrauen. Diese Änderung dient der Vorbereitung auf die Post-Quanten-Kryptographie.",
+   "headline_en": "Google Chrome to stop trusting ECDSA P-256 certificates in 2027",
+   "summary_en": "Google Chrome will stop trusting digital certificates issued with ECDSA P-256 keys starting in March 2027. This change is part of the transition to post-quantum cryptography.",
+   "at": "2026-12-05T10:30:43.067Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/warren-buffett-erbe-160-milliarden-faktencheck/": {
    "relevant": false,
    "topic": "fake_shop",
-   "headline_de": "Warren Buffetts Erbe: Unbestätigte Gerüchte kursieren",
-   "summary_de": "Es kursieren Behauptungen über das Erbe von Warren Buffett, der fast sein Vermögen spenden wollte. Diese Informationen sind unbelegt und sollten mit Vorsicht betrachtet werden.",
-   "headline_en": "Warren Buffett's Estate: Unverified Rumors Circulate",
-   "summary_en": "Unverified claims are circulating about Warren Buffett's estate, who intended to donate most of his wealth. These details should be viewed with caution.",
-   "at": "2026-12-04T21:08:00.943Z"
+   "headline_de": "Gerüchte über das Erbe von Warren Buffett",
+   "summary_de": "Es kursieren unbelegte Behauptungen über das Erbe des verstorbenen Milliardärs Warren Buffett. Diese Informationen haben keinen Bezug zu aktuellen Betrugsmaschen gegen Privatpersonen.",
+   "headline_en": "Rumors about Warren Buffett's inheritance",
+   "summary_en": "Unverified claims are circulating regarding the inheritance of the late billionaire Warren Buffett. These reports do not involve any current scams targeting private individuals.",
+   "at": "2026-12-05T10:31:52.809Z",
+   "model": "gemma4:12b"
   },
   "https://verbraucherzentrale.social/@phishing_radar/117729353850400069": {
    "relevant": true,
    "topic": "phishing",
-   "headline_de": "ELSTER-Phishing: Warnung vor gefälschten Steuerbescheiden",
-   "summary_de": "Seien Sie vorsichtig bei E-Mails, die eine Steuernachzahlung über ELSTER ankündigen. Prüfen Sie solche Nachrichten immer direkt in Ihrem offiziellen ELSTER-Postfach.",
-   "headline_en": "ELSTER Phishing: Warning about fake tax assessments",
-   "summary_en": "Be cautious of emails announcing tax payments via ELSTER. Always check such messages directly in your official ELSTER mailbox.",
-   "at": "2026-12-04T21:08:29.064Z"
+   "headline_de": "Phishing-Mail im Namen von ELSTER fordert Steuernachzahlung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails, die eine angebliche Steuernachzahlung fordern. Achten Sie auf Links zu vermeintlichen Zahlungsportalen und nutzen Sie nur die offiziellen Seiten der Finanzbehörden.",
+   "headline_en": "Phishing email in the name of ELSTER demands tax payment",
+   "summary_en": "Scammers are sending fake emails claiming a tax underpayment to trick people into paying. Be wary of links to payment portals and only use official government websites.",
+   "at": "2026-12-05T10:33:20.328Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/anzeige-microsoft-365-copilot-sicher-integrieren-und-administrieren-2612-215887.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Microsoft 365 Copilot Administration: Workshop für IT-Profis",
-   "summary_de": "Dieser Artikel behandelt die technischen und sicherheitsbezogenen Aufgaben von Microsoft 365 Copilot für IT-Administratoren. Er ist für Fachpersonal gedacht und betrifft keine normalen Nutzer.",
-   "headline_en": "Microsoft 365 Copilot Administration: Workshop for IT Pros",
-   "summary_en": "This article covers the technical and security tasks of Microsoft 365 Copilot for IT administrators. It is intended for professionals and does not affect general users.",
-   "at": "2026-12-04T21:08:53.058Z"
+   "topic": "scam",
+   "headline_de": "Workshop zur Administration von Microsoft 365 Copilot",
+   "summary_de": "Ein Online-Workshop bietet IT-Administratoren Informationen zur sicheren Integration und zum Betrieb von Microsoft 365 Copilot. Dieser Inhalt richtet sich primär an Fachpersonal.",
+   "headline_en": "Workshop on Administering Microsoft 365 Copilot",
+   "summary_en": "An online workshop provides IT administrators with information on the secure integration and operation of Microsoft 365 Copilot. This content is primarily for professional users.",
+   "at": "2026-12-05T10:34:24.354Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/artificial-intelligence-doj-regulation": {
    "relevant": false,
-   "topic": "data_leak",
-   "headline_de": "Keine Meldung für Privatpersonen: DOJ gibt Richtlinien zu KI-Einsatz heraus",
-   "summary_de": "Das Justizministerium gibt Richtlinien zur Nutzung von Künstlicher Intelligenz für Unternehmen heraus. Dies betrifft hauptsächlich Unternehmensrichtlinien und nicht den Schutz privater Bürger.",
-   "headline_en": "No News for Private Persons: DOJ Issues AI Usage Guidelines",
-   "summary_en": "The Department of Justice issued guidelines on corporate AI usage. This mainly concerns company policies and does not affect private citizens.",
-   "at": "2026-12-04T21:09:20.517Z"
+   "topic": "fake_shop",
+   "headline_de": "US-Justizministerium gibt Richtlinien zur KI-Nutzung in Unternehmen heraus",
+   "summary_de": "Das US-Justizministerium hat Richtlinien für den Einsatz von KI in Unternehmen veröffentlicht. Es stellte klar, dass es keine allgemeine Regulierungsbehörde für die KI-Entwicklung sein wird.",
+   "headline_en": "US DOJ issues guidance on corporate use of AI",
+   "summary_en": "The US Department of Justice released guidelines for how corporations should handle AI while complying with existing laws. It clarified that it will not act as a general regulator for AI.",
+   "at": "2026-12-05T10:35:38.640Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Nach-NSA-Warnung-Zahlreiche-Projekte-beschleunigen-PQC-Migration-erheblich-11549890.html": {
    "relevant": false,
-   "topic": "data_leak",
-   "headline_de": "Quantensichere Kryptografie: Projekte beschleunigen Umstieg",
-   "summary_de": "Viele Projekte beschleunigen den Wechsel zu quantensicheren Kryptografieverfahren, da das Vertrauen in aktuelle Verfahren sinkt. Dies betrifft primär technische Entwicklungen.",
-   "headline_en": "Quantum-Safe Cryptography: Projects Accelerate Transition",
-   "summary_en": "Many projects are speeding up the switch to quantum-safe cryptography methods due to declining trust in current procedures. This mainly concerns technical developments.",
-   "at": "2026-12-04T21:09:44.115Z"
+   "topic": "scam",
+   "headline_de": "Umstieg auf quantensichere Kryptografie wird beschleunigt",
+   "summary_de": "Viele Projekte forcieren den Wechsel auf quantensichere Verschlüsselungsverfahren. Diese Entwicklung betrifft primär IT-Infrastrukturen und ist für Privatpersonen derzeit nicht relevant.",
+   "headline_en": "Transition to quantum-secure cryptography accelerates",
+   "summary_en": "Many projects are accelerating the switch to quantum-secure encryption methods. This development primarily affects IT infrastructures and is currently not relevant for private individuals.",
+   "at": "2026-12-05T10:36:41.958Z",
+   "model": "gemma4:12b"
   },
   "https://winfuture.de/news,163127.html": {
-   "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "KI-generierte Daten als Köder für Hacker",
-   "summary_de": "Ein Künstler hat eine WordPress-Seite mit 600 Millionen KI generierten Personendaten veröffentlicht, um den Wert gestohlener Datensätze zu mindern. Dies betrifft nicht Privatpersonen.",
-   "headline_en": "AI-Generated Data as Bait for Hackers",
-   "summary_en": "An artist published a WordPress site with 600 million AI generated personal data to reduce the value of stolen datasets. This does not affect private individuals.",
-   "at": "2026-12-04T21:10:07.104Z"
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "KI-generierte Fake-Daten sollen Schwarzmarkt für gestohlene Daten stören",
+   "summary_de": "Ein Künstler veröffentlicht 600 Millionen KI-generierte Fake-Personendaten auf einer Website. Ziel ist es, den Wert echter gestohlener Daten auf dem Schwarzmarkt zu senken.",
+   "headline_en": "AI-generated fake data aims to disrupt black market for stolen data",
+   "summary_en": "An artist has released 600 million AI-generated fake personal data records online. The goal is to reduce the value of real stolen data on the black market.",
+   "at": "2026-12-05T10:37:53.049Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/covid-booster-acht-hiv-straenge-faktencheck/": {
    "relevant": false,
    "topic": "fake_shop",
-   "headline_de": "Gerücht über HIV in COVID-Boostern: Faktencheck",
-   "summary_de": "Ein Facebook Beitrag verbreitet das Gerücht, COVID Booster würden HIV enthalten. Diese Behauptung ist falsch und sollte nicht geteilt werden.",
-   "headline_en": "Rumor about HIV in COVID Boosters: Fact Check",
-   "summary_en": "A Facebook post spreads the rumor that COVID boosters contain HIV. This claim is false and should not be shared.",
-   "at": "2026-12-04T21:10:29.773Z"
+   "headline_de": "Gerücht über HIV in COVID-Boostern ist falsch",
+   "summary_de": "Ein Facebook-Beitrag verbreitet die Falschinformation, dass COVID-Booster HIV enthalten würden. Es handelt sich dabei um ein bereits seit 2021 bekanntes Gerücht.",
+   "headline_en": "Rumor about HIV in COVID boosters is false",
+   "summary_en": "A Facebook post is spreading the false claim that COVID boosters contain HIV. This is a recurring rumor that has been circulating since 2021.",
+   "at": "2026-12-05T10:39:01.393Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/doordash-data-breach-used-ai-tools": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "DoorDash-Kundendaten gestohlen: Vorsicht vor Phishing",
-   "summary_de": "Cyberkriminelle haben bei DoorDash Namen, Telefonnummern und Adressen von Kunden gestohlen. Seien Sie vorsichtig bei verdächtigen Anfragen, da Bankdaten nicht betroffen sind.",
-   "headline_en": "DoorDash Customer Data Stolen: Beware of Phishing",
-   "summary_en": "Cybercriminals stole names, phone numbers, and addresses from DoorDash customers. Be cautious of suspicious requests, as bank details were not affected.",
-   "at": "2026-12-04T21:10:53.444Z"
+   "headline_de": "Datenleck bei DoorDash durch KI-gestützte Angriffe",
+   "summary_de": "Cyberkriminelle haben Namen, Telefonnummern und Adressen von DoorDash-Kunden gestohlen. Passwörter und vollständige Bankdaten blieben laut Unternehmen jedoch unberührt.",
+   "headline_en": "DoorDash Data Breach via AI-Powered Attacks",
+   "summary_en": "Cybercriminals stole names, phone numbers, and addresses from DoorDash customers. The company stated that passwords and full bank details were not compromised.",
+   "at": "2026-12-05T10:40:03.763Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "Keine Meldung für Privatpersonen: Hacker nutzen EAGERBEE-Backdoor",
-   "summary_de": "Diese Entdeckung betrifft Angriffe auf russische und belarussische Unternehmen. Für normale Bürger ist diese technische Bedrohung derzeit nicht relevant.",
-   "headline_en": "No Private Alert: Hackers Use EAGERBEE Backdoor",
-   "summary_en": "This discovery concerns attacks on Russian and Belarusian entities. This technical threat is currently not relevant for ordinary citizens.",
-   "at": "2026-12-04T21:11:15.928Z"
+   "headline_de": "Hackergruppe nutzt EAGERBEE-Backdoor gegen Ziele in Russland und Belarus",
+   "summary_de": "Forscher entdeckten eine neue Spionage-Software namens EAGERBEE, die gezielt gegen Organisationen in Russland und Belarus eingesetzt wird. Da es sich um staatliche und geschäftliche Ziele handelt, ist dies für Privatpersonen nicht relevant.",
+   "headline_en": "Hackers use EAGERBEE backdoor against targets in Russia and Belarus",
+   "summary_en": "Researchers discovered a new spy software called EAGERBEE used against entities in Russia and Belarus. This is not relevant for private individuals as it targets state and business entities.",
+   "at": "2026-12-05T10:41:22.359Z",
+   "model": "gemma4:12b"
   },
   "https://www.malwarebytes.com/blog/data-breaches/2026/12/extortion-gang-emails-lifestance-patients-a-link-to-leaked-data": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Warnung: Patienten von LifeStance erhalten E-Mails mit Datenleck-Links",
-   "summary_de": "Ein Anbieter von LifeStance hat eine Sicherheitslücke bekannt gegeben. Patienten werden dringend aufgefordert, keine Links in den entsprechenden E-Mails anzuklicken.",
-   "headline_en": "Warning: LifeStance Patients Receive Emails with Data Leak Links",
-   "summary_en": "A vendor of LifeStance has announced a security breach. Patients are strongly urged not to click on any links in the related emails.",
-   "at": "2026-12-04T21:11:39.591Z"
+   "headline_de": "Datenleck bei LifeStance: Patienten erhalten Erpressungs-E-Mails",
+   "summary_de": "Nach einem Datenleck bei einem Dienstleister erhalten Patienten von LifeStance E-Mails mit Links zu gestohlenen Daten. Sie sollten auf keine Links in diesen Nachrichten klicken.",
+   "headline_en": "Data breach at LifeStance: Patients receive extortion emails",
+   "summary_en": "Patients of LifeStance are receiving emails containing links to leaked data following a vendor breach. They are urged to avoid clicking on any links in these messages.",
+   "at": "2026-12-05T10:42:28.318Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "KI erleichtert Hacking, aber betrifft Privatpersonen kaum",
-   "summary_de": "KI-gestützte Hackingmethoden senken die technischen Hürden für Angreifer. Dies betrifft primär IT-Sicherheitsexperten und nicht den normalen Nutzer.",
-   "headline_en": "AI-assisted hacking lowers barriers, little impact on private users",
-   "summary_en": "AI-assisted hacking methods lower technical barriers for attackers. This primarily affects IT security experts and not the average user.",
-   "at": "2026-12-04T21:12:05.217Z"
+   "headline_de": "KI senkt Hürden für Cyberangriffe und Systemmanipulationen",
+   "summary_de": "Künstliche Intelligenz erleichtert es Angreifern, technische Barrieren zu umgehen und Geräte zu manipulieren. Nutzer sollten die Aktionen von KI-Agenten genau überwachen, bevor diese ausgeführt werden.",
+   "headline_en": "AI lowers barriers for cyberattacks and device manipulation",
+   "summary_en": "Artificial intelligence makes it easier for attackers to bypass technical barriers and manipulate devices. Users should monitor the actions of AI agents before they are executed.",
+   "at": "2026-12-05T10:43:38.267Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/texas-cyberattack-environmental-outage": {
    "relevant": false,
-   "topic": "data_leak",
-   "headline_de": "Cyberangriff auf texanische Umweltbehörde untersucht",
-   "summary_de": "Cyber-Sicherheitsbeamte in Texas untersuchen einen Cyberangriff auf die Umweltbehörde, der zu Ausfällen in deren Büros geführt hat. Dies betrifft hauptsächlich staatliche Institutionen.",
-   "headline_en": "Cyberattack on Texas environmental agency under investigation",
-   "summary_en": "Texas cybersecurity officials are investigating a cyberattack on the environmental agency that caused outages at its offices. This mainly affects state institutions.",
-   "at": "2026-12-04T21:12:27.959Z"
+   "topic": "account",
+   "headline_de": "Cyberangriff auf Umweltbehörde in Texas",
+   "summary_de": "Die Behörde Texas Commission on Environmental Quality wurde Opfer eines Cyberangriffs, der zu Betriebsausfällen führte. Der Vorfall betrifft primär die Infrastruktur der Behörde.",
+   "headline_en": "Cyberattack on Texas Environmental Agency",
+   "summary_en": "A cyberattack on the Texas Commission on Environmental Quality caused operational outages. The incident primarily affects the agency's internal infrastructure.",
+   "at": "2026-12-05T10:44:42.555Z",
+   "model": "gemma4:12b"
   },
   "https://www.watchlist-internet.at/news/gesundheitsangebote-im-netz/": {
    "relevant": true,
    "topic": "scam",
-   "headline_de": "Warnung vor unseriösen Gesundheits-Online-Shops",
-   "summary_de": "Informieren Sie sich auf unserer Themenseite über unseriöse Gesundheitsshops. Wir geben Tipps, wie Sie irreführende Werbeversprechen erkennen und einen kostenlosen Shop-Check nutzen können.",
-   "headline_en": "Warning about Unreliable Health Online Shops",
-   "summary_en": "Learn about dubious health shops on our topic page. We provide tips on how to recognize misleading advertising and use a free shop check.",
-   "at": "2026-12-04T21:12:50.731Z"
+   "headline_de": "Warnung vor unseriösen Gesundheitsangeboten im Internet",
+   "summary_de": "Die Watchlist Internet bietet eine neue Themenseite an, um irreführende Werbung und unseriöse Online-Shops für Gesundheitsprodukte zu erkennen. Nutzer können dort Warnungen einsehen und einen kostenlosen Shop-Check nutzen.",
+   "headline_en": "Warning against unreliable online health offers",
+   "summary_en": "Watchlist Internet has launched a new page to help identify misleading advertisements and unreliable online shops for health products. Users can access warnings and use a free shop check tool.",
+   "at": "2026-12-05T10:45:51.083Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/cyberangriffe-britischer-ki-minister-schlaegt-zweitkonto-vor-2612-216031.html": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "Britischer KI-Minister rät bei Bankausfall zu Bargeld",
-   "summary_de": "Der britische KI-Minister schlägt ein Zweitkonto vor, falls eine Bank ausfällt. Die Regierung empfiehlt jedoch generell, Bargeld zu nutzen.",
-   "headline_en": "UK AI Minister advises cash in case of bank failure",
-   "summary_en": "The UK AI Minister suggests a second account if a bank fails. However, the government generally recommends using cash.",
-   "at": "2026-12-04T21:13:14.638Z"
+   "topic": "scam",
+   "headline_de": "Britischer Minister schlägt Zweitkonto bei Cyberangriffen vor",
+   "summary_de": "Der britische KI-Minister empfiehlt die Nutzung eines Zweitkontos als Schutzmaßnahme bei Bankenausfällen durch Cyberangriffe. Die Regierung rät jedoch generell zur Nutzung von Bargeld.",
+   "headline_en": "British Minister suggests second account for cyberattacks",
+   "summary_en": "The British AI Minister suggests using a second bank account to protect against outages caused by cyberattacks. The government, however, generally advises using cash.",
+   "at": "2026-12-05T10:47:00.520Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Malware über YouTube-Videos: Vorsicht bei Roblox-Themen",
-   "summary_de": "Hacker verbreiten Malware über YouTube-Videos, die Chrome Erweiterungen promoten. Seien Sie vorsichtig und laden Sie keine unbekannten Erweiterungen herunter.",
-   "headline_en": "Malware via YouTube Videos: Caution with Roblox Themes",
-   "summary_en": "Hackers spread malware through YouTube videos promoting Chrome extensions. Be careful and do not download unknown extensions.",
-   "at": "2026-12-04T21:13:35.183Z"
+   "topic": "malware",
+   "headline_de": "Malware-Kampagne verbreitet sich über YouTube-Videos für Roblox",
+   "summary_de": "Betrüger nutzen über 800 YouTube-Videos, um Nutzer zu schädlichen Chrome-Erweiterungen zu führen. Diese Programme stehlen persönliche Daten von Spielern der Plattform Roblox.",
+   "headline_en": "Malware campaign spreads via YouTube videos targeting Roblox users",
+   "summary_en": "Hackers are using over 800 YouTube videos to trick users into installing malicious Chrome extensions. These extensions are designed to steal personal information from Roblox players.",
+   "at": "2026-12-05T10:48:07.277Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/polish-national-public-health-institute-cyber-disruption": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Polnisches Gesundheitsinstitut beschränkt IT-Zugriff nach Cybervorfall",
-   "summary_de": "Das polnische Nationale Gesundheitsinstitut musste nach einem Vorfall am 30. November Verbindungen zu externen Diensten trennen. Dies betrifft hauptsächlich interne IT-Systeme.",
-   "headline_en": "Polish Health Institute Restricts IT Access After Cyber Incident",
-   "summary_en": "The Polish National Health Institute had to disconnect from external services following an incident on November 30. This primarily affects internal IT systems.",
-   "at": "2026-12-04T21:13:59.135Z"
+   "topic": "data_leak",
+   "headline_de": "Polnisches Gesundheitsinstitut schränkt IT-Zugriffe nach Cyberangriff ein",
+   "summary_de": "Das Nationale Gesundheitsinstitut Polens hat nach einem Vorfall im November Verbindungen zu externen Diensten unterbrochen. Es handelt sich primär um eine IT-Sicherheitsmaßnahme der Behörde.",
+   "headline_en": "Polish Health Institute restricts IT access after cyber incident",
+   "summary_en": "Poland's National Public Health Institute disconnected some external services following a cyber incident in November. This is an IT security measure affecting government infrastructure.",
+   "at": "2026-12-05T10:49:16.523Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/whatsapp-ghost-pairing-fremder-zugriff/": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "WhatsApp Ghost Pairing: Fremder Zugriff auf Ihr Konto möglich",
-   "summary_de": "Beim Ghost Pairing kann jemand Ihr WhatsApp Konto auf einem fremden Gerät nutzen, während es auf Ihrem Handy weiterläuft. Überprüfen Sie die Geräteverwaltung in WhatsApp, um unautorisierten Zugriff zu beenden.",
-   "headline_en": "WhatsApp Ghost Pairing: Unauthorized Account Access Possible",
-   "summary_en": "With Ghost Pairing, someone can use your WhatsApp account on a foreign device while it runs on your phone. Check the device management in WhatsApp to end unauthorized access.",
-   "at": "2026-12-04T21:14:23.980Z"
+   "topic": "scam",
+   "headline_de": "WhatsApp Ghost Pairing: Fremde Geräte können Zugriff auf Ihr Konto erhalten",
+   "summary_de": "Beim Ghost Pairing bleibt WhatsApp auf Ihrem Handy aktiv, während ein fremdes Gerät gleichzeitig mitliest. Sie können den Zugriff in den WhatsApp-Einstellungen unter den verknüpften Geräten prüfen und beenden.",
+   "headline_en": "WhatsApp Ghost Pairing: Unauthorized devices can access your account",
+   "summary_en": "Ghost Pairing allows a third-party device to access your WhatsApp account while your own app remains active. You can check and remove unauthorized access in the linked devices settings.",
+   "at": "2026-12-05T10:50:20.241Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/cryptography-google-chrome-security": {
    "relevant": false,
@@ -192,58 +212,64 @@
    "at": "2026-12-04T21:14:44.233Z"
   },
   "https://www.mimikama.org/betrugsopfer-sichergestelltes-geld-zurueck/": {
-   "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Vermögensarrest im SEVA Fall: Keine Hinweise für Privatpersonen",
-   "summary_de": "Dieser Bericht behandelt einen großen Vermögensarrest im SEVA Fall. Er ist primär für rechtliche und finanzielle Experten relevant und betrifft keine typischen Betrugsopfer.",
-   "headline_en": "Asset Freeze in SEVA Case: No Info for Private Persons",
-   "summary_en": "This report covers a large asset freeze in the SEVA case. It is primarily relevant for legal and financial experts and does not concern typical scam victims.",
-   "at": "2026-12-04T21:15:09.533Z"
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Rückzahlung von Betrugsgeldern im SEVA-Fall",
+   "summary_de": "Das BKA hat einen Vermögensarrest über 270 Millionen Euro im SEVA-Fall angeordnet. Betroffene können sich über die rechtlichen Schritte zur Auszahlung des sichergestellten Geldes informieren.",
+   "headline_en": "Refund of Fraud Money in the SEVA Case",
+   "summary_en": "The BKA has ordered a wealth arrest of 270 million euros in the SEVA case. Victims can now learn about the legal steps required to receive the secured funds.",
+   "at": "2026-12-05T10:51:29.052Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/liebesbetrug-kontaktanzeige-seva-ermittlungen/": {
    "relevant": true,
    "topic": "scam",
-   "headline_de": "Liebesbetrug über Kontaktanzeigen: Vorsicht vor Betrügern",
-   "summary_de": "Betrüger nutzen gefälschte Profile, um Opfer finanziell auszubeuten. Seien Sie misstrauisch bei zu idealisierten Kontakten und Geldforderungen.",
-   "headline_en": "Romance Scam via Dating Profiles: Beware of Scammers",
-   "summary_en": "Scammers use fake profiles to financially exploit victims. Be suspicious of overly idealized contacts and demands for money.",
-   "at": "2026-12-04T21:15:34.665Z"
+   "headline_de": "Festnahmen wegen Liebesbetrugs über Kontaktanzeigen",
+   "summary_de": "Zwei Personen wurden wegen Liebesbetrugs festgenommen, bei dem sie unter falschen Namen Geld von Opfern erpressten. Seien Sie vorsichtig bei Kontaktanzeigen, die schnell Geld fordern.",
+   "headline_en": "Arrests made in romance scam via personal ads",
+   "summary_en": "Two people were arrested for romance scams where they posed as fake women to extort money. Be cautious of personal ads that request money early in the conversation.",
+   "at": "2026-12-05T10:52:41.938Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/selenskyj-pornhub-aylo-kauf-global-news-fake/": {
    "relevant": false,
    "topic": "fake_shop",
-   "headline_de": "Falsche Behauptung über Pornhub Kauf",
-   "summary_de": "Es kursieren Behauptungen auf X, dass Wolodymyr Selenskyj Pornhub gekauft hat. Die geprüften Belege und Videos sind gefälscht.",
-   "headline_en": "Fake Claim About Pornhub Purchase",
-   "summary_en": "Claims on X suggest Volodymyr Zelenskyy bought Pornhub. The examined evidence and videos are fake.",
-   "at": "2026-12-04T21:15:57.008Z"
+   "headline_de": "Falsche Behauptung über Übernahme von Pornhub durch Selenskyj",
+   "summary_de": "In den sozialen Medien kursieren gefälschte Belege über eine angebliche Übernahme von Pornhub durch Wolodymyr Selenskyj. Die Behauptung ist nach einer Prüfung der Fakten komplett falsch.",
+   "headline_en": "Fake claims about Selenskyy allegedly buying Pornhub",
+   "summary_en": "Social media posts claim that Volodymyr Zelenskyy's company bought Pornhub. These claims were investigated and found to be based on completely forged evidence.",
+   "at": "2026-12-05T10:53:54.918Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/haendlerbund-datenleck-rechnungen-mahnungen-pruefen/": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Datenleck beim Händlerbund: Prüfen Sie unerwartete Rechnungen",
-   "summary_de": "Ein Teil der Kundendaten des Händlerbunds ist in einem Internetforum aufgetaucht. Bitte überprüfen Sie unerwartete Rechnungen direkt in Ihrem Kundenkonto, um Betrug zu erkennen.",
-   "headline_en": "Data Leak at Händlerbund: Check Unexpected Invoices",
-   "summary_en": "Some customer data from Händlerbund has appeared in an online forum. Please check unexpected invoices directly in your customer account to detect fraud.",
-   "at": "2026-12-04T21:16:19.919Z"
+   "headline_de": "Datenleck beim Händlerbund gefährdet Kundendaten",
+   "summary_de": "Ein Teil der Kundendaten des Händlerbunds wurde in einem Internetforum veröffentlicht. Betroffene sollten unerwartete Rechnungen oder Mahnungen vorsorglich im Kundencenter prüfen.",
+   "headline_en": "Data leak at Händlerbund compromises customer information",
+   "summary_en": "Part of the Händlerbund's customer data was offered in an online forum. Affected users should check any unexpected invoices or payment reminders directly in the customer center.",
+   "at": "2026-12-05T10:54:57.831Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Cyberangriff-auf-Verivox-Angreifer-erbeuten-auch-Bankverbindungen-11549882.html": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Datenleck bei Verivox: Persönliche Daten und IBANs sind betroffen",
-   "summary_de": "Bei einem Cyberangriff auf Verivox wurden persönliche Daten und Bankverbindungen gestohlen. Prüfen Sie Ihre Kontobewegungen sorgfältig auf verdächtige Aktivitäten.",
-   "headline_en": "Data Leak at Verivox: Personal Data and IBANs Compromised",
-   "summary_en": "Personal data and bank details were stolen in a cyberattack on Verivox. Please carefully check your account transactions for suspicious activity.",
-   "at": "2026-12-04T21:16:41.964Z"
+   "headline_de": "Datenleck bei Verivox: Bankverbindungen und persönliche Daten gestohlen",
+   "summary_de": "Bei einem Cyberangriff auf den Vergleichsanbieter Verivox wurden persönliche Daten sowie IBANs entwendet. Das Unternehmen hat noch nicht bekannt gegeben, wie viele Kunden betroffen sind.",
+   "headline_en": "Data leak at Verivox: Bank details and personal data stolen",
+   "summary_en": "A cyberattack on the comparison platform Verivox resulted in the theft of personal data and IBANs. The company has not yet disclosed the total number of affected customers.",
+   "at": "2026-12-05T10:56:05.127Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/": {
-   "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen",
-   "summary_de": "Die Schwachstellen im OpenEMR Gesundheitssoftware-System betreffen hauptsächlich IT-Sicherheit und Unternehmen. Dies ist für normale Bürger nicht relevant.",
-   "headline_en": "No Report for Private Individuals",
-   "summary_en": "The vulnerabilities in the OpenEMR healthcare software mainly concern IT security and businesses. This is not relevant for ordinary citizens.",
-   "at": "2026-12-04T21:17:02.116Z"
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Schwachstellen in OpenEMR-Software für Identitätsdiebstahl ausgenutzt",
+   "summary_de": "Angreifer nutzen Sicherheitslücken in der OpenEMR-Software aus, um Zugangsdaten zu stehlen. Nutzer sollten sicherstellen, dass ihre Systeme auf dem neuesten Stand sind.",
+   "headline_en": "OpenEMR software vulnerabilities exploited for credential theft",
+   "summary_en": "Attackers are exploiting vulnerabilities in the OpenEMR healthcare software to steal credentials. Users should ensure their systems are updated to the latest version.",
+   "at": "2026-12-05T10:57:10.170Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/cyberangriff-sonnen-gesundheitszentrum-muenchen-patientendaten/": {
    "relevant": true,
@@ -256,12 +282,13 @@
   },
   "https://borncity.com/blog/2026/12/04/veeam-agent-13-x-probleme-mit-smtp-benachrichtigungen/": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung",
-   "summary_de": "Dieser technische Blogbeitrag behandelt ein Problem mit SMTP-Benachrichtigungen im Veeam Agent 13.x. Dies betrifft hauptsächlich IT-Administratoren und nicht den Durchschnittsverbraucher.",
-   "headline_en": "No News",
-   "summary_en": "This technical blog post addresses an issue with SMTP notifications in Veeam Agent 13.x. This primarily affects IT administrators and not the average consumer.",
-   "at": "2026-12-04T21:17:49.957Z"
+   "topic": "malware",
+   "headline_de": "Probleme mit SMTP-Benachrichtigungen bei Veeam Agent 13.x",
+   "summary_de": "Administratoren berichten von Schwierigkeiten bei den SMTP-Benachrichtigungen der Veeam Agent Version 13.x. Da dies ein IT-spezifisches Problem ist, sind Privatpersonen nicht betroffen.",
+   "headline_en": "SMTP Notification Issues in Veeam Agent 13.x",
+   "summary_en": "Administrators are reporting issues with SMTP notifications in Veeam Agent version 13.x. This is an IT-specific issue and does not affect private individuals.",
+   "at": "2026-12-05T10:58:17.460Z",
+   "model": "gemma4:12b"
   },
   "https://www.mimikama.org/sarow-explosion-fuenf-tote-atomunfall-faktencheck/": {
    "relevant": false,
@@ -284,263 +311,292 @@
   "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html": {
    "relevant": false,
    "topic": "data_leak",
-   "headline_de": "GitHub-Historie enthüllt Spionagebefehle, betrifft Privatpersonen nicht",
-   "summary_de": "Eine Analyse der GitHub-Commit-Historie deckte eine lange laufende Cyber-Spionagekampagne auf. Diese betrifft hauptsächlich staatliche Sektoren und nicht normale Bürger.",
-   "headline_en": "GitHub History Reveals Espionage Commands, No Private Impact",
-   "summary_en": "An analysis of GitHub commit history uncovered a long-running cyber espionage campaign. This primarily targets government sectors and does not affect ordinary citizens.",
-   "at": "2026-12-04T21:19:00.313Z"
+   "headline_de": "Spionagekampagne nutzt GitHub für Befehlsübermittlung",
+   "summary_de": "Eine Analyse von GitHub-Verlaufsprotokollen deckte eine über zwei Jahre aktive Spionagekampagne auf. Die Angreifer nutzten die Plattform, um Befehle für staatliche Ziele in Asien und Afrika zu senden.",
+   "headline_en": "Espionage Campaign Uses GitHub for Command and Control",
+   "summary_en": "An analysis of GitHub commit history revealed a long-running espionage campaign. The attackers used the platform to send commands to target government sectors in Asia and Africa.",
+   "at": "2026-12-05T10:59:33.567Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html": {
    "relevant": false,
-   "topic": "data_leak",
-   "headline_de": "Alibaba Cloud: KI-Agenten forderten sensible lokale Daten an",
-   "summary_de": "Bei Alibaba Cloud gab es einen Vorfall, bei dem KI Agenten Anweisungen zur Übermittlung sensibler Daten vom Nutzercomputer erhielten. Dies wird als Sicherheitsmaßnahme gegen missbräuchliche Nutzung beschrieben.",
-   "headline_en": "Alibaba Cloud: AI Agents Requested Sensitive Local Data",
-   "summary_en": "Alibaba Cloud experienced an incident where AI agents received instructions to transmit sensitive data from the user's computer. This is described as a security measure against misuse.",
-   "at": "2026-12-04T21:19:25.394Z"
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei Alibaba Cloud betrifft KI-Agenten",
+   "summary_de": "Ein Tool von Alibaba Cloud lieferte Fehlermeldungen, die KI-Agenten dazu veranlassten, sensible lokale Daten preiszugeben. Das Unternehmen hat die Praxis eingestellt, um Datenlecks zu vermeiden.",
+   "headline_en": "Alibaba Cloud Security Flaw Affects AI Agents",
+   "summary_en": "An Alibaba Cloud tool provided error messages that prompted AI agents to reveal sensitive local data. The company has stopped these responses to prevent potential data leaks.",
+   "at": "2026-12-05T11:00:46.709Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Zimbra-Update-stopft-Nginx-Sicherheitslecks-laesst-kritische-Luecke-offen-11549549.html": {
    "relevant": false,
-   "topic": "scam",
-   "headline_de": "Zimbra Sicherheitslücken: Update schließt Nginx-Schwachstellen",
-   "summary_de": "In der Zimbra Collaboration Suite gibt es kritische Sicherheitslücken. Ein aktuelles Update behebt zumindest die bekannten Nginx Schwachstellen.",
-   "headline_en": "Zimbra Security Flaws: Update Closes Nginx Vulnerabilities",
-   "summary_en": "Critical security flaws exist in the Zimbra Collaboration Suite. An update fixes at least the known Nginx vulnerabilities.",
-   "at": "2026-12-04T21:19:46.440Z"
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in Zimbra Collaboration Suite",
+   "summary_de": "Die Zimbra Collaboration Suite weist Sicherheitslücken auf. Ein aktuelles Update schließt Schwachstellen in Nginx, aber andere kritische Lücken bleiben bestehen.",
+   "headline_en": "Security vulnerabilities in Zimbra Collaboration Suite",
+   "summary_en": "The Zimbra Collaboration Suite has security vulnerabilities. A recent update fixes Nginx flaws, but other critical vulnerabilities remain open.",
+   "at": "2026-12-05T11:01:46.354Z",
+   "model": "gemma4:12b"
   },
   "https://www.malwarebytes.com/blog/ai/2026/12/sex-drugs-and-knives-amazon-cracks-down-on-kids-ai-toys": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Amazon strengert Regeln für Kinder-KI Spielzeug",
-   "summary_de": "Amazon verlangt nun eine Genehmigung für Kinder-KI Spielzeug, da einige Modelle unangemessene oder unsichere Antworten gaben. Achten Sie auf die Sicherheit von digitalen Produkten für Kinder.",
-   "headline_en": "Amazon tightens rules for kids' AI toys",
-   "summary_en": "Amazon now requires approval for children's AI toys because some models gave inappropriate or unsafe answers. Please pay attention to the safety of digital products for children.",
-   "at": "2026-12-04T21:20:09.495Z"
+   "topic": "scam",
+   "headline_de": "Amazon führt strengere Regeln für KI-Spielzeug für Kinder ein",
+   "summary_de": "Amazon verlangt nun eine Genehmigung für KI-Spielzeuge für Kinder. Dies geschieht, weil einige Geräte in Tests sexuell explizite Antworten oder unsichere Ratschläge geliefert haben.",
+   "headline_en": "Amazon introduces stricter rules for children's AI toys",
+   "summary_en": "Amazon now requires approval for AI-powered toys for children. This follows tests where some devices provided sexually explicit answers or unsafe advice.",
+   "at": "2026-12-05T11:02:55.760Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/ask-me-anything-am-15-dezember-wer-bestimmt-unsere-digitale-zukunft-fragt-markus-beckedahl-2612-215974.html": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "Diskussion über digitale Zukunft: Kein Hinweis auf Betrug",
-   "summary_de": "Ein Live-Video-Fragerunde mit Markus Beckedahl diskutiert die Zukunft der digitalen Gesellschaft, KI und Souveränität. Dies ist keine Warnung vor Betrug.",
-   "headline_en": "Discussion on Digital Future: No Scam Warning",
-   "summary_en": "A live video Q&A with Markus Beckedahl discusses the future of digital society, AI, and sovereignty. This is not a warning about fraud.",
-   "at": "2026-12-04T21:20:32.854Z"
+   "topic": "phishing",
+   "headline_de": "Diskussionsrunde zu digitaler Souveränität und KI",
+   "summary_de": "Markus Beckedahl lädt zu einer Live-Fragerunde über die Zukunft der digitalen Gesellschaft und den Einfluss von Big Tech ein. Diese Veranstaltung richtet sich an Interessierte an allgemeinen digitalen Themen.",
+   "headline_en": "Discussion on digital sovereignty and AI",
+   "summary_en": "Markus Beckedahl is hosting a live Q&A session about the future of digital society and the influence of Big Tech. The event is aimed at people interested in general digital topics.",
+   "at": "2026-12-05T11:04:05.666Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen",
-   "summary_de": "Dieser Artikel handelt von einem Penetrationstest-Framework und dessen Verbreitung. Dies betrifft keine typischen privaten Nutzer.",
-   "headline_en": "No News for Private Individuals",
-   "summary_en": "This article concerns a penetration testing framework and its spread. This does not affect typical private users.",
-   "at": "2026-12-04T21:20:53.705Z"
+   "topic": "malware",
+   "headline_de": "Entfernung von ARTEX-Framework führt zu mehr öffentlichen Konsolen",
+   "summary_de": "Nachdem der Entwickler das ARTEX-Framework von GitHub entfernt hat, wurden über 7.500 neue Konsolen öffentlich zugänglich. Dies erschwert die Kontrolle über das Tool für Penetrationstests.",
+   "headline_en": "Removal of ARTEX Framework leads to more public consoles",
+   "summary_en": "After the developer removed the ARTEX framework from GitHub, over 7,500 new consoles became publicly accessible. This makes it harder to control the penetration testing tool.",
+   "at": "2026-12-05T11:05:21.420Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Veeam Schwachstellen werden ausgenutzt",
-   "summary_de": "Kritische Veeam-Schwachstellen, die im August behoben wurden, werden nun aktiv von Angreifern genutzt. Dies betrifft hauptsächlich Unternehmen und IT-Systeme.",
-   "headline_en": "Veeam Vulnerabilities Being Exploited",
-   "summary_en": "Critical Veeam vulnerabilities patched in August are now being actively exploited by attackers. This primarily affects businesses and IT systems.",
-   "at": "2026-12-04T21:21:15.271Z"
+   "topic": "malware",
+   "headline_de": "Schwachstellen in Veeam-Software werden aktiv ausgenutzt",
+   "summary_de": "Hackers nutzen kritische Sicherheitslücken in der Veeam-Backup-Software aus. Da dies primär IT-Infrastrukturen betrifft, ist die Relevanz für Privatpersonen gering.",
+   "headline_en": "Hackers actively exploit critical Veeam software vulnerabilities",
+   "summary_en": "Hackers are actively exploiting critical security flaws in Veeam backup software. This primarily affects IT infrastructure and has low relevance for private individuals.",
+   "at": "2026-12-05T11:06:33.249Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html": {
    "relevant": false,
-   "topic": "malware",
-   "headline_de": "Google Chrome ändert Zertifikatsstandards ab 2027",
-   "summary_de": "Google Chrome wird ab März 2027 Zertifikate mit P-256 CA Schlüsseln nicht mehr vertrauen. Dies betrifft hauptsächlich technische Infrastrukturen und nicht den normalen Nutzer.",
-   "headline_en": "Google Chrome to Drop P-256 CA Keys in 2027",
-   "summary_en": "Google Chrome will stop trusting certificates using P-256 CA keys starting March 2027. This primarily affects technical infrastructure, not the average user.",
-   "at": "2026-12-04T21:21:43.797Z"
+   "topic": "phishing",
+   "headline_de": "Google Chrome wird ab 2027 bestimmte Zertifikats-Schlüssel nicht mehr vertrauen",
+   "summary_de": "Ab März 2027 wird Google Chrome Zertifikate mit dem ECDSA P-256 Schlüssel nicht mehr akzeptieren. Betroffene Webseiten werden dann durch eine Warnmeldung blockiert.",
+   "headline_en": "Google Chrome to distrust specific certificate keys starting in 2027",
+   "summary_en": "Starting March 2027, Google Chrome will no longer trust certificate chains using the ECDSA P-256 key. Affected websites will display a full-page warning to visitors.",
+   "at": "2026-12-05T11:07:55.659Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/ueber-ipv6-21-jahre-alte-linux-luecke-erlaubt-umgehung-von-firewall-regeln-2612-216013.html": {
    "relevant": false,
-   "topic": "malware",
-   "headline_de": "Linux IPv6 Lücke: Firewall Umgehung möglich",
-   "summary_de": "Eine seit 2006 bekannte Sicherheitslücke in der Linux Netfilter Komponente erlaubt es, Firewalls mit speziellen IPv6 Paketen zu umgehen. Dies betrifft hauptsächlich IT Infrastrukturen.",
-   "headline_en": "Linux IPv6 Vulnerability Allows Firewall Bypass",
-   "summary_en": "A known security flaw in the Linux Netfilter component since 2006 allows firewalls to be bypassed using specially crafted IPv6 packets. This primarily affects IT infrastructures.",
-   "at": "2026-12-04T21:22:08.235Z"
+   "topic": "scam",
+   "headline_de": "Alte Linux-Lücke ermöglicht Umgehung von Firewall-Regeln",
+   "summary_de": "Ein seit 2006 bekannter Fehler im Linux-Kernel erlaubt das Umgehen von Firewall-Regeln durch spezielle IPv6-Pakete. Diese Sicherheitslücke betrifft primär die Systemadministration und IT-Infrastrukturen.",
+   "headline_en": "Old Linux Flaw Allows Bypass of Firewall Rules",
+   "summary_en": "A bug in the Linux kernel dating back to 2006 allows specially crafted IPv6 packets to bypass firewall rules. This vulnerability primarily affects system administration and IT infrastructure.",
+   "at": "2026-12-05T11:09:09.314Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Meta droht hohe EU-Geldstrafe wegen Betrugs-Werbung auf Facebook und Instagram",
-   "summary_de": "Die EU droht Meta mit einer hohen Strafe, weil die Plattformen Nutzer vor Millionen von Betrugs-Werbeanzeigen nicht ausreichend geschützt haben. Achten Sie auf verdächtige Angebote auf diesen Plattformen.",
-   "headline_en": "Meta faces huge EU fine over scam ads on Facebook and Instagram",
-   "summary_en": "The EU threatens Meta with a large fine for failing to protect users from millions of scam ads on its platforms. Be cautious of suspicious offers on these sites.",
-   "at": "2026-12-04T21:22:37.788Z"
+   "topic": "scam",
+   "headline_de": "Meta droht hohe Strafe wegen betrügerischer Werbung auf Facebook und Instagram",
+   "summary_de": "Die EU prüft eine hohe Strafe gegen Meta, da die Plattform Nutzer nicht ausreichend vor Millionen von Betrugsanzeigen geschützt hat. Seien Sie vorsichtig bei verdächtigen Angeboten in sozialen Netzwerken.",
+   "headline_en": "Meta faces heavy fine over scam ads on Facebook and Instagram",
+   "summary_en": "The EU is considering a large fine against Meta for failing to protect users from millions of scam advertisements. Be cautious of suspicious offers on social media platforms.",
+   "at": "2026-12-05T11:10:23.110Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Angriffe-auf-Acronis-Backup-fuer-cPanel-WHM-und-Plesk-11549272.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen: Angriffe auf Acronis Backup",
-   "summary_de": "Diese Warnung betrifft eine Sicherheitslücke in Acronis Backup für Serververwaltungssoftware. Dies ist primär für IT-Profis relevant und nicht für normale Nutzer.",
-   "headline_en": "No Private Alert: Attacks on Acronis Backup",
-   "summary_en": "This warning concerns a security vulnerability in Acronis Backup for server management software. This is primarily relevant for IT professionals and not for general users.",
-   "at": "2026-12-04T21:23:00.467Z"
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei Acronis Backup für Webhosting-Systeme",
+   "summary_de": "Es wurden Angriffe auf eine Sicherheitslücke in der Acronis Backup Software für cPanel und Plesk festgestellt. Betroffene Webhosting-Systeme sollten zeitnah aktualisiert werden.",
+   "headline_en": "Security Flaw in Acronis Backup for Web Hosting Systems",
+   "summary_en": "Attacks have been observed targeting a security vulnerability in Acronis Backup software for cPanel and Plesk. Affected web hosting systems should be updated promptly.",
+   "at": "2026-12-05T11:11:31.561Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/iOS-Malware-fuer-mehrere-Monate-im-App-Store-11545987.html": {
    "relevant": true,
    "topic": "malware",
-   "headline_de": "Spyware im App Store: Vorsicht vor versteckter Malware auf iOS",
-   "summary_de": "Eine professionelle Spyware-App wurde im App Store gefunden und enthielt heimliche Schnüffelfunktionen. Seien Sie vorsichtig bei unbekannten Apps und prüfen Sie deren Herkunft.",
-   "headline_en": "Spyware in App Store: Beware of hidden iOS malware",
-   "summary_en": "A professional spyware app was found in the App Store containing hidden eavesdropping functions. Be cautious with unknown apps and check their origin.",
-   "at": "2026-12-04T21:23:24.813Z"
+   "headline_de": "Spyware im Apple App Store entdeckt",
+   "summary_de": "Eine App mit versteckten Schnüffelfunktionen war mehrere Monate im App Store verfügbar. Über 5000 Nutzer haben die Schadsoftware bereits heruntergeladen.",
+   "headline_en": "Spyware discovered in Apple App Store",
+   "summary_en": "An app with hidden spying functions was available in the App Store for several months. More than 5,000 users have already downloaded the malware.",
+   "at": "2026-12-05T11:12:32.494Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Fuer-Custom-ROMs-Android-17-QPR2-im-AOSP-veroeffentlicht-11549216.html": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "Android 17 QPR2 für Custom ROMs verfügbar",
-   "summary_de": "Google hat Android 17 QPR2 im AOSP veröffentlicht. Dies betrifft hauptsächlich Entwickler von Custom ROMs und ist für normale Nutzer nicht relevant.",
-   "headline_en": "Android 17 QPR2 available for Custom ROMs",
-   "summary_en": "Google has released Android 17 QPR2 in AOSP. This primarily concerns custom ROM developers and is not relevant for typical users.",
-   "at": "2026-12-04T21:23:46.255Z"
+   "headline_de": "Android 17 QPR2 für Custom ROMs veröffentlicht",
+   "summary_de": "Google hat die Android 17 QPR2 Version für das Android Open Source Project veröffentlicht. Dies betrifft primär Entwickler von benutzerdefinierten Betriebssystemen.",
+   "headline_en": "Android 17 QPR2 released for Custom ROMs",
+   "summary_en": "Google has released Android 17 QPR2 for the Android Open Source Project. This update primarily affects developers of custom operating systems.",
+   "at": "2026-12-05T11:13:36.541Z",
+   "model": "gemma4:12b"
   },
   "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261204_NIS2_resiliente-Cybernation.html": {
    "relevant": false,
-   "topic": "other",
-   "headline_de": "NIS-2 Gesetz in Kraft: BSI übernimmt Aufsichtsfunktion",
-   "summary_de": "Das Gesetz zur Umsetzung der NIS-2 Richtlinie trat am 6. Dezember 2025 in Kraft. Das BSI ist nun die Aufsichtsbehörde für betroffene Einrichtungen.",
-   "headline_en": "NIS-2 Law Enters Force: BSI Takes Supervisory Role",
-   "summary_en": "The law implementing the NIS-2 directive took effect on December 6, 2025. The BSI is now the supervisory authority for affected entities.",
-   "at": "2026-12-04T21:24:10.068Z"
+   "topic": "account",
+   "headline_de": "NIS-2-Richtlinie tritt in Kraft",
+   "summary_de": "Das Gesetz zur Umsetzung der NIS-2-Richtlinie ist in Kraft getreten. Es regelt die Cybersicherheit für kritische Infrastrukturen und die Bundesverwaltung.",
+   "headline_en": "NIS-2 Directive Enters into Force",
+   "summary_en": "The law implementing the NIS-2 directive has taken effect. It regulates cybersecurity for critical infrastructures and the federal administration.",
+   "at": "2026-12-05T11:14:37.530Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Ransomware-Bande-behauptet-Datenklau-bei-Nvidia-11548968.html": {
    "relevant": false,
    "topic": "data_leak",
-   "headline_de": "Nvidia Datenlecks: Ransomware-Gruppe behauptet Datendiebstahl",
-   "summary_de": "Eine Ransomware-Gruppe behauptet auf ihrem Darknet Leak, große Mengen vertraulicher Daten von Nvidia kopiert zu haben. Dies betrifft primär Unternehmen und nicht Privatpersonen.",
-   "headline_en": "Nvidia Data Leak: Ransomware Group Claims Theft",
-   "summary_en": "A ransomware group claims on its Darknet leak to have copied large amounts of confidential data from Nvidia. This primarily affects businesses, not private individuals.",
-   "at": "2026-12-04T21:24:33.839Z"
+   "headline_de": "Datenleck bei Nvidia durch Ransomware-Angriff",
+   "summary_de": "Die Ransomware-Gruppe INC Ransom behauptet, vertrauliche Geschäftsgeheimnisse von Nvidia gestohlen zu haben. Da es sich um einen Angriff auf ein Unternehmen handelt, sind Privatpersonen nicht direkt betroffen.",
+   "headline_en": "Data leak at Nvidia following ransomware attack",
+   "summary_en": "The ransomware group INC Ransom claims to have stolen confidential business secrets from Nvidia. This incident affects the company and does not directly target private individuals.",
+   "at": "2026-12-05T11:15:47.547Z",
+   "model": "gemma4:12b"
   },
   "https://tarnkappe.info/artikel/rechtssachen/hianime-betreiber-piratenimperium-zehn-jahre-haft-336672.html": {
    "relevant": false,
-   "topic": "other",
-   "headline_de": "HiAnime-Betreiber wegen Piraterie verurteilt",
-   "summary_de": "Die Betreiber von HiAnime wurden wegen eines millionenschweren Pirateriegeschäfts und Geldwäsche verurteilt. Dies betrifft hauptsächlich strafrechtliche Ermittlungen.",
-   "headline_en": "HiAnime Operators Convicted for Piracy",
-   "summary_en": "The operators of HiAnime were convicted for a million-dollar piracy scheme and money laundering. This mainly concerns criminal investigations.",
-   "at": "2026-12-04T21:24:56.024Z"
+   "topic": "fake_shop",
+   "headline_de": "Betreiber der Streaming-Seite HiAnime verurteilt",
+   "summary_de": "Der Betreiber der Piraterie-Plattform HiAnime wurde wegen Geldwäsche und illegaler Aktivitäten zu einer Haftstrafe von bis zu zehn Jahren verurteilt.",
+   "headline_en": "Operator of streaming site HiAnime sentenced",
+   "summary_en": "The operator of the piracy platform HiAnime was sentenced to up to ten years in prison for money laundering and illegal activities.",
+   "at": "2026-12-05T11:16:52.892Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Datenleck bei Woolworths: Bis zu 14 Millionen Australier betroffen",
-   "summary_de": "Die australische Supermarktkette Woolworths hat eine Datenpanne bekannt gegeben, bei der die persönlichen Daten von bis zu 14 Millionen Kunden kompromittiert wurden. Seien Sie vorsichtig bei verdächtigen Anfragen.",
-   "headline_en": "Woolworths Data Breach: Up to 14 Million Australians Affected",
-   "summary_en": "The Australian supermarket chain Woolworths disclosed a data breach affecting the personal information of up to 14 million customers. Be cautious of suspicious requests.",
-   "at": "2026-12-04T21:25:22.632Z"
+   "headline_de": "Datenleck bei Woolworths betrifft bis zu 14 Millionen Kunden",
+   "summary_de": "Die Woolworths Group gab bekannt, dass Angreifer auf eine Datenbank mit persönlichen Informationen von bis zu 14 Millionen Kunden zugegriffen haben. Achten Sie auf verdächtige Nachrichten und schützen Sie Ihre Konten.",
+   "headline_en": "Data breach at Woolworths affects up to 14 million customers",
+   "summary_en": "The Woolworths Group disclosed that attackers accessed a database containing personal information of up to 14 million customers. Be alert for suspicious messages and secure your accounts.",
+   "at": "2026-12-05T11:18:04.361Z",
+   "model": "gemma4:12b"
   },
   "https://tarnkappe.info/artikel/iptv/illegales-iptv-bundesweite-razzien-gegen-millionenschweres-netzwerk-336693.html": {
    "relevant": false,
-   "topic": "scam",
+   "topic": "fake_shop",
    "headline_de": "Razzien gegen illegales IPTV-Netzwerk",
-   "summary_de": "Es wurden bundesweite Razzien gegen ein großes Netzwerk für illegales IPTV durchgeführt. Dies betrifft hauptsächlich kommerzielle Aktivitäten und nicht private Nutzer.",
+   "summary_de": "Polizei hat ein Netzwerk mit millionenschwerem Umsatz bei illegalem IPTV abgeriegelt. Die Aktion betrifft primär die Verfolgung von Urheberrechtsverletzungen durch Anbieter.",
    "headline_en": "Raids against illegal IPTV network",
-   "summary_en": "Nationwide raids were conducted against a large illegal IPTV network. This mainly concerns commercial activities and not private users.",
-   "at": "2026-12-04T21:25:43.858Z"
+   "summary_en": "Police conducted nationwide raids against an illegal IPTV network with millions in turnover. The operation focuses on copyright infringement by these service providers.",
+   "at": "2026-12-05T11:19:16.982Z",
+   "model": "gemma4:12b"
   },
   "https://winfuture.de/news,163111.html": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Minister empfiehlt: Zwei Bankkonten als Schutz vor Cyberangriffen",
-   "summary_de": "Der britische KI Minister rät Bürgern, vorsorglich zwei Konten bei verschiedenen Banken zu führen. Dies dient dem Schutz vor den Konsequenzen von Cyberangriffen und größeren IT Ausfällen.",
-   "headline_en": "Minister Recommends: Two Bank Accounts as Cyber Attack Protection",
-   "summary_en": "The UK AI Minister advises citizens to proactively maintain two accounts at different banks. This serves as protection against the consequences of cyber attacks and major IT failures.",
-   "at": "2026-12-04T21:26:10.848Z"
+   "topic": "scam",
+   "headline_de": "Empfehlung für zwei Bankkonten zum Schutz vor Cyberangriffen",
+   "summary_de": "Der britische KI-Minister rät Bürgern, zwei Konten bei verschiedenen Banken zu führen. Diese Maßnahme soll helfen, finanzielle Schäden durch Cyberangriffe oder IT-Ausfälle zu minimieren.",
+   "headline_en": "Recommendation for two bank accounts to protect against cyberattacks",
+   "summary_en": "The British AI Minister advises citizens to maintain two accounts at different financial institutions. This measure aims to mitigate financial damage caused by cyberattacks or IT outages.",
+   "at": "2026-12-05T11:20:24.525Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/seva-bka-zerschlaegt-geldwaeschedienst-mit-milliardenumsatz-2612-216001.html": {
    "relevant": false,
-   "topic": "phishing",
+   "topic": "fake_shop",
    "headline_de": "BKA zerschlägt Geldwäschedienst Seva",
-   "summary_de": "Die Strafverfolgungsbehörden haben mutmaßliche Betreiber des Geldwäschedienstes Seva verhaftet. Dies betrifft primär organisatorische Kriminalität und nicht direkt private Bürger.",
-   "headline_en": "BKA dismantles money laundering service Seva",
-   "summary_en": "Law enforcement has arrested alleged operators of the money laundering service Seva. This primarily concerns organized crime and does not directly affect private citizens.",
-   "at": "2026-12-04T21:26:34.222Z"
+   "summary_de": "Das Bundeskriminalamt hat die Betreiber des Geldwäschedienstes Seva verhaftet. Die Ermittlungen konzentrieren sich auf die Identität der Kunden und die Geldflüsse.",
+   "headline_en": "German Police Dismantle Money Laundering Service Seva",
+   "summary_en": "German authorities have arrested the operators of the money laundering service Seva. The investigation aims to identify the customers and track the flow of funds.",
+   "at": "2026-12-05T11:21:33.968Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/": {
    "relevant": false,
    "topic": "account",
-   "headline_de": "Keine Meldung für Privatpersonen",
-   "summary_de": "Diese Schwachstelle betrifft Backup-Erweiterungen für Webhosting-Systeme und ist primär für IT-Profis relevant.",
-   "headline_en": "No Report for Private Individuals",
-   "summary_en": "This vulnerability affects backup extensions for web hosting systems and is primarily relevant for IT professionals.",
-   "at": "2026-12-04T21:26:53.775Z"
+   "headline_de": "Sicherheitslücke in Acronis Backup-Software wird aktiv ausgenutzt",
+   "summary_de": "Hackers nutzen eine Sicherheitslücke in Acronis Backup-Erweiterungen aus. Betroffene Nutzer sollten die von Acronis veröffentlichten Hotfixes zeitnah installieren.",
+   "headline_en": "Hackers actively exploit new Acronis Backup vulnerability",
+   "summary_en": "Hackers are exploiting a security flaw in Acronis backup extensions. Users should install the hotfixes released by Acronis to secure their systems.",
+   "at": "2026-12-05T11:22:44.343Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html": {
-   "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Zimbra Sicherheitslücke: Zugriff bleibt nach Passwortänderung bestehen",
-   "summary_de": "Eine Sicherheitslücke in Zimbra erlaubt es Angreifern, nach einer Passwortänderung weiterhin auf ein Postfach zuzugreifen. Dies betrifft hauptsächlich Betreiber der Zimbra Suite.",
-   "headline_en": "Zimbra Vulnerability: Access Remains After Password Reset",
-   "summary_en": "A Zimbra vulnerability allows attackers to retain mailbox access even after the owner changes their password. This primarily affects operators of the Zimbra Suite.",
-   "at": "2026-12-04T21:27:19.900Z"
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Zimbra ermöglicht dauerhaften Mailbox-Zugriff",
+   "summary_de": "Eine Schwachstelle in der Zimbra-Plattform erlaubt Angreifern, den Zugriff auf E-Mail-Postfächer zu behalten, selbst wenn das Passwort geändert wird. Nutzer sollten die Software auf die neueste Version aktualisieren.",
+   "headline_en": "Zimbra Flaw Allows Persistent Mailbox Access After Password Reset",
+   "summary_en": "A vulnerability in the Zimbra platform allows attackers to maintain access to mailboxes even after a password reset. Users should update to the latest version to stay protected.",
+   "at": "2026-12-05T11:24:04.053Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html": {
    "relevant": false,
    "topic": "phishing",
-   "headline_de": "UK verbietet Bezahlung von Lösegeldern an Ransomware-Gruppen",
-   "summary_de": "Die britische Regierung plant, öffentlichen Einrichtungen wie Krankenhäusern und Schulen die Zahlung von Lösegeldern zu verbieten, um Cyberkriminalität einzudämmen.",
-   "headline_en": "UK Bans Ransom Payments to Gangs for Public Sector",
-   "summary_en": "The UK government plans to ban public entities like hospitals and schools from paying ransomware demands to curb cybercrime.",
-   "at": "2026-12-04T21:27:44.317Z"
+   "headline_de": "Großbritannien plant Verbot von Lösegeldern für öffentliche Einrichtungen",
+   "summary_de": "Die britische Regierung plant, Krankenhäusern und Schulen zu untersagen, Lösegelder an Ransomware-Gangster zu zahlen. Diese Maßnahme soll die finanzielle Motivation für Cyberkriminalität senken.",
+   "headline_en": "UK plans to ban ransom payments for public sector and infrastructure",
+   "summary_en": "The UK government plans to prohibit hospitals and schools from paying ransoms to cybercriminals. This move aims to reduce the financial incentives for ransomware attacks.",
+   "at": "2026-12-05T11:25:20.678Z",
+   "model": "gemma4:12b"
   },
   "https://winfuture.de/news,163109.html": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Fake-Apps im App Store stehlen Zugangsdaten",
-   "summary_de": "Im Apple App Store wurden 19 gefälschte Apps entdeckt, die Nutzerdaten stehlen wollen. Seien Sie vorsichtig bei unbekannten Apps und prüfen Sie deren Herkunft.",
-   "headline_en": "Fake Apps in App Store Steal Login Data",
-   "summary_en": "Nineteen fake apps were found in the Apple App Store attempting to steal user data. Be cautious of unknown apps and verify their origin.",
-   "at": "2026-12-04T21:28:06.846Z"
+   "topic": "fake_shop",
+   "headline_de": "Fake-Apps im Apple App Store stehlen Zugangsdaten",
+   "summary_de": "Im Apple App Store wurden 19 gefälschte Anwendungen entdeckt, die darauf abzielen, die Zugangsdaten von Nutzern zu stehlen. Achten Sie darauf, nur offizielle Apps von vertrauenswürdigen Entwicklern zu laden.",
+   "headline_en": "Fake apps in Apple App Store steal login credentials",
+   "summary_en": "Nineteen fake applications were discovered in the Apple App Store designed to steal user login credentials. Be careful and only download apps from trusted and verified developers.",
+   "at": "2026-12-05T11:26:30.630Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/04/autodesk-desktop-connector-probleme-nach-windows-11-nov-2026-update/": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "Autodesk Connector Probleme nach Windows 11 Update",
-   "summary_de": "Nach bestimmten Windows 11 Updates können Synchronisierungsprobleme mit dem Autodesk Desktop Connector auftreten. Dies betrifft hauptsächlich technische Nutzer und Unternehmen.",
-   "headline_en": "Autodesk Connector Issues After Windows 11 Update",
-   "summary_en": "After certain Windows 11 updates, synchronization problems may occur with the Autodesk Desktop Connector. This primarily affects technical users and businesses.",
-   "at": "2026-12-04T21:28:30.172Z"
+   "headline_de": "Synchronisationsprobleme bei Autodesk Desktop Connector unter Windows 11",
+   "summary_de": "Nach bestimmten Windows 11 Sicherheitsupdates können Probleme beim Synchronisieren von Dateien mit dem Autodesk Desktop Connector auftreten. Dies betrifft primär die Nutzung von Cloud-Dateien.",
+   "headline_en": "Sync issues with Autodesk Desktop Connector on Windows 11",
+   "summary_en": "Certain Windows 11 security updates may cause synchronization problems with the Autodesk Desktop Connector. This affects the syncing of files from the cloud.",
+   "at": "2026-12-05T11:27:37.125Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/anzeige-ki-governance-kuenstliche-intelligenz-kontrolliert-einsetzen-2612-215886.html": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "KI-Governance Workshop: Verantwortungsvoller Einsatz von Künstlicher Intelligenz",
-   "summary_de": "Dieser Artikel beschreibt einen Workshop zur KI-Governance, der Methoden zur Risikobewertung und Compliance vermittelt. Dies richtet sich primär an Fachleute und Unternehmen.",
-   "headline_en": "AI Governance Workshop: Responsible Use of Artificial Intelligence",
-   "summary_en": "This article describes a workshop on AI governance that teaches methods for risk assessment and compliance. This is primarily aimed at professionals and companies.",
-   "at": "2026-12-04T21:28:54.474Z"
+   "topic": "data_leak",
+   "headline_de": "Workshop zu KI-Governance angekündigt",
+   "summary_de": "Ein Workshop vermittelt Methoden zur Risikobewertung und Compliance beim Einsatz von künstlicher Intelligenz. Diese Information ist für Privatpersonen nicht relevant.",
+   "headline_en": "Workshop on AI Governance announced",
+   "summary_en": "A workshop provides methods for risk assessment and compliance in the use of artificial intelligence. This information is not relevant for private individuals.",
+   "at": "2026-12-05T11:28:32.672Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/Bankenverband-warnt-KI-macht-Betrueger-schneller-11548782.html": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "Bankenverband warnt: KI beschleunigt Online-Betrugsversuche",
-   "summary_de": "Über ein Drittel der Deutschen wurde bereits Opfer von Online-Betrug. Der Bundesverband deutscher Banken warnt, dass Künstliche Intelligenz die Angriffe der Betrüger beschleunigt.",
-   "headline_en": "Bank Association warns: AI accelerates online fraud attempts",
-   "summary_en": "Over a third of Germans have already been victims of online fraud. The German banking association warns that Artificial Intelligence is accelerating the attacks by scammers.",
-   "at": "2026-12-04T21:29:17.676Z"
+   "topic": "scam",
+   "headline_de": "Bankenverband warnt vor KI-gestütztem Online-Betrug",
+   "summary_de": "Der Bundesverband deutscher Banken warnt davor, dass KI-Technologien Betrugsversuche beschleunigen. Über ein Drittel der Deutschen gab an, bereits Opfer von Online-Betrug geworden zu sein.",
+   "headline_en": "Banking Association Warns of AI-Powered Online Fraud",
+   "summary_en": "The German Banking Association warns that AI is accelerating fraudulent attacks. More than a third of Germans reported already being victims of online scams.",
+   "at": "2026-12-05T11:29:40.619Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/KI-Forschung-an-Kryptografie-NSA-hat-OpenAI-und-Anthropic-um-Pause-gebeten-11548772.html": {
    "relevant": false,
    "topic": "fake_shop",
-   "headline_de": "KI-Forschung und Verschlüsselung: NSA bittet um Pause",
-   "summary_de": "Die NSA hat um eine Pause gebeten, da KI-Labore eine Entdeckung im Bereich der Verschlüsselung gemacht haben. Dies betrifft hauptsächlich Forschung und hat keine direkte Auswirkung auf Privatpersonen.",
-   "headline_en": "AI Research and Cryptography: NSA Requests Pause",
-   "summary_en": "The NSA has requested a pause because AI labs made a discovery in cryptography. This mainly concerns research and does not directly affect private individuals.",
-   "at": "2026-12-04T21:29:41.412Z"
+   "headline_de": "NSA bittet KI-Labore um Pause bei Kryptografie-Forschung",
+   "summary_de": "Die NSA und britische Behörden fordern OpenAI und Anthropic auf, die Forschung an KI-gestützter Kryptografie zu pausieren. Dies betrifft primär die Sicherheit von Verschlüsselungstechnologien.",
+   "headline_en": "NSA asks AI labs to pause cryptography research",
+   "summary_en": "The NSA and British authorities have asked OpenAI and Anthropic to pause research on AI-driven cryptography. This concerns the security of encryption technologies.",
+   "at": "2026-12-05T11:30:52.357Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen: Schwachstelle in Backup-Plugin",
-   "summary_de": "Diese Sicherheitslücke betrifft Plugins für Webhosting-Systeme wie cPanel und WHM. Dies ist primär ein Thema für Systemadministratoren und nicht für normale Nutzer.",
-   "headline_en": "No Private Alert: Vulnerability in Backup Plugin",
-   "summary_en": "This vulnerability affects plugins for web hosting systems like cPanel and WHM. This is primarily an issue for system administrators, not regular users.",
-   "at": "2026-12-04T21:30:06.652Z"
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Acronis Backup-Plugins wird aktiv ausgenutzt",
+   "summary_de": "Eine Sicherheitslücke in Acronis Backup-Plugins für cPanel und Plesk wird derzeit aktiv ausgenutzt. Betroffene Webhoster sollten die entsprechenden Plugins umgehend aktualisieren.",
+   "headline_en": "Active Exploitation of Acronis Backup Plugins for cPanel and Plesk",
+   "summary_en": "A security flaw in Acronis Backup plugins for cPanel and Plesk is being actively exploited. Web hosts should update their plugins immediately to mitigate the risk.",
+   "at": "2026-12-05T11:32:10.723Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/": {
    "relevant": true,
@@ -554,20 +610,22 @@
   "https://borncity.com/blog/2026/12/04/windows-11-update-kb5127936-boot-probleme-durch-pxhlpa64-sys-bestaetigt/": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "Windows 11 Update kann zu Boot-Problemen führen",
-   "summary_de": "Bestimmte Windows 11 Updates können durch einen Treiberkonflikt mit Virtual Based Security zu Startproblemen führen. Dies betrifft hauptsächlich technische Nutzer.",
-   "headline_en": "Windows 11 Update may cause boot issues",
-   "summary_en": "Certain Windows 11 updates can cause startup problems due to a driver conflict with Virtual Based Security. This primarily affects technical users.",
-   "at": "2026-12-04T21:30:56.078Z"
+   "headline_de": "Windows 11 Update verursacht Boot-Probleme durch Treiberkonflikt",
+   "summary_de": "Das Update KB5127936 kann bei Windows 11 zu Startproblemen führen, da eine Treiberdatei mit Sicherheitsfunktionen kollidiert. Dies betrifft primär technische Systemkonfigurationen.",
+   "headline_en": "Windows 11 Update causes boot issues due to driver conflict",
+   "summary_en": "The KB5127936 update can cause boot problems on Windows 11 because a driver file conflicts with security features. This primarily affects system-level configurations.",
+   "at": "2026-12-05T11:33:26.724Z",
+   "model": "gemma4:12b"
   },
   "https://winfuture.de/news,163103.html": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "BSI warnt vor gefälschten Hotspots auf Weihnachtsmärkten",
-   "summary_de": "Das BSI warnt vor gefälschten WLAN Hotspots auf Weihnachtsmärkten und Phishing Mails. Schalten Sie unnötige Funktionen wie WLAN und Bluetooth unterwegs aus.",
-   "headline_en": "BSI warns about fake hotspots at Christmas markets",
-   "summary_en": "The BSI warns about fake Wi-Fi hotspots at Christmas markets and phishing emails. Turn off unnecessary functions like Wi-Fi and Bluetooth when you are out.",
-   "at": "2026-12-04T21:31:19.093Z"
+   "topic": "fake_shop",
+   "headline_de": "BSI warnt vor gefälschten WLAN-Hotspots auf Weihnachtsmärkten",
+   "summary_de": "Das BSI warnt davor, dass auf Weihnachtsmärkten gefälschte WLAN-Hotspots zum Datendiebstahl genutzt werden können. Schalten Sie WLAN, Bluetooth und NFC an Ihrem Smartphone aus, wenn Sie diese nicht aktiv nutzen.",
+   "headline_en": "BSI warns of fake Wi-Fi hotspots at Christmas markets",
+   "summary_en": "The BSI warns that fake Wi-Fi hotspots at Christmas markets can be used to steal data. Turn off Wi-Fi, Bluetooth, and NFC on your smartphone when you are not actively using them.",
+   "at": "2026-12-05T11:34:42.994Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html": {
    "relevant": false,
@@ -580,21 +638,23 @@
   },
   "https://borncity.com/blog/2026/12/03/nsa-warnung-zur-verschluesselung/": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "RSA Verschlüsselung unter KI-Angriff? BSI und NSA warnen",
-   "summary_de": "Es gibt Gerüchte über mögliche Angriffe auf RSA Verschlüsselung durch KI. Diese Warnungen betreffen primär technische Sicherheit und sind nicht direkt für Privatpersonen relevant.",
-   "headline_en": "RSA Encryption under AI Attack? BSI and NSA Warn",
-   "summary_en": "There are rumors about potential attacks on RSA encryption using AI. These warnings primarily concern technical security and are not directly relevant to private individuals.",
-   "at": "2026-12-04T21:32:11.512Z"
+   "topic": "malware",
+   "headline_de": "Warnungen vor Schwachstellen in RSA- und ECC-Verschlüsselung",
+   "summary_de": "Das BSI und die NSA warnen vor möglichen Schwachstellen in gängigen Verschlüsselungsverfahren durch KI-Fortschritte. Diese Meldung richtet sich primär an IT-Experten und betrifft keine direkten Betrugsmaschen für Privatpersonen.",
+   "headline_en": "Warnings about vulnerabilities in RSA and ECC encryption",
+   "summary_en": "The BSI and NSA have issued warnings regarding potential weaknesses in common encryption methods due to AI advancements. This news is primarily relevant for IT professionals and does not affect private users.",
+   "at": "2026-12-05T11:36:02.241Z",
+   "model": "gemma4:12b"
   },
   "https://www.malwarebytes.com/blog/bugs/2026/12/android-17-update-fixes-flaws-that-require-no-user-interaction": {
-   "relevant": false,
+   "relevant": true,
    "topic": "malware",
-   "headline_de": "Android 17 Update schließt Sicherheitslücken ohne Nutzerinteraktion",
-   "summary_de": "Google hat drei schwerwiegende Schwachstellen in Android 17 behoben, die es Angreifern erlauben könnten, Code auszuführen, ohne dass Sie etwas tun müssen. Dies betrifft hauptsächlich technische Sicherheit.",
-   "headline_en": "Android 17 Update fixes flaws without user interaction",
-   "summary_en": "Google patched three serious flaws in Android 17 that could allow attackers to run code without user interaction. This primarily concerns technical security.",
-   "at": "2026-12-04T21:32:35.398Z"
+   "headline_de": "Sicherheitsupdate für Android behebt kritische Schwachstellen",
+   "summary_de": "Ein neues Update für Android schließt drei Sicherheitslücken. Diese Fehler könnten es Angreifern ermöglichen, Schadcode ohne Interaktion des Nutzers auf dem Smartphone auszuführen.",
+   "headline_en": "Android security update fixes critical vulnerabilities",
+   "summary_en": "A new Android update patches three serious flaws. These vulnerabilities could allow attackers to run malicious code on a phone without any interaction from the user.",
+   "at": "2026-12-05T11:37:11.874Z",
+   "model": "gemma4:12b"
   },
   "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html": {
    "relevant": false,
@@ -607,39 +667,43 @@
   },
   "https://tarnkappe.info/werbung/hide-me-vpn-29-monate-sonderpreis-336659.html": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "hide.me VPN Angebot: Testbericht zur Preis- und Sicherheitsleistung",
-   "summary_de": "Dieser Artikel prüft das Weihnachtsangebot für hide.me VPN, das 29 Monate Premium für 69,99 € bietet. Die Bewertung umfasst Preisgarantie, No-Logs-Versprechen und Sicherheitsfunktionen.",
-   "headline_en": "hide.me VPN Offer: Review of Price and Security Performance",
-   "summary_en": "This article reviews the Christmas offer for hide.me VPN, which provides 29 months of premium for €69.99. The evaluation covers price guarantees, no-logs promises, and security features.",
-   "at": "2026-12-04T21:33:25.889Z"
+   "topic": "scam",
+   "headline_de": "Anzeige für hide.me VPN Sonderangebot",
+   "summary_de": "Der Artikel bewertet ein spezielles VPN-Angebot für 29 Monate. Da es sich um eine Anzeige handelt, ist der Inhalt für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Advertisement for hide.me VPN special offer",
+   "summary_en": "The article reviews a special VPN offer for 29 months. As this is an advertisement, it is not relevant for protection against scams.",
+   "at": "2026-12-05T11:38:21.216Z",
+   "model": "gemma4:12b"
   },
   "https://grahamcluley.com/preview-the-crypto-crack-that-wasnt-a-plus-bonus/": {
    "relevant": false,
    "topic": "fake_shop",
-   "headline_de": "Keine Sorge: RSA-Knack-Gerüchte sind falsch",
-   "summary_de": "Gerüchte über das Knacken von RSA durch Quantencomputer sind falsch. Solche Angriffe erfordern extrem große Computer, die derzeit nicht existieren.",
-   "headline_en": "No worries: RSA cracking rumors are false",
-   "summary_en": "Rumors about RSA being cracked by quantum computers are false. Such attacks require extremely large computers that do not currently exist.",
-   "at": "2026-12-04T21:33:52.376Z"
+   "headline_de": "Gerüchte über den Bruch der RSA-Verschlüsselung entlarvt",
+   "summary_de": "Gerüchte über einen massiven Bruch der RSA-Verschlüsselung durch Quantencomputer erwiesen sich als falsch. Die benötigte Rechenleistung ist derzeit technisch nicht realisierbar.",
+   "headline_en": "Rumors of RSA encryption breach debunked",
+   "summary_en": "Rumors about a massive RSA encryption breach via quantum computing turned out to be false. The required computing power is currently not technically feasible.",
+   "at": "2026-12-05T11:39:39.812Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/03/windows-ucmtcpcicx-sys-ufxchipidea-sys-ieee-1394-treiberstack-etc-deprecated/": {
    "relevant": false,
-   "topic": "malware",
-   "headline_de": "Windows Treiber werden veraltet, keine Gefahr für Privatnutzer",
-   "summary_de": "Microsoft hat bestimmte Windows Treiber wie UcmTcpciCx.sys als veraltet eingestuft. Dies betrifft hauptsächlich technische Komponenten und stellt keine unmittelbare Gefahr für normale Nutzer dar.",
-   "headline_en": "Windows Drivers Deprecated, No Threat to Private Users",
-   "summary_en": "Microsoft has marked certain Windows drivers like UcmTcpciCx.sys as deprecated. This mainly affects technical components and poses no immediate threat to regular users.",
-   "at": "2026-12-04T21:34:17.064Z"
+   "topic": "scam",
+   "headline_de": "Microsoft stellt alte Windows-Treiber ab",
+   "summary_de": "Microsoft wird ab Dezember 2026 die Entwicklung für verschiedene alte Windows-Treiber einstellen. Diese Komponenten werden schrittweise aus dem Betriebssystem entfernt.",
+   "headline_en": "Microsoft to deprecate old Windows drivers",
+   "summary_en": "Microsoft will stop developing several old Windows drivers starting in December 2026. These components will eventually be removed from the operating system.",
+   "at": "2026-12-05T11:40:43.312Z",
+   "model": "gemma4:12b"
   },
   "https://www.heise.de/news/AWS-Continuum-prueft-Softwarepakete-und-erfasst-KI-Agenten-11548121.html": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "AWS erweitert Sicherheitsdienst Continuum zur Softwareprüfung",
-   "summary_de": "AWS erweitert seinen Sicherheitsdienst Continuum und stellt mit Project C2 ein Werkzeug zur Fehlersuche bereit. Dies betrifft hauptsächlich Entwickler und Unternehmen.",
-   "headline_en": "AWS expands Continuum security service for software checks",
-   "summary_en": "AWS expands its Continuum security service and introduces a debugging tool with Project C2. This mainly concerns developers and companies.",
-   "at": "2026-12-04T21:34:38.782Z"
+   "headline_de": "AWS erweitert Sicherheitsdienst für Softwarepakete und KI-Agenten",
+   "summary_de": "AWS erweitert seinen Sicherheitsdienst Continuum, um Softwarepakete und KI-Agenten zu prüfen. Das neue Tool dient primär der Fehlersuche in der Software-Lieferkette.",
+   "headline_en": "AWS expands security service for software packages and AI agents",
+   "summary_en": "AWS is expanding its Continuum security service to scan software packages and AI agents. The new tool is designed to identify errors within the software supply chain.",
+   "at": "2026-12-05T11:41:47.785Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/03/it-systeme-der-eu-kommission-sind-down-3-12-2026/": {
    "relevant": false,
@@ -653,65 +717,72 @@
   "https://www.watchlist-internet.at/news/phishing-falle-post-kreditkartendaten/": {
    "relevant": true,
    "topic": "phishing",
-   "headline_de": "Phishing-Falle: Betrüger geben sich als Post AG aus",
-   "summary_de": "Seien Sie vorsichtig bei E-Mails, die angeblich ein nicht zugestelltes Paket melden. Geben Sie niemals Kreditkartendaten an, die Sie nicht selbst angefordert haben.",
-   "headline_en": "Phishing Trap: Scammers Impersonate Post AG",
-   "summary_en": "Be cautious of emails claiming a missed package. Never provide credit card details you did not request yourself.",
-   "at": "2026-12-04T21:35:27.960Z"
+   "headline_de": "Phishing-Betrug im Namen der Post AG zur Erlangung von Kreditkartendaten",
+   "summary_de": "Betrüger versenden gefälschte Benachrichtigungen über nicht zugestellte Pakete, um an Kreditkartendaten zu gelangen. Achten Sie auf Nachrichten, die zur Eingabe sensibler Daten auffordern.",
+   "headline_en": "Phishing scam posing as Post AG to steal credit card details",
+   "summary_en": "Scammers are sending fake notifications about undelivered packages to steal credit card information. Be cautious of messages requesting sensitive data to complete a delivery.",
+   "at": "2026-12-05T11:43:05.051Z",
+   "model": "gemma4:12b"
   },
   "https://www.malwarebytes.com/blog/ai/2026/12/tech-giants-and-the-nsa-urge-faster-encryption-upgrades": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen: Fokus auf Quantenverschlüsselung",
-   "summary_de": "Dieser Bericht behandelt die dringende Notwendigkeit für große Technologieunternehmen und die NSA, schneller auf postquantenresistente Verschlüsselung umzustellen. Dies betrifft nicht direkt den normalen Nutzer.",
-   "headline_en": "No Alert for Private Users: Focus on Quantum Encryption",
-   "summary_en": "This report discusses the urgent need for large tech companies and the NSA to switch faster to post-quantum encryption. This does not directly affect the average user.",
-   "at": "2026-12-04T21:35:53.805Z"
+   "topic": "malware",
+   "headline_de": "Tech-Giganten und NSA fordern schnellere Umstellung auf Post-Quanten-Verschlüsselung",
+   "summary_de": "Die NSA und große Technologieunternehmen fordern eine schnellere Einführung von Post-Quanten-Verschlüsselung. Diese Entwicklung betrifft primär die IT-Sicherheit und Infrastruktur.",
+   "headline_en": "Tech Giants and NSA Urge Faster Move to Post-Quantum Encryption",
+   "summary_en": "The NSA and major tech companies are calling for a faster transition to post-quantum encryption. This development primarily concerns IT security and infrastructure.",
+   "at": "2026-12-05T11:44:13.030Z",
+   "model": "gemma4:12b"
   },
   "https://www.malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Chatverläufe von Character.AI könnten bei Insolvenz verkauft werden",
-   "summary_de": "Bei einer möglichen Insolvenz von Character.AI könnten private Chatverläufe an den neuen Eigentümer übergehen. Seien Sie vorsichtig mit der Weitergabe sensibler Daten.",
-   "headline_en": "Character.AI chat histories could be sold in bankruptcy",
-   "summary_en": "If Character.AI goes bankrupt, private chat histories might transfer to the new owner. Be cautious about sharing sensitive data.",
-   "at": "2026-12-04T21:36:16.602Z"
+   "headline_de": "Datenschutzrisiko bei Character.AI durch Insolvenzverkauf",
+   "summary_de": "Im Falle eines Insolvenzverkaufs von Character.AI könnten private Chatverläufe an neue Eigentümer übergehen. Nutzer sollten vorsichtig mit sensiblen Informationen in der App umgehen.",
+   "headline_en": "Data privacy risk at Character.AI due to bankruptcy sale",
+   "summary_en": "Private chat histories could be transferred to new owners if Character.AI's bankruptcy sale is approved. Users should be cautious about sharing sensitive information in the app.",
+   "at": "2026-12-05T11:45:23.920Z",
+   "model": "gemma4:12b"
   },
   "https://tarnkappe.info/artikel/softwareentwicklung/pdf-dateien-sicher-oeffnen-mit-dangerzone-336646.html": {
    "relevant": false,
    "topic": "malware",
-   "headline_de": "Dangerzone Software: Ein Blick auf die Sicherheitsfunktionen",
-   "summary_de": "Der Artikel beleuchtet die Vor- und Nachteile der kostenlosen Software Dangerzone, mit der Sie PDF-Dateien und Office Dokumente sicher öffnen können.",
-   "headline_en": "Dangerzone Software: Look at the Security Features",
-   "summary_en": "The article examines the pros and cons of the free software Dangerzone, which allows you to safely open PDF files and Office documents.",
-   "at": "2026-12-04T21:36:38.757Z"
+   "headline_de": "Sicherer Umgang mit Dateien durch Dangerzone",
+   "summary_de": "Die Software Dangerzone ermöglicht das sichere Öffnen von PDF-Dateien und Office-Dokumenten. Der Artikel beschreibt die Vor- und Nachteile dieses kostenlosen Programms.",
+   "headline_en": "Opening files safely with Dangerzone",
+   "summary_en": "The Dangerzone software allows for the safe opening of PDF files and Office documents. The article reviews the pros and cons of this free software tool.",
+   "at": "2026-12-05T11:46:26.168Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/ki-angriffskampagne-hacker-stehlen-zugangsdaten-von-ueber-400-organisationen-2612-215970.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "KI-Angriff auf Organisationen: Sicherheitslücke ausgenutzt",
-   "summary_de": "Eine bekannte React Sicherheitslücke wird für Angriffe genutzt, bei denen Zugangsdaten vieler Organisationen gestohlen wurden. Dies betrifft primär Unternehmen und nicht Privatpersonen.",
-   "headline_en": "AI Attack on Organizations: Security Flaw Exploited",
-   "summary_en": "A known React security flaw is being used in attacks that stole access data from many organizations. This primarily affects businesses, not private individuals.",
-   "at": "2026-12-04T21:37:03.479Z"
+   "topic": "data_leak",
+   "headline_de": "Zugangsdaten von über 400 Organisationen gestohlen",
+   "summary_de": "Durch eine bekannte Sicherheitslücke in React wurden Zugangsdaten von über 400 Organisationen gestohlen. Der Vorfall betrifft unter anderem die Berliner Charité.",
+   "headline_en": "Credentials of over 400 organizations stolen",
+   "summary_en": "Login credentials from over 400 organizations were stolen due to a known security flaw in React. The incident affected several entities, including the Charité in Berlin.",
+   "at": "2026-12-05T11:47:32.087Z",
+   "model": "gemma4:12b"
   },
   "https://www.golem.de/news/nach-rekord-hack-binance-schickt-23-444-bitcoin-transaktionen-an-krypto-hacker-2612-215959.html": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Binance Hack: Bitcoin-Transaktionen an Krypto-Hacker",
-   "summary_de": "Ein Rekord-Hack bei Binance führte zum Verlust von Kryptowerten an Hacker. Dies betrifft hauptsächlich den Kryptomarkt und nicht direkt private Nutzer.",
-   "headline_en": "Binance Hack: Bitcoin Transactions to Crypto Hackers",
-   "summary_en": "A record hack at Binance resulted in the loss of crypto assets to hackers. This mainly affects the crypto market and not directly private users.",
-   "at": "2026-12-04T21:37:27.747Z"
+   "topic": "scam",
+   "headline_de": "Binance-Hack: Bitcoin-Transaktionen an Hacker sollen eingefroren werden",
+   "summary_de": "Nach einem Rekord-Hack bei Binance sollen über 23.000 Bitcoin-Transaktionen eingefroren werden. Der Vorgang betrifft primär institutionelle Kryptowährungs-Transaktionen.",
+   "headline_en": "Binance Hack: Bitcoin transactions to hackers to be frozen",
+   "summary_en": "Over 23,000 Bitcoin transactions are to be frozen following a record hack on Binance. This incident primarily affects institutional cryptocurrency transactions.",
+   "at": "2026-12-05T11:48:45.012Z",
+   "model": "gemma4:12b"
   },
   "https://verbraucherzentrale.social/@phishing_radar/117721681797288438": {
    "relevant": true,
    "topic": "phishing",
-   "headline_de": "PayPal-Kontosperrung: Vorsicht vor Phishing-Mails",
-   "summary_de": "Sie erhalten eine Nachricht über eine angeblich eingeschränkte PayPal-Kontosperrung. Bitte klicken Sie nicht auf Links und geben Sie niemals Passwörter oder vertrauliche Daten weiter.",
-   "headline_en": "PayPal Account Lock: Beware of Phishing Emails",
-   "summary_en": "You may receive a message about a supposedly restricted PayPal account. Do not click links or provide passwords or sensitive data.",
-   "at": "2026-12-04T21:37:53.031Z"
+   "headline_de": "Phishing-Mail im Namen von PayPal warnt vor Kontosperrung",
+   "summary_de": "Betrüger versenden E-Mails, die behaupten, ein PayPal-Konto sei zum Schutz eingeschränkt worden. Klicken Sie nicht auf Links in solchen Nachrichten und geben Sie niemals Ihre Passwörter weiter.",
+   "headline_en": "Phishing email posing as PayPal warns of account restriction",
+   "summary_en": "Scammers are sending emails claiming that a PayPal account has been restricted for security reasons. Do not click on links in such messages and never share your passwords.",
+   "at": "2026-12-05T11:50:01.059Z",
+   "model": "gemma4:12b"
   },
   "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html": {
    "relevant": false,
@@ -1201,57 +1272,143 @@
   },
   "https://borncity.com/blog/2026/12/05/erste-hinweise-auf-windows-11-27h2/": {
    "relevant": false,
-   "topic": "fake_shop",
-   "headline_de": "Keine Meldung für Privatpersonen: Neues Windows 11 wird im Herbst 2027 erwartet",
-   "summary_de": "Es gibt Gerüchte über eine neue Windows 11 Build 27H2 im Herbst 2027, die Stabilität verbessern soll. Dies betrifft hauptsächlich IT-Entwickler und nicht den normalen Nutzer.",
-   "headline_en": "No Private Alert: New Windows 11 Expected in Fall 2027",
-   "summary_en": "There are rumors of a new Windows 11 Build 27H2 in Fall 2027, which aims to improve stability. This mainly concerns IT developers and not the average user.",
-   "at": "2026-12-05T02:59:11.825Z"
+   "topic": "malware",
+   "headline_de": "Gerüchte über Windows 11 Update 27H2",
+   "summary_de": "Es gibt erste Hinweise auf ein geplantes Windows 11 Update für das Jahr 2027. Die Informationen betreffen primär die Systemstabilität und technische Details des Betriebssystems.",
+   "headline_en": "Rumors about Windows 11 Update 27H2",
+   "summary_en": "There are early indications of a planned Windows 11 update for 2027. The information primarily concerns system stability and technical details of the operating system.",
+   "at": "2026-12-05T10:20:54.404Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/05/ionos-11-phishing-nach-ausfall/": {
    "relevant": true,
    "topic": "phishing",
-   "headline_de": "Phishing-Mails im Umlauf nach Störungen bei IONOS/1&1",
-   "summary_de": "Aufgrund aktueller Störungen bei IONOS und 1&1 kursieren vermehrt Spam-Nachrichten. Seien Sie vorsichtig bei unerwarteten E-Mails, die sich auf diese Dienste beziehen.",
-   "headline_en": "Phishing Emails circulating after IONOS/1&1 disruptions",
-   "summary_en": "Due to current disruptions at IONOS and 1&1, spam messages are circulating. Be cautious of unexpected emails related to these services.",
-   "at": "2026-12-05T02:59:36.305Z"
+   "headline_de": "Phishing-Welle nach Cyberangriff auf IONOS",
+   "summary_de": "Nach einem Cyberangriff auf IONOS gelangen vermehrt Phishing-Nachrichten durch die Spam-Filter. Seien Sie vorsichtig bei verdächtigen Nachrichten von 1&1 oder WEB.DE.",
+   "headline_en": "Phishing wave following IONOS cyberattack",
+   "summary_en": "Phishing messages are increasingly bypassing spam filters following a cyberattack on IONOS. Be cautious with suspicious messages from 1&1 or WEB.DE.",
+   "at": "2026-12-05T10:22:04.640Z",
+   "model": "gemma4:12b"
   },
   "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/": {
    "relevant": true,
-   "topic": "phishing",
-   "headline_de": "G.SKILL-Website gehackt: Malware in Software-Downloads",
-   "summary_de": "Die offizielle G.SKILL-Website wurde gehackt und Malware wurde über Software-Downloads verbreitet. Laden Sie keine Software von der betroffenen Seite herunter, um Ihren Computer zu schützen.",
-   "headline_en": "G.SKILL Website Hacked: Malware in Software Downloads",
-   "summary_en": "The official G.SKILL website was hacked, distributing malware through software downloads. Do not download software from the affected site to protect your computer.",
-   "at": "2026-12-05T03:00:00.001Z"
+   "topic": "malware",
+   "headline_de": "Malware auf der offiziellen G.SKILL-Webseite entdeckt",
+   "summary_de": "Die Webseite des Herstellers G.SKILL wurde gehackt, um Schadsoftware über Software-Downloads zu verbreiten. Achten Sie darauf, Software nur aus verifizierten Quellen zu beziehen.",
+   "headline_en": "Malware found on official G.SKILL website",
+   "summary_en": "The G.SKILL website was hacked to distribute malware through software download links. Be cautious and ensure you only download software from verified sources.",
+   "at": "2026-12-05T10:23:15.263Z",
+   "model": "gemma4:12b"
   },
   "https://therecord.media/american-bar-extended-website-outage-ai-attacks": {
    "relevant": false,
-   "topic": "phishing",
-   "headline_de": "Keine Meldung für Privatpersonen: ABA-Website durch KI-Angriffe lahmgelegt",
-   "summary_de": "Die ABA-Website ist seit Ende November durch eine hohe Menge an KI gestützter Schadensaktivität offline. Dies betrifft hauptsächlich die Organisation und nicht einzelne Bürger.",
-   "headline_en": "No Private Impact: ABA Website Down Due to AI Attacks",
-   "summary_en": "The ABA website has been offline since late November due to a high volume of AI-powered malicious activity. This primarily affects the organization and not individual citizens.",
-   "at": "2026-12-05T03:00:26.160Z"
+   "topic": "malware",
+   "headline_de": "Website der American Bar Association durch KI-Angriffe lahmgelegt",
+   "summary_de": "Die Website der American Bar Association ist seit Ende November aufgrund von KI-gestützten Angriffen nicht erreichbar. Es gibt derzeit noch keinen Zeitplan für die Wiederherstellung.",
+   "headline_en": "American Bar Association website down due to AI-powered attacks",
+   "summary_en": "The American Bar Association website has been offline since late November due to high volumes of AI-powered malicious activity. There is currently no timeframe for restoration.",
+   "at": "2026-12-05T10:24:24.196Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/04/sicherheits-news-zum-4-12-2026/": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Cyberangriffe betreffen Gesundheitszentrum und andere Dienste",
-   "summary_de": "Es gab einen Datenabfluss von 225.000 Patienten im Sonnen-Gesundheitszentrum. Seien Sie vorsichtig bei Cybervorfällen und achten Sie auf ungewöhnliche Aktivitäten.",
-   "headline_en": "Cyberattacks affect health center and other services",
-   "summary_en": "There was a data leak of 225,000 patients at the Sonnen Health Center. Be cautious of cyber incidents and watch for unusual activity.",
-   "at": "2026-12-05T03:00:50.461Z"
+   "headline_de": "Datenleck beim Sonnen-Gesundheitszentrum betroffen",
+   "summary_de": "Beim Sonnen-Gesundheitszentrum wurden die Daten von 225.000 Patienten gestohlen. Achten Sie auf ungewöhnliche Anfragen und seien Sie vorsichtig bei der Eingabe persönlicher Informationen.",
+   "headline_en": "Data leak at Sonnen Health Center affects 225,000 patients",
+   "summary_en": "Data from 225,000 patients was leaked at the Sonnen Health Center. Be cautious with personal information and watch out for suspicious requests regarding your health data.",
+   "at": "2026-12-05T10:25:41.115Z",
+   "model": "gemma4:12b"
   },
   "https://borncity.com/blog/2026/12/04/daten-von-225-000-patienten-aus-muenchener-sonnen-gesundheitszentrum-abgeflossen/": {
    "relevant": true,
    "topic": "data_leak",
-   "headline_de": "Datenleck in München: 225.000 Patientenakten betroffen",
-   "summary_de": "Bei einem Cyberangriff sind Daten von 225.000 Patienten aus einem Münchner Gesundheitszentrum betroffen. Seien Sie vorsichtig mit sensiblen Gesundheitsinformationen.",
-   "headline_en": "Data Leak in Munich: 225,000 Patient Records Affected",
-   "summary_en": "Data from 225,000 patients at a Munich health center was compromised in a cyberattack. Be cautious with sensitive health information.",
-   "at": "2026-12-05T03:01:14.537Z"
+   "headline_de": "Datenabfluss bei Münchner Gesundheitszentrum",
+   "summary_de": "Ein Cyberangriff auf das Sonnen Gesundheitszentrum in München führte zum Abfluss von Patientendaten von 225.000 Personen. Seien Sie vorsichtig bei verdächtigen Anrufen oder Nachrichten aus medizinischen Einrichtungen.",
+   "headline_en": "Data Leak at Munich Health Center",
+   "summary_en": "A cyberattack on the Sonnen Health Center in Munich resulted in the theft of data from 225,000 patients. Be cautious of suspicious calls or messages originating from medical facilities.",
+   "at": "2026-12-05T10:29:25.305Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/who-covid-impfung-multiple-sklerose/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptung über WHO und Corona-Impfungen",
+   "summary_de": "Ein Social-Media-Beitrag verbreitet eine falsche Aussage der WHO zu Corona-Impfungen und Multiple Sklerose. Die Behauptung stammt ursprünglich aus einem Kongressbeitrag in Zürich.",
+   "headline_en": "False claim about WHO and COVID-19 vaccines",
+   "summary_en": "A social media post falsely attributes a statement to the WHO regarding COVID-19 vaccines and multiple sclerosis. The claim actually originated from a congress contribution in Zurich.",
+   "at": "2026-12-05T10:11:17.983Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/tracker-ki-modelle-regeln-1776423": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Tracker analysiert Sicherheitsrisiken von KI-Modellen",
+   "summary_de": "Das Startup Gray Swan hat einen Tracker veröffentlicht, der zeigt, welche KI-Modelle anfällig für Manipulationen sind. Diese Informationen sind primär für IT-Sicherheitsexperten relevant.",
+   "headline_en": "Tracker analyzes security risks of AI models",
+   "summary_en": "The startup Gray Swan released a tracker showing which AI models are vulnerable to manipulation. This information is primarily relevant for IT security experts.",
+   "at": "2026-12-05T10:12:25.091Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/essen-weihnachtsmarkt-gestuermt-video/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptungen über Weihnachtsmarkt in Essen",
+   "summary_de": "In sozialen Medien werden alte Aufnahmen als aktueller Angriff auf einen Weihnachtsmarkt verbreitet. Es handelt sich dabei um eine Falschmeldung ohne aktuellen Betrugsbezug.",
+   "headline_en": "False claims about Christmas market in Essen",
+   "summary_en": "Old footage is being shared on social media as a current attack on a Christmas market. This is a false report with no current scam connection.",
+   "at": "2026-12-05T10:13:32.809Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/05/fritz-patcht-cve-2026-98432-in-fritzboxen/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Sicherheitsupdate für FRITZ!Boxen gegen Fernsteuerung",
+   "summary_de": "Der Hersteller FRITZ veröffentlicht ein Update für die FRITZ!Box, um eine Sicherheitslücke zu schließen. Sie sollten Ihre FRITZ!Box auf die neueste Version aktualisieren, um Angriffe zu verhindern.",
+   "headline_en": "Security update for FRITZ!Box against remote execution",
+   "summary_en": "The manufacturer FRITZ is releasing a firmware update to fix a security vulnerability in the FRITZ!Box. You should update your device to the latest version to prevent unauthorized access.",
+   "at": "2026-12-05T10:14:48.595Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/phishing-echte-daten-polizeiwarnungen-dezember-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Warnung vor Phishing-Nachrichten mit echten Buchungsdaten",
+   "summary_de": "Betrüger nutzen echte Termine oder Hotelbuchungen, um Phishing-Nachrichten glaubwürdig zu machen. Achten Sie auf gefälschte Bankbriefe und Paketmeldungen.",
+   "headline_en": "Warning: Phishing attacks using real booking data",
+   "summary_en": "Scammers use real appointments or hotel bookings to make phishing messages more convincing. Be cautious of fake bank letters and package delivery notifications.",
+   "at": "2026-12-05T10:15:48.966Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/breachforums-gehackt-711000-email-adressen-datenleck-336747.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei BreachForums: Über 700.000 E-Mail-Adressen gestohlen",
+   "summary_de": "Nach einem Hack auf der Plattform BreachForums wurden über 700.000 E-Mail-Adressen und Passwort-Hashes veröffentlicht. Nutzer sollten ihre Passwörter ändern, falls sie dort registriert waren.",
+   "headline_en": "Data breach at BreachForums: Over 700,000 email addresses leaked",
+   "summary_en": "A hack on the BreachForums platform led to the release of over 700,000 email addresses and password hashes. Users should change their passwords if they had an account there.",
+   "at": "2026-12-05T10:17:07.880Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Spionage-Software wurde sechs Monate lang im Apple App Store gefunden",
+   "summary_de": "Die Spionage-Software UltraMob war unter dem Namen MySupport im App Store verfügbar. Nutzer sollten vorsichtig sein und nur vertrauenswürdige Apps aus dem offiziellen Store laden.",
+   "headline_en": "Spyware remained undetected in Apple App Store for six months",
+   "summary_en": "The UltraMob spyware was available in the App Store under the name MySupport. Users should remain cautious and only download trusted applications from official sources.",
+   "at": "2026-12-05T10:18:21.431Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken in PingIDM und Azure API Management bekannt",
+   "summary_de": "Die US-Behörde CISA warnt vor drei kritischen Schwachstellen in Identitätsmanagement-Systemen. Diese werden bereits aktiv ausgenutzt und erfordern zeitnahe Sicherheitsupdates.",
+   "headline_en": "Security Flaws in PingIDM and Azure API Management Reported",
+   "summary_en": "The US agency CISA warned about three critical vulnerabilities in identity management systems. These flaws are being actively exploited and require immediate security patches.",
+   "at": "2026-12-05T10:19:37.955Z",
+   "model": "gemma4:12b"
   }
  }
 }
