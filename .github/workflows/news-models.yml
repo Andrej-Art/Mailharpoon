@@ -1,0 +1,85 @@
+name: News summaries, model comparison
+
+# Summarises the same eight feed items with several local open models (Ollama, CPU runner: 4 cores,
+# 16 GB) and prints every summary with its time, to choose the model for news.yml. Stores nothing.
+# A model that cannot be pulled (unknown tag) is reported and skipped.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "items to summarise"
+        default: "8"
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/news-models.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  items:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pick items from different sources
+        run: |
+          npx tsx scripts/news-summarize.mts --dump-items all.json
+          N=${{ inputs.n || '8' }} node -e '
+            const all = require("./all.json"); const by = {};
+            for (const i of all) (by[i.source] ??= []).push(i);
+            const out = []; let round = 0;
+            while (out.length < +process.env.N && round < 20) { for (const s of Object.keys(by)) if (by[s][round] && out.length < +process.env.N) out.push(by[s][round]); round++; }
+            require("fs").writeFileSync("items.json", JSON.stringify(out, null, 1));
+            for (const i of out) console.log(`[${i.source}] ${i.title.slice(0, 100)}`);'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: items
+          path: items.json
+
+  summarise:
+    needs: items
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["gemma4:e4b", "gemma3:12b", "gemma4:12b", "qwen3:14b", "mistral-nemo:12b"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: items
+      - name: Start Ollama and pull the model
+        id: pull
+        run: |
+          set -u
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama >/dev/null
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version >/dev/null && break; sleep 2; done
+          if docker exec ollama ollama pull "${{ matrix.model }}" > pull.log 2>&1; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"; docker exec ollama ollama list
+          else
+            echo "ok=0" >> "$GITHUB_OUTPUT"; tail -3 pull.log; echo "### ${{ matrix.model }}: not available" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          free -g | head -2
+      - name: Summarise
+        if: steps.pull.outputs.ok == '1'
+        env:
+          NEWS_MODEL: ${{ matrix.model }}
+        run: |
+          {
+            echo "### ${{ matrix.model }}"; echo '```'
+            npx tsx scripts/news-summarize.mts out.json --items items.json 2>&1 | grep -v DeprecationWarning
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          node -e 'const s = require("./out.json"); for (const v of Object.values(s.items)) console.log(`EN ${v.relevant ? "+" : "-"} ${v.headline_en} | ${v.summary_en}`)'

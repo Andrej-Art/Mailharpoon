@@ -91,7 +91,7 @@ export async function summarize(item: FeedItem, sourceName: string, model = proc
 export interface SummaryStore {
   model: string;
   updated: string;
-  items: Record<string, Summary & { at: string }>;
+  items: Record<string, Summary & { at: string; model?: string }>;
 }
 
 // Written by .github/workflows/news.yml to the branch news-data; read at render time, so a new
