@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-05T11:50:01.060Z",
+ "updated": "2026-12-05T12:23:35.029Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1408,6 +1408,56 @@
    "headline_en": "Security Flaws in PingIDM and Azure API Management Reported",
    "summary_en": "The US agency CISA warned about three critical vulnerabilities in identity management systems. These flaws are being actively exploited and require immediate security patches.",
    "at": "2026-12-05T10:19:37.955Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Cybersecurity-Trends im Zeitalter der KI",
+   "summary_de": "Der Bericht beschreibt die zunehmenden Risiken durch KI-Systeme und Cloud-Umgebungen für Unternehmen. Er konzentriert sich auf die technologische Entwicklung der Cybersicherheit.",
+   "headline_en": "Cybersecurity Trends in the Age of AI",
+   "summary_en": "The report discusses increasing risks from AI systems and cloud environments for organizations. It focuses on technological developments in cybersecurity.",
+   "at": "2026-12-05T12:15:54.983Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken bei Veeam und OpenEMR werden aktiv ausgenutzt",
+   "summary_de": "Cyberkriminelle nutzen bekannte Schwachstellen in der Veeam Service Provider Console aus. Betroffene Unternehmen sollten die Sicherheitsupdates der Hersteller zeitnah installieren.",
+   "headline_en": "Hackers Exploit Vulnerabilities in Veeam and OpenEMR",
+   "summary_en": "Hackers are actively exploiting known security flaws in the Veeam Service Provider Console. Affected organizations should install the latest security patches from the manufacturers.",
+   "at": "2026-12-05T12:17:54.464Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/05/ionos-cybervorfall-lustiges-aus-dem-paulanergarten-4-12-2026/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cybervorfall bei IONOS Cloud-Infrastruktur",
+   "summary_de": "Der Cloud-Anbieter IONOS hat einen Cybervorfall in seiner Infrastruktur gemeldet. Da dies primär Unternehmen und IT-Infrastrukturen betrifft, ist die Relevanz für Privatpersonen gering.",
+   "headline_en": "Cyber Incident at IONOS Cloud Infrastructure",
+   "summary_en": "Cloud provider IONOS reported a cyber incident within its infrastructure. As this primarily affects business infrastructure, the relevance for private individuals is low.",
+   "at": "2026-12-05T12:19:50.245Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/it-sicherheit-600-millionen-falsche-datensaetze-sollen-cyberkriminelle-ausbremsen-2612-216043.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Aktivist nutzt falsche Datensätze gegen Cyberkriminelle",
+   "summary_de": "Ein japanischer Aktivist hat eine Webseite mit 600 Millionen falschen Datensätzen erstellt, um Cyberkriminelle abzulenken. Diese Aktion zielt auf die Störung von Datendiebstählen ab.",
+   "headline_en": "Activist uses fake data records to thwart cybercriminals",
+   "summary_en": "A Japanese activist created a website with 600 million fake records to distract cybercriminals. The initiative aims to disrupt data theft operations.",
+   "at": "2026-12-05T12:21:41.561Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/weihnachts-fakes-2026/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Vorsicht vor Weihnachts-Fake-Aktionen und KI-Bildern",
+   "summary_de": "Betrüger nutzen im Advent KI-generierte Bilder und gefälschte Gewinnspiele, um Nutzer zu täuschen. Achten Sie auf unrealistische Geschenkaktionen und prüfen Sie die Echtheit von Angeboten.",
+   "headline_en": "Beware of Christmas fake promotions and AI-generated images",
+   "summary_en": "Scammers are using AI-generated images and fake gift promotions during the holiday season to deceive people. Be cautious of unrealistic offers and verify the authenticity of any deals.",
+   "at": "2026-12-05T12:23:35.028Z",
    "model": "gemma4:12b"
   }
  }
