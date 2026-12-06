@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-06T12:23:33.632Z",
+ "updated": "2026-12-06T21:00:47.685Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1708,6 +1708,96 @@
    "headline_en": "Faulty Update for Grommunio Collaboration Software",
    "summary_en": "A recent update for the Grommunio software is causing an HTTP 500 error. This issue primarily affects administrators managing the platform.",
    "at": "2026-12-06T12:23:33.630Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Principal Financial Group führt zu Systemausfall",
+   "summary_de": "Die Principal Financial Group hat einen Sicherheitsbruch erlitten und musste ihre Systeme vorübergehend abschalten. Dies führt aktuell zu Dienstunterbrechungen für Kunden.",
+   "headline_en": "Cyberattack on Principal Financial Group causes system outage",
+   "summary_en": "The Principal Financial Group suffered a security breach, forcing the company to take its systems offline. This has caused service disruptions for customers over the past few days.",
+   "at": "2026-12-06T20:45:39.619Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/microsoft-365-konto-gehackt-er-meldete-sich-an-der-angreifer-bekam-zugriff/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Betrügerische Teams-Einladungen führen zu Kontenübernahmen",
+   "summary_de": "Angreifer versenden gefälschte Teams-Einladungen, um Zugriff auf Microsoft 365 Konten zu erlangen. Seien Sie vorsichtig bei unerwarteten Terminanfragen und prüfen Sie diese immer vorab.",
+   "headline_en": "Fake Teams invitations lead to account takeovers",
+   "summary_en": "Attackers send fraudulent Teams invitations to gain access to Microsoft 365 accounts. Be cautious with unexpected meeting requests and always verify them before clicking.",
+   "at": "2026-12-06T20:47:43.299Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "FBI warnt vor KI-gestützten Cyberangriffen",
+   "summary_de": "Das FBI warnt davor, dass Hacker künstliche Intelligenz nutzen, um Cyberangriffe zu automatisieren. Unternehmen und Behörden werden dazu aufgerufen, ihre Abwehrsysteme ebenfalls zu automatisieren.",
+   "headline_en": "FBI warns of AI-powered cyberattacks",
+   "summary_en": "The FBI warns that hackers are using artificial intelligence to automate cyberattacks. Organizations are urged to automate their incident response to counter these rapid attacks.",
+   "at": "2026-12-06T20:49:28.625Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/bsi-bilanz-zu-1-jahr-nis-2/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "BSI zieht Bilanz nach einem Jahr NIS-2-Richtlinie",
+   "summary_de": "Das Bundesamt für Sicherheit in der Informationstechnik bewertet die Umsetzung der NIS-2-Richtlinie nach einem Jahr als positiv. Diese Richtlinie betrifft primär die Cybersicherheit von Unternehmen und Behörden.",
+   "headline_en": "BSI reviews NIS-2 directive after one year",
+   "summary_en": "The Federal Office for Information Security has drawn a positive balance after the first year of the NIS-2 directive. This directive focuses on the cybersecurity of companies and authorities.",
+   "at": "2026-12-06T20:51:20.221Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/krypto/plisio-net-krypto-zahlungsdienstleister-fuer-immer-verschwunden-336802.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Krypto-Zahlungsdienstleister Plisio.net verschwindet",
+   "summary_de": "Der Zahlungsanbieter Plisio.net ist offline und es wird ein Exit-Scam vermutet. Nutzer riskieren den Totalverlust ihrer Einlagen, da der Dienst offenbar dauerhaft eingestellt wurde.",
+   "headline_en": "Crypto payment provider Plisio.net disappears",
+   "summary_en": "The payment provider Plisio.net is offline and an exit scam is suspected. Users risk losing all their deposits as the service appears to have shut down permanently.",
+   "at": "2026-12-06T20:53:17.318Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Monash IVF gefährdet Patientendaten",
+   "summary_de": "Ein Hackerangriff auf das australische Unternehmen Monash IVF hat zur Entwendung sensibler Gesundheitsdaten und Informationen zu Fruchtbarkeitsbehandlungen geführt. Betroffene Patienten sollten auf verdächtige Anfragen oder Identitätsdiebstahl achten.",
+   "headline_en": "Data breach at Monash IVF exposes patient information",
+   "summary_en": "Hackers breached the network of Monash IVF and stole sensitive health and fertility treatment data. Patients should be alert for potential identity theft or suspicious inquiries.",
+   "at": "2026-12-06T20:55:11.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/schweigevertraege-wettermanipulation-chemtrails/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Keine Beweise für Verschwörungstheorien zur Wettermanipulation",
+   "summary_de": "Ein Social-Media-Account behauptet fälschlicherweise, dass Meteorologen Wetterkontrolle vertuschen. Es gibt jedoch keine Belege für solche Schweigeverträge oder Manipulationen.",
+   "headline_en": "No evidence for conspiracy theories on weather manipulation",
+   "summary_en": "A social media account falsely claims that meteorologists are concealing weather control. There is no evidence for such non-disclosure agreements or manipulation.",
+   "at": "2026-12-06T20:57:03.812Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/mmr-impfung-masern-beipackzettel/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Erklärung zu MMR-Impfstoff-Beipackzettel",
+   "summary_de": "Ein Social-Media-Post wirft Fragen zu den Beipackzetteln von MMR-Impfstoffen auf. Die Fachinformation enthält lediglich historische Begriffe und Warnungen für Personen mit Immunschwäche.",
+   "headline_en": "Explanation of MMR vaccine package leaflet",
+   "summary_en": "A social media post highlights terms in the MMR vaccine leaflet. The information actually contains historical terms and warnings for people with weakened immune systems.",
+   "at": "2026-12-06T20:58:57.610Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/corona-impfung-uebersterblichkeit-deutschland/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Corona-Impfungen und Übersterblichkeit",
+   "summary_de": "Der Artikel behandelt eine Debatte über die Wirksamkeit von Corona-Impfungen anhand von Statistiken. Es handelt sich nicht um eine aktuelle Betrugswarnung oder einen Phishing-Versuch.",
+   "headline_en": "Discussion on COVID-19 vaccinations and excess mortality",
+   "summary_en": "The article discusses a debate regarding the effectiveness of COVID-19 vaccinations based on statistics. It does not contain a current scam warning or phishing attempt.",
+   "at": "2026-12-06T21:00:47.684Z",
    "model": "gemma4:12b"
   }
  }
