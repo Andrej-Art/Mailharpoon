@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-05T20:54:24.227Z",
+ "updated": "2026-12-06T02:35:22.198Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1558,6 +1558,96 @@
    "headline_en": "Security incident disrupts HandyTicket apps",
    "summary_en": "A security incident at the platform provider is causing many local transport apps to fail. Passengers currently cannot display their tickets and must use emergency workarounds.",
    "at": "2026-12-05T20:54:24.225Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/die-dark-mode-pest-ende-ergonomischer-themes/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Diskussion über Dark-Mode in Software-Designs",
+   "summary_de": "Ein Blogbeitrag diskutiert die zunehmende Verbreitung von Dark-Mode-Designs in Software. Der Text befasst sich mit der Ergonomie dieser Oberflächen und ist keine Sicherheitswarnung.",
+   "headline_en": "Discussion on Dark Mode in Software Designs",
+   "summary_en": "A blog post discusses the growing prevalence of dark mode designs in software. The text focuses on the ergonomics of these interfaces and is not a security warning.",
+   "at": "2026-12-06T02:28:51.053Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/diskferry-mac-festplatten-unter-windows-lesen/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Diskferry ermöglicht Zugriff auf Mac-Festplatten unter Windows",
+   "summary_de": "Die App Diskferry erlaubt es Nutzern, Mac-Laufwerke mit APFS oder HFS+ unter Windows zu lesen. Dies ist eine technische Information für die Datenverwaltung und keine aktuelle Betrugswelle.",
+   "headline_en": "Diskferry enables access to Mac drives on Windows",
+   "summary_en": "The Diskferry app allows users to read Mac drives formatted with APFS or HFS+ on Windows systems. This is a technical tool for data management and not a scam report.",
+   "at": "2026-12-06T02:29:40.142Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/google-analyse-die-finanziellen-folgen-von-llm-jacking/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberkriminelle kapern KI-Modelle von Unternehmen",
+   "summary_de": "Cyberkriminelle übernehmen den Zugriff von Unternehmen auf Sprachmodelle, um Angriffe durchzuführen oder den Zugang weiterzuverkaufen. Dies betrifft primär die IT-Infrastruktur von Firmen.",
+   "headline_en": "Cybercriminals hijack corporate AI models",
+   "summary_en": "Cybercriminals are seizing corporate access to large language models to launch attacks or resell the access. This primarily affects enterprise production environments.",
+   "at": "2026-12-06T02:30:32.206Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/digital-independence-day-europaeische-ki-aus-italien/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Digital Independence Day fördert datenschutzfreundliche KI-Alternativen",
+   "summary_de": "Die Initiative Digital Independence Day ermutigt Nutzer dazu, auf datenschutzfreundliche Alternativen zu großen Technologiekonzernen umzusteigen. Im Fokus steht dabei die Nutzung europäischer KI-Anbieter.",
+   "headline_en": "Digital Independence Day promotes privacy-friendly AI alternatives",
+   "summary_en": "The Digital Independence Day initiative encourages users to switch from big tech services to privacy-friendly alternatives. It highlights the use of European AI providers.",
+   "at": "2026-12-06T02:31:21.863Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/easypark-phishing-dez-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Welle im Namen von EasyPark",
+   "summary_de": "Betrüger versenden gefälschte Nachrichten, die den Parkdienst EasyPark imitieren. Seien Sie vorsichtig bei unerwarteten Anfragen und geben Sie keine persönlichen Daten preis.",
+   "headline_en": "Phishing Wave Impersonating EasyPark",
+   "summary_en": "Scammers are sending fake messages pretending to be the parking service EasyPark. Be cautious with unexpected requests and do not provide any personal information.",
+   "at": "2026-12-06T02:32:09.754Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/05/cybervorfall-bei-versicherungsmakler-clark/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim Versicherungsmanager CLARK",
+   "summary_de": "Beim Versicherungsmanager CLARK in Frankfurt wurden Bank- und Kundendaten durch einen Cyberangriff gestohlen. Betroffene sollten auf verdächtige Nachrichten oder Anrufe achten, die auf den Abfluss ihrer Daten hindeuten.",
+   "headline_en": "Data leak at insurance manager CLARK",
+   "summary_en": "A cyberattack on the insurance manager CLARK in Frankfurt resulted in the theft of bank and customer data. Affected individuals should be alert for suspicious messages or calls regarding their data.",
+   "at": "2026-12-06T02:32:59.199Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/05/cybervorfall-bei-kontist-app-und-online-banking/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Cybervorfall bei Fintech-Anbieter Kontist beeinträchtigt Online-Banking",
+   "summary_de": "Der Fintech-Anbieter Kontist meldet Einschränkungen bei der App und dem Online-Banking aufgrund eines Cybervorfalls. Nutzer sollten vorsichtig sein und auf offizielle Mitteilungen des Anbieters achten.",
+   "headline_en": "Cyberattack on Fintech Provider Kontist Affects Online Banking",
+   "summary_en": "The fintech provider Kontist is experiencing disruptions to its app and online banking due to a cyber incident. Users should remain cautious and wait for official updates from the provider.",
+   "at": "2026-12-06T02:33:49.183Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/kryptografie-anthropic-und-openai-finden-luecken-in-verschluesselung-2612-216052.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schwachstellen in Verschlüsselung durch KI-Tests entdeckt",
+   "summary_de": "Die Unternehmen Anthropic und OpenAI haben bei Tests mit KI-Modellen Sicherheitslücken in gängigen Verschlüsselungsverfahren identifiziert. Diese Erkenntnisse betreffen primär die IT-Sicherheit und technische Infrastrukturen.",
+   "headline_en": "Encryption vulnerabilities discovered during AI testing",
+   "summary_en": "Anthropic and OpenAI identified security flaws in common encryption methods while testing new AI models. These findings primarily affect technical infrastructure and IT security.",
+   "at": "2026-12-06T02:34:36.679Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/05/cyberangriff-auf-die-webgo-gmbh/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Webhoster webgo",
+   "summary_de": "Der Webhoster webgo wurde Opfer eines Cyberangriffs. Da es sich primär um eine IT-Infrastruktur handelt, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Cyberattack on webgo webhoster",
+   "summary_en": "The webhoster webgo was hit by a cyberattack. As this primarily affects IT infrastructure, private users are unlikely to be directly impacted.",
+   "at": "2026-12-06T02:35:22.197Z",
    "model": "gemma4:12b"
   }
  }
