@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-06T02:35:22.198Z",
+ "updated": "2026-12-06T12:23:33.632Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1648,6 +1648,66 @@
    "headline_en": "Cyberattack on webgo webhoster",
    "summary_en": "The webhoster webgo was hit by a cyberattack. As this primarily affects IT infrastructure, private users are unlikely to be directly impacted.",
    "at": "2026-12-06T02:35:22.197Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/gta-6-pc-port-fitgirl-elamigos-rockstar-336770.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "GTA 6 PC-Port: Leaks und Piraterie-Angebote",
+   "summary_de": "Es kursieren Angebote für einen geleakten Xbox-Build von GTA 6 auf PC. Nutzer sollten vorsichtig sein, da solche Downloads oft Schadsoftware enthalten.",
+   "headline_en": "GTA 6 PC Port: Leaks and Piracy Offers",
+   "summary_en": "Offers for a leaked Xbox build of GTA 6 on PC are circulating. Users should be cautious as such downloads often contain malware.",
+   "at": "2026-12-06T12:14:29.726Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/post-quanten-kryptografie-zertifikate-tauschen-sonst-warnt-chrome-ab-maerz-2027-2612-216055.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Google Chrome warnt ab 2027 vor veralteten Zertifikaten",
+   "summary_de": "Google wird ab März 2027 Warnungen in Chrome für bestimmte Zertifikate anzeigen. Websitebetreiber sollten ihre Zertifikatsketten frühzeitig auf Post-Quanten-Kryptografie prüfen.",
+   "headline_en": "Google Chrome to warn about outdated certificates from 2027",
+   "summary_en": "Google will display warnings in Chrome for certain certificates starting in March 2027. Website owners should check their certificate chains for post-quantum cryptography early.",
+   "at": "2026-12-06T12:16:21.918Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/sicherheitsvorfall-bei-spiele-plattform-indiegala-oktober-2026/": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitsvorfall bei der Spiele-Plattform IndieGala",
+   "summary_de": "Bei der Plattform IndieGala wurden Nutzerkonten kompromittiert. Achten Sie auf ungewöhnliche Aktivitäten in Ihrem Konto und nutzen Sie zur Sicherheit eine starke Passworteinrichtung.",
+   "headline_en": "Security Incident at Gaming Platform IndieGala",
+   "summary_en": "User accounts on the IndieGala platform were compromised. Monitor your account for unusual activity and use strong passwords to stay protected.",
+   "at": "2026-12-06T12:18:10.704Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/dark-mode-jetzt-im-blog-verfuegbar/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Neuer Dark Mode im Blog verfügbar",
+   "summary_de": "Der Blog bietet nun einen Dark Mode an. Dies ist eine rein technische Änderung der Webseite und keine Sicherheitswarnung.",
+   "headline_en": "New Dark Mode available in the blog",
+   "summary_en": "The blog now features a dark mode option. This is a technical update to the website and does not involve any security risks.",
+   "at": "2026-12-06T12:19:48.538Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/interviews/fastrss-im-interview-was-leistet-der-jdownloader-konkurrent-336759.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Interview mit dem RSS-Reader fastRSS",
+   "summary_de": "Der Artikel beschreibt die Funktionen des RSS-Readers fastRSS und ein Interview mit dem Geschäftsführer. Da es sich um Software-Informationen handelt, ist dies für Privatpersonen nicht relevant.",
+   "headline_en": "Interview with the RSS Reader fastRSS",
+   "summary_en": "The article describes the features of the fastRSS reader and includes an interview with the manager. This information is not relevant for private individuals.",
+   "at": "2026-12-06T12:21:41.274Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/06/grommunio-update-vom-05-12-2026-endet-mit-http-error-500/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Fehlerhaftes Update bei der Kollaborationssoftware Grommunio",
+   "summary_de": "Ein aktuelles Update der Software Grommunio verursacht einen HTTP-Fehler 500. Diese Information richtet sich primär an Administratoren, die die Plattform verwalten.",
+   "headline_en": "Faulty Update for Grommunio Collaboration Software",
+   "summary_en": "A recent update for the Grommunio software is causing an HTTP 500 error. This issue primarily affects administrators managing the platform.",
+   "at": "2026-12-06T12:23:33.630Z",
    "model": "gemma4:12b"
   }
  }
