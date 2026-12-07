@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-06T21:00:47.685Z",
+ "updated": "2026-12-07T02:47:51.547Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1798,6 +1798,46 @@
    "headline_en": "Discussion on COVID-19 vaccinations and excess mortality",
    "summary_en": "The article discusses a debate regarding the effectiveness of COVID-19 vaccinations based on statistics. It does not contain a current scam warning or phishing attempt.",
    "at": "2026-12-06T21:00:47.684Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/defender-plattform-4-18-26110-5-legt-gpo-import-auf-dcs-lahm/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Defender-Plattform-Update verursacht Probleme bei Domain-Controllern",
+   "summary_de": "Ein Update der Defender-Plattform verursacht Probleme beim Import von Gruppenrichtlinien auf Domain-Controllern. Da dies ein Problem für IT-Administratoren ist, sind Privatpersonen nicht betroffen.",
+   "headline_en": "Defender Platform Update Causes Issues with Domain Controllers",
+   "summary_en": "A Defender Platform update is causing issues with Group Policy imports on Domain Controllers. This is an IT administration issue and does not affect private users.",
+   "at": "2026-12-07T02:44:11.816Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/von-deepfakes-bis-zur-helpdesk-identitaetsfaelschung-warum-staerkere-verifizierung-entscheidend-ist/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Identitätsfälschung und Deepfakes im Business-Kontext",
+   "summary_de": "Der Artikel thematisiert den Einsatz von Deepfakes und Identitätsfälschungen für Business-Betrug. Er richtet sich primär an IT- und Sicherheitsteams zur Verbesserung der Verifizierung.",
+   "headline_en": "Identity Theft and Deepfakes in Business Context",
+   "summary_en": "The article discusses the use of deepfakes and identity theft for business fraud. It is primarily aimed at IT and security teams to improve verification processes.",
+   "at": "2026-12-07T02:45:24.462Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Honeypot nutzt Schwachstelle in KI-Framework aus",
+   "summary_de": "Ein Open-Source-Honeypot nutzt eine Sicherheitslücke im ARTEX AI Framework aus, um Angreifer zurückzuhacken. Diese Entwicklung betrifft primär IT-Sicherheitsexperten und Pentesting-Tools.",
+   "headline_en": "Honeypot exploits flaw in AI framework to hack back attackers",
+   "summary_en": "An open-source honeypot exploits a vulnerability in the ARTEX AI framework to compromise attackers' environments. This news is primarily relevant for IT security professionals.",
+   "at": "2026-12-07T02:46:41.271Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Liberty Mutual nach Angriff auf Drittanbieter",
+   "summary_de": "Die Versicherung Liberty Mutual untersucht einen Datendiebstahl durch einen Drittanbieter. Betroffene Kunden erhalten E-Mails von Hackern, die behaupten, persönliche Daten gestohlen zu haben.",
+   "headline_en": "Liberty Mutual investigates data breach after third-party hack",
+   "summary_en": "Liberty Mutual is investigating a data breach involving a third-party vendor. Hackers are contacting customers via email, claiming to have stolen and leaked their personal information.",
+   "at": "2026-12-07T02:47:51.545Z",
    "model": "gemma4:12b"
   }
  }
