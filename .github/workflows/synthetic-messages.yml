@@ -1,0 +1,86 @@
+name: Synthetic messages (Data Designer, local model)
+
+# Generates synthetic German phishing and harmless messages for the wording-model experiment with NVIDIA's
+# Data Designer and a local open model (Gemma via Ollama) on the runners' CPUs. No AI service is called.
+# Runs when ml/synthetic/run.json changes on a claude/** branch; each shard writes its rows as an artifact.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ml/synthetic/run.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+                20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read run settings
+        id: run
+        run: |
+          set -eu
+          echo "model=$(jq -r .model ml/synthetic/run.json)" >> "$GITHUB_OUTPUT"
+          echo "records=$(jq -r .records_per_shard ml/synthetic/run.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Data Designer
+        run: pip install -q "data-designer==1.1.0"
+
+      - name: Cache the model
+        uses: actions/cache@v4
+        with:
+          path: ~/ollama-models
+          key: ollama-${{ steps.run.outputs.model }}
+
+      - name: Start Ollama and pull the model
+        run: |
+          set -eu
+          mkdir -p ~/ollama-models
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 -e OLLAMA_CONTEXT_LENGTH=4096 \
+            -v ~/ollama-models:/root/.ollama ollama/ollama >/dev/null
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version >/dev/null && break; sleep 2; done
+          docker exec ollama ollama pull "${{ steps.run.outputs.model }}" 2>&1 | tail -2
+          sudo chown -R "$(id -u):$(id -g)" ~/ollama-models
+          # load the model into memory once: a cold load can take longer than data-designer's health check waits
+          curl -sf -m 900 http://127.0.0.1:11434/api/generate \
+            -d "{\"model\":\"${{ steps.run.outputs.model }}\",\"prompt\":\"\",\"keep_alive\":\"8h\"}" >/dev/null
+
+      - name: Configure the model provider
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/dd-home"
+          printf 'providers:\n  - name: ollama\n    endpoint: http://127.0.0.1:11434/v1\n    provider_type: openai\n    api_key: ollama\n' \
+            > "$RUNNER_TEMP/dd-home/model_providers.yaml"
+          printf 'model_configs: []\n' > "$RUNNER_TEMP/dd-home/model_configs.yaml"
+
+      - name: Generate
+        env:
+          DATA_DESIGNER_HOME: ${{ runner.temp }}/dd-home
+          MH_DD_MODEL: ${{ steps.run.outputs.model }}
+        run: |
+          set -eu
+          cd ml/synthetic
+          timeout 19800 data-designer create messages_de.py --run-config run_config.yaml --resume if_possible --num-records "${{ steps.run.outputs.records }}" \
+            --dataset-name "shard_${{ matrix.shard }}" --artifact-path "$RUNNER_TEMP/out" 2>&1 | tail -40 || true
+          find "$RUNNER_TEMP/out" -name "*.parquet" | head
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: warn
+          # anyone can download artifacts of a public repository: keep them only until they are copied to the private data repo
+          retention-days: 2

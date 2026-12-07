@@ -1,0 +1,6 @@
+{
+  "model": "gemma4:12b",
+  "records_per_shard": 182,
+  "shards": 33,
+  "note": "6,006 messages; change this file on a claude/** branch to start a run"
+}
