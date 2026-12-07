@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-07T02:47:51.547Z",
+ "updated": "2026-12-07T14:41:35.562Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -1838,6 +1838,436 @@
    "headline_en": "Liberty Mutual investigates data breach after third-party hack",
    "summary_en": "Liberty Mutual is investigating a data breach involving a third-party vendor. Hackers are contacting customers via email, claiming to have stolen and leaked their personal information.",
    "at": "2026-12-07T02:47:51.545Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/lawrow-pakistans-feinde-russland/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Zitat von Sergej Lawrow auf X",
+   "summary_de": "Ein Post auf X verbreitet ein falsches Zitat von Sergej Lawrow über Indien. Die Originalaufnahme zeigt einen anderen Inhalt als in dem Beitrag behauptet.",
+   "headline_en": "False quote by Sergey Lavrov on X",
+   "summary_en": "An X post spreads a fake quote by Sergey Lavrov regarding India. The original recording shows different content than what was claimed in the post.",
+   "at": "2026-12-07T13:50:23.522Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/notfalldienst-kleintiere-cascas-waermematte/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Angst vor Unterkühlung von Hunden wird für Wärmematten genutzt",
+   "summary_de": "Eine Werbekampagne nutzt dramatische Geschichten über unterkühlte Hunde, um Wärmematten zu verkaufen. Die medizinischen Aussagen der angeblichen Tierärztin sind jedoch zweifelhaft.",
+   "headline_en": "Fear of hypothermia in dogs used to sell heating mats",
+   "summary_en": "An advertising campaign uses dramatic stories about hypothermic dogs to sell heating mats. The medical claims made by the supposed veterinarian are highly questionable.",
+   "at": "2026-12-07T13:51:39.405Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/cisa-warnung-vor-azure-schwachstelle-cve-2026-139934/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Microsoft Azure gemeldet",
+   "summary_de": "Die CISA warnt vor einer Sicherheitslücke in der Azure API Management. Diese betrifft primär die IT-Infrastruktur und das Berechtigungssystem von Unternehmen.",
+   "headline_en": "Vulnerability reported in Microsoft Azure",
+   "summary_en": "CISA warns of a security flaw in Azure API Management. This issue primarily affects corporate IT infrastructure and permission systems.",
+   "at": "2026-12-07T13:52:51.065Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/lg-energy-cyberattack-factories": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf LG Energy Solution unterbricht Produktion",
+   "summary_de": "Der Batterienhersteller LG Energy Solution setzt die Produktion nach einem weltweiten Cyberangriff schrittweise wieder auf. Es handelt sich um einen Angriff auf die Infrastruktur des Unternehmens.",
+   "headline_en": "Cyberattack on LG Energy Solution Halts Production",
+   "summary_en": "Battery giant LG Energy Solution is gradually resuming production after a cyberattack forced a global manufacturing halt. The incident affected the company's internal infrastructure.",
+   "at": "2026-12-07T13:54:00.620Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/oleksandr-pylypets-foto-ki-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Foto von ukrainischem Soldaten ist echt",
+   "summary_de": "Ein in sozialen Medien geteiltes Foto eines ukrainischen Soldaten wurde als KI-generiert vermutet. Eine Überprüfung bestätigte jedoch, dass es sich um ein echtes Foto handelt.",
+   "headline_en": "Photo of Ukrainian soldier confirmed as authentic",
+   "summary_en": "A photo of a Ukrainian soldier shared on social media was suspected to be AI-generated. A fact check confirmed that it is an authentic photograph.",
+   "at": "2026-12-07T13:55:11.284Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/familienfoto-kinder-mitentscheiden/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Tipps für Familienfotos mit Kindern",
+   "summary_de": "Der Artikel gibt Tipps, wie Kinder bei Familienfotos einbezogen werden können. Es handelt sich nicht um eine Sicherheitswarnung vor Betrug oder Phishing.",
+   "headline_en": "Tips for family photos with children",
+   "summary_en": "The article provides tips on how to involve children in family photos. It is not a security warning regarding scams or phishing.",
+   "at": "2026-12-07T13:56:14.844Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/hackers-claim-they-leaked-liberty-mutual-customers-home-photos": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Liberty Mutual: Kundenfotos sollen gestohlen worden sein",
+   "summary_de": "Die Hackergruppe Redwire behauptet, private Fotos von Liberty Mutual-Kunden gestohlen zu haben. Der Vorfall ereignete sich durch einen Dienstleister, der Fotos für die App verarbeitete.",
+   "headline_en": "Liberty Mutual Data Leak: Customer Photos Allegedly Stolen",
+   "summary_en": "The Redwire hacking group claims to have leaked private photos of Liberty Mutual customers. The breach reportedly occurred through a vendor that handled photos for the company's app.",
+   "at": "2026-12-07T13:57:27.170Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/corona-variante-pj-2-1-usa-winterwelle/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anstieg der Corona-Variante PJ.2.1 in der DACH-Region",
+   "summary_de": "Die Corona-Variante PJ.2.1 wurde in Deutschland, Österreich und der Schweiz nachgewiesen. Der Anteil dieser Variante stieg im Oktober auf etwa 20 Prozent.",
+   "headline_en": "Rise of Corona Variant PJ.2.1 in DACH Region",
+   "summary_en": "The Corona variant PJ.2.1 has been detected in Germany, Austria, and Switzerland. Its share rose to approximately 20 percent in October.",
+   "at": "2026-12-07T13:58:37.992Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/teamviewer-schliesst-kritische-schwachstellenkette-cve-2026-125690/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "TeamViewer schließt kritische Sicherheitslücke",
+   "summary_de": "Die Entwickler von TeamViewer haben eine kritische Schwachstelle in ihrer Fernwartungssoftware behoben. Nutzer sollten sicherheitshalber die aktuellste Version der Software installieren.",
+   "headline_en": "TeamViewer patches critical security vulnerability",
+   "summary_en": "TeamViewer developers have patched a critical vulnerability in their remote access software. Users should install the latest update to ensure their systems remain secure.",
+   "at": "2026-12-07T13:59:48.010Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Cyberangriff-LG-Batteriesparte-faehrt-Produktion-wieder-hoch-11551415.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "LG-Batteriesparte nimmt Produktion nach Cyberangriff wieder auf",
+   "summary_de": "Der südkoreanische Konzern LG hat die Produktion von Akkus nach einem Cyberangriff wieder hochgefahren. Dieser Vorfall betrifft primär die industrielle Infrastruktur des Unternehmens.",
+   "headline_en": "LG Battery Division Resumes Production After Cyberattack",
+   "summary_en": "The South Korean company LG has restarted its battery production following a cyberattack. This incident primarily affects the company's industrial infrastructure.",
+   "at": "2026-12-07T14:00:59.445Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "TeamViewer warnt vor kritischen Sicherheitslücken",
+   "summary_de": "TeamViewer hat Nutzer über Sicherheitslücken informiert, die es Angreifern ermöglichen, Schadcode auszuführen. Sie sollten die Software umgehend auf die neueste Version aktualisieren.",
+   "headline_en": "TeamViewer warns of critical remote code execution vulnerabilities",
+   "summary_en": "TeamViewer has warned users about security flaws that could allow attackers to execute remote code. You should update your software to the latest version immediately.",
+   "at": "2026-12-07T14:02:09.388Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/datenschutz-hisense-fernseher-senden-alle-2-7-sekunden-daten-an-werbepartner-in-israel-2612-216079.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Hisense-Fernseher senden ständig Daten an Werbepartner",
+   "summary_de": "Hisense-Fernseher senden alle 2,7 Sekunden Daten an Werbepartner in Israel. Dabei werden auch Audiodaten verarbeitet, um Inhalte auf dem Bildschirm zu analysieren.",
+   "headline_en": "Hisense TVs constantly send data to advertising partners",
+   "summary_en": "Hisense televisions send data to advertising partners in Israel every 2.7 seconds. The devices process audio data to identify what is currently being displayed on the screen.",
+   "at": "2026-12-07T14:03:22.524Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/TeamViewer-Kritische-Schwachstellenkette-erlaubt-Codeausfuehrung-ohne-Anmeldung-11551723.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Kritische Sicherheitslücke bei TeamViewer gefährdet Nutzer",
+   "summary_de": "Eine Schwachstellenkette in TeamViewer ermöglicht die Ausführung von Schadcode ohne Anmeldung. Sie sollten die Software umgehend auf die neueste Version aktualisieren.",
+   "headline_en": "Critical Security Flaw in TeamViewer Risks Users",
+   "summary_en": "A chain of vulnerabilities in TeamViewer allows remote code execution without authentication. You should update the software to the latest version immediately.",
+   "at": "2026-12-07T14:04:33.696Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/erfahrungenapp-erfundene-rezensionen-kontenerstellung/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Dubiose Plattform erfahrungen.app nutzt Fake-Rezensionen",
+   "summary_de": "Die Webseite erfahrungen.app erstellt ohne Erlaubnis Profile von Firmen und veröffentlicht gefälschte negative Bewertungen. Betroffene Unternehmen werden dazu genötigt, Geld für die Löschung der Rezensionen zu zahlen.",
+   "headline_en": "Dubious platform erfahrungen.app uses fake reviews",
+   "summary_en": "The website erfahrungen.app creates unauthorized company profiles and publishes fake negative reviews. It pressures businesses to pay money to have these fraudulent reviews removed.",
+   "at": "2026-12-07T14:05:59.406Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Polnischer Premierminister berichtet über Missbrauch von Pegasus-Spyware",
+   "summary_de": "Der polnische Premierminister erklärte, dass die NSO Group Zugriff auf private Daten hatte, die durch Pegasus-Spyware gesammelt wurden. Der Vorfall betrifft primär politische Akteure und keine privaten Endverbraucher.",
+   "headline_en": "Polish PM reports misuse of Pegasus spyware by NSO Group",
+   "summary_en": "Polish Prime Minister Donald Tusk revealed that the NSO Group had access to private data gathered via Pegasus spyware. This incident primarily affects political figures rather than private citizens.",
+   "at": "2026-12-07T14:07:16.026Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/seit-tagen-vr-regionalbank-gestoert-dez-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Störung bei der VR Regionalbank",
+   "summary_de": "Die VR Regionalbank verzeichnete über mehrere Tage technische Störungen. Es handelt sich um einen IT-Vorfall ohne direkten Bezug zu Phishing oder Betrugsmaschen für Privatpersonen.",
+   "headline_en": "Outage at VR Regionalbank",
+   "summary_en": "The VR Regionalbank experienced technical issues over several days. This is an IT-related incident and does not involve phishing or scams targeting private individuals.",
+   "at": "2026-12-07T14:08:26.272Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei NRG Energy gefährdet Kundendaten",
+   "summary_de": "Bei dem Energieunternehmen NRG Energy wurden Kundendaten gestohlen. Betroffene sollten auf verdächtige Nachrichten achten und ihre Konten sowie Passwörter überprüfen.",
+   "headline_en": "Data breach at NRG Energy exposes customer information",
+   "summary_en": "NRG Energy reported a data breach where attackers stole customer information. Affected users should watch out for suspicious messages and check their account security.",
+   "at": "2026-12-07T14:09:35.216Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/washington-lockdown-hegseth-video/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Fake-News über Lockdown in Washington",
+   "summary_de": "Auf X wurden gefälschte Beiträge verbreitet, die eine Abriegelung der US-Hauptstadt durch die Nationalgarde behaupten. Es handelt sich dabei um manipulierte Inhalte ohne reale Grundlage.",
+   "headline_en": "Fake News about Lockdown in Washington",
+   "summary_en": "Fake posts on X claimed that Washington D.C. was being locked down by the National Guard. These were manipulated reports with no basis in reality.",
+   "at": "2026-12-07T14:10:47.633Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/tradingkurs-falsche-goldanlage-wilhelmshaven/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Betrug bei Goldanlage: Frau verliert 5.000 Euro durch gefälschten Broker",
+   "summary_de": "Eine Frau wurde durch einen gefälschten Broker zu einer Investition in eine nicht existierende Goldanlage verleitet. Seien Sie vorsichtig bei Trading-Kursen und prüfen Sie die Seriosität von Brokern.",
+   "headline_en": "Fake Gold Investment: Woman Loses 5,000 Euros via Fraudulent Broker",
+   "summary_en": "A woman was tricked into investing in a non-existent gold asset by a fake broker during a trading course. Be cautious with trading courses and always verify the legitimacy of brokers.",
+   "at": "2026-12-07T14:12:06.446Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falscher-hollywood-star-tiktok-gutscheincodes-muehlhausen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche auf TikTok: Fake-Promi verspricht Bargeld gegen Gutscheine",
+   "summary_de": "Ein Mann verlor über 1.000 Euro, nachdem ein gefälschter Hollywood-Star auf TikTok die Zustellung von Bargeld gegen Gutscheincodes versprach. Seien Sie vorsichtig bei Angeboten, die Zahlungen über Gutscheine fordern.",
+   "headline_en": "TikTok Scam: Fake Hollywood Star Demands Gift Cards for Cash Delivery",
+   "summary_en": "A man lost over 1,000 euros after a fake Hollywood star on TikTok promised a cash delivery in exchange for gift card codes. Be wary of offers requiring payment via gift cards.",
+   "at": "2026-12-07T14:13:36.691Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Microsoft-Exchange-Jetzt-handeln-Angreifer-nutzen-Zero-Day-Luecke-11551449.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Kritische Sicherheitslücke in Microsoft Exchange bekannt",
+   "summary_de": "Angreifer nutzen eine bisher unbekannte Sicherheitslücke in Microsoft Exchange aus. Da noch kein Update verfügbar ist, sollten Nutzer besonders auf verdächtige Aktivitäten achten.",
+   "headline_en": "Critical Security Flaw in Microsoft Exchange Identified",
+   "summary_en": "Attackers are exploiting a zero-day vulnerability in Microsoft Exchange. Since no update is available yet, users should remain vigilant against suspicious activity.",
+   "at": "2026-12-07T14:14:43.423Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/us-geheimdienst-nsa-will-ki-gestuetzte-kryptografieforschung-einschraenken-2612-216077.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "NSA plant Einschränkungen bei KI-gestützter Kryptografie",
+   "summary_de": "Der US-Geheimdienst NSA möchte die Forschung an KI-gestützter Kryptografie einschränken, da KI-Modelle Verschlüsselungsverfahren schneller knacken könnten als bisher angenommen.",
+   "headline_en": "NSA plans to restrict AI-powered cryptography research",
+   "summary_en": "The NSA intends to limit research on AI-powered cryptography because AI models could potentially crack encryption methods faster than previously expected.",
+   "at": "2026-12-07T14:15:52.090Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/microsoft-warnt-kritische-exchange-luecke-wird-aktiv-ausgenutzt-2612-216076.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Microsoft warnt vor kritischer Exchange-Sicherheitslücke",
+   "summary_de": "Angreifer können über eine Sicherheitslücke in Exchange 2016 und 2019 E-Mails aus fremden Postfächern abgreifen. Nutzer sollten sicherstellen, dass ihre Systeme auf dem neuesten Stand sind.",
+   "headline_en": "Microsoft warns of critical Exchange security vulnerability",
+   "summary_en": "Attackers can intercept or send emails from other mailboxes using a vulnerability in Exchange 2016 and 2019. Users should ensure their systems are fully updated.",
+   "at": "2026-12-07T14:17:07.035Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/kontext-ist-king-wie-eine-coo-mit-claude-ihren-arbeitsalltag-automatisiert-1776953": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "COO nutzt KI-Systeme zur Arbeitsautomatisierung",
+   "summary_de": "Eine Geschäftsführerin berichtet über die Automatisierung von Wettbewerbsanalysen mithilfe der KI Claude. Der Bericht konzentriert sich auf geschäftliche Anwendungen und IT-Strategien.",
+   "headline_en": "COO uses AI systems to automate work tasks",
+   "summary_en": "A COO discusses automating competitive analysis using the AI Claude. The article focuses on business applications and technological trends for companies.",
+   "at": "2026-12-07T14:18:20.687Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261207_republica-2027_cybernation.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "BSI und re:publica kooperieren für Cybersicherheit",
+   "summary_de": "Das BSI und re:publica planen eine gemeinsame Initiative zur Cybersicherheit. Das Projekt wird 2027 auf einer großen Digitalkonferenz in Europa präsentiert.",
+   "headline_en": "BSI and re:publica collaborate on cybersecurity",
+   "summary_en": "The BSI and re:publica are joining forces to improve cybersecurity. The initiative will be presented at a major European digital conference in 2027.",
+   "at": "2026-12-07T14:19:29.847Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-eufy-solocam-s340-solar-aussenkamera-ohne-abo-fuer-unter-110-euro-bei-amazon-2612-216071.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Angebot für eufy Solar-Außenkamera bei Amazon",
+   "summary_de": "Die eufy SoloCam S340 Solar-Außenkamera wird aktuell bei Amazon zu einem reduzierten Preis angeboten. Es handelt sich hierbei um eine normale Produktankündigung ohne Betrugsverdacht.",
+   "headline_en": "Offer for eufy Solar Outdoor Camera on Amazon",
+   "summary_en": "The eufy SoloCam S340 solar outdoor camera is currently available at a discounted price on Amazon. This is a standard product advertisement with no indication of a scam.",
+   "at": "2026-12-07T14:20:42.118Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Microsoft Azure API Management gemeldet",
+   "summary_de": "Die US-Behörde CISA warnt vor einer Schwachstelle in Microsoft Azure, die zum Diebstahl von API-Zugangsdaten genutzt wurde. Diese Meldung betrifft primär IT-Infrastrukturen und Unternehmen.",
+   "headline_en": "Security Flaw in Microsoft Azure API Management Reported",
+   "summary_en": "The US agency CISA warned of a Microsoft Azure vulnerability used to steal API credentials. This issue primarily affects enterprise IT infrastructure and cloud services.",
+   "at": "2026-12-07T14:21:57.502Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/cyberangriffe-auf-us-behoerden-verwendetes-ki-tool-fuehrt-nach-china-2612-216070.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriffe auf US-Behörden durch KI-Tools",
+   "summary_de": "Hacker nutzten ein KI-basiiertes Pentesting-Werkzeug für Angriffe auf US-Behörden. Die Analyse deutet auf eine Verbindung zu Akteuren in China hin.",
+   "headline_en": "Cyberattacks on US Authorities via AI Tools",
+   "summary_en": "Hackers used an AI-based pentesting tool to attack US government agencies. Analysis suggests a connection to actors based in China.",
+   "at": "2026-12-07T14:23:06.440Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Luecken-in-Azure-OpenEMR-PingIDM-TeamCity-und-Veeam-attackiert-11551162.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Azure, OpenEMR, PingIDM, TeamCity und Veeam",
+   "summary_de": "Mehrere Softwareprodukte weisen Sicherheitslücken auf, die von Cyberangriffen ausgenutzt werden können. Betroffene Administratoren sollten die entsprechenden Sicherheitsupdates zeitnah installieren.",
+   "headline_en": "Security vulnerabilities in Azure, OpenEMR, PingIDM, TeamCity and Veeam",
+   "summary_en": "Several software products have security flaws that can be exploited in cyberattacks. Administrators should install the relevant security updates as soon as possible.",
+   "at": "2026-12-07T14:24:22.629Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Microsoft Exchange Server gemeldet",
+   "summary_de": "Microsoft warnt vor einer Schwachstelle im Exchange Server, die von Angreifern für Cross-Site-Scripting-Attacken ausgenutzt wird. Die Sicherheitsmaßnahme richtet sich primär an Unternehmen und IT-Administratoren.",
+   "headline_en": "Security Flaw in Microsoft Exchange Server Reported",
+   "summary_en": "Microsoft warned of a zero-day vulnerability in Exchange Server used for cross-site scripting attacks. The issue primarily affects enterprise environments and IT infrastructure.",
+   "at": "2026-12-07T14:25:36.783Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spionagekampagne gegen Regierungsbehörden und Telekommunikationsunternehmen",
+   "summary_de": "Die Hackergruppe Patchwork nutzt Spear-Phishing-Angriffe, um Regierungsstellen und Telekommunikationsunternehmen in verschiedenen Ländern zu infiltrieren. Da die Ziele primär staatliche Organisationen sind, betrifft dies keine Privatpersonen.",
+   "headline_en": "Espionage Campaign Targets Government Entities and Telecoms",
+   "summary_en": "The threat actor Patchwork is using spear-phishing attacks to target government and telecommunications organizations. This campaign primarily affects state entities rather than private individuals.",
+   "at": "2026-12-07T14:27:00.211Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/cyberangriff-lg-batterieproduktion-heruntergefahren-1777211": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf LG führt zu Produktionsstopp bei Batterien",
+   "summary_de": "Ein Cyberangriff auf die LG Group hat dazu geführt, dass die Produktion von Batterien vorsorglich gestoppt wurde. Auch andere Bereiche des Konzerns sind von den Störungen betroffen.",
+   "headline_en": "Cyberattack on LG leads to production halt of batteries",
+   "summary_en": "A cyberattack on the LG Group has caused a precautionary shutdown of battery production. Other areas of the company are also currently affected by the disruptions.",
+   "at": "2026-12-07T14:28:08.972Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/warnung-vor-angriffen-auf-exchange-server-0-day-schwachstelle-cve-2026-145693/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Sicherheitslücke in Exchange Server gefährdet E-Mail-Konten",
+   "summary_de": "Eine bisher ungepatchte Schwachstelle in Exchange Server ermöglicht es Angreifern, Informationen aus E-Mail-Konten abzugreifen. Nutzer sollten auf aktuelle Sicherheitsupdates ihrer Mail-Server achten.",
+   "headline_en": "Security Flaw in Exchange Server Endangers Email Accounts",
+   "summary_en": "An unpatched vulnerability in Exchange Server allows attackers to retrieve information from email accounts. Users should ensure their mail servers are updated with the latest security patches.",
+   "at": "2026-12-07T14:29:25.461Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-november-30-december-6": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wöchlicher Sicherheitsbericht von Malwarebytes",
+   "summary_de": "Der Bericht fasst verschiedene Sicherheitsthemen der Woche zusammen. Da es sich um allgemeine IT-Sicherheitsthemen handelt, ist er für Privatpersonen nicht direkt relevant.",
+   "headline_en": "Weekly Security Report by Malwarebytes",
+   "summary_en": "The report summarizes various security topics covered during the week. It is not directly relevant for private individuals as it focuses on general IT security.",
+   "at": "2026-12-07T14:30:31.467Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/DoorDash2026": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei DoorDash betrifft über 270 Millionen Konten",
+   "summary_de": "Ein Cyberangriff auf DoorDash führte zum Diebstahl von Namen, E-Mail-Adressen und Telefonnummern. Betroffene Nutzer sollten auf verdächtige Nachrichten achten und ihre Passwörter ändern.",
+   "headline_en": "DoorDash data breach affects over 270 million accounts",
+   "summary_en": "A cyberattack on DoorDash resulted in the theft of names, email addresses, and phone numbers. Affected users should watch out for suspicious messages and change their passwords.",
+   "at": "2026-12-07T14:31:54.748Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163146.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "IT-Angriff legt weltweite Batterieproduktion von LG vorübergehend lahm",
+   "summary_de": "Ein Cyberangriff auf die IT-Systeme von LG Energy Solution führte zu einem vorüberigen Produktionsstopp an Standorten weltweit. Da es sich um einen Angriff auf ein Unternehmen handelt, sind Privatpersonen nicht direkt betroffen.",
+   "headline_en": "Cyberattack halts LG's global battery production temporarily",
+   "summary_en": "A cyberattack on LG Energy Solution's IT systems caused a temporary production halt at global sites. This incident affects the company's operations and does not directly target private individuals.",
+   "at": "2026-12-07T14:33:13.071Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/cyberwar-warum-hackerangriffe-keine-kriege-ausgeloest-haben-1776961": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Hackerangriffe auf Infrastruktur und Cyberkriegs-Debatte",
+   "summary_de": "Der Bericht analysiert die aktuelle Bedrohungslage durch Hackerangriffe auf kritische Infrastrukturen. Er befasst sich primär mit der geopolitischen Lage und IT-Sicherheit.",
+   "headline_en": "Cyberattacks on Infrastructure and Cyberwar Debate",
+   "summary_en": "The report analyzes the current threat level of hacker attacks on critical infrastructure. It focuses primarily on geopolitical issues and IT security.",
+   "at": "2026-12-07T14:34:25.161Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Microsoft Exchange ermöglicht Angriffe",
+   "summary_de": "Angreifer nutzen eine Schwachstelle in Outlook Web Access aus, um bösartigen JavaScript-Code auszuführen. Da noch kein Patch verfügbar ist, sollten Nutzer vorsichtig bei E-Mails sein.",
+   "headline_en": "Security Flaw in Microsoft Exchange Enables Active Attacks",
+   "summary_en": "Attackers are exploiting a vulnerability in Outlook Web Access to run malicious JavaScript. Since no patch is available yet, users should remain cautious when opening emails.",
+   "at": "2026-12-07T14:35:40.973Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/KI-und-Kryptografie-OpenAI-und-Anthropic-aeussern-sich-nebuloes-11551086.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Unternehmen äußern sich zu Verschlüsselungsschwächen",
+   "summary_de": "OpenAI und Anthropic reagierten auf Spekulationen über KI-gestützte Schwachstellen in der Kryptografie. Die Aussagen der Unternehmen lieferten bisher keine klaren Informationen zur Sicherheit.",
+   "headline_en": "AI companies respond to encryption vulnerability rumors",
+   "summary_en": "OpenAI and Anthropic commented on speculations regarding AI-discovered encryption flaws. The statements provided little clarity on the actual security situation.",
+   "at": "2026-12-07T14:36:53.669Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/lg-energy-solution-stoppt-weltweit-produktion-nach-cyberangriff/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf LG Energy Solution führt zu Produktionsstopp",
+   "summary_de": "Der Batteriehersteller LG Energy Solution stoppte seine weltweite Produktion aufgrund eines Cyberangriffs auf seine Cloud-Systeme. Dieser Vorfall betrifft primär die Unternehmensinfrastruktur.",
+   "headline_en": "Cyberattack on LG Energy Solution leads to production halt",
+   "summary_en": "Battery manufacturer LG Energy Solution halted global production following a cyberattack on its cloud systems. This incident primarily affects corporate infrastructure.",
+   "at": "2026-12-07T14:38:04.354Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwere Sicherheitslücke in Apache Submarine-Plattform gemeldet",
+   "summary_de": "Eine kritische Sicherheitslücke in der Machine-Learning-Plattform Submarine ermöglicht das Umgehen von Zugriffsbeschränkungen. Da kein Patch geplant ist, betrifft dies primär IT-Infrastrukturen.",
+   "headline_en": "Critical Security Flaw Reported in Apache Submarine Platform",
+   "summary_en": "A critical vulnerability in the Submarine machine learning platform allows attackers to bypass API access restrictions. No patch is currently planned for this issue.",
+   "at": "2026-12-07T14:39:17.276Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Bei-wohl-iranischen-Cyberangriffen-auf-US-Gefaengnisse-Gefangenendaten-gestohlen-11551072.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf US-Gefängnisse führen zu Datendiebstahl",
+   "summary_de": "Iranische Hacker haben Zugriff auf Systeme in US-Gefängnissen erlangt und persönliche Daten von Inhaftierten gestohlen. Die Angreifer nutzten Tablets, um auch Bombendrohungen zu verbreiten.",
+   "headline_en": "Cyberattacks on US Prisons Lead to Data Theft",
+   "summary_en": "Iranian hackers gained access to systems in US prisons and stole personal data from inmates. The attackers also used tablets to issue bomb threats.",
+   "at": "2026-12-07T14:40:24.396Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/werbung/hide-me-vpn-xmas-2027-sonderpreis-336659.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "hide.me VPN Weihnachtsangebot wird geprüft",
+   "summary_de": "Der Artikel prüft ein spezielles VPN-Angebot hinsichtlich Preisgarantie und Sicherheitsfunktionen. Da es sich um eine Anzeige handelt, ist der Inhalt nicht als aktuelle Sicherheitswarnung relevant.",
+   "headline_en": "hide.me VPN Christmas offer reviewed",
+   "summary_en": "The article reviews a special VPN offer regarding its price guarantee and security features. As this is an advertisement, it is not relevant as a security warning.",
+   "at": "2026-12-07T14:41:35.560Z",
    "model": "gemma4:12b"
   }
  }
