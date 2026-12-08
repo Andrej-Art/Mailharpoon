@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-07T14:41:35.562Z",
+ "updated": "2026-12-08T05:19:27.209Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -2268,6 +2268,396 @@
    "headline_en": "hide.me VPN Christmas offer reviewed",
    "summary_en": "The article reviews a special VPN offer regarding its price guarantee and security features. As this is an advertisement, it is not relevant as a security warning.",
    "at": "2026-12-07T14:41:35.560Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "AARP schaltet Systeme wegen KI-Sicherheitsbedenken offline",
+   "summary_de": "AARP hat Teile seiner Online-Systeme deaktiviert, um Sicherheitsvorkehrungen im Zusammenhang mit künstlicher Intelligenz zu verstärken. Dies führt dazu, dass Mitglieder derzeit keinen Zugriff auf ihre Konten haben.",
+   "headline_en": "AARP takes systems offline over AI security concerns",
+   "summary_en": "AARP has taken some online systems offline to strengthen security measures regarding artificial intelligence. This has temporarily disrupted member access to their accounts and services.",
+   "at": "2026-12-08T04:33:10.876Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/meta-laesst-ki-assistent-muse-auf-europaeer-los-ich-wuerde-die-finger-von-lassen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Meta führt KI-Assistent Muse in Europa ein",
+   "summary_de": "Meta hat den KI-Assistenten Muse in Europa veröffentlicht. Aus Datenschutz- und Sicherheitsgründen wird jedoch empfohlen, die Nutzung dieses Dienstes zu vermeiden.",
+   "headline_en": "Meta launches AI assistant Muse in Europe",
+   "summary_en": "Meta has released its AI assistant Muse in Europe. Due to data protection and security concerns, it is recommended to avoid using this service.",
+   "at": "2026-12-08T04:34:20.100Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/siewert-kau-nach-insolvenz-auch-noch-cyberangriff-7-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf insolventen IT-Händler Siewert & Kau",
+   "summary_de": "Der IT-Händler Siewert & Kau wurde nach seinem Insolvenzantrag Opfer eines Cyberangriffs. Da dies primär ein geschäftlicher Vorfall ist, sind private Nutzer nicht direkt betroffen.",
+   "headline_en": "Cyberattack on insolvent IT dealer Siewert & Kau",
+   "summary_en": "The IT dealer Siewert & Kau fell victim to a cyberattack following its insolvency filing. This incident primarily affects the business and does not directly target private individuals.",
+   "at": "2026-12-08T04:35:36.984Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/cyberangriffe-auf-on1/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf Unternehmen wie ON1 und Foxconn gemeldet",
+   "summary_de": "Mehrere Unternehmen wurden Opfer von Cyberangriffen. Nutzer sollten vorsichtig sein, wenn sie Dienste dieser Firmen nutzen, und auf ungewöhnliche Aktivitäten in ihren Konten achten.",
+   "headline_en": "Cyberattacks reported on companies including ON1 and Foxconn",
+   "summary_en": "Several companies have fallen victim to cyberattacks. Users should remain cautious when using these services and watch out for any unusual activity in their accounts.",
+   "at": "2026-12-08T04:36:51.114Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake Windows-Apps auf GitHub verbreiten Schadsoftware",
+   "summary_de": "Cyberkriminelle laden gefälschte Versionen bekannter Windows-Anwendungen auf GitHub hoch. Diese enthalten Schadsoftware, die persönliche Daten stehlen kann.",
+   "headline_en": "Fake Windows Apps on GitHub Spread Infostealer Malware",
+   "summary_en": "Cybercriminals are uploading fake versions of popular Windows applications to GitHub. These repositories contain malware designed to steal personal information from users.",
+   "at": "2026-12-08T04:37:58.626Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in NVIDIA-Treibern bei NHN Cloud ausgenutzt",
+   "summary_de": "Hacker haben Schwachstellen in NVIDIA-GPU-Treibern genutzt, um die Infrastruktur von NHN Cloud zu kompromittieren. Da dies primär Cloud-Infrastrukturen betrifft, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Hackers exploit NVIDIA driver flaws in NHN Cloud breach",
+   "summary_en": "Hackers compromised NHN Cloud infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. This incident primarily affects cloud infrastructure and has little impact on private users.",
+   "at": "2026-12-08T04:39:11.827Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/internetx-meldet-cybervorfall-bei-autodns-7-12-2026/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf DNS-Dienstleister AutoDNS",
+   "summary_de": "Der Domain-Registrar AutoDNS meldete einen Cybervorfall, bei dem DNS-Einträge von Kunden manipuliert wurden. Dies kann dazu führen, dass Nutzer auf gefälschte Webseiten umgeleitet werden.",
+   "headline_en": "Cyberattack on DNS Provider AutoDNS",
+   "summary_en": "The domain registrar AutoDNS confirmed a cyber incident where attackers manipulated DNS entries for various customers. This could redirect users to fraudulent websites.",
+   "at": "2026-12-08T04:40:29.030Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/australia-under-16-social-media-ban-meta": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Meta löscht Millionen von Konten unter 16 Jahren",
+   "summary_de": "Meta hat über 1,5 Millionen Konten von Personen unter 16 Jahren gelöscht. Diese Maßnahme erfolgt aufgrund neuer gesetzlicher Beschränkungen in Australien.",
+   "headline_en": "Meta deletes millions of accounts for users under 16",
+   "summary_en": "Meta has removed over 1.5 million accounts belonging to children under 16. This action follows new social media restrictions implemented in Australia.",
+   "at": "2026-12-08T04:41:37.519Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf LG Energy Solution unterbricht Produktion",
+   "summary_de": "Der Hersteller LG Energy Solution hat die weltweite Produktion aufgrund eines Cyberangriffs vorübergehend eingestellt. Da es sich um einen Angriff auf ein Unternehmen handelt, sind private Nutzer derzeit nicht direkt betroffen.",
+   "headline_en": "Cyberattack on LG Energy Solution disrupts global production",
+   "summary_en": "LG Energy Solution has suspended production at all global facilities following a cyberattack. This incident primarily affects the company's operations and does not directly target private individuals.",
+   "at": "2026-12-08T04:42:43.698Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenleck-bei-DoorDash-274-Millionen-E-Mail-Adressen-betroffen-11552284.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei DoorDash: 274 Millionen E-Mail-Adressen gestohlen",
+   "summary_de": "Bei einem Angriff auf den Lieferdienst DoorDash wurden Millionen E-Mail-Adressen entwendet. Nutzer sollten auf verdächtige Nachrichten achten und ihre Passwörter ändern.",
+   "headline_en": "Data leak at DoorDash: 274 million email addresses stolen",
+   "summary_en": "A cyberattack on the food delivery service DoorDash resulted in the theft of millions of email addresses. Users should be wary of suspicious messages and consider changing passwords.",
+   "at": "2026-12-08T04:43:55.582Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163171.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Kritische Sicherheitslücke in TeamViewer entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke in der Fernwartungssoftware TeamViewer ermöglicht potenziell den Zugriff auf Systeme. Nutzer sollten die Software umgehend auf die neuesten Updates aktualisieren.",
+   "headline_en": "Critical Security Flaw Discovered in TeamViewer",
+   "summary_en": "A critical vulnerability in the TeamViewer remote access software could allow unauthorized access to systems. Users should update their software to the latest version immediately.",
+   "at": "2026-12-08T04:45:09.418Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei HashiCorp gefährdet Software-Schlüssel",
+   "summary_de": "Hackergruppen haben Zugriff auf Repositories von HashiCorp erlangt und dabei möglicherweise Schlüssel zum Signieren von Software gestohlen. Dieser Vorfall betrifft primär Entwickler und IT-Infrastrukturen.",
+   "headline_en": "HashiCorp breach exposes software signing keys",
+   "summary_en": "Hackers compromised HashiCorp bot accounts to access repositories and potentially steal credentials used to sign software. This incident primarily affects developers and IT infrastructure.",
+   "at": "2026-12-08T04:46:24.095Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/cybervorfall-bei-wirtschaftsdatenbank-genios-und-beim-haendlerbund-3-4-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenabfluss bei Händlerbund und Wirtschaftsdatenbank GENIOS",
+   "summary_de": "Bei Cyberangriffen auf den Händlerbund und die Wirtschaftsdatenbank GENIOS wurden persönliche Daten gestohlen. Achten Sie auf verdächtige Nachrichten und schützen Sie Ihre Konten durch starke Passwörter.",
+   "headline_en": "Data Leak at Händlerbund and GENIOS Economic Database",
+   "summary_en": "Cyberattacks on the Händlerbund and the GENIOS economic database resulted in the theft of personal data. Be alert for suspicious messages and protect your accounts with strong passwords.",
+   "at": "2026-12-08T04:47:37.789Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Apereo: 9.000 MFA-Geheimnisse gestohlen",
+   "summary_de": "Hacker haben mithilfe von KI-Modellen Server von Apereo kompromittiert und etwa 9.000 MFA-Geheimnisse gestohlen. Achten Sie auf ungewöhnliche Anmeldeversuche und nutzen Sie starke Passwörter.",
+   "headline_en": "Data Breach at Apereo: 9,000 MFA Secrets Stolen",
+   "summary_en": "Hackers used AI-assisted workflows to breach Apereo servers and steal approximately 9,000 MFA secrets. Be alert for unusual login attempts and ensure your accounts are secure.",
+   "at": "2026-12-08T04:49:01.206Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/hintergrund/KI-Security-Die-Schwachstellen-sind-nicht-neu-neu-ist-die-Geschwindigkeit-11552179.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Cyberangriffe werden schneller",
+   "summary_de": "Der CTO von Sophos warnt davor, dass KI die Geschwindigkeit von Cyberangriffen massiv erhöht. Dies erschwert die schnelle Behebung von Sicherheitslücken im Alltag.",
+   "headline_en": "AI-powered cyberattacks are becoming faster",
+   "summary_en": "Sophos CTO John Peterson warns that AI significantly increases the speed of cyberattacks. This makes it harder to patch security vulnerabilities quickly in everyday use.",
+   "at": "2026-12-08T04:50:11.556Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ukrainische-gefangene-nazi-tattoos-ki-bild/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Bild von angeblichen Gefangenen entlarvt",
+   "summary_de": "Ein Bild von angeblichen ukrainischen Gefangenen mit Nazi-Tattoos wurde mit KI erstellt. Es wird in sozialen Netzwerken verbreitet, um die öffentliche Meinung zu beeinflussen.",
+   "headline_en": "AI-generated image of alleged prisoners debunked",
+   "summary_en": "An image showing alleged Ukrainian prisoners with Nazi tattoos was created using AI. It is being circulated on social media to influence public opinion.",
+   "at": "2026-12-08T04:51:27.020Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ukraine-24965-tote-eu-buerger-statista-bbc/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Faktencheck zu Grafik über Opferzahlen im Ukrainekrieg",
+   "summary_de": "Ein Faktencheck widerlegt eine Grafik, die hohe Opferzahlen im Ukrainekrieg behauptet. Die Zahlen in dem Beitrag entsprechen nicht den offiziellen Daten der genannten Quellen.",
+   "headline_en": "Fact check on graphic regarding casualties in the Ukraine war",
+   "summary_en": "A fact check debunks a graphic claiming high casualty numbers in the Ukraine war. The figures in the post do not match the official data from the cited sources.",
+   "at": "2026-12-08T04:52:41.676Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/klingbeil-epstein-titelseiten-chatgpt/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "KI-generierte Falschmeldungen über Lars Klingbeil",
+   "summary_de": "KI-Tools wurden genutzt, um gefälschte Titelseiten der FAZ und des Wall Street Journal zu erstellen. Diese enthalten unwahre Behauptungen über Lars Klingbeil und Epstein.",
+   "headline_en": "AI-generated fake news about Lars Klingbeil",
+   "summary_en": "AI tools were used to create fake front pages of the FAZ and Wall Street Journal. These images contain false claims linking Lars Klingbeil to the Epstein island.",
+   "at": "2026-12-08T04:53:57.519Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/07/weiss-jemand-was-bei-der-ergo-versicherung-los-ist-7-12-2026/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "IT-Wartungsarbeiten bei ERGO und DKV",
+   "summary_de": "Die Webseiten der Versicherer ERGO und DKV befinden sich aufgrund von Wartungsarbeiten im Wartungsmodus. Dies betrifft primär die technische Erreichbarkeit der Portale.",
+   "headline_en": "IT Maintenance at ERGO and DKV",
+   "summary_en": "The websites of the insurers ERGO and DKV are currently in maintenance mode. This affects the technical accessibility of their online portals.",
+   "at": "2026-12-08T04:55:12.259Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/kinderschutz-vergleich-trump-regierung-will-triumphbogen-mit-tiktok-geld-bezahlen-2612-216099.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "US-Regierung plant Nutzung von TikTok-Vergleichsgeldern",
+   "summary_de": "Die US-Regierung erwägt, Gelder aus einem Vergleich mit TikTok für Bauprojekte in Washington zu verwenden. Dies hat keinen direkten Bezug zu Phishing oder Betrugsmaschen.",
+   "headline_en": "US Government Plans to Use TikTok Settlement Funds",
+   "summary_en": "The US government is considering using funds from a settlement with TikTok for construction projects in Washington. This does not involve phishing or scams targeting private users.",
+   "at": "2026-12-08T04:56:25.321Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/zwei-milliarden-passwoerter-datenbank-eintraege/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck: Passwörter für Amazon und Netflix im Netz gefunden",
+   "summary_de": "Ein Forscher fand über zwei Milliarden ungeschützte Passwörter für Amazon und Netflix im Internet. Nutzer sollten ihre Zugangsdaten umgehend ändern, um einen Missbrauch zu verhindern.",
+   "headline_en": "Data Leak: Amazon and Netflix Passwords Found Online",
+   "summary_en": "A researcher discovered over two billion unprotected passwords for Amazon and Netflix online. Users should change their login credentials immediately to prevent unauthorized access.",
+   "at": "2026-12-08T04:57:33.824Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/G-Skill-Downloads-schleusten-eine-Woche-lang-Backdoor-Trojaner-ein-11552157.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Gefährliche Trojaner über Downloads des Herstellers G.Skill",
+   "summary_de": "Angreifer haben Download-Links auf der Webseite von G.Skill manipuliert, um Trojaner zu verbreiten. Nutzer sollten vorsichtig sein und Software nur über offizielle Kanäle prüfen.",
+   "headline_en": "Dangerous Trojans via G.Skill Downloads",
+   "summary_en": "Attackers replaced download links on the G.Skill website to distribute a backdoor Trojan. Users should be cautious and verify software sources before downloading.",
+   "at": "2026-12-08T04:58:54.480Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim UNHCR: Informationen von 660.000 Personen betroffen",
+   "summary_de": "Ein Datenleck bei der Flüchtlingshilfsorganisation UNHCR hat persönliche Daten von 660.000 Personen offengelegt. Betroffen sind unter anderem Namen, E-Mail-Adressen und Gesundheitsdaten.",
+   "headline_en": "UNHCR Data Breach: Personal Information of 660,000 People Exposed",
+   "summary_en": "A data breach at the UNHCR has exposed the personal details of 660,000 people. The leaked information includes names, email addresses, and in some cases, health records.",
+   "at": "2026-12-08T05:00:10.842Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Neue Bedrohungen durch iPhone-Exploits und KI-gestützte Angriffe",
+   "summary_de": "Aktuelle Sicherheitsmeldungen warnen vor iPhone-Exploits und KI-gestützten Angriffen. Diese Bedrohungen können bereits bei alltäglichen Aktivitäten wie dem Lesen von E-Mails oder dem Besuch bekannter Webseiten ausgelöst werden.",
+   "headline_en": "New threats via iPhone exploits and AI-powered attacks",
+   "summary_en": "Recent security reports warn of iPhone exploits and AI-powered attacks. These threats can be triggered during everyday activities like reading emails or visiting familiar websites.",
+   "at": "2026-12-08T05:01:30.527Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/jailbreaks/ps5-jailbreak-sony-updates-hacker-kontern-336823.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sony schliesst Sicherheitslücken auf der PlayStation 5",
+   "summary_de": "Sony veröffentlicht regelmässig Firmware-Updates, um Jailbreak-Versuche auf der PlayStation 5 zu verhindern. Hacker planen jedoch weiterhin neue Sicherheitslücken für die Konsole.",
+   "headline_en": "Sony patches security vulnerabilities on PlayStation 5",
+   "summary_en": "Sony is releasing regular firmware updates to block jailbreak attempts on the PlayStation 5. Hackers are still planning new exploits to bypass these security measures.",
+   "at": "2026-12-08T05:02:43.253Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117745869142387318": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Targobank warnt vor Kontosperrung",
+   "summary_de": "Betrüger versenden E-Mails, die angeblich von der Targobank stammen und vor ungewöhnlichen Aktivitäten warnen. Sie werden aufgefordert, sich einzuloggen, um die Kontosperrung aufzuheben.",
+   "headline_en": "Phishing email impersonating Targobank warns of account restriction",
+   "summary_en": "Scammers are sending emails pretending to be from Targobank to warn about unusual activity. They urge users to log in to verify their identity and lift account restrictions.",
+   "at": "2026-12-08T05:04:16.335Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/kuenstliche-intelligenz-metas-ki-assistent-muse-in-deutschland-gestartet-2612-216095.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Meta startet KI-Assistent Muse in Deutschland",
+   "summary_de": "Meta hat den KI-Assistenten Muse in Deutschland eingeführt, der Aufgaben wie Reisebuchungen oder Einkäufe übernimmt. Der Dienst ist mit Partnern wie Sixt und Media Markt Saturn verknüpft.",
+   "headline_en": "Meta launches AI assistant Muse in Germany",
+   "summary_en": "Meta has launched its AI assistant Muse in Germany to handle tasks like booking trips or making purchases. The service is integrated with partners such as Sixt and Media Markt Saturn.",
+   "at": "2026-12-08T05:05:20.483Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "GTA VI Hype wird für Malware und Datendiebstahl genutzt",
+   "summary_de": "Cyberkriminelle nutzen das Interesse an GTA VI, um Schadsoftware zu verbreiten und Zahlungsdaten zu stehlen. Achten Sie auf verdächtige Downloads oder Links rund um das Spiel.",
+   "headline_en": "GTA VI Hype used to spread malware and steal data",
+   "summary_en": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers and steal payment information. Be cautious of suspicious downloads or links related to the game.",
+   "at": "2026-12-08T05:06:29.813Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei DoorDash: Millionen von E-Mail-Adressen betroffen",
+   "summary_de": "Ein Hack bei DoorDash soll 274 Millionen E-Mail-Adressen offengelegt haben. Nutzer sollten auf verdächtige Nachrichten achten und ihre Passwörter bei betroffenen Diensten ändern.",
+   "headline_en": "DoorDash Hack: Millions of Email Addresses Allegedly Exposed",
+   "summary_en": "A hack at DoorDash reportedly exposed 274 million email addresses. Users should watch out for suspicious messages and consider changing their passwords for affected services.",
+   "at": "2026-12-08T05:07:33.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/greece-tax-portal-myaade-disruption": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Griechisches Steuerportal wegen Cyberangriff vorübergehend offline",
+   "summary_de": "Das griechische Steuerportal myAADE wurde wegen eines Cyberangriffs kurzzeitig abgeschaltet. Bisher gibt es keine Hinweise darauf, dass persönliche Daten von Bürgern gestohlen wurden.",
+   "headline_en": "Greek tax portal taken offline following cyberattack",
+   "summary_en": "Greece's online tax portal myAADE was temporarily shut down due to a cyberattack. Authorities have found no evidence that any citizens' personal data was leaked.",
+   "at": "2026-12-08T05:08:39.966Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/reddit-online-safety-uk-fine": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Reddit akzeptiert Geldstrafe wegen Jugendschutz-Verstößen",
+   "summary_de": "Reddit hat sich bereit erklärt, eine Geldstrafe in Höhe von fast 19 Millionen US-Dollar zu zahlen. Der Vorwurf betrifft mangelhaften Jugendschutz auf der Plattform im Vereinigten Königreich.",
+   "headline_en": "Reddit accepts fine over online child safety violations",
+   "summary_en": "Reddit agreed to a nearly $19 million fine from UK regulators. The penalty stems from alleged failures to protect children from harm on the social media platform.",
+   "at": "2026-12-08T05:09:52.160Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/your-bank-may-have-sent-your-ssn-to-reddit-and-x": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck: Banken senden Sozialversicherungsnummern an soziale Netzwerke",
+   "summary_de": "Acht Banken haben verschlüsselte Sozialversicherungsnummern fälschlicherweise an Reddit und X übermittelt. Achten Sie auf ungewöhnliche Aktivitäten in Ihren Konten und seien Sie vorsichtig bei verdächtigen Anfragen.",
+   "headline_en": "Data Leak: Banks Send Social Security Numbers to Social Media Platforms",
+   "summary_en": "Eight banks and credit unions accidentally sent hashed Social Security numbers to Reddit and X. Monitor your accounts for suspicious activity and be cautious with unexpected requests.",
+   "at": "2026-12-08T05:10:59.661Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Fahrplan-online-Ueber-200-Vortraege-vom-WLAN-Treiber-bis-zur-Stickerei-11551969.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Fahrplan für die CCC-Konferenz 40C3 veröffentlicht",
+   "summary_de": "Der Fahrplan für die IT-Sicherheitskonferenz 40C3 wurde veröffentlicht. Die Veranstaltung richtet sich primär an Fachleute und bietet Vorträge zu Themen wie Funkhacking und KI-Kritik.",
+   "headline_en": "Schedule for 40C3 Conference Released",
+   "summary_en": "The schedule for the 40C3 IT security conference has been published. The event is aimed at professionals and features lectures on topics such as radio hacking and AI criticism.",
+   "at": "2026-12-08T05:12:10.677Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/anlagebetrug-nrw-3400-moegliche-geschaedigte/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "LKA NRW ermittelt über 3.400 Opfer von Online-Anlagebetrug",
+   "summary_de": "Das LKA Nordrhein-Westfalen untersucht ein Verfahren mit über 3.400 möglichen Geschädigten durch Online-Anlagebetrug. Seien Sie vorsichtig bei unseriösen Angeboten für Finanzanlagen im Internet.",
+   "headline_en": "North Rhine-Westphalia Police Investigate Over 3,400 Online Investment Scam Victims",
+   "summary_en": "The LKA North Rhine-Westphalia is investigating a case involving over 3,400 potential victims of online investment fraud. Be cautious of suspicious financial investment offers online.",
+   "at": "2026-12-08T05:13:25.629Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Angriffe nutzen Lücken in der Bedrohungserkennung aus",
+   "summary_de": "Angreifer nutzen KI, um Sicherheitsmechanismen durch subtile Taktikänderungen zu umgehen. Eine effektive Abwehr erfordert die Analyse zusammenhängender Verhaltensmuster statt isolierter Daten.",
+   "headline_en": "AI-driven attacks exploit gaps in threat detection systems",
+   "summary_en": "Attackers use AI to bypass security measures by subtly changing tactics during an intrusion. Effective defense requires analyzing connected behavioral patterns instead of isolated data.",
+   "at": "2026-12-08T05:14:41.118Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/betrugsanrufe-innsbruck-kaution-behandlungskosten/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche in Innsbruck: Geld für angebliche Klinikbehandlung oder Kaution",
+   "summary_de": "Betrüger geben sich als Klinikpersonal oder Polizisten aus, um Geld für die Behandlung oder Kaution von Angehörigen zu fordern. Die Polizei warnt davor, auf solche Anrufe einzugehen.",
+   "headline_en": "Scam in Innsbruck: Fraudsters demand money for fake medical treatment or bail",
+   "summary_en": "Scammers posing as clinic staff or police are calling to demand money for the treatment or bail of relatives. Authorities warn people not to pay or provide information in these calls.",
+   "at": "2026-12-08T05:15:56.569Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163155.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Zero-Day-Lücke in Microsoft Exchange Server wird aktiv ausgenutzt",
+   "summary_de": "Microsoft warnt vor einer Sicherheitslücke in Exchange Server Installationen. Da noch kein Patch existiert, müssen Administratoren die Aktivierung von Schutzmaßnahmen prüfen.",
+   "headline_en": "Zero-Day Vulnerability in Microsoft Exchange Server Actively Exploited",
+   "summary_en": "Microsoft warns of an active zero-day vulnerability in local Exchange Server installations. Administrators should check if temporary protective measures are active.",
+   "at": "2026-12-08T05:17:01.627Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Kritische Sicherheitslücke in TeamViewer entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke in TeamViewer ermöglicht es Angreifern, Schadcode über das Netzwerk auszuführen. Nutzer sollten die neuesten Sicherheitsupdates für alle unterstützten Plattformen installieren.",
+   "headline_en": "Critical Security Flaw Discovered in TeamViewer",
+   "summary_en": "A critical vulnerability in TeamViewer could allow attackers to execute remote code over a network. Users should install the latest security updates for all supported platforms immediately.",
+   "at": "2026-12-08T05:18:12.713Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in Microsoft Azure API Management gemeldet",
+   "summary_de": "Die US-Behörde CISA warnt vor einer Schwachstelle in Microsoft Azure, die zum Diebstahl von API-Zugangsdaten genutzt wurde. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Security Flaw in Microsoft Azure API Management Reported",
+   "summary_en": "The US agency CISA warned of a vulnerability in Microsoft Azure used to steal API credentials. This primarily affects enterprise infrastructure and has little impact on private individuals.",
+   "at": "2026-12-08T05:19:27.206Z",
    "model": "gemma4:12b"
   }
  }
