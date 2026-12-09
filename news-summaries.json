@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-08T19:53:47.392Z",
+ "updated": "2026-12-09T06:38:58.950Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -3238,6 +3238,226 @@
    "headline_en": "Critical Microsoft Exchange Flaw Risks Email Accounts",
    "summary_en": "CISA warns of a critical vulnerability in Microsoft Exchange that is being actively exploited by hackers. Users should ensure their servers are updated to the latest version to prevent unauthorized access.",
    "at": "2026-12-08T19:53:47.390Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Anthropic-verbietet-Claude-gaengige-Verschluesselung-zu-knacken-11554085.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic schränkt Nutzung von Claude zur Verschlüsselungsforschung ein",
+   "summary_de": "Der KI-Anbieter Anthropic hat die Nutzungsregeln für Claude angepasst, um zu verhindern, dass das Modell zur Knackung gängiger Verschlüsselungen genutzt wird.",
+   "headline_en": "Anthropic restricts Claude's use for cracking common encryption",
+   "summary_en": "AI provider Anthropic has updated its usage rules for Claude to prevent the model from being used to crack common encryption methods.",
+   "at": "2026-12-09T05:59:02.958Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/wordpress-7-2-vince-verfuegbar-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "WordPress-Update 7.2 veröffentlicht",
+   "summary_de": "Die Entwickler haben ein neues Wartungsupdate für die WordPress-Hauptversion veröffentlicht. Diese Information richtet sich primär an Webentwickler und Systemadministratoren.",
+   "headline_en": "WordPress Update 7.2 Released",
+   "summary_en": "Developers have released a new maintenance update for the WordPress main version. This information is primarily relevant for web developers and system administrators.",
+   "at": "2026-12-09T06:00:52.631Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic schränkt Nutzung von Claude für Kryptographie-Angriffe ein",
+   "summary_de": "Der KI-Anbieter Anthropic hat seine Richtlinien aktualisiert, um die Nutzung seiner Modelle zur Entwicklung von Methoden zum Knacken gängiger Verschlüsselungen zu verbieten.",
+   "headline_en": "Anthropic restricts Claude AI use for cryptography attacks",
+   "summary_en": "Anthropic has updated its usage policy to prohibit using its Claude AI models to develop new methods for breaking widely used cryptography or solving related mathematical problems.",
+   "at": "2026-12-09T06:02:56.887Z",
+   "model": "gemma4:12b"
+  },
+  "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdates für über 1.300 Schwachstellen",
+   "summary_de": "Microsoft hat Updates für über 1.300 Sicherheitslücken veröffentlicht. Zudem wird vor einem kritischen Fehler in Outlook Web Access gewarnt, der den Zugriff auf E-Mails ermöglichen kann.",
+   "headline_en": "Microsoft releases security updates for over 1,300 vulnerabilities",
+   "summary_en": "Microsoft has released updates for over 1,300 security flaws. They also warned about a critical bug in Outlook Web Access that could allow attackers to read or send emails.",
+   "at": "2026-12-09T06:04:53.849Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/von-deepfakes-bis-zur-helpdesk-identitaetsfaelschung-warum-staerkere-verifizierung-entscheidend-ist-2/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Identitätsfälschung und Deepfakes gefährden Unternehmen",
+   "summary_de": "Betrüger nutzen Deepfakes und gefälschte Identitäten, um Unternehmen zu täuschen. Der Bericht konzentriert sich auf Sicherheitsmaßnahmen für IT-Teams und Unternehmen.",
+   "headline_en": "Identity Theft and Deepfakes Threaten Businesses",
+   "summary_en": "Fraudsters are using deepfakes and fake identities to deceive companies. The report focuses on security measures for IT teams and corporate environments.",
+   "at": "2026-12-09T06:06:48.758Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/patchday-windows-server-updates-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdates für Windows Server",
+   "summary_de": "Microsoft hat neue kumulative Updates für verschiedene Windows Server Versionen veröffentlicht. Diese Informationen richten sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Microsoft releases security updates for Windows Server",
+   "summary_en": "Microsoft has released new cumulative updates for various Windows Server versions. This information is primarily relevant for IT administrators and corporate environments.",
+   "at": "2026-12-09T06:08:38.640Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/patchday-windows-10-11-updates-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdates für Windows 10 und 11",
+   "summary_de": "Microsoft hat neue kumulative Updates für Windows 10 und 11 veröffentlicht. Diese Updates beheben verschiedene Sicherheitslücken und technische Probleme in den Betriebssystemen.",
+   "headline_en": "Microsoft releases security updates for Windows 10 and 11",
+   "summary_en": "Microsoft has released new cumulative updates for Windows 10 and 11. These updates address various security vulnerabilities and technical issues within the operating systems.",
+   "at": "2026-12-09T06:10:36.267Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/exchange-server-sicherheitsupdates-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für Microsoft Exchange Server SE",
+   "summary_de": "Microsoft hat Sicherheitsupdates für den Exchange Server Subscription Edition veröffentlicht. Diese Information richtet sich primär an Systemadministratoren und betrifft keine Privatpersonen.",
+   "headline_en": "Security Updates for Microsoft Exchange Server SE",
+   "summary_en": "Microsoft has released security updates for the Exchange Server Subscription Edition. This information is intended for system administrators and does not affect private individuals.",
+   "at": "2026-12-09T06:12:23.926Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic schränkt KI-Nutzung für Kryptanalyse ein",
+   "summary_de": "Der Anbieter Anthropic hat Sicherheitsmaßnahmen eingeführt, um zu verhindern, dass seine KI-Modelle zur Entschlüsselung von Verschlüsselungsmethoden genutzt werden.",
+   "headline_en": "Anthropic restricts AI use for cryptanalysis",
+   "summary_en": "Anthropic has introduced safeguards to prevent its AI models from being used to break widely used cryptographic methods.",
+   "at": "2026-12-09T06:14:12.205Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Angreifer nutzen KI zur Kompromittierung von Apereo CAS",
+   "summary_de": "Hacker nutzten ein KI-gestütztes Framework, um Authentifizierungsdaten von Organisationen mit dem Apereo CAS-System zu stehlen. Da dies primär IT-Infrastrukturen betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Hackers use AI to compromise Apereo CAS authentication secrets",
+   "summary_en": "Attackers used an AI-assisted framework to steal authentication secrets from organizations using the Apereo CAS single sign-on solution. This primarily affects enterprise IT systems.",
+   "at": "2026-12-09T06:16:11.117Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf AGCO stört Produktion und Lieferungen",
+   "summary_de": "Ein Cyberangriff auf die AGCO Corporation hat die Fertigung und Kundenbestellungen beeinträchtigt. Der Vorfall betrifft das Geschäft für Präzisionslandwirtschaftstechnologie.",
+   "headline_en": "Cyberattack on AGCO disrupts manufacturing and customer orders",
+   "summary_en": "A cyberattack on AGCO Corporation has disrupted manufacturing operations and delayed customer orders. The incident affected the company's precision agriculture technology business.",
+   "at": "2026-12-09T06:17:55.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/uk-unveils-rules-to-ban-children-under-16-from-social-media": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Großbritannien plant Social-Media-Verbot für Kinder unter 16 Jahren",
+   "summary_de": "Die britische Regierung plant neue Regeln, um Kindern unter 16 Jahren den Zugang zu sozialen Medien zu untersagen. Diese Regelung soll ab Mai in Kraft treten.",
+   "headline_en": "UK plans to ban social media for children under 16",
+   "summary_en": "The UK government is proposing new regulations to ban children under 16 from using social media platforms. The rules are expected to take effect in May.",
+   "at": "2026-12-09T06:19:45.148Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Angriff auf WordPress-Plugins ermöglicht Erstellung von Administrator-Konten",
+   "summary_de": "Ein Angriff auf die Software von ExtendThemes hat bösartigen Code in acht WordPress-Plugins eingeschleust. Angreifer können dadurch unbefugt Administrator-Konten erstellen.",
+   "headline_en": "WordPress Plugin Attack Creates Rogue Administrator Accounts",
+   "summary_en": "A supply chain attack on ExtendThemes poisoned eight WordPress plugins with malicious code. This allows attackers to create unauthorized administrator accounts on affected websites.",
+   "at": "2026-12-09T06:21:36.809Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/microsoft-security-update-summary-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdates für Windows",
+   "summary_de": "Microsoft hat Sicherheitsupdates für Windows-Clients und -Server veröffentlicht, um zahlreiche Schwachstellen zu schließen. Diese Meldung richtet sich primär an IT-Administratoren zur Systempflege.",
+   "headline_en": "Microsoft releases security updates for Windows",
+   "summary_en": "Microsoft has released security updates for Windows clients and servers to patch numerous vulnerabilities. This update is primarily relevant for IT administrators and system maintenance.",
+   "at": "2026-12-09T06:23:34.518Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdate für Windows 10",
+   "summary_de": "Microsoft hat ein Sicherheitsupdate für Windows 10 veröffentlicht, das Fehler behebt und Sicherheitsänderungen enthält. Nutzer sollten ihre Systeme regelmäßig aktualisieren.",
+   "headline_en": "Microsoft releases security update for Windows 10",
+   "summary_en": "Microsoft has released a security update for Windows 10 to fix bugs and implement security changes. Users should keep their systems updated to stay protected.",
+   "at": "2026-12-09T06:25:21.321Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/un-refugee-hackers-release-health-data-140-000-people": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei UN-Flüchtlingsbehörde gefährdet Gesundheitsdaten",
+   "summary_de": "Hacker haben Zugriff auf die Daten von 660.000 Menschen erhalten. Besonders kritisch ist, dass sensible Gesundheitsinformationen von etwa 140.000 Personen betroffen sind.",
+   "headline_en": "UN Refugee Agency Data Breach Exposes Sensitive Health Information",
+   "summary_en": "Hackers breached systems to access the personal data of 660,000 people. The leak includes sensitive health information for approximately 140,000 individuals.",
+   "at": "2026-12-09T06:27:26.616Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Texas Workforce Commission: Konten von Bürgern wurden gehackt",
+   "summary_de": "Die Texas Workforce Commission schaltete ihre Systeme nach Berichten über gehackte Nutzerkonten ab. Angreifer änderten E-Mail-Adressen und Bankdaten, um Leistungen zu stehlen.",
+   "headline_en": "Texas Workforce Commission: Citizens' accounts hijacked",
+   "summary_en": "The Texas Workforce Commission took its systems offline after reports of hijacked user accounts. Attackers changed email addresses and bank details to steal benefits.",
+   "at": "2026-12-09T06:29:20.840Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/vortex-ransomware-gruppe-listet-compugroup-medical-dez-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei CompuGroup Medical durch Ransomware-Angriff",
+   "summary_de": "Die Ransomware-Gruppe Vortex behauptet, Daten des Praxissoftware-Anbieters CompuGroup Medical gestohlen zu haben. Betroffene Nutzer sollten auf unbefugte Zugriffe oder Phishing-Versuche achten.",
+   "headline_en": "Data leak at CompuGroup Medical following ransomware attack",
+   "summary_en": "The Vortex ransomware group claims to have stolen data from the medical software provider CompuGroup Medical. Users should remain vigilant against unauthorized access or phishing attempts.",
+   "at": "2026-12-09T06:31:22.351Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cisa-2015-info-sharing-renewal-house-cr": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "US-Gesetz zum Datenaustausch über Cyberangriffe wird vorübergehend verlängert",
+   "summary_de": "Ein US-Gesetz zum Austausch von Informationen über Cyberangriffe wird kurzzeitig verlängert. Dies betrifft primär die Zusammenarbeit zwischen Unternehmen und der Regierung.",
+   "headline_en": "US cyber threat information-sharing law gets brief reprieve",
+   "summary_en": "A US law providing legal safeguards for sharing cyber threat data between industries and the government will be briefly extended. This primarily affects corporate and government cooperation.",
+   "at": "2026-12-09T06:33:17.510Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Sicherheitsupdates für Dezember 2026",
+   "summary_de": "Microsoft hat Sicherheitsupdates für über 1.500 Schwachstellen veröffentlicht. Diese Updates beheben unter anderem aktiv genutzte Sicherheitslücken in Windows-Systemen.",
+   "headline_en": "Microsoft releases security updates for December 2026",
+   "summary_en": "Microsoft has released security updates for over 1,500 vulnerabilities. These updates address several flaws, including zero-day exploits currently being used in attacks.",
+   "at": "2026-12-09T06:35:08.319Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue macOS-Malware ermöglicht Fernsteuerung und Datendiebstahl",
+   "summary_de": "Die Malware LawfulRAT tarnt sich als Systemkomponente, um Fernzugriff auf Macs zu ermöglichen und Browserdaten zu stehlen. Achten Sie auf ungewöhnliche Systemaktivitäten und nutzen Sie aktuelle Sicherheitsupdates.",
+   "headline_en": "New macOS malware enables remote access and data theft",
+   "summary_en": "The LawfulRAT malware mimics system components to grant remote access to Macs and steal browser data. Stay safe by keeping your system updated and watching for unusual activity.",
+   "at": "2026-12-09T06:37:05.224Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163193.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Kontist-Banking-App nach Sicherheitsvorfall wieder online",
+   "summary_de": "Die Banking-App von Kontist ist nach einem Sicherheitsvorfall wieder erreichbar. Kunden können Kontostände einsehen, aber Überweisungen bleiben vorerst gesperrt und ein neues Passwort ist erforderlich.",
+   "headline_en": "Kontist banking app back online after security incident",
+   "summary_en": "The Kontist banking app is available again following a security incident. Customers can view their balances, but transfers remain blocked and a new password is required for access.",
+   "at": "2026-12-09T06:38:58.949Z",
    "model": "gemma4:12b"
   }
  }
