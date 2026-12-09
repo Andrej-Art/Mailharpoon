@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-09T06:38:58.950Z",
+ "updated": "2026-12-09T22:25:29.570Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -3458,6 +3458,546 @@
    "headline_en": "Kontist banking app back online after security incident",
    "summary_en": "The Kontist banking app is available again following a security incident. Customers can view their balances, but transfers remain blocked and a new password is required for access.",
    "at": "2026-12-09T06:38:58.949Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Cloud-Anbieter Latitude.sh",
+   "summary_de": "Ein Cyberangriff auf den Cloud-Infrastrukturanbieter Latitude.sh führte zu Dienstunterbrechungen und dem Hack von Kunden-Servern. Dieser Vorfall betrifft primär Unternehmen und IT-Infrastrukturen.",
+   "headline_en": "Data breach at cloud provider Latitude.sh",
+   "summary_en": "A cyberattack on cloud infrastructure provider Latitude.sh caused service disruptions and the hacking of customer servers. This incident primarily affects businesses and IT infrastructure.",
+   "at": "2026-12-09T21:22:10.216Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "ClickFix-Angriff nutzt KI-Agenten zum Datendiebstahl",
+   "summary_de": "Ein neuer ClickFix-Angriff nutzt die OpenCode-App aus, um Schadsoftware auf Windows-Systemen zu installieren. Die Angreifer nutzen KI-Agenten, um sensible Daten von Kryptowährungs-Nutzern zu stehlen.",
+   "headline_en": "ClickFix attack uses AI agents to steal user data",
+   "summary_en": "A new ClickFix campaign exploits the OpenCode app to install malicious scripts on Windows systems. The attackers use AI agents to steal sensitive data from cryptocurrency users.",
+   "at": "2026-12-09T21:23:23.438Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/microsoft-nemesiis-bug-another-patch-tuesday-record": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Schwere Sicherheitslücke in Microsoft IIS-Webserver entdeckt",
+   "summary_de": "Eine Sicherheitslücke in der Windows-Webserver-Software IIS wurde entdeckt. Da dies primär IT-Infrastrukturen betrifft, ist die Relevanz für Privatpersonen gering.",
+   "headline_en": "Severe Security Flaw Discovered in Microsoft IIS Web Server",
+   "summary_en": "A severe vulnerability in the Windows IIS web server software has been identified. This primarily affects IT infrastructure and has low relevance for private individuals.",
+   "at": "2026-12-09T21:24:36.868Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/texas-bank-cyberattack-ransomware": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei International Bank of Commerce gefährdet Kundendaten",
+   "summary_de": "Hacker haben Sozialversicherungsnummern und Kontodaten von Kunden der International Bank of Commerce gestohlen. Achten Sie auf verdächtige Anfragen und schützen Sie Ihre persönlichen Daten.",
+   "headline_en": "Data Leak at International Bank of Commerce Compromises Customer Info",
+   "summary_en": "Hackers stole Social Security numbers and account details from International Bank of Commerce customers. Be alert for suspicious inquiries and protect your personal information.",
+   "at": "2026-12-09T21:25:42.867Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Russland-nahe Hackergruppe Caspian Raven greift staatliche Organisationen an",
+   "summary_de": "Die Hackergruppe Caspian Raven führt eine Spionagekampagne gegen Organisationen in den Bereichen Energie, Verteidigung und Luftfahrt in Zentralasien und dem Kaukasus durch.",
+   "headline_en": "Russia-linked Caspian Raven hackers target state entities in espionage campaign",
+   "summary_en": "The Caspian Raven hacking group is conducting a cyber espionage campaign targeting energy, defense, and aviation organizations across Central Asia and the Caucasus.",
+   "at": "2026-12-09T21:26:57.826Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163221.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Fake-CAPTCHAs stehlen Daten und infizieren Windows-PCs",
+   "summary_de": "Angreifer nutzen gefälschte CAPTCHA-Abfragen bei der Suche nach Kryptowährungen, um Schadcode auf Windows-PCs zu schleusen. Dabei werden Daten gestohlen und KI-Tools missbraucht.",
+   "headline_en": "Fake CAPTCHAs steal data and infect Windows PCs",
+   "summary_en": "Attackers use fake CAPTCHA prompts during cryptocurrency searches to install malware on Windows PCs. This method steals user data and hijacks legitimate AI tools.",
+   "at": "2026-12-09T21:28:13.899Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenschutzvorfall-bei-Parteitag-der-Gruenen-11555297.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Datenschutzvorfall bei Parteitag der Grünen",
+   "summary_de": "Ein Delegierter hat bei einem Parteitag der Grünen unbefugten Zugriff auf persönliche Daten Dritter erlangt. Der Vorfall betrifft interne Daten und keine privaten Kunden.",
+   "headline_en": "Data privacy incident at the Green Party convention",
+   "summary_en": "A delegate gained unauthorized access to third-party personal data during a Green Party convention. The incident involves internal data rather than private customers.",
+   "at": "2026-12-09T21:29:22.890Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Google Chrome Update behebt kritische Sicherheitslücken",
+   "summary_de": "Das neueste Update für Google Chrome schließt 273 Sicherheitslücken, darunter sechs kritische Schwachstellen. Nutzer sollten den Browser regelmäßig aktualisieren, um Angriffe zu verhindern.",
+   "headline_en": "Google Chrome Update Fixes Critical Security Vulnerabilities",
+   "summary_en": "The latest Google Chrome update addresses 273 security flaws, including six critical vulnerabilities. Users should keep their browser updated to stay protected against potential attacks.",
+   "at": "2026-12-09T21:30:33.551Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Microsoft IIS ermöglicht Zugriff auf Serverdaten",
+   "summary_de": "Eine Schwachstelle namens IIS2Bleed erlaubt es Angreifern, Speicherdaten von Windows-Servern auszulesen. Dies kann zum Diebstahl von Schlüsseln und zur Ausführung von Schadcode führen.",
+   "headline_en": "Security Flaw in Microsoft IIS Allows Access to Server Data",
+   "summary_en": "A vulnerability called IIS2Bleed allows attackers to read memory from Windows servers. This could lead to the theft of sensitive keys and the execution of remote code.",
+   "at": "2026-12-09T21:31:50.658Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Lektionen aus Social-Engineering-Angriffen im Jahr 2026",
+   "summary_de": "Der Bericht analysiert Schwachstellen bei der Identitätsprüfung durch Betrüger. Er konzentriert sich auf Angriffe auf Unternehmen und IT-Support, was primär IT-Fachkräfte betrifft.",
+   "headline_en": "Lessons from Social Engineering Attacks in 2026",
+   "summary_en": "The report analyzes weaknesses in identity verification exposed by fraudulent actors. It focuses on corporate and IT support attacks, which primarily affect IT professionals.",
+   "at": "2026-12-09T21:33:10.056Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in glibc könnte Privilegieneskalation ermöglichen",
+   "summary_de": "Eine alte Schwachstelle in der GNU C Library könnte es lokalen Angreifern ermöglichen, erhöhte Rechte auf Ubuntu und Debian zu erlangen. Betroffene Systeme sollten die bereits veröffentlichten Sicherheitsupdates installieren.",
+   "headline_en": "glibc flaw could allow local privilege escalation on Ubuntu and Debian",
+   "summary_en": "A long-standing flaw in the GNU C Library could allow local attackers to gain elevated privileges on Ubuntu and Debian systems. Users should install the available security updates.",
+   "at": "2026-12-09T21:34:33.060Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-4k-mini-ueberwachungskamera-mit-akku-zum-tiefstpreis-bei-amazon-2612-216188.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anzeige für Mini-Überwachungskamera auf Amazon",
+   "summary_de": "Bei Amazon wird eine Mini-Überwachungskamera von Javiscam zum Tiefstpreis angeboten. Da es sich um eine Anzeige handelt, ist dies keine aktuelle Warnung vor Betrug.",
+   "headline_en": "Advertisement for Mini Surveillance Camera on Amazon",
+   "summary_en": "A Javiscam mini surveillance camera is being offered at a low price on Amazon. This is an advertisement and does not represent a scam warning.",
+   "at": "2026-12-09T21:35:39.791Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Malware TURNTAG greift industrielle Steuerungssysteme an",
+   "summary_de": "Die Malware TURNTAG wurde entdeckt, die industrielle Steuerungssysteme von Rockwell Automation manipuliert. Dies betrifft vor allem Anlagen in der Wasser- und Ölindustrie.",
+   "headline_en": "TURNTAG malware targets industrial control systems",
+   "summary_en": "The TURNTAG malware has been identified targeting Rockwell Automation controllers in sectors like water and oil. It alters alarm and safety settings on internet-exposed systems.",
+   "at": "2026-12-09T21:36:55.350Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/japan-cyberattack-political-party": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei japanischer Oppositionspartei",
+   "summary_de": "Hacker haben die persönlichen Daten von fast 900 Mitgliedern der japanischen Demokratischen Partei für das Volk gestohlen. Der Vorfall geschah durch eine Sicherheitslücke im neuen Mitgliedersystem.",
+   "headline_en": "Data breach at Japanese opposition party",
+   "summary_en": "Hackers stole the personal information of nearly 900 members of Japan's Democratic Party for the People. The breach occurred due to a flaw in a newly introduced membership management system.",
+   "at": "2026-12-09T21:38:03.613Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/net-framework-schwachstelle-cve-2026-142748-gefaehrdet-iis/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstelle im .NET Framework gefährdet Windows IIS",
+   "summary_de": "Eine kritische Sicherheitslücke im .NET Framework ermöglicht den Fernzugriff auf Windows Internet Information Server. Diese Information richtet sich primär an Systemadministratoren.",
+   "headline_en": "Vulnerability in .NET Framework affects Windows IIS",
+   "summary_en": "A critical vulnerability in the .NET Framework allows remote code execution on Windows Internet Information Servers. This news is primarily relevant for system administrators.",
+   "at": "2026-12-09T21:39:16.782Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/fake-expertin-fantasiedokumente/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Vorsicht vor Job-Betrug mit gefälschten Dokumenten",
+   "summary_de": "Betrüger locken Opfer mit gefälschten Jobangeboten und Dokumenten an. Achten Sie auf verdächtige Webseiten ohne eigene Domain und zahlen Sie niemals Vorauszahlungen für Arbeitsplätze.",
+   "headline_en": "Beware of job scams using fake documents",
+   "summary_en": "Scammers lure victims with fake job offers and documents. Be cautious of suspicious websites without their own domains and never pay upfront fees for employment.",
+   "at": "2026-12-09T21:40:32.668Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/china-anthropic-mythos-kimi": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Chinesisches KI-Modell zeigt hohe Fähigkeiten bei Hackerangriffen",
+   "summary_de": "Ein chinesisches Open-Weight-KI-Modell erreichte in Tests des britischen Sicherheitsinstituts ähnliche Ergebnisse wie ein US-System bei simulierten Hackerangriffen auf Firmennetzwerke.",
+   "headline_en": "Chinese Open-Weight AI Model Matches US System in Hacking Tests",
+   "summary_en": "A Chinese open-weight AI model performed as well as a restricted US system in tests by the UK's AI Security Institute regarding its ability to hack simulated corporate networks.",
+   "at": "2026-12-09T21:41:50.036Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Linux-Luecke-laesst-lokale-Apps-fremde-TCP-Ports-kapern-11554777.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Übernahme von Netzwerkverbindungen",
+   "summary_de": "Eine seit 2017 bekannte Schwachstelle im Linux-Kernel erlaubt lokalen Anwendungen den Zugriff auf den Datenverkehr anderer Prozesse. Ein Patch zur Behebung der Lücke ist bereits verfügbar.",
+   "headline_en": "Linux Kernel Vulnerability Allows Apps to Hijack Network Traffic",
+   "summary_en": "A long-standing Linux kernel vulnerability allows local applications to intercept traffic from other processes. A patch is available to fix this security flaw.",
+   "at": "2026-12-09T21:43:00.478Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/check-this-setting-to-stop-your-hisense-tv-from-sharing-viewing-data": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Hisense-Fernseher senden trotzdem Werbedaten",
+   "summary_de": "Hisense-Fernseher senden weiterhin Daten über das aktuelle Programm an Werbefirmen, selbst wenn die personalisierte Werbung deaktiviert ist. Sie sollten die entsprechenden Einstellungen prüfen.",
+   "headline_en": "Hisense TVs continue to share viewing data",
+   "summary_en": "Hisense TVs continue to send data about what is being watched to advertising companies even when personalized ads are turned off. You should check your device settings.",
+   "at": "2026-12-09T21:44:09.601Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/siegmund-sachsen-anhalt-44-stimmen-afd-wahl/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Politische Wahl in Sachsen-Anhalt",
+   "summary_de": "Der Artikel befasst sich mit der Wahl von Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt. Da es sich um eine rein politische Nachricht handelt, ist sie für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Political Election in Saxony-Anhalt",
+   "summary_en": "The article discusses the election of Ulrich Siegmund as Minister President of Saxony-Anhalt. This is a political news item and is not relevant for identifying phishing or scams.",
+   "at": "2026-12-09T21:45:23.148Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Google gVisor ermöglicht Ausbruch aus Sandbox",
+   "summary_de": "Forscher entdeckten vier Schwachstellen in der gVisor-Sandbox von Google. Angreifer könnten dadurch aus Containern ausbrechen und Root-Rechte auf dem Host-System erlangen.",
+   "headline_en": "Security flaws in Google gVisor allow sandbox escape",
+   "summary_en": "Researchers discovered four vulnerabilities in Google's gVisor sandbox. These flaws could allow attackers to break out of containers and gain root access on the host machine.",
+   "at": "2026-12-09T21:46:47.204Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sicherheitsupdates-fuer-router-openwrt-schraenkt-security-support-ein-2612-216182.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Support für ältere OpenWRT-Versionen wird eingestellt",
+   "summary_de": "Der Support für ältere Versionen der OpenWRT-Firmware wird in Zukunft sofort beendet. Nutzer sollten daher zeitnah auf aktuelle Versionen wechseln, um weiterhin Updates zu erhalten.",
+   "headline_en": "Support for older OpenWRT versions to be discontinued",
+   "summary_en": "Support for older versions of the OpenWRT firmware will end immediately in the future. Users should switch to current releases promptly to ensure continued updates.",
+   "at": "2026-12-09T21:47:59.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft behebt SQL Server-Probleme nach Windows-Updates",
+   "summary_de": "Microsoft hat einen Fehler behoben, der zu Leistungsproblemen bei SQL Server nach bestimmten Windows-Updates führte. Die Korrektur betrifft primär die Stabilität von Datenbankservern.",
+   "headline_en": "Microsoft Fixes SQL Server Issues Caused by Windows Updates",
+   "summary_en": "Microsoft has resolved a bug that caused performance and stability issues for SQL Server after installing certain Windows updates. The fix addresses server-side stability problems.",
+   "at": "2026-12-09T21:49:09.273Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/webbrowser-273-sicherheitsluecken-in-google-chrome-entdeckt-2612-216177.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Wichtige Sicherheitslücken in Google Chrome behoben",
+   "summary_de": "Google hat ein Update veröffentlicht, das 273 Sicherheitslücken im Browser schließt. Sie sollten den Browser umgehend auf die neueste Version aktualisieren, um sich zu schützen.",
+   "headline_en": "Important security vulnerabilities in Google Chrome patched",
+   "summary_en": "Google has released an update to fix 273 security vulnerabilities in the browser. You should update your browser to the latest version immediately to stay protected.",
+   "at": "2026-12-09T21:50:16.257Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Zukunft von KI-gestützten Penetrationstests",
+   "summary_de": "Der Artikel analysiert die Entwicklung von KI-gestützten Sicherheitsprüfungen für Unternehmen. Diese Informationen sind primär für IT-Sicherheitsexperten und keine direkte Bedrohung für Privatpersonen.",
+   "headline_en": "Future of AI-Powered Penetration Testing",
+   "summary_en": "The article analyzes the evolution of AI-driven security testing for enterprises. This information is primarily for IT security professionals and does not directly affect private users.",
+   "at": "2026-12-09T21:51:29.354Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in ASP.NET führt zu Angriffen",
+   "summary_de": "Eine kritische Sicherheitslücke in ASP.NET ermöglicht die Ausführung von Code durch Angreifer. Da dies primär Server-Infrastrukturen betrifft, ist es für Privatpersonen kaum relevant.",
+   "headline_en": "Critical ASP.NET Security Flaw Leads to Active Exploitation",
+   "summary_en": "A critical vulnerability in ASP.NET allows remote code execution on IIS servers. This issue primarily affects enterprise infrastructure and is not relevant for private users.",
+   "at": "2026-12-09T21:52:40.424Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/putin-wir-bedrohen-keine-europaeischen-laender-video/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Faktencheck zu Aussagen von Wladimir Putin",
+   "summary_de": "Ein Video zeigt Wladimir Putin, der eine Bedrohung Europas bestreitet. Es wird geprüft, ob die deutschen Untertitel die Aussage korrekt wiedergeben.",
+   "headline_en": "Fact check on Vladimir Putin's statements",
+   "summary_en": "A video shows Vladimir Putin denying a threat to Europe. The authenticity of the German subtitles is being verified to ensure the statement is accurate.",
+   "at": "2026-12-09T21:53:50.340Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/update-windows-now-to-fix-a-flaw-that-lets-attackers-bypass-sign-in": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Windows ermöglicht Umgehung der Anmeldung",
+   "summary_de": "Ein Fehler im Windows-Sperrbildschirm erlaubt es Angreifern, die Anmeldung zu umgehen. Sie sollten Ihr System umgehend aktualisieren, um diese Sicherheitslücke zu schließen.",
+   "headline_en": "Windows flaw allows attackers to bypass sign-in screen",
+   "summary_en": "A vulnerability in the Windows lock screen allows attackers to bypass the login process. You should update your system immediately to fix this security flaw.",
+   "at": "2026-12-09T21:54:59.917Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "WordPress-Plugins werden manipuliert, um versteckte Admin-Konten zu erstellen",
+   "summary_de": "Angreifer nutzen manipulierte Benachrichtigungs-Feeds von acht WordPress-Plugins, um bösartigen Code auszuführen. Dadurch werden heimlich Administrator-Konten auf den Webseiten der Nutzer erstellt.",
+   "headline_en": "WordPress plugins manipulated to create hidden admin accounts",
+   "summary_en": "Attackers are poisoning notification feeds of eight WordPress plugins to run malicious JavaScript. This allows them to secretly create rogue administrator accounts on users' websites.",
+   "at": "2026-12-09T21:56:11.147Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Anonymisierendes-Linux-Tails-7-19-warnt-vor-vollem-persistentem-Speicher-11554451.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Warnung vor vollem Speicher in Tails 7.19",
+   "summary_de": "Die Linux-Distribution Tails 7.19 warnt Nutzer vor einem vollen persistenten Speicher. Dies betrifft primär die Nutzung des Betriebssystems zur Anonymisierung.",
+   "headline_en": "Warning of full persistent storage in Tails 7.19",
+   "summary_en": "The anonymizing Linux distribution Tails 7.19 warns users about a full persistent storage. This affects the use of the operating system for anonymity.",
+   "at": "2026-12-09T21:57:18.775Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Gruppe nutzt Tool zum Deaktivieren von Sicherheitssoftware",
+   "summary_de": "Die Ransomware-Gruppe Emperador nutzt ein spezielles Tool, um Sicherheitssoftware verschiedener Anbieter zu deaktivieren. Dies dient dazu, den Schutz vor der Verschlüsselung von Dateien zu umgehen.",
+   "headline_en": "Ransomware group uses tool to disable security software",
+   "summary_en": "The Emperador ransomware group uses a custom tool to disable security products from various vendors. This allows them to bypass protection before encrypting files.",
+   "at": "2026-12-09T21:58:28.683Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in Ivanti ITSM-Plattformen entdeckt",
+   "summary_de": "Ein kritischer Fehler in Ivanti ITSM-Plattformen ermöglicht die Ausführung von Schadcode aus der Ferne. Betroffene Systeme sollten umgehend mit den neuesten Sicherheitsupdates geschützt werden.",
+   "headline_en": "Critical Remote Code Execution Flaw Found in Ivanti ITSM Platforms",
+   "summary_en": "A maximum-severity flaw in Ivanti ITSM platforms allows remote code execution on unpatched systems. Users should apply the latest security patches to protect their infrastructure.",
+   "at": "2026-12-09T21:59:41.916Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117755926120983472": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Nachricht im Namen von N26 zur Datenaktualisierung",
+   "summary_de": "Betrüger versenden Nachrichten, die eine dringende Aktualisierung der Kundendaten bei N26 bis zum 10. Dezember fordern. Geben Sie keine persönlichen Daten auf Links in solchen Nachrichten ein.",
+   "headline_en": "Phishing message in the name of N26 regarding data update",
+   "summary_en": "Scammers are sending messages demanding an urgent update of customer data at N26 by December 10. Do not enter personal information on links provided in such messages.",
+   "at": "2026-12-09T22:01:00.244Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/beamtenpension-oesterreich-doppelt-so-hoch-asvg/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Diskussion über Pensionen von Beamten in Österreich",
+   "summary_de": "Der Artikel diskutiert die Unterschiede zwischen Beamtenpensionen und ASVG-Pensionen in Österreich. Es handelt sich um eine sachliche Analyse und keine aktuelle Betrugswelle.",
+   "headline_en": "Discussion on Civil Servant Pensions in Austria",
+   "summary_en": "The article discusses the differences between civil servant pensions and ASVG pensions in Austria. It is a factual analysis and not a current scam report.",
+   "at": "2026-12-09T22:02:07.489Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Patchday-bei-Adobe-Schadcodeluecken-bedrohen-ColdFusion-Co-11554431.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Adobe veröffentlicht Sicherheitsupdates für ColdFusion und Acrobat",
+   "summary_de": "Adobe hat Sicherheitslücken in Produkten wie ColdFusion und Experience Manager geschlossen. Bisher wurden keine aktiven Angriffe im Zusammenhang mit diesen Schwachstellen gemeldet.",
+   "headline_en": "Adobe releases security updates for ColdFusion and Acrobat",
+   "summary_en": "Adobe has patched security vulnerabilities in products including ColdFusion and Experience Manager. No active attacks related to these flaws have been reported so far.",
+   "at": "2026-12-09T22:03:18.395Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft behebt Boot-Probleme nach Windows-Updates",
+   "summary_de": "Microsoft hat einen Fehler behoben, der bei bestimmten Treibern zu Startproblemen unter Windows 11 führte. Der Fehler betraf Systeme mit veralteten PxHlpa64.sys-Treibern.",
+   "headline_en": "Microsoft fixes boot issues caused by Windows updates",
+   "summary_en": "Microsoft has resolved a bug that caused boot issues on Windows 11 systems with outdated PxHlpa64.sys drivers. The fix addresses problems occurring after recent updates.",
+   "at": "2026-12-09T22:04:36.340Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/nemesiis-kritische-net-luecke-gefaehrdet-millionen-von-windows-systemen-2612-216167.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Kritische Sicherheitslücke in .Net gefährdet Windows-Systeme",
+   "summary_de": "Eine Sicherheitslücke in .Net-Anwendungen ermöglicht das Einschleusen von Schadcode auf Windows-Systeme. Nutzer sollten sicherstellen, dass ihre Software und Webserver aktuell sind.",
+   "headline_en": "Critical .Net Vulnerability Threatens Millions of Windows Systems",
+   "summary_en": "A security flaw in .Net applications allows malicious code to be injected into Windows systems. Users should ensure that their software and web servers are up to date.",
+   "at": "2026-12-09T22:05:48.727Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/sicherheitsvorfall-bei-solutio-charly-pvs-im-dez-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei Praxisverwaltungssysteme solutio",
+   "summary_de": "Der Anbieter solutio hat einen Sicherheitsvorfall gemeldet. Nutzer sollten auf verdächtige Aktivitäten achten und ihre Zugangsdaten sowie persönlichen Informationen prüfen.",
+   "headline_en": "Security incident at practice management system solutio",
+   "summary_en": "The provider solutio has reported a security incident. Users should watch out for suspicious activity and check their login credentials and personal information.",
+   "at": "2026-12-09T22:07:02.382Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/der-mensch-ist-das-schwaechste-glied-in-der-kette-wie-wir-auf-phishing-hereinfallen-und-was-dagegen-hilft-1777516": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Warum Menschen auf Phishing-Versuche hereinfallen",
+   "summary_de": "Experten erklären, warum selbst geschulte Personen oft auf Phishing-Nachrichten reagieren. Sie weisen darauf hin, dass psychologische Tricks genutzt werden, um Nutzer zu täuschen.",
+   "headline_en": "Why people fall for phishing attacks",
+   "summary_en": "Experts explain why even trained individuals often fall for phishing messages. They highlight how psychological tricks are used to deceive users and how to stay alert.",
+   "at": "2026-12-09T22:08:11.808Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Schwachstelle in Microsoft IIS ermöglicht Zero-Click-Angriffe",
+   "summary_de": "Eine Sicherheitslücke in Microsoft IIS ermöglicht unbefugten Zugriff auf Unternehmensanwendungen. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Microsoft IIS Flaw Enables Zero-Click Attacks",
+   "summary_en": "A critical vulnerability in Microsoft IIS allows unauthorized access to corporate applications. This primarily affects enterprise infrastructure and has little impact on private users.",
+   "at": "2026-12-09T22:09:28.020Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/meinung/Kommentar-zu-Sicherheitsluecken-Bitte-weniger-Melodrama-11532670.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kommentar zu Sicherheitslücken",
+   "summary_de": "Der Artikel ist ein Kommentar zur Berichterstattung über Sicherheitslücken und kritisiert die übertriebene Darstellung dieser Themen.",
+   "headline_en": "Commentary on Security Vulnerabilities",
+   "summary_en": "The article is a commentary on how security vulnerabilities are reported, criticizing the exaggerated presentation of these issues.",
+   "at": "2026-12-09T22:10:26.363Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261209_BSI_NRW_Kooperation.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "BSI und Nordrhein-Westfalen vertiefen Cyber-Kooperation",
+   "summary_de": "Das BSI und das Land Nordrhein-Westfalen haben eine Vereinbarung zur Stärkung der Cybersicherheit unterzeichnet. Diese Kooperation betrifft primär die Zusammenarbeit zwischen Behörden.",
+   "headline_en": "BSI and North Rhine-Westphalia deepen cyber cooperation",
+   "summary_en": "The BSI and the state of North Rhine-Westphalia have signed an agreement to strengthen cybersecurity. This cooperation primarily concerns the collaboration between authorities.",
+   "at": "2026-12-09T22:11:35.877Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Microsoft-Patchday-Attacken-auf-Azure-Patch-fuer-Exchange-Luecke-fehlt-noch-11554223.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Patches für über 1300 Sicherheitslücken",
+   "summary_de": "Microsoft schließt zahlreiche Sicherheitslücken in Azure und Exchange. Da einige Lücken nur mit Notlösungen abzusichern sind, sollten IT-Administratoren die Updates zeitnah installieren.",
+   "headline_en": "Microsoft releases patches for over 1,300 security vulnerabilities",
+   "summary_en": "Microsoft is patching over 1,300 vulnerabilities in Azure and Exchange. Some issues only have temporary fixes, so IT administrators should apply the updates promptly.",
+   "at": "2026-12-09T22:12:53.397Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "SAP veröffentlicht Sicherheitsupdates für Commerce Cloud und API Gateway",
+   "summary_de": "SAP hat Sicherheitsupdates für Schwachstellen in der Commerce Cloud und dem Kyma API Gateway veröffentlicht. Diese Meldung ist primär für IT-Administratoren und Unternehmen relevant.",
+   "headline_en": "SAP releases security updates for Commerce Cloud and API Gateway",
+   "summary_en": "SAP has released security updates to address vulnerabilities in its Commerce Cloud and Kyma API Gateway. This news primarily affects IT administrators and corporate environments.",
+   "at": "2026-12-09T22:14:00.477Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/windows-office-exchange-microsoft-schliesst-mehr-als-1-300-sicherheitsluecken-2612-216160.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft schließt über 1.300 Sicherheitslücken",
+   "summary_de": "Microsoft hat Sicherheitslücken in Windows, Office und Exchange geschlossen. Nutzer sollten die Dezember-Updates zeitnah installieren, um aktive Sicherheitsrisiken zu vermeiden.",
+   "headline_en": "Microsoft patches over 1,300 security vulnerabilities",
+   "summary_en": "Microsoft has patched security flaws in Windows, Office, and Exchange. Users should install the December updates promptly to protect against active exploits.",
+   "at": "2026-12-09T22:15:07.513Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/NemesIIS-und-iis2bleed-Admins-muessen-Microsoft-IIS-patchen-11554135.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in Microsoft IIS entdeckt",
+   "summary_de": "Zwei Sicherheitslücken in Microsoft IIS ermöglichen den Einschleusen von Schadcode. Administratoren müssen die betroffenen Server umgehend mit Patches aktualisieren.",
+   "headline_en": "Security vulnerabilities discovered in Microsoft IIS",
+   "summary_en": "Two vulnerabilities in Microsoft IIS allow for code injection. Administrators should update their servers with the latest patches immediately.",
+   "at": "2026-12-09T22:16:10.861Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Passwort-Folge-72-Panic-at-the-Crypto-11484079.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Podcast analysiert Kryptopanik und LLM-Anbieter",
+   "summary_de": "Der Podcast untersucht die aktuelle Kryptopanik sowie Risiken durch unseriöse Anbieter von Sprachmodellen. Er bietet Informationen zur europäischen Zertifikatslandschaft.",
+   "headline_en": "Podcast analyzes crypto panic and LLM providers",
+   "summary_en": "The podcast examines current crypto panic and risks from unreliable language model providers. It also provides information on the European certificate landscape.",
+   "at": "2026-12-09T22:17:19.340Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/schlaegt-autodns-vorfall-bei-internetx-auf-schlundtech-durch/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cybervorfall bei Schlundtech gemeldet",
+   "summary_de": "Es gibt Hinweise auf einen Cybervorfall bei dem Anbieter Schlundtech. Da bisher keine Details bekannt sind, bleibt der genaue Umfang des Vorfalls unklar.",
+   "headline_en": "Cyber incident reported at Schlundtech",
+   "summary_en": "There are reports of a cyber incident at the provider Schlundtech. No specific details have been released yet, so the exact scope remains unclear.",
+   "at": "2026-12-09T22:18:25.051Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in Windows IIS-Server ermöglicht Fernsteuerung",
+   "summary_de": "Eine Schwachstelle im Windows-Treiber HTTP.sys ermöglicht es Angreifern, Speicherdaten auszulesen und Befehle ohne Anmeldung auszuführen. Microsoft hat bereits einen Patch für diesen Fehler veröffentlicht.",
+   "headline_en": "Security Flaw in Windows IIS Servers Allows Remote Command Execution",
+   "summary_en": "A vulnerability in the HTTP.sys Windows driver allows attackers to leak memory and execute commands without logging in. Microsoft has released a fix for this security flaw.",
+   "at": "2026-12-09T22:19:41.946Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-und-verschluesselung-anthropic-zieht-bei-claude-die-krypto-bremse-2612-216157.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Anthropic schränkt KI-Unterstützung bei Kryptografie ein",
+   "summary_de": "Der KI-Anbieter Anthropic hat Sicherheitsmaßnahmen eingeführt, um zu verhindern, dass das Modell Claude zur Entschlüsselung von Daten verwendet wird.",
+   "headline_en": "Anthropic limits AI assistance with cryptography",
+   "summary_en": "Anthropic has implemented safety measures to prevent its AI model Claude from assisting in breaking encryption or decrypting data.",
+   "at": "2026-12-09T22:20:43.339Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in ASP.NET durch Microsoft behoben",
+   "summary_de": "Microsoft hat eine kritische Sicherheitslücke im ASP.NET Framework geschlossen. Die Schwachstelle ermöglichte es Angreifern, ohne Anmeldung Schadcode auf betroffenen Webservern auszuführen.",
+   "headline_en": "Microsoft Patches Critical ASP.NET Vulnerability",
+   "summary_en": "Microsoft has patched a critical vulnerability in the ASP.NET framework. The flaw allowed attackers to execute remote code without authentication on unpatched web servers.",
+   "at": "2026-12-09T22:21:56.019Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Microsoft behebt über 1.300 Sicherheitslücken",
+   "summary_de": "Microsoft hat Updates für über 1.300 Sicherheitslücken in Produkten wie Windows und Office veröffentlicht. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Microsoft patches over 1,300 security flaws",
+   "summary_en": "Microsoft released updates for over 1,300 security vulnerabilities in products like Windows and Office. This news primarily concerns IT administrators and corporate environments.",
+   "at": "2026-12-09T22:23:11.945Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/uk-national-cyber-action-plan": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Großbritannien startet nationalen Cyber-Aktionsplan",
+   "summary_de": "Die britische Regierung führt einen neuen Plan zur Cybersicherheit ein. Ziel ist es, dass Organisationen grundlegende Sicherheitsmaßnahmen gegen Hacker umsetzen.",
+   "headline_en": "UK launches National Cyber Action Plan",
+   "summary_en": "The British government has launched a new cyber security plan. It aims to ensure that organizations adopt basic security measures to defend against hackers.",
+   "at": "2026-12-09T22:24:20.082Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/08/eu-kommission-stuft-aws-und-azur-als-gatekeeper-ein/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "EU-Kommission stuft AWS und Azure als Gatekeeper ein",
+   "summary_de": "Die EU-Kommission hat Amazon Web Services und Microsoft Azure aufgrund des Digital Markets Act als Gatekeeper eingestuft. Diese Entscheidung betrifft primär die Regulierung von Cloud-Diensten.",
+   "headline_en": "EU Commission designates AWS and Azure as Gatekeepers",
+   "summary_en": "The EU Commission has classified Amazon Web Services and Microsoft Azure as gatekeepers under the Digital Markets Act. This move focuses on the regulation of cloud service providers.",
+   "at": "2026-12-09T22:25:29.568Z",
    "model": "gemma4:12b"
   }
  }
