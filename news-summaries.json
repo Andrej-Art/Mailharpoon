@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-09T22:25:29.570Z",
+ "updated": "2026-12-10T10:16:44.112Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -3998,6 +3998,216 @@
    "headline_en": "EU Commission designates AWS and Azure as Gatekeepers",
    "summary_en": "The EU Commission has classified Amazon Web Services and Microsoft Azure as gatekeepers under the Digital Markets Act. This move focuses on the regulation of cloud service providers.",
    "at": "2026-12-09T22:25:29.568Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/digitale-identitaet-estland-stellt-verschluesselung-fuer-die-eu-wallet-infrage-2612-216213.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Estland kritisiert Verschlüsselung der geplanten EU-Wallet",
+   "summary_de": "Estland äußert Bedenken hinsichtlich der Sicherheit der geplanten EU-Wallet. Die derzeit vorgesehene Kryptografie wird bereits jetzt als veraltet eingestuft.",
+   "headline_en": "Estonia questions encryption for planned EU Wallet",
+   "summary_en": "Estonia has raised concerns about the security of the planned EU Wallet. The currently planned cryptography is already considered outdated.",
+   "at": "2026-12-10T09:51:51.477Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Bluetooth-Probleme nach Windows-Update bestätigt",
+   "summary_de": "Microsoft bestätigt, dass ein aktuelles Sicherheitsupdate unter Windows 11 Probleme bei der Nutzung von Bluetooth-Geräten verursacht. Dies beeinträchtigt insbesondere die Telefonie über Freisprechanlagen.",
+   "headline_en": "Microsoft confirms Bluetooth issues after Windows update",
+   "summary_en": "Microsoft confirmed that a recent Windows 11 security update causes issues with Bluetooth devices. This specifically affects the ability to make calls using hands-free hardware.",
+   "at": "2026-12-10T09:53:04.325Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sicherheitsluecke-35-000-exchange-server-anfaellig-fuer-laufende-attacken-2612-216206.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Exchange-Servern ermöglicht Zugriff auf E-Mails",
+   "summary_de": "Cyberkriminelle nutzen eine kritische Sicherheitslücke in Microsoft Exchange-Servern aus, um auf private E-Mail-Postfächer zuzugreifen. Betroffene Unternehmen sollten ihre Server umgehend auf Updates prüfen.",
+   "headline_en": "Security Flaw in Exchange Servers Allows Access to Emails",
+   "summary_en": "Cybercriminals are exploiting a critical vulnerability in Microsoft Exchange servers to access private email accounts. Affected organizations should check and apply security updates immediately.",
+   "at": "2026-12-10T09:54:18.707Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf Arbeitslosenportale in den USA",
+   "summary_de": "In mehreren US-Bundesstaaten wurden Arbeitslosenportale durch Cyberangriffe lahmgelegt. Betroffene Nutzer könnten Opfer von Kontenübernahmen sein, weshalb Sie auf verdächtige Aktivitäten achten sollten.",
+   "headline_en": "Cyberattacks hit unemployment portals in several US states",
+   "summary_en": "Cyberattacks have caused outages on unemployment portals in multiple US states. Users may be affected by hijacked accounts, so stay alert for any suspicious activity on your profile.",
+   "at": "2026-12-10T09:55:35.048Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwere Sicherheitslücke in Microsoft ASP.NET wird aktiv ausgenutzt",
+   "summary_de": "Cyberkriminelle nutzen eine kritische Sicherheitslücke in Microsoft ASP.NET aus. Da dies primär IT-Infrastrukturen betrifft, ist für Privatpersonen keine direkte Gefahr zu erwarten.",
+   "headline_en": "Critical Microsoft ASP.NET Vulnerability Actively Exploited",
+   "summary_en": "Threat actors are exploiting a critical ASP.NET vulnerability. This issue primarily affects enterprise infrastructure and does not directly target private users.",
+   "at": "2026-12-10T09:56:49.520Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in Apache HTTP Server behoben",
+   "summary_de": "Ein kritischer Fehler im Apache HTTP Server konnte zu einer Fernsteuerung des Servers führen. Die Sicherheitslücke wurde in der Version 2.4.72 behoben.",
+   "headline_en": "Security Flaw in Apache HTTP Server Patched",
+   "summary_en": "A critical flaw in the Apache HTTP Server could allow remote code execution. The issue has been fixed in version 2.4.72.",
+   "at": "2026-12-10T09:58:01.861Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Angriffe auf Ivanti ITSM-Software nach Sicherheitslücke",
+   "summary_de": "Angreifer versuchen, eine kritische Sicherheitslücke in der Ivanti ITSM-Software auszunutzen, um Schadcode auszuführen. Da dies primär Unternehmen und IT-Systeme betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Attacks on Ivanti ITSM Software Following Security Flaw",
+   "summary_en": "Attackers are attempting to exploit a critical vulnerability in Ivanti ITSM software to execute arbitrary code. This primarily affects corporate IT systems and has little impact on private individuals.",
+   "at": "2026-12-10T09:59:22.769Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/microsoft-defender-merkwuerdigkeiten-und-bugs-dez-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Fehler und Verhaltensanomalien bei Microsoft Defender gemeldet",
+   "summary_de": "Es wurden technische Fehler und eigenmächtige Einstellungsänderungen beim Microsoft Defender festgestellt. Diese Meldungen betreffen primär die IT-Administration und Systemkonfiguration.",
+   "headline_en": "Bugs and anomalies reported in Microsoft Defender",
+   "summary_en": "Technical bugs and unauthorized setting changes have been identified in Microsoft Defender. These issues primarily affect IT administration and system configurations.",
+   "at": "2026-12-10T10:00:34.251Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Sicherheitslücken bei F5-Produkten werden aktiv ausgenutzt",
+   "summary_de": "Zwei Sicherheitslücken in F5-Produkten werden derzeit aktiv ausgenutzt. Diese Schwachstellen betreffen primär spezialisierte Netzwerk- und KI-Sicherheitslösungen für Unternehmen.",
+   "headline_en": "Active Exploitation of Security Flaws in F5 Products",
+   "summary_en": "Two security vulnerabilities in F5 products are being actively exploited. These flaws primarily affect specialized network and AI security solutions for enterprise environments.",
+   "at": "2026-12-10T10:01:55.851Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Cisco Secure Email Gateway bekannt",
+   "summary_de": "Eine Schwachstelle in der Anti-Spam-Engine von Cisco ermöglicht es Angreifern, unbefugten Zugriff auf das System zu erlangen. Betroffene Unternehmen sollten die aktuellen Sicherheitsupdates von Cisco installieren.",
+   "headline_en": "Security Flaw in Cisco Secure Email Gateway Exploited",
+   "summary_en": "A vulnerability in Cisco's Anti-Spam engine allows remote attackers to gain unauthorized access. Affected organizations should apply the latest security updates from Cisco immediately.",
+   "at": "2026-12-10T10:03:14.584Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-lokales-ki-labor-fuer-cybersecurity-aufbauen-2612-216103.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zum Aufbau eines lokalen KI-Labors für Cybersecurity",
+   "summary_de": "Ein Online-Workshop zeigt, wie man ein lokales KI-Labor mit Ollama und Open WebUI einrichtet. Diese Informationen richten sich primär an IT-Fachleute und Entwickler.",
+   "headline_en": "Workshop on setting up a local AI lab for cybersecurity",
+   "summary_en": "An online workshop demonstrates how to set up a local AI lab using Ollama and Open WebUI. This information is primarily intended for IT professionals and developers.",
+   "at": "2026-12-10T10:04:23.053Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/microsoft-sql-server-sicherheitsupdates-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für Microsoft SQL Server veröffentlicht",
+   "summary_de": "Microsoft hat Sicherheitsupdates für SQL Server veröffentlicht, um kritische Schwachstellen zu schließen. Diese betreffen primär IT-Infrastrukturen und sind für Privatpersonen nicht relevant.",
+   "headline_en": "Security updates released for Microsoft SQL Server",
+   "summary_en": "Microsoft has released security updates to address critical vulnerabilities in SQL Server. These updates primarily affect IT infrastructure and are not relevant for private individuals.",
+   "at": "2026-12-10T10:05:32.211Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/bsi-warnt-f5-big-ip-apm-0-day-schwachstelle-cve-2026-145717-wird-aktiv-ausgenutzt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "BSI warnt vor Schwachstelle in F5 BIG-IP APM",
+   "summary_de": "Das BSI warnt vor einer aktiv ausgenutzten Sicherheitslücke in der F5 BIG-IP APM Software. Diese Warnung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "BSI warns of vulnerability in F5 BIG-IP APM",
+   "summary_en": "The BSI warns of an actively exploited security flaw in the F5 BIG-IP APM software. This warning is primarily intended for IT administrators and companies.",
+   "at": "2026-12-10T10:06:50.175Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cyber-espionage-targets-defense-and-energy-kazakhstan-uzbekistan": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Russland-verknüpfte Spionage gegen Organisationen in Zentralasien",
+   "summary_de": "Cyber-Spione haben Energieunternehmen und Verteidigungsorganisationen in Kasachstan und Usbekistan angegriffen. Da es sich um staatliche Akteure und Unternehmen handelt, sind Privatpersonen kaum betroffen.",
+   "headline_en": "Russia-linked cyber espionage targets organizations in Central Asia",
+   "summary_en": "Cyber spies have targeted energy producers and defense organizations in Kazakhstan and Uzbekistan. This campaign primarily affects government and corporate entities rather than private individuals.",
+   "at": "2026-12-10T10:08:05.532Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/nemesiis-sprunghafter-anstieg-der-angriffe-auf-net-schwachstelle-software-anbieterliste/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Anstieg von Angriffen auf .NET-Schwachstelle NemesIIS",
+   "summary_de": "Die kritische Schwachstelle NemesIIS im .NET Framework wird verstärkt ausgenutzt. Da dies primär Server-Infrastrukturen betrifft, ist für Privatpersonen keine direkte Gefahr gegeben.",
+   "headline_en": "Rise in Attacks on .NET Vulnerability NemesIIS",
+   "summary_en": "The critical NemesIIS vulnerability in the .NET Framework is being actively exploited. This primarily affects server infrastructures and poses no direct risk to private users.",
+   "at": "2026-12-10T10:09:23.211Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei HashiCorp Terraform Cloud",
+   "summary_de": "Die Firma HashiCorp hat ihre Cloud-Dienste vorübergehend unterbrochen, nachdem unbefugte Zugriffe auf die Umgebung festgestellt wurden. Der Vorfall betrifft primär IT-Infrastrukturen und Entwicklerwerkzeuge.",
+   "headline_en": "Security Breach at HashiCorp Terraform Cloud",
+   "summary_en": "HashiCorp has suspended its cloud services after discovering unauthorized access to its environment. The incident primarily affects IT infrastructure and developer tools.",
+   "at": "2026-12-10T10:10:34.601Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/patchday-microsoft-office-updates-8-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für Microsoft Office veröffentlicht",
+   "summary_de": "Microsoft hat Sicherheitsupdates für Office 2021 veröffentlicht. Nutzer sollten ihre Software auf dem neuesten Stand halten, um Sicherheitslücken zu schließen.",
+   "headline_en": "Security updates released for Microsoft Office",
+   "summary_en": "Microsoft has released security updates for Office 2021. Users should keep their software up to date to close potential security vulnerabilities.",
+   "at": "2026-12-10T10:11:44.094Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/09/operation-checkmate-infrastruktur-der-chaos-ransomware-gruppe-abgeschaltet/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Infrastruktur der Chaos-Ransomware-Gruppe abgeschaltet",
+   "summary_de": "Die Polizei hat die Infrastruktur und Leak-Seiten der Chaos-Ransomware-Gruppe im Rahmen der Operation Checkmate erfolgreich abgeschaltet.",
+   "headline_en": "Infrastructure of Chaos Ransomware Group Shut Down",
+   "summary_en": "Police authorities successfully shut down the infrastructure and leak sites of the Chaos ransomware group as part of Operation Checkmate.",
+   "at": "2026-12-10T10:12:53.319Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/supreme-court-1988-vppa-online-video-ruling": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "US-Gericht bestätigt Datenschutz für Online-Videokonsumenten",
+   "summary_de": "Ein US-Oberstes Gericht entschied, dass ein altes Gesetz zum Schutz der Privatsphäre bei Videovermietungen auch für Online-Videodienste gilt. Dies könnte Auswirkungen auf gezielte Werbung und Datenbroker haben.",
+   "headline_en": "US Court Rules Privacy Law Applies to Online Video Consumers",
+   "summary_en": "The US Supreme Court ruled that a 1988 privacy law for video rentals also applies to online video services. This decision could impact targeted advertising and data brokers.",
+   "at": "2026-12-10T10:14:13.209Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/msfs-2024-raubkopien-xbox-account-sperren-336887.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Xbox-Konten durch illegale Flugsimulator-Add-ons gefährdet",
+   "summary_de": "Nutzer von Microsoft Flight Simulator berichten über Kontosperren nach der Verwendung illegaler Add-ons. Um Ihr Konto zu schützen, sollten Sie nur offizielle Quellen für Erweiterungen nutzen.",
+   "headline_en": "Xbox accounts at risk due to illegal flight simulator add-ons",
+   "summary_en": "Microsoft Flight Simulator users report account bans after using pirated add-ons. To keep your account safe, only purchase expansions from official sources.",
+   "at": "2026-12-10T10:15:28.765Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/szene/warez/anti-piracy-branche-im-umbruch-warum-der-kampf-gegen-warez-kein-ende-nehmen-darf-336868.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Anti-Piraterie-Maßnahmen im Internet",
+   "summary_de": "Der Artikel thematisiert die aktuellen Entwicklungen und die Notwendigkeit von Maßnahmen gegen illegale Downloads im Internet. Dies betrifft primär die Branche und keine privaten Nutzer.",
+   "headline_en": "Discussion on Anti-Piracy Measures in the Internet",
+   "summary_en": "The article discusses current developments and the necessity of measures against illegal downloads. This primarily concerns the industry and does not affect private users.",
+   "at": "2026-12-10T10:16:44.110Z",
    "model": "gemma4:12b"
   }
  }
