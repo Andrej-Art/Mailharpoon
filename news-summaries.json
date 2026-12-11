@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-10T10:16:44.112Z",
+ "updated": "2026-12-11T07:08:45.858Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -4208,6 +4208,576 @@
    "headline_en": "Discussion on Anti-Piracy Measures in the Internet",
    "summary_en": "The article discusses current developments and the necessity of measures against illegal downloads. This primarily concerns the industry and does not affect private users.",
    "at": "2026-12-10T10:16:44.110Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/hintergrund/Auslegungssache-174-Wikipedia-in-der-Verantwortung-11556375.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Rechtliche Fragen zur Haftung von Wikipedia",
+   "summary_de": "Ein Gerichtsurteil aus Portugal wirft Fragen zur rechtlichen Verantwortung von Wikipedia auf. Die Diskussion betrifft primär die Haftung für Inhalte auf der Plattform.",
+   "headline_en": "Legal Questions Regarding Wikipedia's Liability",
+   "summary_en": "A court ruling from Portugal raises questions about the legal liability of Wikipedia. The discussion focuses on the responsibility for content hosted on the platform.",
+   "at": "2026-12-11T06:01:55.946Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft veröffentlicht Notfall-Patch für IIS-Schwachstelle",
+   "summary_de": "Microsoft hat einen Sicherheitsupdate für eine kritische Schwachstelle in den Internet Information Services veröffentlicht. Da dies primär IT-Infrastrukturen betrifft, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Microsoft Releases Emergency Patch for IIS Remote Code Execution Flaw",
+   "summary_en": "Microsoft has released an out-of-band update for a critical vulnerability in Internet Information Services. This primarily affects enterprise infrastructure rather than private users.",
+   "at": "2026-12-11T06:03:11.922Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck offenbart Kompromittierung von FortiGate-Firewalls",
+   "summary_de": "Ein offenliegender Server enthüllte, dass 238 FortiGate-Firewalls in 27 Ländern gehackt wurden. Die Angreifer wollten Zugangsdaten stehlen, um Unternehmen mit Ransomware anzugreifen.",
+   "headline_en": "Data Leak Reveals Compromised FortiGate Firewalls",
+   "summary_en": "An exposed server revealed that 238 FortiGate firewalls across 27 countries were compromised. The attackers aimed to steal credentials to launch ransomware attacks on corporate networks.",
+   "at": "2026-12-11T06:04:31.632Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/11/windows-out-of-band-updates-fuer-iis-schwachstelle-cve-2026-105519-10-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Out-of-Band-Updates für IIS-Schwachstelle",
+   "summary_de": "Microsoft hat zusätzliche Sicherheitsupdates für den Internet Information Server veröffentlicht. Diese Behebung betrifft primär IT-Infrastrukturen und ist für Privatpersonen nicht relevant.",
+   "headline_en": "Microsoft releases Out-of-Band updates for IIS vulnerability",
+   "summary_en": "Microsoft has released additional security updates for the Internet Information Server. This primarily affects IT infrastructure and is not relevant for private individuals.",
+   "at": "2026-12-11T06:05:45.952Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/11/exchange-subscription-edition-se-cumulative-update-1-10-12-2026/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Update für Microsoft Exchange Server Subscription Edition veröffentlicht",
+   "summary_de": "Microsoft hat ein kumulatives Update für den Exchange Server Subscription Edition veröffentlicht. Diese Aktualisierung enthält neue Funktionen sowie Fehlerbehebungen für Unternehmen.",
+   "headline_en": "Update for Microsoft Exchange Server Subscription Edition released",
+   "summary_en": "Microsoft has released a cumulative update for the Exchange Server Subscription Edition. This update includes new features and bug fixes for enterprise environments.",
+   "at": "2026-12-11T06:06:53.054Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Palo Alto Networks Firewall wird aktiv ausgenutzt",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in der PAN-OS-Software von Palo Alto Networks aus. Diese Meldung betrifft primär IT-Infrastrukturen und Unternehmen.",
+   "headline_en": "Palo Alto Networks Firewall Vulnerability Actively Exploited",
+   "summary_en": "Threat actors are actively exploiting a high-severity vulnerability in Palo Alto Networks' PAN-OS software. This primarily affects enterprise firewall appliances.",
+   "at": "2026-12-11T06:07:59.920Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/BreachForumsBreachedSt": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei BreachForums betrifft über 330.000 Konten",
+   "summary_de": "Bei dem Hacking-Forum BreachForums wurden über 330.000 E-Mail-Adressen und Benutzernamen gestohlen. Sie sollten auf verdächtige Nachrichten achten und Passwörter bei betroffenen Diensten ändern.",
+   "headline_en": "Data breach at BreachForums affects over 330,000 accounts",
+   "summary_en": "A data breach at the BreachForums hacking forum exposed over 330,000 email addresses and usernames. Users should be alert for suspicious messages and update their passwords.",
+   "at": "2026-12-11T06:09:19.335Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue Paragon-Spyware ermöglicht dauerhafte Überwachung",
+   "summary_de": "Forscher entdeckten eine neue Variante der Paragon-Spyware, die dauerhaften Zugriff auf Mobiltelefone ermöglicht. Die Software wurde bereits erfolgreich zur Überwachung von Personen eingesetzt.",
+   "headline_en": "New Paragon Spyware Enables Persistent Mobile Surveillance",
+   "summary_en": "Researchers discovered a new strain of Paragon spyware that allows for persistent snooping on mobile phones. The software was already used to monitor a political figure's device.",
+   "at": "2026-12-11T06:10:30.119Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neue TurnTag-Malware greift Wasserversorger an",
+   "summary_de": "Die TurnTag-Malware wurde genutzt, um industrielle Steuerungssysteme im US-Wassersektor zu manipulieren. Da dies primär Unternehmen und Infrastrukturen betrifft, ist es für Privatpersonen nicht relevant.",
+   "headline_en": "New TurnTag malware targets water utilities",
+   "summary_en": "TurnTag malware was used to manipulate industrial control systems in the US water sector. This primarily affects infrastructure and companies, making it irrelevant for private individuals.",
+   "at": "2026-12-11T06:11:46.068Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Microsoft veröffentlicht Notfall-Patch für IIS-Schwachstelle",
+   "summary_de": "Microsoft hat einen dringenden Sicherheits-Patch für eine kritische IIS-Schwachstelle veröffentlicht. Diese wurde bereits von Angreifern ausgenutzt, was vor allem IT-Administratoren betrifft.",
+   "headline_en": "Microsoft releases emergency patch for IIS zero-day vulnerability",
+   "summary_en": "Microsoft has issued an emergency security update to fix a critical IIS vulnerability exploited in zero-day attacks. This primarily affects IT administrators and server environments.",
+   "at": "2026-12-11T06:13:00.023Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei ShinyHunters betrifft über 100.000 Personen",
+   "summary_de": "Die Hackergruppe ShinyHunters hat persönliche Daten von mindestens 100.000 Menschen gestohlen. Das FBI warnt davor, dass die tatsächliche Zahl der Betroffenen noch deutlich höher sein könnte.",
+   "headline_en": "ShinyHunters breach exposes data of over 100,000 people",
+   "summary_en": "The ShinyHunters gang stole personal information from at least 100,000 people in a cyberattack. The FBI warns that the total number of affected individuals is likely much higher.",
+   "at": "2026-12-11T06:14:17.133Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/cyberattacks-hit-unemployment-systems-in-at-least-17-us-states": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf Arbeitslosensysteme in US-Bundesstaaten",
+   "summary_de": "In mehreren US-Bundesstaaten wurden Arbeitslosenanträge im Namen verstorbener Personen gestellt. Dabei wurden zudem Bankdaten der Antragsteller manipuliert.",
+   "headline_en": "Cyberattacks on Unemployment Systems in US States",
+   "summary_en": "Cyberattacks in several US states led to unemployment claims filed in the names of deceased individuals. Attackers also modified the bank details of the claimants.",
+   "at": "2026-12-11T06:15:25.392Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/national-cyber-director-trump": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Nominierung für Cyber-Beauftragten der USA",
+   "summary_de": "Ein neuer Kandidat für die Position des Cyber-Beauftragten der USA hat Pläne zur Bekämpfung von KI-gestützten Hackerangriffen vorgestellt. Die Nachricht betrifft primär politische und staatliche Sicherheitsstrategien.",
+   "headline_en": "Nomination for US Cyber Czar",
+   "summary_en": "A nominee for the White House cyber czar position presented plans to address AI-enabled hacks and federal workforce issues. This news primarily concerns government security policy.",
+   "at": "2026-12-11T06:16:43.149Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwere Sicherheitslücke in Fortinet-Produkten wird aktiv ausgenutzt",
+   "summary_de": "Eine kritische Sicherheitslücke in Fortinet FortiManager und FortiAnalyzer ermöglicht unbefugten Zugriff. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Critical Fortinet Vulnerability Actively Exploited",
+   "summary_en": "A critical authentication bypass in Fortinet FortiManager and FortiAnalyzer allows unauthenticated code execution. This primarily affects enterprise IT infrastructure rather than private users.",
+   "at": "2026-12-11T06:18:00.849Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Bösartige Chrome-Erweiterung manipuliert Banküberweisungen",
+   "summary_de": "Die Erweiterung WalletLink kann Kontonummern und Beträge bei Überweisungen heimlich ändern. Dabei werden Ihnen weiterhin die ursprünglichen Daten angezeigt, um den Betrug zu verschleiern.",
+   "headline_en": "Malicious Chrome Extension Secretly Redirects Bank Transfers",
+   "summary_en": "The WalletLink extension can secretly swap account numbers and increase payment amounts. It keeps the original info visible to you to hide the fraud.",
+   "at": "2026-12-11T06:19:11.299Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Palo Alto Networks PAN-OS Software bekannt",
+   "summary_de": "Eine Sicherheitslücke in der SAML-Authentifizierung von Palo Alto Networks wird aktiv ausgenutzt. Da dies primär Unternehmen und IT-Infrastrukturen betrifft, ist es für Privatpersonen kaum relevant.",
+   "headline_en": "Security Flaw in Palo Alto Networks PAN-OS Software Disclosed",
+   "summary_en": "A vulnerability in the SAML authentication of Palo Alto Networks PAN-OS software is being actively exploited. This primarily affects enterprise infrastructure and is not relevant for private users.",
+   "at": "2026-12-11T06:20:30.383Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken bei NVIDIA und Linux-Backdoors gemeldet",
+   "summary_de": "Es wurden Sicherheitslücken bei NVIDIA und Linux-Backdoors sowie Treiber entdeckt, die Antivirensoftware deaktivieren. Diese Meldungen richten sich primär an IT-Experten und Systemadministratoren.",
+   "headline_en": "Security Flaws in NVIDIA and Linux Backdoors Reported",
+   "summary_en": "Security flaws in NVIDIA and Linux backdoors were reported along with drivers that can disable antivirus software. These findings primarily affect IT professionals and system administrators.",
+   "at": "2026-12-11T06:21:47.554Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/eu-notifizierungsverfahren-telekom-kritisiert-unbegruendete-sicherheitseinstufung-von-mobilfunk-antennen-2612-216252.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Telekom kritisiert Sicherheitskatalog der Bundesnetzagentur",
+   "summary_de": "Die Telekom hat sich öffentlich zum neuen Sicherheitskatalog der Bundesnetzagentur geäußert. Die Debatte betrifft primär die Sicherheitsbewertung von Netzwerktechnologien.",
+   "headline_en": "Telekom criticizes Bundesnetzagentur security catalog",
+   "summary_en": "Telekom has publicly commented on the Bundesnetzagentur's new security catalog. The discussion focuses on the security classification of network technologies.",
+   "at": "2026-12-11T06:22:56.316Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/DHL-meldet-illegalen-Zugriff-auf-interne-Systeme-11556848.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei DHL nach unbefugtem Zugriff auf interne Systeme",
+   "summary_de": "DHL meldet, dass Unbefugte Zugriff auf interne Daten erlangt haben. Der Vorfall wurde bereits gestoppt, aber es ist Vorsicht gegenüber betrügerischen Nachrichten geboten.",
+   "headline_en": "Data leak at DHL following unauthorized access to internal systems",
+   "summary_en": "DHL reports that unauthorized parties accessed internal data. The breach has been stopped, but users should remain cautious regarding potential fraudulent messages.",
+   "at": "2026-12-11T06:24:06.146Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in weit verbreiteter Python-Bibliothek orjson",
+   "summary_de": "Die Python-Bibliothek orjson weist Sicherheitslücken auf, die die Ausführung von fremdem Code ermöglichen. Da die Lücke bisher nicht behoben wurde, betrifft dies primär Entwickler und IT-Systeme.",
+   "headline_en": "Security Flaws in Popular Python Library orjson",
+   "summary_en": "The Python library orjson has unpatched flaws that could allow attackers to execute arbitrary code. This issue primarily affects developers and software systems using the library.",
+   "at": "2026-12-11T06:25:22.528Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Neues-Leck-beim-Portal-NIUS-Kunden-und-Bezahldaten-abgeflossen-11556766.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim Portal NIUS: Kundendaten und Kontonummern betroffen",
+   "summary_de": "Beim Portal NIUS wurden Kundendaten sowie Kontonummern durch eine Sicherheitslücke gestohlen. Achten Sie auf verdächtige Anfragen und schützen Sie Ihre persönlichen Daten.",
+   "headline_en": "Data leak at NIUS portal: Customer data and account numbers exposed",
+   "summary_en": "Customer data and account numbers were stolen from the NIUS portal due to a security vulnerability. Be alert for suspicious requests and protect your personal information.",
+   "at": "2026-12-11T06:26:28.834Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Bedrohungsanalyse mit Wazuh für IT-Sicherheit",
+   "summary_de": "Der Artikel beschreibt, wie IT-Spezialisten mit Wazuh proaktiv Bedrohungen wie gestohlene Zugangsdaten oder Cloud-Angriffe aufspüren können. Dies richtet sich primär an Experten für Cybersicherheit.",
+   "headline_en": "Threat Hunting with Wazuh for IT Security",
+   "summary_en": "The article explains how IT specialists can use Wazuh to proactively detect threats like stolen credentials or cloud attacks. This information is primarily intended for security experts.",
+   "at": "2026-12-11T06:27:47.340Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Fortinet-Software wird von Hackern ausgenutzt",
+   "summary_de": "Die Sicherheitslücke in FortiManager und FortiAnalyzer ermöglicht es Hackern, die Authentifizierung zu umgehen. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Hackers exploit critical vulnerability in Fortinet software",
+   "summary_en": "Hackers are exploiting an authentication bypass vulnerability in FortiManager and FortiAnalyzer. This issue primarily affects IT professionals and corporate network infrastructures.",
+   "at": "2026-12-11T06:28:58.726Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Abgeordneter fordert FBI-Direktor zu Anhörung über Datenhacks auf",
+   "summary_de": "Der Abgeordnete Jamie Raskin fordert den FBI-Direktor auf, vor einem Ausschuss über Hacks auszukundschaften, bei denen sensible Daten gestohlen wurden.",
+   "headline_en": "Representative demands FBI director's testimony on data hacks",
+   "summary_en": "Representative Jamie Raskin is calling on the FBI director to testify before a committee regarding hacks that compromised sensitive data.",
+   "at": "2026-12-11T06:30:14.358Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/anthropic-reins-in-claude-as-microsoft-urges-congress-to-head-off-ai-doomsday": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic verschärft Verschlüsselungsregeln für Claude",
+   "summary_de": "Der Anbieter von Claude verschärft die Verschlüsselungsregeln für seine KI. Gleichzeitig fordert Microsoft neue Sicherheitsgesetze für Künstliche Intelligenz.",
+   "headline_en": "Anthropic tightens encryption rules for Claude",
+   "summary_en": "Anthropic is tightening encryption rules for its AI model Claude. Meanwhile, Microsoft is calling for new safety laws regarding artificial intelligence.",
+   "at": "2026-12-11T06:31:18.468Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Zwei Sicherheitslücken im Linux-Kernel ermöglichen Root-Zugriff",
+   "summary_de": "Zwei Schwachstellen im TCP/IP-Code des Linux-Kernels erlauben es lokalen Nutzern, Administratorrechte zu erlangen. Sicherheitsupdates für diese Fehler wurden bereits veröffentlicht.",
+   "headline_en": "Two Linux Kernel Vulnerabilities Allow Local Users to Gain Root Access",
+   "summary_en": "Two flaws in the Linux kernel's TCP/IP code allow local users to gain root privileges on unpatched systems. Fixes for these vulnerabilities have already been released.",
+   "at": "2026-12-11T06:32:33.902Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Lattice-Loader nutzt Deno zur Verbreitung von Trojanern",
+   "summary_de": "Die Malware Lattice nutzt die Laufzeitumgebung Deno, um Remote-Access-Trojaner auf Windows-PCs zu installieren. Dies ermöglicht Angreifern die Fernsteuerung der betroffenen Geräte.",
+   "headline_en": "Lattice loader uses Deno to deliver RATs to Windows PCs",
+   "summary_en": "The Lattice malware uses the Deno runtime to deliver remote access Trojans to Windows PCs. This allows attackers to take remote control of the infected computers.",
+   "at": "2026-12-11T06:33:44.402Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/nestle-data-breach-two-groups-claim-hack": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Nestlé bestätigt Datenpanne nach Hackerangriffen",
+   "summary_de": "Der Lebensmittelkonzern Nestlé hat einen Datenabfluss bestätigt, nachdem zwei Hackergruppen die Verantwortung für den Angriff beanspruchten. Details zum Umfang der gestohlenen Daten liegen derzeit noch nicht vor.",
+   "headline_en": "Nestlé confirms data breach following hacker attacks",
+   "summary_en": "Food giant Nestlé has confirmed a data breach after two cybercrime groups claimed responsibility. Specific details regarding the stolen data have not yet been released.",
+   "at": "2026-12-11T06:34:56.101Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/rechtssachen/nordvpn-piraterie-netzsperren-italien-336917.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Italienisches Gericht ordnet Netzsperren für NordVPN an",
+   "summary_de": "Ein Gericht in Italien verpflichtet den VPN-Anbieter NordVPN dazu, den Zugriff auf illegale Fußball-Streams zu blockieren. Dies betrifft primär die Bekämpfung von Piraterie.",
+   "headline_en": "Italian Court Orders NordVPN to Block Piracy",
+   "summary_en": "An Italian court has ordered the VPN provider NordVPN to block access to illegal football streams. The ruling aims to combat online piracy.",
+   "at": "2026-12-11T06:36:10.593Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/schuelerin-zertruemmert-handy-lehrerin-clip-sketch/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Video von Schülerin und Lehrerin ist nur ein Sketch",
+   "summary_de": "Ein virales Video, das eine gewalttätige Szene zwischen einer Schülerin und einer Lehrerin zeigt, ist eine inszenierte Szene. Es handelt sich nicht um einen realen Vorfall.",
+   "headline_en": "Video of student and teacher is only a sketch",
+   "summary_en": "A viral video showing a violent scene between a student and a teacher is a staged sketch. It does not depict a real incident.",
+   "at": "2026-12-11T06:37:22.298Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Australische Lebensmittelkette schaltet Online-Plattformen nach Cyberangriff ab",
+   "summary_de": "Eine große australische Lebensmittelkette hat ihre Online-Plattformen nach einem Cybervorfall deaktiviert. Es ist derzeit noch unklar, wann die Systeme wieder zur Verfügung stehen werden.",
+   "headline_en": "Major Australian grocery chain takes down online platforms after cyber incident",
+   "summary_en": "A major Australian grocery chain has disabled its online platforms following a cyber incident. There is currently no timeframe for when the systems will be restored.",
+   "at": "2026-12-11T06:38:29.149Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Nestlé bestätigt Cyberangriff auf Daten von Kunden und Partnern",
+   "summary_de": "Ein Cyberangriff auf Nestlé hat zum Abfluss von Daten von Mitarbeitern, Konsumenten und Geschäftspartnern geführt. Achten Sie auf verdächtige Nachrichten und schützen Sie Ihre persönlichen Daten.",
+   "headline_en": "Nestlé confirms cyberattack impacting customer and partner data",
+   "summary_en": "A cyberattack on Nestlé resulted in the breach of data belonging to employees, consumers, and business partners. Be cautious of suspicious messages and protect your personal information.",
+   "at": "2026-12-11T06:39:35.670Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in ASP.NET und IIS wird massenhaft ausgenutzt",
+   "summary_de": "Eine kritische Schwachstelle im ASP.NET Framework und dem IIS-Webserver wird derzeit aktiv ausgenutzt. Diese Sicherheitslücke betrifft primär IT-Infrastrukturen und Webserver-Umgebungen.",
+   "headline_en": "Critical ASP.NET and IIS Vulnerability Under Mass Exploitation",
+   "summary_en": "A critical vulnerability in the ASP.NET framework and IIS web server is being actively exploited. This issue primarily affects web server infrastructures and enterprise environments.",
+   "at": "2026-12-11T06:40:52.011Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-pcmag-editors-choice-five-readers-choice-wins-and-a-perfect-av-test-score": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Malwarebytes erhält Auszeichnungen für Sicherheitssoftware",
+   "summary_de": "Die Sicherheitssoftware von Malwarebytes wurde von PCMag als Favorit der Leser ausgezeichnet und erhielt eine perfekte Bewertung im AV-TEST.",
+   "headline_en": "Malwarebytes wins awards for security software",
+   "summary_en": "Malwarebytes security software was voted as a reader favorite by PCMag and received a perfect score in the AV-TEST.",
+   "at": "2026-12-11T06:41:54.817Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/task-purpose-berichtete-nicht-14-millionen-diebstahl-estland/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake-Website imitiert US-Medium Task & Purpose",
+   "summary_de": "Eine gefälschte Website imitiert das US-Medium Task & Purpose und verbreitet Fake-News über gestohlenes Militärmaterial. Achten Sie auf die Echtheit der Quelle, bevor Sie Informationen teilen.",
+   "headline_en": "Fake Website Mimics US Media Outlet Task & Purpose",
+   "summary_en": "A fraudulent website mimics the US media outlet Task & Purpose to spread fake news about stolen military equipment. Verify the source before sharing any information.",
+   "at": "2026-12-11T06:43:12.105Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/KI-Rechenzentrum-Nscale-stoppt-Bauarbeiten-fuer-Anthropic-11546147.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Bau von Rechenzentrum für Anthropic pausiert",
+   "summary_de": "Der Bau eines Großrechenzentrums in den USA wird aufgrund fehlender Finanzierung unterbrochen. Dies betrifft primär die Infrastruktur von KI-Unternehmen und keine Privatpersonen.",
+   "headline_en": "Construction of data center for Anthropic paused",
+   "summary_en": "The construction of a large data center in the USA is on hold due to a lack of funding. This primarily affects AI infrastructure and does not impact private individuals.",
+   "at": "2026-12-11T06:44:21.617Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/siegmund-wahl-ki-bild-bauern-blockade-parteibusse/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Bild zeigt gefälschte Bauernblockade",
+   "summary_de": "Ein KI-generiertes Bild verbreitet die Falschmeldung, dass Bauern Parteibusse blockiert hätten. Die Szene ist komplett erfunden und dient der Desinformation.",
+   "headline_en": "AI-generated image shows fake farmers' blockade",
+   "summary_en": "An AI-generated image falsely claims that farmers blocked party buses. The scene is entirely fabricated and used to spread misinformation.",
+   "at": "2026-12-11T06:45:29.843Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/charkiw-weihnachtsgiraffen-ukraine-energiekrise/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Video von Weihnachtsbeleuchtung in Charkiw sorgt für Diskussionen",
+   "summary_de": "Ein Facebook-Video zeigt beleuchtete Giraffen in Charkiw. Die Bilder führen zu Diskussionen über die Situation vor Ort, stellen aber keine direkte Betrugsgefahr dar.",
+   "headline_en": "Video of Christmas lights in Kharkiv sparks discussion",
+   "summary_en": "A Facebook video shows illuminated giraffes in Kharkiv. The footage sparks debate about the situation there but does not involve a specific scam or fraud.",
+   "at": "2026-12-11T06:46:44.287Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/energiepreise-europa-480-pfund-oesterreich/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Vorsicht vor falschen Energiepreisen in sozialen Medien",
+   "summary_de": "Eine virale Liste verbreitet falsche Angaben zu den jährlichen Stromkosten in Europa. Diese Zahlen sind nicht belegt und dienen oft dazu, Nutzer durch irreführende Informationen zu manipulieren.",
+   "headline_en": "Warning against fake energy costs on social media",
+   "summary_en": "A viral list is spreading unverified annual electricity costs across Europe. These figures are not based on actual bills and are intended to mislead users with false information.",
+   "at": "2026-12-11T06:47:59.744Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/youtube-deepfake-gesicht-finden-melden/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "YouTube prüft Gesichtsdaten auf Deepfakes",
+   "summary_de": "YouTube plant, die Erkennung von KI-Manipulationen in der App auszuweiten. Der Prozess erfordert sensible Identitätsdaten und Gesichtsdaten der Nutzer.",
+   "headline_en": "YouTube to check facial data for Deepfakes",
+   "summary_en": "YouTube plans to expand AI manipulation detection in its app. This process requires users to provide sensitive identity and facial data.",
+   "at": "2026-12-11T06:49:04.486Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/meta-elternwarnung-sextortion/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Meta führt Warnsystem vor Sextortion für Teenager ein",
+   "summary_de": "Instagram informiert Eltern, wenn ihre Kinder mit Konten interagieren, die für Erpressungsversuche genutzt werden könnten. Diese Warnung dient als Risikosignal und kein Beweis für einen Angriff.",
+   "headline_en": "Meta introduces Sextortion warning system for teenagers",
+   "summary_en": "Instagram will notify parents if their children interact with accounts potentially used for extortion. These alerts serve as risk indicators rather than proof of an actual attack.",
+   "at": "2026-12-11T06:50:21.024Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue Mac-Malware versteckt Browser und stiehlt Krypto-Zahlungen",
+   "summary_de": "Die Malware LawfulRAT tarnt sich als TradingView-Installer. Sie versteckt Ihren Browser, um Konten zu übernehmen und Kryptowährungszahlungen umzuleiten.",
+   "headline_en": "New Mac Malware Hides Browser to Hijack Accounts and Crypto Payments",
+   "summary_en": "The LawfulRAT malware disguises itself as a TradingView installer. It hides your browser to hijack signed-in accounts and redirect cryptocurrency payments.",
+   "at": "2026-12-11T06:51:29.716Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Störungen bei ChatGPT und Codex Web",
+   "summary_de": "OpenAI hat technische Probleme bei ChatGPT und Codex Web bestätigt. Nutzer berichten von Schwierigkeiten beim Laden von Konversationen und anderen Funktionen.",
+   "headline_en": "Outages reported for ChatGPT and Codex Web",
+   "summary_en": "OpenAI confirmed technical issues affecting ChatGPT and Codex Web. Users are experiencing difficulties loading conversations and accessing various features.",
+   "at": "2026-12-11T06:52:30.889Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Sicherheitsupdates-Attacken-auf-Ivanti-ITSM-koennten-bevorstehen-11556066.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Ivanti-Software geschlossen",
+   "summary_de": "Der Softwareanbieter Ivanti hat kritische Sicherheitslücken in seinen Produkten behoben. Diese betreffen primär IT-Management-Tools und sind für Privatpersonen kaum relevant.",
+   "headline_en": "Security vulnerabilities in Ivanti software patched",
+   "summary_en": "Software provider Ivanti has patched several critical security vulnerabilities in its products. These primarily affect IT management tools and are of little relevance to private users.",
+   "at": "2026-12-11T06:53:39.731Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/quantencomputer-google-rechnet-bitcoin-angriff-auf-21-sekunden-herunter-2612-216228.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Quantencomputer könnten theoretisch Bitcoin-Verschlüsselung knacken",
+   "summary_de": "Vernetzte Quantencomputer könnten theoretisch Bitcoin-Schlüssel in Sekunden berechnen. Die dafür benötigte Hardware ist jedoch aktuell noch nicht verfügbar.",
+   "headline_en": "Quantum computers could theoretically crack Bitcoin encryption",
+   "summary_en": "Connected quantum computers could theoretically calculate Bitcoin keys in seconds. However, the necessary hardware is not currently available.",
+   "at": "2026-12-11T06:54:41.417Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117761797798010514": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Nachricht fordert Mobilfunknummern-Bestätigung bei der easybank",
+   "summary_de": "Betrüger versenden gefälschte Nachrichten, die Kunden zur Bestätigung ihrer Mobilfunknummern auffordern. Um sich zu schützen, sollten Sie keine Links in solchen Nachrichten nutzen und sich stattdessen sicher über die offizielle App oder Webseite einloggen.",
+   "headline_en": "Phishing message requests mobile number confirmation for easybank",
+   "summary_en": "Scammers are sending fake messages asking customers to confirm their mobile numbers. To stay safe, do not click links in such messages and instead log in via the official app or website.",
+   "at": "2026-12-11T06:56:16.218Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/werbung/alte-fotos-restaurieren-bilder-hochskalieren-aiarty-weihnachtsaktion-mit-52-rabatt-2-geschenken-anzeige-336899.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Werbeaktion für Bildbearbeitungssoftware Aiarty",
+   "summary_de": "Der Anbieter Aiarty wirbt mit einem Rabatt von 52 Prozent auf seine Software zur Bildrestaurierung. Es handelt sich hierbei um eine Anzeige und keine Sicherheitswarnung.",
+   "headline_en": "Promotional offer for Aiarty image editing software",
+   "summary_en": "The provider Aiarty is advertising a 52 percent discount on its image restoration software. This is a promotional advertisement and not a security warning.",
+   "at": "2026-12-11T06:57:26.091Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Angreifer nutzen legitime Windows-Tools für Cyberangriffe",
+   "summary_de": "Cyberkriminelle nutzen häufig legitime Windows-Befehle wie PowerShell für Angriffe. Da diese Tools im Alltag normal sind, ist es für Nutzer und IT-Teams schwer, bösartige Aktivitäten zu erkennen.",
+   "headline_en": "Attackers use legitimate Windows tools for cyberattacks",
+   "summary_en": "Cybercriminals frequently use legitimate Windows utilities like PowerShell to carry out attacks. Because these tools are common in daily use, it is difficult to distinguish malicious activity.",
+   "at": "2026-12-11T06:58:40.071Z",
+   "model": "gemma4:12b"
+  },
+  "https://grahamcluley.com/smashing-security-podcast-496/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Router-Hersteller gefährdet Kundendaten durch Sicherheitsmängel",
+   "summary_de": "Ein Router-Hersteller hat durch Sicherheitslücken den Zugriff auf Kundendaten ermöglicht. Nutzer sollten auf aktuelle Firmware-Updates achten, um ihre Netzwerke zu schützen.",
+   "headline_en": "Router manufacturer compromises customer data through security flaws",
+   "summary_en": "A router manufacturer allowed unauthorized access to customer data due to security vulnerabilities. Users should install the latest firmware updates to secure their home networks.",
+   "at": "2026-12-11T06:59:53.040Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Luecken-in-F5-BIG-IP-Cisco-Secure-Email-NET-und-WhatsApp-attackiert-11555654.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in WhatsApp und Cisco-Software werden ausgenutzt",
+   "summary_de": "Die US-Behörde CISA warnt vor aktiv ausgenutzten Schwachstellen in WhatsApp und Cisco-Software. Nutzer sollten sicherstellen, dass ihre Anwendungen auf dem neuesten Stand sind.",
+   "headline_en": "Security flaws in WhatsApp and Cisco software are being exploited",
+   "summary_en": "The US agency CISA warned about actively exploited vulnerabilities in WhatsApp and Cisco software. Users should ensure their applications are updated to the latest versions.",
+   "at": "2026-12-11T07:00:59.786Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft behebt Druckprobleme nach Sicherheitsupdates",
+   "summary_de": "Microsoft hat einen Fehler behoben, der nach der Installation der Sicherheitsupdates im November dazu führte, dass Dokumente mit komplexer Formatierung nicht mehr korrekt gedruckt werden konnten.",
+   "headline_en": "Microsoft fixes printing issues caused by security updates",
+   "summary_en": "Microsoft has resolved a bug where installing the November security updates caused printing errors for documents with complex formatting.",
+   "at": "2026-12-11T07:02:00.592Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/angriffe-auf-nemesiis-tausende-windows-server-innerhalb-von-stunden-gekapert-2612-216217.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke bei IIS-Webservern führt zu massiven Angriffen",
+   "summary_de": "Tausende Windows-Server mit IIS-Webservern werden derzeit massiv angegriffen. Betroffene sollten ihre Systeme umgehend auf aktuelle Sicherheitsupdates prüfen.",
+   "headline_en": "Security flaw in IIS web servers leads to massive attacks",
+   "summary_en": "Thousands of Windows servers running IIS web servers are currently being targeted by massive attacks. Affected users should check for and install the latest security updates.",
+   "at": "2026-12-11T07:03:06.257Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake CAPTCHAs werden genutzt, um Schadsoftware auf PCs zu installieren",
+   "summary_de": "Betrüger nutzen gefälschte CAPTCHAs, um Nutzer dazu zu bringen, schädliche Befehle in Windows einzugeben. Dies installiert eine bösartige Browser-Erweiterung und Schadsoftware.",
+   "headline_en": "Fake CAPTCHAs used to install malware on Windows systems",
+   "summary_en": "Attackers use fake CAPTCHAs to trick users into running PowerShell commands. This installs a malicious browser extension and malware on the victim's computer.",
+   "at": "2026-12-11T07:04:20.924Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/feinkost-falle-fake-shop/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake-Shop imitiert regionale Feinkosthändler",
+   "summary_de": "Der Shop leinoelkraeuteroelessig.shop nutzt gestohlene Bilder und Angebote regionaler Händler. Besteller auf dieser Seite zahlen an Kriminelle statt an echte Anbieter.",
+   "headline_en": "Fake Shop Mimics Regional Specialty Food Retailers",
+   "summary_en": "The website leinoelkraeuteroelessig.shop uses stolen images and offers from regional retailers. Customers ordering from this site are sending their money to criminals.",
+   "at": "2026-12-11T07:05:30.801Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/10/nach-cybervorfall-neues-vom-drama-bei-kontist-10-dez-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Kontist-Kunden nach Cyberangriff blockiert",
+   "summary_de": "Nach einem Cybervorfall können Kunden des Fintech-Unternehmens Kontist seit Anfang Dezember nicht mehr auf ihre Bankkonten zugreifen. Dies verhindert auch die Durchführung notwendiger Zahlungen.",
+   "headline_en": "Kontist customers blocked after cyberattack",
+   "summary_en": "Following a cyberattack, Kontist customers have been unable to access their bank accounts since early December. This prevents them from making necessary payments.",
+   "at": "2026-12-11T07:06:36.447Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Jetzt-patchen-Attacken-auf-Firewalls-von-Palo-Alto-beobachtet-11555870.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Palo Alto Firewalls entdeckt",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in Firewalls von Palo Alto aus. Da dies primär IT-Infrastrukturen betrifft, ist die Relevanz für Privatpersonen gering.",
+   "headline_en": "Security Flaw in Palo Alto Firewalls Detected",
+   "summary_en": "Attackers are exploiting a security vulnerability in Palo Alto firewalls. This primarily affects enterprise IT infrastructure and has low relevance for private individuals.",
+   "at": "2026-12-11T07:07:41.505Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163234.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Gruppe Emperador deaktiviert Sicherheitssoftware",
+   "summary_de": "Die Ransomware-Gruppe Emperador nutzt ein spezielles Werkzeug, um Schutzsysteme verschiedener Hersteller auszuschalten. Dies dient dazu, Sicherheitsbarrieren vor dem eigentlichen Angriff zu umgehen.",
+   "headline_en": "Emperador Ransomware Group Disables Security Software",
+   "summary_en": "The Emperador ransomware group uses a custom tool to deactivate security software from various manufacturers. This allows them to bypass protections before launching an attack.",
+   "at": "2026-12-11T07:08:45.856Z",
    "model": "gemma4:12b"
   }
  }
