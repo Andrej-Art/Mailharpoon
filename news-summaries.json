@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-12T00:53:27.665Z",
+ "updated": "2026-12-12T15:17:03.756Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -5358,6 +5358,166 @@
    "headline_en": "Unofficial Patches for Windows NemesIIS Vulnerability",
    "summary_en": "Unofficial patches have been released for a Windows security flaw because older versions no longer receive official updates. This information is primarily relevant for IT professionals.",
    "at": "2026-12-12T00:53:27.662Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-gestützte Angriffe auf Finanz-Apps nehmen zu",
+   "summary_de": "Cyberkriminelle nutzen KI, um Sicherheitslücken in mobilen Finanz-Apps zu finden. Nutzer sollten auf aktuelle Sicherheitsupdates ihrer Banking-Apps achten, um Betrug zu verhindern.",
+   "headline_en": "AI-powered attacks on financial apps are increasing",
+   "summary_en": "Cybercriminals are using AI to find vulnerabilities in mobile financial apps. Users should ensure their banking apps are up to date to protect against potential fraud.",
+   "at": "2026-12-12T14:58:53.489Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenabfluss-bei-Zahlungsdienstleister-von-Ryanair-11558540.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ryanair und anderen Fluggesellschaften",
+   "summary_de": "Über einen Dienstleister wurden Kundendaten von über 500.000 Personen entwendet. Seien Sie vorsichtig bei verdächtigen Anfragen und achten Sie auf Phishing-Versuche.",
+   "headline_en": "Data leak affects Ryanair and other airlines",
+   "summary_en": "Data of over 500,000 people was stolen via a service provider. Be cautious of suspicious requests and watch out for potential phishing attempts.",
+   "at": "2026-12-12T15:00:01.272Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/sicherheitsvorfall-datenleck-was-tun/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck gemeldet: So reagieren Sie richtig",
+   "summary_de": "Nach einem Datenleck reicht ein neues Passwort oft nicht aus. Experten empfehlen fünf Schritte, um Ihre persönlichen Daten und Konten effektiv zu schützen.",
+   "headline_en": "Data breach reported: How to react correctly",
+   "summary_en": "A new password is often not enough after a data breach. Experts recommend five steps to effectively protect your personal data and accounts.",
+   "at": "2026-12-12T15:01:02.007Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/obi-datenleck-bei-obi-diese-bestelldaten-waren-zugaenglich-2612-216312.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei OBI: Bestelldaten von Kunden wurden gestohlen",
+   "summary_de": "Bei dem Baumarkt OBI gab es einen unbefugten Zugriff auf Kundendaten. Sie sollten daher besonders vorsichtig sein und unerwartete Nachrichten oder Anfragen kritisch prüfen.",
+   "headline_en": "Data Leak at OBI: Customer Order Details Exposed",
+   "summary_en": "The hardware store OBI reported unauthorized access to customer order data. You should be extra cautious and carefully check any unexpected messages or communications.",
+   "at": "2026-12-12T15:02:10.612Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/sicherheits-news-zum-12-12-2026-douglas-fritz-berger-etc/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei Douglas gemeldet",
+   "summary_de": "Das Unternehmen Douglas hat einen Sicherheitsvorfall gemeldet. Achten Sie auf ungewöhnliche Nachrichten oder Anfragen, die auf einen möglichen Datenabfluss hindeuten könnten.",
+   "headline_en": "Security incident reported at Douglas",
+   "summary_en": "The company Douglas has reported a security incident. Be alert for any unusual messages or requests that could indicate a potential data breach.",
+   "at": "2026-12-12T15:03:19.171Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke bei Ledger-Hardware-Wallets gefährdet Kryptowährungen",
+   "summary_de": "Eine Sicherheitslücke in der Ledger-App ermöglicht es Angreifern, private Schlüssel zu erschlagen. Betroffene Nutzer sollten die Apps sofort aktualisieren und ihre Bestände umziehen.",
+   "headline_en": "Security Flaw in Ledger Hardware Wallets Risks Crypto Assets",
+   "summary_en": "A vulnerability in the Ledger app allows attackers to derive private keys. Affected users are urged to update their apps immediately and move their funds to safety.",
+   "at": "2026-12-12T15:04:33.467Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/test/geekom-air12-2026-im-test-was-leistet-dieser-kompakte-mini-pc-337027.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Testbericht zum GEEKOM Air12 2026 Mini-PC",
+   "summary_de": "Ein Testbericht bewertet die Leistung des kompakten Mini-PCs GEEKOM Air12 2026 bei Office-Anwendungen und Streaming. Der Artikel enthält keine Informationen zu Betrugsmaschen.",
+   "headline_en": "Review of the GEEKOM Air12 2026 Mini-PC",
+   "summary_en": "A review evaluates the performance of the GEEKOM Air12 2026 mini-PC for office work and streaming. The article contains no information regarding scams or fraud.",
+   "at": "2026-12-12T15:05:50.104Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/menschenrechtspreis-2026-fuer-mimikama/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama erhält Menschenrechtspreis 2026",
+   "summary_de": "Die Plattform Mimikama wurde mit dem Menschenrechtspreis 2026 ausgezeichnet. Die Organisation schützt seit 2011 Menschen vor Kettenbriefen und anderen Betrugsmaschen.",
+   "headline_en": "Mimikama receives Human Rights Prize 2026",
+   "summary_en": "The platform Mimikama was awarded the Human Rights Prize 2026. The organization has been protecting people from chain letters and other scams since 2011.",
+   "at": "2026-12-12T15:07:04.617Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/windows-11-out-of-band-updates-kb5143899-kb5143901-fuer-bluetooth-bug/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Updates für Bluetooth-Fehler unter Windows 11",
+   "summary_de": "Microsoft hat außerplanmäßige Updates veröffentlicht, um Probleme mit Bluetooth-Freisprecheinrichtungen unter Windows 11 zu beheben. Nutzer sollten die entsprechenden Sicherheitsupdates installieren.",
+   "headline_en": "Microsoft releases updates for Bluetooth issues on Windows 11",
+   "summary_en": "Microsoft has released out-of-band updates to fix issues with Bluetooth hands-free devices on Windows 11. Users should install the relevant updates to resolve these problems.",
+   "at": "2026-12-12T15:08:24.378Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei HashiCorp HCP Terraform",
+   "summary_de": "Ein Sicherheitsvorfall bei dem Dienst HCP Terraform führte zu unbefugtem Zugriff auf Kundendaten. Der betroffene Dienst wurde zur Untersuchung vorübergehend abgeschaltet.",
+   "headline_en": "Security Breach at HashiCorp HCP Terraform",
+   "summary_en": "A security breach of the HCP Terraform service led to unauthorized access to a small subset of customer data. The service was taken offline for investigation.",
+   "at": "2026-12-12T15:09:38.579Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Hacker-Gruppe nutzt KI zur Suche nach Server-Schlüsseln",
+   "summary_de": "Die Hacker-Gruppe NemesIIS nutzt das ARTEX-KI-Framework, um nach Datenbank-Zugangsdaten und Server-Schlüsseln zu suchen. Diese Sicherheitslücke betrifft primär klassische ASP.NET-Server und IT-Infrastrukturen.",
+   "headline_en": "Hackers use AI to hunt for server keys and database credentials",
+   "summary_en": "The NemesIIS hacker group is using the ARTEX AI framework to search for database credentials and server keys. This vulnerability primarily affects classic ASP.NET servers and IT infrastructure.",
+   "at": "2026-12-12T15:11:00.146Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft meldet neue Windows-Backdoor namens ShadowWraith",
+   "summary_de": "Die russische Gruppe Turla nutzt eine Backdoor, die C#-Code direkt im Arbeitsspeicher ausführt. Da das Verhalten erst nach der Infektion festgelegt wird, ist die Schadsoftware schwer zu erkennen.",
+   "headline_en": "Microsoft details ShadowWraith Windows backdoor",
+   "summary_en": "The Turla group is using a backdoor that compiles and runs C# code directly in memory. This allows attackers to change the malware's behavior after infection to avoid detection.",
+   "at": "2026-12-12T15:12:19.117Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Ungeplantes-Windows-Update-und-Update-Probleme-11558454.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht ungeplantes Windows-Update",
+   "summary_de": "Microsoft verteilt ein ungeplantes Update für Windows. Es wird berichtet, dass die aktuellen Patchday-Updates zudem technische Probleme verursachen können.",
+   "headline_en": "Microsoft releases unplanned Windows update",
+   "summary_en": "Microsoft is distributing an unplanned Windows update. Reports indicate that current Patchday updates may also cause technical issues.",
+   "at": "2026-12-12T15:13:19.615Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/geruecht-sicherheitsforscher-abdelhamid-naceri-nightmare-eclipse-ist-wohl-tot/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gerücht über Tod des Sicherheitsforschers Abdelhamid Naceri",
+   "summary_de": "Es kursieren Gerüchte über den Tod des Sicherheitsforschers Abdelhamid Naceri. Diese Nachricht betrifft primär Fachkreise der IT-Sicherheit und keine privaten Nutzer.",
+   "headline_en": "Rumor about the death of security researcher Abdelhamid Naceri",
+   "summary_en": "Rumors are circulating regarding the death of security researcher Abdelhamid Naceri. This news primarily concerns IT security circles and does not affect private users.",
+   "at": "2026-12-12T15:14:37.970Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/sicherheitsvorfall-bei-teledata-it-nemesiis-opfer/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei TELEDATA IT betrifft Kanzleien",
+   "summary_de": "Ein mutmaßlicher Sicherheitsvorfall bei TELEDATA IT hat dazu geführt, dass Systeme für DATEV-Lösungen offline genommen wurden. Betroffene Kanzleien sollten auf mögliche Datenlecks achten.",
+   "headline_en": "Security incident at TELEDATA IT affects law firms",
+   "summary_en": "A suspected security incident at TELEDATA IT has forced systems hosting DATEV solutions offline. Affected law firms should be aware of potential data leaks.",
+   "at": "2026-12-12T15:15:52.858Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/11/sicherheits-news-zum-11-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für Apache und NGINX sowie Cisco-Schwachstelle",
+   "summary_de": "Es wurden Sicherheitsupdates für Apache und NGINX veröffentlicht. Zudem wird eine Schwachstelle im Cisco Secure Email Gateway aktiv ausgenutzt.",
+   "headline_en": "Security updates for Apache and NGINX and Cisco vulnerability",
+   "summary_en": "Security updates were released for Apache and NGINX. Additionally, a vulnerability in the Cisco Secure Email Gateway is being actively exploited.",
+   "at": "2026-12-12T15:17:03.753Z",
    "model": "gemma4:12b"
   }
  }
