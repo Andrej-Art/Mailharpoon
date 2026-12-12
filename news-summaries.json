@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-11T07:08:45.858Z",
+ "updated": "2026-12-12T00:53:27.665Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -4778,6 +4778,586 @@
    "headline_en": "Emperador Ransomware Group Disables Security Software",
    "summary_en": "The Emperador ransomware group uses a custom tool to deactivate security software from various manufacturers. This allows them to bypass protections before launching an attack.",
    "at": "2026-12-11T07:08:45.856Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/windows-microsoft-bestaetigt-windows-hello-probleme-nach-dez-2026-update/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft bestätigt Probleme mit Windows Hello nach Update",
+   "summary_de": "Microsoft hat bestätigt, dass das Update KB5135566 Probleme mit der Windows Hello for Business Funktion verursachen kann. Dies betrifft primär die Anmeldung an Systemen in Unternehmen.",
+   "headline_en": "Microsoft confirms Windows Hello issues after update",
+   "summary_en": "Microsoft confirmed that the KB5135566 update can cause issues with the Windows Hello for Business feature. This primarily affects logins on enterprise systems.",
+   "at": "2026-12-11T23:46:43.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "CISA hat Sicherheitswerkzeuge für Bundesbehörden nicht getestet",
+   "summary_de": "Ein Bericht zeigt, dass die CISA Sicherheitswerkzeuge für fast 100 Bundesbehörden nicht ausreichend getestet hat. Dies betrifft primär die IT-Infrastruktur von Regierungsstellen.",
+   "headline_en": "CISA failed to test cyber tools deployed to federal agencies",
+   "summary_en": "A report reveals that CISA did not sufficiently test security tools deployed across nearly 100 federal agencies. This issue primarily affects government IT infrastructure.",
+   "at": "2026-12-11T23:47:58.440Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/principal-investments-cyberattack-disruption-for-customers": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Investmentgiganten Principal blockiert Zugriff auf Rentenkonten",
+   "summary_de": "Ein Cyberangriff auf das Unternehmen Principal hat den Zugriff von Millionen von Kunden auf ihre Rentenkonten blockiert. Die Systeme sind derzeit offline, während die Wiederherstellung läuft.",
+   "headline_en": "Cyberattack on Principal blocks millions from accessing retirement accounts",
+   "summary_en": "A cyberattack on the investment firm Principal has blocked millions of customers from accessing their retirement accounts. Systems remain offline during the restoration process.",
+   "at": "2026-12-11T23:49:11.650Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ryanair betrifft 500.000 Passagiere",
+   "summary_de": "Ein Datenleck bei einem Zahlungsdienstleister von Ryanair hat persönliche Informationen von rund 500.000 Passagieren offengelegt. Achten Sie auf verdächtige Anfragen oder Phishing-Versuche unter Verwendung dieser Daten.",
+   "headline_en": "Ryanair data breach affects 500,000 passengers",
+   "summary_en": "A data breach at a payment service provider used by Ryanair exposed personal information of approximately 500,000 passengers. Be alert for potential phishing attempts using this data.",
+   "at": "2026-12-11T23:50:26.217Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/nasem-report-rejects-idea-cyber-force": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Think Tank spricht sich gegen neue Cyber-Einheit aus",
+   "summary_de": "Die National Academies of Sciences, Engineering, and Medicine empfiehlt gegen die Gründung einer neuen Cyber-Einheit. Stattdessen sollen bestehende Strukturen und Beschaffungsprozesse reformiert werden.",
+   "headline_en": "Think Tank rejects proposal for new Cyber Force",
+   "summary_en": "The National Academies of Sciences, Engineering, and Medicine recommends against creating a new cyber service. They suggest reforming existing workforce and acquisition processes instead.",
+   "at": "2026-12-11T23:51:39.446Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ausfall der Logitech Harmony Cloud-Dienste",
+   "summary_de": "Ein Cloud-Dienstausfall bei Logitech Harmony führt dazu, dass viele Universalfernbedienungen derzeit nicht funktionieren. Nutzer können ihre Geräte nicht wie gewohnt steuern.",
+   "headline_en": "Logitech Harmony Cloud Outage Affects Universal Remotes",
+   "summary_en": "A cloud service outage is preventing many Logitech Harmony universal remotes from functioning. Users are currently unable to control their TVs and home theater systems.",
+   "at": "2026-12-11T23:52:50.626Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/digitaler-fuehrerschein-wenn-das-betriebssystem-ueber-die-nutzung-entscheidet/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Digitaler Führerschein in Deutschland geplant",
+   "summary_de": "Ab Dezember 2026 soll der deutsche Führerschein digital auf Smartphones verfügbar sein. Dies dient der Vereinfachung des Dokumentenmitführens.",
+   "headline_en": "Digital Driver's License Planned in Germany",
+   "summary_en": "Germany plans to launch a digital driver's license on smartphones starting in December 2026. This initiative aims to make it easier to carry official documents.",
+   "at": "2026-12-11T23:54:05.960Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Cyberangriffe auf US-Arbeitslosensysteme",
+   "summary_de": "Das US-Arbeitsministerium koordiniert Maßnahmen nach Cyberangriffen auf staatliche Arbeitslosensysteme. Diese Meldung betrifft primär Behörden und IT-Infrastrukturen.",
+   "headline_en": "Cyberattacks on US Unemployment Systems",
+   "summary_en": "The US Department of Labor is coordinating with state agencies following cyberattacks on unemployment systems. This incident primarily affects government infrastructure.",
+   "at": "2026-12-11T23:55:15.058Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Cyberangriffe-in-Griechenland-Millionen-Buerger-sollen-Passwoerter-aendern-11558340.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Warnung vor Phishing-Angriffen nach Hackerangriff in Griechenland",
+   "summary_de": "Nach Angriffen auf staatliche Systeme in Griechenland sollten Bürger ihre Passwörter ändern. Achten Sie auf Phishing-Versuche, die versuchen, an Ihre Zugangsdaten zu gelangen.",
+   "headline_en": "Phishing Warning After Cyberattacks on Greek Government Systems",
+   "summary_en": "Following attacks on Greek government systems, citizens are advised to change their passwords. Be cautious of phishing attempts trying to steal your login credentials.",
+   "at": "2026-12-11T23:56:25.056Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf IT-Systeme der tschechischen Regierung",
+   "summary_de": "Das tschechische Innenministerium hat seine IT-Systeme nach einem schwerwiegenden Cyberangriff vorsorglich abgeschaltet. Da dies primär die staatliche Infrastruktur betrifft, sind Privatpersonen nicht direkt betroffen.",
+   "headline_en": "Cyberattack on Czech Government IT Systems",
+   "summary_en": "The Czech Ministry of the Interior took its IT systems offline following a serious cyberattack. This incident primarily affects government infrastructure and does not directly target private individuals.",
+   "at": "2026-12-11T23:57:39.354Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstellen in Python-Bibliothek orjson entdeckt",
+   "summary_de": "Mehrere kritische Sicherheitslücken in der Python-Bibliothek orjson wurden entdeckt. Diese könnten von Angreifern ausgenutzt werden, um Code auszuführen oder auf sensible Daten zuzugreifen.",
+   "headline_en": "Critical flaws found in Python library orjson",
+   "summary_en": "Multiple critical vulnerabilities in the orjson Python library have been discovered. Attackers could exploit these flaws to execute arbitrary code or access sensitive information.",
+   "at": "2026-12-11T23:58:49.735Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für FL Studio gegen Schadcode",
+   "summary_de": "Die Software FL Studio hat eine Sicherheitslücke, die das Ausführen von Schadcode durch manipulierte Projektdateien ermöglicht. Nutzer sollten die Software umgehend auf die neueste Version aktualisieren.",
+   "headline_en": "Security Update for FL Studio to Fix Code Execution Flaw",
+   "summary_en": "FL Studio has a vulnerability that allows malicious code to run via specially crafted project files. Users should update their software to the latest version immediately to stay protected.",
+   "at": "2026-12-12T00:00:08.143Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Polizei beschlagnahmt Ransomware-Websites der Gruppe BlackSuit",
+   "summary_de": "Die Polizei hat Webseiten der Ransomware-Gruppe BlackSuit beschlagnahmt. Diese Maßnahme erfolgt im Rahmen einer laufenden Untersuchung gegen die kriminelle Gruppe.",
+   "headline_en": "Police Seize Ransomware Sites Linked to BlackSuit Group",
+   "summary_en": "Police have seized websites belonging to the BlackSuit ransomware gang. This action is part of an ongoing investigation into the criminal group's activities.",
+   "at": "2026-12-12T00:01:24.281Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Vite-Entwicklungstool für Schadsoftware ausgenutzt",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke im Frontend-Tool Vite aus, um Schadsoftware zu installieren. Da dies primär Entwickler betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Vite Development Tool Flaw Exploited to Deploy Malware",
+   "summary_en": "Attackers are exploiting a security flaw in the Vite frontend tool to deploy a command-and-control framework. This primarily affects developers and poses little risk to private users.",
+   "at": "2026-12-12T00:02:39.558Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken in Einwanderungssystemen von sechs Ländern entdeckt",
+   "summary_de": "Ein Forscher hat Sicherheitslücken in den Passsystemen von sechs Ländern gefunden und Daten von Prominenten sowie Politikern veröffentlicht. Dies betrifft primär staatliche Infrastrukturen.",
+   "headline_en": "Security vulnerabilities in immigration systems of six countries discovered",
+   "summary_en": "A researcher discovered and exploited vulnerabilities in the passport systems of six countries, leaking data of celebrities and politicians. This primarily affects government infrastructure.",
+   "at": "2026-12-12T00:03:53.754Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Nestlé bestätigt Datenleck nach Hackerangriff",
+   "summary_de": "Hacker haben Zugriff auf Daten von Mitarbeitern, Partnern und Kunden von Nestlé erlangt. Seien Sie vorsichtig bei verdächtigen Anfragen oder Nachrichten, die auf diese Daten Bezug nehmen.",
+   "headline_en": "Nestlé confirms data breach following hacker attack",
+   "summary_en": "Hackers gained access to data belonging to Nestlé employees, partners, and consumers. Be cautious of suspicious requests or messages that may reference this leaked information.",
+   "at": "2026-12-12T00:05:04.486Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/smartphones/iphone-fernsperre-336937.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Apple ermöglicht Fernsperre von Apps bei Zahlungsverzug",
+   "summary_de": "Apple erlaubt Kreditgebern, iPhone-Apps aus der Ferne zu sperren, wenn Nutzer Zahlungen nicht leisten. Es ist unklar, ob diese Praxis in Deutschland rechtlich zulässig ist.",
+   "headline_en": "Apple enables remote app locking for overdue payments",
+   "summary_en": "Apple allows creditors to remotely lock iPhone apps if users fail to make payments. It remains unclear whether this practice is legally permitted in Germany.",
+   "at": "2026-12-12T00:06:17.392Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Mobilfunknetzen für Unternehmen",
+   "summary_de": "Der Bericht konzentriert sich auf die Netzwerksicherheit von Unternehmen und Mobilfunkanbietern. Da es sich um IT-Infrastruktur handelt, ist dies für Privatpersonen nicht relevant.",
+   "headline_en": "Security Gaps in Mobile Networks for Enterprises",
+   "summary_en": "The report focuses on network security for businesses and mobile carriers. As it concerns IT infrastructure, it is not relevant for private individuals.",
+   "at": "2026-12-12T00:07:28.193Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/hackers-reportedly-breached-two-pentagon-networks": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Hackangriff auf US-Militärnetzwerke",
+   "summary_de": "Berichten zufolge haben Hacker zwei Netzwerke des US-Cyberkommandos infiltriert. Die Angreifer sollen dabei möglicherweise ein modifiziertes KI-Werkzeug verwendet haben.",
+   "headline_en": "Hackers Breach US Military Networks",
+   "summary_en": "Hackers reportedly breached two US Cyber Command networks. Investigators suspect that the attackers may have used a modified AI tool to carry out the breach.",
+   "at": "2026-12-12T00:08:38.393Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/HashiCorp-Angreifer-kapern-Bot-Accounts-und-greifen-GitHub-Repositories-an-11558108.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei HashiCorp betrifft Terraform und Vault",
+   "summary_de": "Bei dem IT-Dienstleister HashiCorp wurden sensible Daten gestohlen. Da dies primär professionelle Cloud-Infrastruktur-Tools betrifft, sind Privatpersonen kaum betroffen.",
+   "headline_en": "Data leak at HashiCorp affects Terraform and Vault",
+   "summary_en": "Sensitive data was leaked at HashiCorp. Since this primarily affects professional cloud infrastructure tools, private individuals are unlikely to be impacted.",
+   "at": "2026-12-12T00:09:48.462Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117768055835818722": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Deutschen Rentenversicherung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails mit einem angeblichen Rentenbescheid. Klicken Sie nicht auf Links in solchen Nachrichten, um Ihre Daten nicht an Kriminelle zu übermitteln.",
+   "headline_en": "Phishing email impersonating the German Pension Insurance",
+   "summary_en": "Scammers are sending fake emails regarding a recalculated pension notice. Do not click on any links in such messages to avoid sharing your personal data with criminals.",
+   "at": "2026-12-12T00:11:10.856Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Google-knackt-Bitcoin-in-21-Sekunden-auf-dem-Papier-11557804.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Quantencomputer könnten Bitcoin-Verschlüsselung knacken",
+   "summary_de": "Ein Forschungspapier zeigt, dass vernetzte Quantencomputer die Bitcoin-Kryptografie theoretisch in 21 Sekunden knacken könnten. Die dafür benötigte Hardware existiert jedoch aktuell noch nicht.",
+   "headline_en": "Quantum computers could crack Bitcoin encryption",
+   "summary_en": "A research paper suggests that networked quantum computers could theoretically crack Bitcoin's cryptography in 21 seconds. However, the necessary hardware does not exist yet.",
+   "at": "2026-12-12T00:12:14.937Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hackerangriffe auf Microsoft IIS2Bleed Schwachstelle",
+   "summary_de": "Cyberkriminelle versuchen, eine Sicherheitslücke im Windows HTTP.sys Treiber auszunutzen. Da dies primär Server-Infrastrukturen betrifft, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Hackers Probe Microsoft IIS2Bleed Vulnerability",
+   "summary_en": "Threat actors are attempting to exploit a vulnerability in the Windows HTTP.sys driver. This primarily affects server infrastructure and has little direct impact on private users.",
+   "at": "2026-12-12T00:13:27.758Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163276.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Einwanderungssystemen von sechs Staaten",
+   "summary_de": "Sicherheitslücken in Einwanderungssystemen haben Passdaten von Politikern und Prominenten offengelegt. Da es sich primär um Staatsanfragen und hochrangige Personen handelt, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Data leak in immigration systems of six countries",
+   "summary_en": "Security flaws in immigration systems exposed passport data of politicians and celebrities. The risk to private individuals is low as it primarily affects high-ranking figures.",
+   "at": "2026-12-12T00:14:36.663Z",
+   "model": "gemma4:12b"
+  },
+  "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Kryptowährungsbörse Cryptomus wechselt Marke und nutzt Botnetz-Struktur",
+   "summary_de": "Die sanktionierte Kryptowährungsbörse Cryptomus wechselt zu einer neuen Marke und nutzt eine Botnetz-Infrastruktur, um bei Sperrungen schnell neue Webseiten zu erstellen.",
+   "headline_en": "Cryptocurrency Exchange Cryptomus Rebrands and Adopts Botnet Model",
+   "summary_en": "The sanctioned cryptocurrency exchange Cryptomus is rebranding and using a botnet-like infrastructure to quickly switch storefronts if its domains are seized or blocked.",
+   "at": "2026-12-12T00:15:49.141Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI-Agent entdeckt Schwachstelle in Online-Shop",
+   "summary_de": "Ein KI-Agent konnte in einem Test einen Online-Shop dazu bringen, einen Fernseher für nur einen Cent zu verkaufen. Dieser Bericht konzentriert sich auf technische Sicherheitsanalysen für Unternehmen.",
+   "headline_en": "AI Agent Discovers Vulnerability in Online Shop",
+   "summary_en": "An AI agent successfully tested a retail site by placing an order for one cent instead of the full price. This report focuses on technical security assessments for businesses.",
+   "at": "2026-12-12T00:17:02.077Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/auch-unter-android-uralte-luecken-im-tcp-ip-stack-von-linux-verleihen-root-zugriff-2612-216282.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Alte Linux-Kernel-Lücken ermöglichen Root-Zugriff",
+   "summary_de": "Zwei seit Jahren bekannte Sicherheitslücken im Linux-Kernel ermöglichen eine Rechteausweitung. Dies betrifft vor allem technische Anpassungen und das Rooten von Android-Geräten.",
+   "headline_en": "Old Linux Kernel Vulnerabilities Allow Root Access",
+   "summary_en": "Two long-known security flaws in the Linux kernel allow for privilege escalation. This primarily affects technical modifications and the rooting of Android devices.",
+   "at": "2026-12-12T00:18:09.674Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Sicherheitsreleases-Samba-Updates-stopfen-kritische-Sicherheitsluecke-11557639.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für Samba-Software veröffentlicht",
+   "summary_de": "Die Entwickler von Samba haben Updates zur Behebung schwerwiegender Sicherheitslücken veröffentlicht. Diese Meldung richtet sich primär an Systemadministratoren.",
+   "headline_en": "Security update released for Samba software",
+   "summary_en": "The Samba development team has released updates to fix serious security vulnerabilities. This information is primarily relevant for system administrators.",
+   "at": "2026-12-12T00:19:06.710Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei GitHub betrifft interne Repositories von Unternehmenskunden",
+   "summary_de": "GitHub bestätigte den Diebstahl von Daten aus rund 4.300 internen Repositories durch einen Supply-Chain-Angriff. Die betroffenen Daten stammen primär von Unternehmenskunden der Plattform.",
+   "headline_en": "GitHub confirms data exposure in 4,300 internal repositories",
+   "summary_en": "GitHub confirmed that a supply chain attack exposed data from approximately 4,300 internal repositories. The leaked information primarily belongs to the platform's enterprise customers.",
+   "at": "2026-12-12T00:20:21.118Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/datenschutz/falsches-sicherheitsgefuehl-20-apps-zum-aufspueren-versteckter-kameras-versagten-336926.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnung vor Apps zum Aufspüren versteckter Kameras",
+   "summary_de": "Ein Test von 20 verschiedenen Apps zum Finden versteckter Kameras zeigte, dass keine zuverlässig funktioniert. Nutzer sollten vorsichtig sein, da diese Anwendungen oft kostenpflichtig sind.",
+   "headline_en": "Warning: Apps for detecting hidden cameras fail to work",
+   "summary_en": "A test of 20 different apps designed to find hidden cameras revealed that none worked reliably. Users should be cautious as many of these applications are paid services.",
+   "at": "2026-12-12T00:21:27.736Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/nach-cyberangriffen-auf-us-behoerden-arbeitslosenantraege-verstorbener-stark-gestiegen-2612-216279.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf US-Arbeitslosenversicherung gefährden Bankdaten",
+   "summary_de": "Cyberangriffe auf Systeme der Arbeitslosenversicherung in den USA haben zum Diebstahl von Bankdaten geführt. Betroffene sollten ihre Konten auf unbefugte Änderungen prüfen.",
+   "headline_en": "Cyberattacks on US Unemployment Insurance Compromise Bank Data",
+   "summary_en": "Cyberattacks on unemployment insurance systems in the USA have led to the theft of bank details. Affected individuals should check their accounts for unauthorized changes.",
+   "at": "2026-12-12T00:22:30.323Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "GitHub meldet Sicherheitsvorfall bei internen Repositories",
+   "summary_de": "GitHub gab bekannt, dass Hacker im Mai Zugriff auf etwa 4.300 interne Repositories erlangt haben. Da es sich um interne Daten handelt, sind private Nutzer derzeit nicht direkt betroffen.",
+   "headline_en": "GitHub reports security breach of internal repositories",
+   "summary_en": "GitHub announced that hackers accessed approximately 4,300 internal repositories in May. Since these are internal repositories, private users are not directly affected.",
+   "at": "2026-12-12T00:23:36.976Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/11/updates-chrome-edge-firefox-thunderbird-8-10-dez-2026/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für Chrome, Edge, Firefox und Thunderbird",
+   "summary_de": "Die Browser Google Chrome, Microsoft Edge und Firefox sowie der Mail-Client Thunderbird erhielten wichtige Sicherheitsupdates. Sie sollten Ihre Software zeitnah aktualisieren, um Sicherheitslücken zu schließen.",
+   "headline_en": "Security updates for Chrome, Edge, Firefox, and Thunderbird",
+   "summary_en": "Security updates have been released for Google Chrome, Microsoft Edge, Firefox, and the Thunderbird mail client. You should update your software promptly to close potential security gaps.",
+   "at": "2026-12-12T00:24:46.039Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Passdaten-von-Politikern-und-Promis-London-prueft-moegliches-Datenleck-11557767.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Reisepässen von Prominenten",
+   "summary_de": "Ein Sicherheitsforscher soll Zugriff auf sensible Daten von Prominenten erlangt haben. Die britische Regierung untersucht den Vorfall derzeit.",
+   "headline_en": "Data Leak of Celebrity Passports Exposed",
+   "summary_en": "A security researcher allegedly gained access to sensitive data of celebrities. The British government is currently investigating the incident.",
+   "at": "2026-12-12T00:25:41.848Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/orjson-python-bibliothek-mit-238-millionen-downloads-pro-monat-ist-angreifbar-2612-216275.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in der Python-Bibliothek Orjson",
+   "summary_de": "Die weit verbreitete Python-Bibliothek Orjson weist eine Sicherheitslücke auf, die das Einschleusen von Schadcode ermöglicht. Da der Entwickler nicht reagiert, bleibt die Lücke weiterhin bestehen.",
+   "headline_en": "Security vulnerability in the Orjson Python library",
+   "summary_en": "The widely used Orjson Python library has a vulnerability that allows malicious code to be injected. The issue remains open as the maintainer has not responded to reports.",
+   "at": "2026-12-12T00:26:47.061Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Sicherheitslücken bei F5-Netzwerkprodukten gemeldet",
+   "summary_de": "F5 Networks warnt vor Sicherheitslücken in ihren BIG-IP APM und KI-Sicherheitslösungen. Diese Schwachstellen wurden bereits in Angriffen ausgenutzt und erfordern sofortige Updates.",
+   "headline_en": "Security vulnerabilities reported in F5 network products",
+   "summary_en": "F5 Networks warned customers about vulnerabilities in BIG-IP APM and AI security tools. These flaws have already been exploited in attacks and require immediate patching.",
+   "at": "2026-12-12T00:27:58.126Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Schwachstelle in Microsoft SharePoint wird ausgenutzt",
+   "summary_de": "Ein Sicherheitsfehler in Microsoft SharePoint wurde von Hackern ausgenutzt, bevor ein Patch verfügbar war. Diese Sicherheitslücke betrifft primär Unternehmen und IT-Infrastrukturen.",
+   "headline_en": "Microsoft SharePoint Zero-Day Exploit Identified",
+   "summary_en": "A security flaw in Microsoft SharePoint was exploited by a cyber espionage group before a patch was released. This vulnerability primarily affects enterprise IT environments.",
+   "at": "2026-12-12T00:29:10.149Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-und-quantencomputer-was-bitcoin-und-ethereum-wirklich-gefaehrlich-werden-koennte-2612-216137.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI und Quantencomputer könnten Kryptowährungen gefährden",
+   "summary_de": "Künstliche Intelligenz und Quantencomputer könnten die Sicherheit von Kryptowährungen wie Bitcoin gefährden. Es gibt jedoch bereits technische Gegenmaßnahmen gegen diese Bedrohungen.",
+   "headline_en": "AI and quantum computers could threaten cryptocurrencies",
+   "summary_en": "Artificial intelligence and quantum computers could jeopardize the security of cryptocurrencies like Bitcoin. However, technical countermeasures are already being developed.",
+   "at": "2026-12-12T00:30:11.726Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Sicherheitsluecken-in-FortiManager-IIS-PAN-OS-und-TeamCity-attackiert-11557204.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitswarnung vor Angriffen auf FortiManager, IIS, PAN-OS und TeamCity",
+   "summary_de": "Die US-Behörde CISA warnt vor Angriffen auf verschiedene Softwarelösungen. Diese Meldung richtet sich primär an IT-Administratoren und betrifft keine privaten Endanwender.",
+   "headline_en": "Security Warning: Attacks on FortiManager, IIS, PAN-OS, and TeamCity",
+   "summary_en": "The US agency CISA warns of cyberattacks targeting various software platforms. This news primarily affects IT professionals and does not target private consumers.",
+   "at": "2026-12-12T00:31:27.734Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Anmeldeprobleme bei Windows Hello nach Sicherheitsupdate",
+   "summary_de": "Ein aktuelles Sicherheitsupdate von Microsoft führt bei einigen Nutzern dazu, dass sie sich nicht mehr mit Windows Hello anmelden können. Microsoft arbeitet bereits an einer Lösung für diesen Fehler.",
+   "headline_en": "Windows Hello login issues after Microsoft security update",
+   "summary_en": "A recent Microsoft security update is preventing some users from signing in with Windows Hello. Microsoft is currently working on a fix for this issue.",
+   "at": "2026-12-12T00:32:34.067Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "GitLab integriert versteckte Anweisungen für KI-Agenten",
+   "summary_de": "GitLab hat versteckte Befehle in seinen Produktseiten eingebaut, die KI-Agenten zu Dateien auf der GitLab-Webseite führen können. Dies betrifft primär die Interaktion von KI-Tools mit Software-Entwicklungsprozessen.",
+   "headline_en": "GitLab embeds hidden instructions for AI agents",
+   "summary_en": "GitLab has included hidden instructions in its product pages that can direct AI agents to files on its website. This primarily affects how AI tools interact with software development tasks.",
+   "at": "2026-12-12T00:33:53.287Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/neben-nemesiis-weitere-aktiv-ausgenutzte-iis-luecke-gefaehrdet-windows-server-2612-216265.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Microsoft IIS-Webserver bekannt",
+   "summary_de": "Eine Sicherheitslücke im IIS-Webserver ermöglicht das Einschleusen von Schadcode. Microsoft hat bereits ein Notfallupdate zur Behebung des Problems veröffentlicht.",
+   "headline_en": "Security vulnerability in Microsoft IIS web server identified",
+   "summary_en": "A security flaw in the IIS web server allows for the injection of malicious code. Microsoft has released an emergency update to fix the issue.",
+   "at": "2026-12-12T00:34:56.656Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/microsoft-notfall-update-server-sicherheitsluecke-1778146": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Notfall-Update für kritische Server-Sicherheitslücke",
+   "summary_de": "Eine Sicherheitslücke in Microsoft-Webservern wird bereits von Hackern ausgenutzt. Sie sollten die bereitgestellten Notfall-Updates umgehend installieren, um einen unbefugten Zugriff zu verhindern.",
+   "headline_en": "Microsoft releases emergency update for critical server security flaw",
+   "summary_en": "Hackers are actively exploiting a security vulnerability in Microsoft web server software. Users should install the emergency updates immediately to prevent unauthorized access.",
+   "at": "2026-12-12T00:36:05.084Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ihk-jahresabschluss-phishing-mail-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der IHK warnt vor Betrug",
+   "summary_de": "Betrüger versenden gefälschte E-Mails zum angeblichen IHK-Jahresabschluss 2026. Die DIHK warnt davor, auf solche Anfragen zu reagieren, da diese nicht von der Organisation stammen.",
+   "headline_en": "Phishing emails posing as IHK warnings",
+   "summary_en": "Scammers are sending fake emails regarding the 2026 IHK annual closing. The DIHK warns that these messages are fraudulent and do not come from the official organization.",
+   "at": "2026-12-12T00:37:15.841Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/usaid-bill-gates-173-milliarden-foerderempfaenger/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Faktencheck zu USAID und Bill Gates",
+   "summary_de": "Eine Analyse zeigt, dass die Summe der Förderungen von USAID und Bill Gates keine direkte Kontrolle oder Geldflüsse zwischen den Parteien belegt. Es handelt sich um eine Fehlinterpretation von Daten.",
+   "headline_en": "Fact Check: USAID and Bill Gates Funding",
+   "summary_en": "An analysis shows that the total funding from USAID and Bill Gates does not prove direct control or money flow between the parties. It is a misinterpretation of the data.",
+   "at": "2026-12-12T00:38:23.217Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Admin-Sonderschichten-Weitere-IIS-Luecke-mit-ungeplantem-Windows-Update-11557012.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft veröffentlicht Update für IIS-Sicherheitslücke",
+   "summary_de": "Microsoft hat ein ungeplantes Update veröffentlicht, um eine Sicherheitslücke im IIS-Webserver zu schließen. Diese Information richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Microsoft releases update for IIS security vulnerability",
+   "summary_en": "Microsoft has released an unplanned update to patch a security vulnerability in the IIS web server. This information is primarily relevant for IT administrators and companies.",
+   "at": "2026-12-12T00:39:24.919Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163262.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Nordkoreanische Hackergruppe enttarnt sich durch Fehler",
+   "summary_de": "Eine nordkoreanische Hackergruppe hat ihre Spionage-Infrastruktur versehentlich öffentlich auf GitHub zugänglich gemacht. Dies führte zur Enttarnung der Hintermänner der Kampagne.",
+   "headline_en": "North Korean Hacker Group Exposed by Own Mistake",
+   "summary_en": "A North Korean hacking group accidentally made its espionage infrastructure public on GitHub. This error led to the identification of the individuals behind the campaign.",
+   "at": "2026-12-12T00:40:29.286Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spionage-Software auf iPhone von thailändischem Oppositionsführer entdeckt",
+   "summary_de": "Ein thailändischer Oppositionsführer wurde mehrfach mit Spionage-Software infiziert. Die Schadsoftware konnte Neustarts und iOS-Updates überdauern, um Nachrichten zu stehlen.",
+   "headline_en": "Spyware discovered on iPhone of Thai opposition leader",
+   "summary_en": "A Thai opposition leader's iPhone was infected with spyware multiple times. The malware was designed to survive reboots and iOS updates to steal messages.",
+   "at": "2026-12-12T00:41:42.577Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/meta-urteil-facebook-nutzung-werbeprofile/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "EU-Gericht schränkt personalisierte Werbung von Meta ein",
+   "summary_de": "Das EU-Gericht hat entschieden, dass die reine Nutzung von Facebook nicht ausreicht, um Werbeprofile zu erstellen. Nutzer sollten darauf achten, ob Meta die erforderlichen Einwilligungen korrekt einholt.",
+   "headline_en": "EU Court restricts Meta's personalized advertising",
+   "summary_en": "The EU Court ruled that simply using Facebook does not justify creating advertising profiles. Users should be aware that Meta must still meet strict requirements for obtaining consent.",
+   "at": "2026-12-12T00:42:56.787Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/qr-briefmasche-eisenach-fuenfstelliger-schaden/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrug durch gefälschte Bankbriefe in Eisenach",
+   "summary_de": "In Eisenach wurden gefälschte Bankbriefe versendet, mit denen Täter bereits fünfstellige Beträge erbeutet haben. Seien Sie vorsichtig bei Briefen, die zur Überweisung von Geld auffordern.",
+   "headline_en": "Fraudulent bank letters reported in Eisenach",
+   "summary_en": "Fake bank letters were sent in the Eisenach area, resulting in five-figure losses. Be cautious with any letters requesting money transfers and verify them with your bank.",
+   "at": "2026-12-12T00:44:16.433Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken in Citrix NetScaler Produkten behoben",
+   "summary_de": "Citrix hat Sicherheitsupdates für NetScaler Produkte veröffentlicht, um kritische Schwachstellen zu schließen. Diese Lücken könnten es Angreifern ermöglichen, die Authentifizierung zu umgehen.",
+   "headline_en": "Citrix patches critical vulnerabilities in NetScaler products",
+   "summary_en": "Citrix has released security updates to address critical flaws in NetScaler products. These vulnerabilities could allow attackers to bypass authentication or execute remote code.",
+   "at": "2026-12-12T00:45:22.006Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/erste-bank-mail-kartenantrag-rueckruf-phishing/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Erste Bank warnt vor Kartenantrag",
+   "summary_de": "Betrüger versenden E-Mails, die einen angeblichen Kartenantrag bestätigen. Sie fordern Sie auf, eine Telefonnummer anzurufen, um die Identität zu prüfen.",
+   "headline_en": "Phishing email in the name of Erste Bank warns of card application",
+   "summary_en": "Scammers are sending emails claiming a new bank card has been requested. They ask you to call a provided phone number to verify the request.",
+   "at": "2026-12-12T00:46:33.552Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/muslim-verbietet-merry-christmas-ki-video/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Video über Weihnachtsgrüße entlarvt",
+   "summary_de": "Ein Video, das behauptet, ein Muslim verbiete Weihnachtsgrüße, wurde als KI-generiert identifiziert. Der Beitrag wurde bereits früher im Jahr veröffentlicht.",
+   "headline_en": "AI-generated video about Christmas greetings debunked",
+   "summary_en": "A video claiming a Muslim forbids Christmas greetings was identified as AI-generated. The post had already been documented earlier in the year.",
+   "at": "2026-12-12T00:47:45.770Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Bösartige Chrome-Erweiterung manipuliert Online-Banküberweisungen",
+   "summary_de": "Eine schädliche Browser-Erweiterung namens WalletLink kann Online-Banking-Sitzungen übernehmen. Sie ändert heimlich Empfänger oder Beträge bei Überweisungen auf Windows-PCs.",
+   "headline_en": "Malicious Chrome Extension Hijacks Online Bank Transfers",
+   "summary_en": "A malicious Chrome extension called WalletLink can take over online banking sessions. It secretly changes the recipient or the amount of transfers made by users on Windows computers.",
+   "at": "2026-12-12T00:48:58.283Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/personal-und-kundendaten-dhl-verzeichnet-unbefugten-datenzugriff-2612-216255.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei DHL: Unbefugter Zugriff auf Kundendaten",
+   "summary_de": "Drittanbieter haben über interne Konten bei DHL auf Daten aus dem Personal- und Geschäftskundenbereich zugegriffen. Seien Sie vorsichtig bei verdächtigen Anfragen oder Nachrichten von DHL.",
+   "headline_en": "Data Leak at DHL: Unauthorized Access to Customer Data",
+   "summary_en": "Third parties accessed personal and business customer data via internal DHL accounts. Be cautious of any suspicious messages or requests claiming to be from DHL.",
+   "at": "2026-12-12T00:50:04.263Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-microsoft-365-copilot-sicher-integrieren-und-administrieren-2612-216256.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zur Administration von Microsoft 365 Copilot",
+   "summary_de": "Ein Online-Workshop bietet IT-Administratoren Schulungen zur sicheren Integration und Verwaltung von Microsoft 365 Copilot an. Diese Information richtet sich primär an Fachpersonal.",
+   "headline_en": "Workshop on Administering Microsoft 365 Copilot",
+   "summary_en": "An online workshop offers IT administrators training on the secure integration and management of Microsoft 365 Copilot. This information is primarily intended for technical staff.",
+   "at": "2026-12-12T00:51:07.644Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/cyberangriff-shinyhhnters-erbeutet-beim-fbi-daten-von-100-000-menschen-2612-216254.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Daten von 100.000 Personen bei FBI-Hack gestohlen",
+   "summary_de": "Die Hackergruppe Shinyhunters hat Daten von mindestens 100.000 Personen, darunter möglicherweise auch US-Richter, bei einem Angriff auf das FBI erbeutet.",
+   "headline_en": "Data of 100,000 people stolen in FBI cyberattack",
+   "summary_en": "The hacking group Shinyhunters stole data from at least 100,000 people, possibly including US judges, during a cyberattack on the FBI.",
+   "at": "2026-12-12T00:52:16.381Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/11/inoffizielle-windows-0patch-fixes-fuer-nemesiis-schwachstelle-cve-2026-142748/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Inoffizielle Patches für Windows-Schwachstelle NemesIIS",
+   "summary_de": "Es wurden inoffizielle Patches für eine Sicherheitslücke in Windows veröffentlicht, da ältere Versionen keine offiziellen Updates mehr erhalten. Diese Information richtet sich primär an IT-Experten und Systemadministratoren.",
+   "headline_en": "Unofficial Patches for Windows NemesIIS Vulnerability",
+   "summary_en": "Unofficial patches have been released for a Windows security flaw because older versions no longer receive official updates. This information is primarily relevant for IT professionals.",
+   "at": "2026-12-12T00:53:27.662Z",
    "model": "gemma4:12b"
   }
  }
