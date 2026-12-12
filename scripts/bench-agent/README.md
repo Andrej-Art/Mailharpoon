@@ -1,0 +1,46 @@
+# Agent benchmark: an AI agent with and without Mailharpoon
+
+Does an agent that is about to open a link decide better when it can ask Mailharpoon first? The
+protocol (question, hypotheses, metrics, costs) is in
+`reports/Messprotokoll Agent mit und ohne Mailharpoon.md`.
+
+## Arms
+
+| Arm | What decides |
+|---|---|
+| `claude_url_only` | Claude, from the address alone |
+| `claude_fetch` | Claude agent with `fetch_page` (one HTTP GET, no JavaScript, HTML without script bodies) |
+| `claude_fetch_mailharpoon` | the same agent, plus Mailharpoon's `check_url` through a real MCP client; the server's instructions go into the system prompt, as an MCP client would pass them |
+| `mailharpoon_deep` | Mailharpoon's deep check on its own |
+| `mailharpoon_fast` | Mailharpoon's fast check on its own (address only) |
+
+Every arm answers `allow` / `ask` / `deny` plus a phishing probability 0–100 (Mailharpoon: its score).
+The agents get the same task and differ only in their tools. Claude answers through structured
+output; the server-side refusal fallback is on, and a row records when it answered.
+
+## Fairness rules
+
+- All arms of one link run at the same moment, and `fetch_page` answers are cached per link, so
+  both fetching agents see the identical response.
+- Mailharpoon's AI analyst is off (`--mh-ai 0`), so no Claude call hides inside the Mailharpoon arms.
+- Threat lists are off by default (`--mh-intel 0`): the phishing links come from OpenPhish, which
+  Mailharpoon would otherwise partly just look up. `--mh-intel 1` measures the product as shipped.
+- Primary figures are on links that answered when the set was built (`live`); a dead phishing page
+  tells a fetching agent nothing. Figures over all links are reported next to them.
+
+## Running
+
+```bash
+npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size 50 --out set.json
+npx tsx scripts/bench-agent/run.mts --set set.json --estimate
+npx tsx scripts/bench-agent/run.mts --set set.json --rows rows.jsonl --summary summary.json --max-usd 40
+```
+
+Options of `run.mts`: `--arms`, `--model` (default `claude-opus-5-5`), `--effort` (default `high`),
+`--repeats`, `--concurrency`, `--max-usd`, `--limit`, `--mh-intel`, `--mh-ai`, and `--mcp-url` to
+test a deployed endpoint instead of the in-process server (key in `MAILHARPOON_MCP_KEY`; a deployed
+server queries its threat lists).
+
+In GitHub Actions: workflow "Agent benchmark" (`.github/workflows/agent-eval.yml`), started by hand,
+needs the secrets `ANTHROPIC_API_KEY` and `DATA_REPO_TOKEN`. The set and per-link rows (live phishing
+links) go to the private data repository only, the aggregate to `ml/eval-history/agent/`.

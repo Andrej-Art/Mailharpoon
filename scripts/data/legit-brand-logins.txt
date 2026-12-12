@@ -1,0 +1,49 @@
+# Official login pages of brands that phishing imitates most, and of German banks, mail and
+# parcel services. Legitimate pages that look like phishing targets on purpose: a detector that
+# flags a page because it asks for a password belongs in this set's false alarms.
+# Collected 2026-12-12 for the MCP comparison (reports/Phishing MCPs im Vergleich.md).
+https://accounts.google.com/signin/v2/identifier
+https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+https://login.live.com/login.srf
+https://www.paypal.com/signin
+https://www.amazon.de/ap/signin
+https://appleid.apple.com/sign-in
+https://www.facebook.com/login/
+https://www.instagram.com/accounts/login/
+https://www.linkedin.com/login
+https://www.netflix.com/de/login
+https://secure.chase.com/web/auth/dashboard
+https://www.bankofamerica.com/online-banking/sign-in/
+https://banking.dkb.de/login
+https://meine.deutsche-bank.de/trxm/db/
+https://www.commerzbank.de/banking/
+https://www.sparkasse.de/service/online-banking.html
+https://www.berliner-sparkasse.de/de/home/onlinebanking.html
+https://banking.ing.de/app/login
+https://app.n26.com/login
+https://www.comdirect.de/lp/wt/login
+https://www.postbank.de/privatkunden/online-banking.html
+https://www.volksbank-mittelhessen.de/banking-private/entry
+https://www.dhl.de/de/privatkunden/kundenkonto/login.html
+https://www.dpd.com/de/de/mydpd-anmelden/
+https://kundenkonto.telekom.de/
+https://login.web.de/
+https://www.gmx.net/
+https://www.ebay.de/signin/
+https://www.kleinanzeigen.de/m-einloggen.html
+https://www.otto.de/user/login
+https://www.zalando.de/login
+https://login.yahoo.com/
+https://github.com/login
+https://www.dropbox.com/login
+https://store.steampowered.com/login/
+https://www.coinbase.com/signin
+https://www.binance.com/en/login
+https://www.elster.de/eportal/login/softpw
+https://www.vodafone.de/meinvodafone/account/login
+https://www.o2online.de/ecare/login
+https://www.1und1.de/login
+https://id.atlassian.com/login
+https://signin.aws.amazon.com/signin
+https://www.office.com/login
+https://outlook.live.com/owa/

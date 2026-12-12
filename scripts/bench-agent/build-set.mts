@@ -1,0 +1,88 @@
+// Builds the link set for the agent benchmark at run time, because phishing pages live for hours.
+//   npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size 50 --out set.json
+// Sets: fresh OpenPhish links (one per registrable domain, only pages that still answer), random
+// legitimate home pages outside the Tranco top 300k, official login pages of often imitated
+// brands, and legitimate pages on hosting platforms. Every link is probed once; "live" means it
+// answered with a status below 400.
+import { readFileSync, writeFileSync } from "node:fs";
+import { parse } from "tldts";
+import { safeFetch } from "../../src/lib/net/safe-fetch";
+
+const args = process.argv.slice(2);
+const opt = (name: string, dflt?: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : dflt;
+};
+const SIZE = Number(opt("size", "50"));
+const OUT = opt("out", "set.json")!;
+const TRANCO = opt("tranco");
+const seed = Number(opt("seed", new Date().toISOString().slice(0, 10).replace(/-/g, "")));
+
+function shuffle<T>(xs: T[], s0: number): T[] {
+  const a = [...xs];
+  let s = s0;
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 1103515245 + 12345) % 2 ** 31;
+    const j = s % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const lines = (file: string) => readFileSync(file, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+
+async function probe(urls: string[], concurrency = 12): Promise<Map<string, boolean>> {
+  const live = new Map<string, boolean>();
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: concurrency }, async () => {
+      while (i < urls.length) {
+        const url = urls[i++];
+        const r = await safeFetch(url, { timeoutMs: 10_000 });
+        live.set(url, r.ok && (r.status ?? 999) < 400);
+      }
+    }),
+  );
+  return live;
+}
+
+interface Item {
+  set: string;
+  label: 0 | 1;
+  url: string;
+  live: boolean;
+}
+
+const items: Item[] = [];
+
+// Fresh phishing: oversample, keep the first SIZE that still answer.
+const feed = await (await fetch("https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt")).text();
+const seen = new Set<string>();
+const candidates = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /^https?:\/\//.test(l)), seed).filter((u) => {
+  const d = parse(u, { allowPrivateDomains: true }).domain;
+  if (!d || seen.has(d)) return false;
+  seen.add(d);
+  return true;
+});
+// At most ten candidates per wanted link, so a feed full of dead pages cannot stall the build.
+for (let i = 0; i < Math.min(candidates.length, SIZE * 10) && items.length < SIZE; i += SIZE) {
+  const batch = candidates.slice(i, i + SIZE);
+  const live = await probe(batch);
+  for (const url of batch) if (live.get(url) && items.length < SIZE) items.push({ set: "phish_openphish_fresh", label: 1, url, live: true });
+}
+console.error(`phishing: ${items.length} live of ${candidates.length} candidates`);
+
+const legit: Omit<Item, "live">[] = [];
+if (TRANCO) {
+  const tail = lines(TRANCO).slice(300_000).map((l) => l.split(",")[1]).filter(Boolean);
+  legit.push(...shuffle(tail, seed + 1).slice(0, SIZE).map((d) => ({ set: "legit_tranco_tail_home", label: 0 as const, url: `https://${d}` })));
+} else console.error("no --tranco file: skipping random legitimate home pages");
+const half = Math.max(1, Math.ceil(SIZE / 2));
+legit.push(...shuffle(lines("scripts/data/legit-brand-logins.txt"), seed + 2).slice(0, half).map((url) => ({ set: "legit_brand_logins", label: 0 as const, url })));
+legit.push(...shuffle(lines("scripts/data/legit-platform-pages.txt"), seed + 3).slice(0, half).map((url) => ({ set: "legit_platform_pages", label: 0 as const, url })));
+const live = await probe(legit.map((l) => l.url));
+items.push(...legit.map((l) => ({ ...l, live: live.get(l.url) ?? false })));
+
+writeFileSync(OUT, JSON.stringify({ built: new Date().toISOString(), seed, items: shuffle(items, seed + 4) }, null, 1));
+const count = (f: (x: Item) => boolean) => items.filter(f).length;
+console.error(`wrote ${OUT}: ${items.length} links, ${count((x) => x.label === 1)} phishing, ${count((x) => x.label === 0)} legitimate (${count((x) => x.label === 0 && x.live)} live)`);

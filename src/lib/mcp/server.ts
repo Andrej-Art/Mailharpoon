@@ -13,6 +13,8 @@ export type LimitResult = { ok: true } | { ok: false; retryAfter: number; reason
 export interface McpServerConfig {
   /** Whether the deep check may call the AI analyst (costs an API call per check). */
   ai: boolean;
+  /** Whether deep checks query the threat lists (default true; off only for measurements). */
+  intel?: boolean;
   /** Called once per tool call before any work; returns a refusal when the caller is over its
    *  short-term rate limit ("rate") or its monthly quota ("quota"). */
   limit?: (kind: CheckKind) => LimitResult | Promise<LimitResult>;
@@ -111,7 +113,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
       const refused = await refusal(config, depth, E);
       if (refused) return refused;
       try {
-        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai });
+        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai, intel: config.intel });
         return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
       } catch (e) {
         if (e instanceof InvalidUrlError) return fail(E.invalid);

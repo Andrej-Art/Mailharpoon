@@ -44,7 +44,8 @@ export interface UrlCheck extends AgentVerdict {
   unwrapped_from?: string;
 }
 
-export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean }): Promise<UrlCheck> {
+/** `intel: false` skips the threat lists (for measurements whose phishing links come from those lists). */
+export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean; intel?: boolean }): Promise<UrlCheck> {
   const started = Date.now();
   let layers: LayerResult[];
   let result: Fused;
@@ -53,7 +54,7 @@ export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale
     layers = fastLayers(target);
     result = fuse(layers);
   } else {
-    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai }, () => {});
+    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel }, () => {});
     layers = report.layers;
     result = report.result;
   }

@@ -1,0 +1,102 @@
+name: Agent benchmark
+
+# Measures whether an AI agent decides about links better with Mailharpoon than without
+# (scripts/bench-agent/README.md). Started by hand only: every run costs API credit.
+# The link set and per-link rows go to the private data repository; the public repository only
+# receives the aggregate figures.
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: "Fresh phishing links (legitimate: as many home pages, half as many brand logins and platform pages)"
+        default: "50"
+      arms:
+        description: "Comma-separated arms"
+        default: "claude_url_only,claude_fetch,claude_fetch_mailharpoon,mailharpoon_deep,mailharpoon_fast"
+      model:
+        description: "Claude model of the agent arms"
+        default: "claude-opus-5-5"
+      effort:
+        description: "Effort of the agent arms (low, medium, high, xhigh, max)"
+        default: "high"
+      repeats:
+        description: "Runs per link of the agent arms (more than 1 measures how stable the decisions are)"
+        default: "1"
+      max_usd:
+        description: "Stop starting new links once this much is spent"
+        default: "40"
+      mh_intel:
+        description: "1 = Mailharpoon queries threat lists (the phishing links come from OpenPhish, so 0 is the fair default)"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SIZE: ${{ inputs.size }}
+      ARMS: ${{ inputs.arms }}
+      MODEL: ${{ inputs.model }}
+      EFFORT: ${{ inputs.effort }}
+      REPEATS: ${{ inputs.repeats }}
+      MAX_USD: ${{ inputs.max_usd }}
+      MH_INTEL: ${{ inputs.mh_intel }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out private data repository
+        uses: actions/checkout@v4
+        with:
+          repository: Andrej-Art/mailharpoon-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download Tranco list
+        run: |
+          curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
+          unzip -o -q tranco.zip
+
+      - name: Build link set (private)
+        run: |
+          mkdir -p data/agent-bench
+          echo "STAMP=$(date -u +%Y-%m-%dT%H-%M)" >> "$GITHUB_ENV"
+          npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size "$SIZE" --out data/agent-bench/set.json
+
+      - name: Run benchmark
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p ml/eval-history/agent
+          mv data/agent-bench/set.json "data/agent-bench/$STAMP-set.json"
+          npx tsx scripts/bench-agent/run.mts --set "data/agent-bench/$STAMP-set.json" \
+            --arms "$ARMS" --model "$MODEL" --effort "$EFFORT" --repeats "$REPEATS" --max-usd "$MAX_USD" --mh-intel "$MH_INTEL" \
+            --rows "data/agent-bench/$STAMP-rows.jsonl" --summary "ml/eval-history/agent/$STAMP.json"
+
+      - name: Store set and per-link rows (private)
+        if: always()
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agent-bench || exit 0
+          git diff --cached --quiet || git commit -m "Agent benchmark $STAMP"
+          git pull --rebase -q && git push
+
+      - name: Store aggregate result (public)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml/eval-history/agent || exit 0
+          git diff --cached --quiet || git commit -m "Agent benchmark $STAMP"
+          git push || true
