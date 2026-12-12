@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script, run outside the app as an isolated user */
 const fs=require('fs'); const B='/tmp/mcpbench';
 const {analyze}=require(B+'/email-guard-mcp-1.4.0/package/core/engines/url.js');
 const rows=JSON.parse(fs.readFileSync(B+'/benchmark.json','utf8')); const out=[];

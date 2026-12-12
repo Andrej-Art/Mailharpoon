@@ -1,0 +1,211 @@
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createKey, isManagedKey, keyUsage, listKeys, lookupKey, revokeKey, updateKey } from "@/lib/mcp/keys";
+import { takeCheck, WINDOW_MS, type Caller } from "@/lib/mcp/limits";
+import type { RedisCmd, RedisPipeline } from "@/lib/redis";
+
+/** Enough of Redis for keys and limits; expiries are accepted and ignored. */
+function fakeRedis() {
+  const kv = new Map<string, string>();
+  const hashes = new Map<string, Map<string, string>>();
+  const sets = new Map<string, Set<string>>();
+  const hash = (k: string) => hashes.get(k) ?? hashes.set(k, new Map()).get(k)!;
+  const set = (k: string) => sets.get(k) ?? sets.set(k, new Set()).get(k)!;
+  let down = false;
+  const run = ([cmd, ...a]: RedisCmd): unknown => {
+    const [k, ...r] = a.map(String);
+    switch (String(cmd).toUpperCase()) {
+      case "INCR": {
+        const n = Number(kv.get(k) ?? 0) + 1;
+        kv.set(k, String(n));
+        return n;
+      }
+      case "PEXPIRE":
+      case "EXPIRE":
+        return 1;
+      case "HINCRBY": {
+        const h = hash(k);
+        const n = Number(h.get(r[0]) ?? 0) + Number(r[1]);
+        h.set(r[0], String(n));
+        return n;
+      }
+      case "HGET":
+        return hashes.get(k)?.get(r[0]) ?? null;
+      case "HGETALL":
+        return [...(hashes.get(k) ?? [])].flat();
+      case "HSET":
+        for (let i = 0; i < r.length; i += 2) hash(k).set(r[i], r[i + 1]);
+        return r.length / 2;
+      case "SADD":
+        r.forEach((v) => set(k).add(v));
+        return r.length;
+      case "SREM":
+        r.forEach((v) => sets.get(k)?.delete(v));
+        return 1;
+      case "SMEMBERS":
+        return [...(sets.get(k) ?? [])];
+      case "EXISTS":
+        return hashes.has(k) || kv.has(k) ? 1 : 0;
+      case "DEL":
+        return (hashes.delete(k) ? 1 : 0) + (kv.delete(k) ? 1 : 0);
+      default:
+        throw new Error(`fake redis: ${cmd}`);
+    }
+  };
+  const pipeline: RedisPipeline = async (cmds) => {
+    if (down) throw new Error("redis 503");
+    return cmds.map(run);
+  };
+  return { pipeline, hashes, setDown: (v: boolean) => (down = v) };
+}
+
+const NOW = Date.UTC(2026, 11, 12, 10, 3);
+
+describe("MCP API keys", () => {
+  it("creates a key, stores only its hash and finds it again", async () => {
+    const r = fakeRedis();
+    const { record, key } = await createKey(r.pipeline, { name: "Acme", quota: { deep: 100 } }, NOW);
+    expect(isManagedKey(key)).toBe(true);
+    expect(key.startsWith(`mh_live_${record.id}_`)).toBe(true);
+    const stored = [...r.hashes.get(`mh:mcp:key:${record.id}`)!.values()].join(" ");
+    expect(stored).not.toContain(key.split("_").pop());
+    expect(await lookupKey(r.pipeline, key)).toMatchObject({ id: record.id, name: "Acme", quota: { deep: 100, fast: 0 } });
+    expect((await listKeys(r.pipeline)).map((k) => k.id)).toEqual([record.id]);
+  });
+
+  it("refuses wrong, disabled and revoked keys", async () => {
+    const r = fakeRedis();
+    const { record, key } = await createKey(r.pipeline, { name: "Acme" });
+    expect(await lookupKey(r.pipeline, key.slice(0, -1) + (key.endsWith("A") ? "B" : "A"))).toBeNull();
+    expect(await lookupKey(r.pipeline, "mh_live_00000000_" + "x".repeat(32))).toBeNull();
+    expect(await lookupKey(r.pipeline, "not-a-key")).toBeNull();
+    await updateKey(r.pipeline, record.id, { disabled: true });
+    expect(await lookupKey(r.pipeline, key)).toBeNull();
+    await updateKey(r.pipeline, record.id, { disabled: false });
+    expect(await lookupKey(r.pipeline, key)).not.toBeNull();
+    expect(await updateKey(r.pipeline, "ffffffff", { disabled: true })).toBe(false);
+    expect(await revokeKey(r.pipeline, record.id)).toBe(true);
+    expect(await lookupKey(r.pipeline, key)).toBeNull();
+    expect(await listKeys(r.pipeline)).toEqual([]);
+  });
+});
+
+describe("MCP limits", () => {
+  const anon: Caller = { id: "ip:203.0.113.7", limit: { deep: 2, fast: 5 } };
+
+  it("shares a fixed window across instances through Redis and frees it in the next window", async () => {
+    const r = fakeRedis();
+    expect((await takeCheck(r.pipeline, anon, "deep", NOW)).ok).toBe(true);
+    expect((await takeCheck(r.pipeline, anon, "message", NOW)).ok).toBe(true);
+    const third = await takeCheck(r.pipeline, anon, "deep", NOW);
+    expect(third).toMatchObject({ ok: false, reason: "rate" });
+    expect(third.ok === false && third.retryAfter).toBe(7 * 60);
+    // The fast bucket is separate, and a new window starts fresh.
+    expect((await takeCheck(r.pipeline, anon, "fast", NOW)).ok).toBe(true);
+    expect((await takeCheck(r.pipeline, anon, "deep", NOW + WINDOW_MS)).ok).toBe(true);
+    // Only accepted checks count as usage.
+    expect(await keyUsage(r.pipeline, "all", "2026-12")).toEqual({ deep: 2, message: 1, fast: 1 });
+  });
+
+  it("enforces a key's monthly quota over deep and message checks until the month ends", async () => {
+    const r = fakeRedis();
+    const caller: Caller = { id: "key:abc", keyId: "abc", limit: { deep: 100, fast: 100 }, quota: { deep: 3, fast: 0 } };
+    for (const kind of ["deep", "message", "deep"] as const) expect((await takeCheck(r.pipeline, caller, kind, NOW)).ok).toBe(true);
+    const over = await takeCheck(r.pipeline, caller, "message", NOW);
+    expect(over).toMatchObject({ ok: false, reason: "quota" });
+    expect(over.ok === false && over.retryAfter).toBe((Date.UTC(2027, 0, 1) - NOW) / 1000);
+    expect((await takeCheck(r.pipeline, caller, "fast", NOW)).ok).toBe(true); // fast quota 0 = unlimited
+    expect(await keyUsage(r.pipeline, "abc", "2026-12")).toEqual({ deep: 2, message: 1, fast: 1 });
+    expect((await takeCheck(r.pipeline, caller, "deep", Date.UTC(2027, 0, 1, 0, 1))).ok).toBe(true);
+  });
+
+  it("falls back to the per-instance limiter when Redis fails", async () => {
+    const r = fakeRedis();
+    r.setDown(true);
+    const caller: Caller = { id: "ip:198.51.100.9", limit: { deep: 1, fast: 1 } };
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await takeCheck(r.pipeline, caller, "deep", NOW)).ok).toBe(true);
+    expect(await takeCheck(r.pipeline, caller, "deep", NOW)).toMatchObject({ ok: false, reason: "rate" });
+    expect((await takeCheck(null, { ...caller, id: "ip:198.51.100.10" }, "fast", NOW)).ok).toBe(true);
+  });
+});
+
+describe("MCP route access", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.resetModules();
+  });
+
+  /** Loads the route with the given env and the fake Redis behind the Upstash REST URL. */
+  async function route(env: Record<string, string>, r = fakeRedis()) {
+    for (const [k, v] of Object.entries({ KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", ...env })) vi.stubEnv(k, v);
+    const realFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (url === "https://redis.test/pipeline") {
+        const out = await r.pipeline(JSON.parse(String(init?.body)));
+        return Response.json(out.map((result) => ({ result })));
+      }
+      return realFetch(input, init);
+    });
+    const mod = await import("@/app/api/mcp/route");
+    return { serve: mod.POST, redis: r };
+  }
+
+  async function connect(serve: (req: Request) => Promise<Response>, token?: string) {
+    const client = new Client({ name: "test", version: "1" });
+    const transport = new StreamableHTTPClientTransport(new URL("http://mcp.test/api/mcp"), {
+      fetch: (input, init) => {
+        const req = new Request(input, init);
+        if (token) req.headers.set("authorization", `Bearer ${token}`);
+        req.headers.set("x-real-ip", "203.0.113.50");
+        return serve(req);
+      },
+    });
+    await client.connect(transport);
+    return client;
+  }
+
+  const fastCheck = (client: Client) =>
+    client.callTool({ name: "check_url", arguments: { url: "https://dhl-paket-zustellung.top/track", depth: "fast", language: "de" } });
+
+  it("serves a managed key, counts its usage and refuses it once the quota is used up", async () => {
+    const r = fakeRedis();
+    const { record, key } = await createKey(r.pipeline, { name: "Acme", quota: { fast: 1 } });
+    const { serve } = await route({ MCP_REQUIRE_KEY: "1" }, r);
+    const client = await connect(serve, key);
+    const first = await fastCheck(client);
+    expect(first.isError).toBeFalsy();
+    expect((first.structuredContent as { decision: string }).decision).toBe("deny");
+    const second = await fastCheck(client);
+    expect(second.isError).toBe(true);
+    expect(JSON.stringify(second.content)).toContain("Monatskontingent");
+    expect((await keyUsage(r.pipeline, record.id, new Date().toISOString().slice(0, 7))).fast).toBe(1);
+    await client.close();
+  });
+
+  it("answers 401 without a key when one is required, and for unknown or disabled keys", async () => {
+    const r = fakeRedis();
+    const { record, key } = await createKey(r.pipeline, { name: "Acme" });
+    const { serve } = await route({ MCP_REQUIRE_KEY: "1" }, r);
+    await expect(connect(serve)).rejects.toThrow();
+    await expect(connect(serve, "mh_live_00000000_" + "y".repeat(32))).rejects.toThrow();
+    await updateKey(r.pipeline, record.id, { disabled: true });
+    await expect(connect(serve, key)).rejects.toThrow();
+  });
+
+  it("stays open without keys, and accepts static keys from MCP_API_KEYS", async () => {
+    const open = await route({});
+    const client = await connect(open.serve);
+    expect((await client.listTools()).tools.map((t) => t.name)).toContain("check_url");
+    await client.close();
+    vi.resetModules();
+    const locked = await route({ MCP_API_KEYS: "s3cret-agent-key" });
+    await expect(connect(locked.serve)).rejects.toThrow();
+    const ok = await connect(locked.serve, "s3cret-agent-key");
+    expect((await fastCheck(ok)).isError).toBeFalsy();
+    await ok.close();
+  });
+});

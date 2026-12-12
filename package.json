@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "mcp": "tsx scripts/mcp-stdio.mts"
+    "mcp": "tsx scripts/mcp-stdio.mts",
+    "mcp:keys": "tsx scripts/mcp-keys.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

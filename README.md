@@ -114,7 +114,10 @@ Both return `decision`: `allow`, `ask` (check with the person first) or `deny`, 
 
 Serving:
 
-- **HTTP:** `https://<host>/api/mcp` (Streamable HTTP, stateless, for 2025- and 2026-era clients). `MCP_API_KEYS` restricts the endpoint to bearer tokens. `MCP_LIMIT_DEEP` and `MCP_LIMIT_FAST` set checks per caller and 10 minutes. `MCP_AI=1` lets deep checks use the AI analyst.
+- **HTTP:** `https://<host>/api/mcp` (Streamable HTTP, stateless, for 2025- and 2026-era clients). Clients send `Authorization: Bearer <key>`. `MCP_AI=1` lets deep checks use the AI analyst.
+  - **Keys:** with Redis configured (the same Upstash variables as the trends counter), `npm run mcp:keys -- create --name "Acme agent" --deep 2000 --fast 50000` creates a key `mh_live_…` with a monthly quota (message checks count as deep). Only its SHA-256 is stored; the key is printed once. `list` shows usage this month, `set`, `disable`, `enable` and `revoke` manage keys (`scripts/mcp-keys.mts`). `MCP_API_KEYS` adds static keys for your own agents.
+  - **Who may call:** without keys the endpoint is open; `MCP_REQUIRE_KEY=1` or a non-empty `MCP_API_KEYS` requires one. An unknown or disabled key always gets 401.
+  - **Limits:** `MCP_LIMIT_DEEP` (default 20) and `MCP_LIMIT_FAST` (300) per caller (key, else IP address) and 10 minutes; a managed key can have its own (`--limit-deep`, `--limit-fast`). With Redis the limits and quotas hold across all serverless instances; if Redis is missing or fails, a per-instance limiter takes over and quotas pause.
 - **stdio**, for Claude Desktop or Claude Code on your own machine (after `npm install` in the checkout). `npm --prefix` runs the server inside the checkout, so the path aliases resolve:
 
   ```json

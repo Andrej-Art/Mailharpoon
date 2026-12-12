@@ -7,11 +7,15 @@ import { SITE_URL } from "@/lib/seo";
 import { EmptyMessageError } from "@/lib/scan-message";
 import { checkMessage, checkUrl, ENGINE_VERSION } from "./check";
 
+export type CheckKind = "fast" | "deep" | "message";
+export type LimitResult = { ok: true } | { ok: false; retryAfter: number; reason?: "rate" | "quota" };
+
 export interface McpServerConfig {
   /** Whether the deep check may call the AI analyst (costs an API call per check). */
   ai: boolean;
-  /** Called once per tool call before any work; returns a refusal when the caller is over its limit. */
-  limit?: (kind: "fast" | "deep" | "message") => { ok: true } | { ok: false; retryAfter: number };
+  /** Called once per tool call before any work; returns a refusal when the caller is over its
+   *  short-term rate limit ("rate") or its monthly quota ("quota"). */
+  limit?: (kind: CheckKind) => LimitResult | Promise<LimitResult>;
 }
 
 const INSTRUCTIONS = `Mailharpoon checks links and messages for phishing and scams before you act on them.
@@ -62,8 +66,8 @@ const MessageOutput = z.object({
 });
 
 const ERRORS = {
-  de: { invalid: "Das ist keine prüfbare http(s)-Adresse.", empty: "Die Nachricht ist leer.", limit: "Zu viele Prüfungen. Bitte in {s} Sekunden erneut versuchen.", failed: "Die Prüfung ist fehlgeschlagen. Bitte erneut versuchen." },
-  en: { invalid: "This is not an http(s) address that can be checked.", empty: "The message is empty.", limit: "Too many checks. Try again in {s} seconds.", failed: "The check failed. Please try again." },
+  de: { invalid: "Das ist keine prüfbare http(s)-Adresse.", empty: "Die Nachricht ist leer.", limit: "Zu viele Prüfungen. Bitte in {s} Sekunden erneut versuchen.", quota: "Das Monatskontingent dieses API-Schlüssels ist aufgebraucht. Es wird am {d} zurückgesetzt.", failed: "Die Prüfung ist fehlgeschlagen. Bitte erneut versuchen." },
+  en: { invalid: "This is not an http(s) address that can be checked.", empty: "The message is empty.", limit: "Too many checks. Try again in {s} seconds.", quota: "This API key's monthly quota is used up. It resets on {d}.", failed: "The check failed. Please try again." },
 } as const;
 
 /** Readable text for the model next to the structured result. */
@@ -72,6 +76,17 @@ function asText(r: { summary: string; decision: string; reasons: { text: string 
 }
 
 const fail = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
+
+/** The error result when the caller may not run this check now, else null. */
+async function refusal(config: McpServerConfig, kind: CheckKind, E: Record<keyof (typeof ERRORS)["en"], string>) {
+  const r = (await config.limit?.(kind)) ?? { ok: true };
+  if (r.ok) return null;
+  if (r.reason === "quota") {
+    const d = new Date(Date.now() + r.retryAfter * 1000).toISOString().slice(0, 10);
+    return fail(E.quota.replace("{d}", d));
+  }
+  return fail(E.limit.replace("{s}", String(r.retryAfter)));
+}
 
 export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
   const server = new McpServer({ name: "mailharpoon", title: "Mailharpoon", version: ENGINE_VERSION, websiteUrl: SITE_URL }, { instructions: INSTRUCTIONS });
@@ -93,8 +108,8 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
     },
     async ({ url, depth, intent, language }) => {
       const E = ERRORS[language];
-      const allowed = config.limit?.(depth) ?? { ok: true };
-      if (!allowed.ok) return fail(E.limit.replace("{s}", String(allowed.retryAfter)));
+      const refused = await refusal(config, depth, E);
+      if (refused) return refused;
       try {
         const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai });
         return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
@@ -121,8 +136,8 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
     },
     async ({ text, language }) => {
       const E = ERRORS[language];
-      const allowed = config.limit?.("message") ?? { ok: true };
-      if (!allowed.ok) return fail(E.limit.replace("{s}", String(allowed.retryAfter)));
+      const refused = await refusal(config, "message", E);
+      if (refused) return refused;
       try {
         const result = await checkMessage({ text, locale: language, ai: config.ai });
         return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
