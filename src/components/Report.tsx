@@ -14,10 +14,10 @@ import type { NetworkData } from "@/lib/analyzers/network";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { ReputationData } from "@/lib/analyzers/reputation";
-import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
+import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
-import { brandName } from "@/lib/data/brand-display";
+import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
 import type { ScanState } from "./Scanner";
 
@@ -31,13 +31,6 @@ const VERDICT = {
   suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn/[0.07]" },
   dangerous: { icon: ShieldAlert, text: "text-bad", border: "border-bad", bg: "bg-bad", tint: "bg-bad/[0.08]" },
 } as const;
-
-export function signalText(t: Dict, s: Signal): string {
-  const tpl = t.signals[s.id] ?? s.id;
-  const params = s.params?.brand ? { ...s.params, brand: brandName(String(s.params.brand)) } : s.params;
-  const text = fill(tpl, params);
-  return s.id.startsWith("ai_") && s.params?.brand ? `${text} ${fill(t.report.aiBrand, params)}` : text;
-}
 
 /** 20-segment block meter, like a terminal progress bar. */
 function Meter({ score, colour }: { score: number; colour: string }) {

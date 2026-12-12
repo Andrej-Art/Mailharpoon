@@ -95,8 +95,8 @@ async function firstCertificate(domain: string): Promise<{ first: string | null;
 
 const SHORTENERS = new Set(lexicon.shorteners);
 
-export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<ReputationData>> {
-  const start = Date.now();
+/** The part of the reputation layer that needs no network: popularity rank and user-content hosting. */
+export function localReputation(t: ParsedTarget): { signals: Signal[]; rank: number | null; userContent: boolean } {
   const s: Signal[] = [];
   const R = "reputation" as const;
   const userContent = isUserContentHost(t);
@@ -113,6 +113,15 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
   }
   // A brand's own platform page (microsoft.github.io) is not anonymous user content.
   if (userContent && !platformOwner(t.registrable)) s.push(signal(R, "user_content_platform", 0.4, { host: t.hostname }));
+  return { signals: s, rank, userContent };
+}
+
+export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<ReputationData>> {
+  const start = Date.now();
+  const R = "reputation" as const;
+  const local = localReputation(t);
+  const s: Signal[] = local.signals;
+  const { rank, userContent } = local;
 
   const data: ReputationData = {
     trancoRank: rank,

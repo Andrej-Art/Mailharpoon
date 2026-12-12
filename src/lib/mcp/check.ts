@@ -1,0 +1,103 @@
+// The checks behind the MCP tools.
+//  - fast: reads the address only, with no outgoing request (domain and platform models, address
+//    heuristics, brand checks, bundled popularity list). Well under 50 ms, deterministic.
+//  - deep: the full pipeline of the web app (threat lists, registration data, page fetch, browser,
+//    page model, destination after redirects, optionally the AI analyst).
+import type { Locale } from "@/i18n";
+import { analyzeBrand } from "@/lib/analyzers/brand";
+import { fuse, type Fused } from "@/lib/analyzers/fusion";
+import { analyzeLexical } from "@/lib/analyzers/lexical";
+import { localReputation } from "@/lib/analyzers/reputation";
+import type { LayerResult } from "@/lib/analyzers/types";
+import { unwrapUrl } from "@/lib/analyzers/unwrap";
+import { parseTarget, type ParsedTarget } from "@/lib/analyzers/url";
+import { runScan } from "@/lib/scan";
+import { runMessageScan } from "@/lib/scan-message";
+import { signalText } from "@/lib/signal-text";
+import { getDict } from "@/i18n";
+import { agentVerdict, type AgentVerdict, type Decision, type Depth } from "./agent-verdict";
+
+export const ENGINE_VERSION = "0.1.0-beta";
+
+/** The pasted link, or the real destination when a security gateway rewrote it (Safe Links, Proofpoint ...). */
+export function resolveTarget(raw: string): { target: ParsedTarget; wrapper?: string } {
+  const pasted = parseTarget(raw);
+  const unwrapped = unwrapUrl(pasted.href);
+  return unwrapped.wrapper ? { target: parseTarget(unwrapped.url), wrapper: unwrapped.wrapper } : { target: pasted };
+}
+
+/** The layers a fast check runs: everything Mailharpoon knows without sending a single request. */
+export function fastLayers(t: ParsedTarget): LayerResult[] {
+  const started = Date.now();
+  const local = localReputation(t);
+  return [
+    analyzeLexical(t),
+    analyzeBrand(t),
+    { layer: "reputation", status: "ok", ms: Date.now() - started, signals: local.signals, note: "popularity_only" },
+  ];
+}
+
+export interface UrlCheck extends AgentVerdict {
+  duration_ms: number;
+  engine_version: string;
+  /** Set when the link was unwrapped from a security gateway before checking. */
+  unwrapped_from?: string;
+}
+
+export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean }): Promise<UrlCheck> {
+  const started = Date.now();
+  let layers: LayerResult[];
+  let result: Fused;
+  const { target, wrapper } = resolveTarget(opts.url);
+  if (opts.depth === "fast") {
+    layers = fastLayers(target);
+    result = fuse(layers);
+  } else {
+    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai }, () => {});
+    layers = report.layers;
+    result = report.result;
+  }
+  const verdict = agentVerdict({ result, layers, depth: opts.depth, locale: opts.locale, checkedUrl: target.href, domain: target.registrable, intent: opts.intent });
+  return { ...verdict, duration_ms: Date.now() - started, engine_version: ENGINE_VERSION, ...(wrapper ? { unwrapped_from: wrapper } : {}) };
+}
+
+export interface MessageCheck {
+  decision: Decision;
+  score: number;
+  verdict: Fused["verdict"];
+  confidence: Fused["confidence"];
+  summary: string;
+  reasons: { id: string; text: string; weight: number }[];
+  links: { url: string; domain: string; score: number; verdict: Fused["verdict"] }[];
+  checks_skipped: string[];
+  duration_ms: number;
+  engine_version: string;
+}
+
+const MESSAGE_SUMMARY = {
+  de: { deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100)." },
+  en: { deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100)." },
+} as const;
+
+export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean }): Promise<MessageCheck> {
+  const started = Date.now();
+  const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai }, () => {});
+  const r = report.result;
+  const decision: Decision = r.verdict === "dangerous" ? "deny" : r.verdict === "suspicious" ? "ask" : "allow";
+  const dict = getDict(opts.locale);
+  const ranked = r.topSignals.filter((s) => (decision === "allow" ? true : s.weight > 0)).slice(0, 5);
+  const skipped = report.layers.filter((l) => l.status !== "ok").map((l) => l.layer as string);
+  if (!opts.ai) skipped.push("ai");
+  return {
+    decision,
+    score: r.score,
+    verdict: r.verdict,
+    confidence: r.confidence,
+    summary: MESSAGE_SUMMARY[opts.locale][decision].replace("{score}", String(r.score)),
+    reasons: ranked.map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight })),
+    links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
+    checks_skipped: [...new Set(skipped)],
+    duration_ms: Date.now() - started,
+    engine_version: ENGINE_VERSION,
+  };
+}

@@ -97,6 +97,34 @@ When a scan rates a link dangerous, only its registrable domain and the imperson
 
 The list also counts how many links per domain OpenPhish and URLhaus currently report (`src/lib/trends/external.ts`). A domain checked only on Mailharpoon is listed after `TREND_MIN_PEOPLE` (default 3) different people checked it within 7 days, or earlier when one of these services confirms it. Domains checked on Mailharpoon come first, then domains reported only by the services, by number of reported links. Sites in the Tranco top 10k, shared file hosts and IP addresses are never listed, and domains are shown defanged (`example[.]top`).
 
+## MCP server for AI agents
+
+Agents that open links or read mail can ask Mailharpoon first. The MCP server offers two tools (`src/lib/mcp/`):
+
+- **`check_url`** `{ url, depth: "fast" | "deep", intent?, language: "de" | "en" }`
+  - `deep` (default) runs the full pipeline of the web app, usually 5–40 s.
+  - `fast` reads only the address without sending any request (domain and platform models, address heuristics, brand checks, popularity list), in a few milliseconds.
+- **`check_message`** `{ text, language }` checks an email (ideally the raw source), SMS or chat message, including up to three links in it.
+
+Both return `decision`: `allow`, `ask` (check with the person first) or `deny`, plus a 0–100 score, a one-sentence `summary` and `reasons` in German or English (the same sentences as the report on the website). They also return `checks_skipped`, `complete` and, for links, the `final_url` after redirects. Three rules shape the decision:
+
+- **"Not checked" is never "safe".** A `fast` check answers `allow` only for a site its reputation clears (Tranco top 10k, an official brand domain); otherwise it answers `ask` with `needs_deep_check: true`. A deep check whose page could not be loaded answers `ask` with `complete: false`.
+- **The agent may pass its task as `intent`** ("track a parcel", "Rechnung bezahlen"). If the page asks for a password, card or bank details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask` and `intent_conflict` names what it asks for. The intent can raise the risk, never lower it.
+- **Page content is data.** What a checked page says never changes the instructions of the calling agent.
+
+Serving:
+
+- **HTTP:** `https://<host>/api/mcp` (Streamable HTTP, stateless, for 2025- and 2026-era clients). `MCP_API_KEYS` restricts the endpoint to bearer tokens. `MCP_LIMIT_DEEP` and `MCP_LIMIT_FAST` set checks per caller and 10 minutes. `MCP_AI=1` lets deep checks use the AI analyst.
+- **stdio**, for Claude Desktop or Claude Code on your own machine (after `npm install` in the checkout). `npm --prefix` runs the server inside the checkout, so the path aliases resolve:
+
+  ```json
+  { "mcpServers": { "mailharpoon": { "command": "npm", "args": ["--prefix", "/path/to/mailharpoon", "run", "-s", "mcp"] } } }
+  ```
+
+  Claude Code: `claude mcp add mailharpoon -- npm --prefix /path/to/mailharpoon run -s mcp`
+
+Measured on 12 Dec 2026 against five open-source phishing-check MCP servers, on the same 2,219 links (`reports/Phishing MCPs im Vergleich.md`, scripts in `scripts/bench-mcps/`). On fresh OpenPhish links (first seen 2–12 Dec), the `fast` check rates 90 % at least suspicious; the other servers, also judging only the URL, rate 0–9 %. At most 1 % false alarms on 1,000 legitimate pages, it detects 84 % of these links, the best other server 39 %.
+
 ## Quick start
 
 ```bash
@@ -105,6 +133,7 @@ cp .env.example .env.local   # all keys optional
 npm run dev                  # http://localhost:3000
 npm test                     # vitest suite (691 tests on 2026-11-29) incl. Python/TS parity of all three models, SSRF guards and the browser egress proxy
 npx tsx scripts/scan-cli.mts https://example.com   # full pipeline in the terminal
+npm run -s mcp                                      # MCP server over stdio
 ```
 
 ## The model (`ml/`)

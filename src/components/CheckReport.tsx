@@ -5,7 +5,7 @@ import type { IntelData } from "@/lib/analyzers/intel";
 import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
 import { evaluateChecks, type CheckStatus } from "@/lib/checks";
 import { fill, type Dict } from "@/i18n";
-import { signalText } from "./Report";
+import { signalText } from "@/lib/signal-text";
 
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const ONLY_WHEN_RUN: Layer[] = ["render", "pagemodel", "redirect", "visual"];

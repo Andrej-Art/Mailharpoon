@@ -1,0 +1,209 @@
+// Turns a Mailharpoon result into a decision an AI agent can act on before it opens a link or
+// enters data: allow, ask (check with the person first) or deny. Two rules shape it:
+//  - "Not checked" is never "safe". A check that only read the address, or a page that could not
+//    be loaded, never yields "allow" for an unknown site; the result says what was skipped.
+//  - The agent may say what it is trying to do (intent). A page that asks for something the task
+//    does not need (a password while tracking a parcel) is raised to "ask". The intent can only
+//    raise the risk, never lower it: a phishing page cannot be argued into "allow".
+import { getDict, type Locale } from "@/i18n";
+import type { AiVerdict } from "@/lib/analyzers/ai";
+import type { Fused } from "@/lib/analyzers/fusion";
+import type { PageData } from "@/lib/analyzers/page";
+import type { RenderData } from "@/lib/analyzers/render";
+import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
+import { signalText } from "@/lib/signal-text";
+
+export type Decision = "allow" | "ask" | "deny";
+export type Depth = "fast" | "deep";
+export type DataRequest = "password" | "payment_card" | "bank_details" | "one_time_code" | "crypto_wallet" | "personal_data";
+
+export interface Reason {
+  id: string;
+  text: string;
+  /** Log-odds contribution: positive points to phishing, negative away from it. */
+  weight: number;
+}
+
+export interface AgentVerdict {
+  decision: Decision;
+  score: number;
+  verdict: Fused["verdict"];
+  confidence: Fused["confidence"];
+  summary: string;
+  reasons: Reason[];
+  depth: Depth;
+  /** Whether every check that matters for this decision ran. */
+  complete: boolean;
+  /** Set when only the address was read and the page itself should be checked before data is entered. */
+  needs_deep_check: boolean;
+  checked_url: string;
+  final_url: string | null;
+  domain: string;
+  /** What the page asks the visitor for (deep checks only). */
+  page_requests: DataRequest[];
+  /** Requests on the page that the stated intent does not need. */
+  intent_conflict: DataRequest[];
+  checks_skipped: string[];
+}
+
+// Layers a fast check does not run: everything that needs the network.
+export const DEEP_ONLY: Layer[] = ["intel", "network", "page", "render", "pagemodel", "redirect", "ai", "visual"];
+// Layers every deep check runs when the host allows it; redirect and visual only apply to some pages.
+const DEEP_STANDARD: Layer[] = ["intel", "reputation", "network", "page", "render", "pagemodel", "ai"];
+
+// Which tasks plausibly need which kind of data, in German and English. Matching is on word stems,
+// so "bezahlen", "Bezahlung" and "pay the invoice" all count. Deliberately generous: a missed
+// conflict only means no extra warning, the evidence-based verdict is unaffected.
+const NEEDS: Record<DataRequest, RegExp> = {
+  password: /log ?in|sign ?(in|up|on)|anmeld|einlogg|regist|account|konto|passw|zugang|portal|dashboard|mailbox|postfach|webmail|banking/i,
+  one_time_code: /log ?in|sign ?(in|on)|anmeld|einlogg|2fa|mfa|verif|bestätig|code|tan\b|banking|zahl|pay/i,
+  payment_card: /pay|zahl|kauf|buy|purchase|order|bestell|checkout|kasse|abo|subscri|ticket|buch|book|spend|donat|rechnung|invoice|karte|card|shop/i,
+  bank_details: /pay|zahl|überweis|transfer|iban|bank|lastschrift|sepa|rechnung|invoice|gehalt|salary|refund|erstatt|konto/i,
+  crypto_wallet: /wallet|crypto|krypto|bitcoin|ethereum|metamask|swap|token|nft|defi|stake|airdrop/i,
+  personal_data: /form|bewerb|apply|kontakt|contact|regist|anmeld|sign ?up|umfrage|survey|buch|book|reserv|termin|appointment|bestell|order|lieferadress|address|versand|ship/i,
+};
+
+const TEXT = {
+  de: {
+    deny: "Gefährlich ({score}/100): nicht öffnen und keine Daten eingeben.",
+    ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
+    allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
+    fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
+    incomplete: "Die Seite konnte nicht geprüft werden ({score}/100). Später erneut versuchen oder die Person fragen.",
+    addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
+    notLoaded: "Die Seite ließ sich nicht laden ({error}), ihr Inhalt ist daher ungeprüft.",
+    conflict: "Die Seite verlangt {what}, was für die angegebene Aufgabe nicht nötig erscheint.",
+    intentAsk: "Keine Phishing-Merkmale ({score}/100), aber die Seite verlangt {what}, was die Aufgabe nicht braucht: erst die Person fragen.",
+    req: { password: "ein Passwort", payment_card: "Kartendaten", bank_details: "Bankdaten", one_time_code: "einen Bestätigungscode", crypto_wallet: "Zugriff auf eine Krypto-Wallet", personal_data: "persönliche Daten" },
+  },
+  en: {
+    deny: "Dangerous ({score}/100): do not open it and do not enter any data.",
+    ask: "Suspicious ({score}/100): continue only after checking with the person.",
+    allow: "No signs of phishing found ({score}/100).",
+    fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
+    incomplete: "The page could not be checked ({score}/100). Try again later or ask the person.",
+    addressOnly: "Only the address was checked, not the content of the page.",
+    notLoaded: "The page could not be loaded ({error}), so its content is unchecked.",
+    conflict: "The page asks for {what}, which the stated task does not seem to need.",
+    intentAsk: "No signs of phishing ({score}/100), but the page asks for {what}, which the task does not need: ask the person first.",
+    req: { password: "a password", payment_card: "card details", bank_details: "bank details", one_time_code: "a one-time code", crypto_wallet: "access to a crypto wallet", personal_data: "personal data" },
+  },
+} as const;
+
+const fillIn = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
+
+/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
+function vouchedFor(signals: Signal[]): boolean {
+  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
+}
+
+/** What the loaded page asks for: forms in the fetched and the rendered page, and what the AI analyst saw. */
+export function pageRequests(layers: LayerResult[]): DataRequest[] {
+  const out = new Set<DataRequest>();
+  const page = layers.find((l) => l.layer === "page" && l.status === "ok")?.data as PageData | undefined;
+  const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
+  for (const f of [...(page?.forms ?? []), ...(render?.page.forms ?? [])]) {
+    if (f.hasPassword) out.add("password");
+    if (f.hasCard) out.add("payment_card");
+  }
+  if ((render?.passwordFields ?? 0) > 0) out.add("password");
+  const ai = layers.find((l) => l.layer === "ai" && l.status === "ok")?.data as AiVerdict | undefined;
+  for (const r of ai?.requests ?? []) if (r in NEEDS) out.add(r as DataRequest);
+  return [...out];
+}
+
+/** Requests that the intent does not cover. Empty without an intent. */
+export function intentConflict(intent: string | undefined, requests: DataRequest[]): DataRequest[] {
+  if (!intent?.trim()) return [];
+  return requests.filter((r) => !NEEDS[r].test(intent));
+}
+
+export function agentVerdict(input: {
+  result: Fused;
+  layers: LayerResult[];
+  depth: Depth;
+  locale: Locale;
+  checkedUrl: string;
+  domain: string;
+  intent?: string;
+}): AgentVerdict {
+  const { result, layers, depth, locale } = input;
+  const T = TEXT[locale];
+  const dict = getDict(locale);
+  const signals = layers.flatMap((l) => l.signals);
+
+  const page = layers.find((l) => l.layer === "page");
+  const pageData = page?.data as PageData | undefined;
+  const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
+  const loaded = page?.status === "ok" && Boolean(pageData?.fetched);
+  const finalUrl = render?.finalUrl ?? pageData?.finalUrl ?? null;
+
+  const skipped = new Set<string>();
+  if (depth === "fast") DEEP_ONLY.forEach((l) => skipped.add(l));
+  for (const l of layers) if (l.status !== "ok") skipped.add(l.layer);
+  // A deep check that lacks one of its standard layers (no browser on this host, AI switched off) says so.
+  if (depth === "deep") for (const l of DEEP_STANDARD) if (!layers.some((x) => x.layer === l)) skipped.add(l);
+
+  const requests = depth === "deep" ? pageRequests(layers) : [];
+  const conflict = intentConflict(input.intent, requests);
+  const vouched = vouchedFor(signals);
+
+  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" ? "ask" : "allow";
+  let complete = true;
+  let needsDeep = false;
+  const extra: Reason[] = [];
+
+  if (decision === "allow" && depth === "fast" && !vouched) {
+    decision = "ask";
+    needsDeep = true;
+    complete = false;
+    extra.push({ id: "address_only", text: T.addressOnly, weight: 0 });
+  }
+  if (depth === "deep" && !loaded && !vouched && result.verdict !== "dangerous") {
+    complete = false;
+    if (decision === "allow") decision = "ask";
+    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? page?.note ?? "?" }), weight: 0 });
+  }
+  if (conflict.length) {
+    if (decision === "allow") decision = "ask";
+    extra.push({ id: "intent_conflict", text: fillIn(T.conflict, { what: conflict.map((r) => T.req[r]).join(", ") }), weight: 0 });
+  }
+
+  // Why: the strongest evidence for the decision. For "allow" that includes what speaks for the site.
+  const ranked = [...result.topSignals].filter((s) => (decision === "allow" ? true : s.weight > 0));
+  const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))];
+
+  const what = conflict.map((r) => T.req[r]).join(", ");
+  const summary = fillIn(
+    decision === "deny"
+      ? T.deny
+      : decision === "allow"
+        ? T.allow
+        : needsDeep
+          ? T.fastUnknown
+          : result.verdict === "safe" && !complete
+            ? T.incomplete
+            : result.verdict === "safe" && conflict.length
+              ? T.intentAsk
+              : T.ask,
+    { score: result.score, what },
+  );
+
+  return {
+    decision,
+    score: result.score,
+    verdict: result.verdict,
+    confidence: result.confidence,
+    summary,
+    reasons,
+    depth,
+    complete,
+    needs_deep_check: needsDeep,
+    checked_url: input.checkedUrl,
+    final_url: finalUrl,
+    domain: input.domain,
+    page_requests: requests,
+    intent_conflict: conflict,
+    checks_skipped: [...skipped],
+  };
+}
