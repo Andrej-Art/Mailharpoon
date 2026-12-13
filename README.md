@@ -19,8 +19,8 @@ The layers produce their evidence separately, but some build on each other: the 
 | Browser render | Headless Chromium behind a vetted egress proxy: forms built by JavaScript, fake "verifying your browser" gates (waited out once), script redirects, screenshot |
 | Destination | Re-analyses the final URL after redirects (shorteners, open redirects) |
 | Network/TLS | DNS, certificate validity and hostname match, SPF/DMARC, hosting ASN |
-| AI analyst *(optional)* | Claude Haiku 5.5 by default reads the evidence, the rendered page and its screenshot (or a message) and returns a schema-constrained verdict |
-| Visual brand check *(with AI)* | Claude names the brand the page presents itself as and what it asks for; whether the domain is official is decided from the curated list and a Wikidata knowledge base, never by the model |
+| AI analyst *(optional)* | A second opinion on the evidence, the rendered page and its screenshot (or a message), as a schema-constrained verdict. Chosen per task: Claude, a self-hosted open model behind an OpenAI-compatible API (e.g. in the EU), or a self-hosted task-specific classifier; see [docs/ai-providers.md](docs/ai-providers.md) |
+| Visual brand check *(with AI)* | The AI model names the brand the page presents itself as and what it asks for; whether the domain is official is decided from the curated list and a Wikidata knowledge base, never by the model |
 
 ## Technical check report
 
