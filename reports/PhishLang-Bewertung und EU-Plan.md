@@ -1,0 +1,169 @@
+# PhishLang: Bewertung und EU-Plan für die KI-Schicht
+
+Stand: 13. Dezember 2026. Grundlage:
+
+- das Repository [UTA-SPRLab/phishlang](https://github.com/UTA-SPRLab/phishlang) (Stand 28.12.2024) mit Modell und Trainingsdaten;
+- eine eigene Messung auf frischen Seiten aus [PhreshPhish](https://huggingface.co/datasets/zhanfwei-0226/phreshphish) (CC BY 4.0).
+
+Den Text des Papers (arXiv 2408.05667) konnte ich aus dieser Umgebung nicht abrufen. Die Angaben zu Methode und Daten stammen deshalb aus dem Repository selbst, also aus Code, Daten und README.
+
+## Ergebnis in Kürze
+
+- **Das veröffentlichte PhishLang-Modell taugt für frische Seiten nicht.** Auf 3.000 Seiten von September bis Dezember 2025 erreicht es eine ROC-AUC von 0,624 bzw. 0,625. Das ist kaum besser als Raten. Mailharpoons eigenes Seitenmodell (63 Merkmale) erreicht 0,895. Auf den eigenen Trainingsdaten erkennt PhishLang 91 % bei 3 % Fehlalarmen. Das Modell funktioniert also, ist aber auf Phishing von 2019/2020 festgelegt.
+- **Die Idee dahinter funktioniert.** Die Seite wird als Folge von Bausteinen gelesen: Titel, Überschriften, Links, Eingabefelder, Buttons, Skripte. Ein einfaches Modell auf genau dieser Darstellung, trainiert auf 11.150 PhreshPhish-Seiten von Juli 2024 bis September 2025, erreicht auf denselben 3.000 Testseiten:
+  - ROC-AUC 0,942;
+  - bei 1 % Fehlalarmen eine Erkennung von 50 % (Seitenmodell: 16 %);
+  - bei 5 % Fehlalarmen eine Erkennung von 66 % (Seitenmodell: 43 %).
+
+  Zusammen mit dem Seitenmodell steigt die Erkennung bei 1 % Fehlalarmen weiter.
+- **Übernehmen lohnt sich die Methode, nicht das Modell und nicht die Daten.** Das Repository hat keine Lizenz. Die Trainingsdaten sind alt, stark dupliziert und fast nur englisch. Frische, frei nutzbare Daten mit HTML gibt es mit PhreshPhish (rund 500.000 Trainingsseiten, CC BY 4.0).
+- **Damit lässt sich die Claude-Schicht für Seiten teilweise ersetzen**: durch einen eigenen, kleinen Klassifikator, der in der EU auf einer CPU läuft. Die neue Schnittstelle ist dafür gebaut (`docs/ai-providers.md`).
+
+## 1. Was PhishLang ist
+
+PhishLang erkennt Phishing-Seiten am Quelltext, ohne Bilder und ohne externe Abfragen:
+
+1. Ein Parser macht aus dem HTML eine Textfolge aus Bausteinen, zum Beispiel `TITLE: {"text": "chase online - identification"}`, `INPUT: {"type": "password", …}` oder `LINK: {…}`.
+2. Ein kleines Sprachmodell (MobileBERT, 25 Mio. Parameter, 98 MB) liest diese Folge und gibt eine Phishing-Wahrscheinlichkeit aus.
+3. Bei der Vorhersage werden die ersten 512 Tokens in überlappenden Fenstern zu je 128 Tokens gelesen. Das höchste Ergebnis zählt.
+
+Dazu kommt ein gehärteter Parser gegen Täuschungen: Er entfernt versteckte Elemente, entwertet seltsame Formularziele und dekodiert Base64-Skripte. Das Repository beschreibt 20 Arten solcher Manipulationen.
+
+## 2. Prüfung des Repositorys
+
+| Punkt | Befund | Folge für uns |
+| --- | --- | --- |
+| Lizenz | Keine LICENSE-Datei. Das README nennt das Projekt „open-source“, räumt aber keine Rechte ein. Rechtlich sind damit alle Rechte vorbehalten. | Code, Modell und Daten nicht übernehmen. Für eine Nutzung die Autoren (UT Arlington) um Erlaubnis bitten. |
+| Alter der Daten | Phishing-Seiten von Juli 2019 bis Oktober 2020 (Phishpedia-Datensatz), 281 Marken; vorn Outlook, PayPal und Office 365 | Die Angriffe von heute sehen anders aus: Telegram-Exfiltration, Wallets, Paketdienste, QR-Codes, Kits mit Bot-Schutz. |
+| Duplikate | Nur 18 % der 29.048 Phishing-Seiten haben einen eigenen Textanfang. Die größte Gruppe identischer Seiten umfasst 3.715 Seiten. Die Daten wurden trotzdem zufällig aufgeteilt. | Die im Paper genannten Werte sind wahrscheinlich zu hoch, weil gleiche Kits im Training und im Test liegen. |
+| Harmlose Seiten | 23.611 Startseiten bekannter Domains, Median 3.469 Wörter; Phishing-Seiten haben im Median 383 Wörter | Das Modell kann teils „Startseite gegen Login-Seite“ statt „echt gegen Fälschung“ gelernt haben. Echte Login-Seiten sind die schwierigen Fälle. |
+| Training | Gekürzt auf 128 Tokens; gespeichert ist das Modell aus der letzten Runde der Kreuzvalidierung | Was nach den ersten rund 100 Wörtern steht, hat das Modell nie gesehen. |
+| Sprache | Englisches Vokabular ohne Groß- und Kleinschreibung; etwa 1 % deutsche Phishing-Seiten | Für deutsche Seiten ungeeignet. |
+
+## 3. Messung auf frischen Daten
+
+**Testdaten:**
+
+- 3.000 Seiten aus dem PhreshPhish-Testsplit (gesammelt September bis Dezember 2025): 1.367 Phishing, 1.633 harmlos.
+- Sprachen: überwiegend Englisch, dazu Japanisch, Französisch und andere; nur wenige deutsche Seiten.
+- Keines der Modelle wurde auf diesen Seiten trainiert.
+
+**Verfahren:**
+
+- **PhishLang:** veröffentlichtes Modell, Parser nach dem Original nachgebaut (geprüft am Format der mitgelieferten Daten). Fremder Code wurde nicht ausgeführt. Gemessen wurde zweimal:
+  - wie im Training: ungehärteter Parser, nur die ersten 128 Tokens;
+  - wie bei der veröffentlichten Vorhersage: gehärteter Parser, Fenster über die ersten 512 Tokens.
+- **Mailharpoon-Seitenmodell:** so wie in der App, auf demselben HTML. Es wurde nicht auf PhreshPhish trainiert.
+- **Tag-Text frisch:** PhishLangs Textdarstellung (gehärteter Parser) mit einem einfachen Modell, TF-IDF über Wörter und Wortpaare plus logistische Regression. Trainiert auf 11.150 Seiten aus dem PhreshPhish-Trainingssplit (Juli 2024 bis September 2025). Seiten von Hosts, die auch im Test vorkommen, wurden vorher entfernt. Das Training dauert auf einer CPU 30 Sekunden.
+
+**Zwischenstand auf den ersten 2086 Seiten, die PhishLang bisher bewertet hat (wird ergänzt):**
+
+| Modell | ROC-AUC | Erkennung bei 1 % Fehlalarmen | bei 5 % Fehlalarmen | Erkennung bei Schwelle 0,5 | Fehlalarme bei Schwelle 0,5 |
+|---|---|---|---|---|---|
+| Mailharpoon-Seitenmodell | 0,899 | 15 % | 43 % | 42 % | 5 % |
+| PhishLang, wie im Training (128 Tokens) | 0,625 | 7 % | 21 % | 23 % | 7 % |
+| PhishLang, veröffentlichte Vorhersage (Fenster, gehärtet) | 0,624 | 0 % | 25 % | 62 % | 44 % |
+| Tag-Text frisch (TF-IDF + log. Regression) | 0,941 | 50 % | 65 % | 64 % | 4 % |
+| Seitenmodell + Tag-Text frisch (Mittel der Log-Odds) | 0,948 | 58 % | 72 % | 59 % | 1 % |
+| Seitenmodell + PhishLang (Mittel der Log-Odds) | 0,758 | 21 % | 34 % | 56 % | 21 % |
+
+**Nur Seiten, deren Textanfang im Training nicht vorkommt** (2.622 Seiten). Damit wird geprüft, ob das frische Modell nur bekannte Kits wiedererkennt:
+
+| Modell | ROC-AUC | Erkennung bei 1 % Fehlalarmen | bei 5 % Fehlalarmen |
+|---|---|---|---|
+| Mailharpoon-Seitenmodell | 0,891 | 16 % | 42 % |
+| Tag-Text frisch | 0,945 | 51 % | 70 % |
+
+**Lernkurve des frischen Modells** (gleiche Testseiten):
+
+| Trainingsseiten | ROC-AUC |
+|---|---|
+| 1.000 | 0,907 |
+| 3.000 | 0,929 |
+| 6.000 | 0,937 |
+| 11.150 | 0,942 |
+
+Insgesamt stehen 500.000 Trainingsseiten zur Verfügung. Die Kurve steigt noch.
+
+**Grenzen der Messung:**
+
+- Training und Test des frischen Modells stammen aus derselben Sammlung. Ein Teil des Vorsprungs kann an Eigenheiten dieser Sammlung liegen (unter den stärksten Merkmalen sind `miarroba` und `zenid`, also einzelne Hoster und Shop-Systeme). Das Seitenmodell dagegen sieht hier fremde Daten.
+- Die Gegenprobe auf Mailharpoons eigenen Live-Daten fehlt noch: frische OpenPhish-Seiten, echte Login-Seiten von Banken und Marken, Seiten auf Hosting-Plattformen. Diese Umgebung darf beliebige Websites nicht abrufen. Der Workflow in GitHub Actions kann das.
+- Deutsche Seiten sind zu wenige für eine Aussage (52 Seiten).
+- Bei 1 % Fehlalarmen entscheiden 16 harmlose Seiten über die Schwelle. Die Werte schwanken deshalb um einige Punkte.
+
+## 4. Was wir daraus ableiten
+
+**Übernehmen:**
+
+1. **Die Seite als Bausteinfolge lesen.** Diese Darstellung trägt viel Information und ergänzt die 63 Merkmale des Seitenmodells, statt sie zu wiederholen.
+2. **Die Härtung gegen Täuschung:** versteckte Elemente entfernen, Base64-Skripte dekodieren, unsinnige Formularziele erkennen. Das bauen wir selbst nach, ohne fremden Code.
+3. **Seiten in Fenstern lesen statt kürzen**, damit Login-Formulare weiter unten nicht verloren gehen.
+
+**Besser machen als PhishLang:**
+
+1. **Nach Zeit und nach Kit aufteilen**, nicht zufällig. Training auf älteren, Test auf neueren Seiten. Nahezu gleiche Seiten (gleicher Textanfang oder SimHash) kommen nur auf eine Seite der Aufteilung.
+2. **Echte Login-Seiten als Gegenbeispiele** statt nur Startseiten. Sonst lernt das Modell „Login-Seite = Phishing“.
+3. **Mehrsprachig mit deutschem Schwerpunkt**: ein mehrsprachiges Grundmodell und deutsche Phishing-Seiten aus Mailharpoons eigenen Feeds.
+4. **Regelmäßig nachtrainieren.** Das alte Modell zeigt, wie schnell Phishing-Wissen veraltet. Die vorhandene wöchentliche Evaluation muss den Zeitpunkt des Nachtrainings bestimmen.
+5. **Bewertung bei realistischen Anteilen**: Erkennung bei 1 % Fehlalarmen statt Genauigkeit bei halb Phishing, halb harmlos.
+
+**Nicht übernehmen:** das MobileBERT-Modell, die Gewichte und die Daten (keine Lizenz, veraltet).
+
+## 5. Woher die Daten kommen
+
+| Quelle | Inhalt | Lizenz | Eignung |
+|---|---|---|---|
+| PhreshPhish (Hugging Face) | 498.255 Trainings- und 168.060 Testseiten mit HTML, Juli 2024 bis Dezember 2025 | CC BY 4.0, kommerziell nutzbar mit Namensnennung | Hauptquelle für das Training |
+| Zenodo Phishing Website Dataset (8041387) | Seiten mit HTML, 2023 | CC BY 4.0 | wird schon für das Seitenmodell genutzt |
+| Mailharpoons eigene Sammlung | frische Feed-Seiten, Tranco-Seiten, Plattformseiten, im privaten Datenrepository | eigene | zum Nachtrainieren und als Gegenprobe; deutscher Anteil |
+| PhishLang-Daten | 2019/2020, dupliziert | keine Lizenz | nur mit Erlaubnis der Autoren; inhaltlich kaum nötig |
+
+## 6. EU-Plan: jede Aufgabe ihr eigenes Modell
+
+Die neue Schnittstelle (`src/lib/ai/providers.ts`, beschrieben in `docs/ai-providers.md`) legt pro Aufgabe fest, wer die zweite Meinung liefert. Claude ist nur noch eine von drei Möglichkeiten. Ohne Konfiguration bleibt alles wie bisher.
+
+| Aufgabe | Empfohlenes Modell | Wo es läuft | Kosten |
+|---|---|---|---|
+| Seite: Inhalt | **Eigener Seiten-Klassifikator** auf der Bausteindarstellung. Stufe 1: TF-IDF mit logistischer Regression wie oben, wenige MB, Millisekunden. Stufe 2: ein feinjustiertes mehrsprachiges Encoder-Modell (z. B. XLM-RoBERTa oder mDeBERTa-v3, beide MIT-Lizenz), falls es Stufe 1 in der Messung schlägt. | CPU-Server in der EU, z. B. Hetzner (Deutschland) | wenige Euro pro Monat |
+| Nachricht | **Eigener Nachrichten-Klassifikator**: mehrsprachiges Encoder-Modell, feinjustiert auf die deutschen und englischen Korpora in `ml/` | derselbe CPU-Server | – |
+| Seite: zweite Meinung mit Bild, nur bei unklaren Fällen | **Selbst betriebenes offenes Sprachmodell** mit Bildverständnis über vLLM, z. B. aus der Mistral-Small- oder der Qwen-VL-Reihe (Apache 2.0) | GPU-Server in der EU, z. B. Hetzner, OVHcloud, Scaleway, IONOS, STACKIT | GPU-Server, grob ab 200 € im Monat |
+| Marke erkennen (visuelle Prüfung) | aus der Antwort des Sprachmodells oder des Klassifikators (`brand`); ob die Domain zur Marke gehört, entscheidet wie bisher die kuratierte Liste mit Wikidata | – | – |
+
+Reihenfolge nach Nutzen und Aufwand:
+
+1. Seiten-Klassifikator (Stufe 1) auf dem vollen PhreshPhish-Trainingssplit und Mailharpoons eigenen Seiten trainieren. Das geschieht im privaten Datenrepository, ohne Netzwerk, wie beim Seitenmodell.
+2. Gegenprobe in GitHub Actions auf frischen OpenPhish-Seiten, echten Login-Seiten und Plattformseiten. Übernommen wird er nur, wenn die Fehlalarme bei echten Login- und Plattformseiten nicht steigen.
+3. Als kleinen HTTP-Dienst bereitstellen (`AI_PAGE=classifier`), anfangs mit `AI_PAGE_WEIGHT=0.5`.
+4. Nachrichten-Klassifikator nach demselben Muster (`AI_MESSAGE=classifier`).
+5. Ein offenes Sprachmodell nur dann, wenn die Messung zeigt, dass es bei den verbleibenden unklaren Fällen noch etwas bringt.
+
+Zur Einordnung: Ein allgemeines offenes Sprachmodell ist bei dieser Aufgabe nicht automatisch so gut wie Claude. Die kleinen, spezialisierten Modelle sind dagegen schneller, billiger und nach dieser Messung bei Seiten konkurrenzfähig. Ob sie Claude in der Gesamtbewertung ersetzen können, zeigt erst die Messung im Agent-Benchmark (`scripts/bench-agent/`) mit dem neuen Anbieter.
+
+## 7. Datenschutz: was sonst noch in die USA geht
+
+Ohne Claude verlassen noch folgende Daten die EU. Für reinen EU-Betrieb sind diese Punkte zu klären:
+
+| Dienst | Was | Lösung |
+|---|---|---|
+| Google Safe Browsing | geprüfte URLs bzw. Hash-Präfixe, USA. Die kostenlose API ist außerdem nur für nicht-kommerzielle Nutzung freigegeben. | abschalten (Schlüssel leer lassen) oder durch EU-/CH-Listen ersetzen |
+| Hosting (Vercel) | alle Anfragen | EU-Region wählen oder in der EU selbst hosten |
+| Upstash Redis | Zähler, Trends, Schlüssel-Hashes | EU-Region oder eigenes Redis |
+| ipwho.is | IP-Adresse der geprüften Seite | eigene GeoIP-Datenbank (z. B. DB-IP Lite, CC BY 4.0) |
+| abuse.ch (URLhaus), Quad9 | URL bzw. Domain, Schweiz | Angemessenheitsbeschluss für die Schweiz; unkritisch |
+
+Bei einem Wechsel des KI-Anbieters muss Abschnitt 5 der Datenschutzerklärung (`src/content/legal.ts`, deutsch und englisch) angepasst werden. Er nennt derzeit Anthropic und die Übermittlung in die USA.
+
+## Anhang: Reproduktion
+
+Die Messung lief außerhalb des Repositorys, denn die Testseiten enthalten echte Phishing-Seiten und gehören nicht ins öffentliche Repository.
+
+Der Ablauf:
+
+1. PhreshPhish-Shards von Hugging Face laden: `test-000/001` für den Test, `train-000…002` für das Training.
+2. Seiten mit fester Zufallszahl ziehen.
+3. Bausteindarstellung erzeugen.
+4. PhishLang-Gewichte als safetensors laden und Seiten bewerten. Fremder Code wurde nicht ausgeführt.
+5. Seitenmodell über `pageFeatures` und `predictPage` bewerten.
+
+Für die Übernahme als Workflow gehören diese Skripte ins private Datenrepository.
