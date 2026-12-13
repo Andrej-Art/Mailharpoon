@@ -125,17 +125,17 @@ Die neue Schnittstelle (`src/lib/ai/providers.ts`, beschrieben in `docs/ai-provi
 
 | Aufgabe | Empfohlenes Modell | Wo es läuft | Kosten |
 |---|---|---|---|
-| Seite: Inhalt | **Eigener Seiten-Klassifikator** auf der Bausteindarstellung. Stufe 1: TF-IDF mit logistischer Regression wie oben, wenige MB, Millisekunden. Stufe 2: ein feinjustiertes mehrsprachiges Encoder-Modell (z. B. XLM-RoBERTa oder mDeBERTa-v3, beide MIT-Lizenz), falls es Stufe 1 in der Messung schlägt. | CPU-Server in der EU, z. B. Hetzner (Deutschland) | wenige Euro pro Monat |
-| Nachricht | **Eigener Nachrichten-Klassifikator**: mehrsprachiges Encoder-Modell, feinjustiert auf die deutschen und englischen Korpora in `ml/` | derselbe CPU-Server | – |
+| Seite: Inhalt | **Seitentext-Modell** auf der Bausteindarstellung (TF-IDF mit logistischer Regression, wenige MB, unter einer Millisekunde). Es läuft im Mailharpoon-Prozess selbst (`src/lib/analyzers/page-text-model.ts`), ohne eigenen Dienst: Die Seite verlässt den Server nicht. Später ein feinjustiertes mehrsprachiges Encoder-Modell (z. B. XLM-RoBERTa oder mDeBERTa-v3, beide MIT-Lizenz), falls es in der Messung besser ist. | im Mailharpoon-Server | keine zusätzlichen |
+| Nachricht | **Eigener Nachrichten-Klassifikator**: Es gibt ihn bereits als GBERT-Modell (deepset/gbert-base, MIT-Lizenz, ONNX, 8 Bit, 110 MB) auf den privaten Zweigen. In der Messung schlägt er das öffentliche Wortmodell. Er muss nur noch in die Hauptlinie übernommen werden. | im Mailharpoon-Server oder auf einem CPU-Server in der EU | – |
 | Seite: zweite Meinung mit Bild, nur bei unklaren Fällen | **Selbst betriebenes offenes Sprachmodell** mit Bildverständnis über vLLM, z. B. aus der Mistral-Small- oder der Qwen-VL-Reihe (Apache 2.0) | GPU-Server in der EU, z. B. Hetzner, OVHcloud, Scaleway, IONOS, STACKIT | GPU-Server, grob ab 200 € im Monat |
 | Marke erkennen (visuelle Prüfung) | aus der Antwort des Sprachmodells oder des Klassifikators (`brand`); ob die Domain zur Marke gehört, entscheidet wie bisher die kuratierte Liste mit Wikidata | – | – |
 
 Reihenfolge nach Nutzen und Aufwand:
 
-1. Seiten-Klassifikator (Stufe 1) auf dem vollen PhreshPhish-Trainingssplit und Mailharpoons eigenen Seiten trainieren. Das geschieht im privaten Datenrepository, ohne Netzwerk, wie beim Seitenmodell.
-2. Gegenprobe in GitHub Actions auf frischen OpenPhish-Seiten, echten Login-Seiten und Plattformseiten. Übernommen wird er nur, wenn die Fehlalarme bei echten Login- und Plattformseiten nicht steigen.
-3. Als kleinen HTTP-Dienst bereitstellen (`AI_PAGE=classifier`), anfangs mit `AI_PAGE_WEIGHT=0.5`.
-4. Nachrichten-Klassifikator nach demselben Muster (`AI_MESSAGE=classifier`).
+1. Seitentext-Modell auf dem PhreshPhish-Trainingssplit trainieren (erledigt, siehe Abschnitt 8). Mailharpoons eigene deutsche Seiten kommen dazu, sobald die Workflows im privaten Datenrepository wieder laufen.
+2. Gegenprobe in GitHub Actions auf frischen OpenPhish-Seiten, echten Login-Seiten und Plattformseiten (`.github/workflows/page-text-eval.yml`). Übernommen wird es nur, wenn die Fehlalarme bei echten Login- und Plattformseiten nicht steigen.
+3. Im Prozess mit dem Seitenmodell mischen (`PAGE_TEXT_MIX`), statt einen eigenen Dienst zu betreiben. Die Schnittstelle `AI_PAGE=classifier` bleibt für ein späteres, größeres Modell.
+4. Den vorhandenen GBERT-Nachrichtenklassifikator aus den privaten Zweigen übernehmen (`AI_MESSAGE=classifier` oder im Prozess).
 5. Ein offenes Sprachmodell nur dann, wenn die Messung zeigt, dass es bei den verbleibenden unklaren Fällen noch etwas bringt.
 
 Zur Einordnung: Ein allgemeines offenes Sprachmodell ist bei dieser Aufgabe nicht automatisch so gut wie Claude. Die kleinen, spezialisierten Modelle sind dagegen schneller, billiger und nach dieser Messung bei Seiten konkurrenzfähig. Ob sie Claude in der Gesamtbewertung ersetzen können, zeigt erst die Messung im Agent-Benchmark (`scripts/bench-agent/`) mit dem neuen Anbieter.

@@ -109,8 +109,8 @@ Das Zeitlimit beträgt 10 Sekunden.
 
 Die empfohlene Aufteilung:
 
-1. **Nachrichten → Klassifikator.** Ein feinjustiertes, mehrsprachiges Encoder-Modell (z. B. XLM-RoBERTa oder mDeBERTa-v3, beide MIT-Lizenz) läuft auf CPU in wenigen Millisekunden. Trainiert auf den deutschen und englischen Nachrichtenkorpora aus `ml/`, schlägt es bei dieser einen Aufgabe in der Regel ein allgemeines Sprachmodell gleicher Größenordnung.
-2. **Seiten → Klassifikator** auf Tag-Text-Darstellung der Seite, wie bei PhishLang (siehe `reports/PhishLang-Bewertung und EU-Plan.md`). Er ergänzt das bestehende Seitenmodell (63 Merkmale).
+1. **Nachrichten → Klassifikator.** Ein feinjustiertes Encoder-Modell läuft auf CPU in wenigen Millisekunden und schlägt bei dieser einen Aufgabe in der Regel ein allgemeines Sprachmodell gleicher Größenordnung. Ein solches Modell gibt es bereits: GBERT (deepset/gbert-base, MIT-Lizenz, ONNX, 8 Bit) auf den privaten Zweigen, trainiert auf den deutschen Nachrichtenkorpora.
+2. **Seiten → Seitentext-Modell** auf einer Bausteindarstellung der Seite, angelehnt an PhishLang (siehe `reports/PhishLang-Bewertung und EU-Plan.md`). Es läuft im Mailharpoon-Prozess (`src/lib/analyzers/page-text-model.ts`) und wird mit dem bestehenden Seitenmodell (63 Merkmale) gemischt, Anteil über `PAGE_TEXT_MIX`. Ein eigener Dienst ist dafür nicht nötig; `AI_PAGE=classifier` bleibt für größere Modelle.
 3. **Zweite Meinung zu unklaren Seiten → selbst betriebenes Sprachmodell** (`local`), z. B. ein Modell der Mistral-Small-Reihe (Apache 2.0) oder ein Qwen-Instruct-Modell (Apache 2.0), mit `VISION=1`, wenn es Bilder liest. Das braucht eine GPU, z. B. bei Hetzner, OVHcloud, Scaleway, IONOS oder STACKIT. Lizenz und Modellkarte vor dem Einsatz prüfen: nicht jedes „offene“ Modell ist Open Source (Llama und Gemma haben eigene Nutzungsbedingungen).
 
 ## Datenschutz: was sonst noch den Server verlässt
