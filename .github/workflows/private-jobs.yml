@@ -13,6 +13,10 @@ on:
   schedule:
     - cron: "15 7 * * *" # url-daily: phishing URL collection and daily domain model
     - cron: "0 3 * * 0" # text-dataset: German message dataset and baseline, weekly
+  # TEMPORARY test trigger: runs url-daily against the data repository's test branch. Remove after the test.
+  push:
+    branches: ["claude/dreamy-wozniak-n9svle"]
+    paths: [".github/workflows/private-jobs.yml"]
   workflow_dispatch:
     inputs:
       job:
@@ -44,6 +48,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           INPUT: ${{ inputs.job }}
         run: |
+          [ "$GITHUB_EVENT_NAME" = push ] && INPUT=url-daily
           case "$SCHEDULE" in
             "15 7 * * *") JOB=url-daily ;;
             "0 3 * * 0") JOB=text-dataset ;;
@@ -57,7 +62,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Andrej-Art/mailharpoon-data
-          ref: ${{ inputs.data_ref || 'main' }}
+          ref: ${{ github.event_name == 'push' && 'claude/public-runner' || inputs.data_ref || 'main' }}
           ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
           token: ${{ secrets.DATA_REPO_TOKEN }}
 
