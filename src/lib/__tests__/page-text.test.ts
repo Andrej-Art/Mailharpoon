@@ -45,7 +45,7 @@ describe("page text tokens", () => {
     const t = pageTextTokens(`<ul><li>eins <p>zwei</p></li></ul>`, "https://a.example/");
     expect(t.match(/zwei/g)).toHaveLength(1);
     const long = pageTextTokens(`<body>${"<p>wort ".repeat(5000)}</body>`, "https://a.example/");
-    expect(long.split(" ").length).toBeLessThanOrEqual(3000);
+    expect(long.split(" ").length).toBeLessThanOrEqual(2000);
   });
 
   it("matches the committed fixture tokens (training uses the same code)", () => {

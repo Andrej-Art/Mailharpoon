@@ -33,14 +33,16 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 VERSION = 1
 
 
-def read(files):
-    rows = []
+def stream(files, skip_domains=frozenset()):
     for f in files:
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
-            if r.get("label") in (0, 1):
-                rows.append(r)
-    return rows
+            if r.get("label") in (0, 1) and r.get("tokens") and not (r.get("domain") and r["domain"] in skip_domains):
+                yield r
+
+
+def read(files):
+    return list(stream(files))
 
 
 def ngrams(tokens: str):
@@ -48,15 +50,27 @@ def ngrams(tokens: str):
     return t + [f"{a} {b}" for a, b in zip(t, t[1:])]
 
 
-def vocabulary(rows, max_features, min_domains):
-    """Terms by the number of distinct sites they occur on."""
+def vocabulary(rows, max_features, min_domains, sample=40000):
+    """Terms by the number of distinct sites they occur on. Streams twice so that 100,000s of
+    pages fit in a few GB: candidates from a sample, then sites counted for candidates only."""
+    seen = Counter()
+    for i, r in enumerate(rows()):
+        if i >= sample:
+            break
+        seen.update(set(ngrams(r["tokens"])))
+    candidates = {g for g, c in seen.items() if c >= 2}
+    del seen
     sites = defaultdict(set)
-    for i, r in enumerate(rows):
+    df = Counter()
+    for i, r in enumerate(rows()):
         key = r.get("domain") or f"row{i}"
-        for g in set(ngrams(r["tokens"])):
-            sites[g].add(key)
-    df = Counter({g: len(s) for g, s in sites.items() if len(s) >= min_domains})
-    return sorted(g for g, _ in df.most_common(max_features))
+        for g in set(ngrams(r["tokens"])) & candidates:
+            df[g] += 1
+            s = sites[g]
+            if len(s) < min_domains:
+                s.add(key)
+    keep = Counter({g: df[g] for g, s in sites.items() if len(s) >= min_domains})
+    return sorted(g for g, _ in keep.most_common(max_features))
 
 
 def tpr_at(y, p, fpr):
@@ -92,28 +106,38 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     tests = {f: read([f]) for f in args.test}
-    test_domains = {r.get("domain") for rows in tests.values() for r in rows if r.get("domain")}
-    train = [r for r in read(args.train) if not r.get("domain") or r["domain"] not in test_domains]
-    y = np.array([r["label"] for r in train])
-    print(f"train {len(train)} rows, {int(y.sum())} phishing; sources {dict(Counter(r.get('source', '?') for r in train))}")
+    test_domains = frozenset(r["domain"] for rows in tests.values() for r in rows if r.get("domain"))
+    rows = lambda: stream(args.train, test_domains)  # noqa: E731
+    y, sources = [], Counter()
+    for r in rows():
+        y.append(r["label"])
+        sources[(r.get("source", "?"), r["label"])] += 1
+    y = np.array(y)
+    print(f"train {len(y)} rows, {int(y.sum())} phishing; by source and label {dict(sources)}")
 
-    vocab = vocabulary(train, args.max_features, args.min_domains)
-    vec = TfidfVectorizer(vocabulary=vocab, token_pattern=r"\S+", lowercase=False, ngram_range=(1, 2), sublinear_tf=True, norm="l2", dtype=np.float64)
-    X = vec.fit_transform(r["tokens"] for r in train)
+    vocab = vocabulary(rows, args.max_features, args.min_domains)
+    vec = TfidfVectorizer(vocabulary=vocab, token_pattern=r"\S+", lowercase=False, ngram_range=(1, 2), sublinear_tf=True, norm="l2", dtype=np.float32)
+    X = vec.fit_transform(r["tokens"] for r in rows())
     clf = LogisticRegression(C=args.C, max_iter=3000, class_weight="balanced").fit(X, y)
     print(f"vocabulary {len(vocab)} terms")
+
+    del X
 
     def predict(rows):
         return clf.predict_proba(vec.transform(r["tokens"] for r in rows))[:, 1]
 
-    card = {"version": VERSION, "train_rows": len(train), "vocabulary": len(vocab), "min_domains": args.min_domains, "C": args.C, "tests": {}}
-    for f, rows in tests.items():
-        p = predict(rows)
+    card = {"version": VERSION, "train_rows": int(len(y)), "train_sources": {f"{k[0]}:{k[1]}": v for k, v in sources.items()}, "vocabulary": len(vocab), "min_domains": args.min_domains, "C": args.C, "tests": {}}
+    for f, trows in tests.items():
+        p = predict(trows)
         name = Path(f).stem
-        card["tests"][name] = {"all": metrics([r["label"] for r in rows], p)}
-        for src in sorted({r.get("source") for r in rows if r.get("source")}):
-            idx = [i for i, r in enumerate(rows) if r.get("source") == src]
-            card["tests"][name][src] = metrics([rows[i]["label"] for i in idx], p[idx])
+        card["tests"][name] = {"all": metrics([r["label"] for r in trows], p)}
+        groups = defaultdict(list)
+        for i, r in enumerate(trows):
+            for g in (r.get("source"), r.get("set") and f"set_{r['set']}", r.get("lang") and f"lang_{r['lang']}"):
+                if g:
+                    groups[g].append(i)
+        for g, idx in sorted(groups.items()):
+            card["tests"][name][g] = metrics([trows[i]["label"] for i in idx], p[idx])
         print(name, json.dumps(card["tests"][name]))
 
     order = np.argsort(clf.coef_[0])

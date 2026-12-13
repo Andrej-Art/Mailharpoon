@@ -15,7 +15,7 @@ import type { AnyNode, Element } from "domhandler";
 import { parse } from "tldts";
 
 /** Upper bound of tokens per page; phishing pages are short, long real pages lose only their tail. */
-export const PAGE_TEXT_MAX_TOKENS = 3000;
+export const PAGE_TEXT_MAX_TOKENS = 2000;
 const WORDS_PER_BLOCK = 40;
 const SCRIPT_WORDS = 30;
 
