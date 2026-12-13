@@ -5,6 +5,8 @@ import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { pageFeatures } from "./page-features";
+import { pageTextTokens } from "./page-text";
+import { pageTextLogit, pageTextModelReady } from "./page-text-model";
 import { isUserContentHost, trancoRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -43,6 +45,10 @@ export interface PageData {
   serverHeader: string | null;
   /** Input of the page model (page-features.ts), computed from the same document. */
   modelFeatures: number[] | null;
+  /** Log-odds of the page text model (page-text-model.ts) for the same document; null without a model. */
+  textLogit: number | null;
+  /** The page text model's tokens, kept only for training crawls (MH_KEEP_PAGE_TEXT=1). */
+  textTokens?: string;
 }
 
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? null;
@@ -120,6 +126,7 @@ export const emptyPageData = (finalUrl: string, finalDomain: string): PageData =
   faviconDomain: null,
   serverHeader: null,
   modelFeatures: null,
+  textLogit: null,
 });
 
 /**
@@ -133,6 +140,13 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
   } catch {}
+  if (pageTextModelReady() || process.env.MH_KEEP_PAGE_TEXT === "1") {
+    try {
+      const tokens = pageTextTokens(html, finalUrl, $);
+      base.textLogit = pageTextLogit(tokens);
+      if (process.env.MH_KEEP_PAGE_TEXT === "1") base.textTokens = tokens;
+    } catch {}
+  }
   const pageHost = reg(finalUrl);
   const isExternal = (href: string | undefined) => {
     if (!href) return false;

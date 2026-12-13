@@ -3,6 +3,8 @@
 // brands named on the page against the site, metadata and navigation of a real website, and the
 // script tricks of phishing kits. It reads the features the page check already computed
 // (page-features.ts) and adds one signal in its own layer, so the fusion caps it like any layer.
+// When a page text model is shipped (page-text-model.ts: the page read as building blocks), both
+// models are mixed in log-odds before the damping below, so the layer keeps its bounds.
 import model from "@/lib/model/page-model.json";
 import { rawScoreWith, sigmoid, type TreeModel } from "./domain-model";
 import type { PageData } from "./page";
@@ -21,8 +23,19 @@ export const PAGE_MODEL_SCALE = 0.8;
 export const PAGE_MODEL_MAX = 1.6;
 export const PAGE_MODEL_MIN = -3.0;
 
+/** Share of the page text model in the mixed log-odds (0 = page model alone). */
+export const PAGE_TEXT_MIX = 0.5;
+const textMix = () => {
+  const v = Number(process.env.PAGE_TEXT_MIX);
+  return process.env.PAGE_TEXT_MIX && Number.isFinite(v) && v >= 0 && v <= 1 ? v : PAGE_TEXT_MIX;
+};
+
 export interface PageModelData {
+  /** Probability after mixing both models (the page model alone without a text model). */
   probability: number;
+  /** The two models on their own, for evaluation. */
+  featureProbability: number;
+  textProbability: number | null;
   /** Which document the model read: the DOM after the browser ran the scripts, or the fetched HTML. */
   source: "rendered" | "fetched";
 }
@@ -39,11 +52,15 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   const start = Date.now();
   const P = "pagemodel" as const;
   if (!pageModelReady()) return { layer: P, status: "skipped", ms: 0, signals: [], note: "unavailable" };
-  const rendered = render?.status === "ok" ? render.data?.page.modelFeatures : null;
-  const fetched = page?.status === "ok" && page.data?.fetched ? page.data.modelFeatures : null;
-  const x = rendered ?? fetched;
-  if (!x) return { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
-  const { probability, logit } = predictPage(x);
+  const renderedPage = render?.status === "ok" && render.data?.page.modelFeatures ? render.data.page : null;
+  const fetchedPage = page?.status === "ok" && page.data?.fetched && page.data.modelFeatures ? page.data : null;
+  const doc = renderedPage ?? fetchedPage;
+  if (!doc?.modelFeatures) return { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
+  const features = predictPage(doc.modelFeatures);
+  const text = doc.textLogit ?? null;
+  const m = text === null ? 0 : textMix();
+  const logit = (1 - m) * features.logit + m * (text ?? 0);
+  const probability = sigmoid(logit);
   const w = Math.max(PAGE_MODEL_MIN, Math.min(PAGE_MODEL_MAX, logit * PAGE_MODEL_SCALE));
   const p = Math.round(probability * 100);
   return {
@@ -51,6 +68,6 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
     status: "ok",
     ms: Date.now() - start,
     signals: [signal(P, w >= 0 ? "ml_page" : "ml_page_ordinary", Number(w.toFixed(2)), { p })],
-    data: { probability, source: rendered ? "rendered" : "fetched" },
+    data: { probability, featureProbability: features.probability, textProbability: text === null ? null : sigmoid(text), source: renderedPage ? "rendered" : "fetched" },
   };
 }
