@@ -6,7 +6,7 @@ import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
-import { pageTextLogit, pageTextModelReady } from "./page-text-model";
+import { pageTextLogit, pageTextWanted } from "./page-text-model";
 import { isUserContentHost, trancoRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -140,7 +140,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
   } catch {}
-  if (pageTextModelReady() || process.env.MH_KEEP_PAGE_TEXT === "1") {
+  if (pageTextWanted() || process.env.MH_KEEP_PAGE_TEXT === "1") {
     try {
       const tokens = pageTextTokens(html, finalUrl, $);
       base.textLogit = pageTextLogit(tokens);

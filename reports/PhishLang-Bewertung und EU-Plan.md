@@ -17,6 +17,7 @@ Den Text des Papers (arXiv 2408.05667) konnte ich aus dieser Umgebung nicht abru
 
   Zusammen mit dem Seitenmodell steigt die Erkennung bei 1 % Fehlalarmen auf 59 %.
 - **Übernehmen lohnt sich die Methode, nicht das Modell und nicht die Daten.** Das Repository hat keine Lizenz. Die Trainingsdaten sind alt, stark dupliziert und fast nur englisch. Frische, frei nutzbare Daten mit HTML gibt es mit PhreshPhish (rund 500.000 Trainingsseiten, CC BY 4.0).
+- **Nachtrag (Abschnitt 8):** Auf dem vollen Datensatz trainiert, erreicht das Modell auf PhreshPhish 0,968. Auf Live-Seiten erzeugt es aber zu viele Fehlalarme. Es bleibt deshalb eingebaut, wird vorerst aber nicht beigemischt. Erst eigene Gegenbeispiele (kleine Websites, Plattform- und Login-Seiten, deutsche Seiten) machen es brauchbar.
 - **Damit lässt sich die Claude-Schicht für Seiten teilweise ersetzen**: durch einen eigenen, kleinen Klassifikator, der in der EU auf einer CPU läuft. Die neue Schnittstelle ist dafür gebaut (`docs/ai-providers.md`).
 
 ## 1. Was PhishLang ist
@@ -134,7 +135,7 @@ Reihenfolge nach Nutzen und Aufwand:
 
 1. Seitentext-Modell auf dem PhreshPhish-Trainingssplit trainieren (erledigt, siehe Abschnitt 8). Mailharpoons eigene deutsche Seiten kommen dazu, sobald die Workflows im privaten Datenrepository wieder laufen.
 2. Gegenprobe in GitHub Actions auf frischen OpenPhish-Seiten, echten Login-Seiten und Plattformseiten (`.github/workflows/page-text-eval.yml`). Übernommen wird es nur, wenn die Fehlalarme bei echten Login- und Plattformseiten nicht steigen.
-3. Im Prozess mit dem Seitenmodell mischen (`PAGE_TEXT_MIX`), statt einen eigenen Dienst zu betreiben. Die Schnittstelle `AI_PAGE=classifier` bleibt für ein späteres, größeres Modell.
+3. Im Prozess mit dem Seitenmodell mischen (`PAGE_TEXT_MIX`), statt einen eigenen Dienst zu betreiben. Die erste Gegenprobe spricht dagegen (Abschnitt 8): Die Beimischung bleibt aus, bis ein mit eigenen Seiten trainiertes Modell sie besteht. Die Schnittstelle `AI_PAGE=classifier` bleibt für ein späteres, größeres Modell.
 4. Den vorhandenen GBERT-Nachrichtenklassifikator aus den privaten Zweigen übernehmen (`AI_MESSAGE=classifier` oder im Prozess).
 5. Ein offenes Sprachmodell nur dann, wenn die Messung zeigt, dass es bei den verbleibenden unklaren Fällen noch etwas bringt.
 
@@ -153,6 +154,40 @@ Ohne Claude verlassen noch folgende Daten die EU. Für reinen EU-Betrieb sind di
 | abuse.ch (URLhaus), Quad9 | URL bzw. Domain, Schweiz | Angemessenheitsbeschluss für die Schweiz; unkritisch |
 
 Bei einem Wechsel des KI-Anbieters muss Abschnitt 5 der Datenschutzerklärung (`src/content/legal.ts`, deutsch und englisch) angepasst werden. Er nennt derzeit Anthropic und die Übermittlung in die USA.
+
+## 8. Training auf dem vollen Datensatz und Gegenprobe auf Live-Seiten
+
+Nachtrag vom 13. Dezember 2026.
+
+**Training.** Das Seitentext-Modell (`src/lib/analyzers/page-text-model.ts`, Trainer `ml/train_page_text.py`) wurde auf der Hälfte des PhreshPhish-Trainingssplits trainiert. Seiten, deren Domain auch im Test vorkommt, blieben draußen, damit das Modell keine Domains auswendig lernt. Es blieben 169.053 Seiten, davon 89.279 Phishing. Das Modell hat 40.000 Begriffe, ist 1,2 MB groß und läuft im Mailharpoon-Prozess. Die Seite verlässt den Server also nicht.
+
+**Test auf PhreshPhish** (16.620 spätere Seiten ab September 2025, Werte in `ml/page-text-model-card.json`):
+
+| Teilmenge | Seiten | ROC-AUC | Erkennung bei 1 % Fehlalarmen | bei 5 % |
+|---|---|---|---|---|
+| alle | 16.620 | 0,968 | 71 % | 85 % |
+| Englisch | 13.149 | 0,981 | 79 % | 93 % |
+| Japanisch | 974 | 0,962 | 90 % | 90 % |
+| Französisch | 488 | 0,864 | 32 % | 36 % |
+| Deutsch | 350 (36 harmlos) | 0,58 | 26 % | 29 % |
+
+**Gegenprobe auf Live-Seiten** (GitHub Actions, `.github/workflows/page-text-eval.yml`, 519 Links ohne KI und ohne Bedrohungslisten). Es wurden vier Gruppen gescannt: 150 frische OpenPhish-Links, 150 zufällige Tranco-Domains ab Rang 300.000, 174 echte Plattformseiten und 45 echte Marken-Logins. Anteil „mindestens verdächtig“:
+
+| Variante | Phishing | Tranco | Plattform | Marken-Login | ROC-AUC |
+|---|---|---|---|---|---|
+| ohne Seitenmodell | 94 % | 23 % | 96 % | 7 % | 0,937 |
+| Seitenmodell wie heute | 94 % | 11 % | 7 % | 4 % | **0,980** |
+| Beimischung 25 % | 94 % | 11 % | 12 % | 4 % | 0,978 |
+| Beimischung 50 % | 95 % | 14 % | 18 % | 4 % | 0,974 |
+| nur Seitentext-Modell | 95 % | 25 % | 38 % | 4 % | 0,958 |
+
+Allein, auf den Seiten, die beide Modelle lesen: Seitenmodell ROC-AUC 0,968, Seitentext-Modell 0,910. Bei einer Schwelle von 0,5 markiert das Seitentext-Modell 33 % der Tranco-Seiten und 35 % der Plattformseiten. Beim Seitenmodell sind es 6 % und 3 %.
+
+**Entscheidung:** Das Modell bleibt eingebaut, wird aber **nicht beigemischt** (`PAGE_TEXT_MIX=0`, Standard). Jede Beimischung kostet auf echten Seiten mehr Fehlalarme, als sie an Erkennung bringt. Mit `PAGE_TEXT_MIX` lässt es sich jederzeit zum Messen einschalten.
+
+**Warum der Unterschied?** Auf PhreshPhish schlägt das Seitentext-Modell das Seitenmodell (0,968 gegenüber 0,895 auf 3.000 Testseiten). Auf Live-Seiten ist es umgekehrt. Die harmlosen Seiten in PhreshPhish sind überwiegend Startseiten bekannter Websites. Kleine Websites, Plattformseiten (Formulare, Shops, Baukästen) und Login-Seiten kennt das Modell kaum. Es hat also gelernt, „große, gepflegte Website“ von „alles andere“ zu trennen. Das Seitenmodell wurde dagegen auf Mailharpoons eigenen Crawls nachjustiert, mit genau solchen Gegenbeispielen.
+
+**Nächster Schritt:** Mit den eigenen Crawls neu trainieren. Dazu gehören die Tranco- und Plattformseiten, Marken-Logins und deutsche Phishing-Seiten aus dem privaten Datenrepository. Der Trainer nimmt weitere Dateien als zusätzliches `--train` an. Mit `MH_KEEP_PAGE_TEXT=1` behält der Scanner die Bausteine jeder Seite; das Crawl-Skript im Datenrepository muss sie dann nur noch mitschreiben. Voraussetzung: Die Workflows im privaten Datenrepository laufen wieder (Abrechnung bei GitHub, `DATA_REPO_TOKEN`). Dann prüft dieselbe Gegenprobe, ob sich eine Beimischung lohnt.
 
 ## Anhang: Reproduktion
 

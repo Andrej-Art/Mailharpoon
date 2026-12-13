@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageTextTokens } from "@/lib/analyzers/page-text";
-import { pageTextLogit, pageTextModelReady, scoreTokens, type TextModel } from "@/lib/analyzers/page-text-model";
+import { pageTextLogit, pageTextMix, pageTextModelReady, scoreTokens, type TextModel } from "@/lib/analyzers/page-text-model";
 import mini from "./fixtures/page-text-mini-model.json";
 import miniParity from "./fixtures/page-text-mini-parity.json";
 
@@ -73,5 +73,20 @@ describe("page text model", () => {
   it("is off until a trained model is shipped", () => {
     expect(typeof pageTextModelReady()).toBe("boolean");
     expect(scoreTokens(mini as TextModel, "")).toBe((mini as TextModel).intercept);
+  });
+
+  it("is not mixed in unless PAGE_TEXT_MIX asks for it", () => {
+    const saved = process.env.PAGE_TEXT_MIX;
+    try {
+      delete process.env.PAGE_TEXT_MIX;
+      expect(pageTextMix()).toBe(0);
+      process.env.PAGE_TEXT_MIX = "0.25";
+      expect(pageTextMix()).toBe(0.25);
+      process.env.PAGE_TEXT_MIX = "2";
+      expect(pageTextMix()).toBe(0);
+    } finally {
+      if (saved === undefined) delete process.env.PAGE_TEXT_MIX;
+      else process.env.PAGE_TEXT_MIX = saved;
+    }
   });
 });

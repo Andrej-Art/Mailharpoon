@@ -23,6 +23,22 @@ function lookup(m: TextModel) {
 
 export const pageTextModelReady = () => M.version > 0 && M.terms.length > 0 && M.terms.length === M.idf.length && M.terms.length === M.coef.length;
 
+/**
+ * Share of the page text model in the page model's log-odds (0 = page model alone, the default).
+ * The live check of 2026-12-13 (scripts/eval-page-text.mts, 519 links) found every share worse
+ * than none: the text model, trained on PhreshPhish, flagged a third of ordinary and platform pages.
+ * Override with PAGE_TEXT_MIX=0..1 to measure.
+ */
+export const PAGE_TEXT_MIX = 0;
+export function pageTextMix(): number {
+  const raw = process.env.PAGE_TEXT_MIX;
+  const v = Number(raw);
+  return raw && Number.isFinite(v) && v >= 0 && v <= 1 ? v : PAGE_TEXT_MIX;
+}
+
+/** Whether a scan should compute the page text model at all (mixed in, or scored for a live check). */
+export const pageTextWanted = () => pageTextModelReady() && (pageTextMix() > 0 || process.env.MH_PAGE_TEXT_SCORE === "1");
+
 /** Log-odds of phishing for a page's tokens, or null without a model or without tokens. */
 export function pageTextLogit(tokens: string): number | null {
   return pageTextModelReady() && tokens ? scoreTokens(M, tokens) : null;

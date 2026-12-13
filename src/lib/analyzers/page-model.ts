@@ -9,6 +9,7 @@ import model from "@/lib/model/page-model.json";
 import { rawScoreWith, sigmoid, type TreeModel } from "./domain-model";
 import type { PageData } from "./page";
 import { PAGE_FEATURE_NAMES } from "./page-features";
+import { pageTextMix } from "./page-text-model";
 import type { RenderData } from "./render";
 import { signal, type LayerResult } from "./types";
 
@@ -23,12 +24,6 @@ export const PAGE_MODEL_SCALE = 0.8;
 export const PAGE_MODEL_MAX = 1.6;
 export const PAGE_MODEL_MIN = -3.0;
 
-/** Share of the page text model in the mixed log-odds (0 = page model alone). */
-export const PAGE_TEXT_MIX = 0.5;
-const textMix = () => {
-  const v = Number(process.env.PAGE_TEXT_MIX);
-  return process.env.PAGE_TEXT_MIX && Number.isFinite(v) && v >= 0 && v <= 1 ? v : PAGE_TEXT_MIX;
-};
 
 export interface PageModelData {
   /** Probability after mixing both models (the page model alone without a text model). */
@@ -61,7 +56,7 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   if (!doc?.modelFeatures) return { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
   const features = predictPage(doc.modelFeatures);
   const text = doc.textLogit ?? null;
-  const m = text === null ? 0 : textMix();
+  const m = text === null ? 0 : pageTextMix();
   const logit = (1 - m) * features.logit + m * (text ?? 0);
   const probability = sigmoid(logit);
   const w = pageModelWeight(logit);

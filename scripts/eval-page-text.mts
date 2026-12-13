@@ -18,6 +18,10 @@ let socketErrors = 0;
 process.on("uncaughtException", () => void socketErrors++);
 process.on("unhandledRejection", () => void socketErrors++);
 
+// Score the page text model in every scan, whatever share the live scanner mixes in.
+process.env.MH_PAGE_TEXT_SCORE = "1";
+delete process.env.PAGE_TEXT_MIX;
+
 const [trancoFile, nArg] = process.argv.slice(2);
 const N = Number(nArg ?? 100);
 const MIXES = [0.25, 0.5, 0.75, 1];
