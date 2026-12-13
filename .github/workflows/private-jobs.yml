@@ -1,0 +1,101 @@
+name: Private data jobs
+
+# Runs jobs of the private data repository (Andrej-Art/mailharpoon-data) on the free runners of this
+# public repository. The job itself is a script in that repository (ci/<job>.sh); its code, its
+# output and its results stay there:
+#  * the script's output goes to a file on the runner and is committed to the private repository
+#    (ci-logs/<job>/), never printed here; this log only shows whether the job succeeded;
+#  * nothing is uploaded as an artifact (artifacts of a public repository are public);
+#  * only schedules and manual starts trigger it, never pull requests, so forks get no secret.
+# Access to the private repository: the deploy key DATA_REPO_SSH_KEY (does not expire) or, without
+# it, the token DATA_REPO_TOKEN.
+on:
+  schedule:
+    - cron: "15 7 * * *" # url-daily: phishing URL collection and daily domain model
+    - cron: "0 3 * * 0" # text-dataset: German message dataset and baseline, weekly
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "script in ci/ of the data repository, without .sh"
+        required: true
+        default: url-daily
+      backfill_days:
+        description: "url-daily only: days to collect"
+        default: "3"
+      data_ref:
+        description: "branch of the data repository"
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-jobs-${{ github.event.schedule || inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Choose job
+        id: job
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT: ${{ inputs.job }}
+        run: |
+          case "$SCHEDULE" in
+            "15 7 * * *") JOB=url-daily ;;
+            "0 3 * * 0") JOB=text-dataset ;;
+            *) JOB="$INPUT" ;;
+          esac
+          [[ "$JOB" =~ ^[a-z0-9-]+$ ]] || { echo "invalid job name"; exit 1; }
+          echo "name=$JOB" >> "$GITHUB_OUTPUT"
+          echo "job: $JOB"
+
+      - name: Check out private data repository
+        uses: actions/checkout@v4
+        with:
+          repository: Andrej-Art/mailharpoon-data
+          ref: ${{ inputs.data_ref || 'main' }}
+          ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+
+      - name: Check out Mailharpoon (public)
+        uses: actions/checkout@v4
+        with:
+          path: mailharpoon
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run job (output stays private)
+        env:
+          JOB: ${{ steps.job.outputs.name }}
+          BACKFILL_DAYS: ${{ inputs.backfill_days || '3' }}
+          MH_RUNNER_NOTE: public repository runner
+        run: |
+          [ -f "ci/$JOB.sh" ] || { echo "no such job"; exit 1; }
+          LOG="$RUNNER_TEMP/job.log"
+          set +e
+          bash "ci/$JOB.sh" > "$LOG" 2>&1
+          code=$?
+          set -e
+          # Store the log in the private repository; nothing of it is printed here.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset -q --hard
+          mkdir -p "ci-logs/$JOB"
+          D=$(date -u +%Y-%m-%dT%H%MZ)
+          cp "$LOG" "ci-logs/$JOB/$D.txt"
+          cp "$LOG" "ci-logs/$JOB/latest.txt"
+          git add ci-logs
+          git commit -q -m "Log $JOB $D (exit $code)"
+          for i in 1 2 3; do git pull --rebase -q >/dev/null 2>&1 && git push -q >/dev/null 2>&1 && break; sleep 10; done
+          echo "job $JOB finished with exit code $code (log in the private repository)"
+          exit $code
