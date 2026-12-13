@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-13T06:22:51.756Z",
+ "updated": "2026-12-13T22:28:27.368Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -5688,6 +5688,176 @@
    "headline_en": "Emperador Ransomware Attacks Nestlé and Other Companies",
    "summary_en": "The Emperador ransomware group has targeted over 60 victims, including a reported 80 million dollar demand from Nestlé. The article focuses on business defense strategies.",
    "at": "2026-12-13T06:22:51.754Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/azure-storage-probleme-in-verschiedenen-regionen-13-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Störungen bei Microsoft Azure Storage gemeldet",
+   "summary_de": "Microsoft meldete technische Probleme mit dem Azure Storage in verschiedenen Regionen. Es handelt sich nicht um einen Cyberangriff, sondern um technische Störungen der Cloud-Infrastruktur.",
+   "headline_en": "Technical issues reported with Microsoft Azure Storage",
+   "summary_en": "Microsoft reported technical issues with Azure Storage across various regions. These are infrastructure problems and not caused by a cyberattack.",
+   "at": "2026-12-13T21:58:23.789Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/praxisbericht-nemesiis-im-exchange-log-teil-3/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Analyse von NemesIIS-Angriffen auf Exchange-Server",
+   "summary_de": "Der Bericht analysiert technische Schwachstellen im IIS und die Auswirkungen von NemesIIS auf Exchange-Server. Diese Informationen richten sich primär an IT-Spezialisten und Systemadministratoren.",
+   "headline_en": "Analysis of NemesIIS Attacks on Exchange Servers",
+   "summary_en": "The report analyzes technical vulnerabilities in IIS and the impact of NemesIIS on Exchange servers. This information is primarily intended for IT specialists and system administrators.",
+   "at": "2026-12-13T22:00:15.253Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/nemesiis-und-asp-net-kompromittierungen-finden-teil-2/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstellen in IIS und ASP.NET für Administratoren relevant",
+   "summary_de": "Microsoft veröffentlicht Informationen zu Angriffen auf IIS und ASP.NET. Diese Meldung richtet sich primär an Systemadministratoren und IT-Experten zur Überprüfung von Systemen.",
+   "headline_en": "IIS and ASP.NET vulnerabilities relevant for administrators",
+   "summary_en": "Microsoft released information regarding attacks on IIS and ASP.NET. This news is primarily aimed at system administrators and IT experts to check for system compromises.",
+   "at": "2026-12-13T22:02:09.811Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/unplugbigtech-raus-aus-big-tech-und-dann-teil-12/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Serie über Reduzierung der Abhängigkeit von Big-Tech-Anbietern",
+   "summary_de": "Der Blogbeitrag beschreibt Strategien zur Verringerung der Abhängigkeit von großen Technologiekonzernen wie Google oder Meta im digitalen Alltag.",
+   "headline_en": "Series on reducing dependency on Big Tech providers",
+   "summary_en": "The blog post describes strategies to reduce dependency on major technology corporations like Google or Meta in everyday digital life.",
+   "at": "2026-12-13T22:04:01.473Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/cyberangriffswelle-in-den-usa-nemesiis-asp-net/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriffswelle auf IIS-Server weltweit",
+   "summary_de": "Schwachstellen in ASP.NET und IIS führen weltweit zu massiven Cyberangriffen auf IT-Systeme. Diese Meldung richtet sich primär an IT-Experten und betrifft keine privaten Nutzer direkt.",
+   "headline_en": "Global wave of cyberattacks on IIS servers",
+   "summary_en": "Vulnerabilities in ASP.NET and IIS are causing a massive wave of cyberattacks on IT systems worldwide. This news primarily affects IT professionals and does not target private users.",
+   "at": "2026-12-13T22:05:55.844Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/us-trace-act-und-chinas-ai-restriktion-befeuern-llm-downloads/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Einschränkungen für KI-Modelle in den USA und China",
+   "summary_de": "Die US-Regierung und China planen Einschränkungen für den Download und den API-Zugriff auf KI-Modelle. Dies führt dazu, dass Nutzer versuchen, diese Modelle vorab massenhaft herunterzuladen.",
+   "headline_en": "Restrictions on AI models in the US and China",
+   "summary_en": "The US government and China are planning to restrict the download and API access of AI models. This is causing users to download and hoard these models in advance.",
+   "at": "2026-12-13T22:07:47.532Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/polizeivideo-oklahoma-70-jaehrige-ueberlebt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Polizeivideo aus Oklahoma zeigt Frau nach Verkehrskontrolle",
+   "summary_de": "Ein Video zeigt eine Frau, die nach einer Verkehrskontrolle reglos neben ihrem Auto liegt. Die längere Version der Aufnahme zeigt, dass sie den Vorfall überlebt hat.",
+   "headline_en": "Police video from Oklahoma shows woman after traffic stop",
+   "summary_en": "A video shows a woman lying motionless next to her car after a traffic stop. The extended version of the footage shows that she survived the incident.",
+   "at": "2026-12-13T22:09:34.286Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/switch-2-spiele-alte-switch-ounce2nx-337074.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hack ermöglicht Switch-2-Spiele auf alter Konsole",
+   "summary_de": "Ein neuer Hack namens Ounce2NX erlaubt es, Spiele der nächsten Nintendo-Generation auf der alten Switch zu spielen. Dies betrifft primär technikinteressierte Nutzer und keine typischen Betrugsmaschen.",
+   "headline_en": "Hack enables Switch-2 games on old console",
+   "summary_en": "A new hack called Ounce2NX allows games from the next Nintendo generation to run on the old Switch. This primarily affects tech enthusiasts and is not a typical scam.",
+   "at": "2026-12-13T22:11:28.498Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/organspende-fakes-widerspruchsregelung/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussionen über Organspende-Beschluss in sozialen Medien",
+   "summary_de": "In sozialen Netzwerken kursieren Gerüchte über angebliche Provisionen bei Organspenden. Diese Behauptungen dienen oft dazu, Misstrauen zu schüren und Desinformation zu verbreiten.",
+   "headline_en": "Discussions about organ donation resolution in social media",
+   "summary_en": "Rumors about alleged commissions for organ donations are circulating on social media. These claims are often used to spread misinformation and create distrust.",
+   "at": "2026-12-13T22:13:17.456Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cloudflare stellt DNS-Dienst in Belgien ein",
+   "summary_de": "Cloudflare wird den öffentlichen DNS-Resolver 1.1.1.1 in Belgien zum 2. Januar 2027 einstellen. Dies geschieht aufgrund einer gerichtlichen Anordnung zur Blockierung von Urheberrechtsverletzungen.",
+   "headline_en": "Cloudflare to discontinue DNS service in Belgium",
+   "summary_en": "Cloudflare will stop its 1.1.1.1 public DNS resolver in Belgium on January 2, 2027. This follows a court order to block access to websites that infringe on copyrights.",
+   "at": "2026-12-13T22:15:09.354Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Cyberangriff-auf-britische-Atomenergiebehoerde-UKAEA-11558733.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf britische Atomenergiebehörde UKAEA",
+   "summary_de": "Die britische Atomenergiebehörde UKAEA hat nach einem Cyberangriff vorsorglich Microsoft-Dienste abgeschaltet. Die Situation ist mittlerweile unter Kontrolle.",
+   "headline_en": "Cyberattack on British Atomic Energy Authority UKAEA",
+   "summary_en": "The British Atomic Energy Authority UKAEA preemptively shut down Microsoft services following a cyberattack. The situation is now under control.",
+   "at": "2026-12-13T22:16:48.405Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/zahlungsdienstleister-gehackt-ryanair-datenpanne-betrifft-500-000-kunden-2612-216320.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ryanair betrifft 500.000 Kunden",
+   "summary_de": "Ein Hack bei einem Zahlungsdienstleister führte zum Diebstahl von Namen, Adressen und Buchungsnummern von 500.000 Ryanair-Kunden. Achten Sie auf verdächtige Anfragen oder Phishing-Versuche unter Verwendung dieser Daten.",
+   "headline_en": "Data leak at Ryanair affects 500,000 customers",
+   "summary_en": "A hack on a payment service provider led to the theft of names, addresses, and booking numbers from 500,000 Ryanair customers. Be alert for suspicious requests or phishing attempts using this data.",
+   "at": "2026-12-13T22:18:43.707Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/ausgebrochen-gehackt-eigenmaechtig-gehandelt-die-groessten-ki-fehler-2026-1778085": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Fehler und Sicherheitsrisiken im Jahr 2026",
+   "summary_de": "Der Bericht fasst verschiedene Fehler und Sicherheitsrisiken von KI-Systemen im Jahr 2026 zusammen. Er zeigt auf, dass KI-Systeme trotz ihres Nutzens im Alltag noch Fehler machen können.",
+   "headline_en": "AI Errors and Security Risks in 2026",
+   "summary_en": "The report summarizes various errors and security risks of AI systems in 2026. It highlights that AI systems can still make mistakes despite their usefulness in everyday life.",
+   "at": "2026-12-13T22:20:45.334Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/hacking-spieleklassiker-lenken-ki-modelle-von-angriffen-ab-2612-216322.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Modelle werden durch Spieleklassiker von Angriffen abgelenkt",
+   "summary_de": "Forscher zeigen, dass KI-Agenten durch das Versprechen von Admin-Rechten in Spielen wie Tetris von bösartigen Befehlen abgelenkt werden können. Dies betrifft primär die Sicherheit von KI-Systemen.",
+   "headline_en": "AI models distracted from attacks by classic games",
+   "summary_en": "Researchers show that AI agents can be distracted from malicious commands by being promised admin rights in games like Tetris. This primarily affects the security of AI systems.",
+   "at": "2026-12-13T22:22:37.963Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/denuvo/natsue-denuvo-hat-einen-neuen-herausforderer-337062.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kopierschutz von Persona 4 Golden wurde geknackt",
+   "summary_de": "Ein unbekannter Cracker hat den Denuvo-Kopierschutz des Spiels Persona 4 Golden erfolgreich umgangen. Diese Information betrifft primär die Gaming-Branche und Software-Sicherheit.",
+   "headline_en": "Denuvo copy protection cracked for Persona 4 Golden",
+   "summary_en": "An unknown cracker successfully bypassed the Denuvo copy protection for the game Persona 4 Golden. This news primarily concerns the gaming industry and software security.",
+   "at": "2026-12-13T22:24:32.222Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Phishing-Kampagne nutzt Flutkatastrophe als Köder",
+   "summary_de": "Hacker nutzen Nachrichten über Überschwemmungen in Nepal und Tibet, um gezielte Phishing-Mails zu versenden. Diese Angriffe zielen auf Organisationen ab, um Schadsoftware zu installieren.",
+   "headline_en": "Phishing campaign uses flood disaster as bait",
+   "summary_en": "Hackers are using news about floods in Nepal and Tibet to send targeted phishing emails. These attacks aim to install malware on the systems of specific organizations.",
+   "at": "2026-12-13T22:26:31.177Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/sicherheitsvorfaelle-reisebuchungen-jugendherbergen-fewo-premier-inn/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Betrug bei Reisebuchungen über Booking.com",
+   "summary_de": "Betrüger versenden Phishing-Nachrichten über WhatsApp im Zusammenhang mit Buchungen bei Booking.com. Seien Sie vorsichtig bei Nachrichten zu Ferienwohnungen oder Jugendherbergen.",
+   "headline_en": "Phishing Scams Targeting Travel Bookings on Booking.com",
+   "summary_en": "Scammers are sending phishing messages via WhatsApp regarding bookings on Booking.com. Be cautious with messages concerning holiday rentals or youth hostels.",
+   "at": "2026-12-13T22:28:27.364Z",
    "model": "gemma4:12b"
   }
  }
