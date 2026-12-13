@@ -2,45 +2,20 @@
 // "currently circulating" list. Privacy by design: only the registrable domain of a link
 // rated dangerous is kept, never the full link or the message, and requesters are counted
 // with HyperLogLog over a salted daily hash, so no IP address ever reaches the database.
-// Storage is Upstash Redis via its REST API (Vercel Marketplace), without an extra package.
+// Storage is Upstash Redis via its REST API (src/lib/redis.ts).
 import { createHash } from "node:crypto";
 import type { Report } from "@/lib/scan";
 import { trancoRank } from "@/lib/analyzers/reputation";
 import { parseTarget } from "@/lib/analyzers/url";
 import type { ExternalCounts } from "./external";
+import { redisConfig, redisPipeline, type RedisCmd } from "@/lib/redis";
 
 const DAYS_KEPT = 9;
 const TTL = DAYS_KEPT * 86_400;
 
-// The Vercel integration names the variables KV_REST_API_URL by default, or with a custom
-// prefix (MY_KV_REST_API_URL); Upstash itself uses UPSTASH_REDIS_REST_URL.
-function config() {
-  const env = process.env;
-  for (const [u, t] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]]) {
-    const key = Object.keys(env).find((k) => (k === u || k.endsWith(`_${u}`)) && env[k] && env[k.slice(0, -u.length) + t]);
-    if (key) return { url: env[key]!.replace(/\/$/, ""), token: env[key.slice(0, -u.length) + t]! };
-  }
-  return null;
-}
-
+const config = redisConfig;
 export const trendsEnabled = () => config() !== null;
-
-type Cmd = (string | number)[];
-
-async function pipeline(cmds: Cmd[]): Promise<unknown[]> {
-  const c = config();
-  if (!c || !cmds.length) return [];
-  const res = await fetch(`${c.url}/pipeline`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${c.token}`, "content-type": "application/json" },
-    body: JSON.stringify(cmds),
-    cache: "no-store",
-    signal: AbortSignal.timeout(4000),
-  });
-  if (!res.ok) throw new Error(`redis ${res.status}`);
-  const out = (await res.json()) as { result?: unknown; error?: string }[];
-  return out.map((r) => r.result);
-}
+const pipeline = redisPipeline;
 
 const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
 const brandKey = (b: string) => b.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -79,7 +54,7 @@ export async function recordScan(report: Report, ip: string, now = Date.now()): 
   const day = dayKey(now);
   // The token is the salt, so the hash cannot be recomputed from a list of IP addresses.
   const who = createHash("sha256").update(`${day}|${ip}|${c.token}`).digest("hex").slice(0, 20);
-  const cmds: Cmd[] = [];
+  const cmds: RedisCmd[] = [];
   for (const s of found) {
     cmds.push(["PFADD", `tr:${day}:r:${s.domain}`, who], ["EXPIRE", `tr:${day}:r:${s.domain}`, TTL]);
     cmds.push(["ZINCRBY", `tr:${day}:d`, 1, s.domain], ["EXPIRE", `tr:${day}:d`, TTL]);

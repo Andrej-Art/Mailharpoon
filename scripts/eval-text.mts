@@ -1,15 +1,17 @@
 // Evaluates the message scanner on ml/text-eval/*.jsonl.
 // Links are not fetched (the English corpus is years old and its links are dead), so this
-// measures the content, sender and (if ANTHROPIC_API_KEY is set) AI layers.
+// measures the content, sender and (if a message provider is configured, see docs/ai-providers.md) AI layers.
 // Usage: npx tsx scripts/eval-text.mts [--dev] [--verbose]
 import { readFileSync, readdirSync } from "node:fs";
 import { runMessageScan } from "../src/lib/scan-message";
+import { providerFor } from "../src/lib/ai/providers";
 
 const verbose = process.argv.includes("--verbose");
-const ai = Boolean(process.env.ANTHROPIC_API_KEY);
+const provider = providerFor("message");
+const ai = Boolean(provider);
 // --dev evaluates the tuning set (ml/text-dev); the default is the held-out test sets.
 const dir = new URL(process.argv.includes("--dev") ? "../ml/text-dev/" : "../ml/text-eval/", import.meta.url);
-console.log(`AI layer: ${ai ? "on" : "off"}\n`);
+console.log(`AI layer: ${provider ? `${provider.kind} (${provider.model})` : "off"}\n`);
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".jsonl"))) {
   const rows = readFileSync(new URL(file, dir), "utf8").trim().split("\n").map((l) => JSON.parse(l) as { label: number; text: string });

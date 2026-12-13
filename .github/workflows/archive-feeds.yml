@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Andrej-Art/mailharpoon-data
+          # Deploy key (does not expire) if set, else the token.
+          ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
           token: ${{ secrets.DATA_REPO_TOKEN }}
           path: data
 

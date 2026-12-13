@@ -1,0 +1,48 @@
+name: Page text model (live check)
+
+# Scans fresh phishing links, random Tranco domains ranked 300k+, the curated genuine platform pages
+# and genuine brand login pages once with Mailharpoon (no AI, threat lists off) and compares the page
+# model alone with the page model mixed with the page text model. Links are opened only here, by
+# Mailharpoon's own pipeline, as in the weekly evaluation. The log and the job summary carry
+# aggregate figures only; no link, row or page content is stored or uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "phishing links and Tranco domains"
+        default: "150"
+      seed:
+        description: "sample seed (empty: from the date)"
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["src/lib/model/page-text-model.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page-text-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      NODE_OPTIONS: "--dns-result-order=ipv4first"
+      SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Download Tranco list
+        run: curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q tranco.zip
+      - name: Live check
+        run: |
+          set -o pipefail
+          npx tsx scripts/eval-page-text.mts top-1m.csv "${{ inputs.n || '150' }}" | tee report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"

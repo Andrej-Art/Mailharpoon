@@ -1,6 +1,6 @@
 // Visual brand check: which organisation does the rendered page present itself as, and is
 // the site it runs on really that organisation's? This brand-to-domain consistency check is
-// the core of Phishpedia, PhishIntention, PhishLLM and KnowPhish. Claude only names the
+// the core of Phishpedia, PhishIntention, PhishLLM and KnowPhish. The AI model only names the
 // brand and what the page asks for; whether the domain is official is decided here from the
 // curated list and the Wikidata knowledge base, so a page cannot talk its way into "official".
 import { platformOwner } from "./platform";
@@ -68,7 +68,7 @@ export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerRes
   // Large, established sites show other brands all the time (news, shops, reviews).
   const rank = trancoRank(domain);
   const popular = !userContent && rank !== null && rank <= 50_000;
-  // Claude's own list of official domains may only spare a domain, never condemn one.
+  // The model's own list of official domains may only spare a domain, never condemn one.
   const claimed = new Set(ai.brand_domains.map(reg).filter(Boolean));
   if (popular || (claimed.has(domain) && (known.size === 0 || (rank !== null && rank <= 100_000)))) {
     data.outcome = "unverified";
@@ -77,7 +77,7 @@ export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerRes
 
   if ((sensitive || personal) && (known.size > 0 || claimed.size > 0)) {
     data.outcome = "mismatch";
-    // Full weight only when the brand's real domains are on record; Claude's knowledge alone counts less.
+    // Full weight only when the brand's real domains are on record; the model's knowledge alone counts less.
     const w = (known.size > 0 ? 3.2 : 1.6) * (sensitive ? 1 : 0.7);
     signals.push(signal(V, "visual_brand_mismatch", Number(w.toFixed(2)), { brand, domain }));
   } else {

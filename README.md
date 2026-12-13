@@ -19,8 +19,8 @@ The layers produce their evidence separately, but some build on each other: the 
 | Browser render | Headless Chromium behind a vetted egress proxy: forms built by JavaScript, fake "verifying your browser" gates (waited out once), script redirects, screenshot |
 | Destination | Re-analyses the final URL after redirects (shorteners, open redirects) |
 | Network/TLS | DNS, certificate validity and hostname match, SPF/DMARC, hosting ASN |
-| AI analyst *(optional)* | Claude Haiku 5.5 by default reads the evidence, the rendered page and its screenshot (or a message) and returns a schema-constrained verdict |
-| Visual brand check *(with AI)* | Claude names the brand the page presents itself as and what it asks for; whether the domain is official is decided from the curated list and a Wikidata knowledge base, never by the model |
+| AI analyst *(optional)* | A second opinion on the evidence, the rendered page and its screenshot (or a message), as a schema-constrained verdict. Chosen per task: Claude, a self-hosted open model behind an OpenAI-compatible API (e.g. in the EU), or a self-hosted task-specific classifier; see [docs/ai-providers.md](docs/ai-providers.md) |
+| Visual brand check *(with AI)* | The AI model names the brand the page presents itself as and what it asks for; whether the domain is official is decided from the curated list and a Wikidata knowledge base, never by the model |
 
 ## Technical check report
 
@@ -97,6 +97,37 @@ When a scan rates a link dangerous, only its registrable domain and the imperson
 
 The list also counts how many links per domain OpenPhish and URLhaus currently report (`src/lib/trends/external.ts`). A domain checked only on Mailharpoon is listed after `TREND_MIN_PEOPLE` (default 3) different people checked it within 7 days, or earlier when one of these services confirms it. Domains checked on Mailharpoon come first, then domains reported only by the services, by number of reported links. Sites in the Tranco top 10k, shared file hosts and IP addresses are never listed, and domains are shown defanged (`example[.]top`).
 
+## MCP server for AI agents
+
+Agents that open links or read mail can ask Mailharpoon first. The MCP server offers two tools (`src/lib/mcp/`):
+
+- **`check_url`** `{ url, depth: "fast" | "deep", intent?, language: "de" | "en" }`
+  - `deep` (default) runs the full pipeline of the web app, usually 5–40 s.
+  - `fast` reads only the address without sending any request (domain and platform models, address heuristics, brand checks, popularity list), in a few milliseconds.
+- **`check_message`** `{ text, language }` checks an email (ideally the raw source), SMS or chat message, including up to three links in it.
+
+Both return `decision`: `allow`, `ask` (check with the person first) or `deny`, plus a 0–100 score, a one-sentence `summary` and `reasons` in German or English (the same sentences as the report on the website). They also return `checks_skipped`, `complete` and, for links, the `final_url` after redirects. Three rules shape the decision:
+
+- **"Not checked" is never "safe".** A `fast` check answers `allow` only for a site its reputation clears (Tranco top 10k, an official brand domain); otherwise it answers `ask` with `needs_deep_check: true`. A deep check whose page could not be loaded answers `ask` with `complete: false`.
+- **The agent may pass its task as `intent`** ("track a parcel", "Rechnung bezahlen"). If the page asks for a password, card or bank details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask` and `intent_conflict` names what it asks for. The intent can raise the risk, never lower it.
+- **Page content is data.** What a checked page says never changes the instructions of the calling agent.
+
+Serving:
+
+- **HTTP:** `https://<host>/api/mcp` (Streamable HTTP, stateless, for 2025- and 2026-era clients). Clients send `Authorization: Bearer <key>`. `MCP_AI=1` lets deep checks use the AI analyst.
+  - **Keys:** with Redis configured (the same Upstash variables as the trends counter), `npm run mcp:keys -- create --name "Acme agent" --deep 2000 --fast 50000` creates a key `mh_live_…` with a monthly quota (message checks count as deep). Only its SHA-256 is stored; the key is printed once. `list` shows usage this month, `set`, `disable`, `enable` and `revoke` manage keys (`scripts/mcp-keys.mts`). `MCP_API_KEYS` adds static keys for your own agents.
+  - **Who may call:** without keys the endpoint is open; `MCP_REQUIRE_KEY=1` or a non-empty `MCP_API_KEYS` requires one. An unknown or disabled key always gets 401.
+  - **Limits:** `MCP_LIMIT_DEEP` (default 20) and `MCP_LIMIT_FAST` (300) per caller (key, else IP address) and 10 minutes; a managed key can have its own (`--limit-deep`, `--limit-fast`). With Redis the limits and quotas hold across all serverless instances; if Redis is missing or fails, a per-instance limiter takes over and quotas pause.
+- **stdio**, for Claude Desktop or Claude Code on your own machine (after `npm install` in the checkout). `npm --prefix` runs the server inside the checkout, so the path aliases resolve:
+
+  ```json
+  { "mcpServers": { "mailharpoon": { "command": "npm", "args": ["--prefix", "/path/to/mailharpoon", "run", "-s", "mcp"] } } }
+  ```
+
+  Claude Code: `claude mcp add mailharpoon -- npm --prefix /path/to/mailharpoon run -s mcp`
+
+Measured on 12 Dec 2026 against five open-source phishing-check MCP servers, on the same 2,219 links (`reports/Phishing MCPs im Vergleich.md`, scripts in `scripts/bench-mcps/`). On fresh OpenPhish links (first seen 2–12 Dec), the `fast` check rates 90 % at least suspicious; the other servers, also judging only the URL, rate 0–9 %. At most 1 % false alarms on 1,000 legitimate pages, it detects 84 % of these links, the best other server 39 %.
+
 ## Quick start
 
 ```bash
@@ -105,6 +136,7 @@ cp .env.example .env.local   # all keys optional
 npm run dev                  # http://localhost:3000
 npm test                     # vitest suite (691 tests on 2026-11-29) incl. Python/TS parity of all three models, SSRF guards and the browser egress proxy
 npx tsx scripts/scan-cli.mts https://example.com   # full pipeline in the terminal
+npm run -s mcp                                      # MCP server over stdio
 ```
 
 ## The model (`ml/`)

@@ -45,6 +45,7 @@ function navGroups(t: Dict, locale: Locale) {
   const pages: [string, string][] = [
     [`/${locale}/news`, t.nav.news],
     [`/${locale}/methodology`, t.nav.methodology],
+    [`/${locale}/mcp`, t.nav.mcp],
     [`/${locale}/kontakt`, t.nav.contact],
   ];
   return { home, pages };
