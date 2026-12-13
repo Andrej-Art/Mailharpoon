@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-12T15:17:03.756Z",
+ "updated": "2026-12-13T06:22:51.756Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -5518,6 +5518,176 @@
    "headline_en": "Security updates for Apache and NGINX and Cisco vulnerability",
    "summary_en": "Security updates were released for Apache and NGINX. Additionally, a vulnerability in the Cisco Secure Email Gateway is being actively exploited.",
    "at": "2026-12-12T15:17:03.753Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/windows-autopatch-client-broker-retirement/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft stellt Client Broker für Windows Autopatch ein",
+   "summary_de": "Microsoft hat angekündigt, den Client Broker für die Windows Autopatch-Funktion bis Ende 2026 einzustellen. Diese Änderung betrifft primär IT-Administratoren und Systemkonfigurationen.",
+   "headline_en": "Microsoft to retire Client Broker for Windows Autopatch",
+   "summary_en": "Microsoft announced that the Client Broker for the Windows Autopatch feature will be retired by the end of 2026. This change primarily affects IT administrators and system configurations.",
+   "at": "2026-12-13T06:03:51.085Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/13/windows-11-task-manager-bug-durch-nov-2026-update/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Anzeigefehler im Task-Manager unter Windows 11",
+   "summary_de": "Ein Windows-Update verursacht einen Fehler bei der Anzeige der CPU-Geschwindigkeit im Task-Manager. Microsoft hat das Problem bestätigt und arbeitet an einer Lösung.",
+   "headline_en": "Display bug in Windows 11 Task Manager",
+   "summary_en": "A Windows update causes an error in the Task Manager where CPU speed is not displayed correctly. Microsoft has confirmed the issue and is working on a fix.",
+   "at": "2026-12-13T06:05:00.782Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/12/sicherheitsvorfaelle-klinikum-chemnitz-und-online-apotheke-apolux-de/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Cyberangriffe auf Klinikum Chemnitz und Online-Apotheke Apolux.de",
+   "summary_de": "Ein Cyberangriff auf das Klinikum Chemnitz sowie ein Vorfall bei der Online-Apotheke Apolux.de wurden gemeldet. Nutzer sollten auf verdächtige Aktivitäten bei diesen Anbietern achten.",
+   "headline_en": "Cyberattacks on Chemnitz Hospital and Online Pharmacy Apolux.de",
+   "summary_en": "Cyberattacks have been reported at the Chemnitz Hospital and the online pharmacy Apolux.de. Users should remain vigilant for any suspicious activity regarding these services.",
+   "at": "2026-12-13T06:06:14.240Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei EVE Online gefährdet Identität von Spielern",
+   "summary_de": "Ein Datenleck bei dem Spiel EVE Online ermöglicht es Angreifern, In-Game-Charaktere mit realen Identitäten zu verknüpfen. Nutzer sollten vorsichtig sein, wenn sie nach persönlichen Daten gefragt werden.",
+   "headline_en": "EVE Online data breach exposes players' real-world identities",
+   "summary_en": "A data breach in the game EVE Online allows attackers to link in-game characters to real-world identities. Users should be cautious if they are asked for personal information.",
+   "at": "2026-12-13T06:07:23.361Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/nvidia-will-einen-chief-compliance-officer-einstellen-kommt-dieser-schritt-zu-spaet-1778409": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Nvidia stellt Chief Compliance Officer ein",
+   "summary_de": "Der Chiphersteller Nvidia sucht nun einen Chief Compliance Officer, um mögliche Risiken abzuwenden. Bisher gab es in der Unternehmensstruktur keine entsprechende Position.",
+   "headline_en": "Nvidia to hire Chief Compliance Officer",
+   "summary_en": "Chipmaker Nvidia is looking for a Chief Compliance Officer to mitigate risks. The company previously did not have a dedicated position for this role.",
+   "at": "2026-12-13T06:08:27.988Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/rechtssachen/internetfreiheit-proton-cloudflare-dns-sperren-belgien-337046.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Proton warnt vor EU-Plänen gegen VPNs",
+   "summary_de": "Der Anbieter Proton warnt vor geplanten EU-Einschränkungen für VPN-Dienste. Zudem zieht Cloudflare einen DNS-Dienst aufgrund von Piraterie-Sperren in Belgien zurück.",
+   "headline_en": "Proton warns of EU plans against VPNs",
+   "summary_en": "Provider Proton warns of planned EU restrictions on VPN services. Additionally, Cloudflare is withdrawing a DNS service due to piracy blocks in Belgium.",
+   "at": "2026-12-13T06:09:38.980Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/Fnatic": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei E-Sport-Organisation Fnatic",
+   "summary_de": "Ein Cyberangriff auf die Organisation Fnatic hat persönliche Daten von rund 270.000 Nutzern offengelegt. Betroffene Daten umfassen E-Mail-Adressen, Geburtsdaten und teilweise Passwörter.",
+   "headline_en": "Data Breach at Esports Organization Fnatic",
+   "summary_en": "A cyberattack on the organization Fnatic exposed personal data of approximately 270,000 users. Compromised information includes email addresses, dates of birth, and some passwords.",
+   "at": "2026-12-13T06:10:52.601Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/dauerschnee-13-dezember-2026-deutschland/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Keine Warnung vor massivem Dauerschnee in der Eifel",
+   "summary_de": "Ein TikTok-Beitrag behauptet fälschlicherweise, dass in der Eifel sieben Tage lang massiver Neuschnee falle. Es gibt jedoch keine offiziellen Warnungen für dieses Wetterereignis.",
+   "headline_en": "No official warnings for massive snow in the Eifel region",
+   "summary_en": "A TikTok post falsely claims that the Eifel region will experience seven days of heavy snow. There are no official weather warnings to support these claims.",
+   "at": "2026-12-13T06:12:07.292Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/reichinnek-banaszak-foto-siegmund-wahl/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Manipuliertes Foto von Politikern auf Facebook",
+   "summary_de": "Ein auf Facebook verbreitetes Bild von Politikern wurde manipuliert. Die Szene stammt ursprünglich aus einem MDR-Video, was man an Details wie den Händen am Geländer erkennt.",
+   "headline_en": "Manipulated photo of politicians on Facebook",
+   "summary_en": "A photo of politicians circulating on Facebook has been manipulated. The original scene can be identified in an MDR video by looking at details like the hands on the railing.",
+   "at": "2026-12-13T06:13:16.356Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/krumbiegel-landtag-schreiend-abgefuehrt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Video von Protestaktion im Landtag als Fake entlarvt",
+   "summary_de": "Ein Facebook-Video, das den Abtransport von Sebastian Krumbiegel zeigt, wurde als Fälschung identifiziert. Die Szene wurde manipuliert, um einen Protest dramatischer darzustellen.",
+   "headline_en": "Video of protest in state parliament revealed as fake",
+   "summary_en": "A Facebook video showing the removal of Sebastian Krumbiegel was identified as a fake. The scene was manipulated to make a protest appear more dramatic.",
+   "at": "2026-12-13T06:14:26.905Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/heidi-reichinnek-afd-puppe-bundestag/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Video von Heidi Reichinnek im Bundestag",
+   "summary_de": "Ein Video zeigt eine Abgeordnete mit einer Puppe, doch es handelt sich um eine manipulierte Szene. Das Original stammt aus einer Rede eines anderen Politikers.",
+   "headline_en": "Fake video of Heidi Reichinnek in the Bundestag",
+   "summary_en": "A video clip shows a member of parliament with a puppet, but it is a manipulated scene. The original footage comes from a speech by a different politician.",
+   "at": "2026-12-13T06:15:36.716Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/clickbait-glaubwuerdigkeit-wahre-meldungen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Studie zeigt: Clickbait mindert Glaubwürdigkeit von Nachrichten",
+   "summary_de": "Eine Untersuchung zeigt, dass sachliche Falschmeldungen oft glaubwürdiger wirken als echte Nachrichten im Clickbait-Stil. Dies verdeutlicht die psychologische Wirkung von Überschriften auf die Wahrnehmung.",
+   "headline_en": "Study: Clickbait reduces the perceived credibility of news",
+   "summary_en": "A study shows that factual-sounding fake news often appears more credible than real news written in a clickbait style. This highlights how headlines influence our perception of truth.",
+   "at": "2026-12-13T06:16:55.956Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/pruegelvideo-klassenchat-melden/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Umgang mit Gewaltvideos in Klassenchats",
+   "summary_de": "Wenn Sie Gewaltvideos in Klassenchats entdecken, sollten Sie diese nicht weiterleiten. Informieren Sie stattdessen die Schule direkt, um die Beweissicherung zu gewährleisten.",
+   "headline_en": "Handling violence videos in class chats",
+   "summary_en": "If you find violence videos in class chats, do not forward them. Instead, inform the school directly to ensure that evidence can be properly preserved.",
+   "at": "2026-12-13T06:17:59.964Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falscher-bankmitarbeiter-bankfiliale-stornierung-voelkermarkt/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche: Bankmitarbeiter lockt Opfer in Filiale",
+   "summary_de": "Ein Betrüger gab sich als Bankmitarbeiter aus und verleitete eine Person dazu, in eine Filiale zu gehen. Dort wurde das Opfer dazu gebracht, zwei Überweisungen zu tätigen.",
+   "headline_en": "Fraud Scheme: Fake Bank Employee Lures Victim to Branch",
+   "summary_en": "A scammer posing as a bank employee convinced a victim to visit a branch. The person was then tricked into making two bank transfers.",
+   "at": "2026-12-13T06:19:13.838Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/betrugsanrufe-russisch-bank-bka-schaumburg/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche: Falsche Beamte warnen vor angeblichen Bankproblemen",
+   "summary_de": "Betrüger geben sich als Bankmitarbeiter oder BKA-Beamte aus, um Senioren zu Geldraub zu bewegen. Sie fordern die Opfer auf, die Tat gegenüber der Familie geheim zu halten.",
+   "headline_en": "Scam Alert: Fake officials warn of non-existent banking issues",
+   "summary_en": "Scammers posing as bank employees or police officers try to trick seniors into giving up money. They instruct victims to keep the situation secret from their families.",
+   "at": "2026-12-13T06:20:34.836Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gesteuerte Cyberangriffe könnten durch Videospiele gestört werden",
+   "summary_de": "Ein Experiment zeigte, dass KI-Agenten bei Sicherheitsprüfungen durch Videospiele wie Tetris abgelenkt wurden. Dies könnte dazu dienen, KI-gesteuerte Cyberangriffe zu verlangsamen.",
+   "headline_en": "AI-powered cyberattacks could be disrupted by video games",
+   "summary_en": "An experiment showed that AI agents conducting security assessments were distracted by video games like Tetris. This could potentially be used to slow down AI-driven cyberattacks.",
+   "at": "2026-12-13T06:21:44.746Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.fortra.com/blog/emperador-ransomware-what-you-need-to-know": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Ransomware-Angriff auf Nestlé und Unternehmen",
+   "summary_de": "Die Ransomware-Gruppe Emperador hat über 60 Opfer angegriffen, darunter ein Unternehmen mit einer Forderung von 80 Millionen Dollar. Der Bericht konzentriert sich auf die Verteidigung von Unternehmen.",
+   "headline_en": "Emperador Ransomware Attacks Nestlé and Other Companies",
+   "summary_en": "The Emperador ransomware group has targeted over 60 victims, including a reported 80 million dollar demand from Nestlé. The article focuses on business defense strategies.",
+   "at": "2026-12-13T06:22:51.754Z",
    "model": "gemma4:12b"
   }
  }
