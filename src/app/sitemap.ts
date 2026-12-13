@@ -17,5 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pair("/de/news", "/en/news", 0.9, new Date(), "hourly"),
     ...GUIDES.flatMap((g) => pair(`/de/${g.content.de.slug}`, `/en/${g.content.en.slug}`, 0.8, new Date(g.updated))),
     ...pair("/de/methodology", "/en/methodology", 0.4),
+    ...pair("/de/mcp", "/en/mcp", 0.5, new Date("2026-12-13")),
   ];
 }

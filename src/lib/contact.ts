@@ -24,6 +24,7 @@ const TOPIC_LABELS: Record<(typeof TOPICS)[number], string> = {
   general: "Allgemeine Frage",
   wrong_rating: "Falsch eingestuft",
   listed_domain: "Domain zu Unrecht gelistet",
+  mcp_access: "MCP-Zugang",
   privacy: "Datenschutz",
   other: "Sonstiges",
 };

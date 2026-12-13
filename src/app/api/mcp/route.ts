@@ -10,7 +10,8 @@
 //
 // Limits per caller and 10 minutes, shared across instances through Redis when it is configured:
 // MCP_LIMIT_DEEP (default 20) and MCP_LIMIT_FAST (default 300) for anonymous callers and static
-// keys; managed keys can set their own. Message checks count as deep checks.
+// keys; managed keys can set their own. Message checks count as deep checks. Without a key the
+// caller is a shortened hash of the IP address (see the privacy policy, section 8).
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { aiEnabled } from "@/lib/analyzers/ai";
@@ -34,7 +35,9 @@ const bearer = (req: Request) => req.headers.get("authorization")?.match(/^Beare
 /** The caller behind a request; null when the request must be refused. */
 async function identify(req: Request): Promise<Caller | null> {
   const token = bearer(req);
-  if (!token) return KEY_REQUIRED ? null : { id: `ip:${clientIp(req)}`, limit: LIMIT };
+  // Anonymous callers are counted under a shortened hash of their address, never the address itself.
+  // The Redis token is the salt, so the hash cannot be recomputed from a list of IP addresses.
+  if (!token) return KEY_REQUIRED ? null : { id: `ip:${digest(`${clientIp(req)}|${redisConfig()?.token ?? ""}`).toString("hex").slice(0, 16)}`, limit: LIMIT };
   if (isManagedKey(token) && redisConfig()) {
     const record = await lookupKey(redisPipeline, token).catch((e) => {
       console.error("mcp: key lookup failed", e);

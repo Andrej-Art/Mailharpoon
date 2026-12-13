@@ -1,0 +1,195 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, ArrowUpRight, Bot, Gauge, KeyRound, ShieldCheck, Terminal, Wrench, type LucideIcon } from "lucide-react";
+import { SiteFooter, SiteNav } from "@/components/Site";
+import { Window } from "@/components/os/Window";
+import { MCP_EXAMPLE, MCP_PAGE } from "@/content/mcp-page";
+import { getDict, isLocale, locales } from "@/i18n";
+import { REPO_URL, SITE_URL } from "@/lib/seo";
+
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const p = MCP_PAGE[locale];
+  return {
+    title: p.meta.title,
+    description: p.meta.description,
+    alternates: { canonical: `/${locale}/mcp`, languages: { de: "/de/mcp", en: "/en/mcp", "x-default": "/en/mcp" } },
+  };
+}
+
+const ENDPOINT = `${SITE_URL}/api/mcp`;
+const DOCS = `${REPO_URL}#mcp-server-for-ai-agents`;
+const REPORT = `${REPO_URL}/blob/main/reports/${encodeURIComponent("Phishing MCPs im Vergleich.md")}`;
+
+const SETUP = {
+  claude: `claude mcp add --transport http mailharpoon ${ENDPOINT} \\\n  --header "Authorization: Bearer mh_live_…"`,
+  other: JSON.stringify({ mcpServers: { mailharpoon: { url: ENDPOINT, headers: { Authorization: "Bearer mh_live_…" } } } }, null, 2),
+  local: "git clone https://github.com/Andrej-Art/Mailharpoon\ncd Mailharpoon && npm ci\nclaude mcp add mailharpoon -- npm --prefix \"$PWD\" run -s mcp",
+};
+
+const DECISION_STYLE: Record<string, string> = {
+  allow: "border-ok/60 text-ok",
+  ask: "border-warn/60 text-warn",
+  deny: "border-bad/60 text-bad",
+};
+
+function H2({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-3 text-[clamp(1.4rem,3vw,2rem)] leading-tight font-bold tracking-tight">
+      <Icon className="size-6 shrink-0 text-harpoon" aria-hidden />
+      {children}
+    </h2>
+  );
+}
+
+function Code({ label, children }: { label?: string; children: string }) {
+  return (
+    <figure className="min-w-0">
+      {label && <figcaption className="label mb-2">{label}</figcaption>}
+      <pre className="overflow-x-auto border border-line-strong bg-void p-4 font-mono text-[13px] leading-relaxed text-fg">
+        <code>{children}</code>
+      </pre>
+    </figure>
+  );
+}
+
+export default async function McpPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDict(locale);
+  const p = MCP_PAGE[locale];
+
+  return (
+    <>
+      <SiteNav t={t} locale={locale} path="/mcp" />
+      <main className="mx-auto max-w-6xl space-y-10 px-4 pt-10 pb-4">
+        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
+          <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
+          <span>/</span>
+          <span>{t.nav.mcp}</span>
+        </nav>
+
+        <Window as="article" title="MCP">
+          <div className="max-w-3xl p-1 sm:p-4">
+            <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
+            <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-muted">{p.lead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${locale}/kontakt?topic=mcp_access`} className="focus-ring inline-flex items-center gap-2 border border-harpoon bg-harpoon px-4 py-2 font-pixel text-[13px] text-void">
+                {p.cta} <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <a href={DOCS} target="_blank" rel="noreferrer" className="focus-ring inline-flex items-center gap-2 border border-line-strong px-4 py-2 font-pixel text-[13px] hover:border-harpoon hover:text-harpoon">
+                {p.ctaDocs} <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            </div>
+          </div>
+        </Window>
+
+        <Window title={p.flowTitle}>
+          <ol className="grid gap-4 md:grid-cols-3">
+            {p.flow.map(([h, text], i) => (
+              <li key={h} className="border border-line-strong bg-panel-2 p-5">
+                <span className="font-mono text-[12px] text-harpoon">0{i + 1}</span>
+                <h3 className="mt-2 text-lg font-bold">{h}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Window>
+
+        <Window title={p.toolsTitle}>
+          <div className="space-y-8">
+            <H2 icon={Wrench}>{p.toolsTitle}</H2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {p.tools.map((tool) => (
+                <section key={tool.name} className="border border-line-strong p-5">
+                  <h3 className="font-mono text-lg text-harpoon">{tool.name}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{tool.what}</p>
+                  <p className="mt-4 font-mono text-[12px] text-dim">{tool.params}</p>
+                </section>
+              ))}
+            </div>
+            <div>
+              <h3 className="text-xl font-bold">{p.decisionsTitle}</h3>
+              <dl className="mt-4 grid gap-3 md:grid-cols-3">
+                {p.decisions.map(([k, text]) => (
+                  <div key={k} className={`border p-4 ${DECISION_STYLE[k]}`}>
+                    <dt className="font-mono text-[15px] font-bold">{k}</dt>
+                    <dd className="mt-2 text-[15px] leading-relaxed text-fg">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold">{p.exampleTitle}</h3>
+              <div className="mt-4">
+                <Code>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
+              </div>
+              <p className="mt-2 text-sm text-dim">{p.exampleNote}</p>
+            </div>
+          </div>
+        </Window>
+
+        <Window title={p.setupTitle}>
+          <div className="space-y-6">
+            <H2 icon={Terminal}>{p.setupTitle}</H2>
+            <p className="text-[15px] text-muted">{p.setupLead} <span className="font-mono text-fg">{ENDPOINT}</span></p>
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Code label={p.setupClaude}>{SETUP.claude}</Code>
+              <Code label={p.setupOther}>{SETUP.other}</Code>
+            </div>
+            <Code label={p.setupLocal}>{SETUP.local}</Code>
+          </div>
+        </Window>
+
+        <Window title={p.measureTitle}>
+          <div className="space-y-6">
+            <H2 icon={Gauge}>{p.measureTitle}</H2>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-muted">{p.measureLead}</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {p.measure.map(([what, ours, others]) => (
+                <div key={what} className="border border-line-strong bg-panel-2 p-5">
+                  <p className="text-[15px] leading-relaxed text-fg">{what}</p>
+                  <p className="mt-4 flex items-baseline gap-4">
+                    <span className="font-mono text-[clamp(2rem,4vw,2.8rem)] leading-none font-bold text-harpoon">{ours}</span>
+                    <span className="font-mono text-lg text-dim">{others}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-dim">
+              {p.measureNote}{" "}
+              <a href={REPORT} target="_blank" rel="noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{p.measureLink} ↗</a>
+            </p>
+          </div>
+        </Window>
+
+        <div className="grid gap-10 lg:grid-cols-2">
+          <Window title={p.accessTitle}>
+            <H2 icon={KeyRound}>{p.accessTitle}</H2>
+            <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">
+              {p.access.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <Link href={`/${locale}/kontakt?topic=mcp_access`} className="mt-6 inline-flex items-center gap-2 text-harpoon hover:underline">
+              {p.cta} <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </Window>
+          <Window title={p.privacyTitle}>
+            <H2 icon={ShieldCheck}>{p.privacyTitle}</H2>
+            <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">
+              {p.privacy.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <Link href={`/${locale}/datenschutz`} className="mt-6 inline-flex items-center gap-2 text-harpoon hover:underline">
+              {p.privacyLink} <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </Window>
+        </div>
+      </main>
+      <SiteFooter t={t} locale={locale} />
+    </>
+  );
+}

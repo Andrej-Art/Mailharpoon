@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send } from "lucide-react";
 import type { Dict, Locale } from "@/i18n";
 import { fill } from "@/i18n";
@@ -15,6 +15,12 @@ const field = "block w-full border border-line-strong bg-void px-3 py-2.5 text-[
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("general");
+  // A link such as /de/kontakt?topic=mcp_access preselects the topic.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("topic");
+    const match = TOPICS.find((k) => k === wanted);
+    if (match) setTopic(match);
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
