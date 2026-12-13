@@ -40,6 +40,9 @@ export interface PageModelData {
   source: "rendered" | "fetched";
 }
 
+/** Weight of the pagemodel signal for a (mixed) logit: damped and bounded. */
+export const pageModelWeight = (logit: number) => Math.max(PAGE_MODEL_MIN, Math.min(PAGE_MODEL_MAX, logit * PAGE_MODEL_SCALE));
+
 export function predictPage(x: number[]): { probability: number; logit: number } {
   if (x.length !== M.features.length) throw new Error("page model: feature count");
   const logit = rawScoreWith(M, x);
@@ -61,7 +64,7 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   const m = text === null ? 0 : textMix();
   const logit = (1 - m) * features.logit + m * (text ?? 0);
   const probability = sigmoid(logit);
-  const w = Math.max(PAGE_MODEL_MIN, Math.min(PAGE_MODEL_MAX, logit * PAGE_MODEL_SCALE));
+  const w = pageModelWeight(logit);
   const p = Math.round(probability * 100);
   return {
     layer: P,
