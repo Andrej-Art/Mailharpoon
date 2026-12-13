@@ -9,13 +9,13 @@ Den Text des Papers (arXiv 2408.05667) konnte ich aus dieser Umgebung nicht abru
 
 ## Ergebnis in Kürze
 
-- **Das veröffentlichte PhishLang-Modell taugt für frische Seiten nicht.** Auf 3.000 Seiten von September bis Dezember 2025 erreicht es eine ROC-AUC von 0,624 bzw. 0,625. Das ist kaum besser als Raten. Mailharpoons eigenes Seitenmodell (63 Merkmale) erreicht 0,895. Auf den eigenen Trainingsdaten erkennt PhishLang 91 % bei 3 % Fehlalarmen. Das Modell funktioniert also, ist aber auf Phishing von 2019/2020 festgelegt.
+- **Das veröffentlichte PhishLang-Modell taugt für frische Seiten nicht.** Auf 3.000 Seiten von September bis Dezember 2025 erreicht es eine ROC-AUC von 0,621 bzw. 0,617. Das ist kaum besser als Raten. Mailharpoons eigenes Seitenmodell (63 Merkmale) erreicht 0,895. Das erste Ergebnis gilt für die veröffentlichte Vorhersage, das zweite für die Variante wie im Training. Auf den eigenen Trainingsdaten erkennt PhishLang 91 % bei 3 % Fehlalarmen. Das Modell funktioniert also, ist aber auf Phishing von 2019/2020 festgelegt.
 - **Die Idee dahinter funktioniert.** Die Seite wird als Folge von Bausteinen gelesen: Titel, Überschriften, Links, Eingabefelder, Buttons, Skripte. Ein einfaches Modell auf genau dieser Darstellung, trainiert auf 11.150 PhreshPhish-Seiten von Juli 2024 bis September 2025, erreicht auf denselben 3.000 Testseiten:
   - ROC-AUC 0,942;
   - bei 1 % Fehlalarmen eine Erkennung von 50 % (Seitenmodell: 16 %);
   - bei 5 % Fehlalarmen eine Erkennung von 66 % (Seitenmodell: 43 %).
 
-  Zusammen mit dem Seitenmodell steigt die Erkennung bei 1 % Fehlalarmen weiter.
+  Zusammen mit dem Seitenmodell steigt die Erkennung bei 1 % Fehlalarmen auf 59 %.
 - **Übernehmen lohnt sich die Methode, nicht das Modell und nicht die Daten.** Das Repository hat keine Lizenz. Die Trainingsdaten sind alt, stark dupliziert und fast nur englisch. Frische, frei nutzbare Daten mit HTML gibt es mit PhreshPhish (rund 500.000 Trainingsseiten, CC BY 4.0).
 - **Damit lässt sich die Claude-Schicht für Seiten teilweise ersetzen**: durch einen eigenen, kleinen Klassifikator, der in der EU auf einer CPU läuft. Die neue Schnittstelle ist dafür gebaut (`docs/ai-providers.md`).
 
@@ -56,16 +56,16 @@ Dazu kommt ein gehärteter Parser gegen Täuschungen: Er entfernt versteckte Ele
 - **Mailharpoon-Seitenmodell:** so wie in der App, auf demselben HTML. Es wurde nicht auf PhreshPhish trainiert.
 - **Tag-Text frisch:** PhishLangs Textdarstellung (gehärteter Parser) mit einem einfachen Modell, TF-IDF über Wörter und Wortpaare plus logistische Regression. Trainiert auf 11.150 Seiten aus dem PhreshPhish-Trainingssplit (Juli 2024 bis September 2025). Seiten von Hosts, die auch im Test vorkommen, wurden vorher entfernt. Das Training dauert auf einer CPU 30 Sekunden.
 
-**Zwischenstand auf den ersten 2086 Seiten, die PhishLang bisher bewertet hat (wird ergänzt):**
+**Alle 3.000 Seiten:**
 
 | Modell | ROC-AUC | Erkennung bei 1 % Fehlalarmen | bei 5 % Fehlalarmen | Erkennung bei Schwelle 0,5 | Fehlalarme bei Schwelle 0,5 |
 |---|---|---|---|---|---|
-| Mailharpoon-Seitenmodell | 0,899 | 15 % | 43 % | 42 % | 5 % |
-| PhishLang, wie im Training (128 Tokens) | 0,625 | 7 % | 21 % | 23 % | 7 % |
-| PhishLang, veröffentlichte Vorhersage (Fenster, gehärtet) | 0,624 | 0 % | 25 % | 62 % | 44 % |
-| Tag-Text frisch (TF-IDF + log. Regression) | 0,941 | 50 % | 65 % | 64 % | 4 % |
-| Seitenmodell + Tag-Text frisch (Mittel der Log-Odds) | 0,948 | 58 % | 72 % | 59 % | 1 % |
-| Seitenmodell + PhishLang (Mittel der Log-Odds) | 0,758 | 21 % | 34 % | 56 % | 21 % |
+| Mailharpoon-Seitenmodell | 0,895 | 16 % | 43 % | 43 % | 5 % |
+| PhishLang, wie im Training (128 Tokens) | 0,617 | 8 % | 21 % | 23 % | 7 % |
+| PhishLang, veröffentlichte Vorhersage (Fenster, gehärtet) | 0,621 | 0 % | 24 % | 62 % | 46 % |
+| Tag-Text frisch (TF-IDF + log. Regression) | 0,942 | 50 % | 66 % | 65 % | 4 % |
+| Seitenmodell + Tag-Text frisch (Mittel der Log-Odds) | 0,947 | 59 % | 71 % | 60 % | 1 % |
+| Seitenmodell + PhishLang (Mittel der Log-Odds) | 0,752 | 21 % | 34 % | 56 % | 23 % |
 
 **Nur Seiten, deren Textanfang im Training nicht vorkommt** (2.622 Seiten). Damit wird geprüft, ob das frische Modell nur bekannte Kits wiedererkennt:
 
@@ -89,7 +89,7 @@ Insgesamt stehen 500.000 Trainingsseiten zur Verfügung. Die Kurve steigt noch.
 
 - Training und Test des frischen Modells stammen aus derselben Sammlung. Ein Teil des Vorsprungs kann an Eigenheiten dieser Sammlung liegen (unter den stärksten Merkmalen sind `miarroba` und `zenid`, also einzelne Hoster und Shop-Systeme). Das Seitenmodell dagegen sieht hier fremde Daten.
 - Die Gegenprobe auf Mailharpoons eigenen Live-Daten fehlt noch: frische OpenPhish-Seiten, echte Login-Seiten von Banken und Marken, Seiten auf Hosting-Plattformen. Diese Umgebung darf beliebige Websites nicht abrufen. Der Workflow in GitHub Actions kann das.
-- Deutsche Seiten sind zu wenige für eine Aussage (52 Seiten).
+- Deutsche Seiten sind zu wenige für eine belastbare Aussage: 74 Seiten, davon nur 9 harmlose. Die Tendenz ist trotzdem deutlich. Das frische Modell kann Deutsch nicht besser (ROC-AUC 0,52, gegenüber 0,77 beim Seitenmodell), weil im Training kaum deutsche Seiten vorkommen. Für Mailharpoon sind deutsche Trainingsseiten aus den eigenen Feeds deshalb Pflicht.
 - Bei 1 % Fehlalarmen entscheiden 16 harmlose Seiten über die Schwelle. Die Werte schwanken deshalb um einige Punkte.
 
 ## 4. Was wir daraus ableiten
