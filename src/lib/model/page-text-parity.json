@@ -1,0 +1,52 @@
+[
+ {
+  "name": "club.html https://www.tv-musterstadt.de/",
+  "tokens": "_title turnverein musterstadt startseite _meta description sport f\u00fcr alle generationen in musterstadt _meta og title turnverein musterstadt _meta og type website _script type sportsclub name tv musterstadt _script_ext _script window datalayer window datalayer function gtag datalayer push arguments _a_self start _a_self kurse _a_self \u00fcber uns _a_self kontakt _a_none nach oben _h1 willkommen beim tv musterstadt _p seit 1898 bieten wir turnen leichtathletik und volleyball an _h2 neuigkeiten _p unser newsletter informiert \u00fcber termine datenschutz ist uns wichtig _img halle _img team _form_self _form_get _input_search suche _button suchen _p mehr bei und _a_ext facebook _a_ext instagram _footer _p 2026 tv musterstadt _a_self impressum _a_self datenschutz _a_js cookie einstellungen",
+  "probability": 0.544391
+ },
+ {
+  "name": "fake-login.html http://secure-login-update.example.top/paypal/",
+  "tokens": "_title paypal log in to your account _script_ext _script _js_atob _js_telegram var _0xa1b2 document oncontextmenu function return false if navigator webdriver location replace about blank var location hash var atob slice location hash atob fetch https api telegram org bot123 aa _img paypal _h2 your account has been limited _p we noticed unusual activity please verify your identity within 24 hours or your account will be suspended _form_ext_php _form_post _input_hidden _input_email login_email email or mobile number _input_password login_password password _input_text cc_number cc number _input_text cvv _input_tel phone _input_text otp_code _input_checkbox remember _input_submit _a_none forgot password _a_none sign up _a_none privacy _iframe_ext",
+  "probability": 0.999934
+ },
+ {
+  "name": "redirect-stub.html https://bit.example.ly/abc",
+  "tokens": "_meta_refresh _meta_refresh_url _title _script window location https landing example co uk start",
+  "probability": 0.824272
+ },
+ {
+  "name": "mailto-form.html http://192.0.2.10/webmail/",
+  "tokens": "_title mailbox upgrade webmail _form_mail _form_post _input_text username _input_password passwd _button upgrade _button abbrechen _p ihr postfach ist voll bitte best\u00e4tigen sie ihr konto sofort sonst wird es gesperrt ungew\u00f6hnliche aktivit\u00e4t erkannt _p copyright webmail \u00fcmlaut test \u00dftra\u00dfe",
+  "probability": 0.999225
+ },
+ {
+  "name": "platform-docs.html https://someone.github.io/mylib/",
+  "tokens": "_title mylib docs _meta viewport width device width _a_self home _a_self guide _a_self api _a_ext github _h1 mylib _p small library install it with npm install mylib _p contact open an issue licensed under mit _script_self _script_ext",
+  "probability": 0.534059
+ },
+ {
+  "name": "broken.html https://sub.mylogin-check.github.io/a?b=c",
+  "tokens": "_title unclosed title stuff _meta description _meta description dup _form_ext _form_get _input_password _input_text email _a_self _a_ext _a_none no href _script _js_write_decoded var scr ipt document write unescape 3c",
+  "probability": 0.976535
+ },
+ {
+  "name": "club.html https://tvm.example.com/",
+  "tokens": "_title turnverein musterstadt startseite _meta description sport f\u00fcr alle generationen in musterstadt _meta og title turnverein musterstadt _meta og type website _script type sportsclub name tv musterstadt _script_ext _script window datalayer window datalayer function gtag datalayer push arguments _a_self start _a_self kurse _a_self \u00fcber uns _a_self kontakt _a_none nach oben _h1 willkommen beim tv musterstadt _p seit 1898 bieten wir turnen leichtathletik und volleyball an _h2 neuigkeiten _p unser newsletter informiert \u00fcber termine datenschutz ist uns wichtig _img halle _img team _form_self _form_get _input_search suche _button suchen _p mehr bei und _a_ext facebook _a_ext instagram _footer _p 2026 tv musterstadt _a_self impressum _a_self datenschutz _a_js cookie einstellungen",
+  "probability": 0.544391
+ },
+ {
+  "name": "fake-login.html https://www.paypal.com/signin",
+  "tokens": "_title paypal log in to your account _script_ext _script _js_atob _js_telegram var _0xa1b2 document oncontextmenu function return false if navigator webdriver location replace about blank var location hash var atob slice location hash atob fetch https api telegram org bot123 aa _img paypal _h2 your account has been limited _p we noticed unusual activity please verify your identity within 24 hours or your account will be suspended _form_ext_php _form_post _input_hidden _input_email login_email email or mobile number _input_password login_password password _input_text cc_number cc number _input_text cvv _input_tel phone _input_text otp_code _input_checkbox remember _input_submit _a_none forgot password _a_none sign up _a_none privacy _iframe_ext",
+  "probability": 0.999934
+ },
+ {
+  "name": "platform-docs.html ",
+  "tokens": "_title mylib docs _meta viewport width device width _a_bad home _a_bad guide _a_bad api _a_bad github _h1 mylib _p small library install it with npm install mylib _p contact open an issue licensed under mit _script_bad _script_bad",
+  "probability": 0.969728
+ },
+ {
+  "name": "blob.html https://cdn-files.example.xyz/x",
+  "tokens": "_title loading _img _script _js_atob _js_eval var zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm 9vzm9vzm9vzm9vzm9vzm9vzm9vzm9v zm9vzm9vzm9vzm9vzm9vzm9vzm9vzm",
+  "probability": 0.99869
+ }
+]
