@@ -96,7 +96,7 @@ export const de: Dict = {
     link: "Technische Details",
     pick: "Prüfung {v} ansehen",
     demo: {
-      intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Safe Browsing"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
+      intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
       lexical: { domain: "sicher-login-kunde-4821.top", parts: [["sicher", "Lockwort"], ["login", "Lockwort"], ["4821", "Zahlenfolge"], [".top", "oft missbrauchte Endung"]], note: "Viele Teile, kein klarer Name: typisch für Fälschungen." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Großes I statt kleinem l", note: "In vielen Schriften kaum zu unterscheiden, für uns eindeutig." },
@@ -240,6 +240,7 @@ export const de: Dict = {
       wrong_rating: "Ein Link wurde falsch eingestuft",
       listed_domain: "Meine Domain steht zu Unrecht in der Warnliste",
       mcp_access: "Zugang zur Schnittstelle für KI-Agenten (MCP)",
+      paid_plan: "Für einen Bezahltarif vormerken (KI-Agenten)",
       privacy: "Datenschutz",
       other: "Sonstiges",
     },
@@ -249,6 +250,7 @@ export const de: Dict = {
     link: "Betroffener Link oder Domain (freiwillig)",
     message: "Nachricht",
     messagePlaceholder: "Mindestens 10 Zeichen",
+    planMessage: "Bitte merken Sie mich für den Tarif {plan} vor und schreiben Sie mir, sobald er buchbar ist.",
     privacy: "Mit dem Absenden wird Ihre Nachricht per E-Mail an den Betreiber weitergeleitet. Mehr dazu in der {link}.",
     privacyLink: "Datenschutzerklärung",
     send: "Nachricht senden",
@@ -518,7 +520,7 @@ export const de: Dict = {
       intel: {
         name: "Betrugslisten",
         text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen vier unabhängige Warnlisten ab, die rund um die Uhr neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
-        tech: ["OpenPhish", "URLhaus", "Quad9", "Google Safe Browsing"],
+        tech: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"],
         readout: [["quelle", "OpenPhish"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
       },
       reputation: {

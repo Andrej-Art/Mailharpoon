@@ -119,7 +119,7 @@ Die KI-Schicht ist nur ein Datenfluss unter mehreren. Für reinen EU-Betrieb sin
 
 | Dienst | Was gesendet wird | Sitz | Abschalten |
 | --- | --- | --- | --- |
-| Google Safe Browsing | Hash-Präfixe bzw. URLs | USA | `GOOGLE_SAFE_BROWSING_KEY` leer lassen |
+| Google Web Risk oder Google Safe Browsing | der geprüfte Link | USA | `GOOGLE_WEB_RISK_KEY` und `GOOGLE_SAFE_BROWSING_KEY` leer lassen |
 | Upstash Redis | Zähler, Trends, Schlüssel-Hashes | USA (Region wählbar) | EU-Region wählen oder eigenes Redis |
 | Hosting (z. B. Vercel) | alles | USA (Region wählbar) | EU-Region oder eigenes Hosting |
 | ipwho.is | IP-Adresse des Ziels | – | – |

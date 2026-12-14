@@ -46,6 +46,19 @@ async function safeBrowsing(url: string, key: string) {
   );
 }
 
+// Google Web Risk, Lookup API: the successor of Safe Browsing whose terms allow commercial use
+// (Safe Browsing is for non-commercial use only). Like the Safe Browsing lookup it sends the
+// checked URL to Google. The key travels in a header so that it never ends up in a logged URL.
+// The extended-coverage list is left out: it trades precision for reach, and a hit here
+// overrides every other layer.
+const WEB_RISK_THREATS = ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"];
+
+async function webRisk(url: string, key: string) {
+  const q = new URLSearchParams({ uri: url });
+  for (const type of WEB_RISK_THREATS) q.append("threatTypes", type);
+  return getJson<{ threat?: { threatTypes?: string[] } }>(`https://webrisk.googleapis.com/v1/uris:search?${q}`, { headers: { "x-goog-api-key": key } }, 4000);
+}
+
 async function urlhaus(url: string, key: string) {
   return getJson<{ query_status: string; threat?: string; url_status?: string }>(
     "https://urlhaus-api.abuse.ch/v1/url/",
@@ -88,8 +101,22 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
     );
   }
 
+  // Google's list comes from one of two services. Web Risk wins when its key is set; Safe
+  // Browsing stays available for non-commercial installations.
+  const webRiskKey = process.env.GOOGLE_WEB_RISK_KEY;
   const gsbKey = process.env.GOOGLE_SAFE_BROWSING_KEY;
-  if (gsbKey) {
+  if (webRiskKey) {
+    tasks.push(
+      Promise.all(urls.map((u) => webRisk(u, webRiskKey))).then((rs) => {
+        if (rs.every((r) => r === null)) return void sources.push({ name: "Google Web Risk", status: "error" });
+        const type = rs.flatMap((r) => r?.threat?.threatTypes ?? [])[0];
+        if (type) {
+          s.push({ ...signal("intel", "webrisk_hit", 5, { type }), override: "malicious" });
+          sources.push({ name: "Google Web Risk", status: "hit", detail: type });
+        } else sources.push({ name: "Google Web Risk", status: "clean" });
+      }),
+    );
+  } else if (gsbKey) {
     tasks.push(
       Promise.all(urls.map((u) => safeBrowsing(u, gsbKey))).then((rs) => {
         if (rs.every((r) => r === null)) return void sources.push({ name: "Google Safe Browsing", status: "error" });
@@ -100,7 +127,7 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
         } else sources.push({ name: "Google Safe Browsing", status: "clean" });
       }),
     );
-  } else sources.push({ name: "Google Safe Browsing", status: "skipped" });
+  } else sources.push({ name: "Google Web Risk", status: "skipped" });
 
   const uhKey = process.env.URLHAUS_AUTH_KEY;
   if (uhKey) {

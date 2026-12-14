@@ -104,7 +104,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     return {
       title: "Datenschutzerklärung",
       lead: "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 13. Dezember 2026",
+      updated: "Stand: 14. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
@@ -126,7 +126,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "4. Externe Prüfdienste",
           p: ["Für die Prüfung eines Links fragt unser Server öffentliche Sicherheitsdienste ab. Diese erhalten nur den geprüften Link, seine Domain oder die IP-Adresse des Zielservers, nicht Ihre IP-Adresse:"],
           list: [
-            "Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland): Abgleich mit Googles Liste gefährlicher Seiten",
+            "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland) oder Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), je nach Betriebsart: Abgleich mit Googles Liste gefährlicher Seiten",
             "URLhaus (abuse.ch, Berner Fachhochschule, Schweiz): Abgleich mit bekannten Schadlinks",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
             "Registrierungsstellen der Domain-Endungen über RDAP: Alter und Status der Domain",
@@ -203,7 +203,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
   return {
     title: "Privacy policy",
     lead: "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 13 December 2026",
+    updated: "Last updated: 14 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
@@ -225,7 +225,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "4. External security services",
         p: ["To check a link, our server queries public security services. They receive only the checked link, its domain or the IP address of the destination server, never your IP address:"],
         list: [
-          "Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland): Google's list of dangerous sites",
+          "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland) or Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland), depending on the setup: Google's list of dangerous sites",
           "URLhaus (abuse.ch, Bern University of Applied Sciences, Switzerland): known malicious links",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
           "Domain registries via RDAP: age and status of the domain",

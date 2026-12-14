@@ -10,7 +10,7 @@ The layers produce their evidence separately, but some build on each other: the 
 
 | Layer | What it does |
 |---|---|
-| Threat intel | OpenPhish live feed (no key), Quad9 protective-DNS check (filtered vs. unfiltered resolver over DoH, no key), Google Safe Browsing, URLhaus. A confirmed list hit overrides everything else |
+| Threat intel | OpenPhish live feed (no key), Quad9 protective-DNS check (filtered vs. unfiltered resolver over DoH, no key), Google Web Risk (or Safe Browsing, which Google allows for non-commercial use only), URLhaus. A confirmed list hit overrides everything else |
 | Reputation | Tranco popularity, domain age via RDAP (IANA bootstrap), first certificate in CT logs (crt.sh) |
 | URL + ML | Gradient-boosted domain model (19 features, runs in pure TS) + URL-structure heuristics |
 | Brand | Typosquatting, homoglyphs (Unicode TR39 skeletons), brands in subdomains/paths, mixed scripts |
