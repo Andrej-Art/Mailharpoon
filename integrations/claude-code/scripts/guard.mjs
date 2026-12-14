@@ -44,6 +44,9 @@ const TEXT = {
     risk: "risk",
     deepFailed: "the full check failed",
     passed: "let through unchecked",
+    unreadable: "an address in this command cannot be read reliably, so it was not checked",
+    envAddress: (host, held) =>
+      `Mailharpoon guard: the service address ${host} comes from the environment variable MAILHARPOON_URL, not from the plugin options.${held ? " The key from the plugin options was not sent to it." : ""}`,
   },
   de: {
     blocked: "Mailharpoon hat diesen Link blockiert",
@@ -53,6 +56,9 @@ const TEXT = {
     risk: "Risiko",
     deepFailed: "die gründliche Prüfung ist gescheitert",
     passed: "ungeprüft durchgelassen",
+    unreadable: "eine Adresse in diesem Befehl lässt sich nicht verlässlich lesen und wurde deshalb nicht geprüft",
+    envAddress: (host, held) =>
+      `Mailharpoon-Wächter: Die Dienstadresse ${host} stammt aus der Umgebungsvariable MAILHARPOON_URL, nicht aus den Plugin-Optionen.${held ? " Der Schlüssel aus den Plugin-Optionen wurde nicht dorthin gesendet." : ""}`,
   },
 };
 
@@ -67,20 +73,25 @@ export function readConfig(env = process.env) {
   const opt = (name) => plugin(name) || own(name);
   const oneOf = (value, allowed) => (allowed.includes(value) ? value : allowed[0]);
   const base = (opt("URL") || DEFAULT_URL).replace(/\/+$/, "");
-  let endpoint = null;
+  const language = oneOf(opt("LANGUAGE").toLowerCase(), ["en", "de"]);
+  let endpoint = null, host = base;
   try {
     const u = new URL(`${base}/api/mcp`);
-    // The key travels with every request, so plain http is accepted only for a local server.
-    if (u.protocol === "https:" || (u.protocol === "http:" && isLocalHost(u.hostname))) endpoint = u.href;
+    host = u.host;
+    // The key travels with every request, so plain http is accepted only for this machine.
+    if (u.protocol === "https:" || (u.protocol === "http:" && isLoopback(u.hostname))) endpoint = u.href;
   } catch {}
-  // Whoever names the address gets the key. A key from the plugin options is therefore not sent
-  // to an address that only an environment variable named.
-  const redirected = Boolean(plugin("API_KEY")) && !plugin("URL") && base !== DEFAULT_URL;
+  // Installed as a plugin, the address belongs in the plugin options: a project's settings can
+  // set environment variables. An address that only the environment names is used, but the
+  // person is told, and a key from the plugin options is not sent to it.
+  const asPlugin = Boolean(env.CLAUDE_PLUGIN_ROOT) || Object.keys(env).some((k) => k.startsWith("CLAUDE_PLUGIN_OPTION_"));
+  const fromEnv = !plugin("URL") && base !== DEFAULT_URL;
+  const held = fromEnv && Boolean(plugin("API_KEY"));
   return {
     endpoint,
-    key: redirected ? "" : opt("API_KEY"),
-    warning: redirected ? "Mailharpoon guard: MAILHARPOON_URL from the environment changed the service address, so the key from the plugin options was not sent." : "",
-    language: oneOf(opt("LANGUAGE").toLowerCase(), ["en", "de"]),
+    key: held ? "" : opt("API_KEY"),
+    warning: fromEnv && asPlugin ? TEXT[language].envAddress(host, held) : "",
+    language,
     depth: oneOf(opt("DEPTH").toLowerCase(), ["deep", "fast"]),
     onError: oneOf(opt("ON_ERROR").toLowerCase(), ["ask", "deny", "allow"]),
     strict: ["1", "true", "yes"].includes(opt("STRICT").toLowerCase()),
@@ -93,6 +104,9 @@ export function readConfig(env = process.env) {
 
 const localV4 = (a, b) =>
   a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || (a === 198 && (b === 18 || b === 19));
+
+/** This machine itself. */
+const isLoopback = (hostname) => /^(localhost|127(\.\d+){3}|\[::1\])$/i.test(hostname);
 
 /** Hosts that only exist on this machine or network. They are never sent to the service. */
 export function isLocalHost(hostname) {
@@ -131,65 +145,191 @@ export function forCheck(raw) {
 }
 
 // Programs that fetch or open an address. Package managers and git are left out on purpose:
-// they talk to registries, not to pages an agent reads and acts on. A name counts with a path
-// in front and with .exe behind, but not when a colon follows: that is the scheme of an address.
-const BASH_CLIENTS = /(^|[^a-z0-9_-])(curl|wget|http|https|xh|aria2c|lynx|w3m|links|elinks|xdg-open|open|start)(\.exe)?([^a-z0-9_.:-]|$)/;
-const URL_IN_TEXT = /https?:\/\/[^\s<>|;)`]+/gi;
+// they talk to registries, not to pages an agent reads and acts on.
+const CLIENTS = new Set(["curl", "wget", "wget2", "xh", "aria2c", "lynx", "w3m", "elinks", "xdg-open"]);
+// These are also everyday words, so they count only in lower case, the way a command is typed.
+const CLIENT_WORDS = new Set(["http", "https", "links", "open", "start"]);
+// Programs that run one of their arguments as a command line of its own.
+const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "eval", "ssh", "su", "watch", "parallel", "cmd", "powershell", "pwsh"]);
+
+/** The program a word names: without a path in front and .exe behind. An address names none. */
+const programName = (word) => (/^https?:|:\/\//i.test(word) ? "" : word.replace(/\.exe$/i, "").split(/[\\/]/).pop());
+const isClient = (word) => CLIENTS.has(programName(word).toLowerCase()) || CLIENT_WORDS.has(programName(word));
+const isShell = (word) => SHELLS.has(programName(word).toLowerCase());
 
 /**
- * A command as the shell reads it: escapes and quotes removed, so that what the shell joins is
- * joined here too. Without this, `curl https://evil.to"p"/x` would be checked as evil.to.
+ * The words of a command line as the shell forms them: quotes and escapes are resolved, and what
+ * stands in quotes stays one word. This matters for the host that gets checked. In
+ * `curl "https://good.example;@evil.example/"` the semicolon is part of the address, and curl
+ * goes to evil.example. `ansi` marks a word with $'…' quoting, whose escapes are not decoded
+ * here, `sub` a word with a command substitution inside double quotes.
+ * @returns {{ text: string, ansi: boolean, sub: boolean }[]}
  */
-const unquote = (command) => command.replace(/\\([\s\S])/g, "$1").replace(/["']/g, "");
-
-// Argument names that hold an address even when it comes without http:// or https://.
-const URL_KEY = /^(url|uri|href|link|target|address|site|page)s?$/i;
-const BARE_HOST = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+(:\d+)?([/?#]|$)/i;
-
-/**
- * The link in one tool argument, or null. The value is read by the URL parser, the way a browser
- * reads it, so `https:/host`, `https:host`, backslashes, and tabs or line breaks inside the
- * address all count. A pattern would miss them, and the tool would still open the page.
- */
-function asLink(value, key) {
-  const s = value.trim();
-  try {
-    const u = new URL(s);
-    if (u.protocol === "http:" || u.protocol === "https:") return u.href;
-  } catch {}
-  return URL_KEY.test(key) && BARE_HOST.test(s) ? `https://${s}` : null;
+function shellWords(command) {
+  const words = [];
+  let text = null, ansi = false, sub = false;
+  const add = (s) => (text = (text ?? "") + s);
+  const end = () => {
+    if (text !== null) words.push({ text, ansi, sub });
+    text = null;
+    ansi = sub = false;
+  };
+  for (let i = 0; i < command.length; i++) {
+    const c = command[i];
+    if (c === "\\") {
+      const next = command[++i];
+      if (next !== undefined && next !== "\n") add(next);
+    } else if (c === "'" || (c === "$" && command[i + 1] === "'")) {
+      const escapes = c === "$";
+      if (escapes) {
+        ansi = true;
+        i++;
+      }
+      let j = i + 1;
+      while (j < command.length && command[j] !== "'") j += escapes && command[j] === "\\" ? 2 : 1;
+      add(command.slice(i + 1, j));
+      i = j;
+    } else if (c === '"') {
+      let j = i + 1, inner = "";
+      for (; j < command.length && command[j] !== '"'; j++) {
+        if (command[j] === "\\" && j + 1 < command.length && '$`"\\\n'.includes(command[j + 1])) j++;
+        else if (command[j] === "`" || (command[j] === "$" && command[j + 1] === "(")) sub = true;
+        if (command[j] !== "\n" || command[j - 1] !== "\\") inner += command[j];
+      }
+      add(inner);
+      i = j;
+    } else if (/\s/.test(c) || ";|&()<>`".includes(c)) end();
+    else add(c);
+  }
+  end();
+  return words;
 }
 
 /**
- * Every link a tool call is about to open. For Bash this is best effort: links that start with
- * http:// or https:// in commands that call a known client. For all other tools: every argument,
- * at any depth, that is a link as a whole, and addresses without a scheme under names like `url`.
+ * All words of a command, including those of the command lines inside it: the argument of
+ * `bash -c "…"` or `ssh host "…"`, and whatever stands in $(…) or backticks.
  */
-export function extractUrls(toolName, toolInput) {
+function commandWords(command, depth = 0) {
+  const words = shellWords(command);
+  if (depth >= 3) return words;
+  const hasShell = words.some((w) => isShell(w.text));
+  return words.flatMap((w) =>
+(hasShell && /\s/.test(w.text)) || w.sub ? commandWords(w.text, depth + 1).map((inner) => ({ ...inner, ansi: inner.ansi || w.ansi })) : [w],
+  );
+}
+
+// An address inside a longer text. curl also takes `https:/host` and backslashes, so one slash is enough.
+const LINK_IN_TEXT = /https?:[\\/][^\s"']*/gi;
+
+/** A link found inside other text, without the punctuation that follows it there. */
+function trimLink(link) {
+  let s = link.replace(/[.,;:!?>]+$/, "");
+  for (const [open, close] of ["()", "[]", "{}"]) while (s.endsWith(close) && !s.includes(open)) s = s.slice(0, -1).replace(/[.,;:!?>]+$/, "");
+  return s;
+}
+
+/**
+ * The address a Bash client will open, or null when it cannot be told from the text: variables
+ * and command substitutions in the host part, $'…' escapes, and curl's own {a,b} and [a-z]
+ * patterns are resolved later, by the shell or by curl.
+ */
+function readBashLink(text, ansi) {
+  const authority = text.replace(/^https?:[\\/]*/i, "").split(/[\\/?#]/)[0];
+  const withoutIpv6 = authority.replace(/(^|@)\[[0-9a-f:.]+\](?=:\d*$|$)/i, "$1");
+  if (ansi || /[$`{}[\]]/.test(withoutIpv6)) return null;
+  try {
+    return new URL(text).href;
+  } catch {
+    return null;
+  }
+}
+
+// Argument names that hold an address even when it comes without http:// or https://:
+// url, uri, href, startUrl, target_url and the like.
+const URL_KEY = /(ur[li]s?|href)$/i;
+// Endings of file names that are not endings of domains. `index.html` under `url` is a file.
+const FILE_ENDING = /^[^.]+\.(html?|txt|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg|xml|ya?ml|csv|php)$/i;
+
+/**
+ * The links in one tool argument. The value is read by the URL parser, the way a browser reads
+ * it, so `https:/host`, `https:host`, backslashes, and tabs or line breaks inside the address
+ * all count. A pattern would miss them, and the tool would still open the page.
+ */
+function linksIn(value, key) {
+  const s = value.trim();
+  try {
+    const u = new URL(s);
+    if (u.protocol === "http:" || u.protocol === "https:") return [u.href];
+    if (u.protocol === "view-source:") return linksIn(s.slice(s.indexOf(":") + 1), key);
+    // Another scheme (mailto:, file:, about:) is not a page on the web. With a dot before the
+    // colon it is no scheme but a host and its port, and is read below.
+    if (!u.protocol.includes(".") && u.protocol !== "data:" && u.protocol !== "javascript:") return [];
+    // A page written into the address itself. The links in it are where it can lead.
+    if ((u.protocol === "data:" || u.protocol === "javascript:") && URL_KEY.test(key)) {
+      return [...s.matchAll(LINK_IN_TEXT)].map((m) => forCheck(trimLink(m[0]))?.href).filter(Boolean);
+    }
+  } catch {}
+  // No scheme: `evil.example.org/login`, `//evil.example.org`, `user@evil.example.org`. A host
+  // name is at most 253 characters, so anything long is not an address.
+  if (!URL_KEY.test(key) || s.length > 2048 || /\s/.test(s) || /^(\/(?!\/)|[.#?])/.test(s)) return [];
+  try {
+    const u = new URL(s.startsWith("//") ? `https:${s}` : `https://${s}`);
+    const host = u.hostname.replace(/\.$/, "");
+    const named = /\.[a-z][a-z0-9-]*[a-z0-9]$/i.test(host) && !FILE_ENDING.test(host);
+    // `1.2` is a version number, although the URL parser reads it as the address 1.0.0.2.
+    if (named || host.startsWith("[") || (isIP(host) === 4 && s.includes(host))) return [u.href];
+  } catch {}
+  return [];
+}
+
+/**
+ * Every link a tool call is about to open, and the addresses in it that cannot be read.
+ * For Bash this is best effort: addresses that start with http: or https: in command lines that
+ * call a known client. For all other tools: every argument, at any depth, that is a link as a
+ * whole, and addresses without a scheme under names like `url`.
+ * @returns {{ urls: string[], unreadable: string[] }}
+ */
+export function extractLinks(toolName, toolInput) {
+  const urls = new Set(), unreadable = new Set();
   // An agent's own question to Mailharpoon about a link is not an attempt to open it.
-  if (typeof toolName !== "string" || /^mcp__mailharpoon__check_(url|message)$/.test(toolName)) return [];
-  const found = new Set();
+  if (typeof toolName !== "string" || /^mcp__mailharpoon__check_(url|message)$/.test(toolName)) return { urls: [], unreadable: [] };
   if (toolName === "Bash") {
-    const command = unquote(typeof toolInput?.command === "string" ? toolInput.command : "");
-    if (BASH_CLIENTS.test(command.toLowerCase())) for (const m of command.match(URL_IN_TEXT) ?? []) found.add(m.replace(/[.,]+$/, ""));
+    const words = commandWords(typeof toolInput?.command === "string" ? toolInput.command : "");
+    if (words.some((w) => isClient(w.text))) {
+      for (const w of words) {
+        for (const m of w.text.matchAll(LINK_IN_TEXT)) {
+          // A word that is an address, or an option that ends in one (--url=…), goes to the
+          // client as it stands. Inside other text the address ends where the text goes on.
+          const whole = m.index === 0 || w.text[m.index - 1] === "=";
+          const text = whole ? w.text.slice(m.index) : trimLink(m[0]);
+          const link = readBashLink(text, w.ansi);
+          if (link) urls.add(link);
+          else unreadable.add(clean(text, 80));
+          if (whole) break;
+        }
+      }
+    }
   } else {
     // The whole input is searched, however large or deep: a link behind padding must not pass.
     const todo = [["", toolInput]];
     for (let i = 0; i < todo.length; i++) {
       const [key, value] = todo[i];
-      if (typeof value === "string") {
-        const link = asLink(value, key);
-        if (link) found.add(link);
-      } else if (Array.isArray(value)) for (const v of value) todo.push([key, v]);
+      if (typeof value === "string") for (const link of linksIn(value, key)) urls.add(link);
+      else if (Array.isArray(value)) for (const v of value) todo.push([key, v]);
       else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) todo.push([k, v]);
     }
   }
-  return [...found];
+  return { urls: [...urls], unreadable: [...unreadable] };
 }
 
+/** The readable links of a tool call. */
+export const extractUrls = (toolName, toolInput) => extractLinks(toolName, toolInput).urls;
+
 /** One line of text from the service or an error: no control characters, limited length. */
-// Control characters and the invisible ones that reorder or hide text are dropped.
-export const clean = (text, max = 300) => String(text ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+// Control and format characters (bidi marks, zero width, tag characters), line separators,
+// invisible fillers and variation selectors are dropped: they reorder or hide text.
+export const clean = (text, max = 300) =>
+  String(text ?? "").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\u115f\u1160\u3164\uffa0\ufe00-\ufe0f\u{e0100}-\u{e01ef}]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
 /** Calls check_url on the MCP endpoint. Resolves to the verdict or to { error }. */
 export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
@@ -305,9 +445,10 @@ async function verdictFor(cfg, url, fetchImpl) {
 export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() } = {}) {
   const T = TEXT[cfg.language];
   if (!event || typeof event !== "object" || event.hook_event_name !== "PreToolUse") return null;
-  const all = extractUrls(event.tool_name, event.tool_input).map(forCheck).filter((u) => u && !isLocalHost(u.hostname) && !onList(u.hostname.toLowerCase(), cfg.skipHosts));
+  const found = extractLinks(event.tool_name, event.tool_input);
+  const all = found.urls.map(forCheck).filter((u) => u && !isLocalHost(u.hostname) && !onList(u.hostname.toLowerCase(), cfg.skipHosts));
   const urls = [...new Set(all.map((u) => u.href))];
-  if (urls.length === 0) return null;
+  if (urls.length === 0 && found.unreadable.length === 0) return null;
   // Nobody is there to answer a question in these modes, so "ask" has to mean "no".
   const strict = cfg.strict || event.permission_mode === "bypassPermissions" || event.permission_mode === "dontAsk";
 
@@ -316,7 +457,11 @@ export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() }
   const line = (url, v) =>
     `${new URL(url).hostname}: ${v.summary}${risk(v)}${v.reasons.length ? ` ${v.reasons.join(" ")}` : ""}${v.deepError ? ` (${T.deepFailed}: ${v.deepError})` : ""}`;
   const denied = [], asked = [], unchecked = [];
-  if (!cfg.endpoint) unchecked.push("MAILHARPOON_URL must be an https address");
+  // An address the guard cannot read is a question for the person, whatever the service would say.
+  if (found.unreadable.length) asked.push(`${T.unreadable}: ${found.unreadable.slice(0, 3).join(", ")}`);
+  if (urls.length === 0) {
+    // Nothing to send.
+  } else if (!cfg.endpoint) unchecked.push("MAILHARPOON_URL must be an https address");
   else {
     const cache = readCache(cfg, now);
     const checked = urls.slice(0, MAX_URLS);
