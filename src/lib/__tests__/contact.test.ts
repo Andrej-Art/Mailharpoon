@@ -42,4 +42,15 @@ describe("contact form", () => {
       expect(text).not.toMatch(/[€$]|\bEUR\b/);
     }
   });
+
+  it("names a source for every claim about agents, the same ones in both languages", () => {
+    const sources = (locale: "de" | "en") => MCP_PAGE[locale].why.map((w) => w.sources.map(([, href]) => href));
+    expect(sources("de")).toEqual(sources("en"));
+    for (const list of sources("de")) {
+      expect(list.length).toBeGreaterThan(0);
+      for (const href of list) expect(href).toMatch(/^(https:\/\/|repo:)/);
+    }
+    // The guard explains all three answers, in the order of the decision table.
+    for (const locale of ["de", "en"] as const) expect(MCP_PAGE[locale].guardRows.map(([k]) => k)).toEqual(["allow", "ask", "deny"]);
+  });
 });

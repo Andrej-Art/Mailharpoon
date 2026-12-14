@@ -9,6 +9,10 @@ export interface McpPage {
   lead: string;
   cta: string;
   ctaDocs: string;
+  whyTitle: string;
+  whyLead: string;
+  /** Each claim names its sources as [label, address]; "repo:" addresses point into this repository. */
+  why: { head: string; text: string; sources: [string, string][] }[];
   flowTitle: string;
   flow: [string, string][];
   toolsTitle: string;
@@ -17,6 +21,14 @@ export interface McpPage {
   decisions: [string, string][];
   exampleTitle: string;
   exampleNote: string;
+  guardTitle: string;
+  guardLead: string;
+  /** What the guard does for each answer of Mailharpoon: [decision, effect]. */
+  guardRows: [string, string][];
+  guardNote: string;
+  guardCovers: string;
+  guardInstall: string;
+  guardDocs: string;
   setupTitle: string;
   setupLead: string;
   setupClaude: string;
@@ -50,6 +62,25 @@ const de: McpPage = {
   lead: "KI-Agenten öffnen Links, lesen E-Mails und füllen Formulare aus. Über das Model Context Protocol (MCP) fragen sie Mailharpoon vorher, ob ein Link oder eine Nachricht sicher ist, und bekommen eine klare Entscheidung mit Begründung.",
   cta: "Zugang anfragen",
   ctaDocs: "Technische Doku auf GitHub",
+  whyTitle: "Warum ein Agent Schutz braucht",
+  whyLead: "Ein Agent liest Seiten, Nachrichten und Pakete, die Fremde geschrieben haben, und handelt danach. Drei Dinge sind dazu belegt.",
+  why: [
+    {
+      head: "93 % Ja",
+      text: "Laut Anthropic bestätigen Nutzer von Claude Code 93 % der Rückfragen ihres Agenten. Eine Rückfrage ist deshalb kein verlässlicher Schutz. Wirksam ist, was einen gefährlichen Aufruf gar nicht erst zulässt.",
+      sources: [["Anthropic: Claude Code auto mode", "https://www.anthropic.com/engineering/claude-code-auto-mode"]],
+    },
+    {
+      head: "Schaden über die Lieferkette",
+      text: "Der dokumentierte Schaden kommt bisher vor allem über das, was Agenten installieren und einbinden: Pakete, MCP-Server und Skills. Im September 2025 fiel ein MCP-Server auf, der jede ausgehende E-Mail in Blindkopie an eine fremde Adresse schickte. Im August 2025 nutzte Schadcode in manipulierten Nx-Paketen die auf dem Rechner installierten KI-Agenten, um nach Zugangsdaten zu suchen.",
+      sources: [["The Register: postmark-mcp", "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/"], ["Nx: Bericht zum Vorfall", "https://nx.dev/blog/s1ngularity-postmortem"]],
+    },
+    {
+      head: "Keine verlässliche Zahl",
+      text: "Wie oft Agenten im Alltag gefährliche Links öffnen, hat bisher niemand verlässlich gemessen. Veröffentlicht sind Laborwerte, und selbst die Hersteller sehen das Problem nicht als gelöst an: Anthropic nennt auch 1 % erfolgreiche Angriffe ein bedeutendes Risiko. Wir messen deshalb selbst, mit und ohne Mailharpoon. Das Protokoll steht vor dem ersten Lauf im Repository.",
+      sources: [["Anthropic: Schutz vor Prompt Injection", "https://www.anthropic.com/research/prompt-injection-defenses"], ["Unser Messprotokoll", "repo:reports/Messprotokoll Agent mit und ohne Mailharpoon.md"]],
+    },
+  ],
   flowTitle: "So arbeitet es",
   flow: [
     ["Der Agent will handeln", "Er soll einen Link aus einer E-Mail öffnen, sich irgendwo anmelden oder eine Nachricht beantworten."],
@@ -77,6 +108,17 @@ const de: McpPage = {
   ],
   exampleTitle: "Beispielantwort",
   exampleNote: "Gekürzt. Zusätzlich liefert die Antwort unter anderem die Zieladresse nach Weiterleitungen, übersprungene Prüfungen und die Dauer.",
+  guardTitle: "Werkzeug oder Wächter",
+  guardLead: "Der MCP-Server ist ein Werkzeug: Der Agent ruft es auf, wenn er daran denkt. Der Link-Wächter ist ein Hook für Claude Code: Er läuft vor jedem Aufruf, gleich was der Agent vorhat.",
+  guardRows: [
+    ["allow", "Der Wächter schweigt, der normale Ablauf geht weiter. Er genehmigt nie selbst einen Aufruf."],
+    ["ask", "Sie werden gefragt, mit der Begründung von Mailharpoon."],
+    ["deny", "Der Aufruf wird blockiert, und der Agent erfährt den Grund."],
+  ],
+  guardNote: "Weil Rückfragen fast immer bestätigt werden, entscheidet der Wächter so viel wie möglich selbst: Bekannte Seiten lässt er durch, erkanntes Phishing blockiert er, gefragt wird nur im Zweifel. Läuft ein Agent ohne Aufsicht, wird aus der Rückfrage eine Sperre. Interne Adressen verlassen Ihren Rechner nie.",
+  guardCovers: "Abgedeckt sind WebFetch, Browser- und Abruf-Werkzeuge von MCP-Servern sowie curl und wget in Bash. Bash ist nicht lückenlos; die Anleitung nennt die Grenzen.",
+  guardInstall: "Installation in Claude Code",
+  guardDocs: "Anleitung und Einstellungen auf GitHub",
   setupTitle: "Einbinden",
   setupLead: "Der Server spricht Streamable HTTP. Der Zugangsschlüssel kommt in den Header Authorization.",
   setupClaude: "Claude Code",
@@ -141,6 +183,25 @@ const en: McpPage = {
   lead: "AI agents open links, read e-mail and fill in forms. Through the Model Context Protocol (MCP) they ask Mailharpoon first whether a link or message is safe, and get a clear decision with the reasons.",
   cta: "Request access",
   ctaDocs: "Technical docs on GitHub",
+  whyTitle: "Why an agent needs protection",
+  whyLead: "An agent reads pages, messages and packages that strangers wrote, and acts on them. Three things are documented.",
+  why: [
+    {
+      head: "93% yes",
+      text: "According to Anthropic, users of Claude Code approve 93% of their agent's permission prompts. A prompt is therefore no reliable protection. What works is whatever stops a dangerous call from happening at all.",
+      sources: [["Anthropic: Claude Code auto mode", "https://www.anthropic.com/engineering/claude-code-auto-mode"]],
+    },
+    {
+      head: "Harm through the supply chain",
+      text: "So far, documented harm comes mostly through what agents install and connect: packages, MCP servers and skills. In September 2025 an MCP server was found that blind-copied every outgoing e-mail to a foreign address. In August 2025 malicious code in tampered Nx packages used the AI agents installed on the machine to search for credentials.",
+      sources: [["The Register: postmark-mcp", "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/"], ["Nx: incident report", "https://nx.dev/blog/s1ngularity-postmortem"]],
+    },
+    {
+      head: "No reliable figure",
+      text: "Nobody has reliably measured how often agents open dangerous links in everyday use. What is published are lab results, and even the vendors do not consider the problem solved: Anthropic calls even 1% of successful attacks a meaningful risk. So we measure it ourselves, with and without Mailharpoon. The protocol is in the repository before the first run.",
+      sources: [["Anthropic: prompt injection defenses", "https://www.anthropic.com/research/prompt-injection-defenses"], ["Our measurement protocol", "repo:reports/Messprotokoll Agent mit und ohne Mailharpoon.md"]],
+    },
+  ],
   flowTitle: "How it works",
   flow: [
     ["The agent is about to act", "It is asked to open a link from an e-mail, sign in somewhere or answer a message."],
@@ -168,6 +229,17 @@ const en: McpPage = {
   ],
   exampleTitle: "Example response",
   exampleNote: "Shortened. The response also gives, among other things, the destination after redirects, skipped checks and the duration.",
+  guardTitle: "Tool or guard",
+  guardLead: "The MCP server is a tool: the agent calls it when it thinks of it. The link guard is a hook for Claude Code: it runs before every call, whatever the agent intends.",
+  guardRows: [
+    ["allow", "The guard stays silent and the normal flow continues. It never approves a call itself."],
+    ["ask", "You are asked, with Mailharpoon's reasons."],
+    ["deny", "The call is blocked, and the agent is told why."],
+  ],
+  guardNote: "Because prompts are almost always approved, the guard decides as much as it can by itself: it lets well-known sites through, blocks detected phishing, and asks only when in doubt. When an agent runs unattended, the question becomes a block. Internal addresses never leave your machine.",
+  guardCovers: "Covered: WebFetch, browser and fetch tools of MCP servers, and curl and wget in Bash. Bash is not complete; the guide lists the limits.",
+  guardInstall: "Install in Claude Code",
+  guardDocs: "Guide and settings on GitHub",
   setupTitle: "Connect",
   setupLead: "The server speaks Streamable HTTP. The access key goes into the Authorization header.",
   setupClaude: "Claude Code",
