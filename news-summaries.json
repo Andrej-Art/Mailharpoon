@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-13T22:28:27.368Z",
+ "updated": "2026-12-14T15:53:18.868Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -5858,6 +5858,456 @@
    "headline_en": "Phishing Scams Targeting Travel Bookings on Booking.com",
    "summary_en": "Scammers are sending phishing messages via WhatsApp regarding bookings on Booking.com. Be cautious with messages concerning holiday rentals or youth hostels.",
    "at": "2026-12-13T22:28:27.364Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/iran-cyberattacks-france-eu": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "EU verhängt Sanktionen gegen iranische Cyber-Einheit",
+   "summary_de": "Die EU hat Sanktionen gegen eine iranische Cyber-Einheit verhängt, die Kühlsysteme in rund 700 französischen Supermärkten gestört hat. Dieser Vorfall betrifft primär die Infrastruktur und keine privaten Endverbraucher.",
+   "headline_en": "EU sanctions Iranian cyber unit over supermarket attacks",
+   "summary_en": "The EU has imposed sanctions on an Iranian cyber unit for disrupting refrigeration systems in approximately 700 French supermarkets. This incident primarily affects infrastructure rather than private individuals.",
+   "at": "2026-12-14T14:31:22.804Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/ai-hacking-agents-derailed-game-tetris": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Hacking-Agenten können durch Tetris gestört werden",
+   "summary_de": "Forscher haben herausgefunden, dass KI-gesteuerte Hacking-Agenten durch das Spiel Tetris gestört werden können. Diese Erkenntnis betrifft jedoch primär die IT-Sicherheit von Unternehmen.",
+   "headline_en": "AI hacking agents can be derailed by a game of Tetris",
+   "summary_en": "Researchers found that AI-powered hacking agents can be disrupted by the game Tetris. This finding primarily concerns enterprise cybersecurity rather than private users.",
+   "at": "2026-12-14T14:33:15.691Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Microsoft 365 Schwachstelle ermöglicht massenhafte Phishing-Mails",
+   "summary_de": "Hacker nutzten eine Sicherheitslücke, um über 10 Millionen Phishing-Mails im Namen bekannter Marken zu versenden. Achten Sie auf verdächtige Nachrichten, auch wenn diese offiziell geprüft erscheinen.",
+   "headline_en": "Microsoft 365 Flaw Enables Mass Phishing Emails Impersonating Brands",
+   "summary_en": "Hackers exploited a flaw to send over 10 million phishing emails impersonating well-known brands. Be cautious of suspicious messages even if they appear to pass official authentication.",
+   "at": "2026-12-14T14:35:12.555Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/internet-42-stunden-15-dezember/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gerücht über weltweiten Internetausfall auf X ist unbegründet",
+   "summary_de": "Behauptungen über einen bevorstehenden globalen Internetausfall auf der Plattform X entbehren jeglicher Grundlage. Die aktuellen Störungen bei Diensten wie WhatsApp oder Microsoft haben damit nichts zu tun.",
+   "headline_en": "Rumor of global internet outage on X is unfounded",
+   "summary_en": "Claims about a global internet shutdown in 42 hours on the platform X are baseless. Current outages of services like WhatsApp or Microsoft are unrelated to these rumors.",
+   "at": "2026-12-14T14:37:14.698Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/coca-cola-afd-weihnachtsplakat-2018/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Weihnachtsgeschichte über Coca-Cola und die AfD",
+   "summary_de": "Eine Geschichte über ein angebliches Coca-Cola-Plakat gegen die AfD kursiert erneut in sozialen Netzwerken. Da die Nachricht bereits 2018 als Falschmeldung identifiziert wurde, handelt es sich um eine alte Falschmeldung.",
+   "headline_en": "Fake Christmas story about Coca-Cola and the AfD",
+   "summary_en": "A story about a supposed Coca-Cola poster against the AfD is circulating again on social media. This is a recurring fake news story that was already debunked in 2018.",
+   "at": "2026-12-14T14:39:17.011Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/cyberangriff-identitaeten-von-spielern-von-eve-online-offengelegt-2612-216351.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Eve Online: Spielerdaten wurden veröffentlicht",
+   "summary_de": "Der Entwickler Fenris Creations hat versehentlich Anmeldedaten für ein internes System auf seiner Website veröffentlicht. Betroffene Spieler sollten ihre Passwörter ändern und auf verdächtige Aktivitäten achten.",
+   "headline_en": "Data leak at Eve Online: Player identities exposed",
+   "summary_en": "Developer Fenris Creations accidentally published login credentials for an internal system on its website. Affected players should change their passwords and watch for suspicious activity.",
+   "at": "2026-12-14T14:41:01.087Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/hdcp-schluessel-geleakt-4k-kopierschutz-337108.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "KI-Agent knackt Kopierschutz für 4K-Inhalte",
+   "summary_de": "Ein KI-Agent hat geheime HDCP-Schlüssel in der Firmware von 303 Monitormodellen gefunden. Dies ermöglicht das Entschlüsseln von geschützten 4K-Inhalten wie Netflix.",
+   "headline_en": "AI Agent cracks copy protection for 4K content",
+   "summary_en": "An AI agent discovered secret HDCP keys in the firmware of 303 monitor models. This allows the decryption of protected 4K content such as Netflix.",
+   "at": "2026-12-14T14:42:58.575Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/werbung/werbung-duckier-der-multihoster-mit-download-garantie-337084.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Werbung für Multihoster-Dienst Duckier",
+   "summary_de": "Der Artikel ist eine Anzeige für den Dienst Duckier, der Downloads und VPN-Dienste anbietet. Da es sich um Werbung handelt, ist der Inhalt für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Advertisement for Multihoster Service Duckier",
+   "summary_en": "The article is an advertisement for the Duckier service, which offers downloads and VPN services. As it is an advertisement, it is not relevant for scam protection.",
+   "at": "2026-12-14T14:44:48.970Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spionsoftware Predator nutzte Sicherheitslücken von Kryptos Logic",
+   "summary_de": "Die US-Firma Kryptos Logic lieferte Sicherheitslücken für die Spionsoftware Predator. Diese wurden genutzt, um Mobiltelefone zu hacken, bevor die Zusammenarbeit aufgrund von Sanktionen endete.",
+   "headline_en": "Predator Spyware Used Zero-Days from Kryptos Logic",
+   "summary_en": "The US company Kryptos Logic supplied zero-day exploits for the Predator spyware to hack mobile phones. The cooperation ended after the company learned of US Treasury sanctions.",
+   "at": "2026-12-14T14:46:55.730Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware in Python-Paket für Zotero-KI-Anbindung entdeckt",
+   "summary_de": "Ein Paket zur Verbindung von KI-Assistenten mit der Software Zotero wurde gehackt. Nutzer von Windows oder macOS können beim Download Schadsoftware auf ihren Rechnern installieren.",
+   "headline_en": "Malware found in Python package for Zotero AI integration",
+   "summary_en": "The 'zotero-mcp-server' Python package was hijacked to deliver malware. Users on Windows and macOS risk infecting their systems if they download and use this compromised tool.",
+   "at": "2026-12-14T14:48:55.231Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/poland-airline-cyberattack-europe": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei LOT Polish Airlines nach Cyberangriff",
+   "summary_de": "Die Fluggesellschaft LOT Polish Airlines bestätigt einen Datendiebstahl durch Hacker. Betroffene Kundendaten wurden über einen Drittanbieter gestohlen.",
+   "headline_en": "Data Leak at LOT Polish Airlines Following Cyberattack",
+   "summary_en": "LOT Polish Airlines confirmed that hackers stole customer data via a third-party supplier. This is part of a series of cyber incidents in the European aviation industry.",
+   "at": "2026-12-14T14:50:37.036Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Android-18-soll-kontaktloses-Bezahlen-sicherer-machen-11559908.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Android 18 verbessert Sicherheit beim kontaktlosen Bezahlen",
+   "summary_de": "Google führt in Android 18 einen Schutz gegen Relay-Phishing-Angriffe bei kontaktlosen Zahlungen ein. Diese Sicherheitsmaßnahme soll den Schutz Ihrer Daten beim Bezahlen verbessern.",
+   "headline_en": "Android 18 improves security for contactless payments",
+   "summary_en": "Google is introducing protection against relay phishing attacks for contactless payments in Android 18. This measure aims to enhance data security during payment transactions.",
+   "at": "2026-12-14T14:52:25.361Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ende des Supports für Windows Server 2016",
+   "summary_de": "Microsoft stellt im nächsten Monat den Sicherheits-Support für Windows Server 2016 ein. Dies betrifft primär IT-Administratoren und Unternehmen, die dieses System noch nutzen.",
+   "headline_en": "End of Support for Windows Server 2016",
+   "summary_en": "Microsoft will stop providing security updates for Windows Server 2016 next month. This primarily affects IT administrators and companies using this server operating system.",
+   "at": "2026-12-14T14:54:11.150Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Webserver-Apache-und-nginx-Updates-stopfen-Sicherheitslecks-11559982.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdates für Webserver Apache und nginx",
+   "summary_de": "Updates für die Webserver Apache und nginx schließen Sicherheitslücken. Diese Meldung richtet sich primär an IT-Administratoren und betrifft keine privaten Endanwender.",
+   "headline_en": "Security updates for Apache and nginx web servers",
+   "summary_en": "Updates for Apache and nginx web servers address various security vulnerabilities. This news is primarily relevant for IT professionals and does not affect private users.",
+   "at": "2026-12-14T14:55:54.468Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/gefaltete-dollarscheine-11-september-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptung über gefaltete Dollarscheine",
+   "summary_de": "Ein Video behauptet, dass gefaltete US-Dollarscheine die Anschläge vom 11. September zeigen. Diese Geschichte ist jedoch falsch und dient lediglich der Verbreitung von Verschwörungstheorien.",
+   "headline_en": "False claims about folded dollar bills",
+   "summary_en": "A video claims that folded US dollar bills show the September 11 attacks. This story is false and serves only to spread conspiracy theories.",
+   "at": "2026-12-14T14:57:46.227Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/ledger-flaw-could-let-attackers-spend-your-bitcoin-remotely": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei Ledger-Hardware-Wallets gefährdet Bitcoin",
+   "summary_de": "Ein Fehler bei Ledger-Geräten könnte es Angreifern ermöglichen, Bitcoin aus der Ferne auszugeben. Betroffene Nutzer müssen ihre Bestände manuell verschieben, auch wenn die App bereits aktualisiert wurde.",
+   "headline_en": "Ledger hardware wallet flaw could allow remote Bitcoin theft",
+   "summary_en": "A security flaw in Ledger devices could let attackers spend Bitcoin remotely. Affected users need to move their funds manually, even if they have already updated the app.",
+   "at": "2026-12-14T14:59:34.250Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ricarda-lang-ulrich-siegmund-debatte-unbelegt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptungen über Ricarda Lang und Ulrich Siegmund",
+   "summary_de": "Es kursieren Behauptungen über einen angeblichen Schlagabtausch zwischen Ricarda Lang und Ulrich Siegmund. Für diese Geschichte gibt es jedoch keine Belege.",
+   "headline_en": "False claims about Ricarda Lang and Ulrich Siegmund",
+   "summary_en": "Claims about an alleged confrontation between Ricarda Lang and Ulrich Siegmund are circulating online. However, there is no evidence to support these claims.",
+   "at": "2026-12-14T15:01:18.190Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/meta-muse-warnungen-deaktivieren/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnungen vor Meta Muse in sozialen Medien",
+   "summary_de": "In sozialen Medien kursieren Warnungen vor dem KI-Agenten Meta Muse. Es wird erklärt, dass Nutzer vorsichtig sein sollten, da Informationen über Dritte zu Muse gelangen können.",
+   "headline_en": "Warnings about Meta Muse on social media",
+   "summary_en": "Warnings about the Meta Muse AI agent are circulating on social media. Users are advised to be cautious as information about other people can still reach the AI.",
+   "at": "2026-12-14T15:03:02.405Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft untersucht Probleme bei Sicherheitsupdates",
+   "summary_de": "Microsoft untersucht Fehler bei der Installation von Sicherheitsupdates im Dezember. Die Probleme betreffen Systeme, auf denen bereits Updates aus dem Oktober installiert wurden.",
+   "headline_en": "Microsoft investigates issues with security updates",
+   "summary_en": "Microsoft is investigating installation failures for December security updates. The issue affects systems that have already installed updates released since October.",
+   "at": "2026-12-14T15:04:37.951Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/serbien-explosionen-baric-russische-sabotage/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Verdacht auf Sabotage nach Explosionen in Serbien",
+   "summary_de": "Nach Explosionen in einer Sprengstofffabrik und einer Lackiererei in Serbien gibt es Spekulationen über russische Sabotage. Der Vorfall betrifft primär politische und sicherheitspolitische Themen.",
+   "headline_en": "Suspected sabotage after explosions in Serbia",
+   "summary_en": "Explosions at a munitions factory and a paint shop in Serbia have led to suspicions of Russian sabotage. This news primarily concerns political and security issues.",
+   "at": "2026-12-14T15:06:32.054Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsrisiken in CI/CD-Pipelines für Softwareentwicklung",
+   "summary_de": "Der Artikel beschreibt Sicherheitsrisiken bei der Steuerung von CI/CD-Pipelines. Diese betreffen primär IT-Entwickler und Unternehmen, da es um Berechtigungen in der Softwarefertigung geht.",
+   "headline_en": "Security Risks in CI/CD Pipelines for Software Development",
+   "summary_en": "The article discusses security risks regarding the control of CI/CD pipelines. This primarily affects IT developers and companies rather than private individuals.",
+   "at": "2026-12-14T15:08:26.655Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware in offiziellen Mailbird-Installationsdateien entdeckt",
+   "summary_de": "Einige offizielle Installationsdateien und Updates des Mailbird-E-Mail-Clients enthielten Schadsoftware. Nutzer sollten vorsichtig sein, da die manipulierten Pakete die gleiche Versionsnummer wie die Originale aufwiesen.",
+   "headline_en": "Malware found in official Mailbird email client installers",
+   "summary_en": "Some official installers and in-app updates for the Mailbird email client were found to contain malware. The tampered packages shared the same version number as the genuine ones.",
+   "at": "2026-12-14T15:10:28.624Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Deloitte betrifft Gehaltsdaten von Mitarbeitern",
+   "summary_de": "Bei dem Beratungsunternehmen Deloitte wurden Gehaltsdaten und persönliche Informationen von Mitarbeitern gestohlen. Betroffene sollten auf verdächtige Nachrichten oder Phishing-Versuche achten.",
+   "headline_en": "Data breach at Deloitte affects employee payroll information",
+   "summary_en": "Attackers accessed payroll records and personal information of employees at Deloitte. Affected individuals should be alert for potential phishing attempts or unauthorized access.",
+   "at": "2026-12-14T15:12:11.669Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Citrix-stopft-Sicherheitsluecken-in-NetScaler-und-SecurAccess-11559480.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Citrix NetScaler und SecurAccess geschlossen",
+   "summary_de": "Citrix hat Sicherheitslücken in seinen Produkten geschlossen, die eine Codeeinschleusung ermöglichten. Diese Meldung richtet sich primär an IT-Administratoren zur Systemabsicherung.",
+   "headline_en": "Security vulnerabilities in Citrix NetScaler and SecurAccess patched",
+   "summary_en": "Citrix has patched several security flaws in its products that could allow code injection. This update is primarily relevant for IT administrators managing these systems.",
+   "at": "2026-12-14T15:13:58.652Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Server-Einbruch bei Etherscan durch Sicherheitslücken",
+   "summary_de": "Die Plattform Etherscan gab bekannt, dass Angreifer Schwachstellen in Microsoft-Software ausgenutzt haben, um Server zu kompromittieren. Da dies primär IT-Infrastruktur betrifft, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Etherscan servers breached via Microsoft software flaws",
+   "summary_en": "Etherscan disclosed that attackers exploited vulnerabilities in Microsoft ASP.NET and IIS to breach some servers. This primarily affects IT infrastructure and has little impact on private users.",
+   "at": "2026-12-14T15:16:00.877Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/aus-firmware-ki-agent-extrahiert-ein-dutzend-hdcp-schluessel-2612-216334.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Agent extrahiert HDCP-Schlüssel aus Firmware",
+   "summary_de": "Ein KI-gestütztes Verfahren ermöglicht das Extrahieren von HDCP-Schlüsseln aus Firmware. Dies betrifft primär technische Details der HDMI-Verschlüsselung und keine direkten Betrugsmaschen.",
+   "headline_en": "AI Agent Extracts HDCP Keys from Firmware",
+   "summary_en": "An AI-powered method allows for the extraction of HDCP keys from firmware. This primarily concerns technical aspects of HDMI encryption and does not involve direct scams.",
+   "at": "2026-12-14T15:17:54.524Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Indien fordert SIM-Karten-Bindung für WhatsApp, Telegram und Signal",
+   "summary_de": "Ab Januar 2027 müssen neue Konten bei WhatsApp, Telegram und Signal zwingend mit einer SIM-Karte verknüpft werden. Bestehende Konten sollen automatisch mit der SIM-Karte des Nutzers verbunden werden.",
+   "headline_en": "India orders SIM card binding for WhatsApp, Telegram, and Signal",
+   "summary_en": "Starting in January 2027, new accounts on WhatsApp, Telegram, and Signal must be linked to a SIM card. Existing accounts will be automatically bound to a SIM card by the providers.",
+   "at": "2026-12-14T15:19:58.134Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/EVE-Online-Unbekannte-greifen-mit-internem-Token-Kontodaten-ab-11559257.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Datenleck bei EVE Online durch gestohlenes Zugangstoken",
+   "summary_de": "Unbekannte haben über ein internes Token Kontodaten von Spielern der Spiele EVE Online und EVE Vanguard abgegriffen. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Data leak at EVE Online via stolen access token",
+   "summary_en": "Unknown actors accessed player account data for EVE Online and EVE Vanguard using an internal token. Users should watch out for any suspicious activity on their accounts.",
+   "at": "2026-12-14T15:21:51.290Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Kritische-Schadcodeluecken-bedrohen-SolarWinds-Web-Help-Desk-11559229.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken im SolarWinds Web Help Desk entdeckt",
+   "summary_de": "Es wurden vier Sicherheitslücken im SolarWinds Web Help Desk gefunden, von denen drei als kritisch eingestuft werden. Sicherheitsupdates zur Behebung dieser Schwachstellen sind bereits verfügbar.",
+   "headline_en": "Security vulnerabilities found in SolarWinds Web Help Desk",
+   "summary_en": "Four security vulnerabilities, including three critical ones, have been identified in the SolarWinds Web Help Desk. Security updates are available to address these issues.",
+   "at": "2026-12-14T15:23:33.820Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Fehlerbehebung für Windows-Bluetooth-Probleme",
+   "summary_de": "Microsoft hat Updates veröffentlicht, um Probleme bei Bluetooth-Anrufen nach einem Sicherheitsupdate zu beheben. Nutzer sollten die neuesten Systemaktualisierungen installieren.",
+   "headline_en": "Microsoft releases fix for Windows Bluetooth issues",
+   "summary_en": "Microsoft has released updates to fix Bluetooth hands-free calling issues caused by a recent security update. Users should install the latest system updates to resolve this.",
+   "at": "2026-12-14T15:25:20.479Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/WordPress-Plug-in-Popup-Maker-Hinweis-Feed-kompromittiert-Backdoor-verteilt-11559091.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei WordPress-Plug-in Popup Maker",
+   "summary_de": "Der Hinweis-Feed des WordPress-Plug-ins Popup Maker wurde gehackt, um Backdoors zu verbreiten. Nutzer sollten das Plug-in prüfen und auf offizielle Updates achten.",
+   "headline_en": "Security Flaw in WordPress Plugin Popup Maker",
+   "summary_en": "The update feed of the Popup Maker WordPress plugin was compromised to distribute backdoors. Users should check the plugin and ensure they are using official updates.",
+   "at": "2026-12-14T15:27:04.992Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/ps1-spielen-psp-emulator-ppsspp-2-0-337086.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "PSP-Emulator PPSSPP 2.0 unterstützt PS1-Spiele",
+   "summary_de": "Der kostenlose Emulator PPSSPP 2.0 ermöglicht das Spielen von PS1-Titeln unter Verwendung der Original-Firmware von Sony.",
+   "headline_en": "PSP Emulator PPSSPP 2.0 Supports PS1 Games",
+   "summary_en": "The free PPSSPP 2.0 emulator allows users to play PS1 titles using Sony's original firmware.",
+   "at": "2026-12-14T15:28:51.654Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163304.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kopierschutz für HDMI-Verbindungen durch KI kompromittiert",
+   "summary_de": "Ein Sicherheitsforscher hat mithilfe von KI-Agenten geheime Schlüssel aus der Firmware von HDMI-Geräten extrahiert. Dies betrifft primär technische Details der HDCP-Verschlüsselung.",
+   "headline_en": "HDMI Copy Protection Compromised by AI",
+   "summary_en": "A security researcher used AI agents to extract secret keys from the firmware of HDMI devices. This affects the technical HDCP encryption standard.",
+   "at": "2026-12-14T15:30:45.855Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-december-7-december-13-2": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wöchentlicher Sicherheitsbericht von Malwarebytes",
+   "summary_de": "Dieser Bericht fasst verschiedene IT-Sicherheitsthemen der Woche zusammen. Er enthält keine spezifischen Informationen zu Betrugsmaschen für Privatpersonen.",
+   "headline_en": "Malwarebytes Weekly Security Report",
+   "summary_en": "This report summarizes various IT security topics from the week. It does not contain specific information regarding scams targeting private individuals.",
+   "at": "2026-12-14T15:32:22.636Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Vite ermöglicht Diebstahl von KI-Zugangsdaten",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in Vite aus, um Zugangsdaten für KI-Codierungstools zu stehlen. Achten Sie auf aktuelle Updates Ihrer Entwicklungsumgebungen, um diesen Angriff zu verhindern.",
+   "headline_en": "Vite Vulnerability Exploited to Steal AI Tool Credentials",
+   "summary_en": "Attackers are exploiting a critical Vite bug to steal credentials for AI coding tools. Keep your development tools updated to protect your access tokens and personal data.",
+   "at": "2026-12-14T15:34:20.920Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mitel veröffentlicht Hardening-Skript für MiCollab-Sicherheitslücken",
+   "summary_de": "Mitel hat ein Skript veröffentlicht, um Sicherheitslücken in MiCollab zu schließen. Die Maßnahme richtet sich primär an Unternehmen und IT-Administratoren zur Absicherung ihrer Systeme.",
+   "headline_en": "Mitel releases hardening script for MiCollab security flaws",
+   "summary_en": "Mitel has released a hardening script to mitigate actively exploited flaws in MiCollab. This update is primarily intended for IT administrators to secure their business systems.",
+   "at": "2026-12-14T15:36:25.822Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Vite-Kritische-Luecke-im-Dev-Server-attackiert-11558937.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Build-Tool Vite gemeldet",
+   "summary_de": "Die CISA warnt vor einer Schwachstelle im Build-Tool Vite, die zur Codeausführung genutzt werden kann. Betroffen sind primär öffentlich zugängliche Entwicklungs-Server.",
+   "headline_en": "Security vulnerability in Vite build tool reported",
+   "summary_en": "CISA warns of a vulnerability in the Vite build tool that allows remote code execution. Only publicly accessible development servers are currently affected.",
+   "at": "2026-12-14T15:38:10.394Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163302.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI-gestützte Hackerangriffe werden durch Videospiele erschwert",
+   "summary_de": "Kriminelle nutzen zunehmend KI, um Sicherheitslücken schneller zu finden. Videospiele könnten diese automatisierten Angriffe jedoch teilweise blockieren.",
+   "headline_en": "AI-powered hacker attacks hindered by video games",
+   "summary_en": "Criminals are increasingly using AI to find security vulnerabilities faster. However, video games could partially block these automated attacks.",
+   "at": "2026-12-14T15:39:56.291Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/dubiose-gesundheitstests/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Vorsicht vor kostenpflichtigen Gesundheits-Tests",
+   "summary_de": "Websites wie hepativa.de locken mit kostenlosen Gesundheitsanalysen. Nutzer werden jedoch oft in Kostenfallen gelockt, nachdem sie Fragen zu Schlaf oder Ernährung beantwortet haben.",
+   "headline_en": "Warning: Deceptive health tests lead to hidden costs",
+   "summary_en": "Websites like hepativa.de offer free health assessments based on lifestyle questions. These are often traps that lead to unexpected charges after the user completes the test.",
+   "at": "2026-12-14T15:41:52.233Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-ki-governance-im-unternehmen-aufbauen-2612-216104.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Workshop zu KI-Governance für Unternehmen",
+   "summary_de": "Ein Online-Workshop bietet Informationen zum Aufbau von KI-Governance in Unternehmen. Das Thema richtet sich an IT-Entscheider und betrifft keine privaten Endverbraucher.",
+   "headline_en": "Workshop on AI Governance for Companies",
+   "summary_en": "An online workshop provides information on establishing AI governance in companies. This topic is aimed at IT decision-makers and does not affect private consumers.",
+   "at": "2026-12-14T15:43:33.465Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/windows-11-installation-des-dez-2026-update-kb5135566-scheitert-mit-0x800f081f/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Fehler bei Windows 11 Sicherheitsupdate KB5135566",
+   "summary_de": "Einige Nutzer erleben Fehler bei der Installation des Windows 11 Sicherheitsupdates vom Dezember 2026. Microsoft hat das Problem bestätigt, das durch frühere Updates verursacht wird.",
+   "headline_en": "Error in Windows 11 Security Update KB5135566",
+   "summary_en": "Some users are experiencing errors when installing the Windows 11 security update from December 2026. Microsoft has confirmed the issue, which is caused by previous updates.",
+   "at": "2026-12-14T15:45:33.260Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/uk-blames-fsb-for-energy-cyberattack": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Großbritannien verhängt Sanktionen gegen russische Geheimdienste",
+   "summary_de": "Großbritannien beschuldigt den russischen Geheimdienst FSB eines Cyberangriffs auf den Energiesektor. Die Maßnahmen betreffen primär staatliche Infrastrukturen und sind für Privatpersonen nicht relevant.",
+   "headline_en": "UK imposes sanctions on Russian spy unit over energy sector cyberattack",
+   "summary_en": "Britain accused Russia's FSB of a cyberattack on its energy sector and imposed sanctions on the unit. This incident primarily affects national infrastructure and is not relevant for private users.",
+   "at": "2026-12-14T15:47:30.478Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/microsoft-365-verliert-die-aktivierung/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft 365 Aktivierungsprobleme gemeldet",
+   "summary_de": "Einige Nutzer berichten von Problemen bei der Lizenzaktivierung ihrer Microsoft 365-Apps. Es ist derzeit unklar, ob es sich um einen technischen Fehler oder ein Sicherheitsrisiko handelt.",
+   "headline_en": "Microsoft 365 activation issues reported",
+   "summary_en": "Some users are reporting issues with the license activation of their Microsoft 365 apps. It is currently unclear whether this is a technical bug or a security risk.",
+   "at": "2026-12-14T15:49:20.551Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/mc1585908-microsoft-365-apps-rollback-auf-2608/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft plant Rollback von Microsoft 365-Apps im Jahr 2026",
+   "summary_de": "Microsoft plant, die Microsoft 365-Apps im Dezember 2026 auf die Version 2608 zurückzusetzen. Diese Information richtet sich primär an IT-Administratoren und Systemanwender.",
+   "headline_en": "Microsoft plans rollback of Microsoft 365 apps in 2026",
+   "summary_en": "Microsoft plans to roll back Microsoft 365 apps to version 2608 in December 2026. This update primarily concerns IT administrators and system users.",
+   "at": "2026-12-14T15:51:25.263Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/workshop-gepenar-applocker-deepdive-von-mark-heitbrink-14-01-2027/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zu AppLocker für Administratoren",
+   "summary_de": "Ein Workshop für IT-Administratoren behandelt Sicherheitslücken in der AppLocker-Funktion. Da sich dieser Inhalt nur an Fachpersonal richtet, ist er für Privatpersonen nicht relevant.",
+   "headline_en": "AppLocker Workshop for Administrators",
+   "summary_en": "An online workshop for IT administrators covers security vulnerabilities in AppLocker. This information is only relevant for professionals and not for private individuals.",
+   "at": "2026-12-14T15:53:18.864Z",
    "model": "gemma4:12b"
   }
  }
