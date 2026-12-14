@@ -42,6 +42,7 @@ const TEXT = {
     unchecked: "Mailharpoon could not check this link",
     tooMany: (n) => `${n} links in one call, only the first ${MAX_URLS} were checked`,
     risk: "risk",
+    deepFailed: "the full check failed",
     passed: "let through unchecked",
   },
   de: {
@@ -50,6 +51,7 @@ const TEXT = {
     unchecked: "Mailharpoon konnte diesen Link nicht prüfen",
     tooMany: (n) => `${n} Links in einem Aufruf, nur die ersten ${MAX_URLS} wurden geprüft`,
     risk: "Risiko",
+    deepFailed: "die gründliche Prüfung ist gescheitert",
     passed: "ungeprüft durchgelassen",
   },
 };
@@ -81,6 +83,8 @@ export function readConfig(env = process.env) {
   };
 }
 
+const localV4 = (a, b) => a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+
 /** Hosts that only exist on this machine or network. They are never sent to the service. */
 export function isLocalHost(hostname) {
   const h = hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
@@ -88,9 +92,15 @@ export function isLocalHost(hostname) {
   const v = isIP(h);
   if (v === 4) {
     const [a, b] = h.split(".").map(Number);
-    return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+    return localV4(a, b);
   }
-  if (v === 6) return h === "::1" || h === "::" || /^f[cd]/.test(h) || /^fe[89ab]/.test(h) || h.startsWith("::ffff:");
+  if (v === 6) {
+    // An IPv4 address written as IPv6 (::ffff:203.0.113.5, which URL turns into ::ffff:cb00:7105)
+    // is as public or as private as the IPv4 address inside it.
+    const mapped = h.match(/^::ffff:(?:(\d+)\.(\d+)\.\d+\.\d+|([0-9a-f]{1,4}):[0-9a-f]{1,4})$/);
+    if (mapped) return mapped[3] ? localV4(parseInt(mapped[3], 16) >> 8, parseInt(mapped[3], 16) & 255) : localV4(Number(mapped[1]), Number(mapped[2]));
+    return h === "::1" || h === "::" || /^f[cd]/.test(h) || /^fe[89ab]/.test(h);
+  }
   if (!h.includes(".")) return true;
   return /(^|\.)(localhost|local|internal|intranet|lan|home|corp|home\.arpa|test|example|invalid)$/.test(h);
 }
@@ -113,13 +123,15 @@ export function forCheck(raw) {
 
 // Programs that fetch or open an address. Package managers and git are left out on purpose:
 // they talk to registries, not to pages an agent reads and acts on.
-const BASH_CLIENTS = /(^|[\s;&|(`$])(curl|wget|http|https|xh|aria2c|lynx|w3m|links|elinks|xdg-open|open|start)(\s|$)/;
+// A client counts with a path in front of it (/usr/bin/curl) and in quotes ("curl").
+const BASH_CLIENTS = /(^|[\s;&|(`$"'\/\\])(curl|wget|http|https|xh|aria2c|lynx|w3m|links|elinks|xdg-open|open|start)["']?(\s|$)/;
 const URL_IN_TEXT = /https?:\/\/[^\s"'`<>|;\\)]+/gi;
 const WHOLE_URL = /^https?:\/\/\S+$/i;
 
 /**
  * Every link a tool call is about to open. For Bash this is best effort: links in commands that
- * call a known client. For all other tools: every argument that is a link as a whole.
+ * call a known client and that start with http:// or https://. For all other tools: every
+ * argument, at any depth, that is a link as a whole.
  */
 export function extractUrls(toolName, toolInput) {
   // The guard's own questions to Mailharpoon must not be guarded, or they would loop.
@@ -129,16 +141,15 @@ export function extractUrls(toolName, toolInput) {
     const command = typeof toolInput?.command === "string" ? toolInput.command : "";
     if (BASH_CLIENTS.test(command)) for (const m of command.match(URL_IN_TEXT) ?? []) found.add(m.replace(/[.,]+$/, ""));
   } else {
-    let budget = 400;
-    const walk = (value, depth) => {
-      if (budget-- <= 0 || depth > 4) return;
+    // The whole input is searched, however large or deep: a link behind padding must not pass.
+    const todo = [toolInput];
+    for (let i = 0; i < todo.length; i++) {
+      const value = todo[i];
       if (typeof value === "string") {
         const s = value.trim();
         if (WHOLE_URL.test(s)) found.add(s);
-      } else if (Array.isArray(value)) for (const v of value) walk(v, depth + 1);
-      else if (value && typeof value === "object") for (const v of Object.values(value)) walk(v, depth + 1);
-    };
-    walk(toolInput, 0);
+      } else if (value && typeof value === "object") for (const v of Object.values(value)) todo.push(v);
+    }
   }
   return [...found];
 }
@@ -171,7 +182,6 @@ export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
     if (!v || !["allow", "ask", "deny"].includes(v.decision)) return { error: "the service sent no decision" };
     return {
       decision: v.decision,
-      needsDeep: v.needs_deep_check === true,
       score: Number.isFinite(v.score) ? Math.round(v.score) : null,
       domain: clean(v.domain, 120),
       summary: clean(v.summary),
@@ -184,9 +194,11 @@ export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
 
 /** The JSON-RPC response from a plain JSON body or from a server-sent event stream. */
 export function parseRpc(body, contentType) {
+  // In a stream, events are separated by a blank line and the data lines of one event belong together.
   const candidates = contentType.includes("text/event-stream")
-    ? body.split(/\r?\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim())
+    ? body.split(/\r?\n\r?\n/).map((event) => event.split(/\r?\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).replace(/^ /, "")).join("\n")).filter(Boolean)
     : [body];
+  // The response is the last message; anything before it is a notification.
   for (const c of candidates.reverse()) {
     try {
       const m = JSON.parse(c);
@@ -196,8 +208,9 @@ export function parseRpc(body, contentType) {
   return null;
 }
 
-// Verdicts are remembered for a short time under a hash of the address, in a directory that
-// belongs to the user: a shared temp directory would let another local user plant an "allow".
+// A clean verdict is remembered for a short time, as nothing but a hash of the address and the
+// time. The directory belongs to the user: a shared temp directory would let another local user
+// plant an entry. Doubtful and denied links are asked again every time.
 const cacheFile = (cfg) => join(cfg.cacheDir, "verdicts.json");
 const cacheKey = (cfg, url) => createHash("sha256").update(`${cfg.endpoint}\n${cfg.depth}\n${url}`).digest("hex");
 
@@ -205,7 +218,7 @@ function readCache(cfg, now) {
   if (!cfg.cache) return {};
   try {
     const data = JSON.parse(readFileSync(cacheFile(cfg), "utf8"));
-    return Object.fromEntries(Object.entries(data ?? {}).filter(([, e]) => e && now - e.at < CACHE_TTL_MS && now >= e.at));
+    return Object.fromEntries(Object.entries(data ?? {}).filter(([k, at]) => /^[0-9a-f]{64}$/.test(k) && typeof at === "number" && now >= at && now - at < CACHE_TTL_MS));
   } catch {
     return {};
   }
@@ -216,18 +229,20 @@ function writeCache(cfg, entries) {
   try {
     mkdirSync(cfg.cacheDir, { recursive: true, mode: 0o700 });
     chmodSync(cfg.cacheDir, 0o700);
-    const kept = Object.fromEntries(Object.entries(entries).sort((a, b) => b[1].at - a[1].at).slice(0, CACHE_MAX));
+    const kept = Object.fromEntries(Object.entries(entries).sort((a, b) => b[1] - a[1]).slice(0, CACHE_MAX));
     const tmp = `${cacheFile(cfg)}.${process.pid}.tmp`;
     writeFileSync(tmp, JSON.stringify(kept), { mode: 0o600 });
     renameSync(tmp, cacheFile(cfg));
   } catch {}
 }
 
-/** The verdict for one link: the address first, then the full check unless the address clears it. */
+/** The verdict for one link: the address first, then the full check unless the address settles it. */
 async function verdictFor(cfg, url, fetchImpl) {
   const fast = await checkUrl(cfg, url, "fast", fetchImpl);
   if (fast.error || fast.decision !== "ask" || cfg.depth === "fast") return fast;
-  return checkUrl(cfg, url, "deep", fetchImpl);
+  const deep = await checkUrl(cfg, url, "deep", fetchImpl);
+  // The address alone was already doubtful. A failed full check must not turn that into "unchecked".
+  return deep.error ? { ...fast, deepError: deep.error } : deep;
 }
 
 /**
@@ -245,25 +260,26 @@ export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() }
 
   // The service's summary usually names the score already; add it only when it does not.
   const risk = (v) => (v.score === null || v.summary.includes(`${v.score}/100`) ? "" : ` (${T.risk} ${v.score}/100)`);
-  const line = (url, v) => `${v.domain || new URL(url).hostname}: ${v.summary}${risk(v)}${v.reasons.length ? ` ${v.reasons.join(" ")}` : ""}`;
+  const line = (url, v) =>
+    `${v.domain || new URL(url).hostname}: ${v.summary}${risk(v)}${v.reasons.length ? ` ${v.reasons.join(" ")}` : ""}${v.deepError ? ` (${T.deepFailed}: ${v.deepError})` : ""}`;
   const denied = [], asked = [], unchecked = [];
   if (!cfg.endpoint) unchecked.push("MAILHARPOON_URL must be an https address");
   else {
     const cache = readCache(cfg, now);
+    const checked = urls.slice(0, MAX_URLS);
+    const verdicts = await Promise.all(checked.map((url) => (cache[cacheKey(cfg, url)] ? { decision: "allow", cached: true } : verdictFor(cfg, url, fetchImpl))));
     let dirty = false;
-    await Promise.all(
-      urls.slice(0, MAX_URLS).map(async (url) => {
-        const k = cacheKey(cfg, url);
-        const v = cache[k]?.v ?? (await verdictFor(cfg, url, fetchImpl));
-        if (v.error) return void unchecked.push(`${new URL(url).hostname}: ${v.error}`);
-        if (!cache[k] && v.decision !== "ask") {
-          cache[k] = { at: now, v };
-          dirty = true;
-        }
-        if (v.decision === "deny") denied.push(line(url, v));
-        else if (v.decision === "ask") asked.push(line(url, v));
-      }),
-    );
+    // In the order of the call, so that the same call always gives the same text.
+    verdicts.forEach((v, i) => {
+      const url = checked[i];
+      if (v.error) unchecked.push(`${new URL(url).hostname}: ${v.error}`);
+      else if (v.decision === "deny") denied.push(line(url, v));
+      else if (v.decision === "ask") asked.push(line(url, v));
+      else if (!v.cached) {
+        cache[cacheKey(cfg, url)] = now;
+        dirty = true;
+      }
+    });
     if (dirty) writeCache(cfg, cache);
     if (urls.length > MAX_URLS) asked.push(T.tooMany(urls.length));
   }

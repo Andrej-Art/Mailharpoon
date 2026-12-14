@@ -16,12 +16,13 @@ When nobody can be asked (permission modes `bypassPermissions` and `dontAsk`, or
 ## What it covers
 
 - **WebFetch**: the address.
-- **Tools of MCP servers** (browsers, fetchers): every argument that is an http(s) link as a whole, such as `url` of a `browser_navigate` tool.
-- **Bash**: links in commands that call `curl`, `wget`, `http`/`https` (HTTPie), `xh`, `aria2c`, `lynx`, `w3m`, `links`, `elinks`, `open`, `xdg-open` or `start`.
+- **Tools of MCP servers** (browsers, fetchers): every argument, at any depth, that is an http(s) link as a whole, such as `url` of a `browser_navigate` tool.
+- **Bash**: links that start with `http://` or `https://` in commands that call `curl`, `wget`, `http`/`https` (HTTPie), `xh`, `aria2c`, `lynx`, `w3m`, `links`, `elinks`, `open`, `xdg-open` or `start`, also with a path in front (`/usr/bin/curl`).
 
 Limits you should know:
 
-- Bash is best effort. A link built from variables, hidden in a script file or fetched by another program is not seen. Package managers and `git` are left out on purpose.
+- Bash is best effort. Not seen: an address without `http://` or `https://` (`curl example.org`), a link built from variables or hidden in a script file, and a link fetched by another program (`python`, `node`, `nc`). Package managers and `git` are left out on purpose.
+- An address in an argument that also contains other text is not seen, because prose often mentions links that are not opened.
 - WebSearch has no address to check; the links it returns are checked when the agent opens one.
 - A hook only sees what Claude Code runs. It does not replace a network filter.
 
@@ -70,13 +71,13 @@ Environment variables, or the options of the plugin (`api_key`, `url`, `language
 1. The fast check reads only the address. If it answers `allow` (a well-known site) or `deny`, that is the verdict.
 2. Otherwise the deep check loads the page in Mailharpoon's isolated browser and decides.
 
-Every opened link costs one fast check, and one deep check on top unless the address alone settles it. Verdicts `allow` and `deny` are remembered for 15 minutes.
+Every opened link costs one fast check, and one deep check on top unless the address alone settles it. If the address was doubtful and the deep check fails, the doubt stands and the person decides. A clean verdict is remembered for 15 minutes; doubtful and denied links are asked again every time.
 
 ## What leaves your machine
 
 - The link, without credentials (`user:password@`) and without the fragment (`#…`), and the language. Nothing else from the tool call.
 - Never: addresses of this machine or network (`localhost`, private and link-local IP ranges, single-label hosts, `.local`, `.internal`, `.lan`, `.home.arpa` and similar), and hosts on `MAILHARPOON_SKIP_HOSTS`.
-- The cache stores a hash of each address with its verdict under `~/.cache/mailharpoon-guard` (or the plugin's data directory), readable only by you.
+- The cache stores, for clean links only, a hash of the address and the time under `~/.cache/mailharpoon-guard` (or the plugin's data directory), readable only by you. No address, host or text is stored.
 
 How the service handles what it receives: [privacy policy](https://mailharpoon.vercel.app/en/datenschutz).
 
