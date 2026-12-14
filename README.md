@@ -128,7 +128,7 @@ Serving:
 
 ### Link guard for Claude Code
 
-The MCP server is a tool an agent may call. The link guard in [`integrations/claude-code`](integrations/claude-code/README.md) is a hook that Claude Code runs before every WebFetch, browser or fetch tool of an MCP server, and `curl`/`wget` in Bash: a link Mailharpoon denies is not opened, a doubtful one goes to the person. It never approves a call itself, and it sends no internal addresses.
+The MCP server is a tool an agent may call. The link guard in [`integrations/claude-code`](integrations/claude-code/README.md) is a hook that Claude Code runs before every WebFetch, browser or fetch tool of an MCP server, and `curl`/`wget` in Bash: a link that the guard sees and Mailharpoon denies is not opened, a doubtful one goes to the person. Bash is covered on a best-effort basis; the guard's README lists the limits. It never approves a call itself, and it sends no internal addresses.
 
 ```
 /plugin install mailharpoon-guard --marketplace Andrej-Art/Mailharpoon
