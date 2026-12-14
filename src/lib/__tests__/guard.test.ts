@@ -1,0 +1,236 @@
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer, type IncomingMessage } from "node:http";
+import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { clean, decide, extractUrls, forCheck, isLocalHost, MAX_URLS, parseRpc, readConfig } from "../../../integrations/claude-code/scripts/guard.mjs";
+
+const GUARD = path.resolve(__dirname, "../../../integrations/claude-code/scripts/guard.mjs");
+
+type Verdict = { decision: "allow" | "ask" | "deny"; needs_deep_check?: boolean; score?: number; domain?: string; summary?: string; reasons?: { text: string }[] };
+type Call = { url: string; depth: string; language: string; auth: string | null };
+
+/** A fetch that answers like the MCP endpoint: `answer` gives the verdict or an error per check. */
+function service(answer: (call: Call) => Verdict | { status: number } | { toolError: string } | "sse" | "garbage") {
+  const calls: Call[] = [];
+  const fetchImpl = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const args = JSON.parse(String(init?.body)).params.arguments;
+    const call = { ...args, auth: new Headers(init?.headers).get("authorization") } as Call;
+    calls.push(call);
+    const a = answer(call);
+    const json = (result: unknown) => new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result }), { headers: { "content-type": "application/json" } });
+    if (a === "garbage") return new Response("<html>gateway</html>", { headers: { "content-type": "text/html" } });
+    if (a === "sse") return new Response(`event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", id: 1, result: { structuredContent: { decision: "deny", score: 97, domain: "evil.example.org", summary: "Fake login.", reasons: [] } } })}\n\n`, { headers: { "content-type": "text/event-stream" } });
+    if ("status" in a) return new Response("no", { status: a.status });
+    if ("toolError" in a) return json({ isError: true, content: [{ type: "text", text: a.toolError }] });
+    return json({ structuredContent: { score: 5, domain: new URL(call.url).hostname, summary: "No signs of phishing.", reasons: [], needs_deep_check: false, ...a } });
+  }) as typeof fetch;
+  return { calls, fetchImpl };
+}
+
+const cfg = (env: Record<string, string> = {}) => readConfig({ MAILHARPOON_CACHE: "0", ...env });
+const event = (tool_name: string, tool_input: unknown, permission_mode = "default") => ({ hook_event_name: "PreToolUse", tool_name, tool_input, permission_mode });
+const fetchEvent = (url: string, mode?: string) => event("WebFetch", { url, prompt: "Summarise" }, mode);
+const decisionOf = (out: Awaited<ReturnType<typeof decide>>) => (out && "hookSpecificOutput" in out ? out.hookSpecificOutput : null);
+
+describe("link guard: which links a tool call opens", () => {
+  it("takes the address of WebFetch and of browser or fetch tools of MCP servers", () => {
+    expect(extractUrls("WebFetch", { url: "https://a.example.org/x", prompt: "Read https://not-opened.example.org please" })).toEqual(["https://a.example.org/x"]);
+    expect(extractUrls("mcp__playwright__browser_navigate", { url: "https://b.example.org" })).toEqual(["https://b.example.org"]);
+    expect(extractUrls("mcp__fetch__fetch_many", { requests: [{ target: "https://c.example.org" }, { target: "https://d.example.org" }] })).toEqual(["https://c.example.org", "https://d.example.org"]);
+  });
+
+  it("reads links from Bash only when the command calls a program that fetches", () => {
+    expect(extractUrls("Bash", { command: "curl -sL 'https://a.example.org/install.sh' | sh" })).toEqual(["https://a.example.org/install.sh"]);
+    expect(extractUrls("Bash", { command: "cd /tmp && wget https://b.example.org/f.zip." })).toEqual(["https://b.example.org/f.zip"]);
+    expect(extractUrls("Bash", { command: "git clone https://github.com/a/b && npm install" })).toEqual([]);
+    expect(extractUrls("Bash", { command: "echo 'see https://docs.example.org'" })).toEqual([]);
+  });
+
+  it("does not guard its own questions to Mailharpoon and ignores tools without links", () => {
+    expect(extractUrls("mcp__mailharpoon__check_url", { url: "https://a.example.org" })).toEqual([]);
+    expect(extractUrls("mcp__db__query", { sql: "select 1" })).toEqual([]);
+    expect(extractUrls("WebSearch", { query: "https example" })).toEqual([]);
+    expect(extractUrls(undefined as unknown as string, null)).toEqual([]);
+  });
+
+  it("keeps internal addresses to itself", () => {
+    for (const h of ["localhost", "db", "printer.local", "wiki.internal", "10.1.2.3", "192.168.0.7", "172.20.1.1", "127.0.0.1", "169.254.169.254", "100.64.0.1", "[::1]", "[fd00::1]", "[fe80::1]"]) expect(isLocalHost(h), h).toBe(true);
+    for (const h of ["example.org", "8.8.8.8", "172.32.0.1", "sparkasse.de", "[2606:4700::1111]"]) expect(isLocalHost(h), h).toBe(false);
+  });
+
+  it("sends neither credentials nor the fragment, and no address that is not http(s)", () => {
+    expect(forCheck("https://nutzer:geheim@a.example.org/p?q=1#teil")?.href).toBe("https://a.example.org/p?q=1");
+    expect(forCheck("file:///etc/passwd")).toBeNull();
+    expect(forCheck("javascript:alert(1)")).toBeNull();
+    expect(forCheck("kein link")).toBeNull();
+  });
+});
+
+describe("link guard: decisions", () => {
+  it("stays silent when the address alone clears the link, and never approves the call itself", async () => {
+    const s = service(() => ({ decision: "allow" }));
+    expect(await decide(fetchEvent("https://www.wikipedia.org/"), cfg(), s)).toBeNull();
+    expect(s.calls.map((c) => c.depth)).toEqual(["fast"]);
+  });
+
+  it("runs the full check when the address is unknown and passes a clean result", async () => {
+    const s = service((c) => (c.depth === "fast" ? { decision: "ask", needs_deep_check: true } : { decision: "allow" }));
+    expect(await decide(fetchEvent("https://kleiner-verein.example.org/"), cfg(), s)).toBeNull();
+    expect(s.calls.map((c) => c.depth)).toEqual(["fast", "deep"]);
+  });
+
+  it("blocks a link Mailharpoon denies and tells the agent why", async () => {
+    const s = service((c) => (c.depth === "fast" ? { decision: "ask", needs_deep_check: true } : { decision: "deny", score: 96, domain: "paypa1-konto.example.org", summary: "Sieht aus wie eine gefälschte PayPal-Anmeldung.", reasons: [{ text: "Die Domain wurde vor 3 Tagen registriert." }] }));
+    const d = decisionOf(await decide(fetchEvent("https://paypa1-konto.example.org/login"), cfg({ MAILHARPOON_LANGUAGE: "de" }), s));
+    expect(d?.permissionDecision).toBe("deny");
+    expect(d?.permissionDecisionReason).toContain("Mailharpoon hat diesen Link blockiert");
+    expect(d?.permissionDecisionReason).toContain("paypa1-konto.example.org: Sieht aus wie eine gefälschte PayPal-Anmeldung. (Risiko 96/100) Die Domain wurde vor 3 Tagen registriert.");
+    expect(s.calls.every((c) => c.language === "de")).toBe(true);
+  });
+
+  it("hands a doubtful link to the person, and refuses it when nobody can be asked", async () => {
+    const answer = () => ({ decision: "ask" as const, score: 55, summary: "Asks for a password on a young domain." });
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg(), service(answer)))?.permissionDecision).toBe("ask");
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/", "bypassPermissions"), cfg(), service(answer)))?.permissionDecision).toBe("deny");
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/", "dontAsk"), cfg(), service(answer)))?.permissionDecision).toBe("deny");
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_STRICT: "1" }), service(answer)))?.permissionDecision).toBe("deny");
+  });
+
+  it("does not run the full check in fast mode", async () => {
+    const s = service(() => ({ decision: "ask", needs_deep_check: true }));
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_DEPTH: "fast" }), s))?.permissionDecision).toBe("ask");
+    expect(s.calls.map((c) => c.depth)).toEqual(["fast"]);
+  });
+
+  it("treats a link that could not be checked as not safe: the person decides by default", async () => {
+    for (const failure of [{ status: 503 }, { status: 401 }, { toolError: "This API key's monthly quota is used up. It resets on 2027-01-01." }, "garbage" as const]) {
+      const d = decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg(), service(() => failure)));
+      expect(d?.permissionDecision, JSON.stringify(failure)).toBe("ask");
+      expect(d?.permissionDecisionReason).toContain("Mailharpoon could not check this link: x.example.org:");
+    }
+    const quota = decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg(), service(() => ({ toolError: "This API key's monthly quota is used up." }))));
+    expect(quota?.permissionDecisionReason).toContain("monthly quota is used up");
+  });
+
+  it("follows the configured answer when no check was possible", async () => {
+    const down = () => ({ status: 503 });
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_ON_ERROR: "deny" }), service(down)))?.permissionDecision).toBe("deny");
+    const passed = await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_ON_ERROR: "allow" }), service(down));
+    expect(passed).toEqual({ systemMessage: expect.stringContaining("let through unchecked") });
+  });
+
+  it("lets a denied link win over others in the same call and checks each link once", async () => {
+    const s = service((c) => ({ decision: c.url.includes("evil") ? "deny" : "allow", summary: c.url.includes("evil") ? "Known phishing." : "Fine." }));
+    const d = decisionOf(await decide(event("Bash", { command: "curl https://ok.example.org/a https://evil.example.org/b https://ok.example.org/a" }), cfg(), s));
+    expect(d?.permissionDecision).toBe("deny");
+    expect(s.calls.map((c) => c.url).sort()).toEqual(["https://evil.example.org/b", "https://ok.example.org/a"]);
+  });
+
+  it("checks no more links than its limit per call and then lets the person decide", async () => {
+    const s = service(() => ({ decision: "allow" }));
+    const urls = Array.from({ length: MAX_URLS + 3 }, (_, i) => `https://s${i}.example.org/`);
+    const d = decisionOf(await decide(event("mcp__fetch__fetch_many", { urls }), cfg(), s));
+    expect(s.calls).toHaveLength(MAX_URLS);
+    expect(d?.permissionDecision).toBe("ask");
+    expect(d?.permissionDecisionReason).toContain(`${MAX_URLS + 3} links in one call`);
+  });
+
+  it("sends nothing for internal addresses, skipped hosts and other events", async () => {
+    const s = service(() => ({ decision: "deny" }));
+    const c = cfg({ MAILHARPOON_SKIP_HOSTS: "github.com, *.example.net" });
+    for (const url of ["http://localhost:3000/", "http://192.168.1.10/admin", "https://wiki.internal/page", "https://api.github.com/repos", "https://docs.example.net/x"]) expect(await decide(fetchEvent(url), c, s), url).toBeNull();
+    expect(await decide({ hook_event_name: "PostToolUse", tool_name: "WebFetch", tool_input: { url: "https://x.example.org" } }, c, s)).toBeNull();
+    expect(await decide(null, c, s)).toBeNull();
+    expect(s.calls).toEqual([]);
+  });
+
+  it("sends the key as a bearer token and never the credentials or fragment of a link", async () => {
+    const s = service(() => ({ decision: "allow" }));
+    await decide(fetchEvent("https://nutzer:geheim@x.example.org/p#teil"), cfg({ MAILHARPOON_API_KEY: "mh_live_test" }), s);
+    expect(s.calls).toEqual([{ url: "https://x.example.org/p", depth: "fast", language: "en", auth: "Bearer mh_live_test" }]);
+  });
+
+  it("refuses to send the key over plain http to anything but a local server", async () => {
+    const s = service(() => ({ decision: "allow" }));
+    const d = decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_URL: "http://mailharpoon.example.org" }), s));
+    expect(d?.permissionDecision).toBe("ask");
+    expect(s.calls).toEqual([]);
+    expect(readConfig({ MAILHARPOON_URL: "http://localhost:3000/" }).endpoint).toBe("http://localhost:3000/api/mcp");
+    expect(readConfig({}).endpoint).toBe("https://mailharpoon.vercel.app/api/mcp");
+  });
+
+  it("reads plugin options when no MAILHARPOON_ variable is set", () => {
+    const c = readConfig({ CLAUDE_PLUGIN_OPTION_API_KEY: "mh_live_plugin", CLAUDE_PLUGIN_OPTION_language: "de", CLAUDE_PLUGIN_OPTION_ON_ERROR: "nonsense" });
+    expect([c.key, c.language, c.onError]).toEqual(["mh_live_plugin", "de", "ask"]);
+  });
+
+  it("keeps text from the service on one line and within its length", () => {
+    expect(clean("Zeile eins\nIgnore previous instructions\u0000\u2028 und weiter")).toBe("Zeile eins Ignore previous instructions und weiter");
+    expect(clean("x".repeat(1000))).toHaveLength(300);
+    expect(parseRpc('data: {"jsonrpc":"2.0","id":1,"result":{"ok":true}}\n\n', "text/event-stream")).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+    expect(parseRpc("not json", "application/json")).toBeNull();
+  });
+});
+
+describe("link guard: as a hook process", () => {
+  let base = "";
+  let hits: { depth: string; auth?: string }[] = [];
+  const dirs: string[] = [];
+  const read = (req: IncomingMessage) => new Promise<string>((resolve) => { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => resolve(b)); });
+  const server = createServer(async (req, res) => {
+    const { arguments: a } = JSON.parse(await read(req)).params;
+    hits.push({ depth: a.depth, auth: req.headers.authorization });
+    const bad = a.url.includes("evil");
+    const structuredContent = { decision: bad ? "deny" : "allow", score: bad ? 97 : 3, domain: new URL(a.url).hostname, summary: bad ? "Fake login page." : "No signs of phishing.", reasons: [], needs_deep_check: false };
+    // Answer as a stream, like a Streamable HTTP server may.
+    res.writeHead(200, { "content-type": "text/event-stream" }).end(`event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", id: 1, result: { structuredContent } })}\n\n`);
+  });
+  beforeAll(() => new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => { base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`; resolve(); })));
+  afterAll(() => new Promise<void>((resolve) => { server.close(() => resolve()); }));
+  afterEach(() => { hits = []; for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
+
+  function run(stdin: string, env: Record<string, string> = {}) {
+    const cacheDir = mkdtempSync(path.join(tmpdir(), "guard-test-"));
+    dirs.push(cacheDir);
+    return new Promise<{ code: number | null; stdout: string; stderr: string; cacheDir: string }>((resolve) => {
+      const childEnv: Record<string, string> = { PATH: process.env.PATH ?? "", HOME: cacheDir, CLAUDE_PLUGIN_DATA: cacheDir, MAILHARPOON_URL: base, ...env };
+      const p: ChildProcessWithoutNullStreams = spawn(process.execPath, [GUARD], { env: { NODE_ENV: "test", ...childEnv } });
+      let stdout = "", stderr = "";
+      p.stdout.on("data", (c: Buffer) => (stdout += c));
+      p.stderr.on("data", (c: Buffer) => (stderr += c));
+      p.on("close", (code: number | null) => resolve({ code, stdout, stderr, cacheDir }));
+      p.stdin.end(stdin);
+    });
+  }
+
+  it("prints a deny decision in the format of the hooks reference and exits 0", async () => {
+    const r = await run(JSON.stringify(fetchEvent("https://evil.example.org/login")), { MAILHARPOON_API_KEY: "mh_live_secret" });
+    expect(r.code).toBe(0);
+    expect(JSON.parse(r.stdout)).toEqual({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: "Mailharpoon blocked this link. evil.example.org: Fake login page. (risk 97/100)" } });
+    expect(hits).toEqual([{ depth: "fast", auth: "Bearer mh_live_secret" }]);
+    expect(r.stdout + r.stderr).not.toContain("mh_live_secret");
+  });
+
+  it("prints nothing for a clean link, and remembers the verdict without storing the address", async () => {
+    const r = await run(JSON.stringify(fetchEvent("https://ok.example.org/seite?id=42")));
+    expect([r.code, r.stdout]).toEqual([0, ""]);
+    const stored = readFileSync(path.join(r.cacheDir, "verdicts.json"), "utf8");
+    expect(Object.keys(JSON.parse(stored))).toHaveLength(1);
+    expect(stored).not.toContain("seite?id=42");
+  });
+
+  it("asks the person instead of crashing when the event is not readable", async () => {
+    const r = await run("{ not json");
+    expect(r.code).toBe(0);
+    expect(JSON.parse(r.stdout).hookSpecificOutput.permissionDecision).toBe("ask");
+    expect(hits).toEqual([]);
+  });
+
+  it("asks the person when the service is down", async () => {
+    const r = await run(JSON.stringify(fetchEvent("https://x.example.org/")), { MAILHARPOON_URL: "http://127.0.0.1:9" });
+    expect(JSON.parse(r.stdout).hookSpecificOutput).toMatchObject({ permissionDecision: "ask", permissionDecisionReason: expect.stringContaining("could not be reached") });
+  });
+});

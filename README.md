@@ -126,6 +126,14 @@ Serving:
 
   Claude Code: `claude mcp add mailharpoon -- npm --prefix /path/to/mailharpoon run -s mcp`
 
+### Link guard for Claude Code
+
+The MCP server is a tool an agent may call. The link guard in [`integrations/claude-code`](integrations/claude-code/README.md) is a hook that Claude Code runs before every WebFetch, browser or fetch tool of an MCP server, and `curl`/`wget` in Bash: a link Mailharpoon denies is not opened, a doubtful one goes to the person. It never approves a call itself, and it sends no internal addresses.
+
+```
+/plugin install mailharpoon-guard --marketplace Andrej-Art/Mailharpoon
+```
+
 Measured on 12 Dec 2026 against five open-source phishing-check MCP servers, on the same 2,219 links (`reports/Phishing MCPs im Vergleich.md`, scripts in `scripts/bench-mcps/`). On fresh OpenPhish links (first seen 2–12 Dec), the `fast` check rates 90 % at least suspicious; the other servers, also judging only the URL, rate 0–9 %. At most 1 % false alarms on 1,000 legitimate pages, it detects 84 % of these links, the best other server 39 %.
 
 ## Quick start
