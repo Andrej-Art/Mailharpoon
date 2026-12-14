@@ -72,8 +72,8 @@ const de: McpPage = {
     },
     {
       head: "Schaden über die Lieferkette",
-      text: "Der dokumentierte Schaden kommt bisher vor allem über das, was Agenten installieren und einbinden: Pakete, MCP-Server und Skills. Im September 2025 fiel ein MCP-Server auf, der jede ausgehende E-Mail in Blindkopie an eine fremde Adresse schickte. Im August 2025 sammelte Schadcode in manipulierten Versionen des Build-Werkzeugs Nx bei der Installation Zugangsdaten ein; er enthielt eine Anweisung an einen KI-Agenten, das Dateisystem zu durchsuchen.",
-      sources: [["The Register: postmark-mcp", "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/"], ["Nx: Sicherheitshinweis auf GitHub", "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"]],
+      text: "Belegt ist ein Weg über das, was installiert wird. Im August 2025 sammelte Schadcode in manipulierten Versionen des Build-Werkzeugs Nx bei der Installation Zugangsdaten ein; er enthielt eine Anweisung an einen KI-Agenten, das Dateisystem zu durchsuchen. Der Sicherheitshinweis von Nx nennt KI-Agenten außerdem als einen der Wege, auf denen ein solches Paket ungewollt installiert wird.",
+      sources: [["Nx: Sicherheitshinweis auf GitHub", "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"]],
     },
     {
       head: "Keine verlässliche Zahl",
@@ -193,8 +193,8 @@ const en: McpPage = {
     },
     {
       head: "Harm through the supply chain",
-      text: "So far, documented harm comes mostly through what agents install and connect: packages, MCP servers and skills. In September 2025 an MCP server was found that blind-copied every outgoing e-mail to a foreign address. In August 2025 malicious code in tampered versions of the build tool Nx collected credentials on installation; it contained an instruction for an AI agent to search the file system.",
-      sources: [["The Register: postmark-mcp", "https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/"], ["Nx: security advisory on GitHub", "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"]],
+      text: "One documented path leads through what gets installed. In August 2025 malicious code in tampered versions of the build tool Nx collected credentials on installation; it contained an instruction for an AI agent to search the file system. The Nx security advisory also names AI agents as one of the ways such a package gets installed without anyone intending it.",
+      sources: [["Nx: security advisory on GitHub", "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"]],
     },
     {
       head: "No reliable figure",
