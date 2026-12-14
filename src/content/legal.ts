@@ -183,6 +183,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "11. Kontaktformular und E-Mail",
           p: [
             "Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie erledigt ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
+            "Wenn Sie sich für einen geplanten Bezahltarif vormerken lassen, bewahren wir Ihre Nachricht auf, bis der Tarif startet und wir Sie darüber informiert haben, oder bis Sie die Vormerkung widerrufen. Dafür genügt eine formlose E-Mail. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
             "Nachrichten aus dem Kontaktformular (Thema, E-Mail-Adresse, Nachricht und freiwillig Name und betroffener Link) speichert Mailharpoon nicht. Sie werden über den Versanddienst Resend (Resend, Inc., USA) als E-Mail an uns weitergeleitet. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Zum Schutz vor Spam wird Ihre IP-Adresse höchstens eine Stunde im Arbeitsspeicher des Servers gehalten.",
           ],
         },
@@ -279,6 +280,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "11. Contact form and e-mail",
         p: [
           "If you write to us, we use your details only to answer your request and delete them once it is settled. The legal basis is Art. 6(1)(f) GDPR.",
+          "If you join the waitlist for a planned paid plan, we keep your message until the plan starts and we have told you about it, or until you withdraw from the waitlist. An informal e-mail is enough for that. The legal basis is your consent (Art. 6(1)(a) GDPR).",
           "Mailharpoon does not store messages from the contact form (topic, e-mail address, message and, optionally, name and the link concerned). They are forwarded to us as an e-mail through the delivery service Resend (Resend, Inc., USA). The transfer to the USA is based on the EU standard contractual clauses. To prevent spam, your IP address is kept in the server's memory for at most one hour.",
         ],
       },
