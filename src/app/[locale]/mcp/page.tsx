@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Bot, Check, Gauge, KeyRound, ShieldCheck, Tag, Terminal, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, Check, Gauge, KeyRound, Server, ShieldCheck, Terminal, Wrench, type LucideIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
 import { MCP_EXAMPLE, MCP_PAGE } from "@/content/mcp-page";
@@ -168,34 +168,39 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
           </div>
         </Window>
 
-        <Window title={p.pricingTitle}>
+        <Window title={p.optionsTitle}>
           <div className="space-y-6">
-            <H2 icon={Tag}>{p.pricingTitle}</H2>
-            <p className="max-w-3xl text-[15px] leading-relaxed text-muted">{p.pricingLead}</p>
+            <H2 icon={Server}>{p.optionsTitle}</H2>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-muted">{p.optionsLead}</p>
             <div className="grid gap-4 md:grid-cols-3">
-              {p.plans.map((plan) => (
-                <section key={plan.name} className="flex flex-col border border-line-strong bg-panel-2 p-5">
-                  <h3 className="text-lg font-bold">{plan.name}</h3>
-                  <p className="mt-3 font-mono text-[clamp(2rem,4vw,2.8rem)] leading-none font-bold text-harpoon">{plan.price}</p>
-                  <p className="mt-2 text-sm text-dim">{plan.per}</p>
-                  <ul className="mt-5 flex-1 space-y-2 text-[15px] leading-relaxed text-muted">
-                    {plan.items.map((x) => (
-                      <li key={x} className="flex gap-2">
-                        <Check className="mt-1 size-4 shrink-0 text-harpoon" aria-hidden />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={plan.plan ? `/${locale}/kontakt?topic=paid_plan&plan=${plan.plan}` : `/${locale}/kontakt?topic=mcp_access`}
-                    className="focus-ring mt-6 inline-flex items-center justify-center gap-2 border border-line-strong px-4 py-2 font-pixel text-[13px] hover:border-harpoon hover:text-harpoon"
-                  >
-                    {plan.cta} <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                </section>
-              ))}
+              {p.options.map((o) => {
+                const cta = "focus-ring mt-6 inline-flex items-center justify-center gap-2 border border-line-strong px-4 py-2 font-pixel text-[13px] hover:border-harpoon hover:text-harpoon";
+                return (
+                  <section key={o.name} className="flex flex-col border border-line-strong bg-panel-2 p-5">
+                    <h3 className="text-lg font-bold">{o.name}</h3>
+                    <p className="mt-2 font-mono text-[13px] text-harpoon">{o.tag}</p>
+                    <ul className="mt-5 flex-1 space-y-2 text-[15px] leading-relaxed text-muted">
+                      {o.items.map((x) => (
+                        <li key={x} className="flex gap-2">
+                          <Check className="mt-1 size-4 shrink-0 text-harpoon" aria-hidden />
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                    {o.link === "docs" ? (
+                      <a href={DOCS} target="_blank" rel="noreferrer" className={cta}>
+                        {o.cta} <ArrowUpRight className="size-4" aria-hidden />
+                      </a>
+                    ) : (
+                      <Link href={`/${locale}/kontakt?topic=${o.link === "more" ? "more_quota" : "mcp_access"}`} className={cta}>
+                        {o.cta} <ArrowRight className="size-4" aria-hidden />
+                      </Link>
+                    )}
+                  </section>
+                );
+              })}
             </div>
-            <p className="text-sm text-dim">{p.pricingNote}</p>
+            <p className="text-sm text-dim">{p.optionsNote}</p>
           </div>
         </Window>
 

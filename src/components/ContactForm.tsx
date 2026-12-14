@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Send } from "lucide-react";
 import type { Dict, Locale } from "@/i18n";
 import { fill } from "@/i18n";
-import { isPlan, PLANS, TOPICS, type PlanId } from "@/lib/contact-topics";
+import { TOPICS } from "@/lib/contact-topics";
 
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; code: keyof Dict["contact"]["errors"]; fields: string[] };
 
@@ -15,17 +15,14 @@ const field = "block w-full border border-line-strong bg-void px-3 py-2.5 text-[
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("general");
-  const [plan, setPlan] = useState<PlanId | null>(null);
-  // A link such as /de/kontakt?topic=mcp_access preselects the topic. The waitlist link
-  // ?topic=paid_plan&plan=pro also writes the message, so that an address is all it takes.
+  const [prefill, setPrefill] = useState("");
+  // A link such as /de/kontakt?topic=mcp_access preselects the topic. A request for a larger
+  // quota also starts the message, so that it asks for the one thing we need to know.
   useEffect(() => {
-    const query = new URLSearchParams(window.location.search);
-    const match = TOPICS.find((k) => k === query.get("topic"));
+    const match = TOPICS.find((k) => k === new URLSearchParams(window.location.search).get("topic"));
     if (match) setTopic(match);
-    const wanted = query.get("plan");
-    if (match === "paid_plan" && isPlan(wanted)) setPlan(wanted);
-  }, []);
-  const prefill = plan ? fill(t.planMessage, { plan: PLANS[plan] }) : "";
+    if (match === "more_quota") setPrefill(t.quotaMessage);
+  }, [t.quotaMessage]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,8 +75,6 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
         <label htmlFor="c-message" className="label">{t.message}</label>
         <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed", bad("message") && "border-bad")} />
       </div>
-      {/* The plan is sent on its own, so the request names it even when the message is rewritten. */}
-      {plan && topic === "paid_plan" && <input type="hidden" name="plan" value={plan} />}
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="c-website">Website</label>

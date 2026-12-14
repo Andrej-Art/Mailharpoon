@@ -1,7 +1,6 @@
 // Text of the developer page /[locale]/mcp: Mailharpoon as an MCP server for AI agents.
 // Figures come from reports/Phishing MCPs im Vergleich.md (measured 12 Dec 2026).
 import type { Locale } from "@/i18n";
-import type { PlanId } from "@/lib/contact-topics";
 
 export interface McpPage {
   meta: { title: string; description: string };
@@ -28,11 +27,11 @@ export interface McpPage {
   measure: [string, string, string][];
   measureNote: string;
   measureLink: string;
-  pricingTitle: string;
-  pricingLead: string;
-  /** `plan` is the id the waitlist link carries; the free beta has none and links to the access request. */
-  plans: { name: string; price: string; per: string; items: string[]; cta: string; plan?: PlanId }[];
-  pricingNote: string;
+  optionsTitle: string;
+  optionsLead: string;
+  /** `link`: access = request a key, more = ask for a larger quota, docs = self-hosting guide on GitHub. */
+  options: { name: string; tag: string; items: string[]; cta: string; link: "access" | "more" | "docs" }[];
+  optionsNote: string;
   accessTitle: string;
   access: string[];
   privacyTitle: string;
@@ -91,37 +90,35 @@ const de: McpPage = {
   ],
   measureNote: "Linke Zahl: Mailharpoon, Prüfung „fast“. Rechte Zahl: die anderen Server.",
   measureLink: "Bericht mit Methode und Skripten",
-  pricingTitle: "Tarife",
-  pricingLead: "Während der Beta ist der Zugang kostenlos. Die bezahlten Tarife sind geplant und noch nicht buchbar. Wer sich vormerken lässt, erfährt als Erstes vom Start. Die Vormerkung ist unverbindlich.",
-  plans: [
+  optionsTitle: "Cloud-Dienst oder selbst hosten",
+  optionsLead: "Mailharpoon gibt es auf zwei Wegen: als Dienst, den wir betreiben, mit einem freien Kontingent zum Ausprobieren, oder als Open-Source-Software auf Ihrem eigenen Server.",
+  options: [
     {
-      name: "Beta",
-      price: "0 €",
-      per: "kostenlos während der Beta",
-      items: ["300 gründliche Prüfungen im Monat", "10.000 schnelle Prüfungen im Monat", "Persönlicher Schlüssel", "Ohne Zusage zur Verfügbarkeit"],
+      name: "Cloud-Dienst",
+      tag: "kostenlos in der Beta",
+      items: ["300 gründliche Prüfungen im Monat", "10.000 schnelle Prüfungen im Monat", "Persönlicher Schlüssel, kein eigener Server", "Ohne Zusage zur Verfügbarkeit"],
       cta: "Zugang anfragen",
+      link: "access",
     },
     {
-      name: "Pro",
-      price: "19 €",
-      per: "pro Monat, geplant",
-      items: ["5.000 gründliche Prüfungen im Monat", "100.000 schnelle Prüfungen im Monat", "Höhere Grenzen je 10 Minuten", "Antwort auf Fragen per E-Mail"],
-      cta: "Für Pro vormerken",
-      plan: "pro",
+      name: "Mehr Kontingent",
+      tag: "in Vorbereitung",
+      items: ["Für Produkte und Teams mit höherem Bedarf", "Höhere Grenzen je Monat und je 10 Minuten", "Sagen Sie uns, wie viele Prüfungen Sie brauchen"],
+      cta: "Bedarf melden",
+      link: "more",
     },
     {
-      name: "Team",
-      price: "79 €",
-      per: "pro Monat, geplant",
-      items: ["25.000 gründliche Prüfungen im Monat", "500.000 schnelle Prüfungen im Monat", "KI-Analyse in der gründlichen Prüfung", "Vertrag zur Auftragsverarbeitung"],
-      cta: "Für Team vormerken",
-      plan: "team",
+      name: "Selbst hosten",
+      tag: "Open Source",
+      items: ["Der gesamte Quellcode unter MIT-Lizenz", "Eigener Server, eigene Schlüssel für die Warnlisten", "Eigenes KI-Modell für die zweite Einschätzung, auch lokal", "Keine Grenze außer der eigenen Hardware"],
+      cta: "Anleitung auf GitHub",
+      link: "docs",
     },
   ],
-  pricingNote: "Geplante Preise, Änderungen bis zum Start vorbehalten. Der Quellcode bleibt offen und lässt sich kostenlos selbst betreiben.",
+  optionsNote: "Das Wortlautmodell für deutsche Nachrichten steht unter CC BY-NC 4.0 und darf nur nichtkommerziell genutzt werden. Alles andere im Repository steht unter der MIT-Lizenz.",
   accessTitle: "Zugang und Limits",
   access: [
-    "Für den Dauerbetrieb vergeben wir persönliche Schlüssel mit einem Monatskontingent, siehe Tarife.",
+    "Für den Dauerbetrieb vergeben wir persönliche Schlüssel mit einem Monatskontingent. Das freie Kontingent steht oben.",
     "Standardgrenze pro Schlüssel: 20 gründliche und 300 schnelle Prüfungen in 10 Minuten; ein Schlüssel kann eigene Grenzen bekommen. Nachrichtenprüfungen zählen als gründliche Prüfungen.",
     "Wer selbst hosten will: Der Quellcode ist offen. Die Anleitung steht in der Doku auf GitHub.",
   ],
@@ -184,37 +181,35 @@ const en: McpPage = {
   ],
   measureNote: "Left: Mailharpoon, “fast” check. Right: the other servers.",
   measureLink: "Report with method and scripts",
-  pricingTitle: "Plans",
-  pricingLead: "Access is free during the beta. The paid plans are planned and cannot be booked yet. Join the waitlist to hear first when they start. Joining commits you to nothing.",
-  plans: [
+  optionsTitle: "Cloud service or self-hosted",
+  optionsLead: "Mailharpoon comes in two ways: as a service we run, with a free quota to try it, or as open-source software on your own server.",
+  options: [
     {
-      name: "Beta",
-      price: "€0",
-      per: "free during the beta",
-      items: ["300 thorough checks a month", "10,000 fast checks a month", "Personal key", "No availability commitment"],
+      name: "Cloud service",
+      tag: "free during the beta",
+      items: ["300 thorough checks a month", "10,000 fast checks a month", "Personal key, no server of your own", "No availability commitment"],
       cta: "Request access",
+      link: "access",
     },
     {
-      name: "Pro",
-      price: "€19",
-      per: "per month, planned",
-      items: ["5,000 thorough checks a month", "100,000 fast checks a month", "Higher limits per 10 minutes", "Answers to questions by e-mail"],
-      cta: "Join the Pro waitlist",
-      plan: "pro",
+      name: "Larger quota",
+      tag: "in preparation",
+      items: ["For products and teams that need more", "Higher limits per month and per 10 minutes", "Tell us how many checks you need"],
+      cta: "Tell us what you need",
+      link: "more",
     },
     {
-      name: "Team",
-      price: "€79",
-      per: "per month, planned",
-      items: ["25,000 thorough checks a month", "500,000 fast checks a month", "AI analysis in the thorough check", "Data processing agreement"],
-      cta: "Join the Team waitlist",
-      plan: "team",
+      name: "Self-hosted",
+      tag: "open source",
+      items: ["The entire source code under the MIT license", "Your own server, your own keys for the threat lists", "Your own AI model for the second opinion, local if you like", "No limit but your own hardware"],
+      cta: "Guide on GitHub",
+      link: "docs",
     },
   ],
-  pricingNote: "Planned prices, subject to change until launch. The source code stays open and free to host yourself.",
+  optionsNote: "The wording model for German messages is licensed CC BY-NC 4.0 and may only be used non-commercially. Everything else in the repository is under the MIT license.",
   accessTitle: "Access and limits",
   access: [
-    "For continuous use we issue personal keys with a monthly quota, see Plans.",
+    "For continuous use we issue personal keys with a monthly quota. The free quota is listed above.",
     "Default limit per key: 20 thorough and 300 fast checks per 10 minutes; a key can get its own limits. Message checks count as thorough checks.",
     "Prefer to host it yourself? The source code is open; the docs on GitHub explain how.",
   ],
