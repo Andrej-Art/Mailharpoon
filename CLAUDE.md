@@ -52,6 +52,10 @@ ist erst fertig, wenn alle vier lokal durchlaufen.
   `ml/eval-history/` oder einem dokumentierten Lauf, mit Datum und Stichprobengröße.
 - **Keine Geheimnisse im Code.** Jede Schicht, die einen Schlüssel braucht, muss ohne ihn
   sauber aussetzen.
+- **Skill zuerst.** Gibt es für eine Aufgabe einen freigegebenen Skill, wird er genutzt. Die
+  Zuordnung je Rolle steht in `mailharpoon-hq/rollen/skills.md`. Niemand installiert Skills
+  aus dem Netz; neue Kandidaten gehen über Werkzeug-Scout, Security-Architekt und
+  Werkzeug-Tester.
 - **Lizenzen.** Neue Daten, Modelle, Feeds und Abhängigkeiten brauchen einen Eintrag in der
   Lizenzliste des Teams. `LICENSE.md` nennt die Ausnahme für das Wortlautmodell.
 
