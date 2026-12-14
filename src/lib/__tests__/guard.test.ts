@@ -112,7 +112,8 @@ describe("link guard: decisions", () => {
 
   it("keeps the doubt of the address check when the full check fails, whatever the error setting", async () => {
     const answer = (c: Call) => (c.depth === "fast" ? { decision: "ask" as const, needs_deep_check: true, score: 60, summary: "Young domain that names a bank." } : { status: 503 });
-    for (const env of [{}, { MAILHARPOON_ON_ERROR: "allow" }, { MAILHARPOON_ON_ERROR: "deny" }]) {
+    const settings: Record<string, string>[] = [{}, { MAILHARPOON_ON_ERROR: "allow" }, { MAILHARPOON_ON_ERROR: "deny" }];
+    for (const env of settings) {
       const d = decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg(env), service(answer)));
       expect(d?.permissionDecision, JSON.stringify(env)).toBe("ask");
       expect(d?.permissionDecisionReason).toContain("Young domain that names a bank. (risk 60/100) (the full check failed: the service answered 503)");
