@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { OPERATOR } from "@/content/legal";
 
-import { TOPICS } from "./contact-topics";
+import { PLAN_IDS, PLANS, TOPICS } from "./contact-topics";
 
 export { TOPICS };
 
@@ -14,6 +14,8 @@ export const ContactBody = z.object({
   message: z.string().trim().min(10).max(5000),
   /** The link or domain the message is about (wrong rating, listed domain), optional. */
   link: z.string().trim().max(2048).default(""),
+  /** The planned paid plan a waitlist request is for; the form sends it with the topic paid_plan. */
+  plan: z.enum(PLAN_IDS).optional(),
   locale: z.enum(["de", "en"]).default("en"),
   /** Honeypot: hidden from people, filled in by bots. */
   website: z.string().max(0).optional(),
@@ -34,10 +36,12 @@ export const contactEnabled = () => Boolean(process.env.RESEND_API_KEY);
 
 /** The e-mail the operator receives; replying goes straight to the sender. */
 export function contactMail(m: ContactMessage) {
+  const plan = m.topic === "paid_plan" && m.plan ? PLANS[m.plan] : "";
   const lines = [
     `Thema: ${TOPIC_LABELS[m.topic]}`,
     `Von: ${m.name || "(kein Name)"} <${m.email}>`,
     `Sprache: ${m.locale}`,
+    ...(plan ? [`Tarif: ${plan}`] : []),
     ...(m.link ? [`Link/Domain: ${m.link}`] : []),
     "",
     m.message,
@@ -46,7 +50,7 @@ export function contactMail(m: ContactMessage) {
     from: process.env.CONTACT_FROM ?? "Mailharpoon <onboarding@resend.dev>",
     to: [process.env.CONTACT_TO ?? OPERATOR.email],
     reply_to: m.email,
-    subject: `[Mailharpoon] ${TOPIC_LABELS[m.topic]}${m.name ? ` – ${m.name}` : ""}`.slice(0, 200),
+    subject: `[Mailharpoon] ${TOPIC_LABELS[m.topic]}${plan ? `: ${plan}` : ""}${m.name ? ` – ${m.name}` : ""}`.slice(0, 200),
     text: lines.join("\n"),
   };
 }

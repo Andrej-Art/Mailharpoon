@@ -20,6 +20,7 @@ Betrugslisten (OpenPhish, optional Google Safe Browsing und URLhaus), Domain-Alt
 | Quad9-Abgleich (DoH, gefiltert gegen ungefiltert) | umgesetzt am 01.11.2026 |
 | Sicherheits-Links entpacken (Safe Links, Proofpoint v1/v2/v3 und weitere) | umgesetzt am 01.11.2026 |
 | QR-Code-Prüfung im Browser | umgesetzt am 01.11.2026 |
+| Google Web Risk als kommerziell nutzbarer Ersatz für Safe Browsing (`GOOGLE_WEB_RISK_KEY`) | umgesetzt am 14.12.2026 |
 | Wöchentliche Evaluation per GitHub Action | umgesetzt am 01.11.2026, erster Lauf: 83 % erkannt bei 5 % Fehlalarmen (Schwelle 50) |
 | Gerenderte Seitenanalyse und visuelle Markenprüfung | umgesetzt am 01.11.2026 (Headless-Chromium hinter geprüftem Egress-Proxy, Screenshot an Claude, Markenabgleich gegen Wissensbasis) |
 | Marken-Wissensbasis über Wikidata | umgesetzt am 01.11.2026 (`scripts/build-brand-kb.mts`, 48.381 Organisationen) |

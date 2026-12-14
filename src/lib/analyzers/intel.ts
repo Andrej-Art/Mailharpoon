@@ -71,8 +71,8 @@ function forLookup(url: string) {
  * refused, timed out, redirected, or an answer that is not Web Risk's. Only the lists asked
  * for count as a match, so nothing else in an answer can override the other layers.
  */
-async function webRisk(url: string, key: string): Promise<string | null> {
-  const q = new URLSearchParams({ uri: forLookup(url) });
+async function webRisk(uri: string, key: string): Promise<string | null> {
+  const q = new URLSearchParams({ uri });
   for (const type of WEB_RISK_THREATS) q.append("threatTypes", type);
   const r = await getJson<unknown>(`https://webrisk.googleapis.com/v1/uris:search?${q}`, { headers: { "x-goog-api-key": key }, redirect: "error" }, 4000);
   if (!r || typeof r !== "object" || Array.isArray(r) || "error" in r) return null;
@@ -134,7 +134,8 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
   const gsbKey = process.env.GOOGLE_SAFE_BROWSING_KEY;
   if (webRiskKey) {
     tasks.push(
-      Promise.all(urls.map((u) => webRisk(u, webRiskKey))).then((rs) => {
+      // Lookups are billed, so addresses that are the same once trimmed are asked only once.
+      Promise.all([...new Set(urls.map(forLookup))].map((u) => webRisk(u, webRiskKey))).then((rs) => {
         const type = rs.find((r) => r);
         if (type) {
           s.push({ ...signal("intel", "webrisk_hit", 5, { type }), override: "malicious" });

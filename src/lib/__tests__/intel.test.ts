@@ -130,6 +130,13 @@ describe("threat intel: Google Web Risk", () => {
     expect(calls[0].redirect).toBe("error");
   });
 
+  it("asks only once when link and destination differ only in what is not sent", async () => {
+    vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
+    const calls = serve();
+    await analyzeIntel(parseTarget("https://nutzer:geheim@login.example.test/konto"), ["https://login.example.test/konto#oben"]);
+    expect(calls.map((c) => c.url.searchParams.get("uri"))).toEqual(["https://login.example.test/konto"]);
+  });
+
   it("applies the same rule to Safe Browsing and URLhaus: one failed lookup means not checked", async () => {
     vi.stubEnv("GOOGLE_WEB_RISK_KEY", "");
     vi.stubEnv("GOOGLE_SAFE_BROWSING_KEY", "sb-key");

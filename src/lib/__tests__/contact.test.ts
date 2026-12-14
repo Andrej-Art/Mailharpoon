@@ -28,8 +28,15 @@ describe("contact form", () => {
   });
 
   it("takes a waitlist request for a paid plan and names it in the subject", () => {
-    const m = ContactBody.parse({ topic: "paid_plan", email: "dev@example.com", message: "Bitte merken Sie mich für den Tarif Pro vor.", locale: "de" });
-    expect(contactMail(m).subject).toBe("[Mailharpoon] Bezahltarif vormerken");
+    const request = { topic: "paid_plan", email: "dev@example.com", message: "Wann geht es los? Wir prüfen rund 3.000 Links im Monat.", locale: "de" };
+    const mail = contactMail(ContactBody.parse({ ...request, plan: "team" }));
+    expect(mail.subject).toBe("[Mailharpoon] Bezahltarif vormerken: Team");
+    expect(mail.text).toContain("Tarif: Team");
+    // Chosen in the topic list without coming from a plan button: still a valid request.
+    expect(contactMail(ContactBody.parse(request)).subject).toBe("[Mailharpoon] Bezahltarif vormerken");
+    expect(ContactBody.safeParse({ ...request, plan: "gold" }).success).toBe(false);
+    // A plan on another topic is not carried into the mail.
+    expect(contactMail(ContactBody.parse({ ...request, topic: "general", plan: "pro" })).text).not.toContain("Tarif:");
   });
 
   it("offers the same plans in both languages, and every waitlist link names a known plan", () => {
