@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-14T15:53:18.868Z",
+ "updated": "2026-12-15T13:40:06.468Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -6308,6 +6308,536 @@
    "headline_en": "AppLocker Workshop for Administrators",
    "summary_en": "An online workshop for IT administrators covers security vulnerabilities in AppLocker. This information is only relevant for professionals and not for private individuals.",
    "at": "2026-12-14T15:53:18.864Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/fix-fuer-microsoft-365-aktivierungs-und-read-only-bug-15-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Update für Microsoft 365 Fehler",
+   "summary_de": "Microsoft hat ein Update veröffentlicht, um Fehler bei der Aktivierung und im Read-Only-Modus von Microsoft 365 zu beheben. Diese Korrektur betrifft primär die technische Systemstabilität.",
+   "headline_en": "Microsoft releases update for Microsoft 365 activation bug",
+   "summary_en": "Microsoft has released an update to fix activation and read-only issues within Microsoft 365. This update addresses technical stability for the software suite.",
+   "at": "2026-12-15T12:08:59.195Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/vodafone-ziggo-zahlreiche-modems-durch-cyberangriff-dauerhaft-zerstoert-2612-216393.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf Vodafone Ziggo beschädigt tausende Modems",
+   "summary_de": "Ein Cyberangriff auf den Anbieter Vodafone Ziggo in den Niederlanden hat rund 11.000 Modems dauerhaft beschädigt. Die betroffenen Geräte müssen durch den Anbieter ausgetauscht werden.",
+   "headline_en": "Cyberattack on Vodafone Ziggo permanently damages thousands of modems",
+   "summary_en": "A cyberattack on the provider Vodafone Ziggo in the Netherlands has permanently damaged around 11,000 modems. The affected devices must be replaced by the provider.",
+   "at": "2026-12-15T12:10:49.572Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/ki-gestuetzter-supply-chain-angriff-ueber-deutz-ag-software/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in DEUTZ-Diagnosesoftware gefährdet Unternehmen",
+   "summary_de": "Angreifer haben den Update-Kanal der Motordiagnose-Software SerDia der DEUTZ AG kompromittiert. Nutzer sollten auf offizielle Sicherheitswarnungen achten und Updates sorgfältig prüfen.",
+   "headline_en": "Security breach in DEUTZ diagnostic software affects companies",
+   "summary_en": "Attackers compromised the update channel for the SerDia engine diagnostic software by DEUTZ AG. Users should stay alert for official security warnings and verify software updates.",
+   "at": "2026-12-15T12:12:49.365Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117790046288662380": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Volksbanken Raiffeisenbanken",
+   "summary_de": "Betrüger versenden E-Mails, die eine angebliche Datenprüfung fordern. Sie sollten keine Links in solchen Nachrichten anklicken, da diese zum Diebstahl Ihrer Kontodaten dienen können.",
+   "headline_en": "Phishing emails posing as Volksbanken Raiffeisenbanken",
+   "summary_en": "Scammers are sending emails requesting a mandatory data verification. Do not click on any links in such messages, as they are designed to steal your account details.",
+   "at": "2026-12-15T12:15:08.097Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Woolworths führt zu massiven Umsatzeinbußen",
+   "summary_de": "Der australische Einzelhändler Woolworths verzeichnete Verluste nach einem Cyberangriff, der den Online-Shop vorübergehend schließen ließ. Kunden sollten auf mögliche Sicherheitswarnungen des Unternehmens achten.",
+   "headline_en": "Cyberattack on Woolworths leads to massive sales losses",
+   "summary_en": "Australian retailer Woolworths reported significant losses after a cyberattack forced the temporary shutdown of its online store. Customers should stay alert for security updates.",
+   "at": "2026-12-15T12:16:48.407Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/eve-online-breach-exposes-players-real-names": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei EVE Online legt echte Namen von Spielern offen",
+   "summary_de": "Ein Datenleck bei EVE Online hat Informationen wie E-Mail-Adressen, Geburtsdaten und echte Namen von Spielern offengelegt. Nutzer sollten auf verdächtige Nachrichten oder Phishing-Versuche achten.",
+   "headline_en": "EVE Online data breach exposes players' real names",
+   "summary_en": "A data breach at EVE Online has exposed player information including email addresses, birth dates, and real names. Users should be alert for potential phishing attempts.",
+   "at": "2026-12-15T12:18:22.380Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/angriffe-mit-nemesiis-ueber-80-windows-server-von-us-behoerden-kompromittiert-2612-216385.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Über 80 Windows-Server von US-Behörden durch NemesIIS-Exploits kompromittiert",
+   "summary_de": "Angreifer nutzen NemesIIS-Exploits, um Windows-Systeme mit IIS-Webservern zu infiltrieren. Dieser Vorfall betrifft primär Behörden und IT-Infrastrukturen.",
+   "headline_en": "Over 80 US Government Windows Servers Compromised via NemesIIS Exploits",
+   "summary_en": "Attackers are using NemesIIS exploits to infiltrate Windows systems running IIS web servers. This incident primarily affects government and enterprise IT infrastructures.",
+   "at": "2026-12-15T12:20:11.449Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/entwickler-entlassen-hat-oracle-virtualbox-gekillt/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Oracle kündigt Entwickler für VirtualBox",
+   "summary_de": "Oracle plant den Abbau von 21.000 Stellen und hat die Entwickler für VirtualBox entlassen. Dies könnte das Ende der Virtualisierungssoftware bedeuten.",
+   "headline_en": "Oracle lays off developers for VirtualBox",
+   "summary_en": "Oracle is planning to cut 21,000 jobs and has dismissed the VirtualBox developers. This could signal the end of the virtualization software project.",
+   "at": "2026-12-15T12:21:50.835Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Angreifer-faelschten-ueber-100-Marken-durch-Exchange-Online-Spoofing-Luecke-11561019.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Kampagne nutzt Schwachstelle bei Exchange Online",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke bei Exchange Online, um E-Mails im Namen von über 100 Marken zu versenden. Seien Sie vorsichtig bei unerwarteten Nachrichten von bekannten Unternehmen.",
+   "headline_en": "Phishing Campaign Exploits Exchange Online Vulnerability",
+   "summary_en": "Attackers are using a vulnerability in Exchange Online to spoof over 100 different brands. Be cautious of unexpected emails appearing to come from well-known companies.",
+   "at": "2026-12-15T12:23:30.778Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft warnt vor Leistungsproblemen bei fehlendem TPM-Modul",
+   "summary_de": "Microsoft warnt davor, dass PCs ohne ein TPM 2.0-Modul nach Sicherheitsupdates Leistungseinbußen oder Einfrieren zeigen könnten. Dies betrifft vor allem ältere Hardware-Konfigurationen.",
+   "headline_en": "Microsoft warns of performance issues on PCs without TPM",
+   "summary_en": "Microsoft warns that PCs without a TPM 2.0 module may experience performance issues or freezes after installing security updates. This primarily affects older hardware configurations.",
+   "at": "2026-12-15T12:25:10.990Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wurm nutzt Sicherheitslücke in Microsoft ASP.NET aus",
+   "summary_de": "Ein neuer Wurm namens NemesIIS nutzt eine kritische Sicherheitslücke in Microsoft ASP.NET aus, um Server zu infizieren. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Worm exploits critical Microsoft ASP.NET vulnerability",
+   "summary_en": "A new worm called NemesIIS exploits a critical flaw in Microsoft ASP.NET to infect servers. This primarily affects enterprise infrastructure and has little direct impact on private users.",
+   "at": "2026-12-15T12:27:02.840Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/kaspersky-malware-220-000-android-smartphones-vorinstalliert-1778662": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware auf über 220.000 Android-Geräten vorinstalliert",
+   "summary_de": "Die Schadsoftware Keenadu wurde auf über 220.000 Android-Geräten vorinstalliert. Nutzer sollten vorsichtig sein und ihre Geräte regelmäßig auf aktuelle Sicherheitsupdates prüfen.",
+   "headline_en": "Malware pre-installed on over 220,000 Android devices",
+   "summary_en": "The malware Keenadu was found pre-installed on more than 220,000 Android devices. Users should remain cautious and ensure their devices are running the latest security updates.",
+   "at": "2026-12-15T12:28:43.722Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Automatisierte Ausnutzung der NemesIIS-Schwachstelle durch Malware",
+   "summary_de": "Hackers nutzen sich selbst verbreitende Malware, um Schwachstellen in Microsoft IIS und ASP.NET Systemen auszunutzen. Diese Sicherheitslücke betrifft primär IT-Infrastrukturen und Webserver.",
+   "headline_en": "Automated Exploitation of NemesIIS Vulnerability via Self-Spreading Malware",
+   "summary_en": "Hackers are using self-spreading malware to exploit the NemesIIS vulnerability in Microsoft IIS and ASP.NET systems. This security flaw primarily affects IT infrastructure and web servers.",
+   "at": "2026-12-15T12:30:26.917Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft veröffentlicht Hotpatch für Windows-Startprobleme",
+   "summary_de": "Microsoft veröffentlicht Notfall-Updates für Windows-Geräte, die nach bestimmten Updates Startprobleme aufweisen. Nutzer sollten sicherstellen, dass ihre Systeme aktuell sind.",
+   "headline_en": "Microsoft releases hotpatch for Windows startup issues",
+   "summary_en": "Microsoft is releasing emergency updates for Windows devices experiencing startup failures after specific updates. Users should ensure their systems are up to date.",
+   "at": "2026-12-15T12:31:59.181Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Bösartige Firefox-Erweiterungen stehlen Bankdaten",
+   "summary_de": "Neunzehn schädliche Firefox-Erweiterungen wurden entdeckt, die als Diagnose-Tools getarnt sind. Sie können Passwörter und Einmalcodes von Bankkunden stehlen, sobald sie installiert werden.",
+   "headline_en": "Malicious Firefox Extensions Steal Banking Credentials",
+   "summary_en": "Nineteen malicious Firefox extensions disguised as diagnostic tools were discovered. They are designed to steal passwords and one-time codes from banking customers after installation.",
+   "at": "2026-12-15T12:33:49.722Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Microsoft-wirft-Legacy-BIOS-Unterstuetzung-ueber-Bord-11560829.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft stellt Legacy-BIOS-Unterstützung in Windows ein",
+   "summary_de": "Zukünftige Windows-Versionen werden nur noch UEFI unterstützen, da das alte Legacy-BIOS keine Secure-Boot-Funktion bietet. Dies betrifft primär die Hardware-Konfiguration von Computern.",
+   "headline_en": "Microsoft to drop Legacy BIOS support in future Windows versions",
+   "summary_en": "Future Windows versions will only support UEFI because legacy BIOS lacks Secure Boot capabilities. This change affects computer hardware configurations.",
+   "at": "2026-12-15T12:35:29.368Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/mailbird-next-malware-per-update-an-windows-systeme-verteilt-2612-216378.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Malware im Update der E-Mail-Software Mailbird Next",
+   "summary_de": "Die Windows-Version des E-Mail-Programms Mailbird Next wurde durch ein Update mit Schadsoftware infiziert. Nutzer sollten vorsichtig sein und die Software auf aktuelle Sicherheitswarnungen prüfen.",
+   "headline_en": "Malware distributed via Mailbird Next update",
+   "summary_en": "The Windows version of the Mailbird Next email client was infected with malware through an update. Users should be cautious and check for security warnings regarding the software.",
+   "at": "2026-12-15T12:37:07.944Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Barnes & Noble gefährdet Kundendaten",
+   "summary_de": "Ein Hackerangriff auf einen Dienstleister führte zum Abfluss von Kundendaten des Buchhändlers Barnes & Noble. Achten Sie auf verdächtige Anfragen und nutzen Sie sichere Passwörter.",
+   "headline_en": "Data breach at Barnes & Noble exposes customer information",
+   "summary_en": "A cyberattack on a service provider exposed customer data from the bookstore chain Barnes & Noble. Be alert for suspicious requests and ensure you use strong passwords.",
+   "at": "2026-12-15T12:38:44.727Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/FreeBSD-15-2-ist-da-11560817.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Update für FreeBSD 15.2 verbessert Realtek-Treiber",
+   "summary_de": "Das Update für FreeBSD 15.2 enthält einen neuen Realtek-Treiber und Optimierungen für Wine und Proton. Diese technischen Änderungen betreffen primär Systemadministratoren und Entwickler.",
+   "headline_en": "FreeBSD 15.2 update improves Realtek driver",
+   "summary_en": "The FreeBSD 15.2 update includes a new Realtek driver and improvements for Wine and Proton. These technical changes primarily affect system administrators and developers.",
+   "at": "2026-12-15T12:40:22.609Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Microsoft-verpennt-Support-Ende-und-deinstalliert-MS365-App-Updates-11560791.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft deinstalliert fehlerhafte Updates für MS365-Apps",
+   "summary_de": "Microsoft hat versehentlich Updates für Microsoft 365-Apps auf veralteten Windows-Systemen verteilt. Die entsprechenden Updates werden nun vom Unternehmen entfernt.",
+   "headline_en": "Microsoft removes incorrect updates for MS365 apps",
+   "summary_en": "Microsoft accidentally distributed updates for Microsoft 365 apps on unsupported Windows systems. The company is now uninstalling these updates.",
+   "at": "2026-12-15T12:41:53.976Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/windows-news-faq-zum-vbscript-exit-support-ende-verlust-des-bios-und-hyperv-1-0-supports/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft stellt VBScript-Support und BIOS-Boot in Windows ein",
+   "summary_de": "Microsoft informiert über das Ende des VBScript-Supports und den Verzicht auf BIOS-Boot in zukünftigen Windows-Versionen. Diese Änderungen betreffen primär die Systemadministration und technische Konfigurationen.",
+   "headline_en": "Microsoft to end VBScript support and BIOS boot in future Windows versions",
+   "summary_en": "Microsoft announced the end of VBScript support and the removal of BIOS boot in upcoming Windows versions. These changes primarily affect system administration and technical configurations.",
+   "at": "2026-12-15T12:43:43.847Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-ki-souveraenitaet-zwischen-cloud-und-eigener-infrastruktur-2612-216349.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Workshop zu KI-Souveränität für Unternehmen",
+   "summary_de": "Ein Online-Workshop informiert Unternehmen über technische Alternativen zur Sicherung der KI-Souveränität. Der Inhalt richtet sich primär an Fachanwender und Unternehmen.",
+   "headline_en": "Workshop on AI Sovereignty for Companies",
+   "summary_en": "An online workshop informs companies about technical alternatives for ensuring AI sovereignty. The content is primarily aimed at professionals and businesses.",
+   "at": "2026-12-15T12:45:18.577Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Microsoft-Luecke-Angreifer-dringen-bei-Atomforschern-und-NASA-ein-11560763.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Microsoft ASP.NET wird für Behördenangriffe genutzt",
+   "summary_de": "Angreifer nutzen die NemesIIS-Lücke in ASP.NET-Anwendungen aus, um in Behörden und Forschungseinrichtungen einzudringen. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Microsoft ASP.NET vulnerability exploited in attacks on government agencies",
+   "summary_en": "Attackers are exploiting the NemesIIS vulnerability in ASP.NET applications to breach government and research networks. This primarily affects enterprise infrastructure rather than private users.",
+   "at": "2026-12-15T12:47:07.186Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schlag gegen Ransomware-Bande Akira",
+   "summary_de": "Behörden haben hunderte Server der Ransomware-Gruppe Akira beschlagnahmt und Millionen in Kryptowährung sichergestellt. Die Operation betraf koordinierte Angriffe in 13 Ländern.",
+   "headline_en": "Blow to Akira Ransomware Group",
+   "summary_en": "Authorities seized hundreds of servers and millions in cryptocurrency from the Akira ransomware group. The operation targeted coordinated attacks across 13 countries.",
+   "at": "2026-12-15T12:48:44.033Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/workshop-active-directory-von-mark-heitbrink-18-20-01-2027/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Workshop zu Active Directory für Administratoren",
+   "summary_de": "Mark Heitbrink bietet einen dreitägigen Workshop für IT-Administratoren zum Thema Active Directory an. Diese Information richtet sich an Fachpersonal und keine Privatpersonen.",
+   "headline_en": "Active Directory Workshop for Administrators",
+   "summary_en": "Mark Heitbrink is hosting a three-day workshop on Active Directory for IT administrators. This information is intended for professionals and does not affect private individuals.",
+   "at": "2026-12-15T12:50:22.852Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Schadsoftware in WordPress-Plugin Popup Maker entdeckt",
+   "summary_de": "Hacker haben den offiziellen Feed des WordPress-Plugins Popup Maker manipuliert, um bösartigen JavaScript-Code zu verbreiten. Betroffene Webseiten können dadurch unbefugt ferngesteuert werden.",
+   "headline_en": "Malware found in Popup Maker WordPress plugin feed",
+   "summary_en": "Hackers exploited the official notification feed of the Popup Maker WordPress plugin to distribute malicious JavaScript. This supply-chain attack can lead to backdoors on affected websites.",
+   "at": "2026-12-15T12:52:05.337Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware über offiziellen Mailbird-Installer verbreitet",
+   "summary_de": "Ein offizieller Installer des Mailbird-E-Mail-Clients wurde mit Schadsoftware manipuliert. Nutzer sollten vorsichtig sein und sicherstellen, dass sie Software nur aus vertrauenswürdigen Quellen beziehen.",
+   "headline_en": "Malware spread via official Mailbird installer",
+   "summary_en": "An official Mailbird email client installer was compromised in a supply-chain attack to deliver malware. Users should ensure they only download software from trusted sources.",
+   "at": "2026-12-15T12:53:39.969Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/ransomware-kazu-morocco-arrest": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Festnahme eines Kazu-Ransomware-Verdächtigen in Marokko",
+   "summary_de": "Ein mutmaßlicher Hauptakteur der Kazu-Ransomware-Gruppe wurde in Marokko festgenommen. Die Infrastruktur der Gruppe wurde von US-amerikanischen und neuseeländischen Behörden zerschlagen.",
+   "headline_en": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+   "summary_en": "A key suspect behind the Kazu ransomware gang was arrested in Morocco. Authorities from the US and New Zealand collaborated to dismantle the group's infrastructure.",
+   "at": "2026-12-15T12:55:22.954Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Schwachstelle in Python-Bibliothek fastcore bleibt ungepatcht",
+   "summary_de": "Eine kritische Sicherheitslücke in der Python-Bibliothek fastcore wurde trotz Meldung vor fünf Monaten nicht behoben. Dies betrifft primär Entwickler und IT-Systeme.",
+   "headline_en": "Critical flaw in Python library fastcore remains unpatched",
+   "summary_en": "A critical security vulnerability in the fastcore Python library remains unpatched five months after disclosure. This primarily affects developers and IT systems.",
+   "at": "2026-12-15T12:57:01.942Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-mit-ethical-hacking-die-eigene-it-auf-schwachstellen-pruefen-2612-216347.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zu Ethical Hacking für IT-Sicherheit",
+   "summary_de": "Ein dreitägiger Online-Workshop vermittelt Grundlagen für Penetrationstests zur Identifizierung von Sicherheitslücken. Dieser Inhalt richtet sich primär an IT-Fachkräfte.",
+   "headline_en": "Workshop on Ethical Hacking for IT Security",
+   "summary_en": "A three-day online workshop teaches the basics of penetration testing to identify security vulnerabilities. This content is primarily aimed at IT professionals.",
+   "at": "2026-12-15T12:58:34.543Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117785819948753723": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Postbank zur BestSign-Aktualisierung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails der Postbank, die zur Aktualisierung der BestSign-App auffordern. Klicken Sie nicht auf Links in solchen Nachrichten, um Ihre Kontodaten zu schützen.",
+   "headline_en": "Phishing emails posing as Postbank for BestSign updates",
+   "summary_en": "Scammers are sending fake Postbank emails demanding a BestSign app update. Do not click on any links in such messages to protect your account details.",
+   "at": "2026-12-15T13:00:39.280Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Rhysida-Angriff-Berlin-streitet-vier-Monate-danach-weiter-11560535.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Diskussion über IT-Krisenmanagement nach Rhysida-Hack in Berlin",
+   "summary_de": "Es wird über das Krisenmanagement nach einem Cyberangriff auf die Berliner Verwaltungs-IT gestritten. Der Vorfall betrifft primär die öffentliche Verwaltung und IT-Infrastrukturen.",
+   "headline_en": "Debate over IT crisis management after Rhysida hack in Berlin",
+   "summary_en": "There is ongoing debate regarding the crisis management following a cyberattack on Berlin's administrative IT. The incident primarily affects public administration and IT infrastructure.",
+   "at": "2026-12-15T13:02:23.877Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/akira-ransomware-takedown": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Zerschlagung der Akira-Ransomware-Gang durch Strafverfolgungsbehörden",
+   "summary_de": "Internationale Behörden haben die Ransomware-Gruppe Akira nach einer dreijährigen Operation gestoppt. Da es sich um eine Cyberkriminalitätsgruppe handelt, betrifft dies primär Unternehmen und IT-Infrastrukturen.",
+   "headline_en": "International Law Enforcement Takedown of Akira Ransomware Gang",
+   "summary_en": "International authorities have disrupted the Akira ransomware gang following a three-year operation. This action primarily impacts corporate and IT infrastructure rather than private individuals.",
+   "at": "2026-12-15T13:04:13.135Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Microsoft 365 Schwachstelle ermöglicht Identitätsdiebstahl großer Marken",
+   "summary_de": "Angreifer nutzen eine Schwachstelle in Microsoft 365, um E-Mails im Namen von über 100 bekannten Marken zu versenden. Achten Sie auf verdächtige Nachrichten von bekannten Unternehmen und prüfen Sie die Absenderadresse genau.",
+   "headline_en": "Microsoft 365 Flaw Allows Attackers to Spoof Over 100 Brands",
+   "summary_en": "Attackers are exploiting a Microsoft 365 vulnerability to send phishing emails impersonating over 100 trusted brands. Be cautious of unexpected emails from well-known companies and verify the sender's address.",
+   "at": "2026-12-15T13:06:14.587Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-und-it-sicherheit-der-wahre-preis-der-juengsten-cyberpanik-2612-216366.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über KI-Sicherheit und Cyberpanik",
+   "summary_de": "Der Artikel analysiert die aktuellen Debatten über die Sicherheitsrisiken von Künstlicher Intelligenz im Vergleich zur Dotcom-Blase. Er richtet sich primär an Fachleute und IT-Experten.",
+   "headline_en": "Discussion on AI Security and Cyber Panic",
+   "summary_en": "The article analyzes current debates on the security risks of Artificial Intelligence compared to the dot-com bubble. It is primarily aimed at IT professionals and experts.",
+   "at": "2026-12-15T13:07:55.129Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Polizei schlägt Ransomware-Gruppe Akira mit großer Aktion nieder",
+   "summary_de": "Die Polizei hat über 300 Server der Ransomware-Gruppe Akira beschlagnahmt und einen Verdächtigen festgenommen. Diese Gruppe ist für zahlreiche Erpressungsfälle weltweit bekannt.",
+   "headline_en": "Police dismantle Akira ransomware group in major operation",
+   "summary_en": "Law enforcement seized over 300 servers and domains linked to the Akira ransomware group. The operation led to the arrest of a suspect involved in global extortion attacks.",
+   "at": "2026-12-15T13:09:51.571Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Internationale Polizeiaktion gegen Akira-Ransomware",
+   "summary_de": "Polizeibehörden haben die Infrastruktur der Akira-Ransomware-Gruppe gestört und Kryptowährungen beschlagnahmt. Diese Operation betrifft primär die IT-Sicherheit und die Bekämpfung von Cyberkriminalität.",
+   "headline_en": "International Police Crackdown on Akira Ransomware",
+   "summary_en": "Law enforcement agencies disrupted the Akira ransomware gang's infrastructure and seized millions in currency. This operation primarily targets cybercrime infrastructure and IT security.",
+   "at": "2026-12-15T13:11:42.317Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/sicherheits-news-zum-14-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheits-News zu Software-Schwachstellen und Hackerangriffen",
+   "summary_de": "Der Bericht fasst verschiedene Sicherheitsvorfälle zusammen, darunter Hackerangriffe auf Fluggesellschaften und Schwachstellen in Software wie Debian oder MSI-Apps.",
+   "headline_en": "Security News on Software Vulnerabilities and Hacker Attacks",
+   "summary_en": "The report summarizes various security incidents, including hacker attacks on airlines and vulnerabilities in software such as Debian or MSI apps.",
+   "at": "2026-12-15T13:13:31.565Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/facebook-meldung-abgelehnt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Facebook lässt trotz Meldungen Videos online",
+   "summary_de": "Facebook hat zwei Videos trotz über 150 Nutzermeldungen nicht entfernt. Dies zeigt, dass eine abgelehnte Meldung kein Faktencheck ist und Nutzer in solchen Fällen Einspruch einlegen können.",
+   "headline_en": "Facebook keeps videos online despite multiple reports",
+   "summary_en": "Facebook kept two videos online despite over 150 user reports. This shows that a rejected report is not a fact check, and users can file an appeal in such cases.",
+   "at": "2026-12-15T13:15:13.336Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ki-handyvideo-tippen-text-erkennen/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI-Test zur Erkennung von Tastatureingaben in Videos",
+   "summary_de": "Ein Nutzer testete, ob eine KI Text aus einem Handyvideo erraten kann. Der Test zeigte Sicherheitslücken auf, die jedoch eher technische Details betreffen.",
+   "headline_en": "AI Test on Detecting Keystrokes in Mobile Videos",
+   "summary_en": "A user tested if AI could guess text from a video of hands typing. The test revealed security gaps, but the findings are primarily of technical interest.",
+   "at": "2026-12-15T13:17:03.874Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/medwedew-pulp-fiction-ki-video-wasserzeichen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Video von Medwedew auf Telegram",
+   "summary_de": "Ein KI-generiertes Video zeigt russische Politiker in einer fiktiven Szene. Da es sich um politische Inhalte handelt, ist es für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "AI-generated video by Medvedev on Telegram",
+   "summary_en": "An AI-generated video shows Russian politicians in a fictional scene. This is not relevant for private users as it concerns political content rather than scams.",
+   "at": "2026-12-15T13:18:46.590Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Warnung vor manipulierten Hardware-Wallets und KI-Datenabfluss",
+   "summary_de": "Angreifer haben Hardware-Wallets vor dem Verkauf manipuliert und KI-Assistenten dazu gebracht, private Daten zu übermitteln. Achten Sie auf die Herkunft von Geräten und seien Sie vorsichtig bei KI-Tools.",
+   "headline_en": "Warning: Tampered Hardware Wallets and AI Data Leaks",
+   "summary_en": "Attackers tampered with hardware wallets before they reached customers and tricked AI assistants into sending private data. Be cautious with new hardware and the information shared with AI tools.",
+   "at": "2026-12-15T13:20:49.334Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/notre-dame-fenster-christus-kopfueber-am-kreuz/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Symbolik in Notre-Dame-Fenster wird auf Social Media diskutiert",
+   "summary_de": "Ein Social-Media-Beitrag thematisiert die Symbolik eines Fensters in der Kathedrale von Notre-Dame. Es handelt sich hierbei um eine kulturelle Diskussion und nicht um einen Betrugsversuch.",
+   "headline_en": "Symbolism in Notre-Dame window discussed on social media",
+   "summary_en": "A social media post discusses the symbolism of a window in the Notre-Dame Cathedral. This is a cultural discussion and does not involve any scam or phishing attempt.",
+   "at": "2026-12-15T13:22:35.211Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/silvesterfeiern-2026-abgesagt-newsmax/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Meldung über abgesagte Silvesterfeiern auf X",
+   "summary_de": "Ein Video auf X verbreitet falsche Informationen über abgesagte Neujahrsfeiern. Es handelt sich dabei um eine alte Meldung aus dem Vorjahr, die für Verwirrung sorgen soll.",
+   "headline_en": "Fake news about cancelled New Year's Eve celebrations on X",
+   "summary_en": "A video on X is spreading false information about cancelled New Year's Eve celebrations. It is actually an old report from the previous year used to cause confusion.",
+   "at": "2026-12-15T13:24:24.384Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/fenris-creations-datendiebstahl-gefaehrdet-geheimoperationen-in-eve-online-2612-216360.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datendiebstahl bei Eve Online gefährdet Spielerdaten",
+   "summary_de": "Bei dem Spiel Eve Online wurden Namen und E-Mail-Adressen von Spielern gestohlen. Diese Daten könnten für gezielte Angriffe oder zur Enttarnung von Spielern genutzt werden.",
+   "headline_en": "Data theft at Eve Online compromises player information",
+   "summary_en": "Names and email addresses of Eve Online players were stolen in a data breach. This information could be used for targeted attacks or to identify players within the game.",
+   "at": "2026-12-15T13:26:06.451Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/nrw-verfassungsschutz-private-kameras/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Rechtliche Lage von Überwachungsaufnahmen durch den Verfassungsschutz",
+   "summary_de": "Der Artikel erläutert die rechtlichen Rahmenbedingungen, unter denen der Verfassungsschutz in Nordrhein-Westfalen Aufnahmen privater Überwachungskameras anfordern darf.",
+   "headline_en": "Legal status of surveillance footage by the Verfassungsschutz",
+   "summary_en": "The article explains the legal framework regarding when the Verfassungsschutz in North Rhine-Westphalia is allowed to request footage from private surveillance cameras.",
+   "at": "2026-12-15T13:27:49.310Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Angriffe zielen verstärkt auf Backup-Systeme ab",
+   "summary_de": "Cyberkriminelle versuchen zunehmend, Sicherungssysteme zu zerstören, um die Wiederherstellung von Daten zu verhindern. Unternehmen sollten Backups daher als zentralen Sicherheitsfaktor betrachten.",
+   "headline_en": "Ransomware attacks increasingly target backup systems",
+   "summary_en": "Cybercriminals are increasingly trying to destroy backup systems to prevent data recovery. Companies should therefore treat backups as a core security control.",
+   "at": "2026-12-15T13:29:36.512Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/gmail-phishing-app-passwort-jaenner-2027/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail fordert angeblich App-Passwort für Gmail",
+   "summary_de": "Betrüger versenden E-Mails, die Nutzer zur Einrichtung eines App-Passworts für Gmail unter Druck setzen. Nutzer müssen jedoch nichts ändern, da es sich um eine betrügerische Nachricht handelt.",
+   "headline_en": "Phishing email falsely demands app password for Gmail",
+   "summary_en": "Scammers are sending emails claiming that an app password is required for Gmail. Users do not need to take any action as these messages are fraudulent.",
+   "at": "2026-12-15T13:31:19.016Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/gift-card-outages-leave-some-families-unable-to-pay-for-groceries": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitsvorfälle bei Gutscheinkarten beeinträchtigen Lebensmittelkäufe",
+   "summary_de": "Sicherheitsvorfälle bei drei europäischen Gutscheinanbietern führten zu Ausfällen. Betroffene Kunden konnten in einigen Fällen keine Lebensmittel mit ihren Gutscheinkarten bezahlen.",
+   "headline_en": "Security incidents at gift card providers disrupt grocery shopping",
+   "summary_en": "Security incidents at three European gift card providers caused service outages. This prevented some customers from using their gift cards to pay for groceries.",
+   "at": "2026-12-15T13:33:02.916Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/14/kontist-vorfall-dez-2026-situation-von-betroffenen-eine-woche-spaeter/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Fintech-Unternehmen Kontist nach Cyberangriff betroffen",
+   "summary_de": "Kunden des Fintech-Unternehmens Kontist haben nach einem Cybervorfall keinen Zugriff mehr auf ihre Bankkonten. Betroffene sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Fintech company Kontist affected by cyberattack",
+   "summary_en": "Customers of the fintech company Kontist have lost access to their bank accounts following a cyber incident. Affected users should monitor their accounts for suspicious activity.",
+   "at": "2026-12-15T13:34:48.155Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Hackerangriff auf russische Filmschule deckt Vorwürfe auf",
+   "summary_de": "Hacker haben die Webseite einer russischen Filmschule manipuliert, um Vorwürfe über sexuelle Belästigung durch einen Dozenten zu veröffentlichen. Der Vorfall betrifft primär interne Angelegenheiten der Bildungseinrichtung.",
+   "headline_en": "Hackers expose harassment allegations at Moscow film school",
+   "summary_en": "Hackers defaced a Russian film school's website to publish allegations of sexual harassment by an instructor. This incident primarily affects the internal operations of the institution.",
+   "at": "2026-12-15T13:36:38.002Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "USA: Sozialbehörde trennt Verbindungen zu Systemen der Arbeitslosenversicherung",
+   "summary_de": "Die US-Sozialbehörde SSA hat die Verbindungen zu staatlichen Systemen der Arbeitslosenversicherung vorübergehend unterbrochen. Diese Maßnahme dient dazu, die Ausbreitung möglicher Cyberangriffe zu verhindern.",
+   "headline_en": "USA: Social Security Administration cuts links to state unemployment systems",
+   "summary_en": "The US Social Security Administration has temporarily suspended connections to state unemployment insurance systems. This measure aims to prevent the spread of potential cyber incidents.",
+   "at": "2026-12-15T13:38:22.733Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163310.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Britische Geheimdienste beschuldigen Russland wegen Cyberangriffs",
+   "summary_de": "Der britische Geheimdienst macht den russischen FSB für einen Angriff auf die nationale Energieinfrastruktur verantwortlich. Diese Meldung betrifft primär staatliche Sicherheitsfragen.",
+   "headline_en": "British Intelligence Accuses Russia of Attacking Energy Infrastructure",
+   "summary_en": "British intelligence services have blamed the Russian FSB for a cyberattack on the UK's energy infrastructure. This news primarily concerns national security and state actors.",
+   "at": "2026-12-15T13:40:06.465Z",
    "model": "gemma4:12b"
   }
  }
