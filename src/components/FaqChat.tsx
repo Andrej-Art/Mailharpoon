@@ -90,7 +90,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           <Image src="/logo.png" alt="" width={512} height={438} className="h-7 w-auto" />
           <div className="leading-tight">
             <p className="text-sm font-semibold">{t.assistant}</p>
-            <p className="flex items-center gap-1.5 font-mono text-[11px] text-ok">
+            <p className="flex items-center gap-1.5 font-mono text-[14px] text-ok">
               <span className="size-1.5 animate-pulse rounded-full bg-ok" aria-hidden /> {t.online}
             </p>
           </div>
@@ -100,12 +100,12 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           {active !== null && (
             <>
               <div key={`q${active}`} className="ml-auto max-w-[85%] animate-[rise_.3s_ease-out]">
-                <p className="mb-1 text-right font-mono text-[10px] text-dim uppercase">{t.you}</p>
+                <p className="mb-1 text-right font-mono text-[14px] text-dim uppercase">{t.you}</p>
                 <p className="rounded-2xl rounded-br-sm bg-harpoon px-4 py-2.5 text-[15px] font-semibold text-void">{items[active][0]}</p>
               </div>
               <div key={`a${active}`} className="max-w-[92%] animate-[rise_.3s_ease-out]">
-                <p className="mb-1 font-mono text-[10px] text-dim uppercase">{t.assistant}</p>
-                <div className="rounded-2xl rounded-bl-sm border border-line bg-panel-2 px-4 py-3 text-[15px] leading-relaxed text-fg">
+                <p className="mb-1 font-mono text-[14px] text-dim uppercase">{t.assistant}</p>
+                <div className="rounded-2xl rounded-bl-sm border border-line bg-panel-2 px-4 py-3 text-body text-fg">
                   {typing ? (
                     <span className="flex gap-1 py-1.5" aria-hidden>
                       {[0, 1, 2].map((d) => (
@@ -124,10 +124,10 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
             </>
           )}
           <div className={clsx("mt-auto transition-opacity duration-500", done ? "opacity-100" : "pointer-events-none opacity-0")}>
-            <p className="mb-2 font-mono text-[10px] text-dim uppercase">{t.more}</p>
+            <p className="mb-2 font-mono text-[14px] text-dim uppercase">{t.more}</p>
             <div className="flex flex-wrap gap-2">
               {next.map((i) => (
-                <button key={i} type="button" onClick={() => ask(i)} className="focus-ring border border-line px-3 py-1.5 text-left text-[13px] text-muted hover:border-harpoon hover:text-fg">
+                <button key={i} type="button" onClick={() => ask(i)} className="focus-ring border border-line px-3 py-1.5 text-left text-[14px] text-muted hover:border-harpoon hover:text-fg">
                   {items[i][0]}
                 </button>
               ))}
@@ -141,7 +141,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           </span>
           <span className="min-w-0 leading-snug">
             <span className="block text-sm font-semibold">{t.contactTitle}</span>
-            <span className="block text-[13px] text-muted">
+            <span className="block text-[14px] text-muted">
               {t.contactText} <span className="font-mono break-all text-harpoon group-hover:underline">{CONTACT}</span>
             </span>
           </span>
@@ -171,7 +171,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           ))}
         </ol>
         {!shown.length && (
-          <p className="px-4 py-3 font-mono text-[13px] text-dim">
+          <p className="px-4 py-3 font-mono text-[14px] text-dim">
             {t.none}{" "}
             <a href={`mailto:${CONTACT}`} className="text-harpoon hover:underline">
               {CONTACT}

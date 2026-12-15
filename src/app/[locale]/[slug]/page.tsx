@@ -90,7 +90,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
           <Link href={`/${locale}#guides`} className="hover:text-fg">{t.nav.guides}</Link>
         </nav>
 
-        <Window as="article" id="guide" title={t.os.windows.guide} bodyClassName="p-0">
+        <Window as="article" id="guide" title={t.os.windows.guide} bodyClassName="p-0" hideTitle>
           {/* Header: title and intro, with the table of contents beside it */}
           <header className="relative grid overflow-hidden border-b border-line lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-harpoon)_18%,transparent),transparent_55%)]" />
@@ -150,7 +150,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
         </Window>
 
         {/* Check a link right from the article; the form hands it to the scanner on the home page */}
-        <Window as="aside" title={t.os.windows.alert} bodyClassName="relative overflow-hidden p-0">
+        <Window as="aside" title={t.os.windows.alert} bodyClassName="relative overflow-hidden p-0" hideTitle>
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,color-mix(in_srgb,var(--color-harpoon)_20%,transparent),transparent_60%)]" />
           <div className="relative grid items-center gap-6 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
             <div>
@@ -185,12 +185,12 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
             {others.map((o) => (
               <li key={o.id}>
                 <Link href={guidePath(locale, o)} className="group flex h-full flex-col border border-line p-6 transition-colors hover:border-harpoon hover:bg-panel-2">
-                  <span className="font-pixel text-[12px] text-dim">
+                  <span className="font-pixel text-[14px] text-dim">
                     {o.minutes} {t.guides.minutes}
                   </span>
                   <p className="mt-3 text-[17px] leading-snug font-semibold group-hover:text-harpoon">{o.content[locale].h1}</p>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{o.content[locale].description}</p>
-                  <span className="mt-5 font-pixel text-[13px] text-harpoon">{t.guides.read} →</span>
+                  <p className="mt-2 flex-1 text-body text-muted">{o.content[locale].description}</p>
+                  <span className="mt-5 font-pixel text-[14px] text-harpoon">{t.guides.read} →</span>
                 </Link>
               </li>
             ))}

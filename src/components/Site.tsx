@@ -2,7 +2,6 @@ import Link from "next/link";
 import { legalPagesLive } from "@/content/legal";
 import type { Dict, Locale } from "@/i18n";
 import { LangSwitch } from "./LangSwitch";
-import { Clock } from "./os/Clock";
 import { ThemeToggle } from "./os/ThemeToggle";
 
 const REPO = "https://github.com/Andrej-Art/Mailharpoon";
@@ -51,121 +50,99 @@ function navGroups(t: Dict, locale: Locale) {
   return { home, pages };
 }
 
-/** Top menu bar, as on a classic desktop OS. */
+/** Top bar: logo, the few pages people look for, one primary action. Everything else is in the menu. */
 export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; path?: string }) {
   const other = locale === "de" ? "en" : "de";
   const { home, pages } = navGroups(t, locale);
   const current = (href: string) => href === `/${locale}${path}`;
-  const item = "focus-ring navlink";
+  // The bar shows the help sections and the pages of their own except contact; the menu shows all.
+  const bar = [...home.slice(2, 4), ...pages.slice(0, 3)];
+  const menuLink = "flex min-h-11 items-center rounded-[8px] px-3 hover:bg-surface-2";
   return (
-    <header className="sticky top-0 z-50 bg-void/90 backdrop-blur-md">
-      <nav className="mx-auto flex h-11 max-w-[1400px] items-center justify-between gap-3 px-3 font-pixel text-[13px] sm:px-4">
-        <div className="flex min-w-0 items-center gap-1">
-          <Link href={`/${locale}`} className="focus-ring group flex shrink-0 items-center gap-2 px-1.5 py-1">
-            <Mark size={22} className="text-fg transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
-            <span className="brand-gradient text-[15px] font-semibold drop-shadow-[0_0_10px_rgb(255_46_151/0.35)]">Mailharpoon</span>
-            <span className="border border-line-strong px-1 font-mono text-[10px] uppercase leading-4 tracking-wider text-muted">Beta</span>
+    <header className="sticky top-0 z-50 border-b border-hairline bg-surface/95 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-3 text-[15px] font-medium sm:px-5">
+        <div className="flex min-w-0 items-center gap-4">
+          <Link href={`/${locale}`} className="focus-ring flex min-h-11 shrink-0 items-center gap-2.5 rounded-[10px] px-1.5">
+            <Mark size={26} className="text-ink" />
+            <span className="text-[17px] font-bold tracking-tight text-ink">Mailharpoon</span>
+            <span className="rounded-full bg-accent-soft px-2 text-[14px] leading-5 font-semibold text-accent">Beta</span>
           </Link>
-          <span className="mx-1 hidden h-4 w-px bg-gradient-to-b from-harpoon to-violet xl:block" />
-          <div className="hidden items-center xl:flex">
-            {home.map(([href, label]) => (
-              <Link key={href} href={href} className={item}>
-                {label}
-              </Link>
-            ))}
-            <span className="mx-2 h-4 w-px bg-gradient-to-b from-harpoon to-violet" aria-hidden />
-            {pages.map(([href, label]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={current(href) ? "page" : undefined}
-                className={item}
-              >
+          <div className="hidden items-center lg:flex">
+            {bar.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} className="focus-ring navlink">
                 {label}
               </Link>
             ))}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-3 text-muted">
-          {/* Below desktop width the menu items collapse into a classic drop-down menu */}
-          <details className="group relative xl:hidden">
-            <summary className="focus-ring cursor-pointer list-none border border-line-strong px-2 py-0.5 text-fg group-open:bg-harpoon group-open:text-void">
-              {t.nav.menu}
-            </summary>
-            <div className="win absolute right-0 mt-2 w-60 py-1">
-              <p className="px-4 pt-2 pb-1 text-[11px] text-dim uppercase">{t.nav.home}</p>
-              {home.map(([href, label]) => (
-                <Link key={href} href={href} className="block px-4 py-2.5 text-fg hover:bg-harpoon hover:text-void">
-                  {label}
-                </Link>
-              ))}
-              <p className="mt-1 border-t border-line px-4 pt-3 pb-1 text-[11px] text-dim uppercase">{t.nav.pages}</p>
-              {pages.map(([href, label]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={current(href) ? "page" : undefined}
-                  className={`block px-4 py-2.5 hover:bg-harpoon hover:text-void ${current(href) ? "text-harpoon" : "text-fg"}`}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </details>
-          <span className="hidden items-center gap-1.5 xl:flex">
-            <span className="size-1.5 animate-pulse rounded-full bg-ok shadow-[0_0_6px_var(--color-ok)]" aria-hidden />
-            <Clock locale={locale} />
-          </span>
-          <Link href={`/${locale}#scanner`} className="focus-ring hidden border border-harpoon bg-harpoon px-3 py-1 text-void shadow-[0_0_14px_rgb(255_46_151/0.45)] transition-shadow hover:shadow-[0_0_22px_rgb(255_46_151/0.8)] sm:inline-block">
+        <div className="flex shrink-0 items-center gap-1">
+          <Link href={`/${locale}#scanner`} className="btn btn-primary mr-2 hidden min-h-11 px-4 text-[15px] sm:inline-flex">
             {t.nav.scan}
           </Link>
-          <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="focus-ring p-1 transition-colors hover:text-harpoon">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden>
+          <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="focus-ring hidden size-11 place-items-center rounded-[10px] text-ink-muted hover:bg-surface-2 hover:text-ink sm:grid">
+            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden>
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
             </svg>
           </a>
           <ThemeToggle labels={{ light: t.nav.lightMode, dark: t.nav.darkMode }} />
           <LangSwitch to={other} href={`/${other}${path}`} />
+          <details className="group relative">
+            <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center rounded-[10px] border border-control px-3.5 text-ink group-open:bg-surface-2">
+              {t.nav.menu}
+            </summary>
+            <div className="win absolute right-0 mt-2 w-72 p-2 shadow-[0_12px_32px_rgb(0_0_0/0.25)]">
+              <p className="eyebrow px-3 pt-2 pb-1">{t.nav.home}</p>
+              {home.map(([href, label]) => (
+                <Link key={href} href={href} className={`${menuLink} text-ink`}>
+                  {label}
+                </Link>
+              ))}
+              <p className="eyebrow mt-2 border-t border-hairline px-3 pt-3 pb-1">{t.nav.pages}</p>
+              {pages.map(([href, label]) => (
+                <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} className={`${menuLink} ${current(href) ? "text-accent" : "text-ink"}`}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </details>
         </div>
       </nav>
-      {/* The logo's stripe colours as a slowly moving neon line under the bar */}
-      <div className="neon-bar h-0.5 opacity-90" aria-hidden />
     </header>
   );
 }
 
-/** Bottom status bar. */
+/** Footer: all pages, legal links, disclaimer. */
 export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
   return (
-    <footer className="mt-20 border-t border-chrome bg-void">
-      <div className="mx-auto grid max-w-[1400px] gap-8 px-4 py-10 md:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="mt-24 border-t border-hairline bg-surface">
+      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-12 sm:px-5 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5 font-pixel text-lg">
+          <div className="flex items-center gap-2.5 text-lg font-bold">
             <Mark size={28} className="text-fg" />
             Mailharpoon
           </div>
-          <p className="mt-3 max-w-sm text-sm text-muted">{t.footer.tagline}</p>
-          <p className="mt-3 max-w-sm text-xs text-dim">{t.footer.disclaimer}</p>
+          <p className="mt-3 max-w-sm text-[15px] text-ink-muted">{t.footer.tagline}</p>
+          <p className="mt-3 max-w-sm text-[14px] text-ink-faint">{t.footer.disclaimer}</p>
         </div>
-        <ul className="space-y-1.5 font-pixel text-[13px] text-muted">
+        <ul className="text-[15px] text-ink-muted">
           {[...navGroups(t, locale).home, ...navGroups(t, locale).pages].map(([href, label]) => (
             <li key={href}>
-              <Link className="hover:text-harpoon" href={href}>
+              <Link className="inline-flex min-h-10 items-center hover:text-ink" href={href}>
                 {label}
               </Link>
             </li>
           ))}
         </ul>
-        <ul className="space-y-1.5 font-pixel text-[13px] text-muted">
-          <li><a className="hover:text-harpoon" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></li>
+        <ul className="text-[15px] text-ink-muted">
+          <li><a className="inline-flex min-h-10 items-center hover:text-ink" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></li>
           {legalPagesLive() && (
             <>
-              <li><Link className="hover:text-harpoon" href={`/${locale}/impressum`}>{t.footer.imprint}</Link></li>
-              <li><Link className="hover:text-harpoon" href={`/${locale}/datenschutz`}>{t.footer.privacy}</Link></li>
+              <li><Link className="inline-flex min-h-10 items-center hover:text-ink" href={`/${locale}/impressum`}>{t.footer.imprint}</Link></li>
+              <li><Link className="inline-flex min-h-10 items-center hover:text-ink" href={`/${locale}/datenschutz`}>{t.footer.privacy}</Link></li>
             </>
           )}
-          <li className="text-dim">{t.footer.rights}</li>
-          <li className="text-dim">{t.footer.made}</li>
+          <li className="py-2 text-[14px] text-ink-faint">{t.footer.rights}</li>
+          <li className="py-2 text-[14px] text-ink-faint">{t.footer.made}</li>
         </ul>
       </div>
     </footer>

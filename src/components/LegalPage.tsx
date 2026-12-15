@@ -9,7 +9,7 @@ import type { Dict, Locale } from "@/i18n";
 export function LegalPage({ t, locale, path, title, lead, updated, sections }: { t: Dict; locale: Locale; path: string; title: string; lead: string; updated?: string; sections: LegalSection[] }) {
   if (!legalPagesLive()) notFound();
   const para = (text: string, key: string) => (
-    <p key={key} className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-muted first:mt-0">
+    <p key={key} className="mt-3 text-body whitespace-pre-line text-muted first:mt-0">
       {text}
     </p>
   );
@@ -22,11 +22,11 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
           <span>/</span>
           <span>{title}</span>
         </nav>
-        <Window title={title}>
-          <div className="max-w-3xl">
+        <Window title={title} hideTitle>
+          <div className="max-w-[68ch]">
             <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>
-            {updated && <p className="mt-3 font-mono text-[12px] text-dim">{updated}</p>}
+            {updated && <p className="mt-3 font-mono text-[14px] text-dim">{updated}</p>}
             <div className="mt-10 space-y-9">
               {sections.map((s) => (
                 <section key={s.h}>
@@ -35,7 +35,7 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
                   {s.list && (
                     <ul className="mt-3 space-y-2">
                       {s.list.map((x) => (
-                        <li key={x} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+                        <li key={x} className="flex gap-3 text-body text-muted">
                           <span className="mt-2.5 size-1.5 shrink-0 bg-harpoon" aria-hidden />
                           <span>{x}</span>
                         </li>
