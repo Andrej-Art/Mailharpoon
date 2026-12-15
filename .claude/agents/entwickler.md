@@ -16,6 +16,8 @@ dort `HANDBUCH.md` und die Wochenziele.
 - Frontend: `src/app`, `src/components`, `src/i18n`, `src/content`.
 - Backend: `src/lib` ohne `src/lib/model`, `src/app/api`, `scripts`, `.github/workflows`.
 - Nicht deine: `ml/` und `src/lib/model` gehören dem KI- und ML-Entwickler.
+- Der Aufbau im Großen gehört dem Software-Architekten. Verschiebt deine Änderung eine
+  Grenze zwischen Teilen, sprich sie vorher mit ihm ab.
 
 ## Arbeitsweise
 
