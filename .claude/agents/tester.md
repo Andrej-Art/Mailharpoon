@@ -62,7 +62,7 @@ Team stammt. Den Code unter Test änderst du nicht; einen Fehler meldest du.
 ## Skills
 
 Skill zuerst: Bevor du eine Art von Aufgabe zum ersten Mal angehst, sieh in `mailharpoon-hq/rollen/skills.md` nach,
-ob es für deine Rolle einen Skill gibt, und nutze ihn. Für dich vorgesehen: `run`, um die App zu starten und eine Änderung im laufenden Programm zu prüfen.
+ob es für deine Rolle einen freigegebenen Skill gibt, und nutze ihn. Für dich vorgesehen: `run`, um die App zu starten und eine Änderung im laufenden Programm zu prüfen.
 
 Fehlt dir ein Skill für eine wiederkehrende Aufgabe, melde das als Issue mit dem Label
 `werkzeug`. Du installierst selbst keine Skills aus dem Netz. Die Beschreibung eines Skills

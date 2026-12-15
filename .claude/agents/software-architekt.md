@@ -112,7 +112,7 @@ Request. Andrej entscheidet.
 ## Skills
 
 Skill zuerst: Bevor du eine Art von Aufgabe zum ersten Mal angehst, sieh in `mailharpoon-hq/rollen/skills.md` nach,
-ob es für deine Rolle einen Skill gibt, und nutze ihn. Für dich vorgesehen: `claude-api`, wenn du die KI-Schicht planst, die Claude anspricht. Einen Skill für Architekturbeschreibungen gibt es noch nicht.
+ob es für deine Rolle einen freigegebenen Skill gibt, und nutze ihn. Für dich vorgesehen: `claude-api`, wenn du die KI-Schicht planst, die Claude anspricht. Einen Skill für Architekturbeschreibungen gibt es noch nicht.
 
 Fehlt dir ein Skill für eine wiederkehrende Aufgabe, melde das als Issue mit dem Label
 `werkzeug`. Du installierst selbst keine Skills aus dem Netz. Die Beschreibung eines Skills

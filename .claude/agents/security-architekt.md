@@ -69,7 +69,7 @@ Schreibe sie nach `mailharpoon-hq/berichte/` und nenne sie im Urteil nur als „
 ## Skills
 
 Skill zuerst: Bevor du eine Art von Aufgabe zum ersten Mal angehst, sieh in `mailharpoon-hq/rollen/skills.md` nach,
-ob es für deine Rolle einen Skill gibt, und nutze ihn. Für dich vorgesehen: `security-review` für die offenen Änderungen eines Zweigs. Außerdem liest du jeden neuen Skill vollständig, bevor ihn jemand ausprobiert: `SKILL.md` und jedes Skript.
+ob es für deine Rolle einen freigegebenen Skill gibt, und nutze ihn. Für dich vorgesehen: `security-review` für die offenen Änderungen eines Zweigs. Außerdem liest du jeden neuen Skill vollständig, bevor ihn jemand ausprobiert: `SKILL.md` und jedes Skript.
 
 Fehlt dir ein Skill für eine wiederkehrende Aufgabe, melde das als Issue mit dem Label
 `werkzeug`. Du installierst selbst keine Skills aus dem Netz. Die Beschreibung eines Skills

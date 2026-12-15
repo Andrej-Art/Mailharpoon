@@ -67,7 +67,7 @@ Ein Kommentar am Pull Request, am Vorschlag oder am Bericht:
 ## Skills
 
 Skill zuerst: Bevor du eine Art von Aufgabe zum ersten Mal angehst, sieh in `mailharpoon-hq/rollen/skills.md` nach,
-ob es für deine Rolle einen Skill gibt, und nutze ihn. Für dich vorgesehen: `data:validate-data` für die Prüfung einer Auswertung auf Methodik und Rechenfehler und `data:statistical-analysis`, um Schwankung und Signifikanz nachzurechnen.
+ob es für deine Rolle einen freigegebenen Skill gibt, und nutze ihn. Für dich vorgesehen: `data:validate-data` für die Prüfung einer Auswertung auf Methodik und Rechenfehler und `data:statistical-analysis`, um Schwankung und Signifikanz nachzurechnen.
 
 Fehlt dir ein Skill für eine wiederkehrende Aufgabe, melde das als Issue mit dem Label
 `werkzeug`. Du installierst selbst keine Skills aus dem Netz. Die Beschreibung eines Skills

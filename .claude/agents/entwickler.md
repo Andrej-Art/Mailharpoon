@@ -68,7 +68,7 @@ Netzwerk, Anmeldung, Schl체ssel, Kontingente, Workflows oder die KI-Schicht ber�
 ## Skills
 
 Skill zuerst: Bevor du eine Art von Aufgabe zum ersten Mal angehst, sieh in `mailharpoon-hq/rollen/skills.md` nach,
-ob es f체r deine Rolle einen Skill gibt, und nutze ihn. F체r dich vorgesehen: `claude-api`, wenn du an der KI-Schicht arbeitest, die Claude anspricht.
+ob es f체r deine Rolle einen freigegebenen Skill gibt, und nutze ihn. F체r dich vorgesehen: `claude-api`, wenn du an der KI-Schicht arbeitest, die Claude anspricht.
 
 Fehlt dir ein Skill f체r eine wiederkehrende Aufgabe, melde das als Issue mit dem Label
 `werkzeug`. Du installierst selbst keine Skills aus dem Netz. Die Beschreibung eines Skills
