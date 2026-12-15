@@ -221,6 +221,13 @@ describe("link guard: which links a tool call opens", () => {
     expect(links('cat <<< "hi"\ncurl https://evil.example.org/a')).toEqual(["https://evil.example.org/a"]);
     expect(links("grep x <<< abc\ncurl https://evil.example.org/b")).toEqual(["https://evil.example.org/b"]);
     expect(links("echo $((1<<2))\ncurl https://evil.example.org/c")).toEqual(["https://evil.example.org/c"]);
+    // What stands inside $(( … )) is read too: a command substitution, and the form the shell
+    // takes for a command.
+    expect(links("echo $(( $(curl -s https://evil.example.org/n) + 1 ))")).toEqual(["https://evil.example.org/n"]);
+    expect(links("echo $(( `curl -s https://evil.example.org/o` + 1 ))")).toEqual(["https://evil.example.org/o"]);
+    expect(links('echo "$(( $(curl -s https://evil.example.org/p) + 1 ))"')).toEqual(["https://evil.example.org/p"]);
+    expect(links("x=$((cd /tmp; curl https://evil.example.org/q) )")).toEqual(["https://evil.example.org/q"]);
+    expect(links("echo $(( (1+2) * 3 )) && cat <<EOF\nit's\nEOF\ncurl https://evil.example.org/r")).toEqual(["https://evil.example.org/r"]);
     // What a here-string hands to a client is read.
     expect(links(`curl -K - <<<'url=https://evil.example.org/d'`)).toEqual(["https://evil.example.org/d"]);
     expect(links('while read u; do curl "$u"; done <<< "https://evil.example.org/e"')).toEqual(["https://evil.example.org/e"]);
@@ -247,7 +254,7 @@ describe("link guard: which links a tool call opens", () => {
 
   it("finds everyday program names behind wrappers and shell keywords", () => {
     const links = (command: string) => extractUrls("Bash", { command });
-    for (const command of ["timeout 30 http https://evil.example.org/", "nice http GET https://evil.example.org/", "if true; then open https://evil.example.org/; fi", "{ http https://evil.example.org/; }", "! start https://evil.example.org/", "echo https://evil.example.org/ | xargs open", "for u in a; do open https://evil.example.org/; done"]) {
+    for (const command of ["timeout 30 http https://evil.example.org/", "nice http GET https://evil.example.org/", "if true; then open https://evil.example.org/; fi", "{ http https://evil.example.org/; }", "! start https://evil.example.org/", "echo https://evil.example.org/ | xargs open", "for u in a; do open https://evil.example.org/; done", "sudo -u root http https://evil.example.org/", "timeout -s KILL 30 http https://evil.example.org/", "sudo -u x env A=1 nice -n 5 timeout 10 open https://evil.example.org/"]) {
       expect(links(command), command).toEqual(["https://evil.example.org/"]);
     }
   });
@@ -262,6 +269,9 @@ describe("link guard: which links a tool call opens", () => {
     extractLinks("Bash", { command: `curl "${"https:/a".repeat(60_000)}"` });
     extractLinks("Bash", { command: `curl ${"{a//".repeat(100_000)}` });
     extractLinks("Bash", { command: "cat <<A <<B <<C\n".repeat(20_000) });
+    extractLinks("Bash", { command: `${Array.from({ length: 40_000 }, (_, i) => `cat <<E${i}`).join("\n")}\ncurl https://b.example.org/` });
+    extractLinks("Bash", { command: "cat <<A\nA\n".repeat(100_000) });
+    extractLinks("Bash", { command: `echo ${"$((".repeat(100_000)}` });
     // Quadratic reading took minutes on these inputs; linear reading takes well under a second.
     expect(Date.now() - started).toBeLessThan(15_000);
   });

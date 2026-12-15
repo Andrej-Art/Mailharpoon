@@ -179,19 +179,48 @@ function shellWords(command) {
   /** @type {any} */
   const words = [];
   const docs = [];
-  // End words that were looked for once and are not there: not looked for again, so that many
-  // false here-documents do not each read the rest of the command.
-  const absent = new Set();
-  let text = null, ansi = false, sub = false, atStart = true, afterPrefix = false;
+  // Where each line of the command starts, by its text: looked up when a here-document needs
+  // its end word, so that many here-documents do not each read the rest of the command.
+  let lines = null;
+  const lineStarts = (word, tabs) => {
+    if (!lines) {
+      lines = { exact: new Map(), tabbed: new Map() };
+      const note = (map, key, at) => (map.get(key) ?? map.set(key, []).get(key)).push(at);
+      for (let at = 0; at <= command.length; ) {
+        const stop = command.indexOf("\n", at);
+        const line = command.slice(at, stop === -1 ? command.length : stop).replace(/\r$/, "");
+        note(lines.exact, line, at);
+        note(lines.tabbed, line.replace(/^\t+/, ""), at);
+        if (stop === -1) break;
+        at = stop + 1;
+      }
+    }
+    return (tabs ? lines.tabbed : lines.exact).get(word) ?? [];
+  };
+  /** The start of the first line after `from` that is the end word, or -1. */
+  const endLine = (doc, from) => {
+    const starts = lineStarts(doc.word, doc.tabs);
+    // The search only ever moves forward, so each list is walked once.
+    let n = starts.seen ?? 0;
+    while (n < starts.length && starts[n] < from) n++;
+    starts.seen = n;
+    return n < starts.length ? starts[n] : -1;
+  };
+  // Inside $(( … )) a << is a shift, not a here-document.
+  let arithmetic = 0;
+  let text = null, ansi = false, sub = false, atStart = true, afterPrefix = false, afterOption = false;
   const add = (s) => (text = (text ?? "") + s);
   const end = () => {
     if (text !== null) {
       words.push({ text, first: atStart, ansi, sub, doc: false });
       // An assignment (A=1 cmd), a word like sudo, and the options and numbers behind such a
       // word (timeout -k 5 30 cmd) leave the next word in command position.
+      // The word behind an option may be its value (sudo -u root cmd), so it keeps the position too.
       const prefix = PREFIXES.has(text);
-      atStart = atStart && (prefix || /^[A-Za-z_]\w*=/.test(text) || (afterPrefix && /^(-|\d)/.test(text)));
+      const option = afterPrefix && /^-/.test(text);
+      atStart = atStart && (prefix || option || /^[A-Za-z_]\w*=/.test(text) || (afterPrefix && (afterOption || /^\d/.test(text))));
       afterPrefix = atStart && (prefix || afterPrefix);
+      afterOption = atStart && option;
     }
     text = null;
     ansi = sub = false;
@@ -227,19 +256,21 @@ function shellWords(command) {
       const stop = command.indexOf("\n", i);
       i = (stop === -1 ? command.length : stop) - 1;
     } else if (c === "$" && command.startsWith("((", i + 1)) {
-      // Arithmetic: $((1<<2)) holds no words, and its << starts no here-document.
-      let depth = 0, j = i + 1;
-      for (; j < command.length; j++) {
-        if (command[j] === "(") depth++;
-        else if (command[j] === ")" && --depth === 0) break;
-      }
-      add(command.slice(i, j + 1));
-      i = j;
+      // Arithmetic. What stands inside is read like the rest: it can hold $(…), and the shell
+      // takes $((cmd) ) for a command.
+      end();
+      arithmetic++;
+      atStart = true;
+      i += 2;
+    } else if (c === ")" && command[i + 1] === ")" && arithmetic > 0) {
+      end();
+      arithmetic--;
+      i++;
     } else if (c === "<" && command.startsWith("<<", i + 1)) {
       // A here-string (<<< word): the word behind it is an ordinary word.
       end();
       i += 2;
-    } else if (c === "<" && command[i + 1] === "<") {
+    } else if (c === "<" && command[i + 1] === "<" && arithmetic === 0) {
       // A here-document: remember its end word, the text follows after this line.
       end();
       let j = i + 2;
@@ -256,28 +287,15 @@ function shellWords(command) {
     } else if (c === "\n") {
       end();
       atStart = true;
-      afterPrefix = false;
+      afterPrefix = afterOption = false;
       for (const doc of docs.splice(0)) {
-        if (absent.has(doc.word)) break;
         const from = i + 1;
-        let stop = -1, next = from;
-        while (next <= command.length) {
-          const lineEnd = command.indexOf("\n", next);
-          const line = command.slice(next, lineEnd === -1 ? command.length : lineEnd).replace(/\r$/, "");
-          if ((doc.tabs ? line.replace(/^\t+/, "") : line) === doc.word) {
-            stop = next;
-            i = (lineEnd === -1 ? command.length : lineEnd) - 1;
-            break;
-          }
-          if (lineEnd === -1) break;
-          next = lineEnd + 1;
-        }
+        const stop = endLine(doc, from);
         // No end word: this was no here-document after all, or the shell runs on without one.
         // Either way the lines that follow are read as commands, not swallowed as text.
-        if (stop === -1) {
-          absent.add(doc.word);
-          break;
-        }
+        if (stop === -1) break;
+        const lineEnd = command.indexOf("\n", stop);
+        i = (lineEnd === -1 ? command.length : lineEnd) - 1;
         const body = command.slice(from, stop);
         words.push({ text: body, first: false, ansi: false, sub: doc.expands && /\$\(|`/.test(body), doc: true });
       }
@@ -285,7 +303,7 @@ function shellWords(command) {
     else if (";|&()`".includes(c)) {
       end();
       atStart = true;
-      afterPrefix = false;
+      afterPrefix = afterOption = false;
     } else add(c);
   }
   end();
