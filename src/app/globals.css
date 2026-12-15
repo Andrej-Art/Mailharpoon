@@ -99,6 +99,7 @@
 
 html { scroll-behavior: smooth; color-scheme: dark; overflow-x: clip; font-size: 106.25%; }
 body {
+  line-height: 1.6;
   background-color: var(--color-desk);
   /* Fine dither like an old desktop pattern */
   background-image: radial-gradient(var(--dither, rgb(255 255 255 / 0.035)) 1px, transparent 1px);
@@ -131,8 +132,8 @@ body {
     padding-block: 5px;
   }
   .win-title {
-    @apply relative z-10 border border-chrome bg-harpoon px-4 py-1.5 font-pixel text-[16px] leading-none tracking-wide text-void sm:text-[17px];
-    box-shadow: 3px 3px 0 0 var(--color-chrome), 0 0 16px rgb(255 46 151 / 0.45);
+    @apply relative z-10 border border-chrome bg-harpoon px-3 py-1 font-sans text-[14px] font-semibold leading-none tracking-normal text-void sm:text-[15px];
+    box-shadow: 2px 2px 0 0 var(--color-chrome);
   }
   .win-box {
     @apply absolute top-1/2 z-10 size-4 -translate-y-1/2 border border-chrome bg-panel;
@@ -147,7 +148,8 @@ body {
     @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-chrome px-3 py-0.5 font-mono text-[13px] font-bold whitespace-nowrap text-void;
   }
 
-  .notice { @apply border-violet bg-[#1d0f33] text-chrome; box-shadow: inset 0 0 0 3px #1d0f33, inset 0 0 0 4px var(--color-chrome), 6px 6px 0 0 rgb(0 0 0 / 0.8); }
+  /* Uses theme tokens so the text keeps its contrast in light mode. */
+  .notice { @apply border-violet bg-panel-2 text-fg; box-shadow: inset 0 0 0 3px var(--color-panel-2), inset 0 0 0 4px var(--color-chrome), 6px 6px 0 0 rgb(0 0 0 / 0.8); }
   .tui-btn {
     @apply inline-flex items-center bg-chrome px-4 py-0.5 font-mono text-[13px] font-bold text-void;
     box-shadow: 5px 5px 0 0 rgb(0 0 0 / 0.9);
@@ -159,7 +161,7 @@ body {
 
   /* ---------- Legacy component names, restyled ---------- */
   .panel { @apply border border-line bg-panel/90; }
-  .label { @apply font-pixel text-[12px] tracking-[0.08em] text-muted uppercase; }
+  .label { @apply font-sans text-[13px] font-semibold tracking-[0.06em] text-muted uppercase; }
   .btn {
     @apply inline-flex items-center justify-center gap-2 border border-chrome bg-panel px-5 py-2.5 font-pixel text-[14px] tracking-wide text-fg uppercase transition-[transform,box-shadow];
     box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.8);
@@ -236,6 +238,8 @@ body {
   :root:not([data-theme="dark"]) .crt { display: none; }
 }
 .crt {
+  /* Probe: overlay off, the scanlines sat on top of body text. */
+  display: none;
   pointer-events: none;
   position: fixed;
   inset: 0;

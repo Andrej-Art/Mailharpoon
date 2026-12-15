@@ -59,7 +59,7 @@ export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; pat
   const item = "focus-ring navlink";
   return (
     <header className="sticky top-0 z-50 bg-void/90 backdrop-blur-md">
-      <nav className="mx-auto flex h-11 max-w-[1400px] items-center justify-between gap-3 px-3 font-pixel text-[13px] sm:px-4">
+      <nav className="mx-auto flex h-11 max-w-[1400px] items-center justify-between gap-3 px-3 font-sans text-[14px] font-medium sm:px-4">
         <div className="flex min-w-0 items-center gap-1">
           <Link href={`/${locale}`} className="focus-ring group flex shrink-0 items-center gap-2 px-1.5 py-1">
             <Mark size={22} className="text-fg transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
@@ -147,7 +147,7 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
           <p className="mt-3 max-w-sm text-sm text-muted">{t.footer.tagline}</p>
           <p className="mt-3 max-w-sm text-xs text-dim">{t.footer.disclaimer}</p>
         </div>
-        <ul className="space-y-1.5 font-pixel text-[13px] text-muted">
+        <ul className="space-y-1 font-sans text-[15px] text-muted">
           {[...navGroups(t, locale).home, ...navGroups(t, locale).pages].map(([href, label]) => (
             <li key={href}>
               <Link className="hover:text-harpoon" href={href}>
@@ -156,7 +156,7 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
             </li>
           ))}
         </ul>
-        <ul className="space-y-1.5 font-pixel text-[13px] text-muted">
+        <ul className="space-y-1 font-sans text-[15px] text-muted">
           <li><a className="hover:text-harpoon" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></li>
           {legalPagesLive() && (
             <>
