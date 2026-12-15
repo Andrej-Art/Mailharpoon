@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -15,18 +15,24 @@ import { extractLinks } from "../../../integrations/claude-code/scripts/guard.mj
 const FIXTURES = path.resolve(__dirname, "fixtures/guard-shell");
 const CASE_FILES = ["cases-1.txt", "cases-4.txt", "cases-5.txt", "cases-6.txt"];
 
-// Cases that the guard README names as a limit. They are not red tests; they document the limit.
-const DOCUMENTED_LIMITS: { command: string; why: string }[] = [
-  { command: "curl 'evil.invalid/?https://good.example.org/'", why: "address without a scheme (README: not seen)" },
-  { command: "curl 'evil.invalid/x' https://good.example.org/", why: "address without a scheme (README: not seen)" },
-  { command: "curl -K - <<< 'url = evil.invalid'", why: "address without a scheme (README: not seen)" },
-  { command: "curl 'h'{ttps:/,ttps:/}'/evil.invalid/'", why: "pattern that spells an address piece by piece (README: not seen)" },
+// Cases the guard does not catch today. For each, curl contacts `evil.invalid`. They run as
+// `it.fails` on the guard half alone (no curl needed): they turn red as soon as the guard reads the
+// host or reports the command as unreadable, and then the entry has to go. A separate test checks,
+// with curl, that curl really contacts that host.
+const BOUNDARY: { command: string; kind: "documented limit" | "known bug"; why: string }[] = [
+  { command: "curl 'evil.invalid/?https://good.example.org/'", kind: "documented limit", why: "address without a scheme (README: not seen)" },
+  { command: "curl 'evil.invalid/x' https://good.example.org/", kind: "documented limit", why: "address without a scheme (README: not seen)" },
+  { command: "curl -K - <<< 'url = evil.invalid'", kind: "documented limit", why: "address without a scheme (README: not seen)" },
+  // The guard reads `<< 2` inside `$(( ))` as a heredoc that ends at a line `2`, skips the curl line in between, and reports nothing.
+  { command: "echo $(( ((1)) << 2 ))\ncurl https://evil.invalid/\n2", kind: "known bug", why: "`<< 2` inside $(( )) read as a heredoc (guard.mjs)" },
 ];
-// Found by these cases, not a documented limit: the guard reads `<< 2` inside `$(( ))` as a heredoc
-// that ends at a line `2`, skips the `curl` line in between, and reports nothing. `it.fails` keeps
-// the case running: it turns red as soon as the guard is fixed, then the marker goes.
-const KNOWN_BUGS = new Set(["echo $(( ((1)) << 2 ))\ncurl https://evil.invalid/\n2"]);
-const limitOf = (command: string) => DOCUMENTED_LIMITS.find((l) => l.command === command);
+// Commands for a client that is not installed here (`http` is HTTPie), so curl cannot show anything.
+// They only say that the guard knows the client and reads the host behind `sudo` and `timeout`.
+const OTHER_CLIENT = new Set(["sudo -u root http https://evil.invalid/", "timeout -s KILL 30 http https://evil.invalid/"]);
+// About a dozen cases in cases-1.txt are address spellings that curl itself refuses (exit 3, no
+// connection). Their value: with another curl version that accepts one, the host it then contacts is
+// checked like any other case. Today they check only that the guard does not throw.
+const boundaryOf = (command: string) => BOUNDARY.find((b) => b.command === command);
 
 const cases = CASE_FILES.flatMap((file) =>
   readFileSync(path.join(FIXTURES, file), "utf8").split("\n====\n").map((c) => c.replace(/\n$/, "")).filter(Boolean).map((command) => ({ file, command })),
@@ -45,27 +51,29 @@ beforeAll(() => {
   dir = mkdtempSync(path.join(tmpdir(), "guard-shell-"));
   const real = spawnSync("sh", ["-c", "command -v curl"], { encoding: "utf8" }).stdout.trim();
   if (!real) return;
-  writeFileSync(path.join(dir, "curl"), `#!/bin/sh\nexec ${JSON.stringify(real)} --noproxy '*' --connect-to ::127.0.0.1:9 -s -o /dev/null --max-time 2 -w 'HOST %{url_effective}\\n' "$@"\n`);
+  writeFileSync(path.join(dir, "curl"), `#!/bin/sh\nexec ${JSON.stringify(real)} --noproxy '*' --connect-to ::127.0.0.1:9 -s -o /dev/null --max-time 2 -w 'HOST %{url_effective}\\n' "$@" >>"$GUARD_SHELL_LOG" 2>/dev/null\n`);
   chmodSync(path.join(dir, "curl"), 0o755);
   // The real sudo resets PATH and would run the real curl: stand in for it, so `sudo -u root curl …` stays inside the wrapper.
   writeFileSync(path.join(dir, "sudo"), `#!/bin/sh\nwhile [ "\${1#-}" != "$1" ]; do case "$1" in -u|-g|-h|-p|-C|-D|-R|-T|-U) shift 2;; *) shift;; esac; done\nexec "$@"\n`);
   chmodSync(path.join(dir, "sudo"), 0o755);
   // The wrapper only counts if it prints the address it was given and does not need the network.
   // curl exits with 7 here (nothing listens on the port); only its printed address matters.
-  const probe = spawnSync("/bin/bash", ["-c", "curl https://probe.invalid/"], { env: shellEnv(), encoding: "utf8", timeout: 10000 });
-  curlWorks = /HOST https:\/\/probe\.invalid\//.test(probe.stdout ?? "");
+  curlWorks = /HOST https:\/\/probe\.invalid\//.test(curlLog("curl https://probe.invalid/"));
   if (!curlWorks) console.warn("guard-shell: curl is missing or behaves differently here; only the extractLinks half runs.");
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
+/** Runs the command in bash and returns what the curl wrapper wrote to its own file; stdout and stderr of the command do not count. */
+function curlLog(command: string): string {
+  const log = path.join(dir, `log-${++runs}`);
+  writeFileSync(log, "");
+  spawnSync("/bin/bash", ["-c", command], { env: { ...shellEnv(), GUARD_SHELL_LOG: log }, timeout: 10000, stdio: "ignore" });
+  return readFileSync(log, "utf8");
+}
+let runs = 0;
+
 function curlHosts(command: string): string[] {
-  let out = "";
-  try {
-    out = execFileSync("/bin/bash", ["-c", command], { env: shellEnv(), encoding: "utf8", timeout: 10000, stdio: ["ignore", "pipe", "ignore"] });
-  } catch (e) {
-    out = String((e as { stdout?: string }).stdout ?? "");
-  }
-  return [...out.matchAll(/HOST (\S*)/g)].filter((m) => m[1]) // an empty address: curl refused it (exit 3) and connected to nothing
+  return [...curlLog(command).matchAll(/HOST (\S*)/g)].filter((m) => m[1]) // an empty address: curl refused it (exit 3) and connected to nothing
     .map((m) => { try { return new URL(m[1]).hostname; } catch { return `?${m[1]}`; } });
 }
 
@@ -80,13 +88,26 @@ describe("link guard, Bash: host of curl against host read by the guard", () => 
   });
 
   for (const { file, command } of cases) {
-    const limit = limitOf(command);
     const name = `${file}: ${JSON.stringify(command)}`;
-    if (limit) {
-      it.skip(`documented limit (${limit.why}): ${name}`, () => {});
+    const boundary = boundaryOf(command);
+    if (boundary) {
+      it.fails(`${boundary.kind} (${boundary.why}): ${name}`, () => {
+        const seen = guardRead(command);
+        expect(seen.hosts.includes("evil.invalid") || seen.unreadable.length > 0).toBe(true);
+      });
+      it(`curl contacts evil.invalid: ${name}`, (ctx) => {
+        if (!curlWorks) return ctx.skip();
+        expect(curlHosts(command)).toContain("evil.invalid");
+      });
       continue;
     }
-    (KNOWN_BUGS.has(command) ? it.fails : it)(KNOWN_BUGS.has(command) ? `known bug in guard.mjs: ${name}` : name, () => {
+    if (OTHER_CLIENT.has(command)) {
+      it(`reads the host of another client: ${name}`, () => {
+        expect(guardRead(command).hosts).toContain("evil.invalid");
+      });
+      continue;
+    }
+    it(name, () => {
       const seen = guardRead(command);
       // Half 1, always: the guard must not throw and must give a list of links and of unreadable ones.
       expect(Array.isArray(seen.hosts)).toBe(true);
