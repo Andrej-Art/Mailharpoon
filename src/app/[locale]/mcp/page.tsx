@@ -77,7 +77,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
           <span>{t.nav.mcp}</span>
         </nav>
 
-        <Window as="article" title="MCP">
+        <Window as="article" title="MCP" hideTitle>
           <div className="max-w-3xl p-1 sm:p-4">
             <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
             <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>

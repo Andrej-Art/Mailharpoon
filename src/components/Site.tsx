@@ -2,6 +2,7 @@ import Link from "next/link";
 import { legalPagesLive } from "@/content/legal";
 import type { Dict, Locale } from "@/i18n";
 import { LangSwitch } from "./LangSwitch";
+import { NavMenu } from "./NavMenu";
 import { ThemeToggle } from "./os/ThemeToggle";
 
 const REPO = "https://github.com/Andrej-Art/Mailharpoon";
@@ -86,10 +87,7 @@ export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; pat
           </a>
           <ThemeToggle labels={{ light: t.nav.lightMode, dark: t.nav.darkMode }} />
           <LangSwitch to={other} href={`/${other}${path}`} />
-          <details className="group relative">
-            <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center rounded-[10px] border border-control px-3.5 text-ink group-open:bg-surface-2">
-              {t.nav.menu}
-            </summary>
+          <NavMenu label={t.nav.menu}>
             <div className="win absolute right-0 mt-2 w-72 p-2 shadow-[0_12px_32px_rgb(0_0_0/0.25)]">
               <p className="eyebrow px-3 pt-2 pb-1">{t.nav.home}</p>
               {home.map(([href, label]) => (
@@ -104,7 +102,7 @@ export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; pat
                 </Link>
               ))}
             </div>
-          </details>
+          </NavMenu>
         </div>
       </nav>
     </header>

@@ -134,9 +134,9 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                   [n.statWarnings, items.filter((i) => i.warning).length],
                   [n.statSources, NEWS_SOURCES.length],
                 ].map(([label, value], i) => (
-                  <div key={label} className={i > 0 ? "border-l border-line p-3" : "p-3"}>
+                  <div key={label} className={i > 0 ? "border-l border-line px-1.5 py-3" : "px-1.5 py-3"}>
                     <dd className="font-mono text-2xl text-fg">{value}</dd>
-                    <dt className="label mt-1 text-[14px]">{label}</dt>
+                    <dt className="mt-1 text-[14px] leading-snug font-semibold hyphens-auto text-ink-muted">{label}</dt>
                   </div>
                 ))}
               </dl>
