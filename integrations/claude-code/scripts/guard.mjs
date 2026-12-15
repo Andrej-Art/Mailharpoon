@@ -44,7 +44,7 @@ const TEXT = {
     risk: "risk",
     deepFailed: "the full check failed",
     passed: "let through unchecked",
-    unreadable: "an address in this command cannot be read reliably, so it was not checked",
+    unreadable: "Mailharpoon could not tell where an address in this call leads, so it was not checked",
     envAddress: (host, held) =>
       `Mailharpoon guard: the service address ${host} comes from the environment variable MAILHARPOON_URL, not from the plugin options.${held ? " The key from the plugin options was not sent to it." : ""}`,
   },
@@ -56,7 +56,7 @@ const TEXT = {
     risk: "Risiko",
     deepFailed: "die gründliche Prüfung ist gescheitert",
     passed: "ungeprüft durchgelassen",
-    unreadable: "eine Adresse in diesem Befehl lässt sich nicht verlässlich lesen und wurde deshalb nicht geprüft",
+    unreadable: "Mailharpoon konnte nicht erkennen, wohin eine Adresse in diesem Aufruf führt, und hat sie deshalb nicht geprüft",
     envAddress: (host, held) =>
       `Mailharpoon-Wächter: Die Dienstadresse ${host} stammt aus der Umgebungsvariable MAILHARPOON_URL, nicht aus den Plugin-Optionen.${held ? " Der Schlüssel aus den Plugin-Optionen wurde nicht dorthin gesendet." : ""}`,
   },
@@ -147,30 +147,46 @@ export function forCheck(raw) {
 // Programs that fetch or open an address. Package managers and git are left out on purpose:
 // they talk to registries, not to pages an agent reads and acts on.
 const CLIENTS = new Set(["curl", "wget", "wget2", "xh", "aria2c", "lynx", "w3m", "elinks", "xdg-open"]);
-// These are also everyday words, so they count only in lower case, the way a command is typed.
+// These are also everyday words. They count only in lower case and only where a command starts,
+// so `npm start` and a sentence with "open" in it call no client.
 const CLIENT_WORDS = new Set(["http", "https", "links", "open", "start"]);
 // Programs that run one of their arguments as a command line of its own.
 const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "eval", "ssh", "su", "watch", "parallel", "cmd", "powershell", "pwsh"]);
+// Words in front of a command that leave it the command.
+const PREFIXES = new Set(["sudo", "doas", "env", "nohup", "time", "exec", "command"]);
 
 /** The program a word names: without a path in front and .exe behind. An address names none. */
 const programName = (word) => (/^https?:|:\/\//i.test(word) ? "" : word.replace(/\.exe$/i, "").split(/[\\/]/).pop());
-const isClient = (word) => CLIENTS.has(programName(word).toLowerCase()) || CLIENT_WORDS.has(programName(word));
-const isShell = (word) => SHELLS.has(programName(word).toLowerCase());
+const isClient = (w) => !w.doc && (CLIENTS.has(programName(w.text).toLowerCase()) || (w.first && CLIENT_WORDS.has(programName(w.text))));
+const isShell = (w) => !w.doc && SHELLS.has(programName(w.text).toLowerCase());
 
 /**
- * The words of a command line as the shell forms them: quotes and escapes are resolved, and what
- * stands in quotes stays one word. This matters for the host that gets checked. In
+ * The words of a command line as the shell forms them: quotes and escapes are resolved, what
+ * stands in quotes stays one word, comments are left out, and the text of a here-document is
+ * one word of its own. This matters for the host that gets checked. In
  * `curl "https://good.example;@evil.example/"` the semicolon is part of the address, and curl
- * goes to evil.example. `ansi` marks a word with $'…' quoting, whose escapes are not decoded
- * here, `sub` a word with a command substitution inside double quotes.
- * @returns {{ text: string, ansi: boolean, sub: boolean }[]}
+ * goes to evil.example.
+ *
+ * `first`: the word stands where a command starts. `ansi`: it has $'…' quoting, whose escapes
+ * are not decoded here. `sub`: it has a command substitution inside double quotes. `doc`: it is
+ * the text of a here-document.
+ *
+ * The list is marked `unclosed` when a quote is still open at the end. The shell would refuse
+ * such a command, so either it never runs or this reading of it is wrong.
+ * @returns {{ text: string, first: boolean, ansi: boolean, sub: boolean, doc: boolean }[] & { unclosed?: boolean }}
  */
 function shellWords(command) {
+  /** @type {any} */
   const words = [];
-  let text = null, ansi = false, sub = false;
+  const docs = [];
+  let text = null, ansi = false, sub = false, atStart = true;
   const add = (s) => (text = (text ?? "") + s);
   const end = () => {
-    if (text !== null) words.push({ text, ansi, sub });
+    if (text !== null) {
+      words.push({ text, first: atStart, ansi, sub, doc: false });
+      // An assignment (A=1 cmd) and words like sudo leave the next word in command position.
+      atStart = atStart && (/^[A-Za-z_]\w*=/.test(text) || PREFIXES.has(text));
+    }
     text = null;
     ansi = sub = false;
   };
@@ -187,6 +203,7 @@ function shellWords(command) {
       }
       let j = i + 1;
       while (j < command.length && command[j] !== "'") j += escapes && command[j] === "\\" ? 2 : 1;
+      if (j >= command.length) words.unclosed = true;
       add(command.slice(i + 1, j));
       i = j;
     } else if (c === '"') {
@@ -196,10 +213,51 @@ function shellWords(command) {
         else if (command[j] === "`" || (command[j] === "$" && command[j + 1] === "(")) sub = true;
         if (command[j] !== "\n" || command[j - 1] !== "\\") inner += command[j];
       }
+      if (j >= command.length) words.unclosed = true;
       add(inner);
       i = j;
-    } else if (/\s/.test(c) || ";|&()<>`".includes(c)) end();
-    else add(c);
+    } else if (c === "#" && text === null) {
+      // A comment runs to the end of the line. A quote sign in it opens nothing.
+      const stop = command.indexOf("\n", i);
+      i = (stop === -1 ? command.length : stop) - 1;
+    } else if (c === "<" && command[i + 1] === "<" && command[i + 2] !== "<") {
+      // A here-document: remember its end word, the text follows after this line.
+      end();
+      let j = i + 2;
+      const tabs = command[j] === "-";
+      if (tabs) j++;
+      while (command[j] === " " || command[j] === "\t") j++;
+      const from = j;
+      while (j < command.length && !/[\s;|&()<>]/.test(command[j])) j++;
+      const word = command.slice(from, j).replace(/["'\\]/g, "");
+      if (word) docs.push({ word, tabs });
+      i = j - 1;
+    } else if (c === "\n") {
+      end();
+      atStart = true;
+      for (const doc of docs.splice(0)) {
+        const from = i + 1;
+        let stop = -1, next = from;
+        while (next <= command.length) {
+          const lineEnd = command.indexOf("\n", next);
+          const line = command.slice(next, lineEnd === -1 ? command.length : lineEnd);
+          if ((doc.tabs ? line.replace(/^\t+/, "") : line) === doc.word) {
+            stop = next;
+            i = (lineEnd === -1 ? command.length : lineEnd) - 1;
+            break;
+          }
+          if (lineEnd === -1) break;
+          next = lineEnd + 1;
+        }
+        // Without its end word the text runs to the end of the command.
+        if (stop === -1) i = command.length - 1;
+        words.push({ text: command.slice(from, stop === -1 ? command.length : stop), first: false, ansi: false, sub: false, doc: true });
+      }
+    } else if (/\s/.test(c) || "<>".includes(c)) end();
+    else if (";|&()`".includes(c)) {
+      end();
+      atStart = true;
+    } else add(c);
   }
   end();
   return words;
@@ -207,40 +265,102 @@ function shellWords(command) {
 
 /**
  * All words of a command, including those of the command lines inside it: the argument of
- * `bash -c "…"` or `ssh host "…"`, and whatever stands in $(…) or backticks.
+ * `bash -c "…"` or `ssh host "…"`, a here-document fed to a shell, and whatever stands in $(…)
+ * or backticks. Other here-documents stay one word: they are text, not commands.
  */
 function commandWords(command, depth = 0) {
   const words = shellWords(command);
   if (depth >= 3) return words;
-  const hasShell = words.some((w) => isShell(w.text));
-  return words.flatMap((w) =>
-(hasShell && /\s/.test(w.text)) || w.sub ? commandWords(w.text, depth + 1).map((inner) => ({ ...inner, ansi: inner.ansi || w.ansi })) : [w],
-  );
+  const hasShell = words.some(isShell);
+  /** @type {any} */
+  const all = [];
+  all.unclosed = words.unclosed;
+  for (const w of words) {
+    if ((hasShell && (w.doc || /\s/.test(w.text))) || w.sub) {
+      const inner = commandWords(w.text, depth + 1);
+      all.unclosed ||= inner.unclosed;
+      for (const x of inner) all.push({ ...x, ansi: x.ansi || w.ansi });
+    } else all.push(w);
+  }
+  return all;
 }
 
-// An address inside a longer text. curl also takes `https:/host` and backslashes, so one slash is enough.
+// Where an address starts inside a text. curl also takes `https:/host`, so one slash is enough.
+const LINK_START = /https?:[\\/]/gi;
 const LINK_IN_TEXT = /https?:[\\/][^\s"']*/gi;
 
 /** A link found inside other text, without the punctuation that follows it there. */
 function trimLink(link) {
-  let s = link.replace(/[.,;:!?>]+$/, "");
-  for (const [open, close] of ["()", "[]", "{}"]) while (s.endsWith(close) && !s.includes(open)) s = s.slice(0, -1).replace(/[.,;:!?>]+$/, "");
-  return s;
+  // Counted from the end, one character at a time: a pattern that looks back from every
+  // position takes quadratic time on a long row of dots.
+  const opener = { ")": link.indexOf("("), "]": link.indexOf("["), "}": link.indexOf("{") };
+  let end = link.length;
+  for (; end > 0; end--) {
+    const c = link[end - 1];
+    if (".,;:!?>".includes(c)) continue;
+    // A closing bracket whose opening one is not part of the link belongs to the text around it.
+    if (c in opener && (opener[c] === -1 || opener[c] >= end)) continue;
+    break;
+  }
+  return link.slice(0, end);
 }
 
 /**
- * The address a Bash client will open, or null when it cannot be told from the text: variables
- * and command substitutions in the host part, $'…' escapes, and curl's own {a,b} and [a-z]
- * patterns are resolved later, by the shell or by curl.
+ * The address a Bash client will open, or null when it cannot be told from the text. The host
+ * part must be plain. Anything the shell or the client still changes makes it unreadable:
+ * variables and command substitutions, $'…' escapes, curl's own {a,b} and [a-z] patterns, and
+ * a backslash, which a browser reads as a slash and curl reads as part of the user name.
  */
 function readBashLink(text, ansi) {
-  const authority = text.replace(/^https?:[\\/]*/i, "").split(/[\\/?#]/)[0];
-  const withoutIpv6 = authority.replace(/(^|@)\[[0-9a-f:.]+\](?=:\d*$|$)/i, "$1");
-  if (ansi || /[$`{}[\]]/.test(withoutIpv6)) return null;
+  const scheme = text.match(/^https?/i)?.[0];
+  if (!scheme || ansi) return null;
+  const rest = text.slice(scheme.length + 1).replace(/^\/+/, "");
+  let authority = rest.split(/[/?#]/)[0];
+  let tail = rest.slice(authority.length);
+  // A variable for the port only (localhost:$PORT) leaves the host as it is written.
+  const port = authority.match(/^([A-Za-z0-9.-]+):(\$\w+|\$\{\w+(?::?[-=+?][\w.-]*)?\})$/);
+  if (port) authority = port[1];
+  const plain = authority.replace(/(^|@)\[[0-9a-f:.]+\](?=:\d*$|$)/i, "$1");
+  if (!authority || /[\\$`{}[\]\s\p{Cc}]/u.test(plain)) return null;
   try {
-    return new URL(text).href;
+    return new URL(`${scheme}://${authority}${tail}`).href;
   } catch {
     return null;
+  }
+}
+
+/**
+ * The links and unreadable addresses in one word of a command that calls a client.
+ */
+function bashLinksIn(word, urls, unreadable) {
+  const t = word.text;
+  const starts = [...t.matchAll(LINK_START)].map((m) => m.index);
+  starts.forEach((at, n) => {
+    // A word that is an address, or an option that ends in one (--url=…), goes to the client
+    // as it stands. Inside other text an address ends at the next blank or quote sign.
+    const whole = n === 0 && !word.doc && (at === 0 || t[at - 1] === "=");
+    if (whole) {
+      const link = readBashLink(t.slice(at), word.ansi);
+      if (link) urls.add(link);
+      else unreadable.add(clean(t.slice(at), 80));
+      return;
+    }
+    // Every further address in the same word is read too: two addresses in a {a,b} pattern,
+    // or the target inside a redirect parameter.
+    LINK_IN_TEXT.lastIndex = at;
+    const found = LINK_IN_TEXT.exec(t)?.[0] ?? "";
+    const next = starts[n + 1] ?? Infinity;
+    const piece = trimLink(found.slice(0, Math.min(found.length, next - at)));
+    const link = readBashLink(piece, word.ansi);
+    if (link) urls.add(link);
+    else unreadable.add(clean(piece, 80));
+  });
+  // curl also expands patterns in the scheme: http{s,}://host, ht[t-t]ps://host.
+  if (word.doc) return;
+  for (let at = t.indexOf("://"); at !== -1; at = t.indexOf("://", at + 3)) {
+    let from = at;
+    while (from > 0 && at - from < 64 && /[A-Za-z0-9+.,{}[\]-]/.test(t[from - 1])) from--;
+    if (/[{}[\]]/.test(t.slice(from, at))) unreadable.add(clean(t.slice(from, at + 60), 80));
   }
 }
 
@@ -255,31 +375,37 @@ const FILE_ENDING = /^[^.]+\.(html?|txt|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg
  * it, so `https:/host`, `https:host`, backslashes, and tabs or line breaks inside the address
  * all count. A pattern would miss them, and the tool would still open the page.
  */
-function linksIn(value, key) {
-  const s = value.trim();
+function linksIn(value, key, urls, unreadable) {
+  // view-source: in front changes nothing about where the page comes from.
+  const s = value.trim().replace(/^(view-source:)+/i, "");
   try {
     const u = new URL(s);
-    if (u.protocol === "http:" || u.protocol === "https:") return [u.href];
-    if (u.protocol === "view-source:") return linksIn(s.slice(s.indexOf(":") + 1), key);
+    if (u.protocol === "http:" || u.protocol === "https:") {
+      // Before an @, a browser reads a backslash as the end of the host, other clients read
+      // it as part of the user name. Which host the tool goes to cannot be told.
+      if (/^[^/?#]*\\[^/?#]*@/.test(s.replace(/^https?:[\\/]*/i, ""))) unreadable.add(clean(s, 80));
+      else urls.add(u.href);
+      return;
+    }
+    // A page written into the address itself. Where it leads cannot be read from outside.
+    if (u.protocol === "data:" || u.protocol === "javascript:") {
+      if (URL_KEY.test(key)) unreadable.add(clean(s, 80));
+      return;
+    }
     // Another scheme (mailto:, file:, about:) is not a page on the web. With a dot before the
     // colon it is no scheme but a host and its port, and is read below.
-    if (!u.protocol.includes(".") && u.protocol !== "data:" && u.protocol !== "javascript:") return [];
-    // A page written into the address itself. The links in it are where it can lead.
-    if ((u.protocol === "data:" || u.protocol === "javascript:") && URL_KEY.test(key)) {
-      return [...s.matchAll(LINK_IN_TEXT)].map((m) => forCheck(trimLink(m[0]))?.href).filter(Boolean);
-    }
+    if (!u.protocol.includes(".")) return;
   } catch {}
-  // No scheme: `evil.example.org/login`, `//evil.example.org`, `user@evil.example.org`. A host
-  // name is at most 253 characters, so anything long is not an address.
-  if (!URL_KEY.test(key) || s.length > 2048 || /\s/.test(s) || /^(\/(?!\/)|[.#?])/.test(s)) return [];
+  // No scheme: `evil.example.org/login`, `//evil.example.org`, `user@evil.example.org`.
+  // Longer than any address a tool would be handed is not an address.
+  if (!URL_KEY.test(key) || s.length > 2048 || /\s/.test(s) || /^(\/(?!\/)|[.#?])/.test(s)) return;
   try {
     const u = new URL(s.startsWith("//") ? `https:${s}` : `https://${s}`);
     const host = u.hostname.replace(/\.$/, "");
     const named = /\.[a-z][a-z0-9-]*[a-z0-9]$/i.test(host) && !FILE_ENDING.test(host);
     // `1.2` is a version number, although the URL parser reads it as the address 1.0.0.2.
-    if (named || host.startsWith("[") || (isIP(host) === 4 && s.includes(host))) return [u.href];
+    if (named || host.startsWith("[") || (isIP(host) === 4 && s.includes(host))) urls.add(u.href);
   } catch {}
-  return [];
 }
 
 /**
@@ -294,27 +420,20 @@ export function extractLinks(toolName, toolInput) {
   // An agent's own question to Mailharpoon about a link is not an attempt to open it.
   if (typeof toolName !== "string" || /^mcp__mailharpoon__check_(url|message)$/.test(toolName)) return { urls: [], unreadable: [] };
   if (toolName === "Bash") {
-    const words = commandWords(typeof toolInput?.command === "string" ? toolInput.command : "");
-    if (words.some((w) => isClient(w.text))) {
-      for (const w of words) {
-        for (const m of w.text.matchAll(LINK_IN_TEXT)) {
-          // A word that is an address, or an option that ends in one (--url=…), goes to the
-          // client as it stands. Inside other text the address ends where the text goes on.
-          const whole = m.index === 0 || w.text[m.index - 1] === "=";
-          const text = whole ? w.text.slice(m.index) : trimLink(m[0]);
-          const link = readBashLink(text, w.ansi);
-          if (link) urls.add(link);
-          else unreadable.add(clean(text, 80));
-          if (whole) break;
-        }
-      }
+    const command = typeof toolInput?.command === "string" ? toolInput.command : "";
+    const words = commandWords(command);
+    if (words.some(isClient)) for (const w of words) bashLinksIn(w, urls, unreadable);
+    // With a quote left open, the words above may not be the words the shell sees.
+    if (words.unclosed && urls.size === 0 && unreadable.size === 0) {
+      const at = command.search(LINK_START);
+      if (at !== -1) unreadable.add(clean(command.slice(at), 80));
     }
   } else {
     // The whole input is searched, however large or deep: a link behind padding must not pass.
     const todo = [["", toolInput]];
     for (let i = 0; i < todo.length; i++) {
       const [key, value] = todo[i];
-      if (typeof value === "string") for (const link of linksIn(value, key)) urls.add(link);
+      if (typeof value === "string") linksIn(value, key, urls, unreadable);
       else if (Array.isArray(value)) for (const v of value) todo.push([key, v]);
       else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) todo.push([k, v]);
     }
@@ -458,7 +577,7 @@ export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() }
     `${new URL(url).hostname}: ${v.summary}${risk(v)}${v.reasons.length ? ` ${v.reasons.join(" ")}` : ""}${v.deepError ? ` (${T.deepFailed}: ${v.deepError})` : ""}`;
   const denied = [], asked = [], unchecked = [];
   // An address the guard cannot read is a question for the person, whatever the service would say.
-  if (found.unreadable.length) asked.push(`${T.unreadable}: ${found.unreadable.slice(0, 3).join(", ")}`);
+  const unread = found.unreadable.length ? `${T.unreadable}: ${found.unreadable.slice(0, 3).join(", ")}` : "";
   if (urls.length === 0) {
     // Nothing to send.
   } else if (!cfg.endpoint) unchecked.push("MAILHARPOON_URL must be an https address");
@@ -488,7 +607,7 @@ export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() }
   const failed = unchecked.length ? `${T.unchecked}: ${unchecked.join("; ")}` : "";
   if (denied.length) return answer("deny", `${T.blocked}. ${denied.join(" | ")}`);
   if (failed && cfg.onError === "deny") return answer("deny", failed);
-  const caution = [asked.length ? `${T.ask}. ${asked.join(" | ")}` : "", failed && cfg.onError === "ask" ? failed : ""].filter(Boolean).join(" ");
+  const caution = [asked.length ? `${T.ask}. ${asked.join(" | ")}` : "", unread, failed && cfg.onError === "ask" ? failed : ""].filter(Boolean).join(". ");
   if (caution) return answer(strict ? "deny" : "ask", caution);
   // Let through by choice (ON_ERROR=allow): no decision, but the person is told.
   if (failed) return { systemMessage: clean(`${failed} (${T.passed})${cfg.warning ? ` ${cfg.warning}` : ""}`, 1500) };

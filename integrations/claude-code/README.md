@@ -16,10 +16,13 @@ When nobody can be asked (permission modes `bypassPermissions` and `dontAsk`, or
 ## What it covers
 
 - **WebFetch**: the address.
-- **Tools of MCP servers** (browsers, fetchers): every argument, at any depth, that is an http(s) link as a whole, such as `url` of a `browser_navigate` tool. The value is read the way a browser reads it, so spellings like `https:/host` or a line break inside the address count. Under argument names that end in `url` or `uri`, and under `href`, an address without `https://` counts too (`example.org/login`, `//example.org`), and the links inside a `data:` or `javascript:` address are checked.
-- **Bash**: addresses that start with `http:` or `https:` in command lines that call `curl`, `wget`, `wget2`, `http`/`https` (HTTPie), `xh`, `aria2c`, `lynx`, `w3m`, `links`, `elinks`, `open`, `xdg-open` or `start`. The command is split into words the way the shell does it, so the guard checks the host the client really goes to: `/usr/bin/curl`, `"curl"`, a host split by quotes, and an address like `"https://good.example;@evil.example/"` are read correctly. The command line inside `bash -c '…'`, `ssh host '…'`, `$(…)` and backticks is read too.
+- **Tools of MCP servers** (browsers, fetchers): every argument, at any depth, that is an http(s) link as a whole, such as `url` of a `browser_navigate` tool. The value is read the way a browser reads it, so spellings like `https:/host` or a line break inside the address count. Under argument names that end in `url` or `uri`, and under `href`, an address without `https://` counts too (`example.org/login`, `//example.org`).
+- **Bash**, on a best-effort basis: addresses that start with `http:` or `https:` in command lines that call `curl`, `wget`, `wget2`, `xh`, `aria2c`, `lynx`, `w3m`, `elinks` or `xdg-open`, or that start with `http`/`https` (HTTPie), `links`, `open` or `start`. The command is split into words the way the shell does it: quotes, escapes, comments and here-documents are taken into account, so that `/usr/bin/curl`, `"curl"`, a host split by quotes, and an address like `"https://good.example;@evil.example/"` are read the way the client reads them. The command line inside `bash -c '…'`, `ssh host '…'`, `$(…)` and backticks is read too, and so is every further address inside one argument, such as the target in a redirect parameter.
 
-When the guard finds an address in a Bash command but cannot tell its host from the text, it asks the person instead of guessing: a variable or command substitution in the host (`https://$HOST/`), `$'…'` quoting, and curl's own patterns (`{a,b}`, `[a-z]`) in the host.
+When the guard finds an address but cannot tell where it leads, it asks the person instead of guessing, whatever `MAILHARPOON_ON_ERROR` says:
+
+- in Bash: a variable or command substitution in the host (`https://$HOST/`; a variable for the port alone is fine), `$'…'` quoting, a backslash in the host part, curl's own patterns (`{a,b}`, `[a-z]`) in the scheme or host, and a command with a quote left open;
+- in other tools: a `data:` or `javascript:` address under an argument like `url`, and a backslash before an `@`, which browsers and other clients read as different hosts.
 
 ## What it protects against, and what not
 
@@ -27,13 +30,14 @@ The guard protects an agent that is being **tricked**: a page, a mail or a searc
 
 Limits you should know:
 
-- Bash is best effort. Not seen: an address without `http:` or `https:` (`curl example.org`), an address that is a variable as a whole (`curl "$URL"`), a link in a script file, and a link fetched by another program (`python`, `node`, `nc`). Package managers and `git` are left out on purpose.
+- Bash is best effort, and reading a shell command from outside can go wrong. Not seen: an address without `http:` or `https:` (`curl example.org`, also when a full address stands behind it, as in `curl 'example.org/?https://other.example'`), an address that is a variable as a whole (`curl "$URL"`), a link in a script or config file, a link fetched by another program (`python`, `node`, `nc`), and a client behind more than three nested shells. Options that send the request somewhere else than the address says (`--resolve`, `--connect-to`, a proxy) are not read. Package managers and `git` are left out on purpose.
 - Only the first address counts. Redirects are followed by Mailharpoon's deep check, but where a browser tool goes afterwards, by a click or a form, is not seen unless the tool is called with a new address. A page can also show the checking service something else than it shows the agent.
-- A link in the middle of other text in a tool argument is not seen, because prose often mentions links that are not opened. Text that starts with a link is read as that link.
+- A link in the middle of other text in a tool argument is not seen, because prose often mentions links that are not opened. A value that is a link as a whole is read as that link.
+- Addresses without a scheme are read only under argument names that end in `url` or `uri`, and under `href`, not under `link`, `target` or `address`.
 - WebSearch has no address to check; the links it returns are checked when the agent opens one.
 - The memory of clean verdicts is a file of the same user the agent runs as. An agent with a shell can write to it. Switch it off with `MAILHARPOON_CACHE=0` if that matters more to you than speed and quota.
 - A hook only sees what Claude Code runs. It does not replace a network filter.
-- If `node` is missing or too old, the hook fails and Claude Code lets the call through. Add `"onFailure": "block"` to the hook entry if a failed hook should block instead.
+- The plugin sets `"onFailure": "block"` on its hook: if the hook cannot start (no `node`), crashes or runs into its time limit, Claude Code blocks the call instead of letting it through. This needs Claude Code 2.1.295 or newer; older versions let the call through when a hook fails. If you install by hand, keep that line.
 - How Claude Code treats `ask` in `auto` mode and in headless runs (`claude -p`) is not verified here. For agents that run unattended, set `MAILHARPOON_STRICT=1`.
 
 ## Install
@@ -52,7 +56,7 @@ Or by hand, in `.claude/settings.json` of a project or `~/.claude/settings.json`
     "PreToolUse": [
       {
         "matcher": "WebFetch|Bash|mcp__.*",
-        "hooks": [{ "type": "command", "command": "node /path/to/Mailharpoon/integrations/claude-code/scripts/guard.mjs", "timeout": 120 }]
+        "hooks": [{ "type": "command", "command": "node /path/to/Mailharpoon/integrations/claude-code/scripts/guard.mjs", "timeout": 120, "onFailure": "block" }]
       }
     ]
   }
