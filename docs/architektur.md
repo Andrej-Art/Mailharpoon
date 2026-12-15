@@ -215,7 +215,7 @@ die Prüfungen einen.
 | Code unter `src/` | 20.880 Zeilen; Prüfschichten in `src/lib/analyzers` 3.229 Zeilen; Python unter `ml/` 1.372 Zeilen | `wc -l`, 15.12.2026 |
 | Schnelle Prüfung (`fast`), je Aufruf | Median 0,8 ms, 95 % unter 2,8 ms; Ausreißer bis 339 ms; 8 Adressen × 50, drei Läufe | lokal, 15.12.2026, `checkUrl` direkt aufgerufen, ohne HTTP |
 | Schnelle Prüfung, Kaltstart | 0,74 bis 1,48 s zum Laden der Module, erster Aufruf 30 bis 44 ms, Speicher 247 bis 270 MB | dieselbe Messung |
-| Gründliche Prüfung, Laufzeit | nicht gemessen (kein DNS im Messcontainer). README: „usually 5–40 s“ | – |
+| Gründliche Prüfung, Laufzeit | 1,1 bis 2,7 s Prüfzeit bei harmlosen Seiten (example.com, github.com/login), davon Browser 0,9 bis 2,3 s; über MCP 2,4 und 4,3 s (der erste Aufruf vermutlich mit Kaltstart). 6 Prüfungen, ohne wirksame KI-Schicht. Phishing-Seiten und langsame Seiten nicht gemessen. README: „usually 5–40 s“ | Vorschau-Bereitstellung des Zweigs `architektur/ist-stand`, 15.12.2026, nacheinander abgefragt |
 | Zeitbudget einer gründlichen Prüfung im ungünstigsten Fall | 14 s (`page`) + 24 s (`render`) + 22 s (`ai`) = 60 s, gleich `maxDuration` | `scan.ts`, `api/scan/route.ts` |
 | Anfragen nach außen je gründlicher Link-Prüfung, ohne Browser | 6 bis 23 HTTP- und TLS-Anfragen plus 5 DNS-Abfragen; aus dem Code gezählt, nicht gemessen | siehe unten |
 | Anfragen des Browsers je Prüfung | nicht gemessen; begrenzt auf 160 gleichzeitige Verbindungen und 25 MB | `egress-proxy.ts` |
@@ -289,10 +289,11 @@ gekennzeichnet. Schwächen mit Sicherheitsbezug stehen nicht in dieser öffentli
 
 ## 6. Nicht geprüft und offen
 
-- Laufzeit und Anfragen einer gründlichen Prüfung und einer Nachrichtenprüfung: nicht gemessen,
-  weil der Messcontainer keine DNS-Auflösung nach außen hat. Nächster Schritt: Messung auf
-  einem Rechner mit Netz oder in einer Vorschau-Bereitstellung, nicht gegen die Produktion.
-- Kaltstart der Funktionen auf Vercel und Startzeit von Chromium dort: nicht gemessen.
+- Laufzeit einer gründlichen Prüfung: nur 6 Prüfungen harmloser Seiten auf einer
+  Vorschau-Bereitstellung gemessen (Abschnitt 3). Langsame Seiten, Phishing-Seiten, die KI-Schicht
+  und Nachrichtenprüfungen sind nicht gemessen; ebenso die Zahl der Anfragen je Prüfung.
+- Kaltstart der Funktionen auf Vercel: nicht getrennt gemessen. Chromium brauchte auf der
+  Vorschau 0,9 bis 2,3 s je Prüfung, einschließlich Laden der Seite.
 - Speicherbedarf und Größe der ausgelieferten Funktionen auf Vercel: nicht gemessen (lokal
   belegt `.next/server` 18 MB).
 - Welche Umgebungsvariablen im gehosteten Dienst gesetzt sind, ist aus dem Repository nicht
