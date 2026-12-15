@@ -216,13 +216,54 @@ describe("link guard: which links a tool call opens", () => {
     expect(links("cd /tmp; start https://evil.example.org/i")).toEqual(["https://evil.example.org/i"]);
   });
 
-  it("stays fast on long rows of punctuation and brackets", () => {
+  it("does not take a here-string or a shift for a here-document", () => {
+    const links = (command: string) => extractUrls("Bash", { command });
+    expect(links('cat <<< "hi"\ncurl https://evil.example.org/a')).toEqual(["https://evil.example.org/a"]);
+    expect(links("grep x <<< abc\ncurl https://evil.example.org/b")).toEqual(["https://evil.example.org/b"]);
+    expect(links("echo $((1<<2))\ncurl https://evil.example.org/c")).toEqual(["https://evil.example.org/c"]);
+    // What a here-string hands to a client is read.
+    expect(links(`curl -K - <<<'url=https://evil.example.org/d'`)).toEqual(["https://evil.example.org/d"]);
+    expect(links('while read u; do curl "$u"; done <<< "https://evil.example.org/e"')).toEqual(["https://evil.example.org/e"]);
+    expect(links("xargs curl <<< https://evil.example.org/f")).toEqual(["https://evil.example.org/f"]);
+    // A here-document without its end word swallows nothing, and Windows line ends do not hide the end word.
+    expect(links("cat <<EOF\nno end word\ncurl https://evil.example.org/g")).toEqual(["https://evil.example.org/g"]);
+    expect(links("cat > f <<EOF\r\nbody\r\nEOF\r\ncurl https://evil.example.org/h\r\n")).toEqual(["https://evil.example.org/h"]);
+    // With a bare end word the shell runs $(…) inside the text; with a quoted one it does not.
+    expect(links("cat <<EOF\n$(curl https://evil.example.org/i)\nEOF")).toEqual(["https://evil.example.org/i"]);
+    expect(links("cat <<'EOF'\n$(curl https://evil.example.org/j)\nEOF")).toEqual([]);
+  });
+
+  it("asks about a pattern that builds the scheme, and reads a pattern behind the host", () => {
+    const found = (command: string) => extractLinks("Bash", { command });
+    for (const command of ["curl 'https{:,:}//evil.example.org/'", "curl '{https:,https:}//evil.example.org/'", "curl 'https:{//,//}evil.example.org/'", "curl 'h{ttps:/,ttps:/}/evil.example.org/'"]) {
+      expect(found(command).urls, command).toEqual([]);
+      expect(found(command).unreadable, command).toHaveLength(1);
+    }
+    for (const command of ["curl https://example.org/file[1-3].txt", "curl https://example.org/{a,b}.json", "curl http://[2001:db8::1]:8080/x", "curl -d '{}' https://api.example.org/", "curl -d '[1,2]' https://api.example.org/", `curl -d '{"next":"https://c.example.org/p","n":1}' https://api.example.org/v1`]) {
+      expect(found(command).unreadable, command).toEqual([]);
+      expect(found(command).urls.length, command).toBeGreaterThan(0);
+    }
+  });
+
+  it("finds everyday program names behind wrappers and shell keywords", () => {
+    const links = (command: string) => extractUrls("Bash", { command });
+    for (const command of ["timeout 30 http https://evil.example.org/", "nice http GET https://evil.example.org/", "if true; then open https://evil.example.org/; fi", "{ http https://evil.example.org/; }", "! start https://evil.example.org/", "echo https://evil.example.org/ | xargs open", "for u in a; do open https://evil.example.org/; done"]) {
+      expect(links(command), command).toEqual(["https://evil.example.org/"]);
+    }
+  });
+
+  it("stays fast on long rows of punctuation, brackets, addresses and here-documents", () => {
     const started = Date.now();
     for (const filler of [".", "]", ")", "{"]) {
       extractLinks("Bash", { command: `curl "xhttps://a.example.org/${filler.repeat(300_000)}x" https://b.example.org/` });
       extractLinks("Bash", { command: `curl ${filler.repeat(300_000)}://x` });
     }
-    expect(Date.now() - started).toBeLessThan(5_000);
+    extractLinks("Bash", { command: `curl x${"https:/".repeat(70_000)}` });
+    extractLinks("Bash", { command: `curl "${"https:/a".repeat(60_000)}"` });
+    extractLinks("Bash", { command: `curl ${"{a//".repeat(100_000)}` });
+    extractLinks("Bash", { command: "cat <<A <<B <<C\n".repeat(20_000) });
+    // Quadratic reading took minutes on these inputs; linear reading takes well under a second.
+    expect(Date.now() - started).toBeLessThan(15_000);
   });
 
   it("survives an argument of several megabytes and still checks the link next to it", () => {

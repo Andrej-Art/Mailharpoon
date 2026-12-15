@@ -152,8 +152,8 @@ const CLIENTS = new Set(["curl", "wget", "wget2", "xh", "aria2c", "lynx", "w3m",
 const CLIENT_WORDS = new Set(["http", "https", "links", "open", "start"]);
 // Programs that run one of their arguments as a command line of its own.
 const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "eval", "ssh", "su", "watch", "parallel", "cmd", "powershell", "pwsh"]);
-// Words in front of a command that leave it the command.
-const PREFIXES = new Set(["sudo", "doas", "env", "nohup", "time", "exec", "command"]);
+// Words in front of a command that leave it the command: wrappers and the shell's own keywords.
+const PREFIXES = new Set(["sudo", "doas", "env", "nohup", "time", "exec", "command", "nice", "timeout", "xargs", "if", "then", "else", "elif", "do", "while", "until", "{", "!"]);
 
 /** The program a word names: without a path in front and .exe behind. An address names none. */
 const programName = (word) => (/^https?:|:\/\//i.test(word) ? "" : word.replace(/\.exe$/i, "").split(/[\\/]/).pop());
@@ -179,13 +179,19 @@ function shellWords(command) {
   /** @type {any} */
   const words = [];
   const docs = [];
-  let text = null, ansi = false, sub = false, atStart = true;
+  // End words that were looked for once and are not there: not looked for again, so that many
+  // false here-documents do not each read the rest of the command.
+  const absent = new Set();
+  let text = null, ansi = false, sub = false, atStart = true, afterPrefix = false;
   const add = (s) => (text = (text ?? "") + s);
   const end = () => {
     if (text !== null) {
       words.push({ text, first: atStart, ansi, sub, doc: false });
-      // An assignment (A=1 cmd) and words like sudo leave the next word in command position.
-      atStart = atStart && (/^[A-Za-z_]\w*=/.test(text) || PREFIXES.has(text));
+      // An assignment (A=1 cmd), a word like sudo, and the options and numbers behind such a
+      // word (timeout -k 5 30 cmd) leave the next word in command position.
+      const prefix = PREFIXES.has(text);
+      atStart = atStart && (prefix || /^[A-Za-z_]\w*=/.test(text) || (afterPrefix && /^(-|\d)/.test(text)));
+      afterPrefix = atStart && (prefix || afterPrefix);
     }
     text = null;
     ansi = sub = false;
@@ -220,7 +226,20 @@ function shellWords(command) {
       // A comment runs to the end of the line. A quote sign in it opens nothing.
       const stop = command.indexOf("\n", i);
       i = (stop === -1 ? command.length : stop) - 1;
-    } else if (c === "<" && command[i + 1] === "<" && command[i + 2] !== "<") {
+    } else if (c === "$" && command.startsWith("((", i + 1)) {
+      // Arithmetic: $((1<<2)) holds no words, and its << starts no here-document.
+      let depth = 0, j = i + 1;
+      for (; j < command.length; j++) {
+        if (command[j] === "(") depth++;
+        else if (command[j] === ")" && --depth === 0) break;
+      }
+      add(command.slice(i, j + 1));
+      i = j;
+    } else if (c === "<" && command.startsWith("<<", i + 1)) {
+      // A here-string (<<< word): the word behind it is an ordinary word.
+      end();
+      i += 2;
+    } else if (c === "<" && command[i + 1] === "<") {
       // A here-document: remember its end word, the text follows after this line.
       end();
       let j = i + 2;
@@ -229,18 +248,22 @@ function shellWords(command) {
       while (command[j] === " " || command[j] === "\t") j++;
       const from = j;
       while (j < command.length && !/[\s;|&()<>]/.test(command[j])) j++;
-      const word = command.slice(from, j).replace(/["'\\]/g, "");
-      if (word) docs.push({ word, tabs });
+      const raw = command.slice(from, j);
+      const word = raw.replace(/["'\\]/g, "");
+      // With a bare end word the shell still expands $(…) inside the text.
+      if (word) docs.push({ word, tabs, expands: word === raw });
       i = j - 1;
     } else if (c === "\n") {
       end();
       atStart = true;
+      afterPrefix = false;
       for (const doc of docs.splice(0)) {
+        if (absent.has(doc.word)) break;
         const from = i + 1;
         let stop = -1, next = from;
         while (next <= command.length) {
           const lineEnd = command.indexOf("\n", next);
-          const line = command.slice(next, lineEnd === -1 ? command.length : lineEnd);
+          const line = command.slice(next, lineEnd === -1 ? command.length : lineEnd).replace(/\r$/, "");
           if ((doc.tabs ? line.replace(/^\t+/, "") : line) === doc.word) {
             stop = next;
             i = (lineEnd === -1 ? command.length : lineEnd) - 1;
@@ -249,14 +272,20 @@ function shellWords(command) {
           if (lineEnd === -1) break;
           next = lineEnd + 1;
         }
-        // Without its end word the text runs to the end of the command.
-        if (stop === -1) i = command.length - 1;
-        words.push({ text: command.slice(from, stop === -1 ? command.length : stop), first: false, ansi: false, sub: false, doc: true });
+        // No end word: this was no here-document after all, or the shell runs on without one.
+        // Either way the lines that follow are read as commands, not swallowed as text.
+        if (stop === -1) {
+          absent.add(doc.word);
+          break;
+        }
+        const body = command.slice(from, stop);
+        words.push({ text: body, first: false, ansi: false, sub: doc.expands && /\$\(|`/.test(body), doc: true });
       }
     } else if (/\s/.test(c) || "<>".includes(c)) end();
     else if (";|&()`".includes(c)) {
       end();
       atStart = true;
+      afterPrefix = false;
     } else add(c);
   }
   end();
@@ -287,7 +316,6 @@ function commandWords(command, depth = 0) {
 
 // Where an address starts inside a text. curl also takes `https:/host`, so one slash is enough.
 const LINK_START = /https?:[\\/]/gi;
-const LINK_IN_TEXT = /https?:[\\/][^\s"']*/gi;
 
 /** A link found inside other text, without the punctuation that follows it there. */
 function trimLink(link) {
@@ -335,32 +363,36 @@ function readBashLink(text, ansi) {
 function bashLinksIn(word, urls, unreadable) {
   const t = word.text;
   const starts = [...t.matchAll(LINK_START)].map((m) => m.index);
+  // Where the text around an embedded address goes on: the next blank or quote sign. Looked
+  // up once per stretch, so that a word with many addresses is still read in linear time.
+  let gap = -1;
+  const gapAfter = (at) => {
+    if (gap !== Infinity && gap < at) {
+      const m = /[\s"']/.exec(t.slice(at));
+      gap = m ? at + m.index : Infinity;
+    }
+    return gap;
+  };
   starts.forEach((at, n) => {
     // A word that is an address, or an option that ends in one (--url=…), goes to the client
-    // as it stands. Inside other text an address ends at the next blank or quote sign.
+    // as it stands. Every further address in the word is read too: the target in a redirect
+    // parameter, a link inside data.
     const whole = n === 0 && !word.doc && (at === 0 || t[at - 1] === "=");
-    if (whole) {
-      const link = readBashLink(t.slice(at), word.ansi);
-      if (link) urls.add(link);
-      else unreadable.add(clean(t.slice(at), 80));
-      return;
-    }
-    // Every further address in the same word is read too: two addresses in a {a,b} pattern,
-    // or the target inside a redirect parameter.
-    LINK_IN_TEXT.lastIndex = at;
-    const found = LINK_IN_TEXT.exec(t)?.[0] ?? "";
-    const next = starts[n + 1] ?? Infinity;
-    const piece = trimLink(found.slice(0, Math.min(found.length, next - at)));
+    const piece = whole ? t.slice(at) : trimLink(t.slice(at, Math.min(gapAfter(at), starts[n + 1] ?? Infinity)));
     const link = readBashLink(piece, word.ansi);
     if (link) urls.add(link);
     else unreadable.add(clean(piece, 80));
   });
-  // curl also expands patterns in the scheme: http{s,}://host, ht[t-t]ps://host.
-  if (word.doc) return;
-  for (let at = t.indexOf("://"); at !== -1; at = t.indexOf("://", at + 3)) {
-    let from = at;
-    while (from > 0 && at - from < 64 && /[A-Za-z0-9+.,{}[\]-]/.test(t[from - 1])) from--;
-    if (/[{}[\]]/.test(t.slice(from, at))) unreadable.add(clean(t.slice(from, at + 60), 80));
+  // The shell ({a,b}) and curl ({a,b}, [a-z]) build addresses from patterns. A stretch of text
+  // with such a pattern that looks like an address is readable only if the pattern comes behind
+  // a host that is written out. In data, quote signs keep the braces apart from the address.
+  if (word.doc || !/[{}[\]]/.test(t)) return;
+  for (const m of t.matchAll(/[^\s"']+/g)) {
+    const run = m[0];
+    const pattern = run.search(/[{}[\]]/);
+    if (pattern === -1 || !/\/\/|:\/|http/i.test(run)) continue;
+    const at = run.search(LINK_START);
+    if (at === -1 || pattern < at || (at > 0 && run[at - 1] !== "=")) unreadable.add(clean(run, 80));
   }
 }
 
