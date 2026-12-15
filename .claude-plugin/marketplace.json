@@ -1,0 +1,14 @@
+{
+  "name": "mailharpoon",
+  "description": "Plugins from Mailharpoon, the explainable phishing checker.",
+  "owner": {
+    "name": "Andrej Artuschenko"
+  },
+  "plugins": [
+    {
+      "name": "mailharpoon-guard",
+      "source": "./integrations/claude-code",
+      "description": "Checks every link an agent is about to open with Mailharpoon and blocks phishing before the page is loaded."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "mailharpoon-guard",
+  "version": "0.1.0",
+  "description": "Checks every link an agent is about to open with Mailharpoon and blocks phishing before the page is loaded.",
+  "author": { "name": "Andrej Artuschenko" },
+  "homepage": "https://github.com/Andrej-Art/Mailharpoon/tree/main/integrations/claude-code",
+  "repository": "https://github.com/Andrej-Art/Mailharpoon",
+  "license": "MIT",
+  "keywords": ["security", "phishing", "links"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Mailharpoon API key",
+      "description": "Personal key (mh_live_...). Leave empty to use the service without a key, within its limits for anonymous callers.",
+      "sensitive": true,
+      "required": false
+    },
+    "url": {
+      "type": "string",
+      "title": "Mailharpoon address",
+      "description": "Base address of the service. Change it only if you host Mailharpoon yourself.",
+      "default": "https://mailharpoon.vercel.app",
+      "required": false
+    },
+    "language": {
+      "type": "string",
+      "title": "Language of the reasons",
+      "description": "de or en",
+      "default": "en",
+      "required": false
+    },
+    "on_error": {
+      "type": "string",
+      "title": "When a link cannot be checked",
+      "description": "ask (the person decides), deny (block) or allow (let through with a warning)",
+      "default": "ask",
+      "required": false
+    }
+  }
+}

@@ -15,12 +15,14 @@ const field = "block w-full border border-line-strong bg-void px-3 py-2.5 text-[
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("general");
-  // A link such as /de/kontakt?topic=mcp_access preselects the topic.
+  const [prefill, setPrefill] = useState("");
+  // A link such as /de/kontakt?topic=mcp_access preselects the topic. A request for a larger
+  // quota also starts the message, so that it asks for the one thing we need to know.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("topic");
-    const match = TOPICS.find((k) => k === wanted);
+    const match = TOPICS.find((k) => k === new URLSearchParams(window.location.search).get("topic"));
     if (match) setTopic(match);
-  }, []);
+    if (match === "more_quota") setPrefill(t.quotaMessage);
+  }, [t.quotaMessage]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,7 +73,7 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
       )}
       <div>
         <label htmlFor="c-message" className="label">{t.message}</label>
-        <textarea id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed", bad("message") && "border-bad")} />
+        <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed", bad("message") && "border-bad")} />
       </div>
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">

@@ -46,6 +46,40 @@ async function safeBrowsing(url: string, key: string) {
   );
 }
 
+// Google Web Risk, Lookup API: the successor of Safe Browsing whose terms allow commercial use
+// (Safe Browsing is for non-commercial use only). Like the Safe Browsing lookup it sends the
+// checked URL to Google. The key travels in a header so that it never ends up in a logged URL.
+// The extended-coverage list is left out: it trades precision for reach, and a hit here
+// overrides every other layer.
+const WEB_RISK_THREATS = ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"];
+
+/** The link as Google gets it: without credentials and fragment, which no list entry depends on. */
+function forLookup(url: string) {
+  try {
+    const u = new URL(url);
+    u.username = "";
+    u.password = "";
+    u.hash = "";
+    return u.href;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * The list that names the link, "" when it is on none of them, null when it was not checked:
+ * refused, timed out, redirected, or an answer that is not Web Risk's. Only the lists asked
+ * for count as a match, so nothing else in an answer can override the other layers.
+ */
+async function webRisk(uri: string, key: string): Promise<string | null> {
+  const q = new URLSearchParams({ uri });
+  for (const type of WEB_RISK_THREATS) q.append("threatTypes", type);
+  const r = await getJson<unknown>(`https://webrisk.googleapis.com/v1/uris:search?${q}`, { headers: { "x-goog-api-key": key }, redirect: "error" }, 4000);
+  if (!r || typeof r !== "object" || Array.isArray(r) || "error" in r) return null;
+  const types = (r as { threat?: { threatTypes?: unknown } }).threat?.threatTypes;
+  return (Array.isArray(types) ? types : []).find((x): x is string => WEB_RISK_THREATS.includes(x)) ?? "";
+}
+
 async function urlhaus(url: string, key: string) {
   return getJson<{ query_status: string; threat?: string; url_status?: string }>(
     "https://urlhaus-api.abuse.ch/v1/url/",
@@ -53,6 +87,12 @@ async function urlhaus(url: string, key: string) {
     4000,
   );
 }
+
+/**
+ * A link and its destination after redirects are looked up separately. Without a hit the list
+ * only counts as clean when every lookup answered: "not checked" is never "safe".
+ */
+const unchecked = (results: unknown[]) => results.some((r) => r === null);
 
 export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): Promise<LayerResult<IntelData>> {
   const start = Date.now();
@@ -88,30 +128,42 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
     );
   }
 
+  // Google's list comes from one of two services. Web Risk wins when its key is set; Safe
+  // Browsing stays available for non-commercial installations.
+  const webRiskKey = process.env.GOOGLE_WEB_RISK_KEY;
   const gsbKey = process.env.GOOGLE_SAFE_BROWSING_KEY;
-  if (gsbKey) {
+  if (webRiskKey) {
+    tasks.push(
+      // Lookups are billed, so addresses that are the same once trimmed are asked only once.
+      Promise.all([...new Set(urls.map(forLookup))].map((u) => webRisk(u, webRiskKey))).then((rs) => {
+        const type = rs.find((r) => r);
+        if (type) {
+          s.push({ ...signal("intel", "webrisk_hit", 5, { type }), override: "malicious" });
+          sources.push({ name: "Google Web Risk", status: "hit", detail: type });
+        } else sources.push({ name: "Google Web Risk", status: unchecked(rs) ? "error" : "clean" });
+      }),
+    );
+  } else if (gsbKey) {
     tasks.push(
       Promise.all(urls.map((u) => safeBrowsing(u, gsbKey))).then((rs) => {
-        if (rs.every((r) => r === null)) return void sources.push({ name: "Google Safe Browsing", status: "error" });
         const match = rs.flatMap((r) => r?.matches ?? [])[0];
         if (match) {
           s.push({ ...signal("intel", "gsb_hit", 5, { type: match.threatType }), override: "malicious" });
           sources.push({ name: "Google Safe Browsing", status: "hit", detail: match.threatType });
-        } else sources.push({ name: "Google Safe Browsing", status: "clean" });
+        } else sources.push({ name: "Google Safe Browsing", status: unchecked(rs) ? "error" : "clean" });
       }),
     );
-  } else sources.push({ name: "Google Safe Browsing", status: "skipped" });
+  } else sources.push({ name: "Google Web Risk", status: "skipped" });
 
   const uhKey = process.env.URLHAUS_AUTH_KEY;
   if (uhKey) {
     tasks.push(
       Promise.all(urls.map((u) => urlhaus(u, uhKey))).then((rs) => {
-        if (rs.every((r) => r === null)) return void sources.push({ name: "URLhaus", status: "error" });
         const hit = rs.find((r) => r?.query_status === "ok");
         if (hit) {
           s.push({ ...signal("intel", "urlhaus_hit", 5, { threat: hit.threat ?? "malware" }), override: "malicious" });
           sources.push({ name: "URLhaus", status: "hit", detail: `${hit.threat ?? ""} ${hit.url_status ?? ""}`.trim() });
-        } else sources.push({ name: "URLhaus", status: "clean" });
+        } else sources.push({ name: "URLhaus", status: unchecked(rs) ? "error" : "clean" });
       }),
     );
   } else sources.push({ name: "URLhaus", status: "skipped" });

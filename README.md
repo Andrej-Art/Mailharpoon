@@ -10,7 +10,7 @@ The layers produce their evidence separately, but some build on each other: the 
 
 | Layer | What it does |
 |---|---|
-| Threat intel | OpenPhish live feed (no key), Quad9 protective-DNS check (filtered vs. unfiltered resolver over DoH, no key), Google Safe Browsing, URLhaus. A confirmed list hit overrides everything else |
+| Threat intel | OpenPhish live feed (no key), Quad9 protective-DNS check (filtered vs. unfiltered resolver over DoH, no key), Google Web Risk (or Safe Browsing, which Google allows for non-commercial use only), URLhaus. A confirmed list hit overrides everything else |
 | Reputation | Tranco popularity, domain age via RDAP (IANA bootstrap), first certificate in CT logs (crt.sh) |
 | URL + ML | Gradient-boosted domain model (19 features, runs in pure TS) + URL-structure heuristics |
 | Brand | Typosquatting, homoglyphs (Unicode TR39 skeletons), brands in subdomains/paths, mixed scripts |
@@ -125,6 +125,14 @@ Serving:
   ```
 
   Claude Code: `claude mcp add mailharpoon -- npm --prefix /path/to/mailharpoon run -s mcp`
+
+### Link guard for Claude Code
+
+The MCP server is a tool an agent may call. The link guard in [`integrations/claude-code`](integrations/claude-code/README.md) is a hook that Claude Code runs before every WebFetch, browser or fetch tool of an MCP server, and `curl`/`wget` in Bash: a link that the guard sees and Mailharpoon denies is not opened, a doubtful one goes to the person. Bash is covered on a best-effort basis; the guard's README lists the limits. When the guard cannot tell where an address leads, or fails itself, the call does not go through unasked. It never approves a call itself, and it does not send addresses it recognises as internal. It protects an agent that is being tricked into opening a link, not one that follows hostile instructions and has a shell.
+
+```
+/plugin install mailharpoon-guard --marketplace Andrej-Art/Mailharpoon
+```
 
 Measured on 12 Dec 2026 against five open-source phishing-check MCP servers, on the same 2,219 links (`reports/Phishing MCPs im Vergleich.md`, scripts in `scripts/bench-mcps/`). On fresh OpenPhish links (first seen 2–12 Dec), the `fast` check rates 90 % at least suspicious; the other servers, also judging only the URL, rate 0–9 %. At most 1 % false alarms on 1,000 legitimate pages, it detects 84 % of these links, the best other server 39 %.
 

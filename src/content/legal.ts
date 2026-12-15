@@ -104,7 +104,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     return {
       title: "Datenschutzerklärung",
       lead: "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 13. Dezember 2026",
+      updated: "Stand: 14. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
@@ -126,7 +126,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "4. Externe Prüfdienste",
           p: ["Für die Prüfung eines Links fragt unser Server öffentliche Sicherheitsdienste ab. Diese erhalten nur den geprüften Link, seine Domain oder die IP-Adresse des Zielservers, nicht Ihre IP-Adresse:"],
           list: [
-            "Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland): Abgleich mit Googles Liste gefährlicher Seiten",
+            "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland) oder Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), je nach Betriebsart: Abgleich mit Googles Liste gefährlicher Seiten",
             "URLhaus (abuse.ch, Berner Fachhochschule, Schweiz): Abgleich mit bekannten Schadlinks",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
             "Registrierungsstellen der Domain-Endungen über RDAP: Alter und Status der Domain",
@@ -183,6 +183,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "11. Kontaktformular und E-Mail",
           p: [
             "Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie erledigt ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
+            "Wenn Sie ein größeres Kontingent für die Schnittstelle anfragen, das es noch nicht gibt, bewahren wir Ihre Nachricht auf, bis wir Ihnen dazu antworten können oder Sie die Anfrage zurückziehen. Dafür genügt eine formlose E-Mail.",
             "Nachrichten aus dem Kontaktformular (Thema, E-Mail-Adresse, Nachricht und freiwillig Name und betroffener Link) speichert Mailharpoon nicht. Sie werden über den Versanddienst Resend (Resend, Inc., USA) als E-Mail an uns weitergeleitet. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Zum Schutz vor Spam wird Ihre IP-Adresse höchstens eine Stunde im Arbeitsspeicher des Servers gehalten.",
           ],
         },
@@ -203,7 +204,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
   return {
     title: "Privacy policy",
     lead: "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 13 December 2026",
+    updated: "Last updated: 14 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
@@ -225,7 +226,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "4. External security services",
         p: ["To check a link, our server queries public security services. They receive only the checked link, its domain or the IP address of the destination server, never your IP address:"],
         list: [
-          "Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland): Google's list of dangerous sites",
+          "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland) or Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland), depending on the setup: Google's list of dangerous sites",
           "URLhaus (abuse.ch, Bern University of Applied Sciences, Switzerland): known malicious links",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
           "Domain registries via RDAP: age and status of the domain",
@@ -279,6 +280,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "11. Contact form and e-mail",
         p: [
           "If you write to us, we use your details only to answer your request and delete them once it is settled. The legal basis is Art. 6(1)(f) GDPR.",
+          "If you ask for a larger quota for the interface that does not exist yet, we keep your message until we can answer it or until you withdraw the request. An informal e-mail is enough for that.",
           "Mailharpoon does not store messages from the contact form (topic, e-mail address, message and, optionally, name and the link concerned). They are forwarded to us as an e-mail through the delivery service Resend (Resend, Inc., USA). The transfer to the USA is based on the EU standard contractual clauses. To prevent spam, your IP address is kept in the server's memory for at most one hour.",
         ],
       },
