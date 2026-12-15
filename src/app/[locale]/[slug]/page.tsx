@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
                 {t.guides.updated} {date} · {g.minutes} {t.guides.minutes}
               </p>
               <h1 className="mt-5 text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{c.h1}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-fg">{c.intro}</p>
+              <p className="measure mt-6 text-lg leading-[1.6] text-fg">{c.intro}</p>
             </div>
             <nav aria-label={t.guides.toc} className="relative border-t border-line bg-panel-2/70 p-6 sm:p-10 lg:border-t-0 lg:border-l">
               <p className="label">{t.guides.toc}</p>
@@ -157,8 +157,8 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
               <p className="text-glow font-pixel text-[clamp(1.8rem,4vw,3rem)] leading-none text-fg">{t.cta.title}</p>
               <p className="mt-3 text-muted">{t.cta.sub}</p>
             </div>
-            <form action={`/${locale}#scanner`} method="get" className="flex flex-col border border-line-strong bg-void focus-within:border-harpoon sm:flex-row">
-              <label className="flex min-w-0 flex-1 items-center gap-3 px-4">
+            <form action={`/${locale}#scanner`} method="get" className="flex flex-col gap-2 sm:flex-row">
+              <label className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
                 <span className="font-mono text-harpoon" aria-hidden>
                   &gt;
                 </span>
@@ -170,10 +170,10 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
                   autoComplete="off"
                   placeholder={t.cta.placeholder}
                   aria-label={t.cta.placeholder}
-                  className="min-w-0 flex-1 bg-transparent py-4 font-mono text-[15px] text-fg outline-none placeholder:text-dim"
+                  className="min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink outline-none placeholder:text-ink-faint"
                 />
               </label>
-              <button type="submit" className="btn btn-primary shrink-0 justify-center max-sm:border-x-0 max-sm:border-b-0">
+              <button type="submit" className="btn btn-primary min-h-14 shrink-0 justify-center">
                 {t.guides.related} <ArrowRight className="size-4" />
               </button>
             </form>

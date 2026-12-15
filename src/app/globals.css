@@ -184,6 +184,8 @@ h1, h2, h3 { text-wrap: balance; }
   .reticle { position: relative; }
   .desk-icon { @apply flex w-20 flex-col items-center gap-1.5 text-center; }
   .tabular { font-variant-numeric: tabular-nums; }
+  /* Reading width: about 70 characters at any font size (DESIGN.md, "measure"). */
+  .measure { max-width: 36em; }
   /* Running text: 17 px on phones, 18 px from 640 px. */
   .text-body { font-size: 1.0625rem; line-height: 1.65; }
   @media (min-width: 640px) { .text-body { font-size: 1.125rem; } }

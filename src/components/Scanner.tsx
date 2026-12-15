@@ -304,8 +304,8 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
         ))}
       </div>
       )}
-      {mode === "message" && <p className="mt-3 max-w-[68ch] text-[15px] text-ink-muted">{t.hero.messagePrivacy}</p>}
-      {mode === "qr" && <p className="mt-3 max-w-[68ch] text-[15px] text-ink-muted">{t.hero.qrPrivacy}</p>}
+      {mode === "message" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.messagePrivacy}</p>}
+      {mode === "qr" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.qrPrivacy}</p>}
 
       {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} onReset={reset} />, slot)}
     </>

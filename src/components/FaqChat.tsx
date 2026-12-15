@@ -72,7 +72,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
     <div ref={ref} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 [&>*]:min-w-0">
       <div className="lg:col-start-1">
         {children}
-        <label className="mt-6 flex items-center gap-3 border border-line-strong bg-void px-4 py-3 focus-within:border-harpoon">
+        <label className="mt-6 flex min-h-12 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
           <Search className="size-4 shrink-0 text-dim" aria-hidden />
           <input
             type="search"
@@ -80,12 +80,12 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search}
             aria-label={t.search}
-            className="min-w-0 flex-1 bg-transparent font-mono text-[14px] text-fg outline-none placeholder:text-dim"
+            className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-ink outline-none placeholder:text-ink-faint"
           />
         </label>
       </div>
 
-      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col overflow-hidden rounded-[14px] border border-hairline bg-surface-2 max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Image src="/logo.png" alt="" width={512} height={438} className="h-7 w-auto" />
           <div className="leading-tight">

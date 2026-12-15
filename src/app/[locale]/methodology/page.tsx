@@ -82,15 +82,11 @@ const LAYERS = [
 const LOOP_ICONS = [FlaskConical, Scale, BrainCircuit, ShieldQuestion];
 
 /** Small caps label in a bracket frame, the section marker of this page. */
+/** Section eyebrow with an icon (DESIGN.md: eyebrow). */
 function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
-  const corner = "absolute size-2 border-line-strong";
   return (
-    <p className="relative inline-flex items-center gap-2 px-3 py-1.5 font-pixel text-[14px] tracking-[0.08em] text-muted uppercase">
-      <span className={`${corner} top-0 left-0 border-t border-l`} aria-hidden />
-      <span className={`${corner} top-0 right-0 border-t border-r`} aria-hidden />
-      <span className={`${corner} bottom-0 left-0 border-b border-l`} aria-hidden />
-      <span className={`${corner} right-0 bottom-0 border-r border-b`} aria-hidden />
-      <Icon className="size-3.5 text-harpoon" aria-hidden />
+    <p className="eyebrow inline-flex items-center gap-2">
+      <Icon className="size-4 text-accent" aria-hidden />
       {children}
     </p>
   );
@@ -100,8 +96,8 @@ function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-4 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.15] font-bold tracking-tight">{children}</h2>;
 }
 
-// A dot raster in the accent colour, the halftone look of the reference design in the site's own palette.
-const HALFTONE = "bg-[radial-gradient(color-mix(in_srgb,var(--color-harpoon)_45%,transparent)_1px,transparent_1.4px)] [background-size:7px_7px]";
+// Inset panels: the second surface step instead of the former halftone raster.
+const HALFTONE = "bg-surface-2";
 
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -161,7 +157,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
             <div className="p-5 sm:p-10">
               <Kicker icon={BookOpen}>{m.label}</Kicker>
               <h1 className="mt-5 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{m.title}</h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{m.lead}</p>
+              <p className="measure mt-6 text-lg leading-[1.6] text-muted">{m.lead}</p>
             </div>
             <div className={`relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
               <ol className="relative space-y-2.5">
@@ -203,7 +199,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         </Window>
 
         {/* ---------- Layers: sticky heading, cards stacking on scroll (on phones each card slides over the last, leaving a sliver) ---------- */}
-        <Window title={m.layersLabel}>
+        <Window title={m.layersLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] [&>*]:min-w-0">
             <div className="h-fit lg:sticky lg:top-20">
               <Kicker icon={Layers}>{m.layersLabel}</Kicker>
@@ -253,15 +249,17 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                         <span className="absolute top-3 left-3 hidden size-11 place-items-center md:grid border border-harpoon bg-panel text-harpoon shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
                           <Icon className="size-5" aria-hidden />
                         </span>
-                        <dl className="border border-line-strong bg-panel/95 p-3 font-mono text-[14px]">
-                          <p className="mb-1.5 font-pixel text-[14px] text-dim uppercase">{m.example}</p>
+                        <div className="rounded-[10px] border border-line-strong bg-panel/95 p-3 font-mono text-[14px]">
+                          <p className="mb-1.5 font-sans text-[14px] text-dim uppercase">{m.example}</p>
+                          <dl>
                           {layer.readout.map(([k, v]) => (
                             <div key={k} className="flex justify-between gap-3 py-0.5">
                               <dt className="text-dim">{k}</dt>
                               <dd className="truncate text-right text-fg">{v}</dd>
                             </div>
                           ))}
-                        </dl>
+                          </dl>
+                        </div>
                       </div>
                     </div>
                   </li>
@@ -272,7 +270,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         </Window>
 
         {/* ---------- Fusion ---------- */}
-        <Window title={m.fusionLabel}>
+        <Window title={m.fusionLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
             <div>
               <Kicker icon={Scale}>{m.fusionLabel}</Kicker>
@@ -373,7 +371,7 @@ verdict = dangerous  if p ≥ .70
                     <div className="mt-2">
                       <GrowBar value={value as number} />
                     </div>
-                    <p className="mt-2 text-[14px] leading-relaxed text-muted">{note}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{note}</p>
                   </div>
                 ))}
                 <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">
@@ -423,7 +421,7 @@ verdict = dangerous  if p ≥ .70
                       <div className="mt-2">
                         <GrowBar value={value as number} />
                       </div>
-                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
                     </div>
                   ));
                 })()}
@@ -434,7 +432,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Improvement loop ---------- */}
-        <Window title={m.loopLabel}>
+        <Window title={m.loopLabel} hideTitle>
           <Kicker icon={RefreshCw}>{m.loopLabel}</Kicker>
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
             <H2>{m.loopTitle}</H2>
@@ -556,7 +554,7 @@ verdict = dangerous  if p ≥ .70
                   <time dateTime={day} className="font-mono text-[14px] text-dim">
                     {date(day)}
                   </time>
-                  <p className="mt-1 text-body text-muted">{text}</p>
+                  <p className="measure mt-1 text-body text-muted">{text}</p>
                 </li>
               ))}
             </ol>
@@ -564,7 +562,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Limits ---------- */}
-        <Window title={m.limitsLabel}>
+        <Window title={m.limitsLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <div>
               <Kicker icon={ShieldQuestion}>{m.limitsLabel}</Kicker>
@@ -583,7 +581,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Research ---------- */}
-        <Window title={m.sourcesLabel}>
+        <Window title={m.sourcesLabel} hideTitle>
           <Kicker icon={BookOpen}>{m.sourcesLabel}</Kicker>
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
             <H2>{m.sourcesTitle}</H2>

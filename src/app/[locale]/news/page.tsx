@@ -149,7 +149,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                       <span className="size-2 bg-bad" aria-hidden />
                       {n.trendTitle}
                     </h2>
-                    <p className="mt-1 text-xs text-muted">{n.trendShort}</p>
+                    <p className="mt-1 text-sm text-muted">{n.trendShort}</p>
                     {trends.domains.length === 0 ? (
                       <p className="mt-3 text-sm text-dim">{fill(n.trendEmpty, { n: trends.minPeople })}</p>
                     ) : (
@@ -157,8 +157,8 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                         {trends.domains.map(domainRow)}
                       </ScrollList>
                     )}
-                    <details className="group mt-3 text-xs">
-                      <summary className="cursor-pointer text-muted underline decoration-harpoon/60 underline-offset-4 hover:text-fg">{n.trendHow}</summary>
+                    <details className="group mt-3 text-sm">
+                      <summary className="flex min-h-11 cursor-pointer items-center text-muted underline decoration-harpoon/60 underline-offset-4 hover:text-fg">{n.trendHow}</summary>
                       {trends.brands.length > 0 && (
                         <p className="mt-3">
                           <span className="label mr-2">{n.trendBrands}</span>

@@ -10,7 +10,8 @@ import { TOPICS } from "@/lib/contact-topics";
 
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; code: keyof Dict["contact"]["errors"]; fields: string[] };
 
-const field = "block w-full border border-line-strong bg-void px-3 py-2.5 text-[15px] text-fg caret-harpoon outline-none placeholder:text-dim focus:border-harpoon";
+// 17 px text: below 16 px iOS zooms into the field on focus. Control border for 3:1 against the card.
+const field = "block min-h-12 w-full rounded-[10px] border border-control bg-void px-3.5 py-2.5 text-base text-ink caret-accent outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent";
 
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -39,7 +40,7 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
     setStatus({ kind: "error", code: code in t.errors ? code : "send_failed", fields: json?.fields ?? [] });
   }
 
-  if (status.kind === "sent") return <p className="border border-ok/50 bg-ok/10 p-5 text-[15px] text-fg" role="status">{t.sent}</p>;
+  if (status.kind === "sent") return <p className="rounded-[12px] border border-safe/50 bg-safe-soft p-5 text-base text-ink" role="status">{t.sent}</p>;
 
   const bad = (name: string) => status.kind === "error" && status.fields.includes(name);
   const showLink = topic === "wrong_rating" || topic === "listed_domain";
@@ -62,13 +63,13 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
         <div>
           <label htmlFor="c-email" className="label">{t.email}</label>
           <input id="c-email" name="email" type="email" required maxLength={254} autoComplete="email" aria-invalid={bad("email")} className={clsx(field, "mt-2", bad("email") && "border-bad")} />
-          <p className="mt-1.5 text-xs text-dim">{t.emailHint}</p>
+          <p className="mt-1.5 text-sm text-dim">{t.emailHint}</p>
         </div>
       </div>
       {showLink && (
         <div>
           <label htmlFor="c-link" className="label">{t.link}</label>
-          <input id="c-link" name="link" maxLength={2048} spellCheck={false} className={clsx(field, "mt-2 font-mono text-[14px]")} />
+          <input id="c-link" name="link" maxLength={2048} spellCheck={false} className={clsx(field, "mt-2 font-mono")} />
         </div>
       )}
       <div>
@@ -82,11 +83,11 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
       </div>
       <p className="text-sm text-muted">
         {t.privacy.split("{link}")[0]}
-        <Link href={`/${locale}/datenschutz`} className="text-harpoon hover:underline">{t.privacyLink}</Link>
+        <Link href={`/${locale}/datenschutz`} className="text-harpoon underline underline-offset-4">{t.privacyLink}</Link>
         {t.privacy.split("{link}")[1]}
       </p>
       {status.kind === "error" && (
-        <p className="border border-bad/50 bg-bad/10 p-4 text-sm text-fg" role="alert">{fill(t.errors[status.code], { email })}</p>
+        <p className="rounded-[12px] border border-danger/50 bg-danger-soft p-4 text-base text-ink" role="alert">{fill(t.errors[status.code], { email })}</p>
       )}
       <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary">
         <Send className="size-4" aria-hidden /> {status.kind === "sending" ? t.sending : t.send}

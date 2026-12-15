@@ -23,7 +23,7 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
           <span>{title}</span>
         </nav>
         <Window title={title} hideTitle>
-          <div className="max-w-[68ch]">
+          <div className="measure">
             <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>
             {updated && <p className="mt-3 font-mono text-[14px] text-dim">{updated}</p>}
