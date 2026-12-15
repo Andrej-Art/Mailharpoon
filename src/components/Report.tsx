@@ -123,6 +123,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   return (
     <article className="win animate-rise" aria-live="polite" aria-busy={!done}>
       <div className="p-4 sm:p-6">
+      <p className="eyebrow mb-3">{t.os.windows.report}</p>
       <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
         <div className="flex gap-2">
           {done && !isMsg && (

@@ -22,7 +22,7 @@ export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
     } catch {}
   };
   return (
-    <div role="dialog" aria-labelledby="notice-title" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl animate-rise sm:bottom-5">
+    <div role="dialog" aria-labelledby="notice-title" className="fixed inset-x-3 top-[4.5rem] z-40 animate-rise sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-5 sm:w-80">
       <div className="tui notice px-4 py-3.5 text-[14px] leading-snug sm:px-5 sm:py-4 sm:text-[15px] sm:leading-normal">
         <h2 id="notice-title" className="tui-title">
           {n.title}

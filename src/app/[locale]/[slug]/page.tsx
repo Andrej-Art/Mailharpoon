@@ -123,7 +123,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
               <section
                 key={s.id}
                 id={s.id}
-                className={`group scroll-mt-16 bg-panel p-6 transition-colors hover:bg-panel-2 sm:p-8 ${s.n ? "" : "md:col-span-2 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-harpoon)_10%,var(--color-panel)),var(--color-panel))]"} ${i === lastOdd ? "md:col-span-2" : ""}`}
+                className={`group scroll-mt-20 bg-panel p-6 transition-colors hover:bg-panel-2 sm:p-8 ${s.n ? "" : "md:col-span-2 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-harpoon)_10%,var(--color-panel)),var(--color-panel))]"} ${i === lastOdd ? "md:col-span-2" : ""}`}
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
                   <span className={`shrink-0 font-vt text-5xl leading-none ${s.n ? "text-harpoon/80 group-hover:text-harpoon" : "text-ok"}`}>{s.n ?? "✓"}</span>

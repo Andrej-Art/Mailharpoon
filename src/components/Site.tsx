@@ -61,13 +61,13 @@ export function SiteNav({ t, locale, path = "" }: { t: Dict; locale: Locale; pat
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-surface/95 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-3 text-[15px] font-medium sm:px-5">
-        <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 items-center gap-3 xl:gap-4">
           <Link href={`/${locale}`} className="focus-ring flex min-h-11 shrink-0 items-center gap-2.5 rounded-[10px] px-1.5">
             <Mark size={26} className="text-ink" />
             <span className="text-[17px] font-bold tracking-tight text-ink">Mailharpoon</span>
-            <span className="rounded-full bg-accent-soft px-2 text-[14px] leading-5 font-semibold text-accent">Beta</span>
+            <span className="hidden rounded-full bg-accent-soft px-2 text-[14px] leading-6 font-semibold text-accent sm:inline">Beta</span>
           </Link>
-          <div className="hidden items-center lg:flex">
+          <div className="hidden items-center xl:flex">
             {bar.map(([href, label]) => (
               <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} className="focus-ring navlink">
                 {label}

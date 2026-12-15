@@ -52,7 +52,7 @@ typography:
   lead: { size: "clamp(1.125rem, 1.6vw, 1.3125rem)", weight: 400, line-height: 1.6 }
   body: { size: "1.0625rem (17px), 1.125rem (18px) from 640px", weight: 400, line-height: 1.65 }
   small: { size: "0.9375rem (15px)", weight: 400, line-height: 1.55 }
-  eyebrow: { size: "0.8125rem (13px)", weight: 600, tracking: "0.06em", case: uppercase }
+  eyebrow: { size: "0.875rem (14px)", weight: 600, tracking: "0.06em", case: uppercase }
   mono: { size: "0.875rem (14px) minimum", features: "tabular-nums" }
 
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
@@ -81,7 +81,8 @@ hacker movie.
    icon **plus** word ("Gefährlich", "Verdächtig", "Unauffällig"), because pink and red have
    similar lightness and about 8 % of men do not see red and green apart.
 4. **The scanner is the hero.** The input is visible without scrolling on every screen size
-   (measured: 560 px from the top on a 390 × 844 phone). Nothing is placed above it that
+   (measured: 488 px from the top on a 390 × 844 phone). The privacy notice sits at the top
+   on phones and in the bottom-right corner from 640 px, so it never covers the input. Nothing is placed above it that
    competes with it.
 5. **Legible by default.** Body text 17 to 18 px, lines no wider than 68 characters, every
    text pair at least 4.5 : 1 in both themes, every touch target 44 px.
@@ -117,12 +118,14 @@ Measured contrast ratios (WCAG 2.x formula), checked 16.12.2026:
 
 Rules:
 
-- Text uses `ink`, `ink-muted` or `ink-faint`. Nothing smaller than 15 px uses `ink-faint`.
+- Text uses `ink`, `ink-muted` or `ink-faint`. `ink-faint` is for secondary text of 14 px
+  and up (at least 5.4 : 1 in both themes).
 - `hairline` and `hairline-strong` are for decoration (card edges, dividers). Anything that
   marks an interactive control uses `control` (at least 3 : 1).
 - Never hard-code a colour in a component. If a component needs a colour that does not exist,
   add a token in both themes and check it.
-- Focus is a 2 px `accent` outline with 2 px offset, on every interactive element.
+- Focus is a 2 px `accent` outline with 2 px offset on every interactive element. Text
+  fields show it as a 2 px `accent` ring around the whole field.
 
 ## Typography
 
@@ -134,7 +137,7 @@ Rules:
 | lead | 18-21 px | 400 | 1.6 | First paragraph under a title |
 | body | 17 px, 18 px from 640 px | 400 | 1.65 | All running text |
 | small | 15 px | 400 | 1.55 | Sources, notes, captions |
-| eyebrow | 13 px caps, +0.06em | 600 | 1.4 | Label above a section title |
+| eyebrow | 14 px caps, +0.06em | 600 | 1.4 | Label above a section title |
 | mono | 14 px minimum | 400-600 | 1.5 | Domains, code, scores, measured numbers (tabular) |
 
 - Running text sits in a column of at most `68ch`.
@@ -154,10 +157,10 @@ Rules:
 ## Components
 
 **Navigation.** Sticky bar, 64 px high, surface colour with a hairline below. Logo mark and
-word "Mailharpoon" on the left. On desktop four to five text links (14-15 px, weight 500),
-the active one in `accent` with a 2 px underline. On the right: theme toggle and language
-switch as 44 px squares, and one filled "Link prüfen" button. Under 1280 px everything except
-logo, button and menu moves into the menu.
+word "Mailharpoon" on the left, with a "Beta" pill from 640 px. From 1280 px five text links
+(15 px, weight 500), the active one in `accent` with a 2 px underline. On the right: one
+filled "Link prüfen" button (from 640 px), GitHub (from 640 px), theme toggle and language
+switch as 44 px squares, and the menu, which holds every page at every width.
 
 **Buttons.** Primary: `accent` fill, `on-accent` text, 10 px radius, 48 px high, 16-17 px
 weight 600. Secondary: surface fill with a `control` border. Tertiary: text link with arrow.
@@ -168,17 +171,21 @@ eyebrow names the section. Cards never nest more than once; an inset area inside
 `surface-2` without a border.
 
 **Scanner (signature component).** One card that holds the `h1`, the lead and the input.
-Tabs for link, message and screenshot sit above the field as segmented buttons (44 px high,
-active tab: `accent-soft` fill with `accent` text). The input is 56 px high with a `control`
+Tabs for link, message and screenshot sit above the field as a segmented control: a
+`surface-2` track with 44 px buttons; the active one is a `surface` tile with `accent` text
+and a 1 px lift. The input is 56 px high with a `control`
 border and a filled primary button. Example links below are 44 px chips.
 
 **Verdict (signature component).** The result card leads with the verdict: soft verdict fill,
 icon, verdict word in h2 size, score in mono, then two to four reasons in plain language,
 then "what to do now". Technical details are folded away below.
 
-**Notice.** A card at the bottom of the screen with `surface` fill, `hairline-strong` border
-and a soft shadow (the only shadow in the system), never covering the scanner input on
-first load.
+**Notice.** A card with `surface` fill, `hairline-strong` border and a soft shadow: under
+the header on phones, a 320 px card in the bottom-right corner from 640 px. It never covers
+the scanner input.
+
+**Shadows.** Only floating layers (notice, menu) get a soft shadow; the active scanner tab
+gets a 1 px lift. Cards and buttons have none.
 
 **Code.** `surface-2` fill, 10 px radius, 14 px mono, horizontally scrollable with
 `tabindex="0"` and a label.

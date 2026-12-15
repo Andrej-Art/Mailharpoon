@@ -85,7 +85,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
         </label>
       </div>
 
-      <div ref={chat} className="flex min-h-[26rem] scroll-mt-14 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Image src="/logo.png" alt="" width={512} height={438} className="h-7 w-auto" />
           <div className="leading-tight">

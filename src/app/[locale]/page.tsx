@@ -164,7 +164,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
             {/* Beside the scanner: the mascot and what is circulating right now. */}
             <aside className="hidden space-y-6 lg:block">
-              <Image src="/logo.png" alt="" width={512} height={438} priority className="mx-auto w-full max-w-[240px]" />
+              <Image src="/logo.png" alt="" width={512} height={438} className="mx-auto w-full max-w-[240px]" />
               <div className="win p-5">
                 <p className="eyebrow">{os.threatTitle}</p>
                 <p className="mt-1 text-[14px] text-ink-faint">{fill(os.updated, { time: stamp })}</p>
@@ -317,16 +317,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
           {/* ---------- Closing call to action: paste a link right here, it opens in the scanner above ---------- */}
           <Window title={os.windows.alert} hideTitle bodyClassName="relative overflow-hidden p-0">
-                        <div className="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-14 lg:px-14 lg:py-12">
+            <div className="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-14 lg:px-14 lg:py-12">
               <div className="relative mx-auto w-48 sm:w-60 lg:w-full">
-                                <Image src="/logo.png" alt="" width={512} height={438} className="relative w-full" />
+                <Image src="/logo.png" alt="" width={512} height={438} className="relative w-full" />
               </div>
               <div className="min-w-0">
                 <p className="text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.1] font-bold tracking-tight text-ink">{t.cta.title}</p>
                 <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{t.cta.sub}</p>
                 {/* A plain form: works without JavaScript and hands the link to the scanner, which checks ?url= on load. */}
                 <form action={`/${locale}#scanner`} method="get" className="mt-7 flex max-w-3xl flex-col gap-2 sm:flex-row">
-                  <label className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent">
+                  <label className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
                     <span className="font-mono text-harpoon" aria-hidden>
                       &gt;
                     </span>

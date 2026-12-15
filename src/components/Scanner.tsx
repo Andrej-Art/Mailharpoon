@@ -223,7 +223,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
           e.preventDefault();
           scan(scanMode, scanMode === "url" ? url : text);
         }}
-        className="overflow-hidden rounded-[10px] border border-control bg-void focus-within:border-accent"
+        className="overflow-hidden rounded-[10px] border border-control bg-void focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
         role="search"
       >
         {mode === "url" ? (

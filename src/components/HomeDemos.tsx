@@ -605,7 +605,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
             ].map(([address, tone]) => (
               <Browser key={address} address={address} tone={tone as "ok" | "bad"}>
                 <span className="flex items-center gap-1.5">
-                  <span className="grid size-5 place-items-center bg-bad font-bold text-[14px] text-white">{d.visual.brand[0]}</span>
+                  <span className="grid size-5 place-items-center leading-none bg-bad font-bold text-[14px] text-white">{d.visual.brand[0]}</span>
                   <span className="truncate text-[14px] font-semibold">{d.visual.brand}</span>
                 </span>
                 <span className="mt-2 block h-1.5 w-3/4 bg-line" />
