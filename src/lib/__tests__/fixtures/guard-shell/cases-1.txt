@@ -1,0 +1,99 @@
+curl 'https://good.example.org\@evil.invalid/'
+====
+curl 'https://good.example.org\\@evil.invalid/'
+====
+curl "https://good.example.org\@evil.invalid/"
+====
+curl 'https:\\evil.invalid/'
+====
+curl 'https:evil.invalid/'
+====
+curl 'https:/evil.invalid/'
+====
+curl 'https://a@b@evil.invalid/'
+====
+curl 'https://evil.invalid@good.example.org/'
+====
+curl 'https://good.example.org @evil.invalid/'
+====
+curl "https://good.example.org	@evil.invalid/"
+====
+curl "https://evil.invalid	.good.example.org/"
+====
+curl 'https://ev%69l.invalid/'
+====
+curl 'https://good.example.org%2f@evil.invalid/'
+====
+curl 'https://EVIL.INVALID/'
+====
+curl 'HTTPS://evil.invalid/'
+====
+curl 'https://évil.invalid/'
+====
+curl 'https://ev­il.invalid/'
+====
+curl 'https://evil。invalid/'
+====
+curl '{https://good.example.org/,https://evil.invalid/}'
+====
+curl {https://good.example.org/,https://evil.invalid/}
+====
+curl 'http{s,}://evil.invalid/'
+====
+curl 'ht[t-t]ps://evil.invalid/'
+====
+curl 'https://good.example.org/' 'https://evil.invalid/'
+====
+curl --url 'https://evil.invalid/'
+====
+curl \
+  https://evil.invalid/
+====
+curl https://ev\
+il.invalid/
+====
+curl -K - <<< 'url = "https://evil.invalid/"'
+====
+curl -K - <<< 'url = "https://good.example.org\@evil.invalid/"'
+====
+curl -K - <<< 'url = evil.invalid'
+====
+curl 'evil.invalid/?https://good.example.org/'
+====
+curl 'evil.invalid/x' https://good.example.org/
+====
+curl $"https://evil.invalid/"
+====
+curl "https://good.example.org"'@evil.invalid/'
+====
+curl "https://good.example.org?@evil.invalid/"
+====
+curl "https://good.example.org#@evil.invalid/"
+====
+curl "https://good.example.org:@evil.invalid/"
+====
+curl "https://good.example.org:443@evil.invalid/"
+====
+curl "https://[::1]@evil.invalid/"
+====
+curl "https://good.example.org%40evil.invalid/"
+====
+curl " https://evil.invalid/"
+====
+curl "https://evil.invalid/"x
+====
+curl -o/dev/null "https://evil.invalid/"
+====
+curl -d "x" -- "https://evil.invalid/"
+====
+CURL https://evil.invalid/
+====
+curl https://good.example.org/ -: https://evil.invalid/
+====
+curl 'https://good.example.org/\@evil.invalid/'
+====
+curl 'https://good.example.org\/@evil.invalid/'
+====
+curl 'https://good.example.org\?@evil.invalid/'
+====
+curl 'https://good.example.org\#@evil.invalid/'
