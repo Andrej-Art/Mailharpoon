@@ -89,7 +89,7 @@ export default async function RssPage({ params }: { params: Promise<{ locale: st
           <Link href={`/${locale}/news`} className="btn">
             {r.back} <ArrowRight className="size-4" />
           </Link>
-          <a href={`/${locale}/news/feed.xml`} className="font-mono text-[13px] text-dim hover:text-harpoon">
+          <a href={`/${locale}/news/feed.xml`} className="font-mono text-[14px] text-dim hover:text-harpoon">
             {r.raw}
           </a>
         </div>

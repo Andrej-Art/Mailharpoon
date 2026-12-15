@@ -58,7 +58,7 @@ function Box({ title, icon, children, className }: { title: string; icon: ReactN
 
 function Row({ k, v }: { k: string; v: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-1.5 text-[13px] last:border-0">
+    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-1.5 text-[14px] last:border-0">
       <dt className="shrink-0 text-dim">{k}</dt>
       <dd className="min-w-0 text-right font-mono break-words text-muted">{v ?? "-"}</dd>
     </div>
@@ -122,14 +122,8 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
   return (
     <article className="win animate-rise" aria-live="polite" aria-busy={!done}>
-      <div className="win-bar" aria-hidden>
-        <span className="win-box left-2" />
-        <span className="win-title">{t.os.windows.report}</span>
-        <span className="win-box right-2">
-          <span className="absolute inset-[2px] border border-chrome" />
-        </span>
-      </div>
       <div className="p-4 sm:p-6">
+      <p className="eyebrow mb-3">{t.os.windows.report}</p>
       <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
         <div className="flex gap-2">
           {done && !isMsg && (
@@ -174,7 +168,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <span className={clsx("font-vt text-4xl", res && V.text)}>{res?.score ?? "--"}<span className="text-sm text-dim">/100</span></span>
               </div>
               <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} />
-              <p className="mt-2 font-mono text-[11px] text-dim">
+              <p className="mt-2 font-mono text-[14px] text-dim">
                 {!done ? <>{fill(r.progress, { done: progressDone, total: visibleLayers.length })} <span className="animate-blink">_</span></> : `${res ? r.confidence[res.confidence] : ""}, ${r.finishedIn} ${((state.report?.durationMs ?? 0) / 1000).toFixed(1)} s`}
               </p>
             </div>
@@ -196,7 +190,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
         </div>
 
         {isMsg && state.message && (
-          <div className="relative space-y-1 border-t border-line px-6 py-3 font-mono text-[12px] text-muted sm:px-8">
+          <div className="relative space-y-1 border-t border-line px-6 py-3 font-mono text-[14px] text-muted sm:px-8">
             <span className="flex items-center gap-2 text-dim">
               <Mail className="size-3.5" /> {r.checkedMessage}
             </span>
@@ -216,7 +210,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           </div>
         )}
         {state.target && (
-          <div className="relative border-t border-line px-6 py-3 font-mono text-[12px] text-muted sm:px-8">
+          <div className="relative border-t border-line px-6 py-3 font-mono text-[14px] text-muted sm:px-8">
             {state.target.wrapper && (
               <span className="mb-1 block text-ok">{fill(r.unwrapped, { wrapper: state.target.wrapper })}</span>
             )}
@@ -282,7 +276,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                       {r.linkScore} {l.score}/100
                     </span>
                   </div>
-                  <p className="font-mono text-[13px] break-all text-muted">{l.url}</p>
+                  <p className="font-mono text-[14px] break-all text-muted">{l.url}</p>
                   {l.top[0] && <p className="text-sm text-muted">{signalText(t, l.top[0])}</p>}
                 </li>
               ))}
@@ -303,7 +297,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
         <div className="grid gap-px border-t border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           <Box title={r.log} icon={<Radar className="size-3.5" />}>
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[14px]">
             {visibleLayers.map((l) => {
               const lr = byLayer.get(l);
               const status = lr?.status ?? (done ? "skipped" : "pending");
@@ -381,7 +375,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           <Box title={r.forms} icon={<KeyRound className="size-3.5" />} className="lg:col-span-2">
             <dl className="mb-3"><Row k={r.pageTitle} v={page?.title || null} /></dl>
             {page?.forms.length ? (
-              <ul className="space-y-1.5 font-mono text-[12px]">
+              <ul className="space-y-1.5 font-mono text-[14px]">
                 {page.forms.slice(0, 4).map((f, i) => (
                   <li key={i} className="flex flex-wrap items-center gap-2 border border-line px-3 py-2">
                     <span className="text-dim uppercase">{f.method}</span>
@@ -404,7 +398,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
             {page?.hops && page.hops.length > 1 && (
               <div className="mt-4">
                 <p className="mb-1.5 text-xs text-dim">{r.redirects}</p>
-                <ol className="space-y-1 font-mono text-[12px]">
+                <ol className="space-y-1 font-mono text-[14px]">
                   {page.hops.map((h, i) => (
                     <li key={i} className="flex gap-2">
                       <span className="w-8 shrink-0 text-harpoon">{h.status}</span>
@@ -417,7 +411,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           </Box>
 
           <Box title={r.sources} icon={<Radar className="size-3.5" />}>
-            <ul className="space-y-1.5 font-mono text-[12px]">
+            <ul className="space-y-1.5 font-mono text-[14px]">
               {(intel?.sources ?? []).map((s) => (
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>

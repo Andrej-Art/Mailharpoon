@@ -109,7 +109,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
           })}
           {step < typed && <span className="ml-0.5 inline-block w-[0.55em] animate-[blink_1s_steps(1)_infinite] bg-harpoon">&nbsp;</span>}
         </p>
-        <p className="mt-1 h-4 font-mono text-[11px] text-dim">{step < typed ? t.reading : ""}</p>
+        <p className="mt-1 h-6 font-mono leading-6 text-[14px] text-dim">{step < typed ? t.reading : ""}</p>
 
         <ul className="mt-3 min-h-[13.5rem] space-y-1.5 sm:min-h-[10rem]" aria-live="polite">
           {shown.map((f) => (

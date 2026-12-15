@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Pixelify_Sans, VT323 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, locales } from "@/i18n";
 import { ogLocale, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -8,8 +8,6 @@ import "../globals.css";
 
 const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-geist-mono", display: "swap" });
-const pixelify = Pixelify_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-pixelify", display: "swap" });
-const vt323 = VT323({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-vt323", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -35,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#120d1a" },
-    { media: "(prefers-color-scheme: light)", color: "#ebe5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#100c16" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f6fa" },
   ],
 };
 
@@ -44,7 +42,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html suppressHydrationWarning lang={locale} className={`${geist.variable} ${geistMono.variable} ${pixelify.variable} ${vt323.variable}`}>
+    <html suppressHydrationWarning lang={locale} className={`${geist.variable} ${geistMono.variable}`}>
       <head>
         {/* Apply a stored light/dark choice before first paint so the page never flashes. */}
         <script
@@ -56,7 +54,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-dvh overflow-x-clip">
         {children}
         <Notice n={getDict(locale).notice} locale={locale} />
-        <div className="crt" aria-hidden />
       </body>
     </html>
   );

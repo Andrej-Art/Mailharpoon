@@ -114,7 +114,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
       />
       <SiteNav t={t} locale={locale} path="/news" />
       <main className="mx-auto max-w-6xl px-4 pt-10">
-        <Window as="article" title={t.os.windows.news} bodyClassName="p-0">
+        <Window as="article" title={t.os.windows.news} bodyClassName="p-0" hideTitle>
           <div className="grid lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
             <aside className="space-y-8 border-line p-5 sm:p-8 lg:border-r">
               <div>
@@ -134,9 +134,9 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                   [n.statWarnings, items.filter((i) => i.warning).length],
                   [n.statSources, NEWS_SOURCES.length],
                 ].map(([label, value], i) => (
-                  <div key={label} className={i > 0 ? "border-l border-line p-3" : "p-3"}>
+                  <div key={label} className={i > 0 ? "border-l border-line px-1.5 py-3" : "px-1.5 py-3"}>
                     <dd className="font-mono text-2xl text-fg">{value}</dd>
-                    <dt className="label mt-1 text-[10px]">{label}</dt>
+                    <dt className="mt-1 text-[14px] leading-snug font-semibold hyphens-auto text-ink-muted">{label}</dt>
                   </div>
                 ))}
               </dl>
@@ -153,7 +153,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                     {trends.domains.length === 0 ? (
                       <p className="mt-3 text-sm text-dim">{fill(n.trendEmpty, { n: trends.minPeople })}</p>
                     ) : (
-                      <ScrollList label={n.trendTitle} className="mt-3 max-h-[11rem] divide-y divide-line pr-2 text-[13px]">
+                      <ScrollList label={n.trendTitle} className="mt-3 max-h-[11rem] divide-y divide-line pr-2 text-[14px]">
                         {trends.domains.map(domainRow)}
                       </ScrollList>
                     )}
@@ -189,7 +189,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
 
                 <div className="space-y-3">
                   <p className="text-sm text-muted">{n.subscribeText}</p>
-                  <Link href={`/${locale}/news/rss`} className="inline-flex items-center gap-2 font-mono text-[13px] text-harpoon hover:underline">
+                  <Link href={`/${locale}/news/rss`} className="inline-flex items-center gap-2 font-mono text-[14px] text-harpoon hover:underline">
                     <Rss className="size-4" aria-hidden /> {n.rss}
                   </Link>
                 </div>

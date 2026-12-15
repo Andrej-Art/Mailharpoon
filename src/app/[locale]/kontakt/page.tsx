@@ -31,7 +31,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <span>/</span>
           <span>{c.title}</span>
         </nav>
-        <Window title={c.title}>
+        <Window title={c.title} hideTitle>
           <div className="relative max-w-2xl">
             <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{c.title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{c.lead}</p>
