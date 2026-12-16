@@ -10,7 +10,7 @@ import { Window } from "@/components/os/Window";
 import { GUIDES, guidePath } from "@/content/guides";
 import { fill, getDict, isLocale } from "@/i18n";
 import { abs, JsonLd, REPO_URL, SITE_NAME } from "@/lib/seo";
-import { evalCounts, latestEval } from "@/lib/eval";
+import { evalCounts, loadLatestEval } from "@/lib/eval";
 import { wilson } from "@/lib/eval-stats";
 import { getThreatStats } from "@/lib/threat-stats";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
@@ -97,7 +97,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [threats, trends] = await Promise.all([getThreatStats(), cachedTrends().catch(() => null)]);
   const stamp = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date());
   const clicked = GUIDES.find((g) => g.id === "clicked")!;
-  const counts = evalCounts();
+  // From the branch eval-data when it is reachable and passes the schema, else the copy in the repository.
+  const { eval: latestEval } = await loadLatestEval();
+  const counts = evalCounts(latestEval);
   const evalDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(latestEval.date));
   const evalVars = { ...counts, date: evalDate };
   // The 95 % Wilson range in whole percent, so the weekly sample is not shown as more precise than it is.
