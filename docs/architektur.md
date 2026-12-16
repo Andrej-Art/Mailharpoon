@@ -239,7 +239,7 @@ die Prüfungen einen.
 | Code unter `src/` | 18.976 Zeilen ohne JSON-Dateien (22.152 mit); Prüfschichten in `src/lib/analyzers` 3.517 Zeilen; Python unter `ml/` 1.372 Zeilen | `wc -l`, 16.12.2026, `54d71ce` |
 | Schnelle Prüfung (`fast`), je Aufruf | Median 0,8 ms, 95 % unter 2,8 ms; Ausreißer bis 339 ms. 8 verschiedene Adressen, je 50 Mal, drei Läufe: Die Werte gelten für wiederholte, schon geladene Eingaben, nicht für viele verschiedene Adressen | lokal, 15.12.2026, `c184287`, `checkUrl` direkt aufgerufen, ohne HTTP |
 | Schnelle Prüfung, Kaltstart | 0,74 bis 1,48 s zum Laden der Module, erster Aufruf 30 bis 44 ms, Speicher 247 bis 270 MB | dieselbe Messung |
-| Gründliche Prüfung, Laufzeit | 6 Prüfungen, einzeln in der Tabelle unten. Die KI-Schicht lief in keiner davon (abgeschaltet oder ohne Antwort). Nur harmlose Seiten; Phishing-Seiten und langsame Seiten nicht gemessen. Mit der Angabe „usually 5–40 s“ im README (mit KI) nicht vergleichbar | Vorschau-Bereitstellung, 15.12.2026, Code-Stand `c184287` |
+| Gründliche Prüfung, Laufzeit | 6 Prüfungen, einzeln in der Tabelle unten. Die KI-Schicht hatte in keiner davon ein Ergebnis (abgeschaltet oder ohne Ergebnis). Nur harmlose Seiten; Phishing-Seiten und langsame Seiten nicht gemessen. Mit der Angabe „usually 5–40 s“ im README (mit KI) nicht vergleichbar | Vorschau-Bereitstellung, 15.12.2026, Code-Stand `c184287` |
 | Zeitbudget einer gründlichen Prüfung im ungünstigsten Fall | 14 s (`page`) + 24 s (`render`) + 22 s (`ai`) = 60 s, gleich `maxDuration` | `scan.ts`, `api/scan/route.ts` |
 | Anfragen nach außen je gründlicher Link-Prüfung, ohne Browser | 6 bis 23 HTTP- und TLS-Anfragen plus 5 DNS-Abfragen; aus dem Code gezählt, nicht gemessen | siehe unten |
 | Anfragen des Browsers je Prüfung | nicht gemessen; begrenzt auf 160 gleichzeitige Verbindungen und 25 MB | `egress-proxy.ts` |
@@ -254,8 +254,8 @@ Die 6 gründlichen Prüfungen auf der Vorschau, nacheinander, 15.12.2026:
 | `/api/mcp`, `deep` | github.com/login | 2,4 s | lief, Dauer nicht ausgegeben |
 | `/api/scan`, KI aus | github.com/login | 2,7 s | 2,3 s |
 | `/api/scan`, KI aus | example.com | 1,2 s | 1,0 s |
-| `/api/scan`, KI an, ohne Antwort | github.com/login | 2,3 s | 2,0 s |
-| `/api/scan`, KI an, ohne Antwort | httpbin.org/delay/30 (sollte langsam antworten, tat es nicht) | 1,1 s | 0,9 s |
+| `/api/scan`, KI-Schicht ohne Ergebnis | github.com/login | 2,3 s | 2,0 s |
+| `/api/scan`, KI-Schicht ohne Ergebnis | httpbin.org/delay/30 (sollte langsam antworten, tat es nicht) | 1,1 s | 0,9 s |
 
 Zählung der Anfragen je gründlicher Link-Prüfung einer gewöhnlichen, auflösbaren Domain (aus dem Code, ohne Browser; bei IP-Adressen und Plattform-Subdomains entfallen RDAP und Teile von `intel`):
 
