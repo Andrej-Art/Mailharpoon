@@ -7,6 +7,8 @@
   "repository": "https://github.com/Andrej-Art/Mailharpoon",
   "license": "MIT",
   "keywords": ["security", "phishing", "links"],
+  "icon": "./icon.png",
+  "network": { "hosts": ["mailharpoon.vercel.app"] },
   "userConfig": {
     "api_key": {
       "type": "string",

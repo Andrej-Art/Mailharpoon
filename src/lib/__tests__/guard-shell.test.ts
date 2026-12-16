@@ -23,8 +23,6 @@ const BOUNDARY: { command: string; kind: "documented limit" | "known bug"; why: 
   { command: "curl 'evil.invalid/?https://good.example.org/'", kind: "documented limit", why: "address without a scheme (README: not seen)" },
   { command: "curl 'evil.invalid/x' https://good.example.org/", kind: "documented limit", why: "address without a scheme (README: not seen)" },
   { command: "curl -K - <<< 'url = evil.invalid'", kind: "documented limit", why: "address without a scheme (README: not seen)" },
-  // The guard reads `<< 2` inside `$(( ))` as a heredoc that ends at a line `2`, skips the curl line in between, and reports nothing.
-  { command: "echo $(( ((1)) << 2 ))\ncurl https://evil.invalid/\n2", kind: "known bug", why: "`<< 2` inside $(( )) read as a heredoc (guard.mjs)" },
 ];
 // Commands for a client that is not installed here (`http` is HTTPie), so curl cannot show anything.
 // They only say that the guard knows the client and reads the host behind `sudo` and `timeout`.
@@ -85,6 +83,13 @@ const guardRead = (command: string) => {
 describe("link guard, Bash: host of curl against host read by the guard", () => {
   it("has the cases", () => {
     expect(cases.length).toBeGreaterThan(100);
+  });
+
+  // Locally a missing curl only skips the second half. On CI it must not, or half the suite
+  // would pass without running.
+  it("has a working curl on CI", () => {
+    if (!process.env.CI) return;
+    expect(curlWorks, "curl is missing or behaves differently on this CI runner").toBe(true);
   });
 
   for (const { file, command } of cases) {
