@@ -50,13 +50,16 @@ Answer with JSON matching the schema only.`;
 export const DEFAULT_NEWS_MODEL = "gemma4:12b";
 
 // Dashes and middle dots as punctuation are not part of the site's style.
+const TEXTS = new Set(["headline_de", "summary_de", "headline_en", "summary_en"]);
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const tidy = (s: string) => s.replace(/\s+[–—-]\s+/g, ", ").replace(/\s*[·•]\s*/g, ", ").replace(/[–—]/g, "-").trim();
 
 export function parseSummary(json: unknown): Summary | null {
-  const parsed = Summary.safeParse(json);
-  if (!parsed.success) return null;
-  const s = parsed.data;
-  return { ...s, headline_de: tidy(s.headline_de), summary_de: tidy(s.summary_de), headline_en: tidy(s.headline_en), summary_en: tidy(s.summary_en) };
+  // Tidied before the check: tidying can lengthen a text ("a·b" becomes "a, b"), and the stored
+  // summary has to keep the limits, or the store job in news.yml refuses the whole file.
+  const input = isRecord(json) ? Object.fromEntries(Object.entries(json).map(([k, v]) => [k, TEXTS.has(k) && typeof v === "string" ? tidy(v) : v])) : json;
+  const parsed = Summary.safeParse(input);
+  return parsed.success ? parsed.data : null;
 }
 
 const ollama = new Agent({ headersTimeout: 900_000, bodyTimeout: 900_000 });

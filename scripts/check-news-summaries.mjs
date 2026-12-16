@@ -8,6 +8,8 @@ import { pathToFileURL } from "node:url";
 export const TOPICS = ["phishing", "scam", "fake_shop", "malware", "account", "data_leak", "other"];
 export const MAX_BYTES = 5_000_000;
 export const MAX_ITEMS = 5_000;
+// The summarise job keeps every summary of the last 30 days; none at all means a broken run.
+export const MIN_ITEMS = 1;
 
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const text = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
@@ -51,6 +53,7 @@ export function checkNewsSummaries(raw) {
   if (!date(store.updated)) return "store: updated is not a date";
   if (!isObject(store.items)) return "store: items is not an object";
   const entries = Object.entries(store.items);
+  if (entries.length < MIN_ITEMS) return "store: no items";
   if (entries.length > MAX_ITEMS) return `store: more than ${MAX_ITEMS} items`;
   for (const [id, s] of entries) {
     const problem = checkItem(id, s);

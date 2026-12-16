@@ -90,7 +90,8 @@ jobs:
     # The only job with write permission. It restores no cache, installs nothing and runs no code
     # from the summarise job: it checks the file's shape with plain Node and pushes it to news-data.
     needs: summarise
-    if: github.event_name != 'push'
+    # Only main writes to news-data; a manual start on another branch summarises without storing.
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkNewsSummaries, MAX_BYTES, MAX_ITEMS, TOPICS as CHECKED_TOPICS } from "../../../scripts/check-news-summaries.mjs";
-import { TOPICS } from "../news/summarize";
+import { parseSummary, TOPICS } from "../news/summarize";
 
 const workflow = readFileSync(path.resolve(__dirname, "../../../.github/workflows/news.yml"), "utf8");
 
@@ -38,6 +38,7 @@ describe("news workflow", () => {
   it("stores only after the check, and runs nothing from npm in the job that writes", () => {
     const store = jobs().get("store")!;
     expect(store).toContain("needs: summarise");
+    expect(store).toContain("if: github.event_name != 'push' && github.ref == 'refs/heads/main'");
     expect(store).not.toMatch(/npm |npx |setup-node/);
     const check = store.indexOf('node scripts/check-news-summaries.mjs "$RUNNER_TEMP/in/news-summaries.json"');
     const push = store.indexOf("git push -q origin HEAD:refs/heads/news-data");
@@ -66,12 +67,12 @@ describe("check-news-summaries", () => {
 
   it("accepts a store as the summarise script writes it", () => {
     expect(checkNewsSummaries(store({ "https://example.com/a": item }))).toBeNull();
-    expect(checkNewsSummaries(store({}))).toBeNull();
     expect(checkNewsSummaries(store({ "https://example.com/a": { ...item, model: undefined } }))).toBeNull();
   });
 
   it.each([
     ["not JSON", "{"],
+    ["a store without items", store({})],
     ["an array", "[]"],
     ["an extra top-level field", store({}, { script: "x" })],
     ["an empty model", store({}, { model: "" })],
@@ -91,5 +92,17 @@ describe("check-news-summaries", () => {
     expect(checkNewsSummaries(" ".repeat(MAX_BYTES + 1))).toMatch(/larger/);
     const many = Object.fromEntries(Array.from({ length: MAX_ITEMS + 1 }, (_, i) => [`https://example.com/${i}`, item]));
     expect(checkNewsSummaries(store(many))).toMatch(/more than/);
+  });
+});
+
+describe("summaries as stored", () => {
+  it("keep the length limits after tidying, so the store job accepts them", () => {
+    // Tidying turns "·" into ", ": one character more each time.
+    const fits = parseSummary({ ...item, headline_en: `${"x".repeat(136)}a·b` });
+    expect(fits?.headline_en).toHaveLength(140);
+    expect(parseSummary({ ...item, headline_en: `${"x".repeat(135)}a·b·c` })).toBeNull();
+    expect(parseSummary({ ...item, summary_de: `${"x".repeat(397)}a·b` })).toBeNull();
+    const { at, model } = item;
+    expect(checkNewsSummaries(store({ "https://example.com/a": { ...fits, at, model } }))).toBeNull();
   });
 });
