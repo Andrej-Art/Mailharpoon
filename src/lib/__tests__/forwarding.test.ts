@@ -42,6 +42,10 @@ describe("links that carry the address of another site", () => {
     "https://www.google.com/go/mail.google.com/inbox",
     "https://www.google.com/page#section-2",
     "https://www.google.com/?id=12345678901234567890",
+    // A file in the last part of the path, and a campaign tag naming where a visitor came from.
+    "https://github.com/acme/tool/blob/main/README.md",
+    "https://www.google.com/v/clip.mov",
+    "https://www.google.com/?utm_source=news.ycombinator.com&utm_medium=social",
   ]) {
     it(`does not count ${url}`, () => {
       expect(forwardsElsewhere(url)).toBe(false);
@@ -70,6 +74,14 @@ describe("links that carry the address of another site", () => {
       expect(forwardsElsewhere(`https://www.google.com/r?u=${encodeURIComponent(target)}`)).toBe(true);
     });
   }
+
+  it("still counts a host with a file-like ending elsewhere, or with a further host part", () => {
+    expect(forwardsElsewhere("https://www.google.com/go/www.evil.md")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/go/evil.md/login")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/r?u=evil.md")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/r?u=https://evil.md/")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/?utm_source=x&next=https://evil.example/")).toBe(true);
+  });
 
   it("counts an @ in a value without a scheme", () => {
     expect(forwardsElsewhere("https://www.google.com/r?u=good.example@evil.example")).toBe(true);

@@ -12,6 +12,12 @@ import { parse } from "tldts";
 const MAX_CANDIDATES = 200;
 const MAX_LENGTH = 4096;
 const MAX_DECODINGS = 5;
+// Campaign tags name the site a visitor came from (utm_source=news.ycombinator.com), never a target.
+const TRACKING_PARAM = /^utm_/i;
+// Endings of country domains that are also common file endings. In the last part of a path,
+// "README.md" or "clip.mov" is a file; there such a name counts only with a further host part
+// in front (www.evil.md). With a scheme or // any host counts as before.
+const FILE_LIKE_ENDING = /^[^.]+\.(md|py|sh|rs|zip|mov)$/i;
 
 /** The registrable domain, with platforms (github.io, vercel.app) as their own endings. */
 const registrable = (host: string): string | null => parse(host, { allowPrivateDomains: true }).domain ?? null;
@@ -85,21 +91,23 @@ function base64Host(value: string): string | null {
 }
 
 /** The values of a link that may carry another address: parameters, fragment parts and path segments. */
-function candidates(u: URL): string[] {
-  const out: string[] = [];
-  for (const v of u.searchParams.values()) out.push(v);
+function candidates(u: URL): { value: string; lastSegment?: boolean }[] {
+  const out: { value: string; lastSegment?: boolean }[] = [];
+  const push = (value: string, lastSegment = false) => out.push({ value, lastSegment });
+  for (const [k, v] of u.searchParams) if (!TRACKING_PARAM.test(k)) push(v);
   const fragment = u.hash.replace(/^#/, "");
   if (fragment) {
-    out.push(fragment);
+    push(fragment);
     // #url=…, #/redirect?to=…
-    for (const part of fragment.split(/[?&]/)) out.push(part.includes("=") ? part.slice(part.indexOf("=") + 1) : part);
+    for (const part of fragment.split(/[?&]/)) push(part.includes("=") ? part.slice(part.indexOf("=") + 1) : part);
   }
   // Every segment, and every rest of the path from a segment on, so /redirect/https://host/x is seen whole.
   const segments = u.pathname.split("/").filter(Boolean);
   segments.forEach((s, i) => {
-    out.push(s);
-    out.push(segments.slice(i).join("/"));
-    if (/^https?:$/i.test(s)) out.push(`${s}//${segments.slice(i + 1).join("/")}`);
+    const last = i === segments.length - 1;
+    push(s, last);
+    if (!last) push(segments.slice(i).join("/"));
+    if (/^https?:$/i.test(s)) push(`${s}//${segments.slice(i + 1).join("/")}`);
   });
   return out;
 }
@@ -123,9 +131,10 @@ export function forwardsElsewhere(url: string | undefined): boolean {
   if (all.length > MAX_CANDIDATES) return true;
   const own = registrable(u.hostname);
   for (const candidate of all) {
-    const { steps, settled } = decodings(candidate);
+    const { steps, settled } = decodings(candidate.value);
     if (!settled) return true;
     for (const value of steps) {
+      if (candidate.lastSegment && FILE_LIKE_ENDING.test(value.trim())) continue;
       const host = addressHost(value) ?? base64Host(value);
       if (host === null) continue;
       const theirs = host ? registrable(host) : null;
