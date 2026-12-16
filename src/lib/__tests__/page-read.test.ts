@@ -71,6 +71,15 @@ describe("a page counts as read only when it shows something", () => {
     });
   }
 
+  it("looks at a bounded number of fields and stays quick", async () => {
+    const hidden = '<input name="h" style="display:none">'.repeat(5000);
+    const t = performance.now();
+    // A visible field after 5000 hidden ones is beyond the limit: not read, the safe direction.
+    const p = await page({ status: 200, body: `<html><body><form>${hidden}<input name="user"></form></body></html>` });
+    expect(pageRead([p])).toBe(false);
+    expect(performance.now() - t).toBeLessThan(1500);
+  });
+
   it("counts a form with one visible field next to hidden ones", async () => {
     const body = '<form><input type="hidden" name="t"><input name="a" hidden><input type="password" name="pw"></form>';
     expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(true);

@@ -130,8 +130,9 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
 
 /**
  * Runs in the page: whether it shows something. At least 20 characters of visible text; or a field
- * a visitor can fill in (input other than hidden, submit, button, reset and image; textarea; select) that is
- * visible and at least 8 x 8 pixels within the window, the same rule as in the plain fetch; or an
+ * a visitor can fill in (input other than hidden, submit, button, reset and image; textarea; select),
+ * the same list of fields as the plain fetch, that is visible and at least 8 x 8 pixels within the
+ * window (the fetch, without styles, only skips fields hidden by markup); or an
  * image, canvas, SVG, video or frame that is visible and at least 32 x 32 pixels within the window.
  * A tracking pixel or a hidden link next to an empty <div id="root"> is not enough.
  *
@@ -151,8 +152,9 @@ export function showsSomething(): boolean {
     return r.width >= min && r.height >= min && r.right > 0 && r.bottom > 0 && r.left < w && r.top < h;
   };
   // The same list as FILLABLE_FIELDS in page.ts; written out because this runs inside the page.
-  for (const el of Array.from(document.querySelectorAll('input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]),textarea,select'))) if (shown(el, 8)) return true;
-  for (const el of Array.from(document.querySelectorAll("img,canvas,svg,video,iframe"))) if (shown(el, 32)) return true;
+  // At most 200 of each kind (MAX_FIELDS in page.ts): beyond that a page counts as not read.
+  for (const el of Array.from(document.querySelectorAll('input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]),textarea,select')).slice(0, 200)) if (shown(el, 8)) return true;
+  for (const el of Array.from(document.querySelectorAll("img,canvas,svg,video,iframe")).slice(0, 200)) if (shown(el, 32)) return true;
   return false;
 }
 
