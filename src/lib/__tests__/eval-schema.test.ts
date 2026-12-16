@@ -107,8 +107,22 @@ describe("publish check", () => {
       const r = run(bad);
       expect(r.status).toBe(1);
       expect(r.stderr).toMatch(/metrics/);
+      // Published only when the phishing source of the run is the cleared one.
+      const publish = (cleared: string) => spawnSync("npx", ["tsx", "scripts/check-eval-result.mts", "--publish-source", cleared, ok], { cwd: path.resolve(__dirname, "../../.."), encoding: "utf8" });
+      expect(publish("openphish").status).toBe(0);
+      const none = publish("");
+      expect(none.status).toBe(1);
+      expect(none.stderr).toMatch(/EVAL_PUBLISH_SOURCE is not set/);
+      const other = publish("another-feed");
+      expect(other.status).toBe(1);
+      expect(other.stderr).toMatch(/measured on "openphish", but only "another-feed" is cleared/);
+      const withoutSources = path.join(dir, "old.json");
+      const old = on("2026-12-14");
+      delete old.sources;
+      writeFileSync(withoutSources, JSON.stringify(old));
+      expect(spawnSync("npx", ["tsx", "scripts/check-eval-result.mts", "--publish-source", "openphish", withoutSources], { cwd: path.resolve(__dirname, "../../.."), encoding: "utf8" }).status).toBe(1);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 60_000);
 });
