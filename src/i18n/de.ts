@@ -349,6 +349,7 @@ export const de: Dict = {
     progress: "Prüfung läuft: {done} von {total} Prüfungen abgeschlossen",
     why: "Begründung",
     noEvidence: "Es wurden keine auffälligen Merkmale festgestellt.",
+    noVerdict: "Die Prüfung hatte zu wenige Signale für ein Urteil. Das heißt nicht, dass der Link sicher ist.",
     raises: "erhöht das Risiko",
     lowers: "senkt das Risiko",
     log: "Prüfprotokoll",

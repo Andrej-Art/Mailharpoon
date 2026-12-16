@@ -348,6 +348,7 @@ export const en = {
     progress: "Checking: {done} of {total} checks completed",
     why: "Reasoning",
     noEvidence: "No notable characteristics were found.",
+    noVerdict: "The check had too few signals for a verdict. This does not mean the link is safe.",
     raises: "increases risk",
     lowers: "reduces risk",
     log: "Scan log",

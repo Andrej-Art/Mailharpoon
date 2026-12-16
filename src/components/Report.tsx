@@ -19,6 +19,7 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
+import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
@@ -230,9 +231,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
       <div className="mt-4 rounded-[14px] border border-hairline bg-surface">
         <section className="p-5 sm:p-6">
           <h3 className="mb-4 text-lg font-bold">{r.why}</h3>
-          {signals.length === 0 ? (
-            <p className="text-muted">{done ? r.noEvidence : "…"}</p>
-          ) : (
+          {(() => {
+            const note = whyNote(res?.verdict, signals.length, done, r);
+            return note && <p className={clsx("text-muted", signals.length > 0 && "mb-4")}>{note}</p>;
+          })()}
+          {signals.length > 0 && (
             <ul className="space-y-3.5">
               {signals.map((s, i) => {
                 const risk = s.weight > 0;
