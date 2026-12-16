@@ -556,7 +556,6 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
     case "page":
       return (
         <div className="relative mx-auto w-full max-w-xs overflow-hidden border border-line-strong bg-panel p-4">
-          {beat < 3 && <span className="pointer-events-none absolute inset-x-0 top-0 h-full animate-[scan_1.6s_linear_infinite] bg-gradient-to-b from-transparent via-harpoon/15 to-transparent" aria-hidden />}
           <p className="text-sm font-semibold">{d.page.title}</p>
           <div className="mt-3 space-y-2">
             {d.page.fields.map((f, j) => {
