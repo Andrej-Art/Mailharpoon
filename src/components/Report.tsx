@@ -33,7 +33,7 @@ const VERDICT = {
   suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn-soft" },
   dangerous: { icon: ShieldAlert, text: "text-danger", border: "border-danger", bg: "bg-danger", tint: "bg-danger-soft" },
   // Too little was checked for a verdict: neutral, neither the green of "safe" nor a warning.
-  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-line-strong", bg: "bg-ink-muted", tint: "bg-surface-2" },
+  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-control", bg: "bg-ink-muted", tint: "bg-surface-2" },
 } as const;
 
 /** Risk score as one rounded bar on a quiet track. */
@@ -89,6 +89,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const done = state.phase === "done";
   const verdict = res?.verdict ?? "safe";
   const V = VERDICT[verdict];
+  const noScore = verdict === "unknown";
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
 
@@ -161,9 +162,17 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
             <div className="mt-6">
               <div className="mb-2 flex items-baseline justify-between text-sm font-semibold text-ink-muted">
                 <span>{r.score}</span>
-                <span className={clsx("font-mono text-4xl font-semibold tabular-nums", res && V.text)}>{res?.score ?? "--"}<span className="text-sm font-normal text-ink-muted">/100</span></span>
+                {/* "No verdict possible" shows no number: any score would read as reassurance. */}
+                {noScore ? (
+                  <span className="font-mono text-4xl font-semibold text-ink">
+                    <span aria-hidden>–</span>
+                    <span className="sr-only">{r.verdicts.unknown}</span>
+                  </span>
+                ) : (
+                  <span className={clsx("font-mono text-4xl font-semibold tabular-nums", res && V.text)}>{res?.score ?? "--"}<span className="text-sm font-normal text-ink-muted">/100</span></span>
+                )}
               </div>
-              <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} label={r.score} />
+              {!noScore && <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} label={r.score} />}
               <p className="mt-2 font-mono text-[14px] text-dim">
                 {!done ? <>{fill(r.progress, { done: progressDone, total: visibleLayers.length })} <span className="animate-blink">_</span></> : `${res ? r.confidence[res.confidence] : ""}, ${r.finishedIn} ${((state.report?.durationMs ?? 0) / 1000).toFixed(1)} s`}
               </p>
@@ -278,7 +287,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                       {r.verdicts[l.verdict]}
                     </span>
                     <span className="font-mono text-xs text-dim">
-                      {r.linkScore} {l.score}/100
+                      {l.verdict === "unknown" ? "–" : `${r.linkScore} ${l.score}/100`}
                     </span>
                   </div>
                   <p className="font-mono text-[14px] break-all text-muted">{l.url}</p>

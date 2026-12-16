@@ -19,8 +19,7 @@ import {
   Server,
   ShieldQuestion,
   Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, ShieldEllipsis } from "lucide-react";
 import card from "../../../../ml/model-card.json";
 import wordingCard from "../../../../ml/message-model-card.json";
 import kb from "@/lib/data/brand-kb.json";
@@ -314,6 +313,10 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                     <span className="text-fg">70</span> <span className="max-sm:hidden">·</span> {m.bands.dangerous}
                   </span>
                 </div>
+                <p className="mt-3 flex gap-2 text-sm text-muted">
+                  <ShieldEllipsis className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden />
+                  <span>{m.bandsUnknown}</span>
+                </p>
               </div>
               <details className="group border border-line">
                 <summary className="cursor-pointer px-4 py-2.5 font-mono text-[14px] text-muted hover:text-fg">{m.fusionExample.formula}</summary>

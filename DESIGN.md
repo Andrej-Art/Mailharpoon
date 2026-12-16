@@ -78,8 +78,12 @@ hacker movie.
    There is exactly one filled pink button per view.
 3. **Verdict colours mean something.** `safe`, `warn` and `danger` are reserved for verdicts,
    measured results and warnings. They never decorate. A verdict is always colour **plus**
-   icon **plus** word ("Gefährlich", "Verdächtig", "Unauffällig"), because pink and red have
+   icon **plus** word ("Gefährlich", "Verdächtig", "Unbedenklich", "Keine Aussage möglich"), because pink and red have
    similar lightness and about 8 % of men do not see red and green apart.
+   The fourth verdict, "No verdict possible" (`unknown`, too little was checked), is neutral on
+   purpose: `ShieldEllipsis`, `ink` text, `surface-2` fill and a `control` border (at least
+   3 : 1). It never uses `safe` green, and it shows no score and no risk bar, because any number
+   would read as reassurance.
 4. **The scanner is the hero.** The input is visible without scrolling on every screen size
    (measured: 488 px from the top on a 390 × 844 phone). The privacy notice sits at the top
    on phones and in the bottom-right corner from 640 px, so it never covers the input. Nothing is placed above it that

@@ -64,7 +64,7 @@ export const en = {
     steps: [
       ["Copy the link", "Press and hold the link on your phone or right-click it on your computer and copy it. Do not open it."],
       ["Paste the link", "Mailharpoon opens the page in an isolated browser on our server and examines it from eight different angles."],
-      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations."],
+      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations. If the page behind a link could not be checked, we say so: “No verdict possible”."],
     ],
     demo: {
       label: "How a check works",
@@ -571,6 +571,7 @@ export const en = {
     fusion:
       "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing every week. Unlike a black box, every verdict can be traced back to its reasons.",
     bands: { safe: "Safe", suspicious: "Suspicious", dangerous: "Dangerous" },
+    bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although its page could not be loaded and no known reputation clears the site, we show “No verdict possible” instead of “Safe”. Evidence for “Suspicious” or “Dangerous” stands as found.",
     fusionExample: {
       title: "Worked example",
       start: "Starting point, most links are harmless",
