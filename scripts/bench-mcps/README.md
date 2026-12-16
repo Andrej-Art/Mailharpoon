@@ -1,8 +1,8 @@
 # Comparison with open-source phishing-check MCP servers
 
 Measures Mailharpoon's URL-only layers against the open-source MCP servers that can judge a URL
-offline, on the same URLs. First run on 12 Dec 2026; the results are in
-`reports/Phishing MCPs im Vergleich.md`.
+offline, on the same URLs. First run on 12 Dec 2026. The results are not published in this
+repository.
 
 The URL lists and per-link results are not stored in this repository (live phishing links),
 only the scripts. Set up:

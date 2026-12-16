@@ -2,7 +2,7 @@
 
 - **Target:** Mailharpoon (Next.js 15 phishing URL/message scanner)
 - **Date:** 2026-11-23
-- **Scope & authorization:** Own asset (Andrej Artuschenko, author/operator). Testing was limited
+- **Scope & authorization:** Own asset (tested by the author and operator). Testing was limited
   to the local dev build and the source in this repository. The dev server ran on
   `http://localhost:3001` (port 3000 was already in use locally). No third-party host was attacked;
   SSRF probes used only loopback, RFC-1918, `169.254.0.0/16` and reserved ranges.

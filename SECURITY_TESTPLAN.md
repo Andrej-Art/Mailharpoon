@@ -1,6 +1,6 @@
 # Mailharpoon 2.0 — Security Test Plan
 
-Scope: **own asset** (Andrej Artuschenko). Test target is the local dev build
+Scope: **own asset** (tested by the author and operator). Test target is the local dev build
 (`http://localhost:3000`, `npm run dev`) and/or a private staging deployment — **not**
 the public production site and never with real third-party victim data.
 
