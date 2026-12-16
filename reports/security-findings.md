@@ -18,10 +18,10 @@
 
 | ID | Title | Severity | Status |
 |----|-------|----------|--------|
-| F-1 | ReDoS / event-loop DoS in the message parser (`URL_RE`) | High | Fixed (pending commit) |
-| F-2 | Rate-limit bypass via client-controlled `X-Forwarded-For`/`X-Real-IP` | Medium (deployment-dependent) | Fixed (pending commit) |
-| F-3 | Trends "people" count inflation (chains on F-2) | Low | Fixed (pending commit) |
-| F-4 | CSP `script-src` includes `'unsafe-inline'` (and `'unsafe-eval'` in dev) | Nit / hardening | Open (accepted; recommendation) |
+| F-1 | ReDoS / event-loop DoS in the message parser (`URL_RE`) | High | Fixed in `b63b4b8` (2026-11-23) |
+| F-2 | Rate-limit bypass via client-controlled `X-Forwarded-For`/`X-Real-IP` | Medium (deployment-dependent) | Fixed in `c5831d6` (2026-11-23) |
+| F-3 | Trends "people" count inflation (chains on F-2) | Low | Fixed in `c5831d6` (2026-11-23, with F-2) |
+| F-4 | CSP `script-src` includes `'unsafe-inline'` (and `'unsafe-eval'` in dev) | Nit / hardening | Accepted hardening item (no exploitable finding; recommendation) |
 
 All other test-plan cases were checked and held — see **Controls that held**.
 
@@ -258,7 +258,7 @@ defense-in-depth only.
 
 ---
 
-## Change inventory (pending commit)
+## Change inventory (`b63b4b8` for F-1, `c5831d6` for F-2 / F-3)
 
 - `src/lib/text/parse.ts` — bounded `URL_RE`; `MAX_SCAN_CHARS` cap in `extractUrls` (F-1).
 - `src/lib/client-ip.ts` — new `clientIp(req)` helper (F-2 / F-3).

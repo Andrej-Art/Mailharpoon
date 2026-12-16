@@ -5,6 +5,8 @@
 | `en_sample.jsonl` | 150 phishing + 150 benign messages (emails and SMS), random sample (seed 2026) from [ealvaradob/phishing-dataset](https://huggingface.co/datasets/ealvaradob/phishing-dataset) `texts.json`, Apache-2.0. Sources: Enron-based phishing email corpus and the Mendeley SMS phishing dataset. | Broad benchmark. English only, partly old, and "phishing" includes generic spam. |
 | `de_handcrafted.jsonl` | German messages modelled on current scam campaigns plus benign counterparts, written for this project. | Regression test only. Self-written examples are easier than real ones, so this set does not measure real-world accuracy. |
 
+The tuning set `ml/text-dev/en_dev.jsonl` (100 phishing + 100 benign) comes from the same dataset and licence as `en_sample.jsonl`. Checked on 2026-12-16: all 200 texts are in `texts.json` with the same label, and none of them is in `en_sample.jsonl`.
+
 Run: `npx tsx scripts/eval-text.mts` (add `ANTHROPIC_API_KEY` to include the AI layer).
 
 ## Results (2026-10-31)
