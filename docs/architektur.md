@@ -289,7 +289,7 @@ den MCP-Server.
 - **Modelle trainieren** geht mit den Skripten unter `ml/` und öffentlichen Datensätzen. Die
   täglich gesammelten Daten und die Kandidaten des Teams liegen nicht offen.
 - **Lizenz:** Das Wortlautmodell steht unter CC BY-NC 4.0, nicht unter MIT (`LICENSE.md`).
-- **Ein Klon ist groß:** siehe Schwäche 5.
+- **Ein vollständiger Klon ist groß** wegen der Git-Geschichte; `git clone --depth 1` reicht für den Betrieb. Siehe Schwäche 5.
 
 ## 5. Schwächen des Aufbaus
 
@@ -307,11 +307,14 @@ gekennzeichnet.
 4. **Der Wochentest ist zu klein, um Umbauten zu beurteilen.** 100 + 100 Links je Lauf; bei
    Schwelle 70 schwanken sechs Läufe um 8 Punkte bei der Erkennung und 6 Punkte bei den
    Fehlalarmen. Für den 07.12.2026 gibt es keinen Lauf in `ml/eval-history/`; die Ursache ist
-   nicht geklärt. Die im README genannten Zahlen vom 03.12.2026 stehen nicht in
-   `ml/eval-history/`.
-5. **Altlasten im Repository.** `legacy/` umfasst 183 MB in versionierten Dateien, darunter
-   das v1-Modell zweimal (je 31,9 MB) und ein Demo-GIF (87 MB). Das Git-Paket eines flachen
-   Klons ist 122 MB (116,8 MiB) groß.
+   nicht geklärt. Die Zahlen vom 03.12.2026, die bis zum 16.12.2026 im README standen, stehen
+   nicht in `ml/eval-history/`; das README nennt seither keine Messwerte mehr.
+5. **Altlasten in der Git-Geschichte.** Bis zum 16.12.2026 lag unter `legacy/` der Altbestand
+   der ersten Version, 183 MB in versionierten Dateien, darunter das v1-Modell zweimal (je
+   31,9 MB) und ein Demo-GIF (87 MB). Der Ordner ist aus dem Arbeitsbaum entfernt (#41), bleibt
+   aber in der Git-Geschichte. Ein vollständiger Klon lädt ihn deshalb weiter mit; ein flacher
+   Klon (`git clone --depth 1`) enthält ihn nicht mehr. Die Größe eines Klons nach dem Entfernen
+   ist nicht gemessen.
 6. **Zustand liegt im Speicher der Instanz.** OpenPhish-Feed (30 min), RDAP-Liste, Browser und
    ohne Redis auch die Grenzen leben je Instanz. Vermutung: Auf Funktionen mit Kaltstart lädt
    jede neue Instanz den Feed neu und kostet die erste Prüfung Zeit. Nicht gemessen.
