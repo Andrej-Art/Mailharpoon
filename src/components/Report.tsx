@@ -287,7 +287,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                       {r.verdicts[l.verdict]}
                     </span>
                     <span className="font-mono text-xs text-dim">
-                      {l.verdict === "unknown" ? "–" : `${r.linkScore} ${l.score}/100`}
+                      {l.verdict === "unknown" ? <span aria-hidden>–</span> : `${r.linkScore} ${l.score}/100`}
                     </span>
                   </div>
                   <p className="font-mono text-[14px] break-all text-muted">{l.url}</p>

@@ -17,9 +17,11 @@ import {
   RefreshCw,
   Scale,
   Server,
+  ShieldEllipsis,
   ShieldQuestion,
   Sparkles,
-  type LucideIcon, ShieldEllipsis } from "lucide-react";
+  type LucideIcon,
+} from "lucide-react";
 import card from "../../../../ml/model-card.json";
 import wordingCard from "../../../../ml/message-model-card.json";
 import kb from "@/lib/data/brand-kb.json";

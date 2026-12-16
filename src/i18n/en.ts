@@ -571,7 +571,7 @@ export const en = {
     fusion:
       "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing every week. Unlike a black box, every verdict can be traced back to its reasons.",
     bands: { safe: "Safe", suspicious: "Suspicious", dangerous: "Dangerous" },
-    bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although its page could not be loaded and no known reputation clears the site, we show “No verdict possible” instead of “Safe”. Evidence for “Suspicious” or “Dangerous” stands as found.",
+    bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although we could not read the content of its page (the page did not answer, reported an error, was empty or was not an ordinary web page) and the site’s reputation does not clear it either, we show “No verdict possible” instead of “Safe”. If a link forwards to another address, the reputation does not count for it. Evidence for “Suspicious” or “Dangerous” stands as found.",
     fusionExample: {
       title: "Worked example",
       start: "Starting point, most links are harmless",
