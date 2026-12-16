@@ -65,11 +65,10 @@ non-commercial (see [LICENSE.md](LICENSE.md) and `ml/message-model-card.json`).
 
 ## Data files in this repository
 
-- **Phishing Websites** (`legacy/backend/data/`, the original ARFF file and a CSV converted from
-  it): Mohammad, R. & McCluskey, L. (2012). Phishing Websites [Dataset]. UCI Machine Learning
+- **Phishing Websites** (used by the first version; the files are no longer in the working tree but
+  remain in the Git history): Mohammad, R. & McCluskey, L. (2012). Phishing Websites [Dataset]. UCI Machine Learning
   Repository. https://doi.org/10.24432/C51W2X. License: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). Used only by the first version of Mailharpoon,
-  which is kept for reference.
+  (https://creativecommons.org/licenses/by/4.0/).
 
 ## Software shipped to the browser
 
