@@ -50,7 +50,7 @@ Both return `decision` (`allow`, `ask` or `deny`), a 0–100 score, a one-senten
 
 - **"Not checked" is never "safe".** `fast` answers `allow` only for sites whose reputation clears them; otherwise `ask` with `needs_deep_check: true`.
 - **The agent may pass its task as `intent`** ("track a parcel"). If the page asks for a password, card details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask`. The intent can raise the risk, never lower it.
-- **Fixed answer texts.** Mailharpoon's answer is built from fixed texts and checked values; no text from the checked page is passed to the agent as an instruction.
+- **Fixed answer texts.** Answer texts are fixed templates. They are filled only with checked values: numbers, domain names, brands from a fixed list and, with the AI layer, a brand name named by the model.
 
 Connect:
 
@@ -121,7 +121,7 @@ Training is in Python (`ml/`), inference in TypeScript (`src/lib/model/`). Parit
 - To check a link, Mailharpoon contacts the page itself. Deep checks also send the domain or address to third-party services (reputation, threat lists, registration and certificate data, DNS). The `fast` check sends nothing.
 - Before a message reaches an AI model, phone numbers, email addresses, IBANs and card numbers are removed. Names and street addresses are not removed. With the AI layer on, the redacted message goes to the chosen AI provider.
 - Checked links and messages are not stored. Of a link rated dangerous, only its domain is counted for the warnings list, without storing the address of the person who checked it.
-- For rate limits, the website keeps the caller's IP address in memory for up to ten minutes; the agent endpoint keeps a salted, shortened hash of it.
+- For rate limits, the website keeps the caller's IP address in the memory of the server instance for a short time (about ten minutes of counting; one hour for the contact form). The agent endpoint counts a shortened hash of it instead, salted when Redis is configured.
 
 Full text: [privacy policy](https://mailharpoon.vercel.app/en/datenschutz).
 
@@ -142,6 +142,6 @@ CI runs all four on every pull request. Code, comments and commit messages are i
 - **Exception:** the German wording model (`src/lib/model/message-model.json`, `message-parity.json`) is licensed CC BY-NC 4.0 because part of its training data is non-commercial. **It may only be used non-commercially.**
 - Several of the supported threat-list services are non-commercial or require a commercial licence. Check each service's terms before commercial use; `.env.example` lists them.
 - The domain, platform and page models are trained partly on third-party feeds under their own terms; their licence status is under review. Do not assume commercial use is cleared; see the model cards.
-- Attribution for third-party data is in the model cards under [`ml/`](ml/).
+- Attribution for third-party data and software: [NOTICE.md](NOTICE.md).
 
 Older documents: [docs/archiv/](docs/archiv/).
