@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fuse, withEvidence } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
-import { checkUrl } from "@/lib/mcp/check";
+import { checkUrl, messageDecision } from "@/lib/mcp/check";
 import { runScan } from "@/lib/scan";
 import { runMessageScan } from "@/lib/scan-message";
 
@@ -74,5 +74,12 @@ describe("verdict without enough signals", () => {
     expect(report.links?.map((l) => l.verdict)).toEqual(["unknown"]);
     const links = report.layers.find((l) => l.layer === "links");
     expect(links?.signals.map((x) => [x.id, x.weight])).toEqual([["link_unknown", 0]]);
+  });
+
+  it("never lets a message without a verdict through over MCP", () => {
+    expect(messageDecision("unknown")).toBe("ask");
+    expect(messageDecision("safe")).toBe("allow");
+    expect(messageDecision("suspicious")).toBe("ask");
+    expect(messageDecision("dangerous")).toBe("deny");
   });
 });

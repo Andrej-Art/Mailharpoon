@@ -76,15 +76,20 @@ export interface MessageCheck {
 }
 
 const MESSAGE_SUMMARY = {
-  de: { deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100)." },
-  en: { deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100)." },
+  de: { deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100).", unknown: "Die Nachricht ließ sich nicht ausreichend prüfen ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird." },
+  en: { deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100).", unknown: "The message could not be checked well enough ({score}/100): verify the sender through a known channel before acting." },
 } as const;
+
+/** The decision for a message verdict. Too little checked ("unknown") is never "allow". */
+export function messageDecision(verdict: Fused["verdict"]): Decision {
+  return verdict === "dangerous" ? "deny" : verdict === "suspicious" || verdict === "unknown" ? "ask" : "allow";
+}
 
 export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean }): Promise<MessageCheck> {
   const started = Date.now();
   const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai }, () => {});
   const r = report.result;
-  const decision: Decision = r.verdict === "dangerous" ? "deny" : r.verdict === "suspicious" ? "ask" : "allow";
+  const decision = messageDecision(r.verdict);
   const dict = getDict(opts.locale);
   const ranked = r.topSignals.filter((s) => (decision === "allow" ? true : s.weight > 0)).slice(0, 5);
   const skipped = report.layers.filter((l) => l.status !== "ok").map((l) => l.layer as string);
@@ -94,7 +99,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     score: r.score,
     verdict: r.verdict,
     confidence: r.confidence,
-    summary: MESSAGE_SUMMARY[opts.locale][decision].replace("{score}", String(r.score)),
+    summary: MESSAGE_SUMMARY[opts.locale][r.verdict === "unknown" ? "unknown" : decision].replace("{score}", String(r.score)),
     reasons: ranked.map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
     checks_skipped: [...new Set(skipped)],
