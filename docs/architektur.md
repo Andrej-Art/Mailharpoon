@@ -24,7 +24,7 @@ sondern auf einer Vorschau-Bereitstellung (Abschnitt 3).
                               runScan / runMessageScan            src/lib/scan.ts
                      ┌───────────────┼────────────────────┐      src/lib/scan-message.ts
              ohne Netz          mit Netz               optional
-        Adresse, Marke,     Seite, Browser, Intel,    KI-Analyst,
+        Adresse, Marke,     Seite, Browser, Intel,    KI-Schicht,
         Domain-Modell,      Ruf, Netzwerk/TLS         visuelle Markenprüfung
         Plattform-Modell         │
                                  ▼
@@ -77,7 +77,7 @@ eines Mail-Gateways entpackt (`src/lib/analyzers/unwrap.ts`). Dann:
 | Browser (`render`) | `analyzers/render.ts`, `render/browser.ts`, `net/egress-proxy.ts` | ja | 24 s | nach `page` |
 | Seitenmodell (`pagemodel`) | `analyzers/page-model.ts` | nein | keine | nach `page` und `render` |
 | Ziel nach Weiterleitungen (`redirect`) | in `scan.ts` | nein | keine | nach `page` |
-| KI-Analyst (`ai`), optional | `analyzers/ai.ts`, `ai/providers.ts` | ja | 22 s | nach allen anderen |
+| KI-Schicht (`ai`), optional | `analyzers/ai.ts`, `ai/providers.ts` | ja | 22 s | nach allen anderen |
 | Visuelle Markenprüfung (`visual`) | `analyzers/visual.ts` | nein | keine | nach `ai` |
 
 Eine Schicht, die ihre Zeitgrenze überschreitet, meldet `error` mit `timeout` und zählt nicht
@@ -106,7 +106,7 @@ Urteil. Die Gründe im Bericht kommen aus `src/lib/checks.ts` und `src/lib/signa
 
 `runMessageScan` in `src/lib/scan-message.ts`: Inhaltsregeln, Absenderprüfung,
 Wortlautmodell, dann höchstens 3 Links (`MAX_SCANNED_LINKS`) parallel durch `runScan`, jeweils
-ohne Browser und ohne KI. Danach optional der KI-Analyst auf dem geschwärzten Text.
+ohne Browser und ohne KI. Danach optional die KI-Schicht auf dem geschwärzten Text.
 
 ### 2.5 Sicherer Abruf und Egress
 

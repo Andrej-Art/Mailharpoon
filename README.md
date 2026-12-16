@@ -136,6 +136,8 @@ npm run build
 
 CI runs all four on every pull request. Code, comments and commit messages are in English; every interface text exists in German and English (`src/i18n/`).
 
+How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). All documents and the terms we use: [docs/README.md](docs/README.md).
+
 ## License and attribution
 
 - The code is under the [MIT license](LICENSE.md).

@@ -1,0 +1,51 @@
+# Dokumentation
+
+Wegweiser durch die Dokumente von Mailharpoon. Den Einstieg für Außenstehende gibt das
+[README](../README.md) im Wurzelverzeichnis (Englisch). Die Dokumente unter `docs/` sind auf
+Deutsch.
+
+## Was gilt heute
+
+| Dokument | Inhalt |
+| --- | --- |
+| [`architektur.md`](architektur.md) | Aufbau der Software heute: Teile, Ablauf einer Prüfung, Modelle, Workflows, fremde Dienste, Schwächen. Mit Dateiverweisen |
+| [`ai-providers.md`](ai-providers.md) | KI-Schicht: Anbieter je Aufgabe, Konfiguration, Schnittstellen für eigene Modelle, Datenschutz |
+| [`../DESIGN.md`](../DESIGN.md) | Gestaltung der Website: Farben, Schrift, Komponenten (Englisch) |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Wie man beiträgt: Befehle, Regeln, Pull Requests (Englisch) |
+| [`../NOTICE.md`](../NOTICE.md) | Namensnennungen für fremde Daten und Software (Englisch) |
+| [`../.env.example`](../.env.example) | Alle Umgebungsvariablen mit Erklärung |
+
+## Weitere Dokumente im Repository
+
+| Ort | Inhalt |
+| --- | --- |
+| [`../integrations/claude-code/`](../integrations/claude-code/README.md) | Link-Wächter für Claude Code: Einrichtung, Abdeckung, Grenzen (Englisch) |
+| [`../ml/`](../ml/) | Training der Modelle in Python und die Modellkarten (`*-card.json`) |
+| [`../ml/eval-history/`](../ml/eval-history/) | Ergebnisse des Wochentests, eine Datei je Lauf |
+| [`../ml/text-eval/`](../ml/text-eval/README.md) | Testsätze für die Nachrichtenprüfung (Englisch) |
+| [`../scripts/bench-agent/`](../scripts/bench-agent/README.md), [`../scripts/bench-mcps/`](../scripts/bench-mcps/README.md) | Messaufbauten (Englisch) |
+| [`../SECURITY_TESTPLAN.md`](../SECURITY_TESTPLAN.md) | Testplan für die Sicherheitsprüfung (Englisch) |
+| [`../reports/`](../reports/) | Berichte und Messprotokolle mit Datum. Sie geben den Stand ihres Datums wieder |
+| [`archiv/`](archiv/README.md) | Überholte Pläne, als Begründung erhalten |
+
+## Begriffe
+
+Eine Bezeichnung je Sache. In Klammern der Name im Code, wo es einen gibt.
+
+| Deutsch | Englisch | Bedeutung |
+| --- | --- | --- |
+| Prüfschicht, kurz Schicht | layer | Ein Teil der Prüfung, der eigene Signale liefert, etwa `intel`, `reputation`, `page`, `render` |
+| Signal | signal | Ein Befund einer Schicht mit Gewicht und Begründung |
+| Zusammenführung | fusion | Zählt die Signale mit Obergrenze je Schicht zusammen und bildet die Bewertung 0–100 (`fusion.ts`) |
+| Warnliste | threat list | Liste bekannter Phishing- oder Schadadressen eines fremden Dienstes (Schicht `intel`) |
+| Domain-Modell | domain model | Modell auf der registrierbaren Domain (Schicht `lexical`) |
+| Plattform-Modell | platform model | Modell für Seitennamen auf Hosting-Plattformen (Schicht `lexical`) |
+| Seitenmodell | page model | Modell auf Merkmalen der geladenen Seite (Schicht `pagemodel`) |
+| Seitentext-Modell | page text model | Modell auf dem Text der geladenen Seite, derzeit ausgeschaltet |
+| Wortlautmodell | wording model | Modell für den Wortlaut deutscher Nachrichten (Schicht `wording`) |
+| KI-Schicht | AI layer | Optionale zweite Einschätzung durch ein KI-Modell (Schicht `ai`) |
+| visuelle Markenprüfung | visual brand check | Abgleich der auf dem Bildschirm gezeigten Marke mit der Domain (Schicht `visual`) |
+| Prüfung „fast“ / „deep“ | `fast` / `deep` check | Nur die Adresse, ohne Anfrage / die volle Prüfung mit Seitenabruf |
+| Link-Wächter | link guard | Hook für Claude Code, der vor dem Öffnen eines Links fragt |
+| Wochentest | weekly test | Wöchentliche Messung ohne KI und Warnlisten (`scripts/eval-weekly.mts`) |
+| Modellkarte | model card | Beschreibung eines Modells mit Daten, Tests und Grenzen (`ml/*-card.json`) |
