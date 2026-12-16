@@ -186,11 +186,20 @@ export function pageRead(layers: LayerResult[]): boolean {
   return Boolean(render && success(render.status) && render.page?.content);
 }
 
-/** A query parameter that holds a whole address (?url=https://…, ?next=http://…): the link may only forward. */
+/**
+ * A link that holds a whole address of its own and may only forward: in a query parameter
+ * (?url=https://…, ?next=//host/…) or in the path (/redirect/https://…).
+ */
 export function carriesAddress(url: string | undefined): boolean {
   if (!url) return false;
   try {
-    return [...new URL(url).searchParams.values()].some((v) => /^\s*https?:\/\//i.test(v));
+    const u = new URL(url);
+    if ([...u.searchParams.values()].some((v) => /^\s*(https?:)?\/\//i.test(v))) return true;
+    let path = u.pathname;
+    try {
+      path = decodeURIComponent(path);
+    } catch {}
+    return /\/https?:\/\/?/i.test(path);
   } catch {
     return false;
   }

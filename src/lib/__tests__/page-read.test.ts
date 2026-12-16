@@ -4,6 +4,7 @@ import { analyzePage, emptyPageData, type PageData } from "@/lib/analyzers/page"
 import type { RenderData } from "@/lib/analyzers/render";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { parseTarget } from "@/lib/analyzers/url";
+import { agentVerdict } from "@/lib/mcp/agent-verdict";
 import type { FetchResult } from "@/lib/net/safe-fetch";
 
 // The answer of the site, as safeFetch would hand it over. Nothing leaves the machine.
@@ -49,6 +50,24 @@ describe("a page counts as read only when it shows something", () => {
     });
   }
 
+  for (const [name, body] of [
+    ["an empty div", "<html><body><div></div></body></html>"],
+    ["an empty span", "<html><body><span></span></body></html>"],
+    ["only the root of a script-built page", '<html><body><div id="root"></div><script src="/app.js"></script></body></html>'],
+  ] as const) {
+    it(`does not count ${name} as content`, async () => {
+      const p = await page({ status: 200, body });
+      expect(pageRead([p])).toBe(false);
+      expect(verdictWith([p])).toBe("unknown");
+    });
+  }
+
+  it("counts an element that shows or does something, without text", async () => {
+    for (const el of ['<form action="/x"></form>', '<input type="password">', '<img src="/logo.png">', '<iframe src="/x"></iframe>', '<a href="/next">→</a>']) {
+      expect(pageRead([await page({ status: 200, body: `<html><body>${el}</body></html>` })]), el).toBe(true);
+    }
+  });
+
   it("does not count a body that holds only scripts", async () => {
     const p = await page({ status: 200, body: "<html><body><script>location.href='x'</script></body></html>" });
     expect(pageRead([p])).toBe(false);
@@ -75,6 +94,11 @@ describe("reputation and links that carry another address", () => {
     expect(carriesAddress("https://example.com/login?next=http%3A%2F%2Fevil.example%2F")).toBe(true);
     expect(carriesAddress("https://example.com/search?q=phishing+test")).toBe(false);
     expect(carriesAddress("https://example.com/?next=/account")).toBe(false);
+    // Without a scheme, and in the path.
+    expect(carriesAddress("https://example.com/login?next=//evil.example/")).toBe(true);
+    expect(carriesAddress("https://example.com/redirect/https://evil.example/")).toBe(true);
+    expect(carriesAddress("https://example.com/out/https%3A%2F%2Fevil.example%2F")).toBe(true);
+    expect(carriesAddress("https://example.com/docs/http-guide")).toBe(false);
   });
 
   it("does not let the reputation of a well-known domain clear a forwarding link whose page was not read", () => {
@@ -85,5 +109,18 @@ describe("reputation and links that carry another address", () => {
   it("keeps the verdict when the page behind it was read", async () => {
     const p = await page({ status: 200, body: HTML });
     expect(verdictWith([popular, p], "https://www.google.com/url?q=https://evil.example/")).toBe("safe");
+  });
+});
+
+describe("the reason names what the answer was", () => {
+  it("in the language of the request", async () => {
+    const reason = async (res: Partial<FetchResult>, locale: "de" | "en") => {
+      answer.next = res;
+      const p = await analyzePage(t);
+      return agentVerdict({ result: fuse([quiet, p]), layers: [quiet, p], depth: "deep", locale, checkedUrl: t.href, domain: t.registrable }).reasons.find((r) => r.id === "page_not_loaded")?.text;
+    };
+    expect(await reason({ status: 404, body: "<html><body><h1>Not Found</h1></body></html>" }, "de")).toContain("HTTP 404");
+    expect(await reason({ status: 200, body: "" }, "de")).toContain("Antwort ohne Inhalt");
+    expect(await reason({ status: 200, body: "" }, "en")).toContain("answer without content");
   });
 });
