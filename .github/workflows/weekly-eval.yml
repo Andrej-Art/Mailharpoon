@@ -79,6 +79,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('out/summary.json', 'out/rows.json') != '' }}
         run: |
           set -eu
+          sudo apt-get update -qq
           sudo apt-get install -y -qq age >/dev/null
           age -r "$EVAL_ROWS_AGE_RECIPIENT" -o out/rows.json.age out/rows.json
           rm out/rows.json
@@ -121,6 +122,7 @@ jobs:
           DATE: ${{ needs.measure.outputs.date }}
         run: |
           set -eu
+          sudo apt-get update -qq
           sudo apt-get install -y -qq age >/dev/null
           umask 077
           printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
@@ -154,8 +156,9 @@ jobs:
           git push -q
 
   publish:
-    needs: measure
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.measure.outputs.date != '' }}
+    # Only after the rows are stored privately: nothing is published whose rows are not kept.
+    needs: [measure, store-private]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.measure.outputs.date != '' && needs.store-private.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Holds the deploy key that may write to eval-data; the ruleset of that branch allows only this key.

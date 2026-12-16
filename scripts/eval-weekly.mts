@@ -47,6 +47,7 @@ const PHISHING_SOURCE = { name: "openphish", url: "https://raw.githubusercontent
 const feedRes = await fetch(PHISHING_SOURCE.url);
 if (!feedRes.ok) throw new Error(`${PHISHING_SOURCE.name}: HTTP ${feedRes.status}`);
 const feedLines = (await feedRes.text()).split("\n").map((l) => l.trim()).filter(Boolean);
+if (!feedLines.length) throw new Error(`${PHISHING_SOURCE.name}: the feed is empty, no phishing links to measure`);
 const seen = new Set<string>();
 const phish = shuffle(feedLines, seed).filter((u) => {
   const d = parse(u, { allowPrivateDomains: true }).domain;
