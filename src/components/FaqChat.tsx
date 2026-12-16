@@ -80,7 +80,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search}
             aria-label={t.search}
-            className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-ink outline-none placeholder:text-ink-faint"
+            className="min-h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-faint"
           />
         </label>
       </div>
