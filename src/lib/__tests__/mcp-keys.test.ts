@@ -17,6 +17,20 @@ vi.mock("@/lib/mcp/check", () => {
   };
   return { ENGINE_VERSION: "test", checkUrl: async () => verdict, checkMessage: async () => { throw new Error("not used here"); } };
 });
+// Lets a test choose the random bytes of a new key's secret (24 bytes), to make edge cases certain.
+const secretBytes = vi.hoisted(() => ({ next: null as Buffer | null }));
+vi.mock("node:crypto", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:crypto")>();
+  const randomBytes = (size: number) => {
+    const forced = secretBytes.next;
+    if (forced && size === forced.length) {
+      secretBytes.next = null;
+      return Buffer.from(forced);
+    }
+    return actual.randomBytes(size);
+  };
+  return { ...actual, default: { ...actual, randomBytes }, randomBytes };
+});
 vi.mock("@/lib/scan-message", () => ({ EmptyMessageError: class EmptyMessageError extends Error {} }));
 
 /** Enough of Redis for keys and limits; expiries are accepted and ignored. */
@@ -89,6 +103,18 @@ describe("MCP API keys", () => {
     expect(stored).not.toContain(secret);
     expect(await lookupKey(r.pipeline, key)).toMatchObject({ id: record.id, name: "Acme", quota: { deep: 100, fast: 0 } });
     expect((await listKeys(r.pipeline)).map((k) => k.id)).toEqual([record.id]);
+  });
+
+  it("handles a secret made only of underscores, the separator of the key format", async () => {
+    const r = fakeRedis();
+    secretBytes.next = Buffer.alloc(24, 0xff); // base64url of 0xff… is "_" throughout
+    const { record, key } = await createKey(r.pipeline, { name: "Acme" }, NOW);
+    expect(key).toBe(`mh_live_${record.id}_${"_".repeat(32)}`);
+    expect(isManagedKey(key)).toBe(true);
+    expect(await lookupKey(r.pipeline, key)).toMatchObject({ id: record.id });
+    // One underscore more or less is another key.
+    expect(await lookupKey(r.pipeline, `${key}_`)).toBeNull();
+    expect(await lookupKey(r.pipeline, key.slice(0, -1))).toBeNull();
   });
 
   it("refuses wrong, disabled and revoked keys", async () => {
