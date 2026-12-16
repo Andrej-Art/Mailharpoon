@@ -621,7 +621,14 @@ describe("link guard: as a hook process", () => {
   });
   beforeAll(() => new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => { base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`; resolve(); })));
   afterAll(() => new Promise<void>((resolve) => { server.close(() => resolve()); }));
-  afterEach(() => { hits = []; for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
+  // A hook process still running after its test (one that ran out of time) is stopped before the
+  // next test starts, so that its request is not counted for the next one.
+  const running = new Set<ChildProcessWithoutNullStreams>();
+  afterEach(async () => {
+    await Promise.all([...running].map((p) => new Promise((resolve) => { p.once("close", resolve); p.kill(); })));
+    hits = [];
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
 
   function run(stdin: string, env: Record<string, string> = {}) {
     const cacheDir = mkdtempSync(path.join(tmpdir(), "guard-test-"));
@@ -629,10 +636,14 @@ describe("link guard: as a hook process", () => {
     return new Promise<{ code: number | null; stdout: string; stderr: string; cacheDir: string }>((resolve) => {
       const childEnv: Record<string, string> = { PATH: process.env.PATH ?? "", HOME: cacheDir, CLAUDE_PLUGIN_DATA: cacheDir, MAILHARPOON_URL: base, ...env };
       const p: ChildProcessWithoutNullStreams = spawn(process.execPath, [GUARD], { env: { NODE_ENV: "test", ...childEnv } });
+      running.add(p);
       let stdout = "", stderr = "";
       p.stdout.on("data", (c: Buffer) => (stdout += c));
       p.stderr.on("data", (c: Buffer) => (stderr += c));
-      p.on("close", (code: number | null) => resolve({ code, stdout, stderr, cacheDir }));
+      p.on("close", (code: number | null) => {
+        running.delete(p);
+        resolve({ code, stdout, stderr, cacheDir });
+      });
       p.stdin.end(stdin);
     });
   }
