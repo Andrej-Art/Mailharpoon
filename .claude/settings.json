@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__claude-code-remote__create_trigger",
+      "mcp__claude-code-remote__update_trigger",
+      "mcp__claude-code-remote__delete_trigger",
+      "mcp__claude-code-remote__fire_trigger",
+      "mcp__claude-code-remote__send_later",
+      "mcp__claude-code-remote__create_session",
+      "mcp__claude-code-remote__interrupt_session",
+      "mcp__claude-code-remote__archive_session",
+      "mcp__claude-code-remote__unarchive_session",
+      "mcp__claude-code-remote__update_environment",
+      "mcp__claude-code-remote__create_environment",
+      "mcp__claude-code-remote__switch_environment",
+      "mcp__claude-code-remote__request_credential",
+      "mcp__claude-code-remote__request_computer_folder",
+      "mcp__claude-code-remote__confirm_repository_trust"
+    ]
+  }
+}
