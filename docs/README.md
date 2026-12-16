@@ -35,6 +35,16 @@ Eine Bezeichnung je Sache. In Klammern der Name im Code, wo es einen gibt.
 | Deutsch | Englisch | Bedeutung |
 | --- | --- | --- |
 | Prüfschicht, kurz Schicht | layer | Ein Teil der Prüfung, der eigene Signale liefert, etwa `intel`, `reputation`, `page`, `render` |
+| Ruf | reputation | Bekanntheit, Alter der Domain, erstes Zertifikat (`reputation`) |
+| Adresse | address | Domain-Modell, Plattform-Modell und Regeln zur Adresse (`lexical`) |
+| Marke | brand | Nachgeahmte Marken in der Adresse (`brand`) |
+| Seite | page | Die per sicherem Abruf geladene Seite (`page`) |
+| Browser | render | Die im isolierten Browser geöffnete Seite (`render`) |
+| Ziel nach Weiterleitungen | destination | Prüfung der Adresse, auf der ein Link endet (`redirect`) |
+| Netzwerk und TLS | network and TLS | DNS, Zertifikat, Mail-Einträge, Hosting (`network`) |
+| Inhalt | content | Regeln zu Betrugsmustern in Nachrichten (`message`) |
+| Absender | sender | SPF, DKIM, DMARC, Reply-To und Absendername (`sender`) |
+| Links | links | Links in einer Nachricht, geprüft wie einzelne Links (`links`) |
 | Signal | signal | Ein Befund einer Schicht mit Gewicht und Begründung |
 | Zusammenführung | fusion | Zählt die Signale mit Obergrenze je Schicht zusammen und bildet die Bewertung 0–100 (`fusion.ts`) |
 | Warnliste | threat list | Liste bekannter Phishing- oder Schadadressen eines fremden Dienstes (Schicht `intel`) |
@@ -46,6 +56,11 @@ Eine Bezeichnung je Sache. In Klammern der Name im Code, wo es einen gibt.
 | KI-Schicht | AI layer | Optionale zweite Einschätzung durch ein KI-Modell (Schicht `ai`) |
 | visuelle Markenprüfung | visual brand check | Abgleich der auf dem Bildschirm gezeigten Marke mit der Domain (Schicht `visual`) |
 | Prüfung „fast“ / „deep“ | `fast` / `deep` check | Nur die Adresse, ohne Anfrage / die volle Prüfung mit Seitenabruf |
+| Unbedenklich | No risk found | Urteil (`safe`): Bewertung im unteren Bereich, keine nennenswerten Hinweise auf Phishing |
+| Verdächtig | Suspicious | Urteil (`suspicious`): Bewertung im mittleren Bereich |
+| Gefährlich | Dangerous | Urteil (`dangerous`): Bewertung im oberen Bereich oder Treffer auf einer Warnliste |
+| Keine Aussage möglich | No verdict possible | Urteil (`unknown`): zu wenig geprüft, um den Link unbedenklich zu nennen. Heißt nie „sicher“ |
+| `allow` / `ask` / `deny` | `allow` / `ask` / `deny` | Entscheidung für KI-Agenten: öffnen, erst die Person fragen, nicht öffnen |
 | Link-Wächter | link guard | Hook für Claude Code, der vor dem Öffnen eines Links fragt |
 | Wochentest | weekly test | Wöchentliche Messung ohne KI und Warnlisten (`scripts/eval-weekly.mts`) |
 | Modellkarte | model card | Beschreibung eines Modells mit Daten, Tests und Grenzen (`ml/*-card.json`) |

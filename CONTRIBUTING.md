@@ -5,6 +5,8 @@ which rules keep the scanner safe and its results honest.
 
 ## Set up
 
+You need Node.js 22 (the version CI uses) and, only for training models, Python 3.
+
 ```bash
 npm install
 cp .env.example .env.local   # every key is optional
