@@ -116,12 +116,18 @@ export function slotValue(kind: SlotKind, value: unknown): string | null {
   }
 }
 
-function checkedParams(t: Dict, params: Signal["params"]): Record<string, string> {
+/** The fixed text for a value that did not pass, in brackets unless the template already has them. */
+export function withheld(t: Dict, tpl: string, name: string): string {
+  const kind = SLOT_KINDS[name];
+  const text = kind === "host" || kind === "certHost" ? t.report.slotNotHost : t.report.slotWithheld;
+  return tpl.includes(`({${name}})`) ? text : `(${text})`;
+}
+
+function checkedParams(t: Dict, tpl: string, params: Signal["params"]): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [name, value] of Object.entries(params ?? {})) {
     const kind = SLOT_KINDS[name];
-    const v = kind ? slotValue(kind, value) : null;
-    out[name] = v ?? (kind === "host" || kind === "certHost" ? t.report.slotNotHost : t.report.slotWithheld);
+    out[name] = (kind ? slotValue(kind, value) : null) ?? withheld(t, tpl, name);
   }
   return out;
 }
@@ -134,7 +140,7 @@ export function clipText(text: string): string {
 
 export function signalText(t: Dict, s: Signal): string {
   const tpl = t.signals[s.id] ?? s.id;
-  const params = checkedParams(t, s.params);
+  const params = checkedParams(t, tpl, s.params);
   const text = fill(tpl, params);
   // The AI layer names a brand only when it is on the list; otherwise the sentence is left out.
   const aiBrand = s.id.startsWith("ai_") ? slotValue("brand", s.params?.brand) : null;

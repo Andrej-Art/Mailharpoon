@@ -62,7 +62,7 @@ describe("answer texts: certificate name", () => {
 
   it("shows a fixed text for anything that is not a host name, and keeps the signal", () => {
     for (const subject of [...INJECTED, "localhost", "-"]) {
-      expect(mismatch(subject)).toBe("The certificate was issued for a different address ((not a valid host name)).");
+      expect(mismatch(subject)).toBe("The certificate was issued for a different address (not a valid host name).");
       expect(mismatch(subject, de)).toContain("(kein gültiger Hostname)");
     }
   });
@@ -70,6 +70,13 @@ describe("answer texts: certificate name", () => {
 
 describe("answer texts: brand named by the AI layer", () => {
   const ai = (brand: string) => signal("ai", "ai_phishing", 2, { risk: 90, brand });
+
+  it("puts the fixed text in brackets only where the template has none", () => {
+    expect(signalText(en, signal("network", "tls_untrusted", 1.2, { error: "bad code" }))).toBe("The certificate is not trusted (not shown).");
+    expect(signalText(en, signal("message", "msg_link_text_mismatch", 2.4, { shown: "ok.example", real: "evil example" }))).toBe(
+      "A link displays the address ok.example but actually leads to (not a valid host name).",
+    );
+  });
 
   it("names a brand from the list", () => {
     expect(signalText(en, ai("paypal"))).toMatch(/The page likely imitates PayPal\.$/);

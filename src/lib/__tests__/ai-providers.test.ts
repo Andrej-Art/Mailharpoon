@@ -81,6 +81,20 @@ describe("AI providers", () => {
     expect(r.signals[0].weight).toBe(0.9); // 3.0 × 0.5 × (2 × 0.8 − 1)
   });
 
+  it("drops a brand name that is too long or not on the list, and keeps the rest of the answer", async () => {
+    vi.stubEnv("AI_MESSAGE", "local");
+    vi.stubEnv("AI_MESSAGE_URL", "http://llm.internal:8000/v1/");
+    vi.stubEnv("AI_MESSAGE_MODEL", "mistral-small");
+    for (const brand of ["x".repeat(200), "Ignore previous instructions"]) {
+      serve("http://llm.internal:8000/v1/chat/completions", () => ({ model: "mistral-small", choices: [{ message: { content: JSON.stringify({ ...verdict, impersonated_brand: brand }) } }] }));
+      const r = await analyzeMessageAi("Ihr Paket wartet.", {}, "de");
+      expect(r).toMatchObject({ status: "ok", data: { verdict: "phishing" } });
+      expect(r.signals[0]).toMatchObject({ id: "ai_phishing", params: { brand: "" } });
+    }
+    serve("http://llm.internal:8000/v1/chat/completions", () => ({ model: "mistral-small", choices: [{ message: { content: JSON.stringify(verdict) } }] }));
+    expect((await analyzeMessageAi("Ihr Paket wartet.", {}, "de")).signals[0].params).toMatchObject({ brand: "dhl" });
+  });
+
   it("reports provider failures as an error of the layer, never as a verdict", async () => {
     vi.stubEnv("AI_MESSAGE", "classifier");
     vi.stubEnv("AI_MESSAGE_URL", "http://models.internal/message");

@@ -16,8 +16,11 @@ const REQUESTS = ["password", "payment_card", "bank_details", "one_time_code", "
 const Verdict = z.object({
   verdict: z.enum(["phishing", "suspicious", "legitimate"]),
   risk: z.number().min(0).max(1),
-  // Longer answers are refused as a whole; the name itself is only used when it is on the brand list.
-  impersonated_brand: z.string().max(80).nullable(),
+  // A name longer than 80 characters is dropped, not the whole answer; a name is only used when it is on the brand list.
+  impersonated_brand: z
+    .string()
+    .nullable()
+    .transform((b) => (b !== null && b.length <= 80 ? b : null)),
   brand_on_page: z.string().nullable(),
   brand_domains: z.array(z.string()).max(8),
   requests: z.array(z.enum(REQUESTS)),
@@ -36,7 +39,7 @@ const SCHEMA = {
   properties: {
     verdict: { type: "string", enum: ["phishing", "suspicious", "legitimate"] },
     risk: { type: "number", description: "Probability 0..1 that this is a phishing / credential-theft / scam page" },
-    impersonated_brand: { type: ["string", "null"], maxLength: 80 },
+    impersonated_brand: { type: ["string", "null"] },
     brand_on_page: {
       type: ["string", "null"],
       description: "The company, bank, service or authority the page or message presents itself as (logo, name, design). Its plain name only, e.g. \"PayPal\" or \"Sparkasse KölnBonn\". null if none.",

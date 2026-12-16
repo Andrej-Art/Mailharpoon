@@ -11,7 +11,7 @@ import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusio
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
-import { clipText, signalText, slotValue } from "@/lib/signal-text";
+import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -162,7 +162,7 @@ export function agentVerdict(input: {
     // An answer that showed nothing names its status, or that it was empty.
     const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? T.noContent : `HTTP ${pageData.status}`) : null;
     // An error code takes the same check as the placeholders of the signal texts.
-    const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? dict.report.slotWithheld) : undefined);
+    const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
     extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
   }
   if (conflict.length) {
