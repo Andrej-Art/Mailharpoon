@@ -160,9 +160,12 @@ const SHARED_HOSTS = new Set([
   "web.app", "firebaseapp.com", "appspot.com", "blogspot.com", "wordpress.com", "wixsite.com", "weebly.com", "glitch.me", "replit.app", "repl.co",
   "ngrok.io", "ngrok-free.app", "azurewebsites.net", "azurestaticapps.net", "cloudfront.net", "amazonaws.com", "s3.amazonaws.com",
   "googleusercontent.com", "storage.googleapis.com", "web.core.windows.net", "blob.core.windows.net", "surge.sh", "neocities.org", "codeberg.page",
+  "trycloudflare.com", "loca.lt", "ngrok.app", "notion.site", "webflow.io", "framer.website",
 ]);
 /** True for a skip-list entry that would cover sites of many different owners. */
-const isSharedEnding = (host) => SHARED_HOSTS.has(host) || /^(co|com|net|org|gov|edu|ac|or|ne|go)\.[a-z]{2}$/.test(host);
+// Regional S3 endpoints (s3.eu-west-1.amazonaws.com, s3-website.us-east-1.amazonaws.com) are
+// shared too; a bucket in front of them (name.s3.….amazonaws.com) belongs to one owner.
+const isSharedEnding = (host) => SHARED_HOSTS.has(host) || /^(co|com|net|org|gov|edu|ac|or|ne|go)\.[a-z]{2}$/.test(host) || /^s3([.-][a-z0-9-]+)*\.amazonaws\.com$/.test(host);
 
 const onList = (hostname, hosts) => hosts.some((h) => hostname === h || hostname.endsWith(`.${h}`));
 
@@ -294,8 +297,8 @@ function shellWords(command) {
       // A comment runs to the end of the line. A quote sign in it opens nothing.
       const stop = command.indexOf("\n", i);
       i = (stop === -1 ? command.length : stop) - 1;
-    } else if ((c === "$" && command.startsWith("((", i + 1)) || (c === "(" && command[i + 1] === "(" && atStart && text === null)) {
-      // Arithmetic, as $(( … )) or as the command (( … )). What stands inside is read like the
+    } else if ((c === "$" && command.startsWith("((", i + 1)) || (c === "(" && command[i + 1] === "(" && text === null && (atStart || (words.at(-1)?.text === "for" && words.at(-1)?.first)))) {
+      // Arithmetic, as $(( … )), as the command (( … )) or in for (( … )). What stands inside is read like the
       // rest: it can hold $(…), and the shell takes $((cmd) ) for a command.
       end();
       arithmetic.push(0);
@@ -469,7 +472,13 @@ function bashLinksIn(word, urls, unreadable) {
 // url, uri, href, link, target, startUrl, target_url and the like.
 const URL_KEY = /(ur[li]s?|href|links?|targets?)$/i;
 // Endings of file names that are not endings of domains. `index.html` under `url` is a file.
-const FILE_ENDING = /^[^.]+\.(html?|txt|md|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg|xml|ya?ml|csv|php|py|sh|rs|go)$/i;
+const FILE_ENDING = /^[^.]+\.(html?|txt|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg|xml|ya?ml|csv|php|go)$/i;
+// Endings of files that are also endings of countries: Moldova, Paraguay, St Helena, Serbia.
+// Under `url` they are read as hosts. Under `link` or `target`, where a file name is common, the
+// guard cannot tell which is meant and asks.
+const FILE_OR_COUNTRY = /\.(md|py|sh|rs)$/i;
+// Argument names that hold an address only sometimes.
+const LOOSE_KEY = /(links?|targets?)$/i;
 
 /**
  * The links in one tool argument. The value is read by the URL parser, the way a browser reads
@@ -504,6 +513,10 @@ function linksIn(value, key, urls, unreadable) {
     const u = new URL(s.startsWith("//") ? `https:${s}` : `https://${s}`);
     const host = u.hostname.replace(/\.$/, "");
     const named = /\.[a-z][a-z0-9-]*[a-z0-9]$/i.test(host) && !FILE_ENDING.test(host);
+    if (named && LOOSE_KEY.test(key) && !/(ur[li]s?|href)$/i.test(key) && FILE_OR_COUNTRY.test(host)) {
+      unreadable.add(clean(s, 80));
+      return;
+    }
     // `1.2` is a version number, although the URL parser reads it as the address 1.0.0.2.
     if (named || host.startsWith("[") || (isIP(host) === 4 && s.includes(host))) urls.add(u.href);
   } catch {}

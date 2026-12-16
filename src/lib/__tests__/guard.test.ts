@@ -150,6 +150,10 @@ describe("link guard: which links a tool call opens", () => {
     expect(host({ link: "evil.example.org/login" })).toEqual(["evil.example.org"]);
     expect(host({ target: "evil.example.org" })).toEqual(["evil.example.org"]);
     expect(host({ links: ["evil.example.org/a"] })).toEqual(["evil.example.org"]);
+    // Endings of files that are also endings of countries: a host under url, a question under target.
+    expect(extractUrls("WebFetch", { url: "paypal-login.sh" })).toEqual(["https://paypal-login.sh/"]);
+    expect(extractUrls("WebFetch", { url: "bank-login.md/x" })).toEqual(["https://bank-login.md/x"]);
+    for (const target of ["evil.py", "README.md", "login.rs/x"]) expect(extractLinks("mcp__x__tool", { target }), target).toEqual({ urls: [], unreadable: [target] });
   });
 
   it("does not guess where a page leads that is written into the address itself", () => {
@@ -240,6 +244,9 @@ describe("link guard: which links a tool call opens", () => {
     expect(links("echo $(( (1) + ((2)) << 2 ))\ncurl https://evil.example.org/t\n2")).toEqual(["https://evil.example.org/t"]);
     // The arithmetic command (( … )) shifts too.
     expect(links("(( x = 1 << 2 ))\ncurl https://evil.example.org/u\n2")).toEqual(["https://evil.example.org/u"]);
+    expect(links("for ((i=0; i<<2; i++)); do :; done\ncurl https://evil.example.org/v\n2")).toEqual(["https://evil.example.org/v"]);
+    // `for` as a word in a text starts no arithmetic.
+    expect(links("echo for ((x)) && cat <<EOF\ncurl https://not-run.example.org/\nEOF")).toEqual([]);
     // A real here-document after the expression still counts as one.
     expect(links("echo $(( ((1)) )) && cat <<EOF\ncurl https://not-run.example.org/\nEOF")).toEqual([]);
     // What a here-string hands to a client is read.
@@ -561,6 +568,7 @@ describe("link guard: decisions", () => {
     expect(readConfig({ MAILHARPOON_SKIP_HOSTS: "com, net, github.com, *.example.net" }).skipHosts).toEqual(["github.com", "example.net"]);
     // Endings where anyone can publish, or a whole country, are no host of one owner.
     expect(readConfig({ MAILHARPOON_SKIP_HOSTS: "github.io, .vercel.app, pages.dev., co.uk, com.au, me.github.io, docs.example.co.uk" }).skipHosts).toEqual(["me.github.io", "docs.example.co.uk"]);
+    expect(readConfig({ MAILHARPOON_SKIP_HOSTS: "trycloudflare.com, notion.site, s3.eu-west-1.amazonaws.com, s3-website.us-east-1.amazonaws.com, mine.s3.eu-west-1.amazonaws.com" }).skipHosts).toEqual(["mine.s3.eu-west-1.amazonaws.com"]);
   });
 
   it("reads plugin options when no MAILHARPOON_ variable is set", () => {

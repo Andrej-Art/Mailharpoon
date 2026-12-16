@@ -27,3 +27,7 @@ curl https://evil.invalid/
 curl https://evil.invalid/
 ====
 sudo -u root curl https://evil.invalid/
+====
+for ((i=0; i<<2; i++)); do :; done
+curl https://evil.invalid/
+2
