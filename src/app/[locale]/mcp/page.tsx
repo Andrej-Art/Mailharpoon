@@ -50,11 +50,12 @@ function H2({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactN
   );
 }
 
-function Code({ label, children }: { label?: string; children: string }) {
+/** Code block, reachable by keyboard so it can be scrolled; named by its caption or by `name`. */
+function Code({ label, name, children }: { label?: string; name?: string; children: string }) {
   return (
     <figure className="min-w-0">
       {label && <figcaption className="label mb-2">{label}</figcaption>}
-      <pre tabIndex={0} className="focus-ring overflow-x-auto rounded-[10px] bg-surface-2 p-4 font-mono text-[14px] leading-relaxed text-fg">
+      <pre tabIndex={0} aria-label={label ?? name} className="focus-ring overflow-x-auto rounded-[10px] bg-surface-2 p-4 font-mono text-[14px] leading-relaxed text-fg">
         <code>{children}</code>
       </pre>
     </figure>
@@ -153,7 +154,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
             <div>
               <h3 className="text-xl font-bold">{p.exampleTitle}</h3>
               <div className="mt-4">
-                <Code>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
+                <Code name={p.exampleTitle}>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
               </div>
               <p className="mt-2 text-body text-muted">{p.exampleNote}</p>
             </div>

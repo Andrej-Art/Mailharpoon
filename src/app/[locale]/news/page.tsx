@@ -158,7 +158,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
                       </ScrollList>
                     )}
                     <details className="group mt-3 text-sm">
-                      <summary className="flex min-h-11 cursor-pointer items-center text-muted underline decoration-harpoon/60 underline-offset-4 hover:text-fg">{n.trendHow}</summary>
+                      <summary className="min-h-11 cursor-pointer py-2.5 text-muted underline decoration-harpoon/60 underline-offset-4 hover:text-fg">{n.trendHow}</summary>
                       {trends.brands.length > 0 && (
                         <p className="mt-3">
                           <span className="label mr-2">{n.trendBrands}</span>
@@ -198,7 +198,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
 
             <div className="border-t border-line p-5 sm:p-8 lg:border-t-0">
               {cards.length === 0 ? <p className="panel p-5 text-muted">{n.empty}</p> : <NewsFeed items={cards} n={n} />}
-              {items.some((i) => i.summary) && <p className="mt-10 text-xs text-dim">{n.aiNote}</p>}
+              {items.some((i) => i.summary) && <p className="mt-10 text-sm text-dim">{n.aiNote}</p>}
             </div>
           </div>
         </Window>

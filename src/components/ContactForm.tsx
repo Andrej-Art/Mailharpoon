@@ -11,7 +11,8 @@ import { TOPICS } from "@/lib/contact-topics";
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; code: keyof Dict["contact"]["errors"]; fields: string[] };
 
 // 17 px text: below 16 px iOS zooms into the field on focus. Control border for 3:1 against the card.
-const field = "block min-h-12 w-full rounded-[10px] border border-control bg-void px-3.5 py-2.5 text-base text-ink caret-accent outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent";
+// The error border is a variant, so it comes after border-control in the CSS and wins.
+const field = "block min-h-12 w-full rounded-[10px] border border-control bg-void px-3.5 py-2.5 text-base text-ink caret-accent outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-danger";
 
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -62,8 +63,8 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
         </div>
         <div>
           <label htmlFor="c-email" className="label">{t.email}</label>
-          <input id="c-email" name="email" type="email" required maxLength={254} autoComplete="email" aria-invalid={bad("email")} className={clsx(field, "mt-2", bad("email") && "border-bad")} />
-          <p className="mt-1.5 text-sm text-dim">{t.emailHint}</p>
+          <input id="c-email" name="email" type="email" required maxLength={254} autoComplete="email" aria-invalid={bad("email")} className={clsx(field, "mt-2")} />
+          <p className="mt-1.5 text-sm text-muted">{t.emailHint}</p>
         </div>
       </div>
       {showLink && (
@@ -74,7 +75,7 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
       )}
       <div>
         <label htmlFor="c-message" className="label">{t.message}</label>
-        <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed", bad("message") && "border-bad")} />
+        <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed")} />
       </div>
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">

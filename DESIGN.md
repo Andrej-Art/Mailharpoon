@@ -141,7 +141,9 @@ Rules:
 | mono | 14 px minimum | 400-600 | 1.5 | Domains, code, scores, measured numbers (tabular) |
 
 - Running text sits in a column of at most `36em` (utility `.measure`), about 70
-  characters whatever the font size. `ch` is not used: prose averages narrower than the `0`
+  characters at the font size of the element it sits on. Put it on the text element itself;
+  on a container it measures against the body size, so larger text inside gets fewer
+  characters. `ch` is not used: prose averages narrower than the `0`
   glyph, so `68ch` gave 80 to 93 characters per line.
 - Text in fields people type into is at least 16 px; below that iOS zooms into the field.
 - Domains from checked links are always mono and defanged (`example[.]com`), never links.
@@ -151,7 +153,8 @@ Rules:
 
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Sections are 64 px apart on mobile and
   96 px on desktop. Cards have 24 px padding on mobile and 32 px on desktop.
-- Content width: 1200 px for pages, `.measure` for text. One column on phones; two or three card
+- Content width: 1200 px for the home page and header, 1152 px for content pages,
+  `.measure` for text. One column on phones; two or three card
   columns from 768 px.
 - Page rhythm on the home page: navigation, hero with scanner, report slot, how it works,
   measured results, spotting phishing, what to do after a click, guides, FAQ, closing call to

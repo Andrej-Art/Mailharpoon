@@ -81,7 +81,6 @@ const LAYERS = [
 
 const LOOP_ICONS = [FlaskConical, Scale, BrainCircuit, ShieldQuestion];
 
-/** Small caps label in a bracket frame, the section marker of this page. */
 /** Section eyebrow with an icon (DESIGN.md: eyebrow). */
 function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
@@ -95,9 +94,6 @@ function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.Re
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-4 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.15] font-bold tracking-tight">{children}</h2>;
 }
-
-// Inset panels: the second surface step instead of the former halftone raster.
-const HALFTONE = "bg-surface-2";
 
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -159,7 +155,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
               <h1 className="mt-5 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{m.title}</h1>
               <p className="measure mt-6 text-lg leading-[1.6] text-muted">{m.lead}</p>
             </div>
-            <div className={`relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l bg-panel-2`}>
               <ol className="relative space-y-2.5">
                 {log.map(([text, meta], i) => (
                   <li key={text} className="flex flex-wrap items-center gap-x-3 gap-y-1 border border-line-strong bg-panel/95 px-4 py-3 shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
@@ -245,7 +241,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                           ))}
                         </p>
                       </div>
-                      <div className={`relative flex flex-col justify-end border border-line p-3 ${HALFTONE} md:min-h-44`}>
+                      <div className={`relative flex flex-col justify-end border border-line p-3 bg-panel-2 md:min-h-44`}>
                         <span className="absolute top-3 left-3 hidden size-11 place-items-center md:grid border border-harpoon bg-panel text-harpoon shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
                           <Icon className="size-5" aria-hidden />
                         </span>
@@ -355,7 +351,7 @@ verdict = dangerous  if p ≥ .70
                 ))}
               </ul>
             </div>
-            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <DomainReader readings={READINGS} t={m.reader} />
               <div className="border border-line-strong bg-panel/95 p-5">
                 {[
@@ -404,7 +400,7 @@ verdict = dangerous  if p ≥ .70
                 ))}
               </ul>
             </div>
-            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <div className="border border-line-strong bg-panel/95 p-5">
                 {(() => {
                   const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
@@ -503,7 +499,7 @@ verdict = dangerous  if p ≥ .70
                 </p>
               )}
             </div>
-            <figure className={`flex flex-col border border-line p-5 ${HALFTONE} bg-panel-2`}>
+            <figure className={`flex flex-col border border-line p-5 bg-panel-2`}>
               <div className="flex flex-1 flex-col border border-line-strong bg-panel/95 p-5">
                 <figcaption className="flex flex-wrap gap-4 font-mono text-[14px] text-muted">
                   <span className="flex items-center gap-2">

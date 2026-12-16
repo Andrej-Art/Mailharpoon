@@ -85,7 +85,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
         </label>
       </div>
 
-      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col overflow-hidden rounded-[14px] border border-hairline bg-surface-2 max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col rounded-[14px] border border-hairline bg-surface max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Image src="/logo.png" alt="" width={512} height={438} className="h-7 w-auto" />
           <div className="leading-tight">
@@ -135,7 +135,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           </div>
         </div>
 
-        <a href={`mailto:${CONTACT}`} className="group flex items-center gap-3 border-t border-line px-4 py-3.5 hover:bg-panel-2 sm:px-5">
+        <a href={`mailto:${CONTACT}`} className="group flex items-center gap-3 rounded-b-[14px] border-t border-line px-4 py-3.5 hover:bg-panel-2 sm:px-5">
           <span className="grid size-9 shrink-0 place-items-center border border-chrome text-harpoon group-hover:bg-harpoon group-hover:text-void">
             <Mail className="size-4" aria-hidden />
           </span>
