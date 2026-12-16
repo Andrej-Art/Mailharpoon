@@ -19,33 +19,52 @@ export function normName(s: string): string {
 }
 
 type Org = [id: string, names: string[], domains: string[]];
-let index: { byName: Map<string, Set<string>>; byDomain: Map<string, string[]> } | null = null;
+const ORGS = (kb as unknown as { orgs: Org[] }).orgs;
 
-function load() {
-  if (index) return index;
-  const byName = new Map<string, Set<string>>();
-  const byDomain = new Map<string, string[]>();
-  for (const [, names, domains] of (kb as unknown as { orgs: Org[] }).orgs) {
-    const normed = [...new Set(names.map(normName).filter((n) => n.length >= 2))];
-    for (const n of normed) {
-      const set = byName.get(n) ?? new Set();
-      for (const d of domains) set.add(d);
-      byName.set(n, set);
+// The knowledge base holds about 100,000 names. Normalising all of them took about 300 ms, paid
+// by the first page check of a process even though a check looks up only a few domains. So the
+// index by domain holds organisations, and their names are normalised when first asked for.
+const orgNames: (string[] | undefined)[] = [];
+function namesOf(i: number): string[] {
+  return (orgNames[i] ??= [...new Set(ORGS[i][1].map(normName).filter((n) => n.length >= 2))]);
+}
+
+let byDomain: Map<string, number[]> | null = null;
+function domainIndex() {
+  if (byDomain) return byDomain;
+  byDomain = new Map();
+  ORGS.forEach(([, , domains], i) => {
+    for (const d of domains) {
+      const orgs = byDomain!.get(d);
+      if (orgs) orgs.push(i);
+      else byDomain!.set(d, [i]);
     }
-    for (const d of domains) byDomain.set(d, [...(byDomain.get(d) ?? []), ...normed]);
-  }
-  index = { byName, byDomain };
-  return index;
+  });
+  return byDomain;
+}
+
+let byName: Map<string, Set<string>> | null = null;
+function nameIndex() {
+  if (byName) return byName;
+  byName = new Map();
+  ORGS.forEach(([, , domains], i) => {
+    for (const n of namesOf(i)) {
+      const set = byName!.get(n) ?? new Set();
+      for (const d of domains) set.add(d);
+      byName!.set(n, set);
+    }
+  });
+  return byName;
 }
 
 /** Official domains of an organisation with exactly this (normalised) name or alias. */
 export function kbDomainsFor(brand: string): Set<string> {
-  return load().byName.get(normName(brand)) ?? new Set();
+  return nameIndex().get(normName(brand)) ?? new Set();
 }
 
 /** Normalised names of the organisations whose official website is this domain. */
 export function kbOrgsAt(domain: string): string[] {
-  return load().byDomain.get(domain) ?? [];
+  return (domainIndex().get(domain) ?? []).flatMap(namesOf);
 }
 
 const words = (s: string) => ` ${s} `;
