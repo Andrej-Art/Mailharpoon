@@ -2,6 +2,7 @@
 // sigmoid. Blacklist hits override. Weights are expert-set from the literature and the
 // v2 evaluation (see /methodology) – deliberately transparent instead of a black box.
 import { sigmoid } from "./domain-model";
+import { forwardsElsewhere } from "./forwarding";
 import type { PageData } from "./page";
 import type { RenderData } from "./render";
 import type { LayerResult, Signal } from "./types";
@@ -187,23 +188,10 @@ export function pageRead(layers: LayerResult[]): boolean {
 }
 
 /**
- * A link that holds a whole address of its own and may only forward: in a query parameter
- * (?url=https://…, ?next=//host/…) or in the path (/redirect/https://…).
+ * A link that carries the address of another site and may only forward to it: in a parameter, the
+ * fragment or the path, with or without a scheme, encoded or in Base64 (forwarding.ts).
  */
-export function carriesAddress(url: string | undefined): boolean {
-  if (!url) return false;
-  try {
-    const u = new URL(url);
-    if ([...u.searchParams.values()].some((v) => /^\s*(https?:)?\/\//i.test(v))) return true;
-    let path = u.pathname;
-    try {
-      path = decodeURIComponent(path);
-    } catch {}
-    return /\/https?:\/\/?/i.test(path);
-  } catch {
-    return false;
-  }
-}
+export const carriesAddress = (url: string | undefined): boolean => forwardsElsewhere(url);
 
 /**
  * A reputation that clears the site without its page. Not for a link that carries another address

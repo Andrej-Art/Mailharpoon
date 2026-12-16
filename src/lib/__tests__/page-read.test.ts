@@ -71,11 +71,24 @@ describe("a page counts as read only when it shows something", () => {
     });
   }
 
-  it("counts an element that shows or does something, without text", async () => {
-    for (const el of ['<form action="/x"></form>', '<input type="password">', '<img src="/logo.png">', '<iframe src="/x"></iframe>', '<a href="/next">→</a>']) {
-      expect(pageRead([await page({ status: 200, body: `<html><body>${el}</body></html>` })]), el).toBe(true);
+  it("counts a form with a field a visitor can fill in, without text", async () => {
+    for (const form of ['<form><input type="password"></form>', '<form><input name="email"></form>', "<form><textarea></textarea></form>"]) {
+      expect(pageRead([await page({ status: 200, body: `<html><body>${form}</body></html>` })]), form).toBe(true);
     }
   });
+
+  // Without a browser, styles cannot tell what is visible: images, links and frames do not count.
+  for (const [name, body] of [
+    ["a form without fields", '<form action="/x"></form>'],
+    ["a form with only hidden fields", '<form><input type="hidden" name="t" value="1"></form>'],
+    ["a tracking pixel next to an empty root", '<div id="root"></div><img src="/p.gif" width="1" height="1">'],
+    ["a hidden link next to an empty root", '<div id="root"></div><a href="/x" style="display:none">x</a>'],
+    ["a lone frame", '<iframe src="/x"></iframe>'],
+  ] as const) {
+    it(`does not count ${name}`, async () => {
+      expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(false);
+    });
+  }
 
   it("does not count a body that holds only scripts", async () => {
     const p = await page({ status: 200, body: "<html><body><script>location.href='x'</script></body></html>" });

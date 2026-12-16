@@ -25,7 +25,7 @@ export interface PageData {
   fetched: boolean;
   error?: string;
   status: number | null;
-  /** The document shows something: a form, field, button, image, frame, video, canvas, SVG or link, or at least 20 characters of visible text. */
+  /** The document shows something: at least 20 characters of visible text, or a form with a field that is not hidden. */
   content: boolean;
   finalUrl: string;
   finalDomain: string;
@@ -205,9 +205,11 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   // Brand impersonation on the page itself
   const visibleText = $("body").clone().find("script,style,noscript,svg").remove().end().text().replace(/\s+/g, " ").trim();
   base.textSample = visibleText.slice(0, 2500);
-  // An element counts only if it shows or does something; an empty <div> (or a bare <div id="root">
-  // of a script-built page) is no content. Otherwise the visible text decides.
-  base.content = visibleText.length >= 20 || $("body").find("form,input,button,img,iframe,video,canvas,svg,a[href]").length > 0;
+  // Without a browser, styles cannot tell what is visible. So only text and a form with a field a
+  // visitor can fill in count; images, links and frames do not (a tracking pixel or a hidden link
+  // next to an empty <div id="root"> is no content). The browser check in render.ts sees more.
+  const fillable = $("form").filter((_, f) => $(f).find('input:not([type="hidden" i]),textarea,select').length > 0).length > 0;
+  base.content = visibleText.length >= 20 || fillable;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
   // reCAPTCHA notices ("protected by reCAPTCHA and the Google Privacy Policy") are not a brand claim either.
   const RECAPTCHA = /\b(google\s+)?re-?captcha\b|\bgoogle(['’]s)?\s+(privacy\s+policy|terms(\s+of\s+(service|use))?|datenschutzerkl\w+|nutzungsbedingungen)/gi;

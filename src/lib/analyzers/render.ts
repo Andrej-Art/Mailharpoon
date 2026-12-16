@@ -59,6 +59,12 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       const ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
       (ok ? r.continue() : r.abort()).catch(() => {});
     });
+    // The main document as it last arrived: after a timeout of goto, its status and type still tell
+    // whether the page that is on screen came with a 2xx HTML answer.
+    const main: { doc: { status: number; type: string } | null } = { doc: null };
+    page.on("response", (r) => {
+      if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
+    });
     page.on("dialog", (d) => d.dismiss().catch(() => {}));
     page.on("popup", (p) => p?.close().catch(() => {}));
 
@@ -95,11 +101,13 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const finalDomain = reg(finalUrl) || t.registrable;
     const rendered: PageData = { ...emptyPageData(finalUrl, finalDomain) };
     const found = inspectHtml(html, finalUrl, t, rendered);
-    // The browser wraps JSON or plain text in a page of its own; only an HTML document counts as read.
-    if (!isHtmlType(nav?.headers()["content-type"])) rendered.content = false;
+    // Content in the browser: visible text, or a visible element of at least 32 x 32 pixels on
+    // screen. The browser wraps JSON or plain text in a page of its own; only an HTML document counts.
+    const docType = nav?.headers()["content-type"] ?? main.doc?.type;
+    rendered.content = isHtmlType(docType) && (await within(1500, page.evaluate(showsSomething), false).catch(() => false));
     const data: RenderData = {
       finalUrl,
-      status: nav?.status() ?? null,
+      status: nav?.status() ?? main.doc?.status ?? null,
       finalDomain,
       title: rendered.title,
       screenshot: shot ? `data:image/jpeg;base64,${shot}` : null,
@@ -118,6 +126,25 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     await lease?.release();
     await proxy.close();
   }
+}
+
+/**
+ * Runs in the page: whether it shows something. At least 20 characters of visible text, or an image,
+ * canvas, SVG, video, frame or field that is visible and at least 32 x 32 pixels within the window.
+ * A tracking pixel or a hidden link next to an empty <div id="root"> is not enough.
+ */
+export function showsSomething(): boolean {
+  const text = (document.body?.innerText ?? "").replace(/\s+/g, " ").trim();
+  if (text.length >= 20) return true;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  for (const el of Array.from(document.querySelectorAll("img,canvas,svg,video,iframe,input"))) {
+    const visible = typeof el.checkVisibility === "function" ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : true;
+    if (!visible) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width >= 32 && r.height >= 32 && r.right > 0 && r.bottom > 0 && r.left < w && r.top < h) return true;
+  }
+  return false;
 }
 
 /** Only evidence the plain fetch did not already report counts again, so nothing is counted twice. */
