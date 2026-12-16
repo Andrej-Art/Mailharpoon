@@ -12,6 +12,11 @@ const { failed } = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/analyzers/page", async (importOriginal) => ({ ...(await importOriginal<object>()), analyzePage: failed("page") }));
 vi.mock("@/lib/analyzers/network", async (importOriginal) => ({ ...(await importOriginal<object>()), analyzeNetwork: failed("network") }));
+// No browser either: render reports that it is not available here, as on a host without one.
+vi.mock("@/lib/analyzers/render", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  analyzeRender: async (): Promise<LayerResult> => ({ layer: "render", status: "skipped", ms: 0, signals: [], note: "unavailable" }),
+}));
 vi.mock("@/lib/analyzers/intel", async (importOriginal) => ({ ...(await importOriginal<object>()), analyzeIntel: failed("intel") }));
 vi.mock("@/lib/analyzers/reputation", async (importOriginal) => ({ ...(await importOriginal<object>()), analyzeReputation: failed("reputation") }));
 
