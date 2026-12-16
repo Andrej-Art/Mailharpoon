@@ -21,13 +21,13 @@
 - **Own models, no outside service needed.** The domain, platform, page and German wording models run in TypeScript inside the app. The `fast` agent check reads only the address and sends no request at all.
 - **AI is optional and capped.** An AI model can add a second opinion with limited weight. You choose it per task: Claude, your own model behind an OpenAI-compatible API (for example hosted in the EU), or your own classifier ([docs/ai-providers.md](docs/ai-providers.md)). Without it, every check still runs.
 - **German messages.** Rules and a dedicated wording model for current German scam types.
-- **Privacy.** Screenshots and QR codes are read in the browser and never leave the device. Phone numbers, email addresses, IBANs and card numbers are removed before a message reaches an AI model. Checked links and messages are not stored; of a link rated dangerous, only its domain is counted, anonymously, for the warnings list.
-- **Open source and self-hostable.**
+- **Privacy.** Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check. Checked links and messages are not stored. Of a link rated dangerous, only its domain is counted for the warnings list, without storing the address of the person who checked it. Details and what leaves the server: [Privacy](#privacy).
+- **Open source (code, MIT) and self-hostable.** The models have their own terms; see [Models](#models) and [License and attribution](#license-and-attribution).
 
 ## Try it
 
 - **Website:** [mailharpoon.vercel.app](https://mailharpoon.vercel.app) (German and English).
-- **Cloud service for agents:** a free monthly quota of 300 thorough and 10,000 fast checks per personal key, without an availability commitment. Request a key on the [MCP page](https://mailharpoon.vercel.app/en/mcp).
+- **Hosted pilot for agents:** access keys and quotas are being introduced; quotas may change, and there is no commitment. Endpoint and setup: [MCP page](https://mailharpoon.vercel.app/en/mcp).
 - **Self-hosted:**
 
   ```bash
@@ -50,7 +50,7 @@ Both return `decision` (`allow`, `ask` or `deny`), a 0–100 score, a one-senten
 
 - **"Not checked" is never "safe".** `fast` answers `allow` only for sites whose reputation clears them; otherwise `ask` with `needs_deep_check: true`.
 - **The agent may pass its task as `intent`** ("track a parcel"). If the page asks for a password, card details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask`. The intent can raise the risk, never lower it.
-- **Page content is data.** What a checked page says never changes the instructions of the calling agent.
+- **Fixed answer texts.** Mailharpoon's answer is built from fixed texts and checked values; no text from the checked page is passed to the agent as an instruction.
 
 Connect:
 
@@ -79,7 +79,7 @@ The MCP server is a tool an agent *may* call. The link guard is a hook that Clau
 
 A link check runs the layers in parallel where it can. The plain page fetch comes first; the browser render, the threat lists for the final address and the destination check start once it is in. Each layer reports signals with a weight and a reason. A fusion step adds them up with a cap per layer and turns the sum into the 0–100 score. A confirmed hit on a threat list decides on its own.
 
-Data used by the models, by kind: public phishing reports and research datasets of phishing and legitimate addresses and pages, lists of frequently visited websites, an open knowledge base of organisations and their official domains, and German messages from public and synthetic sources. Training runs in isolated jobs outside this repository; the repository holds the trained models, not the training data.
+Data used by the models, by kind: third-party feeds and datasets, under their own terms, of phishing and legitimate addresses and pages; lists of frequently visited websites; an open knowledge base of organisations and their official domains; and German messages from public and synthetic sources. Training runs in isolated jobs outside this repository; the repository holds the trained models, not the training data.
 
 Fetching a page is guarded against server-side request forgery: DNS is resolved once, private and reserved addresses are refused, the vetted IP is pinned for the connection, and every redirect is checked again. The headless browser cannot resolve names itself and reaches the internet only through an egress proxy with the same rules.
 
@@ -87,17 +87,17 @@ Full description of today's design, with file references: [docs/architektur.md](
 
 ## How well it works
 
-We publish how we measure, and every result goes into the repository with its date and sample size:
+We publish how we measure. Weekly results go into the repository with their date and sample size; if a weekly run did not happen, there is no file for that week.
 
-- **Weekly live test** (`scripts/eval-weekly.mts`, every Monday via GitHub Actions). The AI layer and all threat lists are off, so it measures what the detector itself can do. Sets: fresh phishing links from public reports (one per registrable domain), random legitimate domains outside the bundled popularity list, and legitimate pages on hosting platforms. Results: [`ml/eval-history/`](ml/eval-history/), current figures on the [methodology page](https://mailharpoon.vercel.app/en/methodology).
+- **Weekly live test** (`scripts/eval-weekly.mts`, every Monday via GitHub Actions). The AI layer and all threat lists are off, so it measures what the detector itself can do. Sets: fresh phishing links from third-party feeds (one per registrable domain), random legitimate domains outside the bundled popularity list (not necessarily outside the training data), and legitimate pages on hosting platforms. Results: [`ml/eval-history/`](ml/eval-history/), current figures on the [methodology page](https://mailharpoon.vercel.app/en/methodology).
 - **Model tests** on held-out data that the model never saw in training, split by registrable domain or by time. Results: the model cards under [`ml/`](ml/).
 - **Message checks** against an English public corpus and German test sets (`scripts/eval-text.mts`, [ml/text-eval](ml/text-eval/README.md)).
 
-Samples are small, often 100 to 200 links per set and measuring day. At that size one percentage point is one or two links.
+Samples are small, often 100 to 200 links per set and measuring day. At that size one percentage point is one or two links, and weekly figures move by several points from chance alone.
 
 ## Limits
 
-- **False alarms exist.** The address-only check (`fast`) rates many legitimate pages on hosting platforms as suspicious; the full check with the page model corrects most of them. False alarms on home pages of little-known domains are measured every week and are not zero.
+- **False alarms exist.** The address alone often cannot tell a legitimate page on a hosting platform from a phishing page; in the weekly test the page model settles most of these cases. False alarms on home pages of little-known domains are measured every week and are not zero.
 - **Not measured:** false alarms on harmless SMS, newsletters and shop mail. The German wording model can therefore only raise a message to "suspicious" on its own; "dangerous" always needs further evidence.
 - The wording model judges German texts of at least six words only.
 - Text recognition is tested on rendered screenshots. Photos of a screen will do worse.
@@ -113,7 +113,17 @@ Samples are small, often 100 to 200 links per set and measuring day. At that siz
 | Page text model | Text of the loaded page | no, switched off | [`ml/page-text-model-card.json`](ml/page-text-model-card.json) |
 | Wording model (German) | Word and character patterns of German messages; can only raise the score | yes | [`ml/message-model-card.json`](ml/message-model-card.json) |
 
-Training is in Python (`ml/`), inference in TypeScript (`src/lib/model/`). Parity tests make sure both languages compute the same features and probabilities.
+Training is in Python (`ml/`), inference in TypeScript (`src/lib/model/`). Parity tests check that the TypeScript code reproduces reference outputs generated by the Python side.
+
+## Privacy
+
+- Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check.
+- To check a link, Mailharpoon contacts the page itself. Deep checks also send the domain or address to third-party services (reputation, threat lists, registration and certificate data, DNS). The `fast` check sends nothing.
+- Before a message reaches an AI model, phone numbers, email addresses, IBANs and card numbers are removed. Names and street addresses are not removed. With the AI layer on, the redacted message goes to the chosen AI provider.
+- Checked links and messages are not stored. Of a link rated dangerous, only its domain is counted for the warnings list, without storing the address of the person who checked it.
+- For rate limits, the website keeps the caller's IP address in memory for up to ten minutes; the agent endpoint keeps a salted, shortened hash of it.
+
+Full text: [privacy policy](https://mailharpoon.vercel.app/en/datenschutz).
 
 ## Development
 
@@ -130,7 +140,8 @@ CI runs all four on every pull request. Code, comments and commit messages are i
 
 - The code is under the [MIT license](LICENSE.md).
 - **Exception:** the German wording model (`src/lib/model/message-model.json`, `message-parity.json`) is licensed CC BY-NC 4.0 because part of its training data is non-commercial. **It may only be used non-commercially.**
-- One of the supported threat-list services allows non-commercial use only; `.env.example` names it and its commercial alternative.
+- Several of the supported threat-list services are non-commercial or require a commercial licence. Check each service's terms before commercial use; `.env.example` lists them.
+- The domain, platform and page models are trained partly on third-party feeds under their own terms; their licence status is under review. Do not assume commercial use is cleared; see the model cards.
 - Attribution for third-party data is in the model cards under [`ml/`](ml/).
 
 Older documents: [docs/archiv/](docs/archiv/).
