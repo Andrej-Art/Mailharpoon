@@ -21,7 +21,7 @@
 - **Own models, no outside service needed.** The domain, platform, page and German wording models run in TypeScript inside the app. The `fast` agent check reads only the address and sends no request at all.
 - **AI is optional and capped.** An AI model can add a second opinion with limited weight. You choose it per task: Claude, your own model behind an OpenAI-compatible API (for example hosted in the EU), or your own classifier ([docs/ai-providers.md](docs/ai-providers.md)). Without it, every check still runs.
 - **German messages.** Rules and a dedicated wording model for current German scam types.
-- **Privacy.** Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check. Checked links and messages are not stored. Of a link rated dangerous, only its domain is counted for the warnings list, without storing the address of the person who checked it. Details and what leaves the server: [Privacy](#privacy).
+- **Privacy.** Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check. Checked links and messages are not stored. Of a link rated dangerous, only its domain and the imitated brand are counted for the warnings list, without storing the address of the person who checked it. Details and what leaves the server: [Privacy](#privacy).
 - **Open source (code, MIT) and self-hostable.** The models have their own terms; see [Models](#models) and [License and attribution](#license-and-attribution).
 
 ## Try it
@@ -120,7 +120,7 @@ Training is in Python (`ml/`), inference in TypeScript (`src/lib/model/`). Parit
 - Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check.
 - To check a link, Mailharpoon contacts the page itself. Deep checks also send the domain or address to third-party services (reputation, threat lists, registration and certificate data, DNS). The `fast` check sends nothing.
 - Before a message reaches an AI model, phone numbers, email addresses, IBANs and card numbers are removed. Names and street addresses are not removed. With the AI layer on, the redacted message goes to the chosen AI provider.
-- Checked links and messages are not stored. Of a link rated dangerous, only its domain is counted for the warnings list, without storing the address of the person who checked it.
+- Checked links and messages are not stored. Of a link rated dangerous, only its domain and the imitated brand are counted for the warnings list, without storing the address of the person who checked it.
 - For rate limits, the website keeps the caller's IP address in the memory of the server instance for a short time (about ten minutes of counting; one hour for the contact form). The agent endpoint counts a shortened hash of it instead, salted when Redis is configured.
 
 Full text: [privacy policy](https://mailharpoon.vercel.app/en/datenschutz).
