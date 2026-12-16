@@ -46,7 +46,8 @@ const seed = Number(today.replace(/-/g, ""));
 const PHISHING_SOURCE = { name: "openphish", url: "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt" };
 const feedRes = await fetch(PHISHING_SOURCE.url);
 if (!feedRes.ok) throw new Error(`${PHISHING_SOURCE.name}: HTTP ${feedRes.status}`);
-const feedLines = (await feedRes.text()).split("\n").map((l) => l.trim()).filter(Boolean);
+// Only web addresses: anything else would fail the check of the stored rows (check-eval-rows.mjs).
+const feedLines = (await feedRes.text()).split("\n").map((l) => l.trim()).filter((l) => /^https?:\/\//i.test(l));
 if (!feedLines.length) throw new Error(`${PHISHING_SOURCE.name}: the feed is empty, no phishing links to measure`);
 const seen = new Set<string>();
 const phish = shuffle(feedLines, seed).filter((u) => {

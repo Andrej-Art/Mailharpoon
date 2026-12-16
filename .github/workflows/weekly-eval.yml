@@ -122,14 +122,17 @@ jobs:
           DATE: ${{ needs.measure.outputs.date }}
         run: |
           set -eu
+          checked=0
+          # The key never outlives this step; the decrypted rows only if they passed the check.
+          trap 'rm -f "$RUNNER_TEMP/age.key"; [ "$checked" = 1 ] || rm -f "$RUNNER_TEMP/rows.json"' EXIT
           sudo apt-get update -qq
           sudo apt-get install -y -qq age >/dev/null
           umask 077
           printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
           age -d -i "$RUNNER_TEMP/age.key" -o "$RUNNER_TEMP/rows.json" in/rows.json.age
-          rm "$RUNNER_TEMP/age.key"
           # Checked before anything is written: plain Node, no installed packages.
           node scripts/check-eval-rows.mjs "$RUNNER_TEMP/rows.json" "$DATE"
+          checked=1
 
       - name: Check out private data repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -154,6 +157,10 @@ jobs:
           # Other workflows write to the data repository too; take in a push that landed meanwhile.
           git pull --rebase -q
           git push -q
+
+      - name: Remove the decrypted rows
+        if: always()
+        run: rm -f "$RUNNER_TEMP/rows.json" "$RUNNER_TEMP/age.key"
 
   publish:
     # Only after the rows are stored privately: nothing is published whose rows are not kept.
