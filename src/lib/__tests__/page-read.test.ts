@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { cpuMsAsync } from "./cpu-time";
 import { carriesAddress, fuse, pageRead, withEvidence } from "@/lib/analyzers/fusion";
 import { analyzePage, emptyPageData, FILLABLE_FIELDS, type PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
@@ -73,11 +74,12 @@ describe("a page counts as read only when it shows something", () => {
 
   it("looks at a bounded number of fields and stays quick", async () => {
     const hidden = '<input name="h" style="display:none">'.repeat(5000);
-    const t = performance.now();
+    let p!: Awaited<ReturnType<typeof page>>;
     // A visible field after 5000 hidden ones is beyond the limit: not read, the safe direction.
-    const p = await page({ status: 200, body: `<html><body><form>${hidden}<input name="user"></form></body></html>` });
+    // CPU time, not the clock: about 400 ms alone, and the clock grows with the machine's load.
+    const used = await cpuMsAsync(async () => (p = await page({ status: 200, body: `<html><body><form>${hidden}<input name="user"></form></body></html>` })));
     expect(pageRead([p])).toBe(false);
-    expect(performance.now() - t).toBeLessThan(1500);
+    expect(used).toBeLessThan(1500);
   });
 
   it("counts a form with one visible field next to hidden ones", async () => {
