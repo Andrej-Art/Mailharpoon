@@ -13,6 +13,7 @@ Deutsch.
 | [`../DESIGN.md`](../DESIGN.md) | Gestaltung der Website: Farben, Schrift, Komponenten (Englisch) |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Wie man beiträgt: Befehle, Regeln, Pull Requests (Englisch) |
 | [`../NOTICE.md`](../NOTICE.md) | Namensnennungen für fremde Daten und Software (Englisch) |
+| [`../SECURITY.md`](../SECURITY.md) | Sicherheitsprobleme melden, Umfang und Regeln für Tests (Englisch) |
 | [`../.env.example`](../.env.example) | Alle Umgebungsvariablen mit Erklärung |
 
 ## Weitere Dokumente im Repository
@@ -58,7 +59,7 @@ Eine Bezeichnung je Sache. In Klammern der Name im Code, wo es einen gibt.
 | Prüfung „fast“ / „deep“ | `fast` / `deep` check | Nur die Adresse, ohne Anfrage / die volle Prüfung mit Seitenabruf |
 | Unbedenklich | No risk found | Urteil (`safe`): Bewertung im unteren Bereich, keine nennenswerten Hinweise auf Phishing |
 | Verdächtig | Suspicious | Urteil (`suspicious`): Bewertung im mittleren Bereich |
-| Gefährlich | Dangerous | Urteil (`dangerous`): Bewertung im oberen Bereich oder Treffer auf einer Warnliste |
+| Gefährlich | Dangerous | Urteil (`dangerous`): Bewertung im oberen Bereich oder Treffer auf einer Warnliste. Zwei Grenzen: Das Wortlautmodell allein hebt eine Nachricht höchstens auf „Verdächtig“; eine Seite auf einer Hosting-Plattform, die nach einer Marke benannt ist, deren Besitz nicht bestätigt ist, bleibt „Verdächtig“, solange sie keine Daten abfragt und kein harter Beleg vorliegt (`fusion.ts`) |
 | Keine Aussage möglich | No verdict possible | Urteil (`unknown`): zu wenig geprüft, um den Link unbedenklich zu nennen. Heißt nie „sicher“ |
 | `allow` / `ask` / `deny` | `allow` / `ask` / `deny` | Entscheidung für KI-Agenten: öffnen, erst die Person fragen, nicht öffnen |
 | Link-Wächter | link guard | Hook für Claude Code, der vor dem Öffnen eines Links fragt |

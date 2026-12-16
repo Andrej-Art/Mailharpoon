@@ -138,6 +138,8 @@ CI runs all four on every pull request. Code, comments and commit messages are i
 
 How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). All documents and the terms we use: [docs/README.md](docs/README.md).
 
+Security problems: please do not open a public issue; see [SECURITY.md](SECURITY.md).
+
 ## License and attribution
 
 - The code is under the [MIT license](LICENSE.md).
