@@ -15,7 +15,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { aiEnabled } from "@/lib/analyzers/ai";
-import { clientIp } from "@/lib/client-ip";
+import { clientIp, limitKey } from "@/lib/client-ip";
 import { isManagedKey, lookupKey } from "@/lib/mcp/keys";
 import { takeCheck, type Caller } from "@/lib/mcp/limits";
 import { createMailharpoonMcpServer } from "@/lib/mcp/server";
@@ -37,7 +37,7 @@ async function identify(req: Request): Promise<Caller | null> {
   const token = bearer(req);
   // Anonymous callers are counted under a shortened hash of their address, never the address itself.
   // The Redis token is the salt, so the hash cannot be recomputed from a list of IP addresses.
-  if (!token) return KEY_REQUIRED ? null : { id: `ip:${digest(`${clientIp(req)}|${redisConfig()?.token ?? ""}`).toString("hex").slice(0, 16)}`, limit: LIMIT };
+  if (!token) return KEY_REQUIRED ? null : { id: `ip:${digest(`${limitKey(clientIp(req))}|${redisConfig()?.token ?? ""}`).toString("hex").slice(0, 16)}`, limit: LIMIT };
   if (isManagedKey(token) && redisConfig()) {
     const record = await lookupKey(redisPipeline, token).catch((e) => {
       console.error("mcp: key lookup failed", e);

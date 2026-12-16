@@ -17,3 +17,16 @@ export async function cpuMsAsync(fn: () => Promise<unknown>): Promise<number> {
   const used = process.cpuUsage(start);
   return (used.user + used.system) / 1000;
 }
+
+/**
+ * CPU time of this thread alone, where Node offers it: without the garbage collector's helper
+ * threads, which may be busy with what an earlier step allocated. Falls back to cpuMs().
+ */
+export function threadCpuMs(fn: () => unknown): number {
+  const usage = (process as { threadCpuUsage?: (prev?: NodeJS.CpuUsage) => NodeJS.CpuUsage }).threadCpuUsage;
+  if (!usage) return cpuMs(fn);
+  const start = usage();
+  fn();
+  const used = usage(start);
+  return (used.user + used.system) / 1000;
+}
