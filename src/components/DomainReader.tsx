@@ -90,7 +90,6 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
       </div>
 
       <div className="relative overflow-hidden px-4 py-6 sm:px-5">
-        {step < typed && !still && <span className="pointer-events-none absolute inset-y-0 left-0 w-full animate-[scan_1.6s_linear_infinite] bg-gradient-to-b from-transparent via-harpoon/10 to-transparent" aria-hidden />}
         <p className="font-mono text-[clamp(1rem,5vw,1.6rem)] leading-tight break-all">
           {/* The animated letters are hidden from screen readers; they get the whole host at once. */}
           <span className="sr-only">{r.host}</span>
@@ -127,7 +126,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
         <div className="mt-4 border-t border-line pt-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-sm text-muted">{t.score}</span>
-            <span className={clsx("font-vt text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
+            <span className={clsx("font-mono text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
           </div>
           <div className="mt-2 grid gap-0.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, minmax(0, 1fr))` }} aria-hidden>
             {Array.from({ length: BLOCKS }, (_, i) => {

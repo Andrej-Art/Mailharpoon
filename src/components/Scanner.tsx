@@ -8,7 +8,6 @@ import type { Fused } from "@/lib/analyzers/fusion";
 import type { LayerResult } from "@/lib/analyzers/types";
 import type { LinkSummary, MessageMeta, Report as ReportT, ScanEvent, ScanTarget } from "@/lib/scan";
 import type { Dict, Locale } from "@/i18n";
-import { SCANNER_MODE_EVENT } from "./os/DesktopIcons";
 import { QrInput } from "./QrInput";
 import { Report } from "./Report";
 
@@ -141,17 +140,6 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
     },
     [locale],
   );
-
-  // Desktop icons switch the scanner between link and message mode.
-  useEffect(() => {
-    const onMode = (e: Event) => {
-      const next = (e as CustomEvent<Mode>).detail;
-      setMode(next);
-      setTimeout(() => document.getElementById(next === "url" ? "scan-url" : "scan-text")?.focus({ preventScroll: true }), 350);
-    };
-    window.addEventListener(SCANNER_MODE_EVENT, onMode);
-    return () => window.removeEventListener(SCANNER_MODE_EVENT, onMode);
-  }, []);
 
   useEffect(() => {
     // The report renders full-width below the hero, outside this narrow column.

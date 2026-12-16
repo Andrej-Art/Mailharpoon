@@ -13,8 +13,6 @@ export const de: Dict = {
   os: {
     tagline: "Link- und Betrugs-Checker",
     windows: {
-      scanner: "Link oder Nachricht prüfen",
-      system: "Gerade im Umlauf",
       how: "Anleitung",
       layers: "Prüfungen",
       stats: "Messwerte",
@@ -28,7 +26,6 @@ export const de: Dict = {
       news: "Aktuelle Warnungen",
       guide: "Ratgeber",
     },
-    icons: { link: "Link prüfen", message: "Nachricht prüfen", how: "Anleitung", guides: "Ratgeber", help: "Notfall", faq: "FAQ", methodology: "Methodik" },
     threatTitle: "Bedrohungslage",
     threatLine: "{n} aktive Phishing-Seiten derzeit im OpenPhish-Feed",
     threatUnknown: "Live-Bedrohungsdaten nicht verfügbar",
@@ -94,7 +91,6 @@ export const de: Dict = {
     lead: "Eine gefälschte Seite verrät sich selten an nur einer Stelle. Darum sieht sich Mailharpoon jeden Link von acht Seiten an. Viele dieser Warnzeichen können Sie mit etwas Übung auch selbst entdecken.",
     example: "Beispiel",
     link: "Technische Details",
-    pick: "Prüfung {v} ansehen",
     demo: {
       intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },

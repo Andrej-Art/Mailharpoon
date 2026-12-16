@@ -52,7 +52,7 @@ function Card({ item, n, featured }: { item: NewsCard; n: Dict["news"]; featured
         )}
       >
         <time dateTime={item.published} className="flex h-fit w-12 flex-col items-center border border-line-strong text-center">
-          <span className="w-full bg-line px-1 py-0.5 font-pixel text-[14px] uppercase text-muted">{item.month}</span>
+          <span className="w-full bg-line px-1 py-0.5 font-sans text-[14px] uppercase text-muted">{item.month}</span>
           <span className="py-1 font-mono text-lg leading-none text-fg">{item.day}</span>
         </time>
         <div className="min-w-0">
