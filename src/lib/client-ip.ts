@@ -49,7 +49,14 @@ export function limitKey(ip: string): string {
   const width = head.length + tail.length + (v4 ? 1 : 0);
   if (width > 8 || (halves.length === 1 && width !== 8)) return v;
   const groups = [...head, ...Array(halves.length === 2 ? 8 - width : 0).fill("0"), ...tail];
-  if (v4 && groups.slice(0, 5).every((g) => /^0{1,4}$/.test(g)) && groups[5] === "ffff") return v4;
+  if (groups.slice(0, 5).every((g) => /^0{1,4}$/.test(g)) && groups[5] === "ffff") {
+    if (v4) return v4;
+    // The same IPv4 address in hex groups (::ffff:cb00:7107).
+    if (groups.slice(6).every((g) => /^[0-9a-f]{1,4}$/.test(g))) {
+      const [hi, lo] = groups.slice(6).map((g) => parseInt(g, 16));
+      return [hi >> 8, hi & 255, lo >> 8, lo & 255].join(".");
+    }
+  }
   const net = groups.slice(0, 4);
   if (!net.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return v;
   return `${net.map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;

@@ -49,6 +49,8 @@ describe("limitKey — what a rate limit counts", () => {
     expect(limitKey("203.0.113.7")).toBe("203.0.113.7");
     expect(limitKey("::ffff:203.0.113.7")).toBe("203.0.113.7");
     expect(limitKey("0:0:0:0:0:ffff:203.0.113.7")).toBe("203.0.113.7");
+    expect(limitKey("::ffff:cb00:7107")).toBe("203.0.113.7");
+    expect(limitKey("[::ffff:7f00:1]")).toBe("127.0.0.1");
     expect(limitKey("anon")).toBe("anon");
   });
 
