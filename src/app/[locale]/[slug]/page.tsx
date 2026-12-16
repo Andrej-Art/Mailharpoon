@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
       <SiteNav t={t} locale={locale} path={`/${g.content[locale === "de" ? "en" : "de"].slug}`} />
 
       <ReadingProgress target="guide" />
-      <main className="mx-auto max-w-[1400px] space-y-8 px-3 pt-10 sm:space-y-12 sm:px-4">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10 sm:space-y-12">
         <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
           <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
           <span>/</span>

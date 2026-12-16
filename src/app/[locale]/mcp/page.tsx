@@ -185,7 +185,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.setupTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={Terminal}>{p.setupTitle}</H2>
-            <p className="text-[18px] leading-[1.65] text-muted">{p.setupLead} <span className="font-mono text-fg">{ENDPOINT}</span></p>
+            <p className="text-[18px] leading-[1.65] text-muted">{p.setupLead} <span className="font-mono break-all text-fg">{ENDPOINT}</span></p>
             <div className="grid gap-6 lg:grid-cols-2">
               <Code label={p.setupClaude}>{SETUP.claude}</Code>
               <Code label={p.setupOther}>{SETUP.other}</Code>

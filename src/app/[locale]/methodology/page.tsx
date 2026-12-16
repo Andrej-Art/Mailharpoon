@@ -499,8 +499,8 @@ verdict = dangerous  if p ≥ .70
                 </p>
               )}
             </div>
-            <figure className={`flex flex-col border border-line p-5 bg-panel-2`}>
-              <div className="flex flex-1 flex-col border border-line-strong bg-panel/95 p-5">
+            <figure className="flex min-w-0 flex-col rounded-[12px] border border-line bg-panel-2 p-3 sm:p-5">
+              <div className="flex min-w-0 flex-1 flex-col rounded-[10px] border border-line-strong bg-panel/95 p-3 sm:p-5">
                 <figcaption className="flex flex-wrap gap-4 font-mono text-[14px] text-muted">
                   <span className="flex items-center gap-2">
                     <span className="size-2.5 bg-harpoon" aria-hidden /> {m.historyCaught}
@@ -509,7 +509,10 @@ verdict = dangerous  if p ≥ .70
                     <span className="size-2.5 bg-amber" aria-hidden /> {m.historyFalse}
                   </span>
                 </figcaption>
-                <ol className="mt-4 flex min-h-56 flex-1 items-end gap-3 border-b border-line-strong sm:gap-6">
+                {/* On phones the weekly bars need more room than the screen has; the chart scrolls sideways instead of being cut off. */}
+                <div className="-mx-1 mt-4 flex flex-1 flex-col overflow-x-auto px-1 pb-1" tabIndex={0} role="group" aria-label={m.historyTitle}>
+                <div className="flex min-w-[34rem] flex-1 flex-col sm:min-w-0">
+                <ol className="flex min-h-56 flex-1 items-end gap-3 border-b border-line-strong sm:gap-6">
                   {history.map((run) => {
                     const r = run.metrics.find((x) => x.threshold === 70)!;
                     return (
@@ -536,6 +539,8 @@ verdict = dangerous  if p ≥ .70
                     </li>
                   ))}
                 </ol>
+                </div>
+                </div>
               </div>
             </figure>
           </div>
