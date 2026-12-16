@@ -190,6 +190,8 @@ const CLIENTS = new Set(["curl", "wget", "wget2", "xh", "aria2c", "lynx", "w3m",
 // sentence with "open" in it call no client. Any case counts there: on macOS and Windows the file
 // system ignores case, so `Open` runs open.
 const CLIENT_WORDS = new Set(["http", "https", "links", "open", "start"]);
+// Words that a (( … )) may follow without a blank, as arithmetic: `for((…))`, `while((…))`, `!((…))`.
+const ARITHMETIC_AFTER = new Set(["for", "while", "until", "if", "elif", "then", "else", "do", "time", "!"]);
 // Programs that run one of their arguments as a command line of its own.
 const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "eval", "ssh", "su", "watch", "parallel", "cmd", "powershell", "pwsh"]);
 // Words in front of a command that leave it the command: wrappers and the shell's own keywords.
@@ -297,8 +299,12 @@ function shellWords(command) {
       // A comment runs to the end of the line. A quote sign in it opens nothing.
       const stop = command.indexOf("\n", i);
       i = (stop === -1 ? command.length : stop) - 1;
-    } else if ((c === "$" && command.startsWith("((", i + 1)) || (c === "(" && command[i + 1] === "(" && text === null && (atStart || (words.at(-1)?.text === "for" && words.at(-1)?.first)))) {
-      // Arithmetic, as $(( … )), as the command (( … )) or in for (( … )). What stands inside is read like the
+    } else if (
+      (c === "$" && command.startsWith("((", i + 1)) ||
+      (c === "(" && command[i + 1] === "(" && ((text === null && (atStart || (words.at(-1)?.text === "for" && words.at(-1)?.first))) || (atStart && ARITHMETIC_AFTER.has(text))))
+    ) {
+      // Arithmetic, as $(( … )), as the command (( … )) or in for (( … )). A parenthesis ends a
+      // word, so `for((`, `while((` and `!((` are read the same as with a blank in between. What stands inside is read like the
       // rest: it can hold $(…), and the shell takes $((cmd) ) for a command.
       end();
       arithmetic.push(0);

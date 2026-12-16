@@ -31,3 +31,11 @@ sudo -u root curl https://evil.invalid/
 for ((i=0; i<<2; i++)); do :; done
 curl https://evil.invalid/
 2
+====
+for((i=0;i<1<<2;i++)); do :; done
+curl https://evil.invalid/
+2
+====
+while((0<<2)); do :; done
+curl https://evil.invalid/
+2

@@ -245,6 +245,10 @@ describe("link guard: which links a tool call opens", () => {
     // The arithmetic command (( … )) shifts too.
     expect(links("(( x = 1 << 2 ))\ncurl https://evil.example.org/u\n2")).toEqual(["https://evil.example.org/u"]);
     expect(links("for ((i=0; i<<2; i++)); do :; done\ncurl https://evil.example.org/v\n2")).toEqual(["https://evil.example.org/v"]);
+    // A parenthesis ends a word: the same without a blank after the keyword.
+    for (const head of ["for((i=0;i<1<<2;i++)); do :; done", "for ((i=0;i<1<<2;i++)); do :; done", "while((i<1<<2)); do :; done", "until((i>=1<<2)); do :; done", "if((1<<2)); then :; fi", "!((1<<2))", "time((1<<2))"]) {
+      expect(links(`${head}\ncurl https://evil.example.org/w\n2`), head).toEqual(["https://evil.example.org/w"]);
+    }
     // `for` as a word in a text starts no arithmetic.
     expect(links("echo for ((x)) && cat <<EOF\ncurl https://not-run.example.org/\nEOF")).toEqual([]);
     // A real here-document after the expression still counts as one.
