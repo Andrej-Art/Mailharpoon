@@ -658,9 +658,9 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                   <span className={clsx("grid size-8 place-items-center border transition-colors", i === scene ? "border-harpoon bg-harpoon text-void" : "border-chrome text-harpoon")}>
                     <Icon className="size-4" aria-hidden />
                   </span>
-                  <span className="font-mono text-lg text-dim" aria-hidden>0{i + 1}</span>
+                  <span className="font-mono text-lg text-dim">0{i + 1}</span>
                 </span>
-                {/* The title names the button; on phones it is read but not shown. */}
+                {/* Number and title name the button; on phones the title is read but not shown, the number is both. */}
                 <span className="sr-only text-[14px] leading-snug font-semibold sm:not-sr-only sm:block">{t.items[k].title}</span>
                 {i === scene && !paused && !still && (
                   <span
