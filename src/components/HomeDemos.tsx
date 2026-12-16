@@ -308,7 +308,7 @@ export function RescuePlan({ t, children }: { t: Help; children?: ReactNode }) {
               const [title, body] = step(k);
               const done = s === scene && beat > j;
               return (
-                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-40" : "opacity-100")}>
+                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-80" : "opacity-100")}>
                   <span className={clsx("mt-0.5 grid size-6 place-items-center border transition-colors duration-300", done ? "border-ok bg-ok text-void" : "border-line-strong text-dim")}>
                     {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <span className="font-mono text-[14px]">{j + 1}</span>}
                   </span>
