@@ -208,7 +208,20 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   // Without a browser, styles cannot tell what is visible. So only text and a form with a field a
   // visitor can fill in count; images, links and frames do not (a tracking pixel or a hidden link
   // next to an empty <div id="root"> is no content). The browser check in render.ts sees more.
-  const fillable = $("form").filter((_, f) => $(f).find('input:not([type="hidden" i]),textarea,select').length > 0).length > 0;
+  // A field hidden by markup does not count: the hidden or aria-hidden attribute, or an inline
+  // display:none or visibility:hidden, on the field or on an element between it and its form.
+  // Hiding by a CSS class cannot be seen here, and is not tried.
+  const hiddenByMarkup = (el: Parameters<typeof $>[0], form: Parameters<typeof $>[0]): boolean => {
+    for (let node = $(el); node.length; node = node.parent()) {
+      const style = (node.attr("style") ?? "").replace(/\s+/g, "").toLowerCase();
+      if (node.is("[hidden]") || /^true$/i.test(node.attr("aria-hidden") ?? "") || /display:none|visibility:hidden/.test(style)) return true;
+      if (node.is(form as never)) break;
+    }
+    return false;
+  };
+  const fillable = $("form")
+    .toArray()
+    .some((f) => $(f).find('input:not([type="hidden" i]),textarea,select').toArray().some((field) => !hiddenByMarkup(field, f)));
   base.content = visibleText.length >= 20 || fillable;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
   // reCAPTCHA notices ("protected by reCAPTCHA and the Google Privacy Policy") are not a brand claim either.

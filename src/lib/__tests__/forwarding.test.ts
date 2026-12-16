@@ -90,6 +90,12 @@ describe("links that carry the address of another site", () => {
     }
   });
 
+  it("reads an address behind invisible format or control characters", () => {
+    for (const mark of ["\u202e", "\u200b", "\u2066", "\u0001"]) {
+      expect(forwardsElsewhere(`https://www.google.com/r?u=${encodeURIComponent(`${mark}https://evil.example/`)}`), JSON.stringify(mark)).toBe(true);
+    }
+  });
+
   it("counts an @ in a value without a scheme", () => {
     expect(forwardsElsewhere("https://www.google.com/r?u=good.example@evil.example")).toBe(true);
   });

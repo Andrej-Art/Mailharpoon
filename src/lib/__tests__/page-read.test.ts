@@ -71,6 +71,11 @@ describe("a page counts as read only when it shows something", () => {
     });
   }
 
+  it("counts a form with one visible field next to hidden ones", async () => {
+    const body = '<form><input type="hidden" name="t"><input name="a" hidden><input type="password" name="pw"></form>';
+    expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(true);
+  });
+
   it("counts a form with a field a visitor can fill in, without text", async () => {
     for (const form of ['<form><input type="password"></form>', '<form><input name="email"></form>', "<form><textarea></textarea></form>"]) {
       expect(pageRead([await page({ status: 200, body: `<html><body>${form}</body></html>` })]), form).toBe(true);
@@ -84,6 +89,11 @@ describe("a page counts as read only when it shows something", () => {
     ["a tracking pixel next to an empty root", '<div id="root"></div><img src="/p.gif" width="1" height="1">'],
     ["a hidden link next to an empty root", '<div id="root"></div><a href="/x" style="display:none">x</a>'],
     ["a lone frame", '<iframe src="/x"></iframe>'],
+    ["a field with the hidden attribute", "<form><input name=\"user\" hidden></form>"],
+    ["a field hidden for assistive technology", '<form><input name="user" aria-hidden="true"></form>'],
+    ["a field with display:none", '<form><input name="user" style="display: none"></form>'],
+    ["a field inside a part with visibility:hidden", '<form><div style="visibility:hidden"><input name="user"></div></form>'],
+    ["a form that is hidden itself", '<form style="display:none"><input name="user"></form>'],
   ] as const) {
     it(`does not count ${name}`, async () => {
       expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(false);
