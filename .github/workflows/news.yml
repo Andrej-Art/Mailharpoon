@@ -5,6 +5,8 @@ name: News summaries (local model)
 # the page reads at render time, so no deployment is needed. Only public feed texts are processed.
 # A push to a claude/** branch that changes this pipeline runs a dry run of three items in a separate
 # job that has read-only permissions, persists no token and stores nothing.
+# No job with write permission restores a cache: summarise (caches, read-only) hands its result as an
+# artifact to store (write, no cache, no npm install), which checks the file and pushes it.
 on:
   schedule:
     - cron: "23 */3 * * *"
@@ -15,7 +17,7 @@ on:
         default: ""
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/news.yml", "scripts/news-summarize.mts", "src/lib/news/**"]
+    paths: [".github/workflows/news.yml", "scripts/news-summarize.mts", "scripts/check-news-summaries.mjs", "src/lib/news/**"]
 
 permissions:
   contents: read
@@ -29,14 +31,15 @@ env:
 
 jobs:
   summarise:
+    # Restores the npm and model caches, so this job gets no write permission and no persisted token.
+    # The result goes to the job store as an artifact.
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    permissions:
-      # Only this job pushes (to news-data), through the token that checkout persists.
-      contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Check out stored summaries (branch news-data)
         run: |
@@ -75,10 +78,51 @@ jobs:
         # New items first, then summaries written by an earlier model, within 100 minutes per run.
         run: npx tsx scripts/news-summarize.mts news-data/news-summaries.json --redo --minutes 100 | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Hand the summaries to the job store
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: news-summaries
+          path: news-data/news-summaries.json
+          retention-days: 1
+          if-no-files-found: error
+
+  store:
+    # The only job with write permission. It restores no cache, installs nothing and runs no code
+    # from the summarise job: it checks the file's shape with plain Node and pushes it to news-data.
+    needs: summarise
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Pushes to news-data through the token that checkout persists.
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check out stored summaries (branch news-data)
+        run: |
+          set -eu
+          if git ls-remote --exit-code --heads origin news-data >/dev/null; then
+            git fetch -q --depth=1 origin news-data
+            git worktree add -q news-data FETCH_HEAD
+          else
+            git worktree add -q --detach news-data
+            (cd news-data && git checkout -q --orphan news-data && git rm -rfq .)
+          fi
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: news-summaries
+          path: ${{ runner.temp }}/in
+
+      - name: Check the summaries
+        run: node scripts/check-news-summaries.mjs "$RUNNER_TEMP/in/news-summaries.json"
+
       - name: Store summaries
         working-directory: news-data
         run: |
           set -eu
+          cp "$RUNNER_TEMP/in/news-summaries.json" news-summaries.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news-summaries.json
