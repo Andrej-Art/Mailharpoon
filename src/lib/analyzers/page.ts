@@ -108,6 +108,9 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   return { layer: "page", status: "ok", ms: Date.now() - start, signals: s, data: base };
 }
 
+/** Fields a visitor can fill in: no hidden fields and no buttons. The browser check uses the same list. */
+export const FILLABLE_FIELDS = 'input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]),textarea,select';
+
 /** text/html or application/xhtml+xml, the types of a document a visitor sees as a page. */
 export const isHtmlType = (contentType: string | undefined | null) => /^\s*(text\/html|application\/xhtml\+xml)\s*(;|$)/i.test(contentType ?? "");
 
@@ -221,7 +224,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   };
   const fillable = $("form")
     .toArray()
-    .some((f) => $(f).find('input:not([type="hidden" i]),textarea,select').toArray().some((field) => !hiddenByMarkup(field, f)));
+    .some((f) => $(f).find(FILLABLE_FIELDS).toArray().some((field) => !hiddenByMarkup(field, f)));
   base.content = visibleText.length >= 20 || fillable;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
   // reCAPTCHA notices ("protected by reCAPTCHA and the Google Privacy Policy") are not a brand claim either.

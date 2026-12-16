@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { carriesAddress, fuse, pageRead, withEvidence } from "@/lib/analyzers/fusion";
-import { analyzePage, emptyPageData, type PageData } from "@/lib/analyzers/page";
+import { analyzePage, emptyPageData, FILLABLE_FIELDS, type PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { parseTarget } from "@/lib/analyzers/url";
@@ -94,6 +94,7 @@ describe("a page counts as read only when it shows something", () => {
     ["a field with display:none", '<form><input name="user" style="display: none"></form>'],
     ["a field inside a part with visibility:hidden", '<form><div style="visibility:hidden"><input name="user"></div></form>'],
     ["a form that is hidden itself", '<form style="display:none"><input name="user"></form>'],
+    ["a form with only buttons", '<form><input type="submit"><input type="button" value="x"><input type="reset"><input type="image" src="/go.png"><button>Go</button></form>'],
   ] as const) {
     it(`does not count ${name}`, async () => {
       expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(false);
@@ -154,5 +155,13 @@ describe("the reason names what the answer was", () => {
     expect(await reason({ status: 404, body: "<html><body><h1>Not Found</h1></body></html>" }, "de")).toContain("HTTP 404");
     expect(await reason({ status: 200, body: "" }, "de")).toContain("Antwort ohne Inhalt");
     expect(await reason({ status: 200, body: "" }, "en")).toContain("answer without content");
+  });
+});
+
+describe("fetch and browser count the same form fields", () => {
+  it("uses one list of fillable fields in both checks", async () => {
+    const { readFileSync } = await import("node:fs");
+    const render = readFileSync(new URL("../analyzers/render.ts", import.meta.url), "utf8");
+    expect(render).toContain(`querySelectorAll('${FILLABLE_FIELDS}')`);
   });
 });
