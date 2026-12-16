@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-16T18:35:25.707Z",
+ "updated": "2026-12-16T18:44:44.705Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -7778,6 +7778,46 @@
    "headline_en": "Critical Flaws in VMware vCenter and ONLYOFFICE Exploited in Real Attacks",
    "summary_en": "The US agency CISA warns about critical security flaws in VMware vCenter and ONLYOFFICE Workspace. These vulnerabilities are already being actively exploited in real-world attacks.",
    "at": "2026-12-16T18:35:25.702Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstelle in Oracle-Datenbank ermöglicht Fernzugriff",
+   "summary_de": "Eine 24 Jahre alte Sicherheitslücke in der Standardkonfiguration von Oracle-Datenbanken erlaubt es Hackern, Befehle mit Systemrechten auszuführen. Dies betrifft primär IT-Infrastrukturen und Unternehmen.",
+   "headline_en": "Oracle Database Flaw Allows Remote Command Execution",
+   "summary_en": "A 24-year-old vulnerability in Oracle Database's default configuration could allow attackers to execute commands with system privileges. This primarily affects enterprise IT systems.",
+   "at": "2026-12-16T18:40:53.325Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/omaha-and-county-offices-closed-cyberattack": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff führt zu Schließung von Behörden in Omaha",
+   "summary_de": "Ein Cyberangriff hat dazu geführt, dass mehrere Behörden in Omaha und Douglas County vorübergehend geschlossen wurden. Dies betrifft öffentliche Dienstleistungen wie das Gesundheitsamt.",
+   "headline_en": "Cyberattack leads to closure of government offices in Omaha",
+   "summary_en": "A cyberattack caused several government offices in Omaha and Douglas County to close temporarily. This affects public services such as the Health Department.",
+   "at": "2026-12-16T18:42:04.045Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Warnung auf Android-Tablets wegen eingebauter Schadsoftware",
+   "summary_de": "Das BSI warnt Nutzer von günstigen Android-Tablets vor der Schadsoftware Keenadu. Die Warnung erscheint direkt auf dem Display der infizierten Geräte.",
+   "headline_en": "Security warnings on Android tablets due to pre-installed malware",
+   "summary_en": "The BSI is displaying warnings on Android tablets infected with the Keenadu backdoor. The malware is pre-installed in the firmware of some low-cost devices.",
+   "at": "2026-12-16T18:43:21.150Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Julia-Programmiersprache betrifft CI-Systeme",
+   "summary_de": "Hackergruppen haben Zugriff auf CI-Systeme der Programmiersprache Julia erlangt und dabei AWS-Schlüssel sowie PyPI-Token gestohlen. Die Projektverantwortlichen bestätigen, dass keine Manipulationen an den Software-Artefakten vorliegen.",
+   "headline_en": "Data breach of Julia programming language affects CI systems",
+   "summary_en": "Hackers accessed the Julia programming language's CI systems and stole AWS keys and PyPI tokens. Maintainers confirmed that no software artifacts were tampered with during the breach.",
+   "at": "2026-12-16T18:44:44.699Z",
    "model": "gemma4:12b"
   }
  }
