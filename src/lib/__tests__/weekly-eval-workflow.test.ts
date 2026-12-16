@@ -41,6 +41,27 @@ describe("weekly evaluation workflow", () => {
     expect(measure).toContain("retention-days: 1");
   });
 
+  it("gives the secrets only to jobs on main, each in its own environment", () => {
+    const store = job("store-private");
+    expect(store).toContain("github.ref == 'refs/heads/main'");
+    expect(store).toMatch(/\n {4}environment: privat\n/);
+    expect(job("publish")).toMatch(/\n {4}environment: datenzweige\n/);
+    // Secrets appear only in the jobs with an environment.
+    expect(job("measure")).not.toMatch(/environment:/);
+  });
+
+  it("checks out the deploy key only after installing and checking", () => {
+    const publish = job("publish");
+    const install = publish.indexOf("- run: npm ci");
+    const check = publish.indexOf("check-eval-result.mts");
+    const key = publish.indexOf("ssh-key: ${{ secrets.EVAL_DATA_DEPLOY_KEY }}");
+    expect(install).toBeGreaterThan(-1);
+    expect(key).toBeGreaterThan(install);
+    expect(key).toBeGreaterThan(check);
+    // The first checkout of publish persists no credentials.
+    expect(publish.slice(0, install)).toContain("persist-credentials: false");
+  });
+
   it("removes the key and the decrypted rows also after a failure", () => {
     const store = job("store-private");
     expect(store).toMatch(/trap 'rm -f "\$RUNNER_TEMP\/age\.key"/);
