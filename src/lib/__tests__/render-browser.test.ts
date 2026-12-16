@@ -206,8 +206,13 @@ const fieldCases: [string, Fixture, boolean][] = [
   ["a form with only button, reset and image inputs", { body: html(form(`<input type="button" value="a"><input type="reset">${'<input type="image" src="' + PNG + '" width="10" height="10">'}`)) }, false],
   ["a hidden field next to a visible field", { body: html(form('<input type="hidden" name="a"><input name="b">')) }, true],
   ["a field with aria-hidden=true that is visible", { body: html(form('<input name="a" aria-hidden="true">')) }, true],
-  ["199 hidden fields and then a visible one (the 200th)", { body: html(form(many(199, '<input type="hidden">') + '<input name="v">')) }, true],
-  ["300 hidden fields and then a visible one (behind the limit of 200)", { body: html(form(many(300, field('name="a"', "display:none")) + '<input name="v">')) }, false],
+  // The limit counts every matching element, shown or not; type=hidden never matches the selector,
+  // so the filler fields must be display:none to count against it.
+  ["199 display:none fields and then a visible one (the 200th)", { body: html(form(many(199, field('name="a"', "display:none")) + '<input name="v">')) }, true],
+  ["200 display:none fields and then a visible one (the 201st, behind the limit)", { body: html(form(many(200, field('name="a"', "display:none")) + '<input name="v">')) }, false],
+  // Wanted: a page that buries its only visible field behind far more than 200 others counts as not read
+  // (the check stops looking at 200 to stay cheap); it is then judged by what the plain fetch saw.
+  ["300 display:none fields and then a visible one (far behind the limit)", { body: html(form(many(300, field('name="a"', "display:none")) + '<input name="v">')) }, false],
   ["ordinary text with a search form", { body: html(`<h1>Bakery</h1><p>Fresh bread every morning from six o'clock.</p>${form('<input type="search" name="q">')}`) }, true],
 ];
 
