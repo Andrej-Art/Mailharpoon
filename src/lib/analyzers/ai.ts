@@ -13,18 +13,22 @@ import type { ParsedTarget } from "./url";
 
 const REQUESTS = ["password", "payment_card", "bank_details", "one_time_code", "crypto_wallet", "personal_data", "file_download", "phone_call", "none"] as const;
 
+// Only the verdict and the risk are required: without them the answer says nothing. Every other
+// field that does not fit falls back to a safe default (null or an empty list) instead of
+// failing the whole answer, so that no field can switch the AI layer off.
+const name = (v: unknown) => (typeof v === "string" && v.length <= 80 ? v : null);
+const strings = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length <= 500).slice(0, max) : []);
+const isRequest = (x: unknown): x is (typeof REQUESTS)[number] => (REQUESTS as readonly unknown[]).includes(x);
+
 const Verdict = z.object({
   verdict: z.enum(["phishing", "suspicious", "legitimate"]),
   risk: z.number().min(0).max(1),
-  // A name longer than 80 characters is dropped, not the whole answer; a name is only used when it is on the brand list.
-  impersonated_brand: z
-    .string()
-    .nullable()
-    .transform((b) => (b !== null && b.length <= 80 ? b : null)),
-  brand_on_page: z.string().nullable(),
-  brand_domains: z.array(z.string()).max(8),
-  requests: z.array(z.enum(REQUESTS)),
-  reasons: z.array(z.string()).max(4),
+  // A name is only used in answer texts when it is on the brand list.
+  impersonated_brand: z.unknown().optional().transform(name),
+  brand_on_page: z.unknown().optional().transform(name),
+  brand_domains: z.unknown().optional().transform((v) => strings(v, 8)),
+  requests: z.unknown().optional().transform((v) => (Array.isArray(v) ? v.filter(isRequest) : [])),
+  reasons: z.unknown().optional().transform((v) => strings(v, 4)),
 });
 export type AiVerdict = z.infer<typeof Verdict> & {
   /** Who answered: "anthropic", "local" or "classifier", and the model's name. */

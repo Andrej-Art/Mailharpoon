@@ -95,6 +95,33 @@ describe("AI providers", () => {
     expect((await analyzeMessageAi("Ihr Paket wartet.", {}, "de")).signals[0].params).toMatchObject({ brand: "dhl" });
   });
 
+  it("falls back to a safe default for any field but the verdict, and keeps the answer", async () => {
+    vi.stubEnv("AI_MESSAGE", "local");
+    vi.stubEnv("AI_MESSAGE_URL", "http://llm.internal:8000/v1/");
+    vi.stubEnv("AI_MESSAGE_MODEL", "mistral-small");
+    const answer = async (fields: Record<string, unknown>, drop: string[] = []) => {
+      const body = Object.fromEntries(Object.entries({ ...verdict, ...fields }).filter(([k]) => !drop.includes(k)));
+      serve("http://llm.internal:8000/v1/chat/completions", () => ({ model: "mistral-small", choices: [{ message: { content: JSON.stringify(body) } }] }));
+      return analyzeMessageAi("Ihr Paket wartet.", {}, "de");
+    };
+    const broken = {
+      impersonated_brand: { name: "DHL" },
+      brand_on_page: "y".repeat(81),
+      brand_domains: ["dhl.de", 7, ...Array(20).fill("x.example")],
+      requests: ["payment_card", "everything", 3],
+      reasons: "not a list",
+    };
+    const r = await answer(broken);
+    expect(r).toMatchObject({ status: "ok", data: { verdict: "phishing", risk: 0.92, impersonated_brand: null, brand_on_page: null, requests: ["payment_card"], reasons: [] } });
+    expect(r.data?.brand_domains).toHaveLength(8);
+    const missing = await answer({}, ["impersonated_brand", "brand_on_page", "brand_domains", "requests", "reasons"]);
+    expect(missing).toMatchObject({ status: "ok", data: { impersonated_brand: null, brand_on_page: null, brand_domains: [], requests: [], reasons: [] } });
+    // Without a usable verdict the answer says nothing.
+    expect(await answer({ verdict: "fine" })).toMatchObject({ status: "error", note: "bad_output" });
+    expect(await answer({ risk: 2 })).toMatchObject({ status: "error", note: "bad_output" });
+    expect(await answer({}, ["verdict"])).toMatchObject({ status: "error", note: "bad_output" });
+  });
+
   it("reports provider failures as an error of the layer, never as a verdict", async () => {
     vi.stubEnv("AI_MESSAGE", "classifier");
     vi.stubEnv("AI_MESSAGE_URL", "http://models.internal/message");
