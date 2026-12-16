@@ -91,25 +91,34 @@ function base64Host(value: string): string | null {
   }
 }
 
-/** The values of a link that may carry another address: parameters, fragment parts and path segments. */
-function candidates(u: URL): { value: string; lastSegment?: boolean }[] {
+/**
+ * The values of a link that may carry another address: parameters, fragment parts and path
+ * segments. null as soon as there are more than MAX_CANDIDATES: the link is not read in full then,
+ * and the work stays bounded however many parts it has.
+ */
+function candidates(u: URL): { value: string; lastSegment?: boolean }[] | null {
   const out: { value: string; lastSegment?: boolean }[] = [];
-  const push = (value: string, lastSegment = false) => out.push({ value, lastSegment });
-  for (const [k, v] of u.searchParams) if (!TRACKING_PARAM.test(k)) push(v);
+  const push = (value: string, lastSegment = false) => {
+    out.push({ value, lastSegment });
+    return out.length <= MAX_CANDIDATES;
+  };
+  for (const [k, v] of u.searchParams) if (!TRACKING_PARAM.test(k) && !push(v)) return null;
   const fragment = u.hash.replace(/^#/, "");
   if (fragment) {
-    push(fragment);
+    if (!push(fragment)) return null;
     // #url=…, #/redirect?to=…
-    for (const part of fragment.split(/[?&]/)) push(part.includes("=") ? part.slice(part.indexOf("=") + 1) : part);
+    for (const part of fragment.split(/[?&]/)) if (!push(part.includes("=") ? part.slice(part.indexOf("=") + 1) : part)) return null;
   }
   // Every segment, and every rest of the path from a segment on, so /redirect/https://host/x is seen whole.
   const segments = u.pathname.split("/").filter(Boolean);
-  segments.forEach((s, i) => {
+  if (segments.length > MAX_CANDIDATES) return null;
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
     const last = i === segments.length - 1;
-    push(s, last);
-    if (!last) push(segments.slice(i).join("/"));
-    if (/^https?:$/i.test(s)) push(`${s}//${segments.slice(i + 1).join("/")}`);
-  });
+    if (!push(s, last)) return null;
+    if (!last && !push(segments.slice(i).join("/"))) return null;
+    if (/^https?:$/i.test(s) && !push(`${s}//${segments.slice(i + 1).join("/")}`)) return null;
+  }
   return out;
 }
 
@@ -129,7 +138,7 @@ export function forwardsElsewhere(url: string | undefined): boolean {
   }
   if (/aHR0c/.test(u.search + u.hash + u.pathname)) return true; // base64 of "http" in any value
   const all = candidates(u);
-  if (all.length > MAX_CANDIDATES) return true;
+  if (!all) return true;
   const own = registrable(u.hostname);
   for (const candidate of all) {
     const { steps, settled } = decodings(candidate.value);

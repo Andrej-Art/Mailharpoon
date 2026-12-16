@@ -103,6 +103,14 @@ describe("links that carry the address of another site", () => {
     expect(forwardsElsewhere("https://www.google.com/search?q=100%")).toBe(false);
   });
 
+  it("stays quick on a link with very many short path parts, and counts it", () => {
+    const url = `https://www.google.com/${"a/".repeat(2000)}`;
+    const t = performance.now();
+    expect(forwardsElsewhere(url)).toBe(true);
+    // About 0.1 ms; building every part first took over 30 ms.
+    expect(performance.now() - t).toBeLessThan(10);
+  });
+
   it("stays quick on a long link", () => {
     const url = `https://www.google.com/${"a/".repeat(1000)}?${"x=1&".repeat(1000)}`;
     const t = performance.now();
