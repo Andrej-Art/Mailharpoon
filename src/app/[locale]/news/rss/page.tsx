@@ -76,7 +76,7 @@ export default async function RssPage({ params }: { params: Promise<{ locale: st
               <ol className="mt-4 space-y-3">
                 {r.steps.map((s, i) => (
                   <li key={s} className="flex gap-3 text-muted">
-                    <span className="font-vt text-xl leading-6 text-harpoon">0{i + 1}</span>
+                    <span className="font-mono text-xl leading-6 text-harpoon">0{i + 1}</span>
                     <span>{s}</span>
                   </li>
                 ))}

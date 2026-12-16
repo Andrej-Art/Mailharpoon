@@ -183,9 +183,13 @@ Tabs for link, message and screenshot sit above the field as a segmented control
 and a 1 px lift. The input is 56 px high with a `control`
 border and a filled primary button. Example links below are 44 px chips.
 
-**Verdict (signature component).** The result card leads with the verdict: soft verdict fill,
-icon, verdict word in h2 size, score in mono, then two to four reasons in plain language,
-then "what to do now". Technical details are folded away below.
+**Verdict (signature component).** The result card leads with the verdict: a 2 px border and
+soft fill in the verdict colour, icon, verdict word in h2 size, one sentence, then the risk
+score in mono with a single rounded bar (`role="meter"`). Beside it, or below on phones, "what
+to do now" as numbered steps. Under the card, the reasons in plain language, each with an up or
+down marker that screen readers hear as words. The technical check report follows with one
+status pill per check (`OK`, flagged, not checked) instead of bracketed terminal labels; raw
+data stays folded away below.
 
 **Notice.** A card with `surface` fill, `hairline-strong` border and a soft shadow: under
 the header on phones, a 320 px card in the bottom-right corner from 640 px. It never covers

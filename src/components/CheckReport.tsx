@@ -66,11 +66,11 @@ export function CheckReport({ t, layers, done }: { t: Dict; layers: LayerResult[
   const label = (s: RowStatus) => (s === "pending" ? "…" : c.status[s]);
 
   return (
-    <section className="tui mt-8" aria-labelledby="check-report">
-      <h3 id="check-report" className="tui-title">
+    <section className="mt-4 rounded-[14px] border border-hairline bg-surface" aria-labelledby="check-report">
+      <h3 id="check-report" className="px-5 pt-5 text-lg font-bold sm:px-6 sm:pt-6">
         {c.title}
       </h3>
-      <p className="px-5 pt-7 text-sm text-muted sm:px-6">
+      <p className="measure px-5 pt-2 text-sm text-muted sm:px-6">
         {done
           ? fill(c.lead, { total: rows.length, risk: rows.filter((r) => r.status === "risk").length, trust: rows.filter((r) => r.status === "trust").length })
           : c.running}
@@ -78,16 +78,16 @@ export function CheckReport({ t, layers, done }: { t: Dict; layers: LayerResult[
       <div className="gap-x-8 p-5 sm:p-6 lg:columns-2">
         {groups.map((g) => (
           <div key={g.layer} className="mb-6 break-inside-avoid">
-            <h4 className="label mb-2 border-b border-line pb-1.5 text-fg">{t.layerNames[g.layer]}</h4>
-            <ul className="space-y-1.5 font-mono text-[12.5px]">
+            <h4 className="eyebrow mb-2 border-b border-hairline pb-1.5 text-ink">{t.layerNames[g.layer]}</h4>
+            <ul className="space-y-2 text-[15px]">
               {g.rows.map((r) => (
-                <li key={r.key} className="grid grid-cols-[7.5rem_1fr] gap-2">
-                  <span className={clsx("whitespace-nowrap", tone(r.status, r.signals))}>[{label(r.status)}]</span>
+                <li key={r.key} className="grid grid-cols-[9rem_1fr] items-start gap-3">
+                  <span className={clsx("justify-self-start rounded-full border border-current px-2 text-[14px] leading-6 font-semibold whitespace-nowrap", tone(r.status, r.signals))}>{label(r.status)}</span>
                   <span className={r.status === "skipped" || r.status === "none" ? "text-dim" : "text-fg"}>
                     {r.label}
                     {(r.status === "risk" || r.status === "trust") &&
                       r.signals.map((s, i) => (
-                        <span key={`${s.id}-${i}`} className="mt-0.5 block font-sans text-[12.5px] leading-snug text-muted">
+                        <span key={`${s.id}-${i}`} className="mt-0.5 block text-[14px] leading-snug text-muted">
                           {signalText(t, s)}
                         </span>
                       ))}

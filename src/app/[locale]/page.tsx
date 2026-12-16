@@ -59,7 +59,7 @@ function TestPanel({
   return (
     <div className="bg-void p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-pixel text-[14px] tracking-wide text-harpoon uppercase">{kicker}</p>
+        <p className="font-sans text-[14px] tracking-wide text-harpoon uppercase">{kicker}</p>
         <span className="font-mono text-[14px] text-dim">{date}</span>
       </div>
       <h3 className="mt-2 text-xl font-bold">{title}</h3>
@@ -296,12 +296,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {GUIDES.map((g) => (
                 <li key={g.id}>
                   <Link href={guidePath(locale, g)} className="group flex h-full flex-col rounded-[12px] border border-hairline bg-surface-2 p-6 hover:border-accent">
-                    <span className="font-pixel text-[14px] text-dim">
+                    <span className="font-sans text-[14px] text-dim">
                       {g.minutes} {t.guides.minutes}
                     </span>
                     <h3 className="mt-4 text-[17px] leading-snug font-semibold group-hover:text-harpoon">{g.content[locale].h1}</h3>
                     <p className="mt-2 flex-1 text-body text-muted">{g.content[locale].description}</p>
-                    <span className="mt-5 font-pixel text-[14px] text-harpoon">{t.guides.read} →</span>
+                    <span className="mt-5 font-sans text-[14px] text-harpoon">{t.guides.read} →</span>
                   </Link>
                 </li>
               ))}

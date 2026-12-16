@@ -12,8 +12,6 @@ export const en = {
   os: {
     tagline: "Link & scam checker",
     windows: {
-      scanner: "Check a link or message",
-      system: "Circulating right now",
       how: "How it works",
       layers: "Checks",
       stats: "Measurements",
@@ -27,7 +25,6 @@ export const en = {
       news: "Current warnings",
       guide: "Guide",
     },
-    icons: { link: "Check link", message: "Check message", how: "How it works", guides: "Guides", help: "Clicked it?", faq: "FAQ", methodology: "Methodology" },
     threatTitle: "Threat level",
     threatLine: "{n} active phishing pages in the OpenPhish feed right now",
     threatUnknown: "Live threat data unavailable",
@@ -93,7 +90,6 @@ export const en = {
     lead: "A fake page rarely gives itself away in just one place. That is why Mailharpoon looks at every link from eight angles. With a little practice, you can spot many of these warning signs yourself.",
     example: "Example",
     link: "Technical details",
-    pick: "View check {v}",
     demo: {
       intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
       reputation: { real: "mybank.com", realAge: "since 1995", fake: "mybank-account24.net", fakeAge: "for 3 days", note: "The younger the domain, the higher the risk." },

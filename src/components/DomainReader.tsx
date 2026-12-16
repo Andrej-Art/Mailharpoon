@@ -127,7 +127,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
         <div className="mt-4 border-t border-line pt-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-sm text-muted">{t.score}</span>
-            <span className={clsx("font-vt text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
+            <span className={clsx("font-mono text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
           </div>
           <div className="mt-2 grid gap-0.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, minmax(0, 1fr))` }} aria-hidden>
             {Array.from({ length: BLOCKS }, (_, i) => {

@@ -220,7 +220,7 @@ export function SpotDemo({ t, children }: { t: Learn; children?: ReactNode }) {
                 aria-pressed={i === scene}
                 className={clsx("focus-ring relative grid w-full grid-cols-[auto_1fr] gap-4 overflow-hidden border px-4 py-3 text-left transition-colors", i === scene ? "border-line-strong bg-panel-2" : "border-transparent hover:border-line")}
               >
-                <span className={clsx("font-vt text-2xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={clsx("font-mono text-2xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-[16px] font-semibold">{title}</span>
                   <span className={clsx("mt-1 block text-base leading-relaxed text-muted", i !== scene && "hidden")}>{body}</span>
@@ -239,7 +239,7 @@ export function SpotDemo({ t, children }: { t: Learn; children?: ReactNode }) {
         </ol>
       </div>
       <div className="relative flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-        <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[14px] text-dim uppercase">
+        <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
           <span>{t.demo.label}</span>
           <span>
             {String(scene + 1).padStart(2, "0")} / {String(t.items.length).padStart(2, "0")}
@@ -363,7 +363,7 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
           <p className="min-w-0 flex-1 truncate px-3 py-2.5 font-mono text-[14px]">
             {beat >= 1 ? <span className="text-fg">{d.link}</span> : <span className="text-dim">{d.placeholder}</span>}
           </p>
-          <span className={clsx("flex items-center gap-1.5 px-3 font-pixel text-[14px] transition-colors", beat >= 2 ? "bg-harpoon text-void" : "bg-harpoon/30 text-fg")}>
+          <span className={clsx("flex items-center gap-1.5 px-3 font-sans text-[14px] transition-colors", beat >= 2 ? "bg-harpoon text-void" : "bg-harpoon/30 text-fg")}>
             <Search className="size-3.5" aria-hidden /> {d.check}
           </span>
         </div>
@@ -392,8 +392,8 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
   return (
     <div className="w-full border border-bad/60 bg-bad/5 p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-pixel text-[14px] text-bad uppercase">{d.verdict}</span>
-        <span className="font-vt text-3xl text-bad tabular-nums">{beat >= 1 ? d.score : "··"}</span>
+        <span className="font-sans text-[14px] text-bad uppercase">{d.verdict}</span>
+        <span className="font-mono text-3xl text-bad tabular-nums">{beat >= 1 ? d.score : "··"}</span>
       </div>
       <div className="mt-2 h-2 bg-line">
         <div className="h-full bg-bad transition-[width] duration-1000 ease-out" style={{ width: beat >= 1 ? `${d.score}%` : "0%" }} />
@@ -419,7 +419,7 @@ export function HowDemo({ t, children }: { t: How; children?: ReactNode }) {
     <div ref={ref} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 [&>*]:min-w-0">
       <div className="lg:col-start-1">{children}</div>
       <div className="relative flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-        <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[14px] text-dim uppercase">
+        <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
           <span>{t.demo.label}</span>
           <span>
             0{scene + 1} / 0{t.steps.length}
@@ -438,7 +438,7 @@ export function HowDemo({ t, children }: { t: How; children?: ReactNode }) {
               aria-pressed={i === scene}
               className={clsx("focus-ring relative grid w-full grid-cols-[auto_1fr] gap-4 overflow-hidden border px-4 py-4 text-left transition-colors", i === scene ? "border-line-strong bg-panel-2" : "border-transparent hover:border-line")}
             >
-              <span className={clsx("font-vt text-3xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>0{i + 1}_</span>
+              <span className={clsx("font-mono text-3xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>0{i + 1}_</span>
               <span className="min-w-0 [overflow-wrap:anywhere] [hyphens:auto]">
                 <span className="block text-lg font-semibold">{title}</span>
                 <span className="mt-1 block leading-relaxed text-muted">{body}</span>
@@ -658,7 +658,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                   <span className={clsx("grid size-8 place-items-center border transition-colors", i === scene ? "border-harpoon bg-harpoon text-void" : "border-chrome text-harpoon")}>
                     <Icon className="size-4" aria-hidden />
                   </span>
-                  <span className="font-vt text-lg text-dim" aria-hidden>0{i + 1}</span>
+                  <span className="font-mono text-lg text-dim" aria-hidden>0{i + 1}</span>
                 </span>
                 {/* The title names the button; on phones it is read but not shown. */}
                 <span className="sr-only text-[14px] leading-snug font-semibold sm:not-sr-only sm:block">{t.items[k].title}</span>
@@ -678,7 +678,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
         {CHECKS.map(([k], i) => (
           <div key={k} hidden={i !== scene} className="mt-5 max-lg:hidden">
             <h3 className="text-[17px] font-semibold">
-              <span className="mr-2 font-vt text-xl text-harpoon">0{i + 1}</span>
+              <span className="mr-2 font-mono text-xl text-harpoon">0{i + 1}</span>
               {t.items[k].title}
             </h3>
             <p className="mt-1.5 leading-relaxed text-muted">{t.items[k].text}</p>
@@ -687,7 +687,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
       </div>
       <div>
         <div className="flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)]">
-          <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[14px] text-dim uppercase">
+          <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
             <span>{t.example}</span>
             <span>0{scene + 1} / 08</span>
           </p>
@@ -697,7 +697,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
         </div>
         <div className="mt-4 lg:hidden">
           <h3 className="text-[17px] font-semibold">
-            <span className="mr-2 font-vt text-xl text-harpoon">0{scene + 1}</span>
+            <span className="mr-2 font-mono text-xl text-harpoon">0{scene + 1}</span>
             {t.items[key].title}
           </h3>
           <p className="mt-1.5 leading-relaxed text-muted">{t.items[key].text}</p>

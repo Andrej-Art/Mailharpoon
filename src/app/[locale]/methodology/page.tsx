@@ -229,7 +229,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                     <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_15rem]">
                       <div>
                         <h3 className="flex items-center gap-3 text-xl font-bold">
-                          <span className="font-vt text-2xl text-harpoon">0{i + 1}</span>
+                          <span className="font-mono text-2xl text-harpoon">0{i + 1}</span>
                           {layer.name}
                         </h3>
                         <p className="mt-3 leading-relaxed text-muted">{fill(layer.text, { kb: kbCount })}</p>
@@ -361,7 +361,7 @@ verdict = dangerous  if p ≥ .70
                 ].map(([label, note, value]) => (
                   <div key={label as string} className="mb-6 last:mb-0">
                     <p className="flex items-baseline gap-3">
-                      <span className="shrink-0 font-vt text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
+                      <span className="shrink-0 font-mono text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
                       <span className="text-sm text-fg">{label}</span>
                     </p>
                     <div className="mt-2">
@@ -411,7 +411,7 @@ verdict = dangerous  if p ≥ .70
                   ].map(([label, value, before]) => (
                     <div key={label as string} className="mb-6 last:mb-0">
                       <p className="flex items-baseline gap-3">
-                        <span className="shrink-0 font-vt text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
+                        <span className="shrink-0 font-mono text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
                         <span className="text-sm text-fg">{label}</span>
                       </p>
                       <div className="mt-2">
