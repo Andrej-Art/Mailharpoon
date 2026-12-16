@@ -30,3 +30,27 @@ export function clientIp(req: Request): string {
   }
   return "anon";
 }
+
+/**
+ * The address a rate limit counts: an IPv6 address by its /64 network ("2001:db8:1:2::/64"),
+ * since one connection usually gets a whole /64 and could otherwise pose as countless clients.
+ * IPv4, also written as IPv6 (::ffff:203.0.113.7), counts by the full address.
+ */
+export function limitKey(ip: string): string {
+  const v = ip.trim().replace(/^\[|\]$/g, "").replace(/%.*$/, "").toLowerCase();
+  if (!v.includes(":")) return v;
+  const halves = v.split("::");
+  if (halves.length > 2) return v;
+  const part = (s: string) => (s ? s.split(":") : []);
+  const head = part(halves[0]);
+  const tail = halves.length === 2 ? part(halves[1]) : [];
+  // An IPv4 part at the end takes the room of two groups.
+  const v4 = tail.at(-1)?.includes(".") ? tail.at(-1)! : head.at(-1)?.includes(".") ? head.at(-1)! : null;
+  const width = head.length + tail.length + (v4 ? 1 : 0);
+  if (width > 8 || (halves.length === 1 && width !== 8)) return v;
+  const groups = [...head, ...Array(halves.length === 2 ? 8 - width : 0).fill("0"), ...tail];
+  if (v4 && groups.slice(0, 5).every((g) => /^0{1,4}$/.test(g)) && groups[5] === "ffff") return v4;
+  const net = groups.slice(0, 4);
+  if (!net.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return v;
+  return `${net.map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}

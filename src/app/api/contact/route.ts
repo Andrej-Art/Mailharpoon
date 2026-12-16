@@ -1,4 +1,4 @@
-import { clientIp } from "@/lib/client-ip";
+import { clientIp, limitKey } from "@/lib/client-ip";
 import { ContactBody, contactEnabled, sendContact } from "@/lib/contact";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   if (!contactEnabled()) return Response.json({ error: "unavailable" }, { status: 503 });
   const ip = clientIp(req);
   // Five messages per hour and address are plenty for people and too few for spam runs.
-  const limit = rateLimit(`contact:${ip}`, 5, 60 * 60_000);
+  const limit = rateLimit(`contact:${limitKey(ip)}`, 5, 60 * 60_000);
   if (!limit.ok) return Response.json({ error: "rate_limited" }, { status: 429, headers: { "retry-after": String(limit.retryAfter) } });
 
   const parsed = ContactBody.safeParse(await req.json().catch(() => null));

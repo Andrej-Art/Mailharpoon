@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { aiEnabled } from "@/lib/analyzers/ai";
-import { clientIp } from "@/lib/client-ip";
+import { clientIp, limitKey } from "@/lib/client-ip";
 import { InvalidUrlError } from "@/lib/analyzers/url";
 import { rateLimit } from "@/lib/rate-limit";
 import { runScan, type ScanEvent } from "@/lib/scan";
@@ -19,7 +19,7 @@ const Body = z.discriminatedUnion("mode", [
 
 export async function POST(req: Request) {
   const ip = clientIp(req);
-  const limit = rateLimit(ip);
+  const limit = rateLimit(limitKey(ip));
   if (!limit.ok) {
     return Response.json({ error: "rate_limited", retryAfter: limit.retryAfter }, { status: 429, headers: { "retry-after": String(limit.retryAfter) } });
   }

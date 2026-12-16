@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cpuMs } from "./cpu-time";
 
 const MIN = 60_000;
 
@@ -59,6 +60,40 @@ describe("rate limiter", () => {
     vi.advanceTimersByTime(8 * MIN);
     expect(heldKeys()).toEqual(["1.2.3.4"]);
     vi.advanceTimersByTime(3 * MIN);
+    expect(heldKeys()).toEqual([]);
+  });
+
+  it("keeps at most MAX_KEYS keys and pushes out the one used longest ago", async () => {
+    const { rateLimit, heldKeys, MAX_KEYS } = await limiter();
+    for (let i = 0; i < MAX_KEYS; i++) rateLimit(`k${i}`);
+    rateLimit("k0"); // used again: now the newest
+    rateLimit("new");
+    const keys = heldKeys();
+    expect(keys).toHaveLength(MAX_KEYS);
+    expect(keys).not.toContain("k1");
+    expect(keys.slice(-2)).toEqual(["k0", "new"]);
+    // Pushing out is not a refusal: the new key is counted as usual.
+    expect(rateLimit("new").remaining).toBe(28);
+  });
+
+  it("sweeps in chunks, each one quick even with a full map", async () => {
+    const { rateLimit, heldKeys, sweepChunk, MAX_KEYS, SWEEP_CHUNK } = await limiter();
+    for (let i = 0; i < MAX_KEYS; i++) rateLimit(`k${i}`);
+    vi.setSystemTime(Date.now() + 11 * MIN);
+    let done = true;
+    // CPU time, so that a busy machine does not fail the test.
+    expect(cpuMs(() => (done = sweepChunk()))).toBeLessThan(20);
+    expect(done).toBe(false);
+    expect(heldKeys()).toHaveLength(MAX_KEYS - SWEEP_CHUNK);
+    // The timer finishes the sweep in later turns of the event loop (each a timeout of 0, which
+    // the fake clock runs 1 ms apart).
+    vi.advanceTimersByTime(MIN + 20);
+    expect(heldKeys()).toEqual([]);
+  });
+
+  it("keeps no entry when the limit is 0", async () => {
+    const { rateLimit, heldKeys } = await limiter();
+    expect(rateLimit("1.2.3.4", 0)).toEqual({ ok: false, remaining: 0, retryAfter: 600 });
     expect(heldKeys()).toEqual([]);
   });
 });
