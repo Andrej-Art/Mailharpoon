@@ -6,7 +6,7 @@
   to the local dev build and the source in this repository. The dev server ran on
   `http://localhost:3001` (port 3000 was already in use locally). No third-party host was attacked;
   SSRF probes used only loopback, RFC-1918, `169.254.0.0/16` and reserved ranges.
-- **Methodology:** claude-bughunter workflow — Recon → Map & Rank → Hunt → Validate → Report,
+- **Methodology:** structured audit workflow (recon → map & rank → hunt → validate → report),
   driven by `SECURITY_TESTPLAN.md` (cases A–K). Every candidate was taken through a reproducibility
   gate; anything that could not be reproduced was dropped.
 - **Baseline:** `npm test` = **444 passed** before any change. After the fixes in this report:
@@ -136,6 +136,9 @@ front end that forwards a client-supplied `X-Forwarded-For`.
    select a left, caller-supplied entry.
 3. Fall back to `"anon"`.
 
+**Precondition:** the fix relies on `x-real-ip` being set by the platform (as on Vercel) or, behind
+a proxy of your own, on `TRUSTED_PROXY_COUNT` matching the number of proxies in front of the app.
+
 **Measured (after fix), live:** rotating left XFF behind one simulated trusted proxy
 (`X-Forwarded-For: 10.0.0.$i, 203.0.113.7`) → **429 after 30**; `X-Real-IP` present with a spoofed
 rotating XFF → **429 after 30**.
@@ -262,8 +265,7 @@ defense-in-depth only.
 
 - `src/lib/text/parse.ts` — bounded `URL_RE`; `MAX_SCAN_CHARS` cap in `extractUrls` (F-1).
 - `src/lib/client-ip.ts` — new `clientIp(req)` helper (F-2 / F-3).
-- `src/app/api/scan/route.ts`, `src/app/api/screenshot/route.ts`, `src/app/api/contact/route.ts` —
-  use `clientIp(req)` (F-2 / F-3).
+- `src/app/api/scan/route.ts`, `src/app/api/contact/route.ts` — use `clientIp(req)` (F-2 / F-3).
 - `src/lib/__tests__/redos.test.ts` — new (F-1 regression).
 - `src/lib/__tests__/client-ip.test.ts` — new (F-2 regression).
 - Test suite: **444 → 461 passing.**
