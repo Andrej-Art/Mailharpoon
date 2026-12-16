@@ -48,6 +48,42 @@ describe("links that carry the address of another site", () => {
     });
   }
 
+  // Where the check cannot look at a link in full, it counts as forwarding.
+  it("counts a link longer than it reads", () => {
+    expect(forwardsElsewhere(`https://www.google.com/r?pad=${"x".repeat(5000)}&u=https://evil.example/`)).toBe(true);
+  });
+
+  it("counts a link with more parts than it reads", () => {
+    const filler = Array.from({ length: 250 }, (_, i) => `p${i}=1`).join("&");
+    expect(forwardsElsewhere(`https://www.google.com/r?${filler}&u=https://evil.example/`)).toBe(true);
+  });
+
+  it("counts a value that is still encoded after five decodings", () => {
+    let v = "//evil.example/";
+    for (let i = 0; i < 7; i++) v = encodeURIComponent(v);
+    expect(forwardsElsewhere(`https://www.google.com/r?u=${v}`)).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/r?u=%25252F%25252Fevil.example")).toBe(true);
+  });
+
+  for (const target of ["https://192.0.2.1/", "//192.0.2.1/", "http://3221225985/", "http://[2001:db8::1]/", "https://b\u0435ispiel.example/", "https://xn--bispiel-uhf.example/"]) {
+    it(`counts an address with any host: ${target}`, () => {
+      expect(forwardsElsewhere(`https://www.google.com/r?u=${encodeURIComponent(target)}`)).toBe(true);
+    });
+  }
+
+  it("counts an @ in a value without a scheme", () => {
+    expect(forwardsElsewhere("https://www.google.com/r?u=good.example@evil.example")).toBe(true);
+  });
+
+  it("tells sites on one platform apart", () => {
+    expect(forwardsElsewhere("https://a.github.io/r?u=https://b.github.io/")).toBe(true);
+    expect(forwardsElsewhere("https://a.github.io/r?u=https://a.github.io/next")).toBe(false);
+  });
+
+  it("does not take a lone percent sign for an encoding", () => {
+    expect(forwardsElsewhere("https://www.google.com/search?q=100%")).toBe(false);
+  });
+
   it("stays quick on a long link", () => {
     const url = `https://www.google.com/${"a/".repeat(1000)}?${"x=1&".repeat(1000)}`;
     const t = performance.now();

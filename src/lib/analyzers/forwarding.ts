@@ -4,50 +4,72 @@
 //
 // Rules of the security architect (mailharpoon-hq#22): recognise generously, because a false hit
 // only turns "no risk found" into "no verdict possible" for a page we could not read, while a
-// missed one lets an open redirect pass as safe. No list of parameter names: it is never complete.
+// missed one lets an open redirect pass as safe. Wherever this check cannot look at a link in
+// full (too long, too many parts, still encoded), it answers "forwards". No list of parameter
+// names: it is never complete.
 import { parse } from "tldts";
 
 const MAX_CANDIDATES = 200;
 const MAX_LENGTH = 4096;
+const MAX_DECODINGS = 5;
 
-const registrable = (host: string): string | null => parse(host, { allowPrivateDomains: false }).domain ?? null;
+/** The registrable domain, with platforms (github.io, vercel.app) as their own endings. */
+const registrable = (host: string): string | null => parse(host, { allowPrivateDomains: true }).domain ?? null;
 
-/** Decoded up to twice, so that %252F%252F reads as //. Each step is kept. */
-function decodings(value: string): string[] {
-  const out = [value];
+/** Every decoding step until the value no longer changes; `settled` is false when it still would. */
+function decodings(value: string): { steps: string[]; settled: boolean } {
+  const steps = [value];
   let v = value;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < MAX_DECODINGS; i++) {
+    let next: string;
     try {
-      const next = decodeURIComponent(v.replace(/\+/g, " "));
-      if (next === v) break;
-      out.push(next);
-      v = next;
+      next = decodeURIComponent(v.replace(/\+/g, " "));
     } catch {
-      break;
+      return { steps, settled: true }; // a lone % is no encoding
+    }
+    if (next === v) return { steps, settled: true };
+    steps.push(next);
+    v = next;
+  }
+  let changes = false;
+  try {
+    changes = decodeURIComponent(v) !== v;
+  } catch {}
+  return { steps, settled: !changes };
+}
+
+/** A host without a scheme: two labels or more and a real public ending (not just "has a dot").
+ *  The reserved endings example, test and invalid count too: they never resolve, tests use them. */
+function bareHost(text: string): string | null {
+  const m = text.match(/^([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?)+)\.?(?=$|[/?#:\\])/u);
+  if (!m) return null;
+  let host: string;
+  try {
+    host = new URL(`https://${m[1]}/`).hostname;
+  } catch {
+    return null;
+  }
+  const p = parse(host, { allowPrivateDomains: false });
+  return p.domain && (p.isIcann || /\.(example|test|invalid)$/i.test(host)) ? host : null;
+}
+
+/** The host a value points to; "" when it is an address whose host cannot be named. null: no address. */
+function addressHost(raw: string): string | null {
+  // Blanks and backslashes are read the way browsers do (https:\/\/host, " //host").
+  const v = raw.trim().replace(/\\/g, "/");
+  if (/^https?:/i.test(v) || v.startsWith("//")) {
+    // With a scheme or //, any host counts: names, IP addresses in every notation, international names.
+    try {
+      return new URL(v.startsWith("//") ? `https:${v}` : v).hostname;
+    } catch {
+      return "";
     }
   }
-  return out;
-}
-
-/** A host with at least two labels and a real public ending (not just "has a dot"). The reserved
- *  endings example, test and invalid count too: they never resolve, and tests and reports use them. */
-function hostOf(text: string): string | null {
-  const m = text.match(/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)\.?(?=$|[/?#:\\])/i);
-  if (!m) return null;
-  const p = parse(m[1], { allowPrivateDomains: false });
-  return p.domain && (p.isIcann || /\.(example|test|invalid)$/i.test(m[1])) ? m[1].toLowerCase() : null;
-}
-
-/** The host a value points to, if it is an address: with a scheme, starting with //, or without a scheme. */
-function addressHost(raw: string): string | null {
-  // Blanks and backslashes are ignored the way browsers do (https:\/\/host, " //host").
-  const v = raw.trim().replace(/\\/g, "/").replace(/^\s+/, "");
-  const withScheme = v.match(/^https?:\s*\/*\s*(.*)$/i);
-  if (withScheme) return hostOf(withScheme[1].replace(/^[^@/?#]*@/, ""));
-  if (v.startsWith("//")) return hostOf(v.replace(/^\/+/, "").replace(/^[^@/?#]*@/, ""));
   // A relative path (/dashboard) is no address; "evil.example/login" is.
   if (v.startsWith("/")) return null;
-  return hostOf(v);
+  // Without a scheme, an @ makes the part behind it the host once a redirect puts a scheme in front.
+  if (/^[^/?#\s]*@[^/?#\s]+/.test(v)) return "";
+  return bareHost(v);
 }
 
 /** Base64 or Base64url of an address. */
@@ -79,15 +101,17 @@ function candidates(u: URL): string[] {
     out.push(segments.slice(i).join("/"));
     if (/^https?:$/i.test(s)) out.push(`${s}//${segments.slice(i + 1).join("/")}`);
   });
-  return out.slice(0, MAX_CANDIDATES);
+  return out;
 }
 
 /**
- * True when the link carries an address of another site. Relative paths and addresses on the same
- * registrable domain (an internal redirect such as accounts.google.com on google.com) do not count.
+ * True when the link carries an address of another site, or cannot be looked at in full. Relative
+ * paths and addresses on the same registrable domain (an internal redirect such as
+ * accounts.google.com on google.com) do not count.
  */
 export function forwardsElsewhere(url: string | undefined): boolean {
-  if (!url || url.length > MAX_LENGTH) return false;
+  if (!url) return false;
+  if (url.length > MAX_LENGTH) return true;
   let u: URL;
   try {
     u = new URL(url);
@@ -95,12 +119,16 @@ export function forwardsElsewhere(url: string | undefined): boolean {
     return false;
   }
   if (/aHR0c/.test(u.search + u.hash + u.pathname)) return true; // base64 of "http" in any value
+  const all = candidates(u);
+  if (all.length > MAX_CANDIDATES) return true;
   const own = registrable(u.hostname);
-  for (const candidate of candidates(u)) {
-    for (const value of decodings(candidate)) {
+  for (const candidate of all) {
+    const { steps, settled } = decodings(candidate);
+    if (!settled) return true;
+    for (const value of steps) {
       const host = addressHost(value) ?? base64Host(value);
-      if (!host) continue;
-      const theirs = registrable(host);
+      if (host === null) continue;
+      const theirs = host ? registrable(host) : null;
       if (!own || !theirs || theirs !== own) return true;
     }
   }
