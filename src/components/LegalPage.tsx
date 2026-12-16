@@ -16,14 +16,14 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
   return (
     <>
       <SiteNav t={t} locale={locale} path={path} />
-      <main className="mx-auto max-w-[1400px] space-y-8 px-3 pt-10 sm:px-4">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10">
         <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
           <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
           <span>/</span>
           <span>{title}</span>
         </nav>
         <Window title={title} hideTitle>
-          <div className="max-w-[68ch]">
+          <div className="measure">
             <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>
             {updated && <p className="mt-3 font-mono text-[14px] text-dim">{updated}</p>}

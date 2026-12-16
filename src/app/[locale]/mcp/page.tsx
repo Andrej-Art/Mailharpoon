@@ -50,11 +50,12 @@ function H2({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactN
   );
 }
 
-function Code({ label, children }: { label?: string; children: string }) {
+/** Code block, reachable by keyboard so it can be scrolled; named by its caption or by `name`. */
+function Code({ label, name, children }: { label?: string; name?: string; children: string }) {
   return (
     <figure className="min-w-0">
       {label && <figcaption className="label mb-2">{label}</figcaption>}
-      <pre className="overflow-x-auto border border-line-strong bg-void p-4 font-mono text-[14px] leading-relaxed text-fg">
+      <pre tabIndex={0} aria-label={label ?? name} className="focus-ring overflow-x-auto rounded-[10px] bg-surface-2 p-4 font-mono text-[14px] leading-relaxed text-fg">
         <code>{children}</code>
       </pre>
     </figure>
@@ -81,7 +82,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
           <div className="max-w-3xl p-1 sm:p-4">
             <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
             <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>
-            <p className="mt-6 max-w-[62ch] text-[clamp(1.15rem,1.6vw,1.3rem)] leading-[1.6] text-muted">{p.lead}</p>
+            <p className="mt-6 measure text-[clamp(1.15rem,1.6vw,1.3rem)] leading-[1.6] text-muted">{p.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/${locale}/kontakt?topic=mcp_access`} className="focus-ring inline-flex items-center gap-2 border border-harpoon bg-harpoon min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold text-void">
                 {p.cta} <ArrowRight className="size-4" aria-hidden />
@@ -96,7 +97,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.whyTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={TriangleAlert}>{p.whyTitle}</H2>
-            <p className="max-w-[68ch] text-[18px] leading-[1.65] text-muted">{p.whyLead}</p>
+            <p className="measure text-[18px] leading-[1.65] text-muted">{p.whyLead}</p>
             <div className="grid gap-4 md:grid-cols-3">
               {p.why.map((w) => (
                 <section key={w.head} className="flex flex-col border border-line-strong bg-panel-2 p-5">
@@ -153,7 +154,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
             <div>
               <h3 className="text-xl font-bold">{p.exampleTitle}</h3>
               <div className="mt-4">
-                <Code>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
+                <Code name={p.exampleTitle}>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
               </div>
               <p className="mt-2 text-body text-muted">{p.exampleNote}</p>
             </div>
@@ -163,7 +164,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.guardTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={ShieldAlert}>{p.guardTitle}</H2>
-            <p className="max-w-[68ch] text-[18px] leading-[1.65] text-muted">{p.guardLead}</p>
+            <p className="measure text-[18px] leading-[1.65] text-muted">{p.guardLead}</p>
             <dl className="grid gap-3 md:grid-cols-3">
               {p.guardRows.map(([k, text]) => (
                 <div key={k} className={`border p-4 ${DECISION_STYLE[k]}`}>
@@ -172,7 +173,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
                 </div>
               ))}
             </dl>
-            <p className="max-w-[68ch] text-[18px] leading-[1.65] text-muted">{p.guardNote}</p>
+            <p className="measure text-[18px] leading-[1.65] text-muted">{p.guardNote}</p>
             <Code label={p.guardInstall}>{GUARD_INSTALL}</Code>
             <p className="text-body text-muted">
               {p.guardCovers}{" "}
@@ -184,7 +185,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.setupTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={Terminal}>{p.setupTitle}</H2>
-            <p className="text-[18px] leading-[1.65] text-muted">{p.setupLead} <span className="font-mono text-fg">{ENDPOINT}</span></p>
+            <p className="text-[18px] leading-[1.65] text-muted">{p.setupLead} <span className="font-mono break-all text-fg">{ENDPOINT}</span></p>
             <div className="grid gap-6 lg:grid-cols-2">
               <Code label={p.setupClaude}>{SETUP.claude}</Code>
               <Code label={p.setupOther}>{SETUP.other}</Code>
@@ -196,7 +197,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.measureTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={Gauge}>{p.measureTitle}</H2>
-            <p className="max-w-[68ch] text-[18px] leading-[1.65] text-muted">{p.measureLead}</p>
+            <p className="measure text-[18px] leading-[1.65] text-muted">{p.measureLead}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {p.measure.map(([what, ours, others]) => (
                 <div key={what} className="border border-line-strong bg-panel-2 p-5">
@@ -218,7 +219,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window title={p.optionsTitle} hideTitle>
           <div className="space-y-6">
             <H2 icon={Server}>{p.optionsTitle}</H2>
-            <p className="max-w-[68ch] text-[18px] leading-[1.65] text-muted">{p.optionsLead}</p>
+            <p className="measure text-[18px] leading-[1.65] text-muted">{p.optionsLead}</p>
             <div className="grid gap-4 md:grid-cols-3">
               {p.options.map((o) => {
                 const cta = "focus-ring mt-6 inline-flex items-center justify-center gap-2 border border-line-strong min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold hover:border-harpoon hover:text-harpoon";

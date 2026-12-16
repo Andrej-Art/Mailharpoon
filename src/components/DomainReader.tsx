@@ -81,15 +81,19 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
                 setIndex(i);
                 setStep(0);
               }}
-              className={clsx("focus-ring size-2.5 border", i === index ? "border-harpoon bg-harpoon" : "border-line-strong bg-transparent hover:border-harpoon")}
-            />
+              className="focus-ring group grid size-6 place-items-center rounded-full"
+            >
+              <span className={clsx("size-2.5 rounded-full border", i === index ? "border-harpoon bg-harpoon" : "border-line-strong bg-transparent group-hover:border-harpoon")} />
+            </button>
           ))}
         </div>
       </div>
 
       <div className="relative overflow-hidden px-4 py-6 sm:px-5">
         {step < typed && !still && <span className="pointer-events-none absolute inset-y-0 left-0 w-full animate-[scan_1.6s_linear_infinite] bg-gradient-to-b from-transparent via-harpoon/10 to-transparent" aria-hidden />}
-        <p className="font-mono text-[clamp(1rem,5vw,1.6rem)] leading-tight break-all" aria-label={r.host}>
+        <p className="font-mono text-[clamp(1rem,5vw,1.6rem)] leading-tight break-all">
+          {/* The animated letters are hidden from screen readers; they get the whole host at once. */}
+          <span className="sr-only">{r.host}</span>
           {[...r.host].slice(0, Math.min(step, typed)).map((c, i) => {
             const kind = lit.get(i);
             return (

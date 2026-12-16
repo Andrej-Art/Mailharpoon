@@ -57,7 +57,7 @@ typography:
 
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 radius: { sm: 6px, md: 10px, lg: 14px, pill: 9999px }
-measure: 68ch
+measure: 36em (about 70 characters)
 tap-target: 44px on touch, 24px minimum anywhere
 ---
 
@@ -140,7 +140,12 @@ Rules:
 | eyebrow | 14 px caps, +0.06em | 600 | 1.4 | Label above a section title |
 | mono | 14 px minimum | 400-600 | 1.5 | Domains, code, scores, measured numbers (tabular) |
 
-- Running text sits in a column of at most `68ch`.
+- Running text sits in a column of at most `36em` (utility `.measure`), about 70
+  characters at the font size of the element it sits on. Put it on the text element itself;
+  on a container it measures against the body size, so larger text inside gets fewer
+  characters. `ch` is not used: prose averages narrower than the `0`
+  glyph, so `68ch` gave 80 to 93 characters per line.
+- Text in fields people type into is at least 16 px; below that iOS zooms into the field.
 - Domains from checked links are always mono and defanged (`example[.]com`), never links.
 - Numbers that are compared (scores, percentages) use `tabular-nums`.
 
@@ -148,7 +153,8 @@ Rules:
 
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Sections are 64 px apart on mobile and
   96 px on desktop. Cards have 24 px padding on mobile and 32 px on desktop.
-- Content width: 1120 px for pages, 68ch for text. One column on phones; two or three card
+- Content width: 1200 px for the home page and header, 1152 px for content pages,
+  `.measure` for text. One column on phones; two or three card
   columns from 768 px.
 - Page rhythm on the home page: navigation, hero with scanner, report slot, how it works,
   measured results, spotting phishing, what to do after a click, guides, FAQ, closing call to
@@ -186,6 +192,9 @@ the scanner input.
 
 **Shadows.** Only floating layers (notice, menu) get a soft shadow; the active scanner tab
 gets a 1 px lift. Cards and buttons have none.
+
+**Fields.** 48 px or more high, 10 px radius, `control` border, 16 to 17 px text, focus as
+an `accent` border plus a 2 px ring. Hints below a field in 15 px `ink-muted`.
 
 **Code.** `surface-2` fill, 10 px radius, 14 px mono, horizontally scrollable with
 `tabindex="0"` and a label.

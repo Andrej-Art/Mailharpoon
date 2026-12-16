@@ -147,11 +147,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <h1 className="mt-3 text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.025em]">
                 {t.hero.title1} <span className="text-accent">{t.hero.title2}</span>
               </h1>
-              <p className="mt-4 max-w-[62ch] text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.6] text-ink-muted">{t.hero.lead}</p>
+              <p className="mt-4 measure text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.6] text-ink-muted">{t.hero.lead}</p>
               <div className="mt-7">
                 <Scanner t={t} locale={locale} />
               </div>
-              <p className="mt-5 flex max-w-[68ch] items-start gap-2.5 text-[15px] leading-snug text-ink-muted">
+              <p className="mt-5 flex measure items-start gap-2.5 text-[15px] leading-snug text-ink-muted">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden /> {t.hero.privacy}
               </p>
               {threats && (
@@ -338,7 +338,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       autoComplete="off"
                       placeholder={t.cta.placeholder}
                       aria-label={t.cta.placeholder}
-                      className="min-w-0 flex-1 bg-transparent py-4 font-mono text-[15px] text-fg outline-none placeholder:text-dim"
+                      className="min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink outline-none placeholder:text-ink-faint"
                     />
                   </label>
                   <button type="submit" className="btn btn-primary min-h-14 shrink-0 justify-center">
