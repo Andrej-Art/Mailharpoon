@@ -13,7 +13,9 @@
       "mcp__claude-code-remote__update_environment",
       "mcp__claude-code-remote__create_environment",
       "mcp__claude-code-remote__switch_environment",
-      "mcp__claude-code-remote__request_credential"
+      "mcp__claude-code-remote__request_credential",
+      "mcp__claude-code-remote__request_computer_folder",
+      "mcp__claude-code-remote__confirm_repository_trust"
     ]
   }
 }
