@@ -6,7 +6,9 @@ name: Weekly evaluation
 #                  per-link rows, the rows only encrypted (artifacts of a public repository are public).
 #   store-private  decrypts the rows, checks them and stores them in the private data repository.
 #   publish        checks the aggregate against the schema the site uses and pushes it to the branch
-#                  eval-data, which the home and methodology pages read. A failed push turns the run red.
+#                  eval-data, which the home and methodology pages read, but only when the phishing
+#                  source of the run is the one cleared in the repository variable EVAL_PUBLISH_SOURCE.
+#                  A failed check or push turns the run red.
 # Nothing is committed to main; once a month a reviewed pull request copies eval-data to ml/eval-history/.
 on:
   schedule:
@@ -174,12 +176,15 @@ jobs:
           name: weekly-eval
           path: in
 
-      - name: Check the summary against the site's schema
+      - name: Check the summary against the site's schema and the cleared source
         env:
           DATE: ${{ needs.measure.outputs.date }}
+          # Repository variable: the phishing source whose figures may be published. Unset or a
+          # different source stops publish here; measure and store-private are not affected.
+          EVAL_PUBLISH_SOURCE: ${{ vars.EVAL_PUBLISH_SOURCE }}
         run: |
           set -eu
-          npx tsx scripts/check-eval-result.mts in/summary.json
+          npx tsx scripts/check-eval-result.mts --publish-source "$EVAL_PUBLISH_SOURCE" in/summary.json
           test "$(node -p 'require("./in/summary.json").date')" = "$DATE"
 
       - name: Check out the branch eval-data
