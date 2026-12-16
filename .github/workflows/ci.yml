@@ -30,6 +30,10 @@ jobs:
 
       - name: Tests
         run: npm test
+        env:
+          # The browser cases of render-browser.test.ts must run here; without this a browser that
+          # fails to start would skip all of them quietly.
+          RENDER_BROWSER_TESTS: require
 
       - name: Type check
         run: npx tsc --noEmit

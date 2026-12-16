@@ -75,13 +75,18 @@ const html = (body: string) => `<!doctype html><html><head><title>t</title></hea
 const img = (w: number, h: number, style = "") => `<img src="${PNG}" width="${w}" height="${h}" style="${style}">`;
 const TEXT_20 = "12345678901234567890";
 
-// Is there a browser that works? One page, one answer.
+// Is there a browser that works? One page, one answer. A browser that fails to start once is tried
+// a second time, so a single bad start does not decide for the whole file.
 const probe = await (async () => {
-  try {
-    return (await run({ body: html(`<p>${TEXT_20}</p>`) })).content;
-  } catch {
-    return false;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      if ((await run({ body: html(`<p>${TEXT_20}</p>`) })).content) return true;
+    } catch {
+      // try once more
+    }
+    if (attempt === 1) await new Promise((resolve) => setTimeout(resolve, 1000));
   }
+  return false;
 })();
 if (!probe) {
   const why = "render-browser: no usable Chrome or Chromium here; the browser cases are NOT run (set CHROME_PATH, or RENDER_BROWSER_TESTS=require to fail instead).";
