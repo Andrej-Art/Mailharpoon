@@ -85,7 +85,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
   const layers: LayerResult[] = [];
   const push = (l: LayerResult) => {
     layers.push(l);
-    emit({ type: "layer", layer: l, preliminary: withEvidence(fuse(layers), layers) });
+    emit({ type: "layer", layer: l, preliminary: withEvidence(fuse(layers), layers, t.href) });
     return l;
   };
 
@@ -164,7 +164,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     mode: "url",
     scannedAt: new Date().toISOString(),
     target,
-    result: withEvidence(fuse(layers), layers),
+    result: withEvidence(fuse(layers), layers, t.href),
     layers,
     durationMs: Date.now() - started,
     version: "0.1.0-beta",

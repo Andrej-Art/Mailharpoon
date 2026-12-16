@@ -13,7 +13,7 @@ const page = (forms: Partial<PageData["forms"][number]>[], fetched = true): Laye
   status: "ok",
   ms: 1,
   signals: [],
-  data: { fetched, finalUrl: "https://shop.example/track", forms: forms.map((f) => ({ action: "", actionDomain: null, method: "post", hasPassword: false, hasEmail: false, hasCard: false, external: false, ...f })) },
+  data: { fetched, status: fetched ? 200 : null, content: fetched, finalUrl: "https://shop.example/track", forms: forms.map((f) => ({ action: "", actionDomain: null, method: "post", hasPassword: false, hasEmail: false, hasCard: false, external: false, ...f })) },
 });
 
 const verdictFor = (layers: LayerResult[], opts: { depth?: "fast" | "deep"; intent?: string } = {}) =>

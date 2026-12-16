@@ -7,7 +7,7 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import { pageRead, vouchedFor, type Fused } from "@/lib/analyzers/fusion";
+import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
@@ -141,7 +141,7 @@ export function agentVerdict(input: {
 
   const requests = depth === "deep" ? pageRequests(layers) : [];
   const conflict = intentConflict(input.intent, requests);
-  const vouched = vouchedFor(signals);
+  const vouched = clearedByReputation(layers, input.checkedUrl);
 
   // "unknown" (too little was checked, see withEvidence) is never "allow".
   let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" || result.verdict === "unknown" ? "ask" : "allow";
@@ -158,7 +158,9 @@ export function agentVerdict(input: {
   if (depth === "deep" && !loaded && !vouched && result.verdict !== "dangerous") {
     complete = false;
     if (decision === "allow") decision = "ask";
-    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? page?.note ?? "?" }), weight: 0 });
+    // An answer that showed nothing names its status, or that it was empty.
+    const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? "no content" : `HTTP ${pageData.status}`) : null;
+    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? answered ?? page?.note ?? "?" }), weight: 0 });
   }
   if (conflict.length) {
     if (decision === "allow") decision = "ask";

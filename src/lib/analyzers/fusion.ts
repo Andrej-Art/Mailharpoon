@@ -3,6 +3,7 @@
 // v2 evaluation (see /methodology) – deliberately transparent instead of a black box.
 import { sigmoid } from "./domain-model";
 import type { PageData } from "./page";
+import type { RenderData } from "./render";
 import type { LayerResult, Signal } from "./types";
 
 /** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
@@ -170,20 +171,48 @@ export function vouchedFor(signals: Signal[]): boolean {
   return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
 }
 
-/** Whether the content of the page was read: fetched, or loaded in the browser. */
+const success = (status: number | null | undefined) => typeof status === "number" && status >= 200 && status < 300;
+
+/**
+ * Whether the content of the page was read: fetched with a 2xx status and a document that shows
+ * something, or loaded in the browser with a 2xx main document that shows something. An error page
+ * (403, 404, 500), an empty answer or a file that is no page is not read: kits show such answers to scanners.
+ */
 export function pageRead(layers: LayerResult[]): boolean {
   const page = layers.find((l) => l.layer === "page");
-  return (page?.status === "ok" && Boolean((page.data as PageData | undefined)?.fetched)) || layers.some((l) => l.layer === "render" && l.status === "ok");
+  const fetched = page?.status === "ok" ? (page.data as PageData | undefined) : undefined;
+  if (fetched?.fetched && success(fetched.status) && fetched.content) return true;
+  const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
+  return Boolean(render && success(render.status) && render.page?.content);
+}
+
+/** A query parameter that holds a whole address (?url=https://…, ?next=http://…): the link may only forward. */
+export function carriesAddress(url: string | undefined): boolean {
+  if (!url) return false;
+  try {
+    return [...new URL(url).searchParams.values()].some((v) => /^\s*https?:\/\//i.test(v));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A reputation that clears the site without its page. Not for a link that carries another address
+ * in a parameter while the page was not read: on a well-known domain that may be an open redirect.
+ */
+export function clearedByReputation(layers: LayerResult[], url?: string): boolean {
+  if (!vouchedFor(layers.flatMap((l) => l.signals))) return false;
+  return pageRead(layers) || !carriesAddress(url);
 }
 
 /**
  * The verdict of a link check as it is shown and returned. A check that did not happen is never
  * "safe": "safe" needs the content of the page, or a reputation that clears the site on its own.
- * Without either (the page could not be loaded, every network check failed, only the address was
- * read) the verdict is "unknown". Evidence for "suspicious" or "dangerous" stands as found.
+ * Without either (the page could not be loaded or showed nothing, every network check failed, only
+ * the address was read) the verdict is "unknown". Evidence for "suspicious" or "dangerous" stands as found.
  * fuse() stays as it is, because the evaluation measures its verdict.
  */
-export function withEvidence(result: Fused, layers: LayerResult[]): Fused {
-  if (result.verdict !== "safe" || pageRead(layers) || vouchedFor(layers.flatMap((l) => l.signals))) return result;
+export function withEvidence(result: Fused, layers: LayerResult[], url?: string): Fused {
+  if (result.verdict !== "safe" || pageRead(layers) || clearedByReputation(layers, url)) return result;
   return { ...result, verdict: "unknown", confidence: "low" };
 }

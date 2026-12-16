@@ -16,7 +16,7 @@ vi.mock("@/lib/analyzers/intel", async (importOriginal) => ({ ...(await importOr
 vi.mock("@/lib/analyzers/reputation", async (importOriginal) => ({ ...(await importOriginal<object>()), analyzeReputation: failed("reputation") }));
 
 const quiet: LayerResult = { layer: "lexical", status: "ok", ms: 1, signals: [signal("lexical", "ml_domain", -1)] };
-const loaded: LayerResult<Partial<PageData>> = { layer: "page", status: "ok", ms: 1, signals: [], data: { fetched: true, forms: [] } };
+const loaded: LayerResult<Partial<PageData>> = { layer: "page", status: "ok", ms: 1, signals: [], data: { fetched: true, status: 200, content: true, forms: [] } };
 const judged = (layers: LayerResult[]) => withEvidence(fuse(layers), layers).verdict;
 
 describe("verdict without enough signals", () => {
@@ -35,13 +35,13 @@ describe("verdict without enough signals", () => {
 
   it("is no verdict when only the address was read", () => {
     expect(judged([quiet])).toBe("unknown");
-    expect(judged([quiet, { ...loaded, data: { fetched: false, forms: [] } }])).toBe("unknown");
+    expect(judged([quiet, { ...loaded, data: { fetched: false, status: null, content: false, forms: [] } }])).toBe("unknown");
     expect(withEvidence(fuse([quiet]), [quiet]).confidence).toBe("low");
   });
 
   it("calls a site safe once its page was read, or when its reputation clears it", () => {
     expect(judged([quiet, loaded])).toBe("safe");
-    expect(judged([quiet, { layer: "render", status: "ok", ms: 1, signals: [] }])).toBe("safe");
+    expect(judged([quiet, { layer: "render", status: "ok", ms: 1, signals: [], data: { status: 200, page: { content: true } } }])).toBe("safe");
     const popular: LayerResult = { layer: "reputation", status: "ok", ms: 1, signals: [signal("reputation", "tranco_rank", -3.5, { rank: 1 })] };
     expect(judged([quiet, popular])).toBe("safe");
   });

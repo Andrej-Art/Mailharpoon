@@ -52,7 +52,7 @@ export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale
   const { target, wrapper } = resolveTarget(opts.url);
   if (opts.depth === "fast") {
     layers = fastLayers(target);
-    result = withEvidence(fuse(layers), layers);
+    result = withEvidence(fuse(layers), layers, target.href);
   } else {
     const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel }, () => {});
     layers = report.layers;

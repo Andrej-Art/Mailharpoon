@@ -14,6 +14,8 @@ import { parseTarget, type ParsedTarget } from "./url";
 
 export interface RenderData {
   finalUrl: string;
+  /** HTTP status of the main document, null when the browser did not report one. */
+  status: number | null;
   finalDomain: string;
   title: string;
   /** JPEG of the first screen as data URI. */
@@ -95,6 +97,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const found = inspectHtml(html, finalUrl, t, rendered);
     const data: RenderData = {
       finalUrl,
+      status: nav?.status() ?? null,
       finalDomain,
       title: rendered.title,
       screenshot: shot ? `data:image/jpeg;base64,${shot}` : null,

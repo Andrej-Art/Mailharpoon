@@ -25,6 +25,8 @@ export interface PageData {
   fetched: boolean;
   error?: string;
   status: number | null;
+  /** The document shows something: an element in its body besides scripts and styles, or some visible text. */
+  content: boolean;
   finalUrl: string;
   finalDomain: string;
   hops: Hop[];
@@ -107,6 +109,7 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
 export const emptyPageData = (finalUrl: string, finalDomain: string): PageData => ({
   fetched: true,
   status: null,
+  content: false,
   finalUrl,
   finalDomain,
   hops: [],
@@ -197,6 +200,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   // Brand impersonation on the page itself
   const visibleText = $("body").clone().find("script,style,noscript,svg").remove().end().text().replace(/\s+/g, " ").trim();
   base.textSample = visibleText.slice(0, 2500);
+  base.content = visibleText.length >= 20 || $("body").find("*").not("script,style,noscript,template,link,meta,br").length > 0;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
   // reCAPTCHA notices ("protected by reCAPTCHA and the Google Privacy Policy") are not a brand claim either.
   const RECAPTCHA = /\b(google\s+)?re-?captcha\b|\bgoogle(['’]s)?\s+(privacy\s+policy|terms(\s+of\s+(service|use))?|datenschutzerkl\w+|nutzungsbedingungen)/gi;
