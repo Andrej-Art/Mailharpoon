@@ -1,30 +1,40 @@
 name: Weekly evaluation
 
-# Measures zero-day detection on fresh phishing every Monday. The aggregate figures are committed
-# here (the website reads them); the per-link rows go to the private data repository only.
+# Measures zero-day detection on fresh phishing every Monday, in three jobs with separate rights
+# (proposal mailharpoon-hq/vorschlaege/2026-12-16-wochentest-datenzweig.md):
+#   measure        opens the phishing links; no secrets, read-only. Hands on the public aggregate and the
+#                  per-link rows, the rows only encrypted (artifacts of a public repository are public).
+#   store-private  decrypts the rows, checks them and stores them in the private data repository.
+#   publish        checks the aggregate against the schema the site uses and pushes it to the branch
+#                  eval-data, which the home and methodology pages read. A failed push turns the run red.
+# Nothing is committed to main; once a month a reviewed pull request copies eval-data to ml/eval-history/.
 on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: weekly-eval
+  cancel-in-progress: false
+
+env:
+  # Public key of the age key pair for the per-link rows; the private key is the secret
+  # EVAL_ROWS_AGE_KEY in the environment "privat". Set by Andrej (see the pull request).
+  EVAL_ROWS_AGE_RECIPIENT: "age1REPLACE_WITH_THE_PUBLIC_KEY"
 
 jobs:
-  evaluate:
+  measure:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      date: ${{ steps.run.outputs.date }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - name: Check out private data repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: Andrej-Art/mailharpoon-data
-          # Deploy key (does not expire) if set, else the token.
-          ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
-          token: ${{ secrets.DATA_REPO_TOKEN }}
-          path: data
+          persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -33,30 +43,171 @@ jobs:
 
       - run: npm ci
 
+      - name: Environment of this job (names only)
+        # Shows that this job sees no secrets: names of the variables, never their values.
+        run: env | cut -d= -f1 | sort | tr '\n' ' '
+
+      - name: Check the age recipient
+        run: |
+          set -eu
+          case "$EVAL_ROWS_AGE_RECIPIENT" in
+            age1REPLACE*|"") echo "::error::EVAL_ROWS_AGE_RECIPIENT is not set in weekly-eval.yml"; exit 1 ;;
+            age1*) ;;
+            *) echo "::error::EVAL_ROWS_AGE_RECIPIENT is not an age public key"; exit 1 ;;
+          esac
+
       - name: Download Tranco list
         run: |
-          curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
+          set -eu
+          # The ID names the exact list of the day; it is stored with the result next to the file's SHA-256.
+          curl -sSf -o tranco-id.txt https://tranco-list.eu/top-1m-id
+          curl -sSfL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
           unzip -o -q tranco.zip
+          echo "TRANCO_ID=$(tr -cd 'A-Za-z0-9_-' < tranco-id.txt | head -c 40)" >> "$GITHUB_ENV"
 
       - name: Run evaluation
-        run: npx tsx scripts/eval-weekly.mts top-1m.csv 100
+        id: run
+        run: |
+          set -eu
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          # Exits 1 when the quality floor is breached; the files are written before that.
+          npx tsx scripts/eval-weekly.mts top-1m.csv 100 --out out
+
+      - name: Encrypt the per-link rows
+        if: ${{ !cancelled() && hashFiles('out/summary.json', 'out/rows.json') != '' }}
+        run: |
+          set -eu
+          sudo apt-get install -y -qq age >/dev/null
+          age -r "$EVAL_ROWS_AGE_RECIPIENT" -o out/rows.json.age out/rows.json
+          rm out/rows.json
+          ls out
+
+      - name: Hand on summary and encrypted rows
+        if: ${{ !cancelled() && hashFiles('out/summary.json', 'out/rows.json.age') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: weekly-eval
+          # Only these two files; the plaintext rows were removed above.
+          path: |
+            out/summary.json
+            out/rows.json.age
+          if-no-files-found: error
+          retention-days: 1
+
+  store-private:
+    needs: measure
+    # Also after a breached quality floor, as long as measure handed on its files.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.measure.outputs.date != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: privat
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/check-eval-rows.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: weekly-eval
+          path: in
+
+      - name: Decrypt and check the rows
+        env:
+          AGE_KEY: ${{ secrets.EVAL_ROWS_AGE_KEY }}
+          DATE: ${{ needs.measure.outputs.date }}
+        run: |
+          set -eu
+          sudo apt-get install -y -qq age >/dev/null
+          umask 077
+          printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
+          age -d -i "$RUNNER_TEMP/age.key" -o "$RUNNER_TEMP/rows.json" in/rows.json.age
+          rm "$RUNNER_TEMP/age.key"
+          # Checked before anything is written: plain Node, no installed packages.
+          node scripts/check-eval-rows.mjs "$RUNNER_TEMP/rows.json" "$DATE"
+
+      - name: Check out private data repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: Andrej-Art/mailharpoon-data
+          ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
+          path: data
 
       - name: Store per-link rows (private)
-        if: always()
         working-directory: data
+        env:
+          DATE: ${{ needs.measure.outputs.date }}
         run: |
+          set -eu
+          mkdir -p eval-rows
+          cp "$RUNNER_TEMP/rows.json" "eval-rows/$DATE.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add eval-rows || exit 0
-          git diff --cached --quiet || git commit -m "Weekly evaluation $(date -u +%Y-%m-%d)"
-          # Both workflows write to the data repository; take in a push that landed meanwhile.
-          git pull --rebase -q && git push
+          git add "eval-rows/$DATE.json"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Weekly evaluation $DATE"
+          # Other workflows write to the data repository too; take in a push that landed meanwhile.
+          git pull --rebase -q
+          git push -q
 
-      - name: Store aggregate result (public)
-        if: always()
+  publish:
+    needs: measure
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.measure.outputs.date != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the deploy key that may write to eval-data; the ruleset of that branch allows only this key.
+    environment: datenzweige
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: weekly-eval
+          path: in
+
+      - name: Check the summary against the site's schema
+        env:
+          DATE: ${{ needs.measure.outputs.date }}
         run: |
+          set -eu
+          npx tsx scripts/check-eval-result.mts in/summary.json
+          test "$(node -p 'require("./in/summary.json").date')" = "$DATE"
+
+      - name: Check out the branch eval-data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ssh-key: ${{ secrets.EVAL_DATA_DEPLOY_KEY }}
+          path: eval-data
+          fetch-depth: 1
+
+      - name: Push the summary to eval-data
+        working-directory: eval-data
+        env:
+          DATE: ${{ needs.measure.outputs.date }}
+        run: |
+          set -eu
+          if git ls-remote --exit-code --heads origin eval-data >/dev/null; then
+            git fetch -q --depth=1 origin eval-data
+            git checkout -q -B eval-data FETCH_HEAD
+          else
+            git checkout -q --orphan eval-data
+            git rm -rfq .
+          fi
+          cp ../in/summary.json "$DATE.json"
+          cp ../in/summary.json latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ml/eval-history || exit 0
-          git diff --cached --quiet || git commit -m "Weekly evaluation $(date -u +%Y-%m-%d)"
-          git push || true
+          git add "$DATE.json" latest.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Weekly evaluation $DATE"
+          # No "|| true": a push that fails turns the run red.
+          git push -q origin HEAD:refs/heads/eval-data
