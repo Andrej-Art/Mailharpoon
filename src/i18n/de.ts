@@ -65,7 +65,7 @@ export const de: Dict = {
     steps: [
       ["Link kopieren", "Halten Sie den Link auf dem Smartphone gedrückt oder kopieren Sie ihn am Computer per Rechtsklick. Öffnen Sie ihn nicht."],
       ["Link einfügen", "Mailharpoon öffnet die Seite in einem abgeschotteten Browser auf unserem Server und untersucht sie unter acht Gesichtspunkten."],
-      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen."],
+      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen. Konnte die Seite hinter einem Link nicht geprüft werden, sagen wir das offen: „Keine Aussage möglich“."],
     ],
     demo: {
       label: "So läuft eine Prüfung ab",
@@ -572,6 +572,7 @@ export const de: Dict = {
     fusion:
       "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden jede Woche an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
     bands: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    bandsUnknown: "Keine Aussage möglich: Landet ein Link im Bereich „Unbedenklich“, obwohl wir den Inhalt seiner Seite nicht lesen konnten (die Seite antwortete nicht, meldete einen Fehler, war leer oder keine gewöhnliche Webseite) und auch der Ruf der Website sie nicht entlastet, zeigen wir „Keine Aussage möglich“ statt „Unbedenklich“. Führt ein Link auf eine andere Adresse weiter, zählt der Ruf dafür nicht. Hinweise auf „Verdächtig“ oder „Gefährlich“ gelten unverändert.",
     fusionExample: {
       title: "Rechenbeispiel",
       start: "Ausgangswert, die meisten Links sind harmlos",
