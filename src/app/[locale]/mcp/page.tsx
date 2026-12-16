@@ -156,7 +156,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
               <div className="mt-4">
                 <Code name={p.exampleTitle}>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
               </div>
-              <p className="mt-2 text-body text-muted">{p.exampleNote}</p>
+              <p className="measure mt-2 text-body text-muted">{p.exampleNote}</p>
             </div>
           </div>
         </Window>
@@ -175,7 +175,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
             </dl>
             <p className="measure text-[18px] leading-[1.65] text-muted">{p.guardNote}</p>
             <Code label={p.guardInstall}>{GUARD_INSTALL}</Code>
-            <p className="text-body text-muted">
+            <p className="measure text-body text-muted">
               {p.guardCovers}{" "}
               <a href={GUARD_DOCS} target="_blank" rel="noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{p.guardDocs} ↗</a>
             </p>
@@ -209,7 +209,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
                 </div>
               ))}
             </div>
-            <p className="text-body text-muted">
+            <p className="measure text-body text-muted">
               {p.measureNote}{" "}
               <a href={REPORT} target="_blank" rel="noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{p.measureLink} ↗</a>
             </p>
@@ -248,7 +248,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
                 );
               })}
             </div>
-            <p className="text-body text-muted">{p.optionsNote}</p>
+            <p className="measure text-body text-muted">{p.optionsNote}</p>
           </div>
         </Window>
 

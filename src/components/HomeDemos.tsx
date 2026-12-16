@@ -308,7 +308,7 @@ export function RescuePlan({ t, children }: { t: Help; children?: ReactNode }) {
               const [title, body] = step(k);
               const done = s === scene && beat > j;
               return (
-                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-40" : "opacity-100")}>
+                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-80" : "opacity-100")}>
                   <span className={clsx("mt-0.5 grid size-6 place-items-center border transition-colors duration-300", done ? "border-ok bg-ok text-void" : "border-line-strong text-dim")}>
                     {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <span className="font-mono text-[14px]">{j + 1}</span>}
                   </span>
@@ -496,7 +496,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
               return (
                 <li key={l} className={clsx("flex items-center justify-between gap-3 border px-3 py-2 transition-colors duration-300", done && hit ? "border-bad bg-bad/10" : "border-line")}>
                   <span className={done ? "text-fg" : "text-dim"}>{l}</span>
-                  <span className={clsx("text-right", !done && "animate-pulse text-dim", done && (hit ? "text-bad" : "text-dim"))}>{done ? (hit ? d.intel.hit : d.intel.none) : "···"}</span>
+                  <span className={clsx("text-right", !done && "text-muted", done && (hit ? "text-bad" : "text-dim"))}>{done ? (hit ? d.intel.hit : d.intel.none) : "···"}</span>
                 </li>
               );
             })}
@@ -649,7 +649,6 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                 type="button"
                 onClick={() => pick(i)}
                 aria-pressed={i === scene}
-                aria-label={t.pick.replace("{v}", t.items[k].title)}
                 className={clsx(
                   "focus-ring group relative flex h-full w-full flex-col items-start gap-2 overflow-hidden border p-2.5 text-left transition-colors sm:p-3",
                   i === scene ? "border-harpoon bg-panel-2" : "border-line hover:border-line-strong",
@@ -659,9 +658,10 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                   <span className={clsx("grid size-8 place-items-center border transition-colors", i === scene ? "border-harpoon bg-harpoon text-void" : "border-chrome text-harpoon")}>
                     <Icon className="size-4" aria-hidden />
                   </span>
-                  <span className="font-vt text-lg text-dim">0{i + 1}</span>
+                  <span className="font-vt text-lg text-dim" aria-hidden>0{i + 1}</span>
                 </span>
-                <span className="hidden text-[14px] leading-snug font-semibold sm:block">{t.items[k].title}</span>
+                {/* The title names the button; on phones it is read but not shown. */}
+                <span className="sr-only text-[14px] leading-snug font-semibold sm:not-sr-only sm:block">{t.items[k].title}</span>
                 {i === scene && !paused && !still && (
                   <span
                     key={`${scene}-${visible}`}

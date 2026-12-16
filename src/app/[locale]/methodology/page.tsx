@@ -276,7 +276,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
             <div className="space-y-5 self-end">
               {/* A worked example, scored by the live fusion code so the numbers can never drift from it. */}
               <div className="border border-line bg-void p-4 font-mono text-[14px] sm:p-5">
-                <p className="mb-3 font-pixel text-[14px] text-dim uppercase">{m.fusionExample.title}</p>
+                <p className="eyebrow mb-3">{m.fusionExample.title}</p>
                 <dl>
                   {[[m.fusionExample.start, PRIOR] as const, ...EXAMPLE.map(([k, , w]) => [m.fusionExample[k], w] as const)].map(([label, w]) => (
                     <div key={label} className="flex justify-between gap-4 border-b border-line py-1.5">

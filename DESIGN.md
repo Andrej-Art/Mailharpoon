@@ -140,7 +140,8 @@ Rules:
 | eyebrow | 14 px caps, +0.06em | 600 | 1.4 | Label above a section title |
 | mono | 14 px minimum | 400-600 | 1.5 | Domains, code, scores, measured numbers (tabular) |
 
-- Running text sits in a column of at most `36em` (utility `.measure`), about 70
+- Running text (`.text-body`) carries `max-width: 36em` itself. Other text sits in a column of
+  at most `36em` (utility `.measure`), about 70
   characters at the font size of the element it sits on. Put it on the text element itself;
   on a container it measures against the body size, so larger text inside gets fewer
   characters. `ch` is not used: prose averages narrower than the `0`
