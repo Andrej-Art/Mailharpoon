@@ -127,7 +127,6 @@ export function agentVerdict(input: {
   const { result, layers, depth, locale } = input;
   const T = TEXT[locale];
   const dict = getDict(locale);
-  const signals = layers.flatMap((l) => l.signals);
 
   const page = layers.find((l) => l.layer === "page");
   const pageData = page?.data as PageData | undefined;

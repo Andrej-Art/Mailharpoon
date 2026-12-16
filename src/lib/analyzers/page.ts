@@ -103,8 +103,13 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   }
 
   s.push(...inspectHtml(res.body, res.finalUrl, t, base));
+  // Only an HTML document is a page that was read; JSON, plain text or a script is not.
+  if (!isHtmlType(res.contentType)) base.content = false;
   return { layer: "page", status: "ok", ms: Date.now() - start, signals: s, data: base };
 }
+
+/** text/html or application/xhtml+xml, the types of a document a visitor sees as a page. */
+export const isHtmlType = (contentType: string | undefined | null) => /^\s*(text\/html|application\/xhtml\+xml)\s*(;|$)/i.test(contentType ?? "");
 
 export const emptyPageData = (finalUrl: string, finalDomain: string): PageData => ({
   fetched: true,

@@ -7,7 +7,7 @@ import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
-import { emptyPageData, GATE_RE, inspectHtml, type PageData } from "./page";
+import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
 import { isUserContentHost, trancoRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
@@ -95,6 +95,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const finalDomain = reg(finalUrl) || t.registrable;
     const rendered: PageData = { ...emptyPageData(finalUrl, finalDomain) };
     const found = inspectHtml(html, finalUrl, t, rendered);
+    // The browser wraps JSON or plain text in a page of its own; only an HTML document counts as read.
+    if (!isHtmlType(nav?.headers()["content-type"])) rendered.content = false;
     const data: RenderData = {
       finalUrl,
       status: nav?.status() ?? null,

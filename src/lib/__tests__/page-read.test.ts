@@ -28,6 +28,11 @@ describe("a page counts as read only when it shows something", () => {
     answer.next = null;
   });
 
+  it("reads an XHTML page and an HTML page with a charset", async () => {
+    expect(pageRead([await page({ status: 200, contentType: "application/xhtml+xml", body: HTML })])).toBe(true);
+    expect(pageRead([await page({ status: 200, contentType: "text/html; charset=utf-8", body: HTML })])).toBe(true);
+  });
+
   it("reads a 200 page with content", async () => {
     const p = await page({ status: 200, body: HTML });
     expect(p.data).toMatchObject({ fetched: true, status: 200, content: true });
@@ -41,6 +46,10 @@ describe("a page counts as read only when it shows something", () => {
     ["200 with an empty body", { status: 200, body: "" }],
     ["200 with an empty document", { status: 200, body: "<html><head><title></title></head><body>\n</body></html>" }],
     ["200 application/octet-stream", { status: 200, contentType: "application/octet-stream", body: "" }],
+    ["200 application/json", { status: 200, contentType: "application/json", body: '{"status":"ok","message":"Welcome to our service, everything is fine here."}' }],
+    ["200 text/plain", { status: 200, contentType: "text/plain; charset=utf-8", body: "Welcome to our service, everything is fine here." }],
+    ["200 text/javascript", { status: 200, contentType: "text/javascript", body: "document.write('<p>Welcome to our service, everything is fine here.</p>')" }],
+    ["200 without a content type", { status: 200, contentType: "", body: "<html><body><p>Welcome to our service, everything is fine here.</p></body></html>" }],
   ] as const) {
     it(`does not read ${name}`, async () => {
       const p = await page(res);
