@@ -5,6 +5,9 @@
 //
 // One round trip per check:
 //   INCR + PEXPIRE  mh:mcp:rl:<bucket>:<caller>:<window start>   fixed 10-minute window
+//     Every request sets the counter to expire 11 minutes later (window + 60 s), so a counter
+//     stays at most 11 minutes after the last request in its window, and at most 21 minutes
+//     after its window started.
 //   HINCRBY + EXPIRE mh:mcp:usage:<key id>:<YYYY-MM> <kind>       usage per managed key
 //   HINCRBY + EXPIRE mh:mcp:usage:all:<YYYY-MM> <kind>            usage of the whole endpoint
 // A refused check takes its usage increments back, so usage counts accepted checks only.
