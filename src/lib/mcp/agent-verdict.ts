@@ -7,10 +7,10 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import type { Fused } from "@/lib/analyzers/fusion";
+import { pageRead, vouchedFor, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
+import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import { signalText } from "@/lib/signal-text";
 
 export type Decision = "allow" | "ask" | "deny";
@@ -92,11 +92,6 @@ const TEXT = {
 
 const fillIn = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
 
-/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
-function vouchedFor(signals: Signal[]): boolean {
-  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
-}
-
 /** What the loaded page asks for: forms in the fetched and the rendered page, and what the AI analyst saw. */
 export function pageRequests(layers: LayerResult[]): DataRequest[] {
   const out = new Set<DataRequest>();
@@ -135,7 +130,7 @@ export function agentVerdict(input: {
   const page = layers.find((l) => l.layer === "page");
   const pageData = page?.data as PageData | undefined;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
-  const loaded = page?.status === "ok" && Boolean(pageData?.fetched);
+  const loaded = pageRead(layers);
   const finalUrl = render?.finalUrl ?? pageData?.finalUrl ?? null;
 
   const skipped = new Set<string>();
@@ -148,12 +143,13 @@ export function agentVerdict(input: {
   const conflict = intentConflict(input.intent, requests);
   const vouched = vouchedFor(signals);
 
-  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" ? "ask" : "allow";
+  // "unknown" (too little was checked, see withEvidence) is never "allow".
+  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" || result.verdict === "unknown" ? "ask" : "allow";
   let complete = true;
   let needsDeep = false;
   const extra: Reason[] = [];
 
-  if (decision === "allow" && depth === "fast" && !vouched) {
+  if ((decision === "allow" || result.verdict === "unknown") && depth === "fast" && !vouched) {
     decision = "ask";
     needsDeep = true;
     complete = false;
@@ -181,7 +177,7 @@ export function agentVerdict(input: {
         ? T.allow
         : needsDeep
           ? T.fastUnknown
-          : result.verdict === "safe" && !complete
+          : (result.verdict === "safe" || result.verdict === "unknown") && !complete
             ? T.incomplete
             : result.verdict === "safe" && conflict.length
               ? T.intentAsk

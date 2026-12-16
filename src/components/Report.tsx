@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle, ArrowDown, ArrowUp, Bot, Camera, Check, ChevronDown, Copy, Globe, KeyRound, Loader2, Lock, Radar,
-  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldQuestion, Sparkles,
+  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestion, Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
 import { useState, type ReactNode } from "react";
@@ -31,6 +31,8 @@ const VERDICT = {
   safe: { icon: ShieldCheck, text: "text-safe", border: "border-safe", bg: "bg-safe", tint: "bg-safe-soft" },
   suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn-soft" },
   dangerous: { icon: ShieldAlert, text: "text-danger", border: "border-danger", bg: "bg-danger", tint: "bg-danger-soft" },
+  // Too little was checked for a verdict: neutral, neither the green of "safe" nor a warning.
+  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-line-strong", bg: "bg-ink-muted", tint: "bg-surface-2" },
 } as const;
 
 /** Risk score as one rounded bar on a quiet track. */

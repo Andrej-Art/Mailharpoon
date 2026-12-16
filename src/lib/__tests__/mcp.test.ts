@@ -102,7 +102,7 @@ describe("MCP over HTTP", () => {
     const google = await client.callTool({ name: "check_url", arguments: { url: "https://www.google.com/", depth: "fast" } });
     expect(google.structuredContent).toMatchObject({ decision: "allow" });
     const unknown = await client.callTool({ name: "check_url", arguments: { url: "https://baeckerei-meier-muenchen.de/", depth: "fast" } });
-    expect(unknown.structuredContent).toMatchObject({ decision: "ask", needs_deep_check: true });
+    expect(unknown.structuredContent).toMatchObject({ decision: "ask", verdict: "unknown", needs_deep_check: true });
     await client.close();
   });
 

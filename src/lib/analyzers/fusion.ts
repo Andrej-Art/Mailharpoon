@@ -2,9 +2,11 @@
 // sigmoid. Blacklist hits override. Weights are expert-set from the literature and the
 // v2 evaluation (see /methodology) – deliberately transparent instead of a black box.
 import { sigmoid } from "./domain-model";
+import type { PageData } from "./page";
 import type { LayerResult, Signal } from "./types";
 
-export type Verdict = "safe" | "suspicious" | "dangerous";
+/** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
+export type Verdict = "safe" | "suspicious" | "dangerous" | "unknown";
 
 export interface Fused {
   probability: number;
@@ -161,4 +163,27 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     .slice(0, 8);
 
   return { probability, score: Math.round(probability * 100), verdict, confidence, topSignals, logit };
+}
+
+/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
+export function vouchedFor(signals: Signal[]): boolean {
+  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
+}
+
+/** Whether the content of the page was read: fetched, or loaded in the browser. */
+export function pageRead(layers: LayerResult[]): boolean {
+  const page = layers.find((l) => l.layer === "page");
+  return (page?.status === "ok" && Boolean((page.data as PageData | undefined)?.fetched)) || layers.some((l) => l.layer === "render" && l.status === "ok");
+}
+
+/**
+ * The verdict of a link check as it is shown and returned. A check that did not happen is never
+ * "safe": "safe" needs the content of the page, or a reputation that clears the site on its own.
+ * Without either (the page could not be loaded, every network check failed, only the address was
+ * read) the verdict is "unknown". Evidence for "suspicious" or "dangerous" stands as found.
+ * fuse() stays as it is, because the evaluation measures its verdict.
+ */
+export function withEvidence(result: Fused, layers: LayerResult[]): Fused {
+  if (result.verdict !== "safe" || pageRead(layers) || vouchedFor(layers.flatMap((l) => l.signals))) return result;
+  return { ...result, verdict: "unknown", confidence: "low" };
 }

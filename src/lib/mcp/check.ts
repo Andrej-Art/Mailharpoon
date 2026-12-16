@@ -5,7 +5,7 @@
 //    page model, destination after redirects, optionally the AI analyst).
 import type { Locale } from "@/i18n";
 import { analyzeBrand } from "@/lib/analyzers/brand";
-import { fuse, type Fused } from "@/lib/analyzers/fusion";
+import { fuse, withEvidence, type Fused } from "@/lib/analyzers/fusion";
 import { analyzeLexical } from "@/lib/analyzers/lexical";
 import { localReputation } from "@/lib/analyzers/reputation";
 import type { LayerResult } from "@/lib/analyzers/types";
@@ -52,7 +52,7 @@ export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale
   const { target, wrapper } = resolveTarget(opts.url);
   if (opts.depth === "fast") {
     layers = fastLayers(target);
-    result = fuse(layers);
+    result = withEvidence(fuse(layers), layers);
   } else {
     const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel }, () => {});
     layers = report.layers;

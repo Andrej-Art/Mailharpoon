@@ -2,7 +2,7 @@
 // a preliminary verdict instantly; network layers stream in as they finish.
 import { analyzeAi, type AiVerdict } from "./analyzers/ai";
 import { analyzeBrand, ownsBrand, type BrandData } from "./analyzers/brand";
-import { fuse, type Fused } from "./analyzers/fusion";
+import { fuse, withEvidence, type Fused } from "./analyzers/fusion";
 import { analyzeIntel } from "./analyzers/intel";
 import { analyzeLexical } from "./analyzers/lexical";
 import { analyzeNetwork } from "./analyzers/network";
@@ -85,7 +85,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
   const layers: LayerResult[] = [];
   const push = (l: LayerResult) => {
     layers.push(l);
-    emit({ type: "layer", layer: l, preliminary: fuse(layers) });
+    emit({ type: "layer", layer: l, preliminary: withEvidence(fuse(layers), layers) });
     return l;
   };
 
@@ -164,7 +164,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     mode: "url",
     scannedAt: new Date().toISOString(),
     target,
-    result: fuse(layers),
+    result: withEvidence(fuse(layers), layers),
     layers,
     durationMs: Date.now() - started,
     version: "0.1.0-beta",
