@@ -9,9 +9,8 @@ other sources under their own terms.
 
 **How the data is used.** The datasets below were used to train or test Mailharpoon's models.
 The repository ships the trained models (`src/lib/model/`); the models are derived from the data.
-The repository also contains a few small reference and test data files
-(`src/lib/data/tranco-top100k.json`, `ml/text-eval/en_sample.jsonl`, `ml/text-dev/en_dev.jsonl`);
-their terms are under review.
+The repository also contains a small reference data file (`src/lib/data/tranco-top100k.json`);
+its terms are under review. The English message test sets are no longer part of the repository.
 
 ## Data in the shipped models
 
