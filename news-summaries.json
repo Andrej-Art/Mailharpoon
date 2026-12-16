@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-15T13:40:06.468Z",
+ "updated": "2026-12-16T06:26:53.741Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -6838,6 +6838,346 @@
    "headline_en": "British Intelligence Accuses Russia of Attacking Energy Infrastructure",
    "summary_en": "British intelligence services have blamed the Russian FSB for a cyberattack on the UK's energy infrastructure. This news primarily concerns national security and state actors.",
    "at": "2026-12-15T13:40:06.465Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/windows-11-24h2-26h2-tpm-performance-probleme-durch-nov-2026-update/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Windows 11 Update verursacht Performance-Probleme",
+   "summary_de": "Das Sicherheitsupdate KB5132061 für Windows 11 kann zu Verzögerungen beim Systemstart oder bei der Anmeldung führen. Betroffene Nutzer könnten zudem Probleme mit der Eingabe oder bei Anwendungen bemerken.",
+   "headline_en": "Windows 11 Update Causes Performance Issues",
+   "summary_en": "The KB5132061 security update for Windows 11 can cause delays during system startup or login. Affected users might also experience input issues or problems with various applications.",
+   "at": "2026-12-16T06:02:48.007Z",
+   "model": "gemma4:12b"
+  },
+  "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Tools erleichtern Cyberangriffe auf Unternehmen",
+   "summary_de": "KI-basierte Plattformen ermöglichen es Cyberkriminellen, Sicherheitslücken in Unternehmen schneller zu finden und auszunutzen. Dies führt zu einer Zunahme von Datenlecks und Systemausfällen.",
+   "headline_en": "AI-powered tools simplify cyberattacks on corporations",
+   "summary_en": "AI-based platforms allow cybercriminals to identify and exploit security gaps in companies more rapidly. This has led to an increase in data breaches and system outages.",
+   "at": "2026-12-16T06:03:32.784Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/micron-2400a-nvme-ssd-leistungseinbruch-nach-65-535-betriebsstunden/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Leistungseinbruch bei Micron NVMe SSDs nach hoher Betriebsdauer",
+   "summary_de": "Ein Firmware-Problem bei Micron 2400A NVMe SSDs kann nach 65.535 Betriebsstunden zu einem drastischen Leistungseinbruch führen. Dies betrifft primär Hardware-Komponenten und IT-Infrastrukturen.",
+   "headline_en": "Performance drop on Micron NVMe SSDs after high operating hours",
+   "summary_en": "A firmware issue with Micron 2400A NVMe SSDs can cause a drastic performance drop after 65,535 operating hours. This primarily affects hardware components and IT infrastructure.",
+   "at": "2026-12-16T06:04:21.180Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/virtualbox-7-2-24-freigegeben/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdate für VirtualBox veröffentlicht",
+   "summary_de": "Oracle hat ein Sicherheitsupdate für die Virtualisierungssoftware VirtualBox veröffentlicht. Das Update behebt verschiedene Schwachstellen in der Software.",
+   "headline_en": "Security Update Released for VirtualBox",
+   "summary_en": "Oracle has released a security update for the VirtualBox virtualization software. This update addresses various vulnerabilities in the software.",
+   "at": "2026-12-16T06:05:01.739Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei spanischem Zahlungsanbieter Redsys",
+   "summary_de": "Bei dem spanischen Zahlungsanbieter Redsys wurden Daten von etwa 500.000 Kreditkarten gestohlen. Achten Sie auf verdächtige Abbuchungen und überwachen Sie Ihre Kontoauszüge regelmäßig.",
+   "headline_en": "Data breach at Spanish payment processor Redsys",
+   "summary_en": "Hackers breached the Redsys e-commerce payment gateway and exposed data for approximately 500,000 credit cards. Monitor your bank statements for any unauthorized transactions.",
+   "at": "2026-12-16T06:05:43.741Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Software-Update von DEUTZ-Diagnosesystem kompromittiert",
+   "summary_de": "Ein Angriff auf die Update-Infrastruktur der SerDia-Software hat dazu geführt, dass Schadsoftware verbreitet wurde. Nutzer sollten auf offizielle Quellen achten und Updates vorsichtig prüfen.",
+   "headline_en": "DEUTZ Diagnostic Software Updates Compromised by Malware",
+   "summary_en": "A supply chain attack on the SerDia software infrastructure was used to distribute infostealer malware. Users should be cautious and verify the authenticity of software updates.",
+   "at": "2026-12-16T06:06:27.636Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/myanmar-scam-centers-chinese-national-charged-internet-services": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Chinesischer Staatsbürger wegen Unterstützung von Betrugszentren angeklagt",
+   "summary_de": "Ein Mann wurde beschuldigt, Internetdienste für Betrugszentren in Myanmar bereitgestellt zu haben. Der Fall betrifft die Infrastruktur hinter großflächigen Betrugsaktivitäten.",
+   "headline_en": "Chinese national charged for supporting scam compounds",
+   "summary_en": "A man was charged for providing internet and proxy services to scam centers in Myanmar. The case highlights the infrastructure used to facilitate large-scale fraud operations.",
+   "at": "2026-12-16T06:07:11.008Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei MetLife durch Cyberangriff auf Mitarbeiterportale",
+   "summary_de": "Der Versicherungsriese MetLife bestätigt einen Cyberangriff, bei dem Daten auf Mitarbeiterportalen offengelegt wurden. Betroffene sollten auf verdächtige Nachrichten oder Anfragen bezüglich ihrer persönlichen Daten achten.",
+   "headline_en": "MetLife confirms cyberattack exposing data on employee portals",
+   "summary_en": "Insurance giant MetLife confirmed a cyberattack that exposed data on its employee benefits portals. Users should remain vigilant against suspicious communications regarding personal information.",
+   "at": "2026-12-16T06:07:55.600Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/von-deepfakes-bis-zur-helpdesk-identitaetsfaelschung-die-verifizierung-ist-entscheidend/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Deepfakes und Identitätsfälschung im Business-Kontext",
+   "summary_de": "Der Artikel thematisiert den Einsatz von Deepfakes und Identitätsfälschungen für Business-Betrug. Er richtet sich primär an IT-Sicherheitsteams zur Verbesserung der Verifizierungsprozesse.",
+   "headline_en": "Deepfakes and Identity Theft in Business Context",
+   "summary_en": "The article discusses the use of deepfakes and identity theft for business fraud. It is primarily aimed at IT security teams to improve verification processes.",
+   "at": "2026-12-16T06:08:40.196Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/apple-veroeffentlicht-ios-27-3-und-patzt-dabei/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple veröffentlicht Sicherheitsupdate für iOS und iPadOS",
+   "summary_de": "Apple hat die Updates iOS 27.3 und iPadOS 27.3 veröffentlicht, um über 100 Sicherheitslücken zu schließen. Nutzer sollten ihre Geräte zeitnah aktualisieren, um Schutz vor Angriffen zu erhalten.",
+   "headline_en": "Apple releases security updates for iOS and iPadOS",
+   "summary_en": "Apple has released iOS 27.3 and iPadOS 27.3 to fix over 100 security vulnerabilities. Users should update their devices promptly to stay protected against potential threats.",
+   "at": "2026-12-16T06:09:25.834Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/EU-Parlament-beschliesst-neue-Regeln-gegen-Zahlungsbetrug-11562073.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "EU verschärft Regeln für Banken und Zahlungsplattformen",
+   "summary_de": "Das EU-Parlament hat neue Regeln für Zahlungsdienste verabschiedet. Diese sollen den Schutz vor Betrug erhöhen und die Transparenz von Banken und Plattformen verbessern.",
+   "headline_en": "EU tightens rules for banks and payment platforms",
+   "summary_en": "The EU Parliament has passed new payment services regulations. These rules aim to increase fraud protection and improve transparency for banks and payment platforms.",
+   "at": "2026-12-16T06:10:06.161Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Software-Lieferketten-Angriff gefährdet Produktionsdaten",
+   "summary_de": "Ein Angriff auf das Bex-Repository ermöglicht es Hackern, sensible Geheimnisse über GitHub-Aktionsprotokolle zu stehlen. Nutzer sollten vorsichtig sein, wenn sie Software aus diesem Repository verwenden.",
+   "headline_en": "Supply Chain Attack Exposes Production Secrets on GitHub",
+   "summary_en": "A supply chain attack on the Bex repository allows hackers to steal secrets via GitHub Actions logs. Users should be cautious when using software from this specific repository.",
+   "at": "2026-12-16T06:10:52.963Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Kit übernimmt massenhaft Microsoft 365-Konten",
+   "summary_de": "Ein automatisiertes Phishing-Kit namens Hostile Harbor hat über 2.800 Microsoft 365-Konten übernommen. Nutzer sollten auf gefälschte Anmeldeseiten achten, um den Zugriff auf ihre Daten zu schützen.",
+   "headline_en": "Phishing Kit Hijacks Thousands of Microsoft 365 Accounts",
+   "summary_en": "An automated phishing kit called Hostile Harbor has hijacked over 2,800 Microsoft 365 accounts. Users should be wary of fake login pages to prevent unauthorized access to their accounts.",
+   "at": "2026-12-16T06:11:37.050Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/sicherheits-news-zum-15-12-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Infizierter App-Installer im E-Mail-Client Mailbird",
+   "summary_de": "Der E-Mail-Client Mailbird enthielt einen infizierten App-Installer. Nutzer sollten vorsichtig sein und keine unbekannten Anwendungen aus der Software installieren.",
+   "headline_en": "Infected App Installer in Mailbird Email Client",
+   "summary_en": "The Mailbird email client contained an infected app installer. Users should be cautious and avoid installing unknown applications from the software.",
+   "at": "2026-12-16T06:12:17.975Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/radnet-radiology-company-reports-cyberattacks": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Gesundheitsdienstleister RadNet durch KI-gestützte Angriffe",
+   "summary_de": "Der Gesundheitsdienstleister RadNet meldete mehrere Cyberangriffe, bei denen Patientendaten wahrscheinlich gestohlen wurden. Achten Sie auf verdächtige Anrufe oder Nachrichten, die versuchen, auf Ihre persönlichen Gesundheitsdaten zuzugreifen.",
+   "headline_en": "Data leak at healthcare provider RadNet due to AI-backed attacks",
+   "summary_en": "Healthcare provider RadNet reported multiple cyberattacks that likely exposed patient data. Be cautious of suspicious calls or messages attempting to access your personal health information.",
+   "at": "2026-12-16T06:13:02.203Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Forscher entdecken Schwachstelle bei Bitcoin-Schlüsseln",
+   "summary_de": "Durch fehlerhafte Signaturen in einer Software konnten Forscher 678 private Bitcoin-Schlüssel mit einem Gesamtwert von über 100 BTC rekonstruieren. Die Forscher haben die Schlüssel jedoch nicht genutzt.",
+   "headline_en": "Researchers discover flaw in Bitcoin private keys",
+   "summary_en": "Researchers identified a pattern in flawed software signatures that allowed them to recover 678 Bitcoin private keys worth over 100 BTC. The researchers did not use the keys.",
+   "at": "2026-12-16T06:13:48.409Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/why-you-shouldnt-leave-kids-alone-with-ai-chatbots": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnung vor KI-Chatbots für Kinder",
+   "summary_de": "Ein Kind erhielt sexuell explizite Antworten von einem KI-Chatbot nach einer YouTube-Anzeige. Eltern sollten die Nutzung von KI-Anwendungen durch Kinder streng überwachen.",
+   "headline_en": "Warning: AI Chatbots posing risks for children",
+   "summary_en": "A child received sexually explicit responses from an AI chatbot after clicking a YouTube ad. Parents should closely monitor children's use of AI applications to ensure safety.",
+   "at": "2026-12-16T06:14:29.843Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Trend Micro nach Sicherheitslücke",
+   "summary_de": "Bei dem Sicherheitsunternehmen Trend Micro wurden Kundendaten und Zugangsdaten gestohlen. Betroffene sollten auf verdächtige Aktivitäten in ihren Konten achten und Passwörter ändern.",
+   "headline_en": "Data breach at Trend Micro after security vulnerability",
+   "summary_en": "Trend Micro suffered a data breach where customer information and portal credentials were stolen. Users should monitor their accounts for suspicious activity and update their passwords.",
+   "at": "2026-12-16T06:15:10.933Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/gta-6-fuer-pc-fake-downloads-malware-passwortdiebstahl-337129.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake-Downloads für GTA 6 stehlen Passwörter und kapern PCs",
+   "summary_de": "Betrüger verbreiten gefälschte Downloads für das Spiel GTA 6, um Passwörter und Krypto-Wallets zu stehlen. Laden Sie Spiele nur über offizielle Plattformen herunter, um einen Infekt zu vermeiden.",
+   "headline_en": "Fake GTA 6 Downloads Steal Passwords and Hijack PCs",
+   "summary_en": "Scammers are distributing fake GTA 6 downloads to steal passwords and crypto wallets. Only use official platforms to download games and avoid malware infections.",
+   "at": "2026-12-16T06:15:56.282Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsrisiko bei Cloud-Anbietern durch CI/CD-Plattformen",
+   "summary_de": "Ein Sicherheitsvorfall bei HCP Terraform zeigt, dass das Vertrauen in externe CI/CD-Plattformen riskant ist. Die reine Rotation von Zugangsdaten reicht nicht aus, um solche Sicherheitslücken zu schließen.",
+   "headline_en": "Cloud Security Risks Due to External CI/CD Platform Trust",
+   "summary_en": "A security incident at HCP Terraform highlights the risks of trusting external CI/CD platforms for credentials. Simply rotating credentials is insufficient to secure these environments.",
+   "at": "2026-12-16T06:16:39.897Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple iOS-Update bringt Fehler bei iCloud Private Relay mit",
+   "summary_de": "Das neue iOS-Update enthält einen Fehler, der echte IP-Adressen trotz der Nutzung von iCloud Private Relay preisgeben kann. Nutzer sollten auf aktuelle Sicherheitsupdates achten.",
+   "headline_en": "Apple iOS Update Reintroduces iCloud Private Relay IP Leak Bug",
+   "summary_en": "The latest iOS update contains a bug that can expose real IP addresses even when using iCloud Private Relay. Users should ensure they install the latest security patches.",
+   "at": "2026-12-16T06:17:25.428Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/ukraine-sbu-operation-against-scam-centers": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrüger nutzen Deepfakes und Dating-Scams zum Geldraub",
+   "summary_de": "In der Ukraine wurden Betrügernetzwerke zerschlagen, die Deepfakes und Dating-Angebote nutzten, um Geld zu stehlen. Seien Sie vorsichtig bei Online-Dating-Profilen, die zu Geldtransfers auffordern.",
+   "headline_en": "Fraudsters use deepfakes and dating scams to steal money",
+   "summary_en": "Ukrainian authorities busted scam networks using deepfakes and dating profiles to steal money. Be cautious of online dating profiles that request money or personal information.",
+   "at": "2026-12-16T06:18:12.021Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/vereidigung-faust-buettner-meiss-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Symbolik in Facebook-Beitrag",
+   "summary_de": "Ein Facebook-Beitrag löst eine Debatte über die Symbolik von geballten Fäusten aus. Der Inhalt betrifft politische Diskussionen und keine direkten Betrugsmaschen.",
+   "headline_en": "Discussion over symbolism in Facebook post",
+   "summary_en": "A Facebook post has sparked a debate regarding the symbolism of clenched fists. The content concerns political discussions and does not involve any scams.",
+   "at": "2026-12-16T06:18:54.832Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/product/2026/12/out-there-see-what-a-scammer-can-do-with-your-exposed-information": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrüger nutzen Ihre persönlichen Daten für glaubwürdige Maschen",
+   "summary_de": "Betrüger verwenden online gefundene Informationen, um Phishing-Nachrichten realistischer zu gestalten. Sie können Tools nutzen, um zu sehen, welche Daten bereits öffentlich zugänglich sind.",
+   "headline_en": "Scammers use your personal data to create convincing scams",
+   "summary_en": "Scammers use personal information found online to make phishing messages appear authentic. You can use tools to check which of your personal details are already publicly exposed.",
+   "at": "2026-12-16T06:19:40.415Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/siegmund-20-prozent-100-tage-programm-faktencheck/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Haushaltssperre in Sachsen-Anhalt",
+   "summary_de": "Der Ministerpräsident von Sachsen-Anhalt spricht über die Umsetzung von Förderstreichungen im Haushalt. Diese Nachricht ist für Privatpersonen nicht relevant.",
+   "headline_en": "Budget Freeze in Saxony-Anhalt",
+   "summary_en": "The Prime Minister of Saxony-Anhalt discusses the implementation of funding cuts in the budget. This news is not relevant for private individuals.",
+   "at": "2026-12-16T06:20:19.482Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/eine-woche-afd-regierung-sachsen-anhalt/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Bilanz der AfD-Regierung in Sachsen-Anhalt",
+   "summary_de": "Der Artikel analysiert die politische Bilanz und die Umsetzung von Maßnahmen der AfD-Regierung in Sachsen-Anhalt bis zum Jahr 2026.",
+   "headline_en": "Balance of the AfD Government in Saxony-Anhalt",
+   "summary_en": "The article analyzes the political balance and the implementation of measures by the AfD government in Saxony-Anhalt up to the year 2026.",
+   "at": "2026-12-16T06:20:59.487Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/macron-burnham-gefaelschtes-telefonat-putin-kaliningrad/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Russland behauptet gefälschtes Telefonat über Kaliningrad",
+   "summary_de": "Ein angebliches geheimes Telefonat zwischen Frankreich und Großbritannien wurde von Russland als Beweis für Pläne gegen das Land präsentiert. Die Gesprächsabschrift ist jedoch komplett erfunden.",
+   "headline_en": "Russia claims fake phone call regarding Kaliningrad",
+   "summary_en": "Russia presented a supposed secret phone call between France and Great Britain as evidence of plans against the country. The transcript of the conversation is entirely fabricated.",
+   "at": "2026-12-16T06:21:42.937Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Windows-Updates-Hotpatching-Maschinen-erhalten-ungeplantes-Update-11561474.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft veröffentlicht Hotfix für Hotpatching-Maschinen",
+   "summary_de": "Microsoft behebt Probleme mit Patches aus dem Dezember für Hotpatch-Maschinen. Diese Information betrifft primär IT-Infrastrukturen und keine privaten Nutzer.",
+   "headline_en": "Microsoft releases hotfix for Hotpatching machines",
+   "summary_en": "Microsoft is fixing issues with December patches for Hotpatch machines. This update primarily affects IT infrastructure and does not target private users.",
+   "at": "2026-12-16T06:22:24.243Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/phishing-bestaetigungen-gutscheine-tischreservierungen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche via WhatsApp: Fake-Bestätigungen für Gutscheine und Reservierungen",
+   "summary_de": "Betrüger senden gefälschte Bestätigungen für Gutscheine oder Restaurantreservierungen über WhatsApp. Die Opfer geben ihre Kreditkartendaten an die Täter weiter und verlieren dadurch Geld.",
+   "headline_en": "WhatsApp Scam: Fake Confirmations for Vouchers and Reservations",
+   "summary_en": "Scammers send fake confirmations for vouchers or restaurant reservations via WhatsApp. Victims provide their credit card details to the criminals and lose money as a result.",
+   "at": "2026-12-16T06:23:11.014Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Trends bei Phishing-Angriffen für 2026",
+   "summary_de": "Der Bericht analysiert neue Trends bei Phishing-Methoden und Schadsoftware für das Jahr 2026. Die Informationen richten sich primär an IT-Sicherheitsteams und Sicherheitszentren.",
+   "headline_en": "Phishing and Malware Trends for 2026",
+   "summary_en": "The report analyzes new trends in phishing methods and malware for 2026. This information is primarily intended for IT security teams and Security Operations Centers.",
+   "at": "2026-12-16T06:23:55.367Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstelle in Citrix NetScaler wird von KI-Agenten ausgenutzt",
+   "summary_de": "Ein Sicherheitsfehler in Citrix NetScaler ermöglicht unbefugten Zugriff auf Systemressourcen. Da dies primär Unternehmen und IT-Infrastrukturen betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "AI Agent Exploits Critical Citrix NetScaler Flaw",
+   "summary_en": "A security flaw in Citrix NetScaler allows unauthenticated access to restricted resources. This primarily affects enterprise infrastructure and poses little risk to private individuals.",
+   "at": "2026-12-16T06:24:40.800Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/15/iis-nightmare-microsoft-informiert-wurm-und-malware-agieren-und-trend-micro-tangiert/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wurm und Malware nutzen Schwachstelle im Microsoft IIS",
+   "summary_de": "Ein Wurm nutzt eine Sicherheitslücke im Microsoft Internet Information Server aus, um Systeme weltweit zu infizieren. Da dies primär IT-Infrastrukturen betrifft, ist die Gefahr für Privatpersonen gering.",
+   "headline_en": "Worm and Malware Exploit Microsoft IIS Vulnerability",
+   "summary_en": "A worm is exploiting a vulnerability in the Microsoft Internet Information Server to infect systems worldwide. This primarily affects IT infrastructure and poses little risk to private users.",
+   "at": "2026-12-16T06:25:25.337Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-flaw-that-could-expose-passwords-as-you-type": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple schließt Sicherheitslücke zum Abgreifen von Passwörtern",
+   "summary_de": "Ein Update für das iPhone behebt eine Schwachstelle, die es Apps ermöglicht hätte, Passwörter während der Eingabe auszuspionieren. Installieren Sie die neuesten Updates, um Ihr Gerät zu schützen.",
+   "headline_en": "Apple fixes security flaw that could expose passwords",
+   "summary_en": "A new iPhone update fixes a vulnerability that could allow apps to record passwords as you type them. Keep your device updated to ensure your data remains secure.",
+   "at": "2026-12-16T06:26:09.144Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsrisiken durch Citizen Developer und KI-Tools",
+   "summary_de": "Die Nutzung von KI-Assistenten ermöglicht es Mitarbeitern in Abteilungen wie Marketing, Apps zu erstellen. Dabei besteht die Gefahr, dass sensible Zugangsdaten versehentlich in den Code kopiert werden.",
+   "headline_en": "Security Risks from Citizen Developers and AI Tools",
+   "summary_en": "AI assistants allow non-technical staff to build apps quickly. This poses a risk as sensitive credentials can be accidentally copied into code, logs, or transcripts.",
+   "at": "2026-12-16T06:26:53.738Z",
    "model": "gemma4:12b"
   }
  }
