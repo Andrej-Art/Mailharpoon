@@ -175,3 +175,48 @@ browser("when loading runs into the time limit", () => {
     }, 90_000);
   }
 });
+
+// Form fields: a visible field a visitor can fill in counts from 8 x 8 pixels, whatever the page
+// says in words; buttons and fields that are hidden or lie outside the window do not.
+const field = (attrs: string, style = "") => `<input ${attrs} style="${style}">`;
+const form = (inner: string) => `<form action="/x">${inner}</form>`;
+const tiny = (w: number, h: number) => field('name="a"', `width:${w}px;height:${h}px;padding:0;border:0`);
+const many = (n: number, one: string) => Array.from({ length: n }, () => one).join("");
+
+const fieldCases: [string, Fixture, boolean][] = [
+  ["a login form without any text", { body: html(form('<input name="u"><input type="password" name="p">')) }, true],
+  ["a single password field", { body: html(form('<input type="password" name="p">')) }, true],
+  ["a search field without a form around it", { body: html('<input type="search" name="q">') }, true],
+  ["a textarea", { body: html(form('<textarea name="m"></textarea>')) }, true],
+  ["a select", { body: html(form('<select name="s"><option>a</option></select>')) }, true],
+  ["a field of 8x8 pixels", { body: html(form(tiny(8, 8))) }, true],
+  ["a field of 7x7 pixels", { body: html(form(tiny(7, 7))) }, false],
+  ["a field of 8x7 pixels", { body: html(form(tiny(8, 7))) }, false],
+  ["a field of 4x4 pixels", { body: html(form(tiny(4, 4))) }, false],
+  ["a field with display:none", { body: html(form(field('name="a"', "display:none"))) }, false],
+  ["a field with visibility:hidden", { body: html(form(field('name="a"', "visibility:hidden"))) }, false],
+  ["a field with opacity:0", { body: html(form(field('name="a"', "opacity:0"))) }, false],
+  ["a field with the attribute hidden", { body: html(form('<input name="a" hidden>')) }, false],
+  ["a field inside a form with display:none", { body: html('<form style="display:none"><input name="a"></form>') }, false],
+  ["a field inside an element with display:none", { body: html(form('<div style="display:none"><input name="a"></div>')) }, false],
+  ["a field far to the right of the window", { body: html(form(field('name="a"', "position:absolute;left:3000px;top:10px"))) }, false],
+  ["a field of type hidden", { body: html(form('<input type="hidden" name="a">')) }, false],
+  ["a form with only a submit button", { body: html(form('<input type="submit" value="Go">')) }, false],
+  ["a form with only a button element", { body: html(form("<button>Go</button>")) }, false],
+  ["a form with only button, reset and image inputs", { body: html(form(`<input type="button" value="a"><input type="reset">${'<input type="image" src="' + PNG + '" width="10" height="10">'}`)) }, false],
+  ["a hidden field next to a visible field", { body: html(form('<input type="hidden" name="a"><input name="b">')) }, true],
+  ["a field with aria-hidden=true that is visible", { body: html(form('<input name="a" aria-hidden="true">')) }, true],
+  ["199 hidden fields and then a visible one (the 200th)", { body: html(form(many(199, '<input type="hidden">') + '<input name="v">')) }, true],
+  ["300 hidden fields and then a visible one (behind the limit of 200)", { body: html(form(many(300, field('name="a"', "display:none")) + '<input name="v">')) }, false],
+  ["ordinary text with a search form", { body: html(`<h1>Bakery</h1><p>Fresh bread every morning from six o'clock.</p>${form('<input type="search" name="q">')}`) }, true],
+];
+
+browser("what the browser check reads as a form field", () => {
+  for (const [name, fixture, reads] of fieldCases) {
+    it(`${reads ? "reads" : "does not read"}: ${name}`, async () => {
+      const r = await run(fixture);
+      expect(r.layer.status, String(r.layer.note)).toBe("ok");
+      expect({ content: r.content, read: r.read }).toEqual({ content: reads, read: reads });
+    }, 90_000);
+  }
+});
