@@ -4,6 +4,8 @@
 // original: characters, links, and the message check's verdict (AI and link fetching off).
 // Usage: npm run build && npx next start -p 3005, then
 //        npx tsx scripts/eval-ocr.mts [http://localhost:3005] [--verbose] [--de] [--styles sms-light,mail]
+// The English rows need MH_TEXT_EVAL_EN, the folder text/eval-en of the private data repository; without it,
+// only the German messages are used.
 // Needs Playwright with Chromium.
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,9 +21,13 @@ const verbose = process.argv.includes("--verbose");
 const { chromium } = createRequire(import.meta.url)("playwright") as any;
 
 type Row = { label: number; text: string; lang: "de" | "en" };
-const load = (f: string, lang: "de" | "en") => readFileSync(new URL(`../ml/text-eval/${f}`, import.meta.url), "utf8").trim().split("\n").map((l) => ({ ...JSON.parse(l), lang }) as Row);
+const load = (path: string | URL, lang: "de" | "en") => readFileSync(path, "utf8").trim().split("\n").map((l) => ({ ...JSON.parse(l), lang }) as Row);
+const english = process.argv.includes("--de") ? undefined : process.env.MH_TEXT_EVAL_EN;
 // All German handcrafted messages; the English sample is pre-tokenised spam, so only every 5th row.
-const rows = [...load("de_handcrafted.jsonl", "de"), ...(process.argv.includes("--de") ? [] : load("en_sample.jsonl", "en").filter((_, i) => i % 5 === 0))];
+const rows = [
+  ...load(new URL("../ml/text-eval/de_handcrafted.jsonl", import.meta.url), "de"),
+  ...(english ? load(join(english, "en_sample.jsonl"), "en").filter((_, i) => i % 5 === 0) : []),
+];
 const stylesArg = process.argv.indexOf("--styles");
 const only = stylesArg > 0 ? process.argv[stylesArg + 1].split(",") : null;
 

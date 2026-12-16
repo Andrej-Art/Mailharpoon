@@ -23,7 +23,7 @@ Deutsch.
 | [`../integrations/claude-code/`](../integrations/claude-code/README.md) | Link-Wächter für Claude Code: Einrichtung, Abdeckung, Grenzen (Englisch) |
 | [`../ml/`](../ml/) | Training der Modelle in Python und die Modellkarten (`*-card.json`) |
 | [`../ml/eval-history/`](../ml/eval-history/) | Ergebnisse des Wochentests, eine Datei je Lauf |
-| [`../ml/text-eval/`](../ml/text-eval/README.md) | Testsätze für die Nachrichtenprüfung (Englisch) |
+| [`../ml/text-eval/`](../ml/text-eval/README.md) | Testsätze für die Nachrichtenprüfung (deutsche Beispiele; die englischen liegen im privaten Daten-Repository) |
 | [`../scripts/bench-agent/`](../scripts/bench-agent/README.md), [`../scripts/bench-mcps/`](../scripts/bench-mcps/README.md) | Messaufbauten (Englisch) |
 | [`../SECURITY_TESTPLAN.md`](../SECURITY_TESTPLAN.md) | Testplan für die Sicherheitsprüfung (Englisch) |
 | [`../reports/`](../reports/) | Berichte und Messprotokolle mit Datum. Sie geben den Stand ihres Datums wieder |
