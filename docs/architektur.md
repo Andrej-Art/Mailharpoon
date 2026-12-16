@@ -100,7 +100,7 @@ Danach prüft `withEvidence` in derselben Datei, ob genug geprüft wurde, um „
 Sonst lautet das Urteil „Keine Aussage möglich“ (`unknown`), ohne Wert. „Verdächtig“ und
 „gefährlich“ bleiben, wie gefunden. Das gilt für Website, Bericht und MCP-Server gleichermaßen
 (`scan.ts`, `mcp/check.ts`). `fuse` selbst ist unverändert; der Wochentest misst weiter dessen
-Urteil. Die Gründe im Bericht kommen aus `src/lib/checks.ts` und `src/lib/signal-text.ts`.
+Wert an den Schwellen. Die Gründe im Bericht kommen aus `src/lib/checks.ts` und `src/lib/signal-text.ts`.
 
 ### 2.4 Nachrichtenprüfung
 
@@ -199,7 +199,7 @@ Plattform-Betreiber und Wortlisten (je unter 6 KB).
 | `weekly-eval.yml` | montags 05:00 UTC | Wochentest ohne KI und Warnlisten, schreibt `ml/eval-history/` | 45 min |
 | `private-jobs.yml` | täglich 07:15 UTC (Domain-Modell), sonntags 03:00 UTC (Nachrichtendaten) | führt Skripte des Daten-Repositorys aus | 180 min |
 | `archive-feeds.yml` | täglich 06:30 UTC | archiviert den Phishing-Feed im Daten-Repository | 10 min |
-| `news.yml` | alle 3 Stunden | Zusammenfassungen mit einem lokalen offenen Modell auf der CPU, Ablage auf Zweig `news-data` | 150 min |
+| `news.yml` | alle 3 Stunden | Zwei Jobs: `summarise` schreibt die Zusammenfassungen mit einem lokalen offenen Modell auf der CPU (mit Caches, nur Leserecht) und gibt das Ergebnis als Artefakt weiter; `store` (Schreibrecht, kein Cache, keine Installation) prüft die Datei mit `scripts/check-news-summaries.mjs` und pusht sie auf den Zweig `news-data`, nur von `main` | 150 min (`store` 10 min) |
 | `news-models.yml` | von Hand, Push auf `claude/**` | vergleicht Modelle für die News | 120 min |
 | `page-text-eval.yml` | von Hand, Push auf `claude/**` | Livetest des Seitentext-Modells | 120 min |
 | `agent-eval.yml` | von Hand | Vergleich eines Agenten mit und ohne Mailharpoon | 120 min |
@@ -276,9 +276,9 @@ den MCP-Server.
 
 - **Ohne jeden Schlüssel lauffähig.** Ohne Schlüssel laufen alle Schichten außer Web Risk
   oder Safe Browsing, URLhaus, KI und visueller Markenprüfung; diese melden `skipped`.
+  Die gebündelten Modelle und Daten reichen für `fast` ganz ohne Netz.
 - **OpenPhish ist abschaltbar.** Wer den Feed nicht nutzen darf oder will, setzt
   `OPENPHISH_ENABLED=0` (`src/lib/feeds.ts`).
-  Die gebündelten Modelle und Daten reichen für `fast` ganz ohne Netz.
 - **Chrome wird gebraucht**, sonst setzt `render` aus (`renderEnabled` in
   `render/browser.ts`). Mit `RENDER_DISABLED=1` lässt es sich abschalten.
 - **Redis ist optional.** Ohne Redis zählen Grenzen je Prozess, Kontingente je Schlüssel
