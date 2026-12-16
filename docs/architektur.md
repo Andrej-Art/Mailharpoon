@@ -257,7 +257,7 @@ den MCP-Server.
 ## 5. Schwächen des Aufbaus
 
 Hier stehen Schwächen, die den Aufbau betreffen. Jede hat eine Zahl oder ist als Vermutung
-gekennzeichnet. Schwächen mit Sicherheitsbezug stehen nicht in dieser öffentlichen Datei.
+gekennzeichnet.
 
 1. **Kein Zeitpuffer in der gründlichen Prüfung.** Die Zeitgrenzen der Schichten, die
    nacheinander laufen, ergeben im ungünstigsten Fall 60 s und damit genau die Laufzeitgrenze
