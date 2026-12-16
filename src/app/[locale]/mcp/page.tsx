@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Bot, Check, Gauge, KeyRound, Server, ShieldAlert, ShieldCheck, Terminal, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, Check, KeyRound, Server, ShieldAlert, ShieldCheck, Terminal, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
 import { MCP_EXAMPLE, MCP_PAGE } from "@/content/mcp-page";
@@ -23,7 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const ENDPOINT = `${SITE_URL}/api/mcp`;
 const DOCS = `${REPO_URL}#mcp-server-for-ai-agents`;
-const REPORT = `${REPO_URL}/blob/main/reports/${encodeURIComponent("Phishing MCPs im Vergleich.md")}`;
 const GUARD_DOCS = `${REPO_URL}/tree/main/integrations/claude-code`;
 const GUARD_INSTALL = "/plugin install mailharpoon-guard --marketplace Andrej-Art/Mailharpoon";
 /** Sources are web addresses, or "repo:<path>" for a file in this repository. */
@@ -191,28 +190,6 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
               <Code label={p.setupOther}>{SETUP.other}</Code>
             </div>
             <Code label={p.setupLocal}>{SETUP.local}</Code>
-          </div>
-        </Window>
-
-        <Window title={p.measureTitle} hideTitle>
-          <div className="space-y-6">
-            <H2 icon={Gauge}>{p.measureTitle}</H2>
-            <p className="measure text-[18px] leading-[1.65] text-muted">{p.measureLead}</p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {p.measure.map(([what, ours, others]) => (
-                <div key={what} className="border border-line-strong bg-panel-2 p-5">
-                  <p className="text-[18px] leading-[1.65] text-fg">{what}</p>
-                  <p className="mt-4 flex items-baseline gap-4">
-                    <span className="font-mono text-[clamp(2rem,4vw,2.8rem)] leading-none font-bold text-harpoon">{ours}</span>
-                    <span className="font-mono text-lg text-dim">{others}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="text-body text-muted">
-              {p.measureNote}{" "}
-              <a href={REPORT} target="_blank" rel="noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{p.measureLink} ↗</a>
-            </p>
           </div>
         </Window>
 

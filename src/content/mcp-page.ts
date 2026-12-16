@@ -1,5 +1,4 @@
 // Text of the developer page /[locale]/mcp: Mailharpoon as an MCP server for AI agents.
-// Figures come from reports/Phishing MCPs im Vergleich.md (measured 12 Dec 2026).
 import type { Locale } from "@/i18n";
 
 export interface McpPage {
@@ -34,11 +33,6 @@ export interface McpPage {
   setupClaude: string;
   setupOther: string;
   setupLocal: string;
-  measureTitle: string;
-  measureLead: string;
-  measure: [string, string, string][];
-  measureNote: string;
-  measureLink: string;
   optionsTitle: string;
   optionsLead: string;
   /** `link`: access = request a key, more = ask for a larger quota, docs = self-hosting guide on GitHub. */
@@ -124,14 +118,6 @@ const de: McpPage = {
   setupClaude: "Claude Code",
   setupOther: "Cursor und andere Clients mit HTTP-Unterstützung",
   setupLocal: "Lokal aus dem Quellcode, über stdio",
-  measureTitle: "Gemessen, nicht versprochen",
-  measureLead: "Vergleich mit fünf quelloffenen Phishing-MCP-Servern auf denselben 2.219 Links, gemessen am 12. Dezember 2026. Alle Server bewerten hier nur die Adresse.",
-  measure: [
-    ["Frische Phishing-Links (OpenPhish, 2. bis 12. Dezember) mindestens als verdächtig erkannt", "90 %", "0 bis 9 %"],
-    ["Erkannt bei höchstens 1 % Fehlalarmen auf 1.000 echten Seiten", "84 %", "39 % (bester andere)"],
-  ],
-  measureNote: "Linke Zahl: Mailharpoon, Prüfung „fast“. Rechte Zahl: die anderen Server.",
-  measureLink: "Bericht mit Methode und Skripten",
   optionsTitle: "Cloud-Dienst oder selbst hosten",
   optionsLead: "Mailharpoon gibt es auf zwei Wegen: als Dienst, den wir betreiben, mit einem freien Kontingent zum Ausprobieren, oder als Open-Source-Software auf Ihrem eigenen Server.",
   options: [
@@ -245,14 +231,6 @@ const en: McpPage = {
   setupClaude: "Claude Code",
   setupOther: "Cursor and other clients with HTTP support",
   setupLocal: "Locally from the source code, over stdio",
-  measureTitle: "Measured, not promised",
-  measureLead: "Compared with five open-source phishing MCP servers on the same 2,219 links, measured on 12 December 2026. All servers judge only the address here.",
-  measure: [
-    ["Fresh phishing links (OpenPhish, 2 to 12 December) rated at least suspicious", "90 %", "0 to 9 %"],
-    ["Detected at no more than 1 % false alarms on 1,000 genuine pages", "84 %", "39 % (best other)"],
-  ],
-  measureNote: "Left: Mailharpoon, “fast” check. Right: the other servers.",
-  measureLink: "Report with method and scripts",
   optionsTitle: "Cloud service or self-hosted",
   optionsLead: "Mailharpoon comes in two ways: as a service we run, with a free quota to try it, or as open-source software on your own server.",
   options: [
