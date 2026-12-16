@@ -7,10 +7,10 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import type { Fused } from "@/lib/analyzers/fusion";
+import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
+import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import { signalText } from "@/lib/signal-text";
 
 export type Decision = "allow" | "ask" | "deny";
@@ -72,6 +72,7 @@ const TEXT = {
     incomplete: "Die Seite konnte nicht geprüft werden ({score}/100). Später erneut versuchen oder die Person fragen.",
     addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
     notLoaded: "Die Seite ließ sich nicht laden ({error}), ihr Inhalt ist daher ungeprüft.",
+    noContent: "Antwort ohne Inhalt",
     conflict: "Die Seite verlangt {what}, was für die angegebene Aufgabe nicht nötig erscheint.",
     intentAsk: "Keine Phishing-Merkmale ({score}/100), aber die Seite verlangt {what}, was die Aufgabe nicht braucht: erst die Person fragen.",
     req: { password: "ein Passwort", payment_card: "Kartendaten", bank_details: "Bankdaten", one_time_code: "einen Bestätigungscode", crypto_wallet: "Zugriff auf eine Krypto-Wallet", personal_data: "persönliche Daten" },
@@ -84,6 +85,7 @@ const TEXT = {
     incomplete: "The page could not be checked ({score}/100). Try again later or ask the person.",
     addressOnly: "Only the address was checked, not the content of the page.",
     notLoaded: "The page could not be loaded ({error}), so its content is unchecked.",
+    noContent: "answer without content",
     conflict: "The page asks for {what}, which the stated task does not seem to need.",
     intentAsk: "No signs of phishing ({score}/100), but the page asks for {what}, which the task does not need: ask the person first.",
     req: { password: "a password", payment_card: "card details", bank_details: "bank details", one_time_code: "a one-time code", crypto_wallet: "access to a crypto wallet", personal_data: "personal data" },
@@ -91,11 +93,6 @@ const TEXT = {
 } as const;
 
 const fillIn = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
-
-/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
-function vouchedFor(signals: Signal[]): boolean {
-  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
-}
 
 /** What the loaded page asks for: forms in the fetched and the rendered page, and what the AI analyst saw. */
 export function pageRequests(layers: LayerResult[]): DataRequest[] {
@@ -130,12 +127,11 @@ export function agentVerdict(input: {
   const { result, layers, depth, locale } = input;
   const T = TEXT[locale];
   const dict = getDict(locale);
-  const signals = layers.flatMap((l) => l.signals);
 
   const page = layers.find((l) => l.layer === "page");
   const pageData = page?.data as PageData | undefined;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
-  const loaded = page?.status === "ok" && Boolean(pageData?.fetched);
+  const loaded = pageRead(layers);
   const finalUrl = render?.finalUrl ?? pageData?.finalUrl ?? null;
 
   const skipped = new Set<string>();
@@ -146,14 +142,15 @@ export function agentVerdict(input: {
 
   const requests = depth === "deep" ? pageRequests(layers) : [];
   const conflict = intentConflict(input.intent, requests);
-  const vouched = vouchedFor(signals);
+  const vouched = clearedByReputation(layers, input.checkedUrl);
 
-  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" ? "ask" : "allow";
+  // "unknown" (too little was checked, see withEvidence) is never "allow".
+  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" || result.verdict === "unknown" ? "ask" : "allow";
   let complete = true;
   let needsDeep = false;
   const extra: Reason[] = [];
 
-  if (decision === "allow" && depth === "fast" && !vouched) {
+  if ((decision === "allow" || result.verdict === "unknown") && depth === "fast" && !vouched) {
     decision = "ask";
     needsDeep = true;
     complete = false;
@@ -162,7 +159,9 @@ export function agentVerdict(input: {
   if (depth === "deep" && !loaded && !vouched && result.verdict !== "dangerous") {
     complete = false;
     if (decision === "allow") decision = "ask";
-    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? page?.note ?? "?" }), weight: 0 });
+    // An answer that showed nothing names its status, or that it was empty.
+    const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? T.noContent : `HTTP ${pageData.status}`) : null;
+    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? answered ?? page?.note ?? "?" }), weight: 0 });
   }
   if (conflict.length) {
     if (decision === "allow") decision = "ask";
@@ -181,7 +180,7 @@ export function agentVerdict(input: {
         ? T.allow
         : needsDeep
           ? T.fastUnknown
-          : result.verdict === "safe" && !complete
+          : (result.verdict === "safe" || result.verdict === "unknown") && !complete
             ? T.incomplete
             : result.verdict === "safe" && conflict.length
               ? T.intentAsk

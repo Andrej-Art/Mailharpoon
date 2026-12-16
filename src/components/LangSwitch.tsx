@@ -15,8 +15,9 @@ export function LangSwitch({ to, href }: { to: Locale; href: string }) {
       onClick={() => {
         document.cookie = `${LANG_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax; secure`;
       }}
-      className="focus-ring border border-line-strong px-1.5 uppercase hover:border-harpoon hover:text-fg"
-      aria-label={to === "de" ? "Deutsch" : "English"}
+      className="focus-ring grid size-11 place-items-center rounded-[10px] text-ink-muted hover:bg-surface-2 hover:text-ink text-[14px] font-semibold uppercase"
+      // The name starts with the visible "DE"/"EN" so voice control users can say what they see.
+      aria-label={to === "de" ? "DE – Deutsch" : "EN – English"}
     >
       {to}
     </Link>

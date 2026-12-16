@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle, ArrowDown, ArrowUp, Bot, Camera, Check, ChevronDown, Copy, Globe, KeyRound, Loader2, Lock, Radar,
-  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldQuestion, Sparkles,
+  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestion, Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
 import { useState, type ReactNode } from "react";
@@ -19,6 +19,7 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
+import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
@@ -26,27 +27,27 @@ const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page",
 const OPTIONAL_LAYERS: Layer[] = ["render", "pagemodel", "redirect", "visual"];
 const MESSAGE_LAYERS: Layer[] = ["message", "wording", "sender", "links", "ai"];
 
+// Verdict colours are reserved for verdicts (DESIGN.md): colour, icon and word always together.
 const VERDICT = {
-  safe: { icon: ShieldCheck, text: "text-ok", border: "border-ok", bg: "bg-ok", tint: "bg-ok/[0.07]" },
-  suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn/[0.07]" },
-  dangerous: { icon: ShieldAlert, text: "text-bad", border: "border-bad", bg: "bg-bad", tint: "bg-bad/[0.08]" },
+  safe: { icon: ShieldCheck, text: "text-safe", border: "border-safe", bg: "bg-safe", tint: "bg-safe-soft" },
+  suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn-soft" },
+  dangerous: { icon: ShieldAlert, text: "text-danger", border: "border-danger", bg: "bg-danger", tint: "bg-danger-soft" },
+  // Too little was checked for a verdict: neutral, neither the green of "safe" nor a warning.
+  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-control", bg: "bg-ink-muted", tint: "bg-surface-2" },
 } as const;
 
-/** 20-segment block meter, like a terminal progress bar. */
-function Meter({ score, colour }: { score: number; colour: string }) {
-  const filled = Math.round(score / 5);
+/** Risk score as one rounded bar on a quiet track. */
+function Meter({ score, colour, label }: { score: number; colour: string; label: string }) {
   return (
-    <div className="flex gap-[3px]" role="meter" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100}>
-      {Array.from({ length: 20 }, (_, i) => (
-        <span key={i} className={clsx("h-6 flex-1 transition-colors duration-500", i < filled ? colour : "bg-white/[0.07]")} />
-      ))}
+    <div className="h-2.5 overflow-hidden rounded-full bg-hairline" role="meter" aria-label={label} aria-valuenow={score} aria-valuemin={0} aria-valuemax={100}>
+      <div className={clsx("h-full rounded-full transition-[width] duration-500", colour)} style={{ width: `${Math.max(score, 2)}%` }} />
     </div>
   );
 }
 
 function Box({ title, icon, children, className }: { title: string; icon: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={clsx("bg-void p-5", className)}>
+    <section className={clsx("bg-surface p-5", className)}>
       <h4 className="label mb-4 flex items-center gap-2 text-fg">
         <span className="text-harpoon">{icon}</span>
         {title}
@@ -58,7 +59,7 @@ function Box({ title, icon, children, className }: { title: string; icon: ReactN
 
 function Row({ k, v }: { k: string; v: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-1.5 text-[13px] last:border-0">
+    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-1.5 text-[14px] last:border-0">
       <dt className="shrink-0 text-dim">{k}</dt>
       <dd className="min-w-0 text-right font-mono break-words text-muted">{v ?? "-"}</dd>
     </div>
@@ -74,11 +75,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
   if (state.phase === "error") {
     return (
-      <div className="panel flex items-start gap-4 border-bad/60 p-6" role="alert">
-        <AlertTriangle className="mt-0.5 size-5 shrink-0 text-bad" />
+      <div className="flex items-start gap-4 rounded-[14px] border border-danger/50 bg-danger-soft p-6" role="alert">
+        <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" />
         <div>
           <p className="font-medium">{r.errors[(state.error ?? "scan_failed") as keyof typeof r.errors]}</p>
-          <button onClick={onReset} className="label mt-3 text-harpoon hover:text-harpoon-2">{r.newScan} →</button>
+          <button onClick={onReset} className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">{r.newScan} →</button>
         </div>
       </div>
     );
@@ -88,6 +89,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const done = state.phase === "done";
   const verdict = res?.verdict ?? "safe";
   const V = VERDICT[verdict];
+  const noScore = verdict === "unknown";
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
 
@@ -122,19 +124,13 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
   return (
     <article className="win animate-rise" aria-live="polite" aria-busy={!done}>
-      <div className="win-bar" aria-hidden>
-        <span className="win-box left-2" />
-        <span className="win-title">{t.os.windows.report}</span>
-        <span className="win-box right-2">
-          <span className="absolute inset-[2px] border border-chrome" />
-        </span>
-      </div>
       <div className="p-4 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="eyebrow">{t.os.windows.report}</p>
         <div className="flex gap-2">
           {done && !isMsg && (
             <button
-              className="tag focus-ring hover:border-fg hover:text-fg"
+              className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-control px-3.5 text-[15px] font-semibold text-ink hover:bg-surface-2"
               onClick={() =>
                 navigator.clipboard.writeText(window.location.href).then(() => {
                   setCopied(true);
@@ -142,39 +138,42 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 })
               }
             >
-              {copied ? <Check className="size-3" /> : <Copy className="size-3" />} {copied ? r.copied : r.copy}
+              {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? r.copied : r.copy}
             </button>
           )}
-          <button className="tag focus-ring hover:border-fg hover:text-fg" onClick={onReset}>
-            <RotateCcw className="size-3" /> {r.newScan}
+          <button className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-control px-3.5 text-[15px] font-semibold text-ink hover:bg-surface-2" onClick={onReset}>
+            <RotateCcw className="size-4" /> {r.newScan}
           </button>
         </div>
       </div>
 
       {/* Verdict */}
-      <div className={clsx("reticle relative border", res ? V.border : "border-line", res ? V.tint : "bg-panel")}>
-        {!done && (
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="h-1/2 w-full animate-scan bg-gradient-to-b from-transparent via-white/[0.04] to-transparent" />
-          </div>
-        )}
+      <div className={clsx("relative overflow-hidden rounded-[14px] border-2", res ? V.border : "border-hairline", res ? V.tint : "bg-surface-2")}>
         <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              {res ? <V.icon className={clsx("size-10", V.text)} strokeWidth={1.8} /> : <Loader2 className="size-10 animate-spin text-muted" />}
+              {res ? <V.icon className={clsx("size-10 shrink-0", V.text)} strokeWidth={1.8} aria-hidden /> : <Loader2 className="size-10 shrink-0 animate-spin text-muted" aria-hidden />}
               <h2 className={clsx("text-[clamp(2rem,5vw,3rem)] leading-none font-bold tracking-tight", res && V.text)}>
                 {res ? r.verdicts[verdict] : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-fg">{lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{lead[verdict]}</p>}
 
             <div className="mt-6">
-              <div className="mb-2 flex items-baseline justify-between font-mono text-xs text-muted">
+              <div className="mb-2 flex items-baseline justify-between text-sm font-semibold text-ink-muted">
                 <span>{r.score}</span>
-                <span className={clsx("font-vt text-4xl", res && V.text)}>{res?.score ?? "--"}<span className="text-sm text-dim">/100</span></span>
+                {/* "No verdict possible" shows no number: any score would read as reassurance. */}
+                {noScore ? (
+                  <span className="font-mono text-4xl font-semibold text-ink">
+                    <span aria-hidden>–</span>
+                    <span className="sr-only">{r.verdicts.unknown}</span>
+                  </span>
+                ) : (
+                  <span className={clsx("font-mono text-4xl font-semibold tabular-nums", res && V.text)}>{res?.score ?? "--"}<span className="text-sm font-normal text-ink-muted">/100</span></span>
+                )}
               </div>
-              <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} />
-              <p className="mt-2 font-mono text-[11px] text-dim">
+              {!noScore && <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} label={r.score} />}
+              <p className="mt-2 font-mono text-[14px] text-dim">
                 {!done ? <>{fill(r.progress, { done: progressDone, total: visibleLayers.length })} <span className="animate-blink">_</span></> : `${res ? r.confidence[res.confidence] : ""}, ${r.finishedIn} ${((state.report?.durationMs ?? 0) / 1000).toFixed(1)} s`}
               </p>
             </div>
@@ -182,11 +181,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
           {res && (
             <div className="border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <p className="label mb-4 text-fg">{r.actionsTitle}</p>
+              <h3 className="mb-4 text-lg font-bold">{r.actionsTitle}</h3>
               <ul className="space-y-3">
                 {actions[verdict].map((a, i) => (
-                  <li key={a} className="flex gap-3 text-base">
-                    <span className={clsx("font-mono text-sm", V.text)}>{String(i + 1).padStart(2, "0")}</span>
+                  <li key={a} className="flex gap-3 text-body">
+                    <span className={clsx("mt-0.5 grid size-6 shrink-0 place-items-center rounded-full font-mono text-sm font-semibold text-on-accent", V.bg)} aria-hidden>{i + 1}</span>
                     {a}
                   </li>
                 ))}
@@ -196,7 +195,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
         </div>
 
         {isMsg && state.message && (
-          <div className="relative space-y-1 border-t border-line px-6 py-3 font-mono text-[12px] text-muted sm:px-8">
+          <div className="relative space-y-1 border-t border-line px-6 py-3 font-mono text-[14px] text-muted sm:px-8">
             <span className="flex items-center gap-2 text-dim">
               <Mail className="size-3.5" /> {r.checkedMessage}
             </span>
@@ -216,7 +215,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           </div>
         )}
         {state.target && (
-          <div className="relative border-t border-line px-6 py-3 font-mono text-[12px] text-muted sm:px-8">
+          <div className="relative border-t border-line px-6 py-3 font-mono text-[14px] text-muted sm:px-8">
             {state.target.wrapper && (
               <span className="mb-1 block text-ok">{fill(r.unwrapped, { wrapper: state.target.wrapper })}</span>
             )}
@@ -237,25 +236,28 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
         )}
       </div>
 
-      {/* Why + log */}
-      <div className="mt-px border border-t-0 border-line bg-line">
-        <section className="bg-void p-6">
-          <h3 className="label mb-5 text-fg">{r.why}</h3>
-          {signals.length === 0 ? (
-            <p className="text-muted">{done ? r.noEvidence : "…"}</p>
-          ) : (
+      {/* Why: the reasons in plain language, right under the verdict */}
+      <div className="mt-4 rounded-[14px] border border-hairline bg-surface">
+        <section className="p-5 sm:p-6">
+          <h3 className="mb-4 text-lg font-bold">{r.why}</h3>
+          {(() => {
+            const note = whyNote(res?.verdict, signals.length, done, r);
+            return note && <p className={clsx("text-muted", signals.length > 0 && "mb-4")}>{note}</p>;
+          })()}
+          {signals.length > 0 && (
             <ul className="space-y-3.5">
               {signals.map((s, i) => {
                 const risk = s.weight > 0;
                 return (
                   <li key={`${s.layer}-${s.id}-${i}`} className="flex gap-3">
                     <span
-                      className={clsx("mt-0.5 grid size-5 shrink-0 place-items-center border", risk ? "border-bad/60 text-bad" : "border-ok/60 text-ok")}
+                      className={clsx("mt-0.5 grid size-6 shrink-0 place-items-center rounded-full", risk ? "bg-danger-soft text-danger" : "bg-safe-soft text-safe")}
                       title={risk ? r.raises : r.lowers}
                     >
-                      {risk ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />}
+                      {risk ? <ArrowUp className="size-3.5" aria-hidden /> : <ArrowDown className="size-3.5" aria-hidden />}
+                      <span className="sr-only">{risk ? r.raises : r.lowers}</span>
                     </span>
-                    <span className="text-base leading-snug">{signalText(t, s)}</span>
+                    <span className="text-body">{signalText(t, s)}</span>
                   </li>
                 );
               })}
@@ -268,21 +270,27 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
       {!isMsg && <CheckReport t={t} layers={state.layers} done={done} />}
 
       {isMsg && (done || state.links.length > 0) && (
-        <section className="mt-px border border-t-0 border-line bg-void p-6">
-          <h3 className="label mb-4 text-fg">{r.linksTitle}</h3>
+        <section className="mt-4 rounded-[14px] border border-hairline bg-surface p-5 sm:p-6">
+          <h3 className="mb-4 text-lg font-bold">{r.linksTitle}</h3>
           {state.links.length === 0 ? (
             <p className="text-sm text-dim">{done ? r.noLinks : "…"}</p>
           ) : (
             <ul className="space-y-2">
               {state.links.map((l) => (
-                <li key={l.url} className="space-y-1.5 border border-line px-4 py-3">
+                <li key={l.url} className="space-y-1.5 rounded-[10px] border border-hairline px-4 py-3">
                   <div className="flex items-center justify-between gap-4">
-                    <span className={clsx("font-mono text-xs font-bold uppercase", VERDICT[l.verdict].text)}>{r.verdicts[l.verdict]}</span>
+                    <span className={clsx("flex items-center gap-1.5 text-sm font-bold", VERDICT[l.verdict].text)}>
+                      {(() => {
+                        const Icon = VERDICT[l.verdict].icon;
+                        return <Icon className="size-4" aria-hidden />;
+                      })()}
+                      {r.verdicts[l.verdict]}
+                    </span>
                     <span className="font-mono text-xs text-dim">
-                      {r.linkScore} {l.score}/100
+                      {l.verdict === "unknown" ? <span aria-hidden>–</span> : `${r.linkScore} ${l.score}/100`}
                     </span>
                   </div>
-                  <p className="font-mono text-[13px] break-all text-muted">{l.url}</p>
+                  <p className="font-mono text-[14px] break-all text-muted">{l.url}</p>
                   {l.top[0] && <p className="text-sm text-muted">{signalText(t, l.top[0])}</p>}
                 </li>
               ))}
@@ -292,8 +300,8 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
       )}
 
       {/* Nerd details */}
-      <details className="group mt-6 border border-line">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 hover:bg-panel">
+      <details className="group mt-4 overflow-hidden rounded-[14px] border border-hairline">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 p-5 hover:bg-surface-2">
           <span>
             <span className="label text-fg">{r.nerd}</span>
             <span className="mt-1 block text-sm text-dim">{r.nerdHint}</span>
@@ -303,7 +311,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
 
         <div className="grid gap-px border-t border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           <Box title={r.log} icon={<Radar className="size-3.5" />}>
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[14px]">
             {visibleLayers.map((l) => {
               const lr = byLayer.get(l);
               const status = lr?.status ?? (done ? "skipped" : "pending");
@@ -381,7 +389,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           <Box title={r.forms} icon={<KeyRound className="size-3.5" />} className="lg:col-span-2">
             <dl className="mb-3"><Row k={r.pageTitle} v={page?.title || null} /></dl>
             {page?.forms.length ? (
-              <ul className="space-y-1.5 font-mono text-[12px]">
+              <ul className="space-y-1.5 font-mono text-[14px]">
                 {page.forms.slice(0, 4).map((f, i) => (
                   <li key={i} className="flex flex-wrap items-center gap-2 border border-line px-3 py-2">
                     <span className="text-dim uppercase">{f.method}</span>
@@ -404,7 +412,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
             {page?.hops && page.hops.length > 1 && (
               <div className="mt-4">
                 <p className="mb-1.5 text-xs text-dim">{r.redirects}</p>
-                <ol className="space-y-1 font-mono text-[12px]">
+                <ol className="space-y-1 font-mono text-[14px]">
                   {page.hops.map((h, i) => (
                     <li key={i} className="flex gap-2">
                       <span className="w-8 shrink-0 text-harpoon">{h.status}</span>
@@ -417,7 +425,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           </Box>
 
           <Box title={r.sources} icon={<Radar className="size-3.5" />}>
-            <ul className="space-y-1.5 font-mono text-[12px]">
+            <ul className="space-y-1.5 font-mono text-[14px]">
               {(intel?.sources ?? []).map((s) => (
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>

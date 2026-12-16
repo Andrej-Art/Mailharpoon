@@ -25,6 +25,8 @@ export interface PageData {
   fetched: boolean;
   error?: string;
   status: number | null;
+  /** The document shows something: at least 20 characters of visible text, or a form with a field that is not hidden. */
+  content: boolean;
   finalUrl: string;
   finalDomain: string;
   hops: Hop[];
@@ -101,12 +103,23 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   }
 
   s.push(...inspectHtml(res.body, res.finalUrl, t, base));
+  // Only an HTML document is a page that was read; JSON, plain text or a script is not.
+  if (!isHtmlType(res.contentType)) base.content = false;
   return { layer: "page", status: "ok", ms: Date.now() - start, signals: s, data: base };
 }
+
+/** Fields a visitor can fill in: no hidden fields and no buttons. The browser check uses the same list. */
+/** At most this many fields are looked at; a page that shows no visible one among them counts as not read. */
+export const MAX_FIELDS = 200;
+export const FILLABLE_FIELDS = 'input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]),textarea,select';
+
+/** text/html or application/xhtml+xml, the types of a document a visitor sees as a page. */
+export const isHtmlType = (contentType: string | undefined | null) => /^\s*(text\/html|application\/xhtml\+xml)\s*(;|$)/i.test(contentType ?? "");
 
 export const emptyPageData = (finalUrl: string, finalDomain: string): PageData => ({
   fetched: true,
   status: null,
+  content: false,
   finalUrl,
   finalDomain,
   hops: [],
@@ -197,6 +210,26 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   // Brand impersonation on the page itself
   const visibleText = $("body").clone().find("script,style,noscript,svg").remove().end().text().replace(/\s+/g, " ").trim();
   base.textSample = visibleText.slice(0, 2500);
+  // Without a browser, styles cannot tell what is visible. So only text and a form with a field a
+  // visitor can fill in count; images, links and frames do not (a tracking pixel or a hidden link
+  // next to an empty <div id="root"> is no content). The browser check in render.ts sees more.
+  // A field hidden by markup does not count: the hidden or aria-hidden attribute, or an inline
+  // display:none or visibility:hidden, on the field or on an element between it and its form.
+  // Hiding by a CSS class cannot be seen here, and is not tried.
+  // At most 64 levels up to the form: a field nested deeper counts as hidden (the safe direction).
+  const hiddenByMarkup = (el: Parameters<typeof $>[0], form: Parameters<typeof $>[0]): boolean => {
+    let depth = 0;
+    for (let node = $(el); node.length; node = node.parent()) {
+      if (++depth > 64) return true;
+      const style = (node.attr("style") ?? "").replace(/\s+/g, "").toLowerCase();
+      if (node.is("[hidden]") || /^true$/i.test(node.attr("aria-hidden") ?? "") || /display:none|visibility:hidden/.test(style)) return true;
+      if (node.is(form as never)) break;
+    }
+    return false;
+  };
+  const fields = $("form").find(FILLABLE_FIELDS).toArray().slice(0, MAX_FIELDS);
+  const fillable = fields.some((field) => !hiddenByMarkup(field, $(field).closest("form")[0]));
+  base.content = visibleText.length >= 20 || fillable;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
   // reCAPTCHA notices ("protected by reCAPTCHA and the Google Privacy Policy") are not a brand claim either.
   const RECAPTCHA = /\b(google\s+)?re-?captcha\b|\bgoogle(['’]s)?\s+(privacy\s+policy|terms(\s+of\s+(service|use))?|datenschutzerkl\w+|nutzungsbedingungen)/gi;

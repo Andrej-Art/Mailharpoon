@@ -1,5 +1,6 @@
 // Threat-intelligence layer: known-bad lists. A confirmed hit overrides everything else.
 // Every source is optional; missing API keys simply skip that source.
+import { openPhishEnabled } from "@/lib/feeds";
 import { quad9Verdict } from "@/lib/net/doh";
 import { getJson } from "@/lib/net/safe-fetch";
 import { signal, type LayerResult, type Signal } from "./types";
@@ -102,16 +103,19 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
 
   const tasks: Promise<void>[] = [];
 
-  tasks.push(
-    openPhishFeed().then((feed) => {
-      if (!feed) return void sources.push({ name: "OpenPhish", status: "error" });
-      const hit = urls.find((u) => feed.urls.has(u.replace(/\/$/, ""))) ?? (feed.hosts.has(t.hostname) && !t.isPrivateSuffix ? t.hostname : null);
-      if (hit) {
-        s.push({ ...signal("intel", "openphish_hit", 5), override: "malicious" });
-        sources.push({ name: "OpenPhish", status: "hit", detail: hit });
-      } else sources.push({ name: "OpenPhish", status: "clean" });
-    }),
-  );
+  // Switched off (OPENPHISH_ENABLED): not queried and not listed among the sources at all.
+  if (openPhishEnabled()) {
+    tasks.push(
+      openPhishFeed().then((feed) => {
+        if (!feed) return void sources.push({ name: "OpenPhish", status: "error" });
+        const hit = urls.find((u) => feed.urls.has(u.replace(/\/$/, ""))) ?? (feed.hosts.has(t.hostname) && !t.isPrivateSuffix ? t.hostname : null);
+        if (hit) {
+          s.push({ ...signal("intel", "openphish_hit", 5), override: "malicious" });
+          sources.push({ name: "OpenPhish", status: "hit", detail: hit });
+        } else sources.push({ name: "OpenPhish", status: "clean" });
+      }),
+    );
+  }
 
   // Quad9 aggregates about twenty threat feeds into its filtering resolver. It is a strong
   // signal, but not an automatic verdict, because aggregated blocklists do contain mistakes.

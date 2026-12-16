@@ -25,13 +25,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   return (
     <>
       <SiteNav t={t} locale={locale} path="/kontakt" />
-      <main className="mx-auto max-w-[1400px] space-y-8 px-3 pt-10 sm:px-4">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10">
         <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
           <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
           <span>/</span>
           <span>{c.title}</span>
         </nav>
-        <Window title={c.title}>
+        <Window title={c.title} hideTitle>
           <div className="relative max-w-2xl">
             <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{c.title}</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{c.lead}</p>

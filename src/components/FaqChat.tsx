@@ -72,7 +72,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
     <div ref={ref} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 [&>*]:min-w-0">
       <div className="lg:col-start-1">
         {children}
-        <label className="mt-6 flex items-center gap-3 border border-line-strong bg-void px-4 py-3 focus-within:border-harpoon">
+        <label className="mt-6 flex min-h-12 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
           <Search className="size-4 shrink-0 text-dim" aria-hidden />
           <input
             type="search"
@@ -80,17 +80,17 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search}
             aria-label={t.search}
-            className="min-w-0 flex-1 bg-transparent font-mono text-[14px] text-fg outline-none placeholder:text-dim"
+            className="min-h-12 min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-faint"
           />
         </label>
       </div>
 
-      <div ref={chat} className="flex min-h-[26rem] scroll-mt-14 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div ref={chat} className="flex min-h-[26rem] scroll-mt-20 flex-col rounded-[14px] border border-hairline bg-surface max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Image src="/logo.png" alt="" width={512} height={438} className="h-7 w-auto" />
           <div className="leading-tight">
             <p className="text-sm font-semibold">{t.assistant}</p>
-            <p className="flex items-center gap-1.5 font-mono text-[11px] text-ok">
+            <p className="flex items-center gap-1.5 font-mono text-[14px] text-ok">
               <span className="size-1.5 animate-pulse rounded-full bg-ok" aria-hidden /> {t.online}
             </p>
           </div>
@@ -100,12 +100,12 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           {active !== null && (
             <>
               <div key={`q${active}`} className="ml-auto max-w-[85%] animate-[rise_.3s_ease-out]">
-                <p className="mb-1 text-right font-mono text-[10px] text-dim uppercase">{t.you}</p>
+                <p className="mb-1 text-right font-mono text-[14px] text-dim uppercase">{t.you}</p>
                 <p className="rounded-2xl rounded-br-sm bg-harpoon px-4 py-2.5 text-[15px] font-semibold text-void">{items[active][0]}</p>
               </div>
               <div key={`a${active}`} className="max-w-[92%] animate-[rise_.3s_ease-out]">
-                <p className="mb-1 font-mono text-[10px] text-dim uppercase">{t.assistant}</p>
-                <div className="rounded-2xl rounded-bl-sm border border-line bg-panel-2 px-4 py-3 text-[15px] leading-relaxed text-fg">
+                <p className="mb-1 font-mono text-[14px] text-dim uppercase">{t.assistant}</p>
+                <div className="rounded-2xl rounded-bl-sm border border-line bg-panel-2 px-4 py-3 text-body text-fg">
                   {typing ? (
                     <span className="flex gap-1 py-1.5" aria-hidden>
                       {[0, 1, 2].map((d) => (
@@ -124,10 +124,10 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
             </>
           )}
           <div className={clsx("mt-auto transition-opacity duration-500", done ? "opacity-100" : "pointer-events-none opacity-0")}>
-            <p className="mb-2 font-mono text-[10px] text-dim uppercase">{t.more}</p>
+            <p className="mb-2 font-mono text-[14px] text-dim uppercase">{t.more}</p>
             <div className="flex flex-wrap gap-2">
               {next.map((i) => (
-                <button key={i} type="button" onClick={() => ask(i)} className="focus-ring border border-line px-3 py-1.5 text-left text-[13px] text-muted hover:border-harpoon hover:text-fg">
+                <button key={i} type="button" onClick={() => ask(i)} className="focus-ring border border-line px-3 py-1.5 text-left text-[14px] text-muted hover:border-harpoon hover:text-fg">
                   {items[i][0]}
                 </button>
               ))}
@@ -135,13 +135,13 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           </div>
         </div>
 
-        <a href={`mailto:${CONTACT}`} className="group flex items-center gap-3 border-t border-line px-4 py-3.5 hover:bg-panel-2 sm:px-5">
+        <a href={`mailto:${CONTACT}`} className="group flex items-center gap-3 rounded-b-[14px] border-t border-line px-4 py-3.5 hover:bg-panel-2 sm:px-5">
           <span className="grid size-9 shrink-0 place-items-center border border-chrome text-harpoon group-hover:bg-harpoon group-hover:text-void">
             <Mail className="size-4" aria-hidden />
           </span>
           <span className="min-w-0 leading-snug">
             <span className="block text-sm font-semibold">{t.contactTitle}</span>
-            <span className="block text-[13px] text-muted">
+            <span className="block text-[14px] text-muted">
               {t.contactText} <span className="font-mono break-all text-harpoon group-hover:underline">{CONTACT}</span>
             </span>
           </span>
@@ -171,7 +171,7 @@ export function FaqChat({ items, t, children }: { items: [string, string][]; t: 
           ))}
         </ol>
         {!shown.length && (
-          <p className="px-4 py-3 font-mono text-[13px] text-dim">
+          <p className="px-4 py-3 font-mono text-[14px] text-dim">
             {t.none}{" "}
             <a href={`mailto:${CONTACT}`} className="text-harpoon hover:underline">
               {CONTACT}

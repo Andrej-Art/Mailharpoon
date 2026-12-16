@@ -81,15 +81,18 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
                 setIndex(i);
                 setStep(0);
               }}
-              className={clsx("focus-ring size-2.5 border", i === index ? "border-harpoon bg-harpoon" : "border-line-strong bg-transparent hover:border-harpoon")}
-            />
+              className="focus-ring group grid size-6 place-items-center rounded-full"
+            >
+              <span className={clsx("size-2.5 rounded-full border", i === index ? "border-harpoon bg-harpoon" : "border-line-strong bg-transparent group-hover:border-harpoon")} />
+            </button>
           ))}
         </div>
       </div>
 
       <div className="relative overflow-hidden px-4 py-6 sm:px-5">
-        {step < typed && !still && <span className="pointer-events-none absolute inset-y-0 left-0 w-full animate-[scan_1.6s_linear_infinite] bg-gradient-to-b from-transparent via-harpoon/10 to-transparent" aria-hidden />}
-        <p className="font-mono text-[clamp(1rem,5vw,1.6rem)] leading-tight break-all" aria-label={r.host}>
+        <p className="font-mono text-[clamp(1rem,5vw,1.6rem)] leading-tight break-all">
+          {/* The animated letters are hidden from screen readers; they get the whole host at once. */}
+          <span className="sr-only">{r.host}</span>
           {[...r.host].slice(0, Math.min(step, typed)).map((c, i) => {
             const kind = lit.get(i);
             return (
@@ -109,7 +112,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
           })}
           {step < typed && <span className="ml-0.5 inline-block w-[0.55em] animate-[blink_1s_steps(1)_infinite] bg-harpoon">&nbsp;</span>}
         </p>
-        <p className="mt-1 h-4 font-mono text-[11px] text-dim">{step < typed ? t.reading : ""}</p>
+        <p className="mt-1 h-6 font-mono leading-6 text-[14px] text-dim">{step < typed ? t.reading : ""}</p>
 
         <ul className="mt-3 min-h-[13.5rem] space-y-1.5 sm:min-h-[10rem]" aria-live="polite">
           {shown.map((f) => (
@@ -123,7 +126,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
         <div className="mt-4 border-t border-line pt-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-sm text-muted">{t.score}</span>
-            <span className={clsx("font-vt text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
+            <span className={clsx("font-mono text-3xl tabular-nums transition-colors", meter ? tone : "text-dim")}>{meter ? `${meter} %` : "··"}</span>
           </div>
           <div className="mt-2 grid gap-0.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, minmax(0, 1fr))` }} aria-hidden>
             {Array.from({ length: BLOCKS }, (_, i) => {

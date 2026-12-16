@@ -12,8 +12,6 @@ export const en = {
   os: {
     tagline: "Link & scam checker",
     windows: {
-      scanner: "Check a link or message",
-      system: "Circulating right now",
       how: "How it works",
       layers: "Checks",
       stats: "Measurements",
@@ -27,7 +25,6 @@ export const en = {
       news: "Current warnings",
       guide: "Guide",
     },
-    icons: { link: "Check link", message: "Check message", how: "How it works", guides: "Guides", help: "Clicked it?", faq: "FAQ", methodology: "Methodology" },
     threatTitle: "Threat level",
     threatLine: "{n} active phishing pages in the OpenPhish feed right now",
     threatUnknown: "Live threat data unavailable",
@@ -67,7 +64,7 @@ export const en = {
     steps: [
       ["Copy the link", "Press and hold the link on your phone or right-click it on your computer and copy it. Do not open it."],
       ["Paste the link", "Mailharpoon opens the page in an isolated browser on our server and examines it from eight different angles."],
-      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations."],
+      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations. If the page behind a link could not be checked, we say so: “No verdict possible”."],
     ],
     demo: {
       label: "How a check works",
@@ -93,7 +90,6 @@ export const en = {
     lead: "A fake page rarely gives itself away in just one place. That is why Mailharpoon looks at every link from eight angles. With a little practice, you can spot many of these warning signs yourself.",
     example: "Example",
     link: "Technical details",
-    pick: "View check {v}",
     demo: {
       intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
       reputation: { real: "mybank.com", realAge: "since 1995", fake: "mybank-account24.net", fakeAge: "for 3 days", note: "The younger the domain, the higher the risk." },
@@ -321,33 +317,38 @@ export const en = {
   report: {
     label: "SCAN_REPORT",
     score: "Risk",
-    verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous" },
+    verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous", unknown: "No verdict possible" },
     messageLead: {
       safe: "We found no signs of a scam in this message. Please remain attentive, as no scanner can guarantee complete security.",
       suspicious: "This message has several characteristics typical of scams. Do not reply, click links or send money until you have verified it.",
       dangerous: "This message shows clear signs of a scam. Do not reply, do not click any links and do not send money or codes.",
+      unknown: "This message could not be checked well enough. Treat it like any unknown message.",
     },
     messageActions: {
       safe: ["You can handle the message as usual.", "Only follow links if you were expecting the message.", "If anything seems unusual, confirm with the sender through another channel."],
       suspicious: ["Do not click any links or open attachments.", "Contact the supposed sender through a phone number or website you know.", "Never share passwords, codes or payment details."],
       dangerous: ["Do not reply and do not click any links.", "Block the sender and report the message as spam or phishing.", "If you have already entered data or sent money, follow the incident response steps below."],
+      unknown: ["Do not click any links or open attachments until you have verified the message.", "Confirm with the sender through another channel.", "Run the check again later."],
     },
     verdictLead: {
       safe: "We found no indication of phishing. Please remain attentive, as no scanner can guarantee complete security.",
       suspicious: "Several characteristics of this link are unusual. Do not enter passwords or payment details here.",
       dangerous: "This link shows clear signs of a fraud attempt. Do not open it and do not enter any information.",
+      unknown: "The page behind this link could not be checked. Without its content we cannot say whether it is safe.",
     },
     actionsTitle: "Our recommendation",
     actions: {
       safe: ["You can open the link.", "Only sign in if you were expecting to.", "If you have doubts about the sender, confirm through another channel."],
       suspicious: ["Do not enter passwords or payment details.", "Visit the company's website by typing the address yourself.", "Verify the message directly with the sender."],
       dangerous: ["Do not open the link.", "Delete the message or report it as phishing.", "If you have already entered information, follow the incident response steps below."],
+      unknown: ["Do not enter passwords or payment details on this page.", "Run the check again later.", "Visit the company's website by typing the address yourself."],
     },
     confidence: { low: "low confidence", medium: "medium confidence", high: "high confidence" },
     preliminary: "preliminary result, check in progress",
     progress: "Checking: {done} of {total} checks completed",
     why: "Reasoning",
     noEvidence: "No notable characteristics were found.",
+    noVerdict: "The check had too few signals for a verdict. This does not mean the link is safe.",
     raises: "increases risk",
     lowers: "reduces risk",
     log: "Scan log",
@@ -570,6 +571,7 @@ export const en = {
     fusion:
       "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing every week. Unlike a black box, every verdict can be traced back to its reasons.",
     bands: { safe: "Safe", suspicious: "Suspicious", dangerous: "Dangerous" },
+    bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although we could not read the content of its page (the page did not answer, reported an error, was empty or was not an ordinary web page) and the site’s reputation does not clear it either, we show “No verdict possible” instead of “Safe”. If a link forwards to another address, the reputation does not count for it. Evidence for “Suspicious” or “Dangerous” stands as found.",
     fusionExample: {
       title: "Worked example",
       start: "Starting point, most links are harmless",

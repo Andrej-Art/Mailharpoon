@@ -127,4 +127,5 @@ export const signalsEN: Record<string, string> = {
   link_dangerous: "A link in the message leads to a dangerous page ({domain}, risk {score}).",
   link_suspicious: "A link in the message leads to a suspicious page ({domain}, risk {score}).",
   link_safe: "The links in the message lead to unremarkable pages.",
+  link_unknown: "A link in the message could not be checked ({domain}).",
 };

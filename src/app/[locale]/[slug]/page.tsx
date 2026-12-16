@@ -83,14 +83,14 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
       <SiteNav t={t} locale={locale} path={`/${g.content[locale === "de" ? "en" : "de"].slug}`} />
 
       <ReadingProgress target="guide" />
-      <main className="mx-auto max-w-[1400px] space-y-8 px-3 pt-10 sm:space-y-12 sm:px-4">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10 sm:space-y-12">
         <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
           <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
           <span>/</span>
           <Link href={`/${locale}#guides`} className="hover:text-fg">{t.nav.guides}</Link>
         </nav>
 
-        <Window as="article" id="guide" title={t.os.windows.guide} bodyClassName="p-0">
+        <Window as="article" id="guide" title={t.os.windows.guide} bodyClassName="p-0" hideTitle>
           {/* Header: title and intro, with the table of contents beside it */}
           <header className="relative grid overflow-hidden border-b border-line lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-harpoon)_18%,transparent),transparent_55%)]" />
@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
                 {t.guides.updated} {date} · {g.minutes} {t.guides.minutes}
               </p>
               <h1 className="mt-5 text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{c.h1}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-fg">{c.intro}</p>
+              <p className="measure mt-6 text-lg leading-[1.6] text-fg">{c.intro}</p>
             </div>
             <nav aria-label={t.guides.toc} className="relative border-t border-line bg-panel-2/70 p-6 sm:p-10 lg:border-t-0 lg:border-l">
               <p className="label">{t.guides.toc}</p>
@@ -108,7 +108,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
                 {sections.map((s) => (
                   <li key={s.id}>
                     <a href={`#${s.id}`} className="group flex items-baseline gap-3 py-1.5 text-[15px] text-muted hover:text-fg">
-                      <span className="w-6 shrink-0 font-vt text-lg text-harpoon/70 group-hover:text-harpoon">{s.n ?? "›"}</span>
+                      <span className="w-6 shrink-0 font-mono text-lg text-harpoon/70 group-hover:text-harpoon">{s.n ?? "›"}</span>
                       <span className="group-hover:underline group-hover:decoration-harpoon group-hover:underline-offset-4">{s.title}</span>
                     </a>
                   </li>
@@ -123,10 +123,10 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
               <section
                 key={s.id}
                 id={s.id}
-                className={`group scroll-mt-16 bg-panel p-6 transition-colors hover:bg-panel-2 sm:p-8 ${s.n ? "" : "md:col-span-2 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-harpoon)_10%,var(--color-panel)),var(--color-panel))]"} ${i === lastOdd ? "md:col-span-2" : ""}`}
+                className={`group scroll-mt-20 bg-panel p-6 transition-colors hover:bg-panel-2 sm:p-8 ${s.n ? "" : "md:col-span-2 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-harpoon)_10%,var(--color-panel)),var(--color-panel))]"} ${i === lastOdd ? "md:col-span-2" : ""}`}
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-                  <span className={`shrink-0 font-vt text-5xl leading-none ${s.n ? "text-harpoon/80 group-hover:text-harpoon" : "text-ok"}`}>{s.n ?? "✓"}</span>
+                  <span className={`shrink-0 font-mono text-5xl leading-none ${s.n ? "text-harpoon/80 group-hover:text-harpoon" : "text-ok"}`}>{s.n ?? "✓"}</span>
                   <div className="min-w-0">
                     <h2 className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{s.title}</h2>
                     {s.body.map((p) => (
@@ -150,15 +150,15 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
         </Window>
 
         {/* Check a link right from the article; the form hands it to the scanner on the home page */}
-        <Window as="aside" title={t.os.windows.alert} bodyClassName="relative overflow-hidden p-0">
+        <Window as="aside" title={t.os.windows.alert} bodyClassName="relative overflow-hidden p-0" hideTitle>
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,color-mix(in_srgb,var(--color-harpoon)_20%,transparent),transparent_60%)]" />
           <div className="relative grid items-center gap-6 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
             <div>
-              <p className="text-glow font-pixel text-[clamp(1.8rem,4vw,3rem)] leading-none text-fg">{t.cta.title}</p>
+              <p className="text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] font-bold tracking-tight text-ink">{t.cta.title}</p>
               <p className="mt-3 text-muted">{t.cta.sub}</p>
             </div>
-            <form action={`/${locale}#scanner`} method="get" className="flex flex-col border border-line-strong bg-void focus-within:border-harpoon sm:flex-row">
-              <label className="flex min-w-0 flex-1 items-center gap-3 px-4">
+            <form action={`/${locale}#scanner`} method="get" className="flex flex-col gap-2 sm:flex-row">
+              <label className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-[10px] border border-control bg-void px-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
                 <span className="font-mono text-harpoon" aria-hidden>
                   &gt;
                 </span>
@@ -170,10 +170,10 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
                   autoComplete="off"
                   placeholder={t.cta.placeholder}
                   aria-label={t.cta.placeholder}
-                  className="min-w-0 flex-1 bg-transparent py-4 font-mono text-[15px] text-fg outline-none placeholder:text-dim"
+                  className="min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink outline-none placeholder:text-ink-faint"
                 />
               </label>
-              <button type="submit" className="btn btn-primary shrink-0 justify-center max-sm:border-x-0 max-sm:border-b-0">
+              <button type="submit" className="btn btn-primary min-h-14 shrink-0 justify-center">
                 {t.guides.related} <ArrowRight className="size-4" />
               </button>
             </form>
@@ -185,12 +185,12 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
             {others.map((o) => (
               <li key={o.id}>
                 <Link href={guidePath(locale, o)} className="group flex h-full flex-col border border-line p-6 transition-colors hover:border-harpoon hover:bg-panel-2">
-                  <span className="font-pixel text-[12px] text-dim">
+                  <span className="font-sans text-[14px] text-dim">
                     {o.minutes} {t.guides.minutes}
                   </span>
                   <p className="mt-3 text-[17px] leading-snug font-semibold group-hover:text-harpoon">{o.content[locale].h1}</p>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{o.content[locale].description}</p>
-                  <span className="mt-5 font-pixel text-[13px] text-harpoon">{t.guides.read} →</span>
+                  <p className="mt-2 flex-1 text-body text-muted">{o.content[locale].description}</p>
+                  <span className="mt-5 font-sans text-[14px] text-harpoon">{t.guides.read} →</span>
                 </Link>
               </li>
             ))}

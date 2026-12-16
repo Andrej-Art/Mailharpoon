@@ -52,13 +52,13 @@ function Card({ item, n, featured }: { item: NewsCard; n: Dict["news"]; featured
         )}
       >
         <time dateTime={item.published} className="flex h-fit w-12 flex-col items-center border border-line-strong text-center">
-          <span className="w-full bg-line px-1 py-0.5 font-pixel text-[11px] uppercase text-muted">{item.month}</span>
+          <span className="w-full bg-line px-1 py-0.5 font-sans text-[14px] uppercase text-muted">{item.month}</span>
           <span className="py-1 font-mono text-lg leading-none text-fg">{item.day}</span>
         </time>
         <div className="min-w-0">
           <h3 className="text-[17px] leading-snug font-bold text-fg group-hover:text-harpoon-2">{item.headline}</h3>
-          {item.summary && <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.summary}</p>}
-          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-dim">
+          {item.summary && <p className="mt-1.5 text-body text-muted">{item.summary}</p>}
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[14px] text-dim">
             <span>{item.source}</span>
             {item.topic && (
               <>
@@ -126,7 +126,7 @@ export function NewsFeed({ items, n }: { items: NewsCard[]; n: Dict["news"] }) {
 
   const chip = (active: boolean) =>
     clsx(
-      "border px-3 py-1.5 font-mono text-[12px] transition-colors",
+      "border px-3 py-1.5 font-mono text-[14px] transition-colors",
       active ? "border-harpoon bg-harpoon text-void" : "border-line text-muted hover:border-line-strong hover:text-fg",
     );
 

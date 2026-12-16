@@ -53,7 +53,7 @@ const Mark = ({ on, tone = "bad", children }: { on: boolean; tone?: "bad" | "ok"
 );
 
 const Note = ({ on, children, tone = "bad" }: { on: boolean; children: ReactNode; tone?: "bad" | "ok" }) => (
-  <p className={clsx("mt-3 font-mono text-[12px] transition-all duration-500", on ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0", tone === "bad" ? "text-bad" : "text-ok")}>
+  <p className={clsx("mt-3 font-mono text-[14px] transition-all duration-500", on ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0", tone === "bad" ? "text-bad" : "text-ok")}>
     {children}
   </p>
 );
@@ -93,11 +93,11 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
           <span className={clsx("transition-all duration-700", beat >= 2 && "text-dim line-through decoration-dim")}>{prefix}</span>
           <Mark on={beat >= 1}>{real}</Mark>
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-3 font-mono text-[12px]">
+        <div className="mt-4 grid grid-cols-2 gap-3 font-mono text-[14px]">
           <span className={clsx("border-t border-dashed border-dim pt-2 text-dim transition-opacity duration-500", beat >= 2 ? "opacity-100" : "opacity-0")}>← {d.url.disguise}</span>
           <span className={clsx("border-t-2 border-bad pt-2 text-right text-bad transition-opacity duration-500", beat >= 1 ? "opacity-100" : "opacity-0")}>{d.url.real_label} ↗</span>
         </div>
-        <p className={clsx("mt-5 font-mono text-[11px] text-dim transition-opacity", beat >= 1 ? "opacity-100" : "opacity-0")}>{d.url.rule}</p>
+        <p className={clsx("mt-5 font-mono text-[14px] text-dim transition-opacity", beat >= 1 ? "opacity-100" : "opacity-0")}>{d.url.rule}</p>
       </div>
     );
   }
@@ -116,7 +116,7 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
               <Mark on={beat > k}>{fake.slice(fa, fb)}</Mark>
               {fake.slice(fb)}
             </span>
-            <span className="text-[11px] text-dim uppercase">{d.look.fake}</span>
+            <span className="text-[14px] text-dim uppercase">{d.look.fake}</span>
             <span className="text-[clamp(0.95rem,3.4vw,1.2rem)] text-muted">
               {real.slice(0, ra)}
               <Mark on={beat > k} tone="ok">
@@ -124,8 +124,8 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
               </Mark>
               {real.slice(rb)}
             </span>
-            <span className="text-[11px] text-dim uppercase">{d.look.real}</span>
-            <span className={clsx("col-span-2 text-[12px] text-bad transition-opacity duration-500", beat > k ? "opacity-100" : "opacity-0")}>{d.look.notes[k]}</span>
+            <span className="text-[14px] text-dim uppercase">{d.look.real}</span>
+            <span className={clsx("col-span-2 text-[14px] text-bad transition-opacity duration-500", beat > k ? "opacity-100" : "opacity-0")}>{d.look.notes[k]}</span>
           </li>
         ))}
       </ul>
@@ -143,7 +143,7 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
               <div
                 key={f}
                 className={clsx(
-                  "flex items-center justify-between border px-3 py-2 font-mono text-[12px] text-dim transition-all duration-500",
+                  "flex items-center justify-between border px-3 py-2 font-mono text-[14px] text-dim transition-all duration-500",
                   bad && beat >= 1 ? "border-bad bg-bad/10 text-bad shadow-[0_0_0_3px_rgb(255_80_80/0.15)]" : "border-line",
                 )}
               >
@@ -152,14 +152,14 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
               </div>
             );
           })}
-          <div className="bg-harpoon/80 px-3 py-2 text-center text-[12px] font-semibold text-void">{d.login.button}</div>
+          <div className="bg-harpoon/80 px-3 py-2 text-center text-[14px] font-semibold text-void">{d.login.button}</div>
         </div>
         <Note on={beat >= 2}>{d.login.note}</Note>
       </div>
     );
   }
   return (
-    <div className="font-mono text-[13px]">
+    <div className="font-mono text-[14px]">
       {d.redirect.hops.map((h, k) => (
         <div key={h} className={clsx("transition-all duration-500", beat >= k ? "opacity-100" : "translate-y-1 opacity-0")}>
           {k > 0 && <ArrowDown className="my-1 ml-3 size-4 text-dim" aria-hidden />}
@@ -169,7 +169,7 @@ function Scene({ i, beat, d }: { i: number; beat: number; d: Learn["demo"] }) {
       <div className={clsx("transition-all duration-500", beat >= d.redirect.hops.length ? "opacity-100" : "translate-y-1 opacity-0")}>
         <ArrowDown className="my-1 ml-3 size-4 text-bad" aria-hidden />
         <span className="inline-block border border-bad bg-bad/15 px-3 py-1.5 text-bad">{d.redirect.final}</span>
-        <span className="ml-3 text-[12px] text-bad">← {d.redirect.note}</span>
+        <span className="ml-3 text-[14px] text-bad">← {d.redirect.note}</span>
       </div>
       <Note on={beat >= d.redirect.hops.length + 1} tone="ok">
         {d.redirect.follow}
@@ -187,12 +187,12 @@ function Sms({ beat, d }: { beat: number; d: Learn["demo"]["sms"] }) {
   const hms = [left / 3600, (left / 60) % 60, left % 60].map((x) => String(Math.floor(x)).padStart(2, "0")).join(":");
   return (
     <div className="mx-auto max-w-xs">
-      <p className="text-center font-mono text-[11px] text-dim">{d.sender}</p>
-      <div className="mt-2 rounded-2xl rounded-bl-sm bg-panel-2 px-4 py-3 text-[15px] leading-relaxed">
+      <p className="text-center font-mono text-[14px] text-dim">{d.sender}</p>
+      <div className="mt-2 rounded-2xl rounded-bl-sm bg-panel-2 px-4 py-3 text-body">
         {hot(d.text, d.hot, beat)} <span className="text-harpoon underline">{d.link}</span>
       </div>
       <div className={clsx("mt-4 flex items-center justify-between border px-3 py-2 font-mono transition-colors duration-500", beat >= 1 ? "border-bad text-bad" : "border-line text-dim")}>
-        <span className="text-[11px] uppercase">{d.timer}</span>
+        <span className="text-[14px] uppercase">{d.timer}</span>
         <span className="text-lg tabular-nums">{hms}</span>
       </div>
       <Note on={beat >= d.hot.length}>{d.note}</Note>
@@ -220,7 +220,7 @@ export function SpotDemo({ t, children }: { t: Learn; children?: ReactNode }) {
                 aria-pressed={i === scene}
                 className={clsx("focus-ring relative grid w-full grid-cols-[auto_1fr] gap-4 overflow-hidden border px-4 py-3 text-left transition-colors", i === scene ? "border-line-strong bg-panel-2" : "border-transparent hover:border-line")}
               >
-                <span className={clsx("font-vt text-2xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={clsx("font-mono text-2xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-[16px] font-semibold">{title}</span>
                   <span className={clsx("mt-1 block text-base leading-relaxed text-muted", i !== scene && "hidden")}>{body}</span>
@@ -239,7 +239,7 @@ export function SpotDemo({ t, children }: { t: Learn; children?: ReactNode }) {
         </ol>
       </div>
       <div className="relative flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-        <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[11px] text-dim uppercase">
+        <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
           <span>{t.demo.label}</span>
           <span>
             {String(scene + 1).padStart(2, "0")} / {String(t.items.length).padStart(2, "0")}
@@ -290,7 +290,7 @@ export function RescuePlan({ t, children }: { t: Help; children?: ReactNode }) {
       </div>
       <div className="flex flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)]">
         <div className="border-b border-line px-4 py-3 sm:px-5">
-          <div className="flex items-baseline justify-between font-mono text-[11px] uppercase">
+          <div className="flex items-baseline justify-between font-mono text-[14px] uppercase">
             <span className="text-muted">{t.plan.status}</span>
             <span className={level >= 0.999 ? "text-ok" : level > 0.5 ? "text-warn" : "text-bad"}>{level >= 0.999 ? t.plan.to : t.plan.from}</span>
           </div>
@@ -308,20 +308,20 @@ export function RescuePlan({ t, children }: { t: Help; children?: ReactNode }) {
               const [title, body] = step(k);
               const done = s === scene && beat > j;
               return (
-                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-40" : "opacity-100")}>
+                <li key={k} className={clsx("grid grid-cols-[auto_1fr] gap-3 transition-opacity duration-500", s === scene && beat < j ? "opacity-80" : "opacity-100")}>
                   <span className={clsx("mt-0.5 grid size-6 place-items-center border transition-colors duration-300", done ? "border-ok bg-ok text-void" : "border-line-strong text-dim")}>
-                    {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <span className="font-mono text-[11px]">{j + 1}</span>}
+                    {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <span className="font-mono text-[14px]">{j + 1}</span>}
                   </span>
                   <div>
                     <h3 className={clsx("text-[16px] font-semibold transition-colors", done && "text-ok")}>{title}</h3>
-                    <p className="mt-1 text-[15px] leading-relaxed text-muted">{body}</p>
+                    <p className="mt-1 text-body text-muted">{body}</p>
                   </div>
                 </li>
               );
             })}
           </ol>
         ))}
-        <p className={clsx("border-t border-line px-4 py-3 font-mono text-[12px] text-ok transition-opacity duration-500 sm:px-5", beat >= plan.steps.length ? "opacity-100" : "opacity-0")}>{t.plan.done}</p>
+        <p className={clsx("border-t border-line px-4 py-3 font-mono text-[14px] text-ok transition-opacity duration-500 sm:px-5", beat >= plan.steps.length ? "opacity-100" : "opacity-0")}>{t.plan.done}</p>
       </div>
     </div>
   );
@@ -336,21 +336,21 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
   if (i === 0) {
     return (
       <div className="mx-auto w-full max-w-xs">
-        <p className="text-center font-mono text-[11px] text-dim">{d.sender}</p>
-        <div className="relative mt-2 rounded-2xl rounded-bl-sm bg-panel-2 px-4 py-3 text-[15px] leading-relaxed">
+        <p className="text-center font-mono text-[14px] text-dim">{d.sender}</p>
+        <div className="relative mt-2 rounded-2xl rounded-bl-sm bg-panel-2 px-4 py-3 text-body">
           {d.sms}{" "}
-          <span className={clsx("relative break-all text-harpoon underline transition-colors duration-300", beat >= 1 && "bg-harpoon/25")}>
+          <span className={clsx("relative break-all text-harpoon underline transition-colors duration-300", beat >= 1 && "bg-accent-soft")}>
             {d.link}
             {beat === 1 && <span className="absolute top-1/2 left-1/2 size-10 -translate-1/2 animate-ping rounded-full bg-fg/30" aria-hidden />}
           </span>
         </div>
-        <div className={clsx("mt-2 ml-auto w-44 border border-line-strong bg-panel font-mono text-[12px] shadow-[3px_3px_0_0_rgb(0_0_0/0.5)] transition-all duration-300", beat >= 2 ? "opacity-100" : "pointer-events-none -translate-y-1 opacity-0")}>
+        <div className={clsx("mt-2 ml-auto w-44 border border-line-strong bg-panel font-mono text-[14px] shadow-[3px_3px_0_0_rgb(0_0_0/0.5)] transition-all duration-300", beat >= 2 ? "opacity-100" : "pointer-events-none -translate-y-1 opacity-0")}>
           <p className="px-3 py-2 text-dim">{d.open}</p>
           <p className={clsx("flex items-center gap-2 border-t border-line px-3 py-2", beat >= 2 && "bg-harpoon text-void")}>
             <Copy className="size-3.5" aria-hidden /> {d.copy}
           </p>
         </div>
-        <p className={clsx("mt-4 flex items-center justify-center gap-2 font-mono text-[12px] text-ok transition-opacity duration-500", beat >= 3 ? "opacity-100" : "opacity-0")}>
+        <p className={clsx("mt-4 flex items-center justify-center gap-2 font-mono text-[14px] text-ok transition-opacity duration-500", beat >= 3 ? "opacity-100" : "opacity-0")}>
           <ClipboardCheck className="size-4" aria-hidden /> {d.copied}
         </p>
       </div>
@@ -360,10 +360,10 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
     return (
       <div className="w-full">
         <div className="flex border border-line-strong">
-          <p className="min-w-0 flex-1 truncate px-3 py-2.5 font-mono text-[13px]">
+          <p className="min-w-0 flex-1 truncate px-3 py-2.5 font-mono text-[14px]">
             {beat >= 1 ? <span className="text-fg">{d.link}</span> : <span className="text-dim">{d.placeholder}</span>}
           </p>
-          <span className={clsx("flex items-center gap-1.5 px-3 font-pixel text-[12px] transition-colors", beat >= 2 ? "bg-harpoon text-void" : "bg-harpoon/30 text-fg")}>
+          <span className={clsx("flex items-center gap-1.5 px-3 font-sans text-[14px] transition-colors", beat >= 2 ? "bg-harpoon text-void" : "bg-harpoon/30 text-fg")}>
             <Search className="size-3.5" aria-hidden /> {d.check}
           </span>
         </div>
@@ -374,7 +374,7 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
               <li
                 key={l}
                 className={clsx(
-                  "flex items-center gap-2 border px-2.5 py-2 font-mono text-[11px] transition-all duration-300",
+                  "flex items-center gap-2 border px-2.5 py-2 font-mono text-[14px] transition-all duration-300",
                   !on && "border-line text-dim",
                   on && (HOW_FLAGS[k] ? "border-bad/60 bg-bad/10 text-bad" : "border-ok/40 text-ok"),
                 )}
@@ -385,15 +385,15 @@ function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
             );
           })}
         </ul>
-        <p className={clsx("mt-4 font-mono text-[11px] text-dim transition-opacity", beat >= 2 && beat < 6 ? "opacity-100" : "opacity-0")}>{d.scanning}</p>
+        <p className={clsx("mt-4 font-mono text-[14px] text-dim transition-opacity", beat >= 2 && beat < 6 ? "opacity-100" : "opacity-0")}>{d.scanning}</p>
       </div>
     );
   }
   return (
     <div className="w-full border border-bad/60 bg-bad/5 p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-pixel text-[13px] text-bad uppercase">{d.verdict}</span>
-        <span className="font-vt text-3xl text-bad tabular-nums">{beat >= 1 ? d.score : "··"}</span>
+        <span className="font-sans text-[14px] text-bad uppercase">{d.verdict}</span>
+        <span className="font-mono text-3xl text-bad tabular-nums">{beat >= 1 ? d.score : "··"}</span>
       </div>
       <div className="mt-2 h-2 bg-line">
         <div className="h-full bg-bad transition-[width] duration-1000 ease-out" style={{ width: beat >= 1 ? `${d.score}%` : "0%" }} />
@@ -419,7 +419,7 @@ export function HowDemo({ t, children }: { t: How; children?: ReactNode }) {
     <div ref={ref} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 [&>*]:min-w-0">
       <div className="lg:col-start-1">{children}</div>
       <div className="relative flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)] max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-        <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[11px] text-dim uppercase">
+        <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
           <span>{t.demo.label}</span>
           <span>
             0{scene + 1} / 0{t.steps.length}
@@ -438,7 +438,7 @@ export function HowDemo({ t, children }: { t: How; children?: ReactNode }) {
               aria-pressed={i === scene}
               className={clsx("focus-ring relative grid w-full grid-cols-[auto_1fr] gap-4 overflow-hidden border px-4 py-4 text-left transition-colors", i === scene ? "border-line-strong bg-panel-2" : "border-transparent hover:border-line")}
             >
-              <span className={clsx("font-vt text-3xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>0{i + 1}_</span>
+              <span className={clsx("font-mono text-3xl leading-none", i === scene ? "text-harpoon" : "text-dim")}>0{i + 1}_</span>
               <span className="min-w-0 [overflow-wrap:anywhere] [hyphens:auto]">
                 <span className="block text-lg font-semibold">{title}</span>
                 <span className="mt-1 block leading-relaxed text-muted">{body}</span>
@@ -475,7 +475,7 @@ const CHECK_BEATS = [4, 2, 4, 2, 3, 3, 3, 3];
 function Browser({ address, tone, children }: { address: string; tone: "ok" | "bad"; children: ReactNode }) {
   return (
     <div className="border border-line-strong bg-panel">
-      <p className={clsx("flex items-center gap-1.5 border-b border-line px-2 py-1.5 font-mono text-[10px] transition-colors duration-500", tone === "ok" ? "text-ok" : "text-bad")}>
+      <p className={clsx("flex items-center gap-1.5 border-b border-line px-2 py-1.5 font-mono text-[14px] transition-colors duration-500", tone === "ok" ? "text-ok" : "text-bad")}>
         <Lock className="size-3 shrink-0" aria-hidden />
         <span className="truncate">{address}</span>
       </p>
@@ -489,14 +489,14 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
     case "intel":
       return (
         <div className="w-full">
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[14px]">
             {d.intel.lists.map((l, j) => {
               const done = beat > j;
               const hit = j === 0;
               return (
                 <li key={l} className={clsx("flex items-center justify-between gap-3 border px-3 py-2 transition-colors duration-300", done && hit ? "border-bad bg-bad/10" : "border-line")}>
                   <span className={done ? "text-fg" : "text-dim"}>{l}</span>
-                  <span className={clsx("text-right", !done && "animate-pulse text-dim", done && (hit ? "text-bad" : "text-dim"))}>{done ? (hit ? d.intel.hit : d.intel.none) : "···"}</span>
+                  <span className={clsx("text-right", !done && "text-muted", done && (hit ? "text-bad" : "text-dim"))}>{done ? (hit ? d.intel.hit : d.intel.none) : "···"}</span>
                 </li>
               );
             })}
@@ -506,7 +506,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
       );
     case "reputation":
       return (
-        <div className="w-full space-y-5 font-mono text-[12px]">
+        <div className="w-full space-y-5 font-mono text-[14px]">
           {[
             [d.reputation.real, d.reputation.realAge, 1, "bg-ok", "text-ok"],
             [d.reputation.fake, d.reputation.fakeAge, 0.02, "bg-bad", "text-bad"],
@@ -531,7 +531,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
           <p className="font-mono text-[clamp(1rem,3.6vw,1.35rem)] break-all">{hot(d.lexical.domain, d.lexical.parts.map(([part]) => part), beat)}</p>
           <ul className="mt-4 flex flex-wrap gap-1.5">
             {lit.map(([part, why]) => (
-              <li key={part} className="animate-[rise_.35s_ease-out] border border-bad/50 px-2 py-1 font-mono text-[11px] text-bad">
+              <li key={part} className="animate-[rise_.35s_ease-out] border border-bad/50 px-2 py-1 font-mono text-[14px] text-bad">
                 {part} · {why}
               </li>
             ))}
@@ -549,20 +549,19 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
           <p className="mt-2 font-mono text-[clamp(1.3rem,5vw,2rem)] text-muted">
             paypa<span className={clsx("inline-block transition-all duration-700", beat >= 1 && "scale-150 bg-ok/15 px-1 text-ok")} style={beat >= 1 ? { fontFamily: "Georgia, serif" } : undefined}>l</span>.com
           </p>
-          <p className={clsx("mt-4 font-mono text-[12px] text-bad transition-opacity duration-500", beat >= 1 ? "opacity-100" : "opacity-0")}>{d.brand.reveal}</p>
+          <p className={clsx("mt-4 font-mono text-[14px] text-bad transition-opacity duration-500", beat >= 1 ? "opacity-100" : "opacity-0")}>{d.brand.reveal}</p>
           <Note on={beat >= 2}>{d.brand.note}</Note>
         </div>
       );
     case "page":
       return (
         <div className="relative mx-auto w-full max-w-xs overflow-hidden border border-line-strong bg-panel p-4">
-          {beat < 3 && <span className="pointer-events-none absolute inset-x-0 top-0 h-full animate-[scan_1.6s_linear_infinite] bg-gradient-to-b from-transparent via-harpoon/15 to-transparent" aria-hidden />}
           <p className="text-sm font-semibold">{d.page.title}</p>
           <div className="mt-3 space-y-2">
             {d.page.fields.map((f, j) => {
               const flag = j !== 1 && beat >= (j === 0 ? 1 : 2);
               return (
-                <div key={f} className={clsx("border px-3 py-2 font-mono text-[12px] transition-all duration-500", flag ? "border-bad bg-bad/10 text-bad" : "border-line text-dim")}>
+                <div key={f} className={clsx("border px-3 py-2 font-mono text-[14px] transition-all duration-500", flag ? "border-bad bg-bad/10 text-bad" : "border-line text-dim")}>
                   {f}
                 </div>
               );
@@ -574,7 +573,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
     case "network":
       return (
         <div className="w-full">
-          <ul className="space-y-1.5 font-mono text-[12px]">
+          <ul className="space-y-1.5 font-mono text-[14px]">
             {d.network.rows.map(([label, value, tone], j) => (
               <li
                 key={label}
@@ -605,8 +604,8 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
             ].map(([address, tone]) => (
               <Browser key={address} address={address} tone={tone as "ok" | "bad"}>
                 <span className="flex items-center gap-1.5">
-                  <span className="grid size-5 place-items-center bg-bad font-bold text-[11px] text-white">{d.visual.brand[0]}</span>
-                  <span className="truncate text-[12px] font-semibold">{d.visual.brand}</span>
+                  <span className="grid size-5 place-items-center leading-none bg-bad font-bold text-[14px] text-white">{d.visual.brand[0]}</span>
+                  <span className="truncate text-[14px] font-semibold">{d.visual.brand}</span>
                 </span>
                 <span className="mt-2 block h-1.5 w-3/4 bg-line" />
                 <span className="mt-1.5 block h-1.5 w-1/2 bg-line" />
@@ -614,7 +613,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
               </Browser>
             ))}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 font-mono text-[11px]">
+          <div className="mt-3 grid grid-cols-2 gap-3 font-mono text-[14px]">
             <span className={clsx("text-center text-muted transition-opacity duration-500", beat >= 1 ? "opacity-100" : "opacity-0")}>= {d.visual.same}</span>
             <span className={clsx("text-center text-bad transition-opacity duration-500", beat >= 2 ? "opacity-100" : "opacity-0")}>≠ {d.visual.other}</span>
           </div>
@@ -624,8 +623,8 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
     case "ai":
       return (
         <div className="w-full">
-          <p className="border-l-2 border-line-strong pl-4 text-[15px] leading-relaxed text-muted">{hot(d.ai.text, d.ai.hot, beat)}</p>
-          <p className={clsx("mt-5 inline-flex items-center gap-2 border border-violet/60 bg-violet/10 px-3 py-2 font-mono text-[12px] text-violet transition-all duration-500", beat >= 3 ? "opacity-100" : "translate-y-1 opacity-0")}>
+          <p className="border-l-2 border-line-strong pl-4 text-body text-muted">{hot(d.ai.text, d.ai.hot, beat)}</p>
+          <p className={clsx("mt-5 inline-flex items-center gap-2 border border-violet/60 bg-violet/10 px-3 py-2 font-mono text-[14px] text-violet transition-all duration-500", beat >= 3 ? "opacity-100" : "translate-y-1 opacity-0")}>
             <Sparkles className="size-3.5" aria-hidden /> {d.ai.verdict}
           </p>
         </div>
@@ -649,7 +648,6 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                 type="button"
                 onClick={() => pick(i)}
                 aria-pressed={i === scene}
-                aria-label={t.pick.replace("{v}", t.items[k].title)}
                 className={clsx(
                   "focus-ring group relative flex h-full w-full flex-col items-start gap-2 overflow-hidden border p-2.5 text-left transition-colors sm:p-3",
                   i === scene ? "border-harpoon bg-panel-2" : "border-line hover:border-line-strong",
@@ -659,9 +657,10 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                   <span className={clsx("grid size-8 place-items-center border transition-colors", i === scene ? "border-harpoon bg-harpoon text-void" : "border-chrome text-harpoon")}>
                     <Icon className="size-4" aria-hidden />
                   </span>
-                  <span className="font-vt text-lg text-dim">0{i + 1}</span>
+                  <span className="font-mono text-lg text-dim">0{i + 1}</span>
                 </span>
-                <span className="hidden text-[13px] leading-snug font-semibold sm:block">{t.items[k].title}</span>
+                {/* Number and title name the button; on phones the title is read but not shown, the number is both. */}
+                <span className="sr-only text-[14px] leading-snug font-semibold sm:not-sr-only sm:block">{t.items[k].title}</span>
                 {i === scene && !paused && !still && (
                   <span
                     key={`${scene}-${visible}`}
@@ -678,7 +677,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
         {CHECKS.map(([k], i) => (
           <div key={k} hidden={i !== scene} className="mt-5 max-lg:hidden">
             <h3 className="text-[17px] font-semibold">
-              <span className="mr-2 font-vt text-xl text-harpoon">0{i + 1}</span>
+              <span className="mr-2 font-mono text-xl text-harpoon">0{i + 1}</span>
               {t.items[k].title}
             </h3>
             <p className="mt-1.5 leading-relaxed text-muted">{t.items[k].text}</p>
@@ -687,7 +686,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
       </div>
       <div>
         <div className="flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)]">
-          <p className="flex justify-between border-b border-line px-4 py-2.5 font-pixel text-[11px] text-dim uppercase">
+          <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
             <span>{t.example}</span>
             <span>0{scene + 1} / 08</span>
           </p>
@@ -697,7 +696,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
         </div>
         <div className="mt-4 lg:hidden">
           <h3 className="text-[17px] font-semibold">
-            <span className="mr-2 font-vt text-xl text-harpoon">0{scene + 1}</span>
+            <span className="mr-2 font-mono text-xl text-harpoon">0{scene + 1}</span>
             {t.items[key].title}
           </h3>
           <p className="mt-1.5 leading-relaxed text-muted">{t.items[key].text}</p>

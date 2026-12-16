@@ -30,11 +30,11 @@ export function ThemeToggle({ labels }: { labels: { light: string; dark: string 
     <button
       type="button"
       onClick={toggle}
-      className="focus-ring grid size-7 place-items-center border border-line-strong text-fg hover:border-harpoon"
+      className="focus-ring grid size-11 place-items-center rounded-[10px] text-ink-muted hover:bg-surface-2 hover:text-ink"
       aria-label={label}
       title={label}
     >
-      {theme === "light" ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
+      {theme === "light" ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
     </button>
   );
 }

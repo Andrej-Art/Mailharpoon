@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Scale,
   Server,
+  ShieldEllipsis,
   ShieldQuestion,
   Sparkles,
   type LucideIcon,
@@ -81,16 +82,11 @@ const LAYERS = [
 
 const LOOP_ICONS = [FlaskConical, Scale, BrainCircuit, ShieldQuestion];
 
-/** Small caps label in a bracket frame, the section marker of this page. */
+/** Section eyebrow with an icon (DESIGN.md: eyebrow). */
 function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
-  const corner = "absolute size-2 border-line-strong";
   return (
-    <p className="relative inline-flex items-center gap-2 px-3 py-1.5 font-pixel text-[12px] tracking-[0.08em] text-muted uppercase">
-      <span className={`${corner} top-0 left-0 border-t border-l`} aria-hidden />
-      <span className={`${corner} top-0 right-0 border-t border-r`} aria-hidden />
-      <span className={`${corner} bottom-0 left-0 border-b border-l`} aria-hidden />
-      <span className={`${corner} right-0 bottom-0 border-r border-b`} aria-hidden />
-      <Icon className="size-3.5 text-harpoon" aria-hidden />
+    <p className="eyebrow inline-flex items-center gap-2">
+      <Icon className="size-4 text-accent" aria-hidden />
       {children}
     </p>
   );
@@ -99,9 +95,6 @@ function Kicker({ icon: Icon, children }: { icon: LucideIcon; children: React.Re
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-4 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.15] font-bold tracking-tight">{children}</h2>;
 }
-
-// A dot raster in the accent colour, the halftone look of the reference design in the site's own palette.
-const HALFTONE = "bg-[radial-gradient(color-mix(in_srgb,var(--color-harpoon)_45%,transparent)_1px,transparent_1.4px)] [background-size:7px_7px]";
 
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -156,20 +149,20 @@ export default async function Methodology({ params }: { params: Promise<{ locale
       <SiteNav t={t} locale={locale} path="/methodology" />
       <main className="mx-auto max-w-6xl space-y-10 px-4 pt-10 pb-4">
         {/* ---------- Intro ---------- */}
-        <Window as="article" title={t.os.windows.methodology} bodyClassName="p-0">
+        <Window as="article" title={t.os.windows.methodology} bodyClassName="p-0" hideTitle>
           <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="p-5 sm:p-10">
               <Kicker icon={BookOpen}>{m.label}</Kicker>
               <h1 className="mt-5 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{m.title}</h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{m.lead}</p>
+              <p className="measure mt-6 text-lg leading-[1.6] text-muted">{m.lead}</p>
             </div>
-            <div className={`relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:border-l bg-panel-2`}>
               <ol className="relative space-y-2.5">
                 {log.map(([text, meta], i) => (
                   <li key={text} className="flex flex-wrap items-center gap-x-3 gap-y-1 border border-line-strong bg-panel/95 px-4 py-3 shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
                     <span className={i < 2 ? "size-2 shrink-0 bg-ok" : "size-2 shrink-0 bg-harpoon"} aria-hidden />
-                    <span className="min-w-0 flex-1 basis-48 font-mono text-[12px] tracking-wide text-fg uppercase">{text}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-dim max-sm:basis-full max-sm:pl-5">{meta}</span>
+                    <span className="min-w-0 flex-1 basis-48 font-mono text-[14px] tracking-wide text-fg uppercase">{text}</span>
+                    <span className="shrink-0 font-mono text-[14px] text-dim max-sm:basis-full max-sm:pl-5">{meta}</span>
                   </li>
                 ))}
               </ol>
@@ -193,7 +186,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                 <div key={label} className="flex min-h-40 flex-col justify-between bg-panel p-5">
                   <dd>
                     <span className="block font-mono text-[clamp(2rem,4vw,2.8rem)] leading-none font-bold text-fg">{pct(rate as number)}</span>
-                    <span className="mt-2 block font-mono text-[11px] text-dim">{range(rate as number, n as number)}</span>
+                    <span className="mt-2 block font-mono text-[14px] text-dim">{range(rate as number, n as number)}</span>
                   </dd>
                   <dt className="mt-6 text-sm text-muted">{label}</dt>
                 </div>
@@ -203,7 +196,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         </Window>
 
         {/* ---------- Layers: sticky heading, cards stacking on scroll (on phones each card slides over the last, leaving a sliver) ---------- */}
-        <Window title={m.layersLabel}>
+        <Window title={m.layersLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] [&>*]:min-w-0">
             <div className="h-fit lg:sticky lg:top-20">
               <Kicker icon={Layers}>{m.layersLabel}</Kicker>
@@ -216,7 +209,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                 return (
                   <li
                     key={key}
-                    className="sticky top-[calc(3.25rem+var(--i)*0.75rem)] border border-line-strong bg-panel-2 max-lg:shadow-[0_-10px_24px_rgb(0_0_0/0.45)] lg:top-[calc(5rem+var(--i)*2.6rem)]"
+                    className="sticky top-[calc(4.5rem+var(--i)*0.75rem)] border border-line-strong bg-panel-2 max-lg:shadow-[0_-10px_24px_rgb(0_0_0/0.45)] lg:top-[calc(5rem+var(--i)*2.6rem)]"
                     style={{ "--i": i } as React.CSSProperties}
                   >
                     {/* Tab strip: every card shows all eight, with its own one lit, so the stack reads like a file folder. */}
@@ -226,8 +219,8 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                           key={k}
                           className={
                             j === i
-                              ? "grid place-items-center bg-harpoon font-mono text-[12px] text-void"
-                              : "grid place-items-center border-l border-line font-mono text-[12px] text-dim first:border-l-0"
+                              ? "grid place-items-center bg-harpoon font-mono text-[14px] text-void"
+                              : "grid place-items-center border-l border-line font-mono text-[14px] text-dim first:border-l-0"
                           }
                         >
                           0{j + 1}
@@ -237,7 +230,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                     <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_15rem]">
                       <div>
                         <h3 className="flex items-center gap-3 text-xl font-bold">
-                          <span className="font-vt text-2xl text-harpoon">0{i + 1}</span>
+                          <span className="font-mono text-2xl text-harpoon">0{i + 1}</span>
                           {layer.name}
                         </h3>
                         <p className="mt-3 leading-relaxed text-muted">{fill(layer.text, { kb: kbCount })}</p>
@@ -249,19 +242,21 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                           ))}
                         </p>
                       </div>
-                      <div className={`relative flex flex-col justify-end border border-line p-3 ${HALFTONE} md:min-h-44`}>
+                      <div className={`relative flex flex-col justify-end border border-line p-3 bg-panel-2 md:min-h-44`}>
                         <span className="absolute top-3 left-3 hidden size-11 place-items-center md:grid border border-harpoon bg-panel text-harpoon shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
                           <Icon className="size-5" aria-hidden />
                         </span>
-                        <dl className="border border-line-strong bg-panel/95 p-3 font-mono text-[11px]">
-                          <p className="mb-1.5 font-pixel text-[10px] text-dim uppercase">{m.example}</p>
+                        <div className="rounded-[10px] border border-line-strong bg-panel/95 p-3 font-mono text-[14px]">
+                          <p className="mb-1.5 font-sans text-[14px] text-dim uppercase">{m.example}</p>
+                          <dl>
                           {layer.readout.map(([k, v]) => (
                             <div key={k} className="flex justify-between gap-3 py-0.5">
                               <dt className="text-dim">{k}</dt>
                               <dd className="truncate text-right text-fg">{v}</dd>
                             </div>
                           ))}
-                        </dl>
+                          </dl>
+                        </div>
                       </div>
                     </div>
                   </li>
@@ -272,7 +267,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
         </Window>
 
         {/* ---------- Fusion ---------- */}
-        <Window title={m.fusionLabel}>
+        <Window title={m.fusionLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
             <div>
               <Kicker icon={Scale}>{m.fusionLabel}</Kicker>
@@ -281,8 +276,8 @@ export default async function Methodology({ params }: { params: Promise<{ locale
             </div>
             <div className="space-y-5 self-end">
               {/* A worked example, scored by the live fusion code so the numbers can never drift from it. */}
-              <div className="border border-line bg-void p-4 font-mono text-[13px] sm:p-5">
-                <p className="mb-3 font-pixel text-[10px] text-dim uppercase">{m.fusionExample.title}</p>
+              <div className="border border-line bg-void p-4 font-mono text-[14px] sm:p-5">
+                <p className="eyebrow mb-3">{m.fusionExample.title}</p>
                 <dl>
                   {[[m.fusionExample.start, PRIOR] as const, ...EXAMPLE.map(([k, , w]) => [m.fusionExample[k], w] as const)].map(([label, w]) => (
                     <div key={label} className="flex justify-between gap-4 border-b border-line py-1.5">
@@ -297,7 +292,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                   <div className="flex justify-between gap-4 pt-1 text-fg">
                     <dt>{m.fusionExample.result}</dt>
                     <dd className="font-bold text-bad">
-                      {example.score} · {m.bands[example.verdict]}
+                      {example.score} · {m.bands[example.verdict as keyof typeof m.bands]}
                     </dd>
                   </div>
                 </dl>
@@ -309,7 +304,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                   <span className="bg-bad/80" />
                   <span className="absolute -top-1.5 -bottom-1.5 w-0.5 bg-fg" style={{ left: `${example.score}%` }} aria-hidden />
                 </div>
-                <div className="mt-2 grid grid-cols-[35fr_35fr_30fr] gap-1 font-mono text-[11px] text-muted">
+                <div className="mt-2 grid grid-cols-[35fr_35fr_30fr] gap-1 font-mono text-[14px] text-muted">
                   <span className="flex flex-col sm:block">
                     <span className="text-fg">0</span> <span className="max-sm:hidden">·</span> {m.bands.safe}
                   </span>
@@ -320,10 +315,14 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                     <span className="text-fg">70</span> <span className="max-sm:hidden">·</span> {m.bands.dangerous}
                   </span>
                 </div>
+                <p className="mt-3 flex gap-2 text-sm text-muted">
+                  <ShieldEllipsis className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden />
+                  <span>{m.bandsUnknown}</span>
+                </p>
               </div>
               <details className="group border border-line">
-                <summary className="cursor-pointer px-4 py-2.5 font-mono text-[12px] text-muted hover:text-fg">{m.fusionExample.formula}</summary>
-                <pre className="overflow-x-auto border-t border-line bg-void p-4 font-mono text-[12px] leading-relaxed text-fg">
+                <summary className="cursor-pointer px-4 py-2.5 font-mono text-[14px] text-muted hover:text-fg">{m.fusionExample.formula}</summary>
+                <pre className="overflow-x-auto border-t border-line bg-void p-4 font-mono text-[14px] leading-relaxed text-fg">
                   {`logit   = prior + Σ_layer clamp(Σ weights, −4, 4.5)
 p       = 1 / (1 + e^(−logit))
           // list hit ⇒ p ≥ 0.98
@@ -336,7 +335,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Model ---------- */}
-        <Window title={m.modelLabel} bodyClassName="p-0">
+        <Window title={m.modelLabel} bodyClassName="p-0" hideTitle>
           <div className="grid lg:grid-cols-2 [&>*]:min-w-0">
             <div className="p-5 sm:p-10">
               <Kicker icon={BrainCircuit}>{m.modelLabel}</Kicker>
@@ -357,7 +356,7 @@ verdict = dangerous  if p ≥ .70
                 ))}
               </ul>
             </div>
-            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <DomainReader readings={READINGS} t={m.reader} />
               <div className="border border-line-strong bg-panel/95 p-5">
                 {[
@@ -367,16 +366,16 @@ verdict = dangerous  if p ≥ .70
                 ].map(([label, note, value]) => (
                   <div key={label as string} className="mb-6 last:mb-0">
                     <p className="flex items-baseline gap-3">
-                      <span className="shrink-0 font-vt text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
+                      <span className="shrink-0 font-mono text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
                       <span className="text-sm text-fg">{label}</span>
                     </p>
                     <div className="mt-2">
                       <GrowBar value={value as number} />
                     </div>
-                    <p className="mt-2 text-[13px] leading-relaxed text-muted">{note}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{note}</p>
                   </div>
                 ))}
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] text-dim">
+                <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">
                   {fill(m.modelLine, { trees: card.iterations, features: card.features.length, n: train })}
                 </p>
               </div>
@@ -385,7 +384,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Wording model for German messages ---------- */}
-        <Window title={m.wordingLabel} bodyClassName="p-0">
+        <Window title={m.wordingLabel} bodyClassName="p-0" hideTitle>
           <div className="grid lg:grid-cols-2 [&>*]:min-w-0">
             <div className="p-5 sm:p-10">
               <Kicker icon={MessageSquareText}>{m.wordingLabel}</Kicker>
@@ -406,7 +405,7 @@ verdict = dangerous  if p ≥ .70
                 ))}
               </ul>
             </div>
-            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l ${HALFTONE} bg-panel-2`}>
+            <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <div className="border border-line-strong bg-panel/95 p-5">
                 {(() => {
                   const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
@@ -417,24 +416,24 @@ verdict = dangerous  if p ≥ .70
                   ].map(([label, value, before]) => (
                     <div key={label as string} className="mb-6 last:mb-0">
                       <p className="flex items-baseline gap-3">
-                        <span className="shrink-0 font-vt text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
+                        <span className="shrink-0 font-mono text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
                         <span className="text-sm text-fg">{label}</span>
                       </p>
                       <div className="mt-2">
                         <GrowBar value={value as number} />
                       </div>
-                      <p className="mt-2 text-[13px] leading-relaxed text-muted">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
                     </div>
                   ));
                 })()}
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[11px] text-dim">{m.wordingBars.note}</p>
+                <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">{m.wordingBars.note}</p>
               </div>
             </div>
           </div>
         </Window>
 
         {/* ---------- Improvement loop ---------- */}
-        <Window title={m.loopLabel}>
+        <Window title={m.loopLabel} hideTitle>
           <Kicker icon={RefreshCw}>{m.loopLabel}</Kicker>
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
             <H2>{m.loopTitle}</H2>
@@ -445,13 +444,13 @@ verdict = dangerous  if p ≥ .70
               const Icon = LOOP_ICONS[i];
               return (
                 <li key={title} className="bg-panel">
-                  <p className="flex items-center gap-3 border-b border-line bg-panel-2 px-5 py-2.5 font-mono text-[12px] tracking-wide text-muted uppercase">
+                  <p className="flex items-center gap-3 border-b border-line bg-panel-2 px-5 py-2.5 font-mono text-[14px] tracking-wide text-muted uppercase">
                     <span className="grid size-6 place-items-center border border-line-strong text-fg">{i + 1}</span>
                     {title}
                   </p>
                   <div className="p-5">
                     <Icon className="size-6 text-harpoon" strokeWidth={1.5} aria-hidden />
-                    <p className="mt-4 text-[15px] leading-relaxed text-muted">{fill(text, { phishing, legitimate })}</p>
+                    <p className="mt-4 text-body text-muted">{fill(text, { phishing, legitimate })}</p>
                   </div>
                 </li>
               );
@@ -464,8 +463,8 @@ verdict = dangerous  if p ≥ .70
               <p className="mt-3 leading-relaxed text-muted">{fill(m.historyLead, { phishing, legitimate })}</p>
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full border border-line text-left font-mono text-xs [hyphens:auto] sm:text-sm">
-                  <caption className="mb-2 text-left font-mono text-[11px] text-dim">{date(latestEval.date)}</caption>
-                  <thead className="bg-panel-2 text-[11px] text-muted uppercase">
+                  <caption className="mb-2 text-left font-mono text-[14px] text-dim">{date(latestEval.date)}</caption>
+                  <thead className="bg-panel-2 text-[14px] text-muted uppercase">
                     <tr>
                       <th className="p-2 align-bottom font-normal sm:p-3">{m.threshold}</th>
                       <th className="p-2 align-bottom font-normal sm:p-3">{m.recall}</th>
@@ -499,15 +498,15 @@ verdict = dangerous  if p ≥ .70
                 </table>
               </div>
               {candidate && (
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  <span className="mr-2 font-mono text-[12px] text-violet sm:hidden">■ {m.candidate}</span>
+                <p className="mt-3 text-body text-muted">
+                  <span className="mr-2 font-mono text-[14px] text-violet sm:hidden">■ {m.candidate}</span>
                   {m.candidateNote}
                 </p>
               )}
             </div>
-            <figure className={`flex flex-col border border-line p-5 ${HALFTONE} bg-panel-2`}>
-              <div className="flex flex-1 flex-col border border-line-strong bg-panel/95 p-5">
-                <figcaption className="flex flex-wrap gap-4 font-mono text-[11px] text-muted">
+            <figure className="flex min-w-0 flex-col rounded-[12px] border border-line bg-panel-2 p-3 sm:p-5">
+              <div className="flex min-w-0 flex-1 flex-col rounded-[10px] border border-line-strong bg-panel/95 p-3 sm:p-5">
+                <figcaption className="flex flex-wrap gap-4 font-mono text-[14px] text-muted">
                   <span className="flex items-center gap-2">
                     <span className="size-2.5 bg-harpoon" aria-hidden /> {m.historyCaught}
                   </span>
@@ -515,7 +514,10 @@ verdict = dangerous  if p ≥ .70
                     <span className="size-2.5 bg-amber" aria-hidden /> {m.historyFalse}
                   </span>
                 </figcaption>
-                <ol className="mt-4 flex min-h-56 flex-1 items-end gap-3 border-b border-line-strong sm:gap-6">
+                {/* On phones the weekly bars need more room than the screen has; the chart scrolls sideways instead of being cut off. */}
+                <div className="-mx-1 mt-4 flex flex-1 flex-col overflow-x-auto px-1 pb-1" tabIndex={0} role="group" aria-label={m.historyTitle}>
+                <div className="flex min-w-[34rem] flex-1 flex-col sm:min-w-0">
+                <ol className="flex min-h-56 flex-1 items-end gap-3 border-b border-line-strong sm:gap-6">
                   {history.map((run) => {
                     const r = run.metrics.find((x) => x.threshold === 70)!;
                     return (
@@ -526,7 +528,7 @@ verdict = dangerous  if p ≥ .70
                             [r.fpr, "bg-amber", "text-muted"],
                           ].map(([v, bar, text]) => (
                             <div key={bar as string} className="flex h-full w-full max-w-10 flex-col justify-end">
-                              <span className={`mb-1 text-center font-mono text-[11px] ${text}`}>{Math.round((v as number) * 100)}</span>
+                              <span className={`mb-1 text-center font-mono text-[14px] ${text}`}>{Math.round((v as number) * 100)}</span>
                               <span className={`block ${bar}`} style={{ height: `${Math.max((v as number) * 100, 1)}%` }} />
                             </div>
                           ))}
@@ -537,11 +539,13 @@ verdict = dangerous  if p ≥ .70
                 </ol>
                 <ol className="mt-2 flex gap-3 sm:gap-6">
                   {history.map((run) => (
-                    <li key={run.date} className="flex-1 text-center font-mono text-[11px] text-dim">
+                    <li key={run.date} className="flex-1 text-center font-mono text-[14px] text-dim">
                       {date(run.date, "short")}
                     </li>
                   ))}
                 </ol>
+                </div>
+                </div>
               </div>
             </figure>
           </div>
@@ -553,10 +557,10 @@ verdict = dangerous  if p ≥ .70
               {changelog.map(([day, text]) => (
                 <li key={text} className="relative pb-5 pl-6 last:pb-0">
                   <span className="absolute top-1.5 -left-[5px] size-2.5 bg-harpoon" aria-hidden />
-                  <time dateTime={day} className="font-mono text-[12px] text-dim">
+                  <time dateTime={day} className="font-mono text-[14px] text-dim">
                     {date(day)}
                   </time>
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted">{text}</p>
+                  <p className="measure mt-1 text-body text-muted">{text}</p>
                 </li>
               ))}
             </ol>
@@ -564,7 +568,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Limits ---------- */}
-        <Window title={m.limitsLabel}>
+        <Window title={m.limitsLabel} hideTitle>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <div>
               <Kicker icon={ShieldQuestion}>{m.limitsLabel}</Kicker>
@@ -575,7 +579,7 @@ verdict = dangerous  if p ≥ .70
               {m.limits.map(([title, text]) => (
                 <li key={title} className="bg-panel p-5 sm:odd:last:col-span-2">
                   <h3 className="font-semibold">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{fill(text, { kb: kbCount })}</p>
+                  <p className="mt-2 text-body text-muted">{fill(text, { kb: kbCount })}</p>
                 </li>
               ))}
             </ul>
@@ -583,7 +587,7 @@ verdict = dangerous  if p ≥ .70
         </Window>
 
         {/* ---------- Research ---------- */}
-        <Window title={m.sourcesLabel}>
+        <Window title={m.sourcesLabel} hideTitle>
           <Kicker icon={BookOpen}>{m.sourcesLabel}</Kicker>
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
             <H2>{m.sourcesTitle}</H2>
@@ -599,7 +603,7 @@ verdict = dangerous  if p ≥ .70
                   className="group flex h-full flex-col justify-between gap-6 border border-line bg-panel-2/40 p-5 transition-[transform,box-shadow,border-color] hover:-translate-x-px hover:-translate-y-px hover:border-line-strong hover:shadow-[4px_4px_0_0_rgb(0_0_0/0.6)] focus-visible:outline-1 focus-visible:outline-harpoon"
                 >
                   <span className="text-[15px] leading-snug text-fg group-hover:text-harpoon-2">{label}</span>
-                  <span className="flex items-center justify-between font-mono text-[11px] text-dim uppercase">
+                  <span className="flex items-center justify-between font-mono text-[14px] text-dim uppercase">
                     {venue}
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>

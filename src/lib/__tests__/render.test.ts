@@ -45,7 +45,7 @@ describe("rendered page: only what the plain fetch missed", () => {
   const rendered = (html: string, extra: Partial<RenderData> = {}): RenderData => {
     const page = emptyPageData(t.href, t.registrable);
     inspectHtml(html, t.href, t, page);
-    return { finalUrl: t.href, finalDomain: t.registrable, title: page.title, screenshot: null, passwordFields: 0, frames: 1, requests: 3, blockedRequests: 0, page, ...extra };
+    return { finalUrl: t.href, status: 200, finalDomain: t.registrable, title: page.title, screenshot: null, passwordFields: 0, frames: 1, requests: 3, blockedRequests: 0, page, ...extra };
   };
 
   it("reports a login form that only scripts created", () => {

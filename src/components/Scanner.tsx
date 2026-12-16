@@ -8,7 +8,6 @@ import type { Fused } from "@/lib/analyzers/fusion";
 import type { LayerResult } from "@/lib/analyzers/types";
 import type { LinkSummary, MessageMeta, Report as ReportT, ScanEvent, ScanTarget } from "@/lib/scan";
 import type { Dict, Locale } from "@/i18n";
-import { SCANNER_MODE_EVENT } from "./os/DesktopIcons";
 import { QrInput } from "./QrInput";
 import { Report } from "./Report";
 
@@ -142,17 +141,6 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
     [locale],
   );
 
-  // Desktop icons switch the scanner between link and message mode.
-  useEffect(() => {
-    const onMode = (e: Event) => {
-      const next = (e as CustomEvent<Mode>).detail;
-      setMode(next);
-      setTimeout(() => document.getElementById(next === "url" ? "scan-url" : "scan-text")?.focus({ preventScroll: true }), 350);
-    };
-    window.addEventListener(SCANNER_MODE_EVENT, onMode);
-    return () => window.removeEventListener(SCANNER_MODE_EVENT, onMode);
-  }, []);
-
   useEffect(() => {
     // The report renders full-width below the hero, outside this narrow column.
     setSlot(document.getElementById("report-slot"));
@@ -194,7 +182,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
 
   return (
     <>
-      <div role="tablist" aria-label="Mode" className="mb-px flex">
+      <div role="tablist" aria-label="Mode" className="mb-3 inline-flex max-w-full gap-1 rounded-[12px] bg-surface-2 p-1">
         {(["url", "message", "qr"] as const).map((m) => (
           <button
             key={m}
@@ -202,11 +190,11 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
             aria-selected={mode === m}
             onClick={() => setMode(m)}
             className={clsx(
-              "focus-ring flex items-center gap-1.5 border border-b-0 px-2.5 py-2 font-pixel text-[12px] tracking-wide whitespace-nowrap transition-colors sm:gap-2 sm:px-4 sm:text-[13px]",
-              mode === m ? "border-line-strong bg-void text-harpoon" : "border-transparent text-dim hover:text-fg",
+              "focus-ring flex min-h-11 items-center gap-2 rounded-[9px] px-3 text-[15px] font-semibold whitespace-nowrap transition-colors sm:px-4",
+              mode === m ? "bg-surface text-accent shadow-[0_1px_2px_rgb(0_0_0/0.12)]" : "text-ink-muted hover:text-ink",
             )}
           >
-            {m === "url" ? <Link2 className="size-3.5" /> : m === "message" ? <MessageSquareText className="size-3.5" /> : <ImageUp className="size-3.5" />}
+            {m === "url" ? <Link2 className="size-4" /> : m === "message" ? <MessageSquareText className="size-4" /> : <ImageUp className="size-4" />}
             <span className="sm:hidden">{t.hero.tabsShort[m]}</span>
             <span className="max-sm:hidden">{t.hero.tabs[m]}</span>
           </button>
@@ -214,7 +202,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
       </div>
 
       {mode === "qr" ? (
-        <div className="border border-line-strong bg-void">
+        <div className="overflow-hidden rounded-[10px] border border-control bg-void">
           <QrInput t={t} onDecoded={onQr} onText={onScreenshotText} pasted={pasted} />
         </div>
       ) : (
@@ -223,14 +211,14 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
           e.preventDefault();
           scan(scanMode, scanMode === "url" ? url : text);
         }}
-        className="border border-line-strong bg-void"
+        className="overflow-hidden rounded-[10px] border border-control bg-void focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
         role="search"
       >
         {mode === "url" ? (
           <div className="flex flex-col sm:flex-row sm:items-stretch">
             <label htmlFor="scan-url" className="sr-only">URL</label>
             <div className="flex min-w-0 flex-1 items-center gap-3 px-4">
-              <span className="font-vt text-xl text-harpoon select-none" aria-hidden>&gt;</span>
+              <Link2 className="size-5 shrink-0 text-ink-faint" aria-hidden />
               <input
                 id="scan-url"
                 value={url}
@@ -241,7 +229,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                 spellCheck={false}
                 inputMode="url"
                 onPaste={onPasteImage}
-                className="min-w-0 flex-1 bg-transparent py-4 font-mono text-[15px] text-fg caret-harpoon outline-none placeholder:text-dim"
+                className="min-h-14 min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink caret-accent outline-none placeholder:text-ink-faint"
               />
               {url && (
                 <button
@@ -252,7 +240,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                   }}
                   aria-label={t.hero.clear}
                   title={t.hero.clear}
-                  className="-mr-2 shrink-0 p-2 text-dim transition-colors hover:text-fg focus-visible:text-fg"
+                  className="-mr-2 grid size-11 shrink-0 place-items-center text-ink-faint transition-colors hover:text-ink focus-visible:text-ink"
                 >
                   <X className="size-5" aria-hidden />
                 </button>
@@ -272,10 +260,10 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
               maxLength={100_000}
               onPaste={onPasteImage}
               spellCheck={false}
-              className="block w-full resize-y bg-transparent p-4 font-mono text-[14px] leading-relaxed text-fg caret-harpoon outline-none placeholder:text-dim"
+              className="block w-full resize-y bg-transparent p-4 text-[16px] leading-relaxed text-ink caret-accent outline-none placeholder:text-ink-faint"
             />
-            <div className="flex items-center justify-between gap-3 border-t border-line pl-4">
-              <span className="font-mono text-[11px] text-dim">
+            <div className="flex items-center justify-between gap-3 border-t border-hairline pl-4">
+              <span className="font-mono text-[14px] text-ink-faint tabular-nums">
                 {text.length.toLocaleString(locale)} {t.hero.chars}
               </span>
               <SubmitButton busy={busy} disabled={!text.trim()} t={t} />
@@ -287,7 +275,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
 
       {examples.length > 0 && (
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="label mr-1">{t.hero.try} →</span>
+        <span className="mr-1 text-[15px] text-ink-muted">{t.hero.try}:</span>
         {examples.map((ex, i) => (
           <button
             key={ex}
@@ -297,15 +285,15 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
               else setText(ex);
               scan(scanMode, ex);
             }}
-            className="tag focus-ring transition-colors hover:border-harpoon hover:text-fg"
+            className="focus-ring inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-[15px] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {exampleLabels[i]}
           </button>
         ))}
       </div>
       )}
-      {mode === "message" && <p className="mt-3 max-w-xl text-xs text-dim">{t.hero.messagePrivacy}</p>}
-      {mode === "qr" && <p className="mt-3 max-w-xl text-xs text-dim">{t.hero.qrPrivacy}</p>}
+      {mode === "message" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.messagePrivacy}</p>}
+      {mode === "qr" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.qrPrivacy}</p>}
 
       {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} onReset={reset} />, slot)}
     </>
@@ -314,7 +302,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
 
 function SubmitButton({ busy, disabled, t }: { busy: boolean; disabled: boolean; t: Dict }) {
   return (
-    <button type="submit" disabled={busy || disabled} className="btn btn-primary border-0 disabled:cursor-not-allowed disabled:opacity-50 sm:px-7">
+    <button type="submit" disabled={busy || disabled} className="btn btn-primary m-1.5 min-h-12 disabled:cursor-not-allowed disabled:opacity-50 sm:px-7">
       {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Search className="size-4" aria-hidden />}
       {busy ? t.hero.scanning : t.hero.button}
     </button>

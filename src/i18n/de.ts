@@ -13,8 +13,6 @@ export const de: Dict = {
   os: {
     tagline: "Link- und Betrugs-Checker",
     windows: {
-      scanner: "Link oder Nachricht prüfen",
-      system: "Gerade im Umlauf",
       how: "Anleitung",
       layers: "Prüfungen",
       stats: "Messwerte",
@@ -28,7 +26,6 @@ export const de: Dict = {
       news: "Aktuelle Warnungen",
       guide: "Ratgeber",
     },
-    icons: { link: "Link prüfen", message: "Nachricht prüfen", how: "Anleitung", guides: "Ratgeber", help: "Notfall", faq: "FAQ", methodology: "Methodik" },
     threatTitle: "Bedrohungslage",
     threatLine: "{n} aktive Phishing-Seiten derzeit im OpenPhish-Feed",
     threatUnknown: "Live-Bedrohungsdaten nicht verfügbar",
@@ -68,7 +65,7 @@ export const de: Dict = {
     steps: [
       ["Link kopieren", "Halten Sie den Link auf dem Smartphone gedrückt oder kopieren Sie ihn am Computer per Rechtsklick. Öffnen Sie ihn nicht."],
       ["Link einfügen", "Mailharpoon öffnet die Seite in einem abgeschotteten Browser auf unserem Server und untersucht sie unter acht Gesichtspunkten."],
-      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen."],
+      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen. Konnte die Seite hinter einem Link nicht geprüft werden, sagen wir das offen: „Keine Aussage möglich“."],
     ],
     demo: {
       label: "So läuft eine Prüfung ab",
@@ -94,7 +91,6 @@ export const de: Dict = {
     lead: "Eine gefälschte Seite verrät sich selten an nur einer Stelle. Darum sieht sich Mailharpoon jeden Link von acht Seiten an. Viele dieser Warnzeichen können Sie mit etwas Übung auch selbst entdecken.",
     example: "Beispiel",
     link: "Technische Details",
-    pick: "Prüfung {v} ansehen",
     demo: {
       intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
@@ -322,33 +318,38 @@ export const de: Dict = {
   report: {
     label: "PRÜFBERICHT",
     score: "Risiko",
-    verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich", unknown: "Keine Aussage möglich" },
     messageLead: {
       safe: "Wir haben in dieser Nachricht keine Anzeichen für Betrug gefunden. Bleiben Sie dennoch aufmerksam, da kein Scanner eine vollständige Sicherheit bieten kann.",
       suspicious: "Diese Nachricht weist mehrere typische Merkmale von Betrugsversuchen auf. Antworten Sie nicht, öffnen Sie keine Links und überweisen Sie kein Geld, bevor Sie die Nachricht überprüft haben.",
       dangerous: "Diese Nachricht weist deutliche Merkmale eines Betrugsversuchs auf. Antworten Sie nicht, öffnen Sie keine Links und senden Sie weder Geld noch Codes.",
+      unknown: "Diese Nachricht ließ sich nicht ausreichend prüfen. Behandeln Sie sie wie eine unbekannte Nachricht.",
     },
     messageActions: {
       safe: ["Sie können die Nachricht wie gewohnt bearbeiten.", "Öffnen Sie Links nur, wenn Sie die Nachricht erwartet haben.", "Wirkt etwas ungewöhnlich, fragen Sie über einen anderen Kanal beim Absender nach."],
       suspicious: ["Öffnen Sie keine Links und keine Anhänge.", "Kontaktieren Sie den angeblichen Absender über eine Ihnen bekannte Telefonnummer oder Website.", "Geben Sie niemals Passwörter, Codes oder Zahlungsdaten weiter."],
       dangerous: ["Antworten Sie nicht und öffnen Sie keine Links.", "Blockieren Sie den Absender und melden Sie die Nachricht als Spam oder Phishing.", "Falls Sie bereits Daten eingegeben oder Geld überwiesen haben, folgen Sie dem Notfallplan weiter unten."],
+      unknown: ["Öffnen Sie keine Links und keine Anhänge, bevor Sie die Nachricht überprüft haben.", "Fragen Sie über einen anderen Kanal beim Absender nach.", "Starten Sie die Prüfung später erneut."],
     },
     verdictLead: {
       safe: "Wir haben keine Hinweise auf Phishing gefunden. Bleiben Sie dennoch aufmerksam, da kein Scanner eine vollständige Sicherheit bieten kann.",
       suspicious: "Mehrere Merkmale dieses Links sind auffällig. Geben Sie hier keine Passwörter oder Zahlungsdaten ein.",
       dangerous: "Dieser Link weist deutliche Merkmale eines Betrugsversuchs auf. Öffnen Sie ihn nicht und geben Sie keine Daten ein.",
+      unknown: "Die Seite hinter diesem Link konnte nicht geprüft werden. Ohne ihren Inhalt können wir nicht sagen, ob sie sicher ist.",
     },
     actionsTitle: "Unsere Empfehlung",
     actions: {
       safe: ["Sie können den Link öffnen.", "Melden Sie sich nur an, wenn Sie dies erwartet haben.", "Bei Zweifeln am Absender fragen Sie über einen anderen Kanal nach."],
       suspicious: ["Geben Sie keine Passwörter oder Zahlungsdaten ein.", "Rufen Sie die Website des Unternehmens auf, indem Sie die Adresse selbst eingeben.", "Klären Sie die Nachricht direkt mit dem Absender."],
       dangerous: ["Öffnen Sie den Link nicht.", "Löschen Sie die Nachricht oder melden Sie sie als Phishing.", "Falls Sie bereits Daten eingegeben haben, folgen Sie dem Notfallplan weiter unten."],
+      unknown: ["Geben Sie auf dieser Seite keine Passwörter oder Zahlungsdaten ein.", "Starten Sie die Prüfung später erneut.", "Rufen Sie die Website des Unternehmens auf, indem Sie die Adresse selbst eingeben."],
     },
     confidence: { low: "geringe Sicherheit", medium: "mittlere Sicherheit", high: "hohe Sicherheit" },
     preliminary: "vorläufiges Ergebnis, Prüfung läuft",
     progress: "Prüfung läuft: {done} von {total} Prüfungen abgeschlossen",
     why: "Begründung",
     noEvidence: "Es wurden keine auffälligen Merkmale festgestellt.",
+    noVerdict: "Die Prüfung hatte zu wenige Signale für ein Urteil. Das heißt nicht, dass der Link sicher ist.",
     raises: "erhöht das Risiko",
     lowers: "senkt das Risiko",
     log: "Prüfprotokoll",
@@ -571,6 +572,7 @@ export const de: Dict = {
     fusion:
       "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden jede Woche an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
     bands: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    bandsUnknown: "Keine Aussage möglich: Landet ein Link im Bereich „Unbedenklich“, obwohl wir den Inhalt seiner Seite nicht lesen konnten (die Seite antwortete nicht, meldete einen Fehler, war leer oder keine gewöhnliche Webseite) und auch der Ruf der Website sie nicht entlastet, zeigen wir „Keine Aussage möglich“ statt „Unbedenklich“. Führt ein Link auf eine andere Adresse weiter, zählt der Ruf dafür nicht. Hinweise auf „Verdächtig“ oder „Gefährlich“ gelten unverändert.",
     fusionExample: {
       title: "Rechenbeispiel",
       start: "Ausgangswert, die meisten Links sind harmlos",

@@ -7,13 +7,15 @@ import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
-import { emptyPageData, GATE_RE, inspectHtml, type PageData } from "./page";
+import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
 import { isUserContentHost, trancoRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 
 export interface RenderData {
   finalUrl: string;
+  /** HTTP status of the main document, null when the browser did not report one. */
+  status: number | null;
   finalDomain: string;
   title: string;
   /** JPEG of the first screen as data URI. */
@@ -57,6 +59,12 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       const ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
       (ok ? r.continue() : r.abort()).catch(() => {});
     });
+    // The main document as it last arrived: after a timeout of goto, its status and type still tell
+    // whether the page that is on screen came with a 2xx HTML answer.
+    const main: { doc: { status: number; type: string } | null } = { doc: null };
+    page.on("response", (r) => {
+      if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
+    });
     page.on("dialog", (d) => d.dismiss().catch(() => {}));
     page.on("popup", (p) => p?.close().catch(() => {}));
 
@@ -93,8 +101,13 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const finalDomain = reg(finalUrl) || t.registrable;
     const rendered: PageData = { ...emptyPageData(finalUrl, finalDomain) };
     const found = inspectHtml(html, finalUrl, t, rendered);
+    // Content in the browser: visible text, or a visible element of at least 32 x 32 pixels on
+    // screen. The browser wraps JSON or plain text in a page of its own; only an HTML document counts.
+    const docType = nav?.headers()["content-type"] ?? main.doc?.type;
+    rendered.content = isHtmlType(docType) && (await within(1500, page.evaluate(showsSomething), false).catch(() => false));
     const data: RenderData = {
       finalUrl,
+      status: nav?.status() ?? main.doc?.status ?? null,
       finalDomain,
       title: rendered.title,
       screenshot: shot ? `data:image/jpeg;base64,${shot}` : null,
@@ -113,6 +126,36 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     await lease?.release();
     await proxy.close();
   }
+}
+
+/**
+ * Runs in the page: whether it shows something. At least 20 characters of visible text; or a field
+ * a visitor can fill in (input other than hidden, submit, button, reset and image; textarea; select),
+ * the same list of fields as the plain fetch, that is visible and at least 8 x 8 pixels within the
+ * window (the fetch, without styles, only skips fields hidden by markup); or an
+ * image, canvas, SVG, video or frame that is visible and at least 32 x 32 pixels within the window.
+ * A tracking pixel or a hidden link next to an empty <div id="root"> is not enough.
+ *
+ * Limits, on purpose: whether text is really readable (colour, size, clipping per text node) is
+ * not measured, and an empty SVG, canvas or frame of that size counts. A page that wants to look
+ * harmless can show visible harmless content anyway; this check is about pages that showed nothing.
+ */
+export function showsSomething(): boolean {
+  const text = (document.body?.innerText ?? "").replace(/\s+/g, " ").trim();
+  if (text.length >= 20) return true;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const shown = (el: Element, min: number) => {
+    const visible = typeof el.checkVisibility === "function" ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) : true;
+    if (!visible) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= min && r.height >= min && r.right > 0 && r.bottom > 0 && r.left < w && r.top < h;
+  };
+  // The same list as FILLABLE_FIELDS in page.ts; written out because this runs inside the page.
+  // At most 200 of each kind (MAX_FIELDS in page.ts): beyond that a page counts as not read.
+  for (const el of Array.from(document.querySelectorAll('input:not([type="hidden" i]):not([type="submit" i]):not([type="button" i]):not([type="reset" i]):not([type="image" i]),textarea,select')).slice(0, 200)) if (shown(el, 8)) return true;
+  for (const el of Array.from(document.querySelectorAll("img,canvas,svg,video,iframe")).slice(0, 200)) if (shown(el, 32)) return true;
+  return false;
 }
 
 /** Only evidence the plain fetch did not already report counts again, so nothing is counted twice. */
