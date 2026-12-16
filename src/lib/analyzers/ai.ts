@@ -3,6 +3,7 @@
 // model you host (e.g. in the EU), or a task-specific classifier. Off when none is configured.
 // The fetched page is attacker-controlled, so it is passed strictly as quoted data and
 // the model returns a schema-constrained verdict – never free-form instructions.
+import { listedBrand } from "@/lib/signal-text";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { providerFor, type AiTask, type ClassifierRequest, type ProviderKind } from "@/lib/ai/providers";
@@ -15,7 +16,8 @@ const REQUESTS = ["password", "payment_card", "bank_details", "one_time_code", "
 const Verdict = z.object({
   verdict: z.enum(["phishing", "suspicious", "legitimate"]),
   risk: z.number().min(0).max(1),
-  impersonated_brand: z.string().nullable(),
+  // Longer answers are refused as a whole; the name itself is only used when it is on the brand list.
+  impersonated_brand: z.string().max(80).nullable(),
   brand_on_page: z.string().nullable(),
   brand_domains: z.array(z.string()).max(8),
   requests: z.array(z.enum(REQUESTS)),
@@ -34,7 +36,7 @@ const SCHEMA = {
   properties: {
     verdict: { type: "string", enum: ["phishing", "suspicious", "legitimate"] },
     risk: { type: "number", description: "Probability 0..1 that this is a phishing / credential-theft / scam page" },
-    impersonated_brand: { type: ["string", "null"] },
+    impersonated_brand: { type: ["string", "null"], maxLength: 80 },
     brand_on_page: {
       type: ["string", "null"],
       description: "The company, bank, service or authority the page or message presents itself as (logo, name, design). Its plain name only, e.g. \"PayPal\" or \"Sparkasse KölnBonn\". null if none.",
@@ -99,7 +101,7 @@ async function classify(
 
   const v: AiVerdict = { ...parsed.data, provider: provider.kind, model: out.model };
   const w = Number(Math.max(floor * provider.weight, scale * provider.weight * (2 * v.risk - 1)).toFixed(2));
-  const signals: Signal[] = [signal("ai", `ai_${v.verdict}`, w, { risk: Math.round(v.risk * 100), brand: v.impersonated_brand ?? "" })];
+  const signals: Signal[] = [signal("ai", `ai_${v.verdict}`, w, { risk: Math.round(v.risk * 100), brand: listedBrand(v.impersonated_brand) ?? "" })];
   return { layer: "ai", status: "ok", ms: Date.now() - start, signals, data: v };
 }
 

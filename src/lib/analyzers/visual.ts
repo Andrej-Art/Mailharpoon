@@ -3,6 +3,7 @@
 // the core of Phishpedia, PhishIntention, PhishLLM and KnowPhish. The AI model only names the
 // brand and what the page asks for; whether the domain is official is decided here from the
 // curated list and the Wikidata knowledge base, so a page cannot talk its way into "official".
+import { listedBrand } from "@/lib/signal-text";
 import { platformOwner } from "./platform";
 import { BRANDS } from "./lexical-features";
 import { brandsIn } from "./brand";
@@ -37,6 +38,12 @@ const reg = (d: string) => {
   }
 };
 
+/** The listed brand the model's name stands for; otherwise the name, which the answer text then withholds. */
+function shownBrand(name: string): string {
+  const hits = brandsIn(name);
+  return listedBrand(name) ?? (hits.length === 1 ? hits[0] : name);
+}
+
 export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerResult<VisualData> {
   const V = "visual" as const;
   const t = parseTarget(finalUrl);
@@ -61,7 +68,7 @@ export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerRes
 
   if (official) {
     data.outcome = "official";
-    signals.push(signal(V, "visual_brand_official", -1.5, { brand, domain }));
+    signals.push(signal(V, "visual_brand_official", -1.5, { brand: shownBrand(brand), domain }));
     return { layer: V, status: "ok", ms, signals, data };
   }
 
@@ -79,7 +86,7 @@ export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerRes
     data.outcome = "mismatch";
     // Full weight only when the brand's real domains are on record; the model's knowledge alone counts less.
     const w = (known.size > 0 ? 3.2 : 1.6) * (sensitive ? 1 : 0.7);
-    signals.push(signal(V, "visual_brand_mismatch", Number(w.toFixed(2)), { brand, domain }));
+    signals.push(signal(V, "visual_brand_mismatch", Number(w.toFixed(2)), { brand: shownBrand(brand), domain }));
   } else {
     data.outcome = "unverified";
   }

@@ -13,7 +13,7 @@ import { unwrapUrl } from "@/lib/analyzers/unwrap";
 import { parseTarget, type ParsedTarget } from "@/lib/analyzers/url";
 import { runScan } from "@/lib/scan";
 import { runMessageScan } from "@/lib/scan-message";
-import { signalText } from "@/lib/signal-text";
+import { clipText, signalText } from "@/lib/signal-text";
 import { getDict } from "@/i18n";
 import { agentVerdict, type AgentVerdict, type Decision, type Depth } from "./agent-verdict";
 
@@ -100,7 +100,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     verdict: r.verdict,
     confidence: r.confidence,
     summary: MESSAGE_SUMMARY[opts.locale][r.verdict === "unknown" ? "unknown" : decision].replace("{score}", String(r.score)),
-    reasons: ranked.map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight })),
+    reasons: ranked.map((s) => ({ id: s.id, text: clipText(signalText(dict, s)), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
     checks_skipped: [...new Set(skipped)],
     duration_ms: Date.now() - started,
