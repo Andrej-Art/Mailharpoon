@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { carriesAddress, fuse, pageRead, withEvidence } from "@/lib/analyzers/fusion";
-import { analyzePage, emptyPageData, type PageData } from "@/lib/analyzers/page";
+import { analyzePage, emptyPageData, FILLABLE_FIELDS, type PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { parseTarget } from "@/lib/analyzers/url";
@@ -71,6 +71,20 @@ describe("a page counts as read only when it shows something", () => {
     });
   }
 
+  it("looks at a bounded number of fields and stays quick", async () => {
+    const hidden = '<input name="h" style="display:none">'.repeat(5000);
+    const t = performance.now();
+    // A visible field after 5000 hidden ones is beyond the limit: not read, the safe direction.
+    const p = await page({ status: 200, body: `<html><body><form>${hidden}<input name="user"></form></body></html>` });
+    expect(pageRead([p])).toBe(false);
+    expect(performance.now() - t).toBeLessThan(1500);
+  });
+
+  it("counts a form with one visible field next to hidden ones", async () => {
+    const body = '<form><input type="hidden" name="t"><input name="a" hidden><input type="password" name="pw"></form>';
+    expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(true);
+  });
+
   it("counts a form with a field a visitor can fill in, without text", async () => {
     for (const form of ['<form><input type="password"></form>', '<form><input name="email"></form>', "<form><textarea></textarea></form>"]) {
       expect(pageRead([await page({ status: 200, body: `<html><body>${form}</body></html>` })]), form).toBe(true);
@@ -84,6 +98,12 @@ describe("a page counts as read only when it shows something", () => {
     ["a tracking pixel next to an empty root", '<div id="root"></div><img src="/p.gif" width="1" height="1">'],
     ["a hidden link next to an empty root", '<div id="root"></div><a href="/x" style="display:none">x</a>'],
     ["a lone frame", '<iframe src="/x"></iframe>'],
+    ["a field with the hidden attribute", "<form><input name=\"user\" hidden></form>"],
+    ["a field hidden for assistive technology", '<form><input name="user" aria-hidden="true"></form>'],
+    ["a field with display:none", '<form><input name="user" style="display: none"></form>'],
+    ["a field inside a part with visibility:hidden", '<form><div style="visibility:hidden"><input name="user"></div></form>'],
+    ["a form that is hidden itself", '<form style="display:none"><input name="user"></form>'],
+    ["a form with only buttons", '<form><input type="submit"><input type="button" value="x"><input type="reset"><input type="image" src="/go.png"><button>Go</button></form>'],
   ] as const) {
     it(`does not count ${name}`, async () => {
       expect(pageRead([await page({ status: 200, body: `<html><body>${body}</body></html>` })])).toBe(false);
@@ -144,5 +164,13 @@ describe("the reason names what the answer was", () => {
     expect(await reason({ status: 404, body: "<html><body><h1>Not Found</h1></body></html>" }, "de")).toContain("HTTP 404");
     expect(await reason({ status: 200, body: "" }, "de")).toContain("Antwort ohne Inhalt");
     expect(await reason({ status: 200, body: "" }, "en")).toContain("answer without content");
+  });
+});
+
+describe("fetch and browser count the same form fields", () => {
+  it("uses one list of fillable fields in both checks", async () => {
+    const { readFileSync } = await import("node:fs");
+    const render = readFileSync(new URL("../analyzers/render.ts", import.meta.url), "utf8");
+    expect(render).toContain(`querySelectorAll('${FILLABLE_FIELDS}')`);
   });
 });

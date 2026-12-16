@@ -143,7 +143,9 @@ export function forwardsElsewhere(url: string | undefined): boolean {
   for (const candidate of all) {
     const { steps, settled } = decodings(candidate.value);
     if (!settled) return true;
-    for (const value of steps) {
+    for (const raw of steps) {
+      // Invisible format characters (bidi marks, zero width) and control characters do not hide an address.
+      const value = raw.replace(/[\p{Cf}\u0000-\u001f\u007f]/gu, "");
       if (candidate.lastSegment && FILE_LIKE_ENDING.test(value.trim())) continue;
       const host = addressHost(value) ?? base64Host(value);
       if (host === null) continue;
