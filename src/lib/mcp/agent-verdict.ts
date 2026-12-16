@@ -11,7 +11,7 @@ import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusio
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
-import { signalText } from "@/lib/signal-text";
+import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -161,7 +161,9 @@ export function agentVerdict(input: {
     if (decision === "allow") decision = "ask";
     // An answer that showed nothing names its status, or that it was empty.
     const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? T.noContent : `HTTP ${pageData.status}`) : null;
-    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? answered ?? page?.note ?? "?" }), weight: 0 });
+    // An error code takes the same check as the placeholders of the signal texts.
+    const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
+    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
   }
   if (conflict.length) {
     if (decision === "allow") decision = "ask";
@@ -170,7 +172,7 @@ export function agentVerdict(input: {
 
   // Why: the strongest evidence for the decision. For "allow" that includes what speaks for the site.
   const ranked = [...result.topSignals].filter((s) => (decision === "allow" ? true : s.weight > 0));
-  const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))];
+  const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))].map((r) => ({ ...r, text: clipText(r.text) }));
 
   const what = conflict.map((r) => T.req[r]).join(", ");
   const summary = fillIn(
@@ -193,7 +195,7 @@ export function agentVerdict(input: {
     score: result.score,
     verdict: result.verdict,
     confidence: result.confidence,
-    summary,
+    summary: clipText(summary),
     reasons,
     depth,
     complete,
