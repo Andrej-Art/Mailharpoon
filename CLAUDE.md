@@ -45,11 +45,7 @@ ist erst fertig, wenn alle vier lokal durchlaufen.
   auf Adressen, die ein Nutzer oder eine geprüfte Seite liefert.
 - **Keine Phishing-Rohdaten in diesem Repository.** Es ist öffentlich. Trainings- und
   Testdaten mit echten Phishing-Nachrichten werden nur in den abgeschotteten Läufen des
-  Daten-Repositorys verarbeitet. Ausnahme: `ml/text-eval/en_sample.jsonl` und
-  `ml/text-dev/en_dev.jsonl` sind kleine Stichproben aus einem veröffentlichten Korpus unter
-  Apache-2.0 (Quelle in `ml/text-eval/README.md`). Weitere Ausnahmen nur für veröffentlichte,
-  lizenzierte Korpora mit Quelle und Lizenz in der README des Ordners, nie für selbst gesammelte
-  Daten.
+  Daten-Repositorys verarbeitet.
 - **Parität.** Merkmale und Modelle müssen in Python und TypeScript dasselbe Ergebnis liefern.
   Wer Merkmale ändert, ändert beide Seiten und die Paritätsdateien.
 - **Zahlen mit Quelle.** Messwerte in README, Seiten und Berichten stammen aus
