@@ -26,6 +26,13 @@ describe("verdict without enough signals", () => {
     expect(judged(layers)).toBe("unknown");
   });
 
+  it("never claims high or medium confidence when there is no verdict", () => {
+    // Even when the bare fusion would be confident (several layers ran, but no page and no reputation).
+    const ran: LayerResult[] = (["lexical", "brand", "network", "intel"] as const).map((layer) => ({ layer, status: "ok", ms: 1, signals: [] }));
+    expect(fuse(ran).confidence).toBe("medium");
+    expect(withEvidence(fuse(ran), ran)).toMatchObject({ verdict: "unknown", confidence: "low" });
+  });
+
   it("is no verdict when only the address was read", () => {
     expect(judged([quiet])).toBe("unknown");
     expect(judged([quiet, { ...loaded, data: { fetched: false, forms: [] } }])).toBe("unknown");
@@ -52,14 +59,14 @@ describe("verdict without enough signals", () => {
       if (e.type === "layer") events.push(e.preliminary.verdict);
     });
     expect(report.layers.filter((l) => l.status === "ok").map((l) => l.layer).sort()).toEqual(["brand", "lexical"]);
-    expect(report.result.verdict).toBe("unknown");
+    expect(report.result).toMatchObject({ verdict: "unknown", confidence: "low" });
     // Not even a preliminary "safe" while the checks run.
     expect(events).not.toContain("safe");
 
     const deep = await checkUrl({ url: "https://baeckerei-meier-muenchen.de/", depth: "deep", locale: "en", ai: false, intel: false });
-    expect(deep).toMatchObject({ verdict: "unknown", decision: "ask", complete: false });
+    expect(deep).toMatchObject({ verdict: "unknown", confidence: "low", decision: "ask", complete: false });
     const fast = await checkUrl({ url: "https://baeckerei-meier-muenchen.de/", depth: "fast", locale: "en", ai: false });
-    expect(fast).toMatchObject({ verdict: "unknown", decision: "ask", needs_deep_check: true });
+    expect(fast).toMatchObject({ verdict: "unknown", confidence: "low", decision: "ask", needs_deep_check: true });
   });
 
   it("gives a message no credit for a link that could not be checked", async () => {
