@@ -45,6 +45,18 @@ const TEXT = {
     deepFailed: "the full check failed",
     passed: "let through unchecked",
     unreadable: "Mailharpoon could not tell where an address in this call leads, so it was not checked",
+    errors: {
+      keyRefused: "the API key was refused (401)",
+      status: (n) => `the service answered ${n}`,
+      notUnderstood: "the service sent an answer this hook does not understand",
+      serviceError: "the service reported an error",
+      checkFailed: "the check failed",
+      noDecision: "the service sent no decision",
+      timeout: "the service did not answer in time",
+      unreachable: "the service could not be reached",
+      notHttps: "MAILHARPOON_URL must be an https address",
+      hookFailed: "the hook failed on this event",
+    },
     envAddress: (host, held) =>
       `Mailharpoon guard: the service address ${host} comes from the environment variable MAILHARPOON_URL, not from the plugin options.${held ? " The key from the plugin options was not sent to it." : ""}`,
   },
@@ -57,6 +69,18 @@ const TEXT = {
     deepFailed: "die gründliche Prüfung ist gescheitert",
     passed: "ungeprüft durchgelassen",
     unreadable: "Mailharpoon konnte nicht erkennen, wohin eine Adresse in diesem Aufruf führt, und hat sie deshalb nicht geprüft",
+    errors: {
+      keyRefused: "der API-Schlüssel wurde abgelehnt (401)",
+      status: (n) => `der Dienst hat mit ${n} geantwortet`,
+      notUnderstood: "der Dienst hat eine Antwort geschickt, die dieser Hook nicht versteht",
+      serviceError: "der Dienst hat einen Fehler gemeldet",
+      checkFailed: "die Prüfung ist gescheitert",
+      noDecision: "der Dienst hat keine Entscheidung geschickt",
+      timeout: "der Dienst hat nicht rechtzeitig geantwortet",
+      unreachable: "der Dienst war nicht erreichbar",
+      notHttps: "MAILHARPOON_URL muss eine https-Adresse sein",
+      hookFailed: "der Hook ist an diesem Ereignis gescheitert",
+    },
     envAddress: (host, held) =>
       `Mailharpoon-Wächter: Die Dienstadresse ${host} stammt aus der Umgebungsvariable MAILHARPOON_URL, nicht aus den Plugin-Optionen.${held ? " Der Schlüssel aus den Plugin-Optionen wurde nicht dorthin gesendet." : ""}`,
   },
@@ -95,8 +119,9 @@ export function readConfig(env = process.env) {
     depth: oneOf(opt("DEPTH").toLowerCase(), ["deep", "fast"]),
     onError: oneOf(opt("ON_ERROR").toLowerCase(), ["ask", "deny", "allow"]),
     strict: ["1", "true", "yes"].includes(opt("STRICT").toLowerCase()),
-    // An entry needs a dot: "com" would switch the guard off for half the web.
-    skipHosts: opt("SKIP_HOSTS").split(",").map((h) => h.trim().toLowerCase().replace(/^\*?\./, "")).filter((h) => h.includes(".")),
+    // An entry needs a dot: "com" would switch the guard off for half the web. Endings where
+    // anyone can publish (github.io) or of a whole country (co.uk) are dropped for the same reason.
+    skipHosts: opt("SKIP_HOSTS").split(",").map((h) => h.trim().toLowerCase().replace(/^\*?\./, "").replace(/\.$/, "")).filter((h) => h.includes(".") && !isSharedEnding(h)),
     cache: !["0", "false", "no"].includes(opt("CACHE").toLowerCase()),
     cacheDir: env.CLAUDE_PLUGIN_DATA || join(env.XDG_CACHE_HOME || join(homedir(), ".cache"), "mailharpoon-guard"),
   };
@@ -128,6 +153,17 @@ export function isLocalHost(hostname) {
   return /(^|\.)(localhost|local|internal|intranet|lan|home|corp|home\.arpa|test|example|invalid)$/.test(h);
 }
 
+// Endings under which anyone can publish a site of their own, and second-level endings of
+// countries. An entry like this would switch the guard off for every site under it.
+const SHARED_HOSTS = new Set([
+  "github.io", "gitlab.io", "pages.dev", "workers.dev", "r2.dev", "vercel.app", "netlify.app", "herokuapp.com", "onrender.com", "fly.dev",
+  "web.app", "firebaseapp.com", "appspot.com", "blogspot.com", "wordpress.com", "wixsite.com", "weebly.com", "glitch.me", "replit.app", "repl.co",
+  "ngrok.io", "ngrok-free.app", "azurewebsites.net", "azurestaticapps.net", "cloudfront.net", "amazonaws.com", "s3.amazonaws.com",
+  "googleusercontent.com", "storage.googleapis.com", "web.core.windows.net", "blob.core.windows.net", "surge.sh", "neocities.org", "codeberg.page",
+]);
+/** True for a skip-list entry that would cover sites of many different owners. */
+const isSharedEnding = (host) => SHARED_HOSTS.has(host) || /^(co|com|net|org|gov|edu|ac|or|ne|go)\.[a-z]{2}$/.test(host);
+
 const onList = (hostname, hosts) => hosts.some((h) => hostname === h || hostname.endsWith(`.${h}`));
 
 /** The address as the service gets it: without credentials and fragment. null if it is no http(s) link. */
@@ -147,8 +183,9 @@ export function forCheck(raw) {
 // Programs that fetch or open an address. Package managers and git are left out on purpose:
 // they talk to registries, not to pages an agent reads and acts on.
 const CLIENTS = new Set(["curl", "wget", "wget2", "xh", "aria2c", "lynx", "w3m", "elinks", "xdg-open"]);
-// These are also everyday words. They count only in lower case and only where a command starts,
-// so `npm start` and a sentence with "open" in it call no client.
+// These are also everyday words. They count only where a command starts, so `npm start` and a
+// sentence with "open" in it call no client. Any case counts there: on macOS and Windows the file
+// system ignores case, so `Open` runs open.
 const CLIENT_WORDS = new Set(["http", "https", "links", "open", "start"]);
 // Programs that run one of their arguments as a command line of its own.
 const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "eval", "ssh", "su", "watch", "parallel", "cmd", "powershell", "pwsh"]);
@@ -157,7 +194,7 @@ const PREFIXES = new Set(["sudo", "doas", "env", "nohup", "time", "exec", "comma
 
 /** The program a word names: without a path in front and .exe behind. An address names none. */
 const programName = (word) => (/^https?:|:\/\//i.test(word) ? "" : word.replace(/\.exe$/i, "").split(/[\\/]/).pop());
-const isClient = (w) => !w.doc && (CLIENTS.has(programName(w.text).toLowerCase()) || (w.first && CLIENT_WORDS.has(programName(w.text))));
+const isClient = (w) => !w.doc && (CLIENTS.has(programName(w.text).toLowerCase()) || (w.first && CLIENT_WORDS.has(programName(w.text).toLowerCase())));
 const isShell = (w) => !w.doc && SHELLS.has(programName(w.text).toLowerCase());
 
 /**
@@ -206,8 +243,10 @@ function shellWords(command) {
     starts.seen = n;
     return n < starts.length ? starts[n] : -1;
   };
-  // Inside $(( … )) a << is a shift, not a here-document.
-  let arithmetic = 0;
+  // Inside $(( … )) and (( … )) a << is a shift, not a here-document. One entry per open
+  // arithmetic expression: the number of plain parentheses open inside it, so that the `))` of
+  // an inner ((1)) does not end it.
+  const arithmetic = [];
   let text = null, ansi = false, sub = false, atStart = true, afterPrefix = false, afterOption = false;
   const add = (s) => (text = (text ?? "") + s);
   const end = () => {
@@ -255,22 +294,34 @@ function shellWords(command) {
       // A comment runs to the end of the line. A quote sign in it opens nothing.
       const stop = command.indexOf("\n", i);
       i = (stop === -1 ? command.length : stop) - 1;
-    } else if (c === "$" && command.startsWith("((", i + 1)) {
-      // Arithmetic. What stands inside is read like the rest: it can hold $(…), and the shell
-      // takes $((cmd) ) for a command.
+    } else if ((c === "$" && command.startsWith("((", i + 1)) || (c === "(" && command[i + 1] === "(" && atStart && text === null)) {
+      // Arithmetic, as $(( … )) or as the command (( … )). What stands inside is read like the
+      // rest: it can hold $(…), and the shell takes $((cmd) ) for a command.
       end();
-      arithmetic++;
+      arithmetic.push(0);
       atStart = true;
-      i += 2;
-    } else if (c === ")" && command[i + 1] === ")" && arithmetic > 0) {
+      i += c === "$" ? 2 : 1;
+    } else if (c === "(" && arithmetic.length > 0) {
       end();
-      arithmetic--;
-      i++;
+      arithmetic[arithmetic.length - 1]++;
+      atStart = true;
+      afterPrefix = afterOption = false;
+    } else if (c === ")" && arithmetic.length > 0) {
+      end();
+      atStart = true;
+      afterPrefix = afterOption = false;
+      if (arithmetic[arithmetic.length - 1] > 0) arithmetic[arithmetic.length - 1]--;
+      else {
+        // `))` ends the expression. A single `)` here means it was a command after all
+        // ($((cmd) ), ((cmd); …)): from here on the shell reads no arithmetic either.
+        arithmetic.pop();
+        if (command[i + 1] === ")") i++;
+      }
     } else if (c === "<" && command.startsWith("<<", i + 1)) {
       // A here-string (<<< word): the word behind it is an ordinary word.
       end();
       i += 2;
-    } else if (c === "<" && command[i + 1] === "<" && arithmetic === 0) {
+    } else if (c === "<" && command[i + 1] === "<" && arithmetic.length === 0) {
       // A here-document: remember its end word, the text follows after this line.
       end();
       let j = i + 2;
@@ -415,10 +466,10 @@ function bashLinksIn(word, urls, unreadable) {
 }
 
 // Argument names that hold an address even when it comes without http:// or https://:
-// url, uri, href, startUrl, target_url and the like.
-const URL_KEY = /(ur[li]s?|href)$/i;
+// url, uri, href, link, target, startUrl, target_url and the like.
+const URL_KEY = /(ur[li]s?|href|links?|targets?)$/i;
 // Endings of file names that are not endings of domains. `index.html` under `url` is a file.
-const FILE_ENDING = /^[^.]+\.(html?|txt|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg|xml|ya?ml|csv|php)$/i;
+const FILE_ENDING = /^[^.]+\.(html?|txt|md|json|jsx?|tsx?|css|pdf|png|jpe?g|gif|svg|xml|ya?ml|csv|php|py|sh|rs|go)$/i;
 
 /**
  * The links in one tool argument. The value is read by the URL parser, the way a browser reads
@@ -502,6 +553,7 @@ export const clean = (text, max = 300) =>
 
 /** Calls check_url on the MCP endpoint. Resolves to the verdict or to { error }. */
 export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
+  const E = (TEXT[cfg.language] ?? TEXT.en).errors;
   try {
     const res = await fetchImpl(cfg.endpoint, {
       method: "POST",
@@ -515,14 +567,14 @@ export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_url", arguments: { url, depth, language: cfg.language } } }),
     });
     const body = await res.text();
-    if (!res.ok) return { error: res.status === 401 ? "the API key was refused (401)" : `the service answered ${res.status}` };
+    if (!res.ok) return { error: res.status === 401 ? E.keyRefused : E.status(res.status) };
     const message = parseRpc(body, res.headers.get("content-type") ?? "");
-    if (!message) return { error: "the service sent an answer this hook does not understand" };
-    if (message.error) return { error: clean(message.error.message ?? "the service reported an error") };
+    if (!message) return { error: E.notUnderstood };
+    if (message.error) return { error: clean(message.error.message ?? E.serviceError) };
     const result = message.result;
-    if (result?.isError) return { error: clean(result.content?.[0]?.text ?? "the check failed") };
+    if (result?.isError) return { error: clean(result.content?.[0]?.text ?? E.checkFailed) };
     const v = result?.structuredContent;
-    if (!v || !["allow", "ask", "deny"].includes(v.decision)) return { error: "the service sent no decision" };
+    if (!v || !["allow", "ask", "deny"].includes(v.decision)) return { error: E.noDecision };
     return {
       // The service turns an incomplete check into "ask" itself. Should it ever not, do it here.
       decision: v.decision === "allow" && v.complete === false ? "ask" : v.decision,
@@ -531,7 +583,7 @@ export async function checkUrl(cfg, url, depth, fetchImpl = fetch) {
       reasons: (Array.isArray(v.reasons) ? v.reasons : []).slice(0, 2).map((r) => clean(r?.text, 200)).filter(Boolean),
     };
   } catch (e) {
-    return { error: e?.name === "TimeoutError" ? "the service did not answer in time" : "the service could not be reached" };
+    return { error: e?.name === "TimeoutError" ? E.timeout : E.unreachable };
   }
 }
 
@@ -630,7 +682,7 @@ export async function decide(event, cfg, { fetchImpl = fetch, now = Date.now() }
   const unread = found.unreadable.length ? `${T.unreadable}: ${found.unreadable.slice(0, 3).join(", ")}` : "";
   if (urls.length === 0) {
     // Nothing to send.
-  } else if (!cfg.endpoint) unchecked.push("MAILHARPOON_URL must be an https address");
+  } else if (!cfg.endpoint) unchecked.push(T.errors.notHttps);
   else {
     const cache = readCache(cfg, now);
     const checked = urls.slice(0, MAX_URLS);
@@ -673,7 +725,7 @@ async function main() {
     out = await decide(JSON.parse(Buffer.concat(chunks).toString("utf8")), cfg);
   } catch {
     // A hook that crashes would let the call through unchecked. Fall back to the error policy.
-    const reason = `${TEXT[cfg.language].unchecked}: the hook failed on this event`;
+    const reason = `${TEXT[cfg.language].unchecked}: ${TEXT[cfg.language].errors.hookFailed}`;
     out = cfg.onError === "allow" ? { systemMessage: reason } : { hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: cfg.onError === "deny" || cfg.strict ? "deny" : "ask", permissionDecisionReason: reason } };
   }
   if (out) process.stdout.write(JSON.stringify(out));

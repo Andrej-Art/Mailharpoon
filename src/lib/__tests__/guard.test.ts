@@ -147,6 +147,9 @@ describe("link guard: which links a tool call opens", () => {
     expect(host({ startUrl: "évil.example.org/" })).toEqual(["xn--vil-9la.example.org"]);
     expect(host({ target_url: "evil.example.org:8443/x" })).toEqual(["evil.example.org:8443"]);
     expect(host({ url: "93.184.216.34/x" })).toEqual(["93.184.216.34"]);
+    expect(host({ link: "evil.example.org/login" })).toEqual(["evil.example.org"]);
+    expect(host({ target: "evil.example.org" })).toEqual(["evil.example.org"]);
+    expect(host({ links: ["evil.example.org/a"] })).toEqual(["evil.example.org"]);
   });
 
   it("does not guess where a page leads that is written into the address itself", () => {
@@ -214,6 +217,10 @@ describe("link guard: which links a tool call opens", () => {
     expect(links("sudo open https://evil.example.org/g")).toEqual(["https://evil.example.org/g"]);
     expect(links("BROWSER=1 open https://evil.example.org/h")).toEqual(["https://evil.example.org/h"]);
     expect(links("cd /tmp; start https://evil.example.org/i")).toEqual(["https://evil.example.org/i"]);
+    // macOS and Windows ignore case in program names: `Open` runs open.
+    expect(links("Open https://evil.example.org/j")).toEqual(["https://evil.example.org/j"]);
+    expect(links("START https://evil.example.org/k")).toEqual(["https://evil.example.org/k"]);
+    expect(links('git commit -m "Open https://docs.example.org"')).toEqual([]);
   });
 
   it("does not take a here-string or a shift for a here-document", () => {
@@ -228,6 +235,13 @@ describe("link guard: which links a tool call opens", () => {
     expect(links('echo "$(( $(curl -s https://evil.example.org/p) + 1 ))"')).toEqual(["https://evil.example.org/p"]);
     expect(links("x=$((cd /tmp; curl https://evil.example.org/q) )")).toEqual(["https://evil.example.org/q"]);
     expect(links("echo $(( (1+2) * 3 )) && cat <<EOF\nit's\nEOF\ncurl https://evil.example.org/r")).toEqual(["https://evil.example.org/r"]);
+    // The `))` of an inner ((1)) does not end the expression, so the shift behind it is no here-document.
+    expect(links("echo $(( ((1)) << 2 ))\ncurl https://evil.example.org/s\n2")).toEqual(["https://evil.example.org/s"]);
+    expect(links("echo $(( (1) + ((2)) << 2 ))\ncurl https://evil.example.org/t\n2")).toEqual(["https://evil.example.org/t"]);
+    // The arithmetic command (( … )) shifts too.
+    expect(links("(( x = 1 << 2 ))\ncurl https://evil.example.org/u\n2")).toEqual(["https://evil.example.org/u"]);
+    // A real here-document after the expression still counts as one.
+    expect(links("echo $(( ((1)) )) && cat <<EOF\ncurl https://not-run.example.org/\nEOF")).toEqual([]);
     // What a here-string hands to a client is read.
     expect(links(`curl -K - <<<'url=https://evil.example.org/d'`)).toEqual(["https://evil.example.org/d"]);
     expect(links('while read u; do curl "$u"; done <<< "https://evil.example.org/e"')).toEqual(["https://evil.example.org/e"]);
@@ -387,6 +401,17 @@ describe("link guard: decisions", () => {
     expect(quota?.permissionDecisionReason).toContain("monthly quota is used up");
   });
 
+  it("names the failure in the configured language", async () => {
+    const de = cfg({ MAILHARPOON_LANGUAGE: "de" });
+    const reason = async (failure: Parameters<typeof service>[0], c = de) => decisionOf(await decide(fetchEvent("https://x.example.org/"), c, service(failure)))?.permissionDecisionReason;
+    expect(await reason(() => ({ status: 503 }))).toBe("Mailharpoon konnte diesen Link nicht prüfen: x.example.org: der Dienst hat mit 503 geantwortet");
+    expect(await reason(() => ({ status: 401 }))).toContain("der API-Schlüssel wurde abgelehnt (401)");
+    expect(await reason(() => "garbage")).toContain("eine Antwort geschickt, die dieser Hook nicht versteht");
+    const down = (async () => { throw new TypeError("fetch failed"); }) as unknown as typeof fetch;
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), de, { fetchImpl: down }))?.permissionDecisionReason).toContain("der Dienst war nicht erreichbar");
+    expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_LANGUAGE: "de", MAILHARPOON_URL: "ftp://x.example.org" })))?.permissionDecisionReason).toContain("MAILHARPOON_URL muss eine https-Adresse sein");
+  });
+
   it("follows the configured answer when no check was possible", async () => {
     const down = () => ({ status: 503 });
     expect(decisionOf(await decide(fetchEvent("https://x.example.org/"), cfg({ MAILHARPOON_ON_ERROR: "deny" }), service(down)))?.permissionDecision).toBe("deny");
@@ -534,6 +559,8 @@ describe("link guard: decisions", () => {
     for (const address of ["http://mailharpoon.lan", "http://server", "http://100.64.0.5:3000", "http://192.168.1.10"]) expect(readConfig({ MAILHARPOON_URL: address }).endpoint, address).toBeNull();
     for (const address of ["http://localhost:3000", "http://127.0.0.1:3000", "http://[::1]:3000"]) expect(readConfig({ MAILHARPOON_URL: address }).endpoint, address).toBe(`${address}/api/mcp`);
     expect(readConfig({ MAILHARPOON_SKIP_HOSTS: "com, net, github.com, *.example.net" }).skipHosts).toEqual(["github.com", "example.net"]);
+    // Endings where anyone can publish, or a whole country, are no host of one owner.
+    expect(readConfig({ MAILHARPOON_SKIP_HOSTS: "github.io, .vercel.app, pages.dev., co.uk, com.au, me.github.io, docs.example.co.uk" }).skipHosts).toEqual(["me.github.io", "docs.example.co.uk"]);
   });
 
   it("reads plugin options when no MAILHARPOON_ variable is set", () => {
@@ -552,6 +579,15 @@ describe("link guard: decisions", () => {
     // A notification before the response, and a response split over two data lines.
     const stream = 'event: message\ndata: {"jsonrpc":"2.0","method":"notifications/progress","params":{}}\n\nevent: message\ndata: {"jsonrpc":"2.0","id":1,\ndata: "result":{"ok":true}}\n\n';
     expect(parseRpc(stream, "text/event-stream")).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+  });
+});
+
+describe("link guard: plugin manifest", () => {
+  it("names the host it contacts by default and ships its icon", () => {
+    const root = path.resolve(__dirname, "../../../integrations/claude-code");
+    const manifest = JSON.parse(readFileSync(path.join(root, ".claude-plugin/plugin.json"), "utf8"));
+    expect(manifest.network.hosts).toEqual([new URL(readConfig({}).endpoint!).hostname]);
+    expect(readFileSync(path.join(root, manifest.icon)).subarray(1, 4).toString()).toBe("PNG");
   });
 });
 
@@ -608,6 +644,8 @@ describe("link guard: as a hook process", () => {
     expect(r.code).toBe(0);
     expect(JSON.parse(r.stdout).hookSpecificOutput.permissionDecision).toBe("ask");
     expect(hits).toEqual([]);
+    const de = await run("{ not json", { MAILHARPOON_LANGUAGE: "de" });
+    expect(JSON.parse(de.stdout).hookSpecificOutput.permissionDecisionReason).toBe("Mailharpoon konnte diesen Link nicht prüfen: der Hook ist an diesem Ereignis gescheitert");
   });
 
   it("asks the person when the service is down", async () => {
