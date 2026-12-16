@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-16T06:26:53.741Z",
+ "updated": "2026-12-16T18:35:25.707Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -7178,6 +7178,606 @@
    "headline_en": "Security Risks from Citizen Developers and AI Tools",
    "summary_en": "AI assistants allow non-technical staff to build apps quickly. This poses a risk as sensitive credentials can be accidentally copied into code, logs, or transcripts.",
    "at": "2026-12-16T06:26:53.738Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Verbreitung-und-Risiken-von-ECC-mit-256-Bit-11556180.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsrisiken der ECC-Kryptografie mit 256 Bit",
+   "summary_de": "Die Sicherheit der weit verbreiteten elliptischen Kurve P-256 wird zunehmend infrage gestellt. Diese Entwicklung betrifft primär technische Sicherheitsstandards und IT-Infrastrukturen.",
+   "headline_en": "Security Risks of 256-Bit ECC Cryptography",
+   "summary_en": "Trust in the widely used P-256 elliptic curve is rapidly declining. This issue primarily affects technical security standards and IT infrastructure rather than private users.",
+   "at": "2026-12-16T17:10:23.398Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "UEFI-Schadsoftware RandReaper löscht Daten als Windows-Systemprüfung",
+   "summary_de": "Die Schadsoftware RandReaper löscht Daten auf Festplatten und tarnt diese Aktivität als legitime Windows-Systemprüfung. Dieser Angriff richtet sich primär gegen Unternehmen und IT-Infrastrukturen.",
+   "headline_en": "RandReaper UEFI wiper erases data while posing as Windows CHKDSK",
+   "summary_en": "The RandReaper malware erases data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation. This attack primarily targets corporate environments.",
+   "at": "2026-12-16T17:11:59.132Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/microsofts-key-rotate-script-reset-exchangeaspnetkeys-ps1/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft veröffentlicht Script zur Key-Rotation für Exchange-Administratoren",
+   "summary_de": "Microsoft hat ein PowerShell-Script bereitgestellt, um ASP.NET-Schlüssel für Exchange-Server zu aktualisieren. Diese Information richtet sich primär an IT-Administratoren und keine Privatpersonen.",
+   "headline_en": "Microsoft releases key rotation script for Exchange administrators",
+   "summary_en": "Microsoft has released a PowerShell script to rotate ASP.NET keys for Exchange servers. This information is intended for IT administrators and does not affect private users.",
+   "at": "2026-12-16T17:13:20.919Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/KI-soll-iPhone-Code-allein-aus-Tippbewegungen-erraten-11563561.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-Modell versucht iPhone-Codes über Webcam zu stehlen",
+   "summary_de": "Ein Video zeigt, wie eine KI Tipp-Handbewegungen vor einer Webcam analysiert, um iPhone-Codes zu erraten. Experten warnen jedoch, dass diese Methode in der Praxis sehr schwierig umzusetzen ist.",
+   "headline_en": "AI model attempts to steal iPhone codes via webcam",
+   "summary_en": "A video shows an AI analyzing finger movements in front of a webcam to guess iPhone passcodes. Experts note that this method is currently very difficult to execute in practice.",
+   "at": "2026-12-16T17:14:45.997Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenabfluss-bei-Abrechnungsdienstleister-im-Gesundheitswesen-11560623.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Abrechnungsdienstleister im Gesundheitswesen",
+   "summary_de": "Bei einem Dienstleister der Dr.-Güldener-Gruppe wurden Patientendaten gestohlen. Bankdaten sollen nach aktuellem Stand nicht von dem Vorfall betroffen sein.",
+   "headline_en": "Data leak at healthcare billing service provider",
+   "summary_en": "Patient data was leaked at a service provider for the Dr. Güldener Group. According to current reports, banking data was not affected by the incident.",
+   "at": "2026-12-16T17:16:07.732Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in VMware vCenter Server gemeldet",
+   "summary_de": "Die US-Behörde CISA warnt vor kritischen Schwachstellen in VMware vCenter Server. Diese können von Angreifern ausgenutzt werden, um unbefugten Zugriff auf Systeme zu erlangen.",
+   "headline_en": "Critical Security Flaw in VMware vCenter Server Reported",
+   "summary_en": "The US agency CISA warns of critical vulnerabilities in VMware vCenter Server. These flaws allow attackers to gain unauthorized access and execute commands on affected systems.",
+   "at": "2026-12-16T17:17:41.680Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/malware/microsoft-365-phishing-hostile-harbor-337172.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Microsoft 365 Konten trotz MFA durch Phishing gefährdet",
+   "summary_de": "Angreifer können Microsoft 365 Konten trotz Multi-Faktor-Authentifizierung in Sekunden übernehmen. Ein einfacher Passwortwechsel schützt in diesem Fall nicht vor dem Zugriff.",
+   "headline_en": "Microsoft 365 accounts at risk despite MFA due to phishing",
+   "summary_en": "Attackers can hijack Microsoft 365 accounts in seconds even with multi-factor authentication enabled. A simple password change is not enough to prevent this type of access.",
+   "at": "2026-12-16T17:19:07.331Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/unpatched-iphone-flaw-hotd0g-lets-apps-spy-on-other-apps": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke auf iPhones ermöglicht Spionage durch Apps",
+   "summary_de": "Eine Sicherheitslücke namens Hotd0g erlaubt bösartigen Apps den Zugriff auf private Daten anderer Anwendungen. Apple hat bisher noch keine offizielle Korrektur für diesen Fehler veröffentlicht.",
+   "headline_en": "iPhone security flaw allows apps to spy on other apps",
+   "summary_en": "A security flaw called Hotd0g allows malicious apps to access private data from other applications. Apple has not yet released an official fix for this vulnerability.",
+   "at": "2026-12-16T17:20:29.000Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neue Pendlock-Backdoor für gezielte Spionage entdeckt",
+   "summary_de": "Die Pendlock-Malware führt sich nur auf von Angreifern freigegeben Computern aus, um Entdeckung zu vermeiden. Sie wurde bereits in Einbrüchen bei Organisationen in Großbritannien und Italien genutzt.",
+   "headline_en": "New Pendlock Rust backdoor discovered for targeted espionage",
+   "summary_en": "The Pendlock malware only executes on attacker-approved machines to evade detection. It has already been identified in intrusions targeting organizations in the UK and Italy.",
+   "at": "2026-12-16T17:22:04.083Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in Unternehmenssoftware werden analysiert",
+   "summary_de": "Der Bericht befasst sich mit der Analyse von Sicherheitslücken in Unternehmenssoftware. Diese Informationen sind primär für IT-Sicherheitsteams relevant und betreffen keine Privatpersonen.",
+   "headline_en": "Security vulnerabilities in enterprise software analyzed",
+   "summary_en": "The report discusses analyzing security vulnerabilities in enterprise software. This information is primarily relevant for IT security teams and does not affect private individuals.",
+   "at": "2026-12-16T17:23:24.649Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/frauenhaeuser-sachsen-anhalt-schliessung-haushaltssperre/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Haushaltssperre gefährdet Frauenhäuser in Sachsen-Anhalt",
+   "summary_de": "Die Regierung in Sachsen-Anhalt plant Einsparungen, die die Finanzierung von Frauenhäusern gefährden könnten. Dies betrifft die Versorgung von Frauen und Kindern in Notlagen.",
+   "headline_en": "Budget cuts threaten women's shelters in Saxony-Anhalt",
+   "summary_en": "The government in Saxony-Anhalt is planning budget cuts that could jeopardize the funding of women's shelters. This affects the support for women and children in need.",
+   "at": "2026-12-16T17:24:50.700Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/czech-republic-cyberattack-babis": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf tschechisches Innenministerium",
+   "summary_de": "Der tschechische Premierminister bezeichnet einen Cyberangriff auf das Innenministerium als systemisches Versagen. Der Vorfall betrifft primär staatliche Infrastrukturen und keine privaten Nutzer.",
+   "headline_en": "Cyberattack on Czech Interior Ministry",
+   "summary_en": "Czech Prime Minister Andrej Babiš described a cyberattack on the Interior Ministry as a systemic failure. This incident primarily affects government infrastructure rather than private individuals.",
+   "at": "2026-12-16T17:26:13.447Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117796465782532031": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Nachricht im Namen der Commerzbank",
+   "summary_de": "Betrüger versenden Nachrichten, die ein obligatorisches Sicherheitsupdate für die PhotoTan-App der Commerzbank fordern. Klicken Sie nicht auf Links in solchen Nachrichten, um Ihre Kontodaten zu schützen.",
+   "headline_en": "Phishing messages posing as Commerzbank",
+   "summary_en": "Scammers are sending messages claiming a mandatory security update is required for the Commerzbank PhotoTan app. Do not click on links in such messages to protect your account data.",
+   "at": "2026-12-16T17:27:39.936Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163367.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "BSI warnt direkt auf infizierten Android-Smartphones",
+   "summary_de": "Das BSI informiert Nutzer erstmals direkt per Pop-up-Nachricht auf infizierten Android-Geräten über Schadsoftware. Dies dient dazu, Nutzer schnell über einen Sicherheitsbefall zu warnen.",
+   "headline_en": "BSI sends direct warnings to infected Android devices",
+   "summary_en": "The BSI is now sending direct pop-up notifications to Android devices infected with malware. This measure aims to alert users immediately about a security breach on their device.",
+   "at": "2026-12-16T17:29:04.391Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Sicherheitsexperte-knackt-Kopierschutz-mit-KI-Hilfe-HDCP-2-x-entschluesselt-11563248.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kopierschutz HDCP mit KI-Unterstützung entschlüsselt",
+   "summary_de": "Ein Sicherheitsexperte hat den Kopierschutz HDCP durch das Extrahieren von Firmwaredaten und den Einsatz von KI geknackt. Dies betrifft primär technische Details zum Schutz von Videodaten.",
+   "headline_en": "HDCP copy protection cracked using AI assistance",
+   "summary_en": "A security expert cracked the HDCP copy protection by extracting firmware data and using AI to create a decoder. This primarily affects technical aspects of video data protection.",
+   "at": "2026-12-16T17:30:36.164Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/nhs-cyberattack-scotland-ransomware": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei schottischer Gesundheitsbehörde gefährdet Patientendaten",
+   "summary_de": "Ein Ransomware-Angriff auf eine schottische Gesundheitsbehörde führte zum Diebstahl von Patientendaten über zwei Jahrzehnte. Betroffene Daten umfassen unter anderem genetische Testergebnisse und Gesundheitsakten.",
+   "headline_en": "Data leak at Scottish health board compromises patient records",
+   "summary_en": "A ransomware attack on a Scottish health board led to the theft of patient data spanning two decades. The stolen information includes genetic test results and sensitive health records.",
+   "at": "2026-12-16T17:32:02.807Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falsche-behoerdenmail-registeramt-187450-euro/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche: Gefälschtes Registeramt verspricht hohe Krypto-Auszahlung",
+   "summary_de": "Betrüger geben sich als Registeramt aus und versprechen hohe Summen aus angeblichen Krypto-Überweisungen. Reagieren Sie nicht auf diese E-Mails, da bereits kurze Antworten den Tätern helfen.",
+   "headline_en": "Scam Alert: Fake Registry Office promises large crypto payout",
+   "summary_en": "Scammers posing as a registry office are offering large sums from failed crypto transfers. Do not reply to these emails, as even a short response helps the fraudsters.",
+   "at": "2026-12-16T17:33:34.435Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/sicherheits-news-zum-16-12-2026-roller-amex-etc/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitsvorfall beim Möbelhändler Roller und mögliche Datenlecks",
+   "summary_de": "Der Möbelhändler Roller verzeichnete einen Sicherheitsvorfall. Zudem gibt es Berichte über mögliche Datenlecks bei Kreditkartenunternehmen, was zu Vorsicht bei Zahlungen mahnt.",
+   "headline_en": "Security incident at furniture retailer Roller and potential data leaks",
+   "summary_en": "The furniture retailer Roller experienced a security incident. There are also reports of potential data leaks at credit card companies, suggesting caution with payments.",
+   "at": "2026-12-16T17:35:05.306Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Webinar zu browserbasierten Angriffen auf Unternehmen",
+   "summary_de": "Ein Webinar von BleepingComputer und Nord Security informiert über browserbasierte Angriffe auf Unternehmen. Es geht dabei um die Umgehung von Sicherheitslösungen zum Schutz von Sitzungen und Zugangsdaten.",
+   "headline_en": "Webinar on browser-based attacks bypassing corporate security",
+   "summary_en": "A webinar by BleepingComputer and Nord Security explores how browser-based attacks bypass traditional security defenses. It focuses on protecting user sessions and credentials in organizations.",
+   "at": "2026-12-16T17:36:30.377Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/whatsapp-betrug-gutscheinkauf-tischreservierung/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "WhatsApp-Betrug bei Tischreservierungen oder Gutscheinkäufen",
+   "summary_de": "Betrüger senden gefälschte WhatsApp-Nachrichten, um Anzahlungen für Reservierungen zu erpressen. Öffnen Sie keine verdächtigen Links und kontaktieren Sie das Unternehmen direkt über offizielle Wege.",
+   "headline_en": "WhatsApp scam involving table reservations or voucher purchases",
+   "summary_en": "Scammers send fake WhatsApp messages demanding deposits for reservations. Do not click on suspicious links and contact the company directly through official channels instead.",
+   "at": "2026-12-16T17:37:56.981Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/vitamin-check-rechnung-gesundheitstests/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnung vor gefälschten Online-Gesundheitstests",
+   "summary_de": "Nach dem Ausfüllen eines Online-Fragebogens erhalten Nutzer Rechnungen über 39 oder 69 Euro für einen Vitamin-Check. Prüfen Sie die Anbieter genau, bevor Sie Zahlungen leisten.",
+   "headline_en": "Warning against fake online health tests",
+   "summary_en": "Users are receiving invoices for 39 or 69 euros after completing an online vitamin check questionnaire. Verify the provider before making any payments.",
+   "at": "2026-12-16T17:39:19.173Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/vitamin-check-online-fragebogen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Eingeschränkte Aussagekraft von Online-Vitamin-Checks",
+   "summary_de": "Ein Online-Check zu Vitaminwerten zeigt deutliche Grenzen bei der Analyse von Essgewohnheiten auf. Die Ergebnisse sind oft unpräzise und können keine medizinische Diagnose ersetzen.",
+   "headline_en": "Limited Accuracy of Online Vitamin Checks",
+   "summary_en": "An online vitamin check reveals significant limitations in analyzing eating habits. The results are often imprecise and cannot replace a professional medical diagnosis.",
+   "at": "2026-12-16T17:40:42.973Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Hack von GitHub-Konten bei Redis-Entwicklern",
+   "summary_de": "Angreifer nutzten kompromittierte GitHub-Konten von Redis-Entwicklern, um Schadcode in Software-Repositories einzuschleusen. Es wurde geprüft, ob Signierschlüssel für Linux-Pakete gestohlen wurden.",
+   "headline_en": "GitHub Accounts of Redis Engineers Hijacked",
+   "summary_en": "Attackers used compromised GitHub accounts of Redis engineers to push malicious workflows into code repositories. The breach targeted systems containing keys for signing Linux software packages.",
+   "at": "2026-12-16T17:42:16.056Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/muslimische-gelehrte-weihnachtsdeko-entfernen-video/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-generiertes Video zur Weihnachtsdeko warnt vor Desinformation",
+   "summary_de": "Ein Video einer Frau, die zum Entfernen von Weihnachtsdeko aufruft, wurde als KI-generiert identifiziert. Achten Sie auf unnatürliche Hintergründe und prüfen Sie die Quelle solcher Inhalte.",
+   "headline_en": "AI-generated video about Christmas decorations warns of disinformation",
+   "summary_en": "A video of a woman calling for the removal of Christmas decorations was identified as AI-generated. Be wary of unnatural backgrounds and verify the source of such content.",
+   "at": "2026-12-16T17:43:40.345Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/bratwurststeuer-2027-feuerwehr-schulfest-umsatzsteuer/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Umsatzsteuer auf Vereinsfeste ab 2027",
+   "summary_de": "Es gibt Diskussionen über die Umsatzsteuerpflicht bei Vereinsfesten und Schulfesten ab 2027. Diese Information betrifft primär die Steuergesetzgebung und keine direkten Betrugsmaschen.",
+   "headline_en": "VAT on club festivals from 2027",
+   "summary_en": "There are discussions regarding VAT requirements for club and school festivals starting in 2027. This news concerns tax legislation and does not involve direct scams or phishing.",
+   "at": "2026-12-16T17:45:12.963Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163362.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Kit ermöglicht schnelle Übernahme von Microsoft-365-Konten",
+   "summary_de": "Ein neues Phishing-Kit kann Microsoft-365-Konten in nur 18 Sekunden übernehmen. Eine einfache Passwortänderung reicht hierbei nicht aus, um den Zugriff zu verhindern.",
+   "headline_en": "Phishing kit enables rapid takeover of Microsoft 365 accounts",
+   "summary_en": "A new phishing kit can take over Microsoft 365 accounts in just 18 seconds. Simply changing your password is not enough to prevent the takeover in this case.",
+   "at": "2026-12-16T17:46:40.271Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-g20-macron-le-pen-falsche-zitate/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptung über Trump-Zitat bei G20-Bankett",
+   "summary_de": "Ein Social-Media-Beitrag verbreitet eine falsche Aussage über Donald Trump. Es handelt sich um eine politische Nachricht ohne Bezug zu Betrug oder Phishing.",
+   "headline_en": "False claim about Trump's remarks at G20 banquet",
+   "summary_en": "A social media post spreads a false quote attributed to Donald Trump. This is a political news item and does not involve scams or phishing threats.",
+   "at": "2026-12-16T17:48:04.885Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/cyberangriff-auf-it-dienstleister-matrix-42-dez-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim IT-Dienstleister Matrix42",
+   "summary_de": "Der IT-Dienstleister Matrix42 war Ziel eines Cyberangriffs, bei dem Daten abgeflossen sind. Nutzer sollten auf verdächtige Nachrichten oder Anfragen aus diesem Umfeld achten.",
+   "headline_en": "Data leak at IT service provider Matrix42",
+   "summary_en": "The IT service provider Matrix42 suffered a cyberattack resulting in a data breach. Users should be cautious of suspicious messages or requests originating from this environment.",
+   "at": "2026-12-16T17:49:26.575Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdate für Google Chrome behebt 236 Schwachstellen",
+   "summary_de": "Ein Update für Google Chrome schließt 236 Sicherheitslücken, darunter 22 kritische Fehler. Installieren Sie das Update um zu verhindern, dass Schadsoftware beim Besuch von Webseiten ausgeführt wird.",
+   "headline_en": "Google Chrome update fixes 236 security flaws",
+   "summary_en": "A new Google Chrome update addresses 236 security vulnerabilities, including 22 critical ones. Update your browser to prevent attackers from running malicious code on your computer.",
+   "at": "2026-12-16T17:50:54.715Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/rebuild-planet.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sorgen über Sicherheitslücken in KI-Systemen",
+   "summary_de": "Ein Experte warnt vor einer wachsenden Anzahl schwerwiegender Sicherheitslücken in modernen KI-Systemen. Die Entwicklung der Bedrohungen scheint die aktuellen Abwehrmöglichkeiten zu übersteigen.",
+   "headline_en": "Concerns over security vulnerabilities in AI systems",
+   "summary_en": "An expert warns about a growing number of serious security vulnerabilities in modern AI systems. The rapid development of these threats is currently outpacing defense capabilities.",
+   "at": "2026-12-16T17:52:28.942Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in GitLab-Bibliothek behoben",
+   "summary_de": "GitLab hat eine Sicherheitslücke in der Image::ExifTool-Bibliothek geschlossen. Die Schwachstelle könnte zur Ausführung von Schadcode durch manipulierte Bilder führen.",
+   "headline_en": "Security Flaw in GitLab Library Patched",
+   "summary_en": "GitLab has released a security update to fix a flaw in the Image::ExifTool library. The vulnerability could allow the execution of arbitrary code via specially crafted images.",
+   "at": "2026-12-16T17:53:53.913Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/outlook-active-sync-probleme-nach-dez-2026-updates/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Probleme bei Outlook Active Sync nach Updates",
+   "summary_de": "Aktuelle Updates der Outlook-Apps für Android und iOS verursachen bei einigen Nutzern Probleme mit der Active Sync-Funktion. Diese Meldung richtet sich primär an IT-Administratoren.",
+   "headline_en": "Outlook Active Sync issues after updates",
+   "summary_en": "Recent updates to Outlook apps for Android and iOS are causing Active Sync issues for some users. This information is primarily relevant for IT administrators.",
+   "at": "2026-12-16T17:55:13.964Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/nemesiis-autohunt": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft bestätigt Wurm, der Schwachstelle in Webservern ausnutzt",
+   "summary_de": "Ein neuer Computerwurm verbreitet sich automatisch über eine Sicherheitslücke in Microsoft-Webservern. Da dies primär Unternehmen und IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Microsoft confirms worm exploiting vulnerability in web servers",
+   "summary_en": "A new computer worm is spreading automatically by exploiting a Microsoft vulnerability in web servers. This primarily affects IT infrastructure and does not directly target private users.",
+   "at": "2026-12-16T17:56:46.612Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Oracle-Patchday-305-Sicherheitspatches-fuer-diverse-Programme-11562920.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Oracle veröffentlicht über 300 Sicherheitsupdates",
+   "summary_de": "Oracle veröffentlicht im Rahmen des Dezember-Patchdays über 300 Updates für verschiedene Softwareprodukte. Diese Patches schließen kritische Sicherheitslücken in der Software.",
+   "headline_en": "Oracle releases over 300 security updates",
+   "summary_en": "Oracle is releasing more than 300 patches during its December Patch Day. These updates are designed to close critical security vulnerabilities in various software products.",
+   "at": "2026-12-16T17:58:06.212Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft behebt Probleme bei Windows Hello",
+   "summary_de": "Microsoft hat einen Fehler behoben, der nach den Sicherheitsupdates im Dezember zu Problemen bei der Anmeldung mit Windows Hello führte.",
+   "headline_en": "Microsoft fixes Windows Hello login issues",
+   "summary_en": "Microsoft has resolved a bug that caused Windows Hello sign-in problems following the installation of the December security updates.",
+   "at": "2026-12-16T17:59:13.043Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/N-central-Schadcode-Attacken-auf-verwaltete-Windows-PCs-moeglich-11562934.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Verwaltungsplattform N-central",
+   "summary_de": "Angreifer können die Plattform N-central ausnutzen, um Schadcode auf verwaltete Windows-PCs zu übertragen. Ein Patch für On-Premise-Installationen steht noch aus.",
+   "headline_en": "Security Flaw in N-central Management Platform",
+   "summary_en": "Attackers can exploit the N-central platform to deploy malware on managed Windows PCs. A patch for on-premise installations is currently missing.",
+   "at": "2026-12-16T18:00:35.081Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/trend-micro-nemesiis-breach": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Trend Micro durch Microsoft-Schwachstelle",
+   "summary_de": "Hacker nutzten eine Sicherheitslücke von Microsoft aus, um Passwörter und persönliche Daten aus einem Partnerportal des Sicherheitsunternehmens Trend Micro zu stehlen.",
+   "headline_en": "Data breach at Trend Micro via Microsoft vulnerability",
+   "summary_en": "Hackers exploited a Microsoft vulnerability to steal passwords and personal information from the partner portal of cybersecurity firm Trend Micro.",
+   "at": "2026-12-16T18:01:48.757Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/BSI-zeigt-Hinweis-auf-Schadsoftware-auf-betroffenen-Geraeten-11562778.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "BSI warnt vor Malware mit Pop-up-Warnung",
+   "summary_de": "Das BSI warnt vor der Schadsoftware Keenadu, die vor der Infektion ein Pop-up anzeigt. Nutzer sollten auf solche Warnmeldungen achten und keine verdächtigen Aktionen ausführen.",
+   "headline_en": "BSI warns about malware with pop-up notification",
+   "summary_en": "The BSI warns about the Keenadu malware, which displays a pop-up before infecting a device. Users should be cautious of such prompts and avoid suspicious actions.",
+   "at": "2026-12-16T18:03:15.840Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in SAP NetWeaver wird ausgenutzt",
+   "summary_de": "Hacker nutzen eine kritische Sicherheitslücke in SAP NetWeaver aus, um privilegierte Konten zu übernehmen. Da dies primär Unternehmen und IT-Systeme betrifft, ist für Privatpersonen keine direkte Gefahr gegeben.",
+   "headline_en": "Critical SAP NetWeaver Vulnerability Exploited by Hackers",
+   "summary_en": "Hackers are exploiting a maximum-severity flaw in SAP NetWeaver to target privileged accounts. This primarily affects enterprise systems and does not directly impact private individuals.",
+   "at": "2026-12-16T18:04:49.109Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Woolworths-Cyberangriffe-leeren-die-Regale-in-australischen-Supermaerkten-11562748.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriffe auf Woolworths führen zu Lieferengpässen",
+   "summary_de": "Der australische Einzelhändler Woolworths kämpft nach Cyberangriffen mit Logistikproblemen und leeren Regalen. Der Online-Shop wurde vorübergehend komplett gestoppt.",
+   "headline_en": "Cyberattacks on Woolworths cause supply chain issues",
+   "summary_en": "The Australian retailer Woolworths is facing logistics problems and empty shelves following cyberattacks. Online shopping has been completely suspended for the time being.",
+   "at": "2026-12-16T18:06:12.077Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/ai-hulud-virus-ki-coding-agenten-1778821": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neuer Virus zielt auf KI-Coding-Agenten ab",
+   "summary_de": "Die Malware namens AI-Hulud verbreitet sich über GitHub-Repositories und greift gezielt KI-gestützte Programmierwerkzeuge an. Dies betrifft primär Entwickler und IT-Spezialisten.",
+   "headline_en": "New virus targets AI coding agents",
+   "summary_en": "The AI-Hulud malware spreads via GitHub repositories to target AI-powered coding tools. This threat primarily affects developers and IT professionals.",
+   "at": "2026-12-16T18:07:36.271Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sandbox-ausbruch-zero-day-exploit-ermoeglicht-app-datenklau-unter-ios-2612-216441.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke unter iOS ermöglicht Datendiebstahl durch Apps",
+   "summary_de": "Eine Sicherheitslücke erlaubt bösartigen Apps, aus ihrer Sandbox auszubrechen und Daten anderer Anwendungen zu stehlen. Nutzer sollten vorsichtig bei der Installation von Apps sein.",
+   "headline_en": "iOS security flaw allows apps to steal data from other applications",
+   "summary_en": "A security vulnerability allows malicious apps to break out of their sandbox and steal data from other apps. Users should be cautious when installing new applications.",
+   "at": "2026-12-16T18:09:03.030Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Allstate meldet KI-gestützte Cyberangriffe",
+   "summary_de": "Der US-Versicherer Allstate berichtet von Dienstunterbrechungen durch KI-gesteuerte Cyberangriffe. Da es sich um einen Angriff auf ein Unternehmen handelt, sind Privatpersonen hier nicht direkt betroffen.",
+   "headline_en": "Allstate reports AI-driven cyberattacks",
+   "summary_en": "US insurer Allstate reported service disruptions caused by AI-driven cyberattacks. This incident primarily affects the company and does not directly target private individuals.",
+   "at": "2026-12-16T18:10:27.179Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/alpenberg-steyrwies-fake-kreditangebote/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Vorsicht vor gefälschten Kreditangeboten in sozialen Medien",
+   "summary_de": "Betrüger schalten Anzeigen für Kredite ohne Bonitätsprüfung auf Social Media. Diese Institute existieren nicht und dienen dazu, Geld sowie Ausweisdokumente von Opfern zu stehlen.",
+   "headline_en": "Beware of fake loan offers on social media",
+   "summary_en": "Scammers are advertising loans without credit checks on social media. These institutions do not exist and are used to steal money and identity documents from victims.",
+   "at": "2026-12-16T18:11:51.972Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/hapag-lloyds-it-chef-ueber-cloudumstieg-du-kannst-dir-nicht-erlauben-das-auch-nur-fuer-ein-paar-stunden-abzuschalten-2612-216405.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hapag-Lloyds modernisiert IT-Infrastruktur durch Cloud-Migration",
+   "summary_de": "Der IT-Direktor von Hapag-Lloyds erläutert die Strategie zur Cloud-Migration der Reederei. Der Bericht konzentriert sich auf die technische Modernisierung der Unternehmens-IT.",
+   "headline_en": "Hapag-Lloyds modernizes IT infrastructure through cloud migration",
+   "summary_en": "Hapag-Lloyds' IT Director explains the strategy for migrating the shipping company's infrastructure to the cloud. The report focuses on technical modernization of corporate IT.",
+   "at": "2026-12-16T18:13:18.330Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Monitoring-Software-Nagios-XI-Angreifer-koennen-auf-Passworthashes-zugreifen-11562631.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Nagios XI Monitoring-Software behoben",
+   "summary_de": "Die Entwickler von Nagios XI haben Sicherheitslücken geschlossen, die es Angreifern ermöglichten, auf Passworthashes zuzugreifen. Bisher wurden keine gezielten Angriffe gemeldet.",
+   "headline_en": "Security vulnerabilities in Nagios XI monitoring software patched",
+   "summary_en": "Developers of Nagios XI have patched vulnerabilities that allowed attackers to access password hashes. No specific attacks have been reported so far.",
+   "at": "2026-12-16T18:14:40.224Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-gestuetzte-cyberangriffe-gpt-6-cyber-macht-unterschaetzte-sicherheitsluecken-deutlich-gefaehrlicher-2612-216440.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Cyberangriffe nutzen dynamische Anpassung",
+   "summary_de": "Neue KI-Modelle können Sicherheitslücken dynamisch auswerten und ihre Angriffsstrategie während des Prozesses anpassen. Dies erschwert die Erkennung von Cyberangriffen durch herkömmliche Sicherheitsmechanismen.",
+   "headline_en": "AI-powered cyberattacks use dynamic adaptation",
+   "summary_en": "New AI models can evaluate security vulnerabilities dynamically and adapt their attack strategies during the process. This makes it harder for traditional security measures to detect attacks.",
+   "at": "2026-12-16T18:16:09.830Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/NemesIIS-Wurm-befaellt-anfaellige-IIS-Server-11562528.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wurm nutzt Sicherheitslücke in IIS-Servern aus",
+   "summary_de": "Ein neu entdeckter Wurm namens NemesIIS verbreitet sich über Sicherheitslücken in IIS-Servern. Diese Meldung richtet sich primär an IT-Administratoren und betrifft keine Privatpersonen.",
+   "headline_en": "Worm exploits security vulnerability in IIS servers",
+   "summary_en": "A new worm called NemesIIS spreads by exploiting vulnerabilities in IIS servers. This news primarily affects IT administrators and does not target private individuals.",
+   "at": "2026-12-16T18:17:33.070Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Gruppen nutzen VMware-Schwachstelle aus",
+   "summary_de": "Die US-Behörde CISA warnt vor der Ausnutzung einer Authentifizierungs-Schwachstelle in VMware Tools durch Ransomware-Gruppen. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Ransomware Gangs Exploit VMware Authentication Bypass Flaw",
+   "summary_en": "CISA warns that ransomware gangs are exploiting an authentication bypass flaw in VMware Tools. This primarily affects enterprise IT infrastructure rather than private individuals.",
+   "at": "2026-12-16T18:19:06.752Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163357.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neue Malware NemesIIS Autohunt greift Microsoft-Server an",
+   "summary_de": "Die Malware NemesIIS Autohunt sucht gezielt nach anfälligen Microsoft-IIS-Servern, um diese zu infizieren. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "New NemesIIS Autohunt malware targets Microsoft servers",
+   "summary_en": "The NemesIIS Autohunt malware actively searches for and infects vulnerable Microsoft IIS servers. This primarily affects enterprise infrastructure rather than private users.",
+   "at": "2026-12-16T18:20:35.157Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/admin-zugriff-moeglich-kritische-vmware-luecke-wird-aktiv-ausgenutzt-2612-216433.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Kritische Sicherheitslücke in VMware-Produkten entdeckt",
+   "summary_de": "Eine Sicherheitslücke in VMware-Produkten ermöglicht Angreifern einen Admin-Zugriff. Da diese Lücke bereits aktiv ausgenutzt wird, sollten betroffene Systeme umgehend aktualisiert werden.",
+   "headline_en": "Critical Security Flaw in VMware Products Discovered",
+   "summary_en": "A security vulnerability in VMware products allows attackers to gain admin access. Affected systems should be updated immediately as the flaw is already being actively exploited.",
+   "at": "2026-12-16T18:22:00.519Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163354.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in iOS ermöglicht Zugriff auf App-Daten",
+   "summary_de": "Eine Zero-Day-Lücke namens Hotd0g erlaubt es Apps auf dem iPhone, auf Daten anderer Anwendungen zuzugreifen. Nutzer sollten ihre Geräte zeitnah auf die neuesten Sicherheitsupdates aktualisieren.",
+   "headline_en": "iOS security flaw allows apps to access private data",
+   "summary_en": "A zero-day vulnerability called Hotd0g allows apps on iPhones to access data from other applications. Users should update their devices to the latest security patches to stay protected.",
+   "at": "2026-12-16T18:23:29.772Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei MetLife betrifft Mitarbeiterportale",
+   "summary_de": "Der Versicherungsriese MetLife meldet einen Einbruch in seine US-Benefits-Portale. Betroffene Daten könnten gestohlen worden sein, weshalb einige Systeme vorübergehend abgeschaltet wurden.",
+   "headline_en": "MetLife discloses data breach of group benefits portals",
+   "summary_en": "Insurance giant MetLife confirmed a breach of its US group benefits portals. Some systems were taken offline to contain the incident and protect user data.",
+   "at": "2026-12-16T18:24:55.507Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260316_BSI_informiert_Betroffene_Keenadu.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "BSI warnt vor Schadsoftware-Infektionen durch Pop-up-Meldungen",
+   "summary_de": "Das BSI informiert Nutzer direkt auf ihren Geräten über Infektionen mit der Schadsoftware Keenadu. Betroffene sollten sich auf der offiziellen Webseite des BSI über weitere Schritte informieren.",
+   "headline_en": "BSI warns of malware infections via on-device pop-up messages",
+   "summary_en": "The BSI is directly notifying users on their devices about infections with the Keenadu malware. Affected users should visit the official BSI website for further instructions.",
+   "at": "2026-12-16T18:26:21.774Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Iran-naher Hackerangriff auf israelisches Verteidigungsunternehmen",
+   "summary_de": "Eine iranische Hackergruppe hat eine UEFI-Wiper-Software namens RandReaper eingesetzt, um die Daten eines israelischen Unternehmens zu löschen. Dieser Angriff richtet sich gezielt gegen Unternehmen mit Verteidigungsbezug.",
+   "headline_en": "Iran-linked hackers target Israeli defense-linked firm with UEFI wiper",
+   "summary_en": "An Iran-aligned threat group used a Rust-based UEFI wiper called RandReaper to destroy data on a system belonging to an Israeli defense-linked company.",
+   "at": "2026-12-16T18:27:57.142Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/hackers-target-israeli-company-with-military-ties-iran": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf israelisches Unternehmen mit Militärbezug",
+   "summary_de": "Ein israelisches Unternehmen wurde mit einer neuen Datenlösch-Malware namens RandReaper angegriffen. Dieser Vorfall betrifft primär geschäftliche Netzwerke und keine privaten Nutzer.",
+   "headline_en": "Cyberattack on Israeli company with military ties",
+   "summary_en": "An Israeli company was targeted with a new data-wiping malware called RandReaper. This incident primarily affects corporate networks and does not impact private users.",
+   "at": "2026-12-16T18:29:25.314Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in Oracle-Datenbank ermöglicht unbefugten Serverzugriff",
+   "summary_de": "Eine Schwachstelle in einer Oracle-Datenbank erlaubt es Angreifern, Befehle auf dem Server auszuführen. Betroffene Unternehmen sollten die neuesten Sicherheitsupdates installieren.",
+   "headline_en": "Oracle Database Flaw Allows Unauthorized Server Command Execution",
+   "summary_en": "A vulnerability in an Oracle database allows attackers to run server commands without a login. Affected organizations should apply the latest security updates.",
+   "at": "2026-12-16T18:30:53.963Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/digitaler-fuehrerschein-autovermietungen-warten-auf-die-eudi-wallet-2612-216427.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Digitale Identitätsnachweise in der Eudi-Wallet",
+   "summary_de": "In Kürze können Personalausweis und Führerschein auf das Smartphone geladen werden. Autovermietungen prüfen bereits die neuen Identifizierungsverfahren für die digitale Wallet.",
+   "headline_en": "Digital ID documents in the Eudi-Wallet",
+   "summary_en": "Identity documents like driver's licenses will soon be available on smartphones. Car rental companies are already testing the new identification procedures for the digital wallet.",
+   "at": "2026-12-16T18:32:19.104Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/lenovo-ersatzteildefekt-und-verweigerte-gewaehrleistung-wie-sind-eure-erfahrungen/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Probleme mit Lenovo Ersatzteilen und Gewährleistung",
+   "summary_de": "Ein IT-Blog diskutiert Berichte über defekte Lenovo Ersatzteile und die Verweigerung der Gewährleistung. Der Beitrag richtet sich primär an IT-Dienstleister und Fachanwender.",
+   "headline_en": "Issues with Lenovo spare parts and warranty",
+   "summary_en": "An IT blog discusses reports of defective Lenovo spare parts and denied warranty claims. The topic primarily concerns IT service providers and professional users.",
+   "at": "2026-12-16T18:33:48.426Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstellen in VMware vCenter und ONLYOFFICE werden aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA warnt vor kritischen Sicherheitslücken in VMware vCenter und ONLYOFFICE Workspace. Diese Schwachstellen werden bereits in realen Angriffen aktiv ausgenutzt.",
+   "headline_en": "Critical Flaws in VMware vCenter and ONLYOFFICE Exploited in Real Attacks",
+   "summary_en": "The US agency CISA warns about critical security flaws in VMware vCenter and ONLYOFFICE Workspace. These vulnerabilities are already being actively exploited in real-world attacks.",
+   "at": "2026-12-16T18:35:25.702Z",
    "model": "gemma4:12b"
   }
  }
