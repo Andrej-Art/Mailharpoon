@@ -1,8 +1,23 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createKey, isManagedKey, keyUsage, listKeys, lookupKey, revokeKey, updateKey } from "@/lib/mcp/keys";
 import { takeCheck, WINDOW_MS, type Caller } from "@/lib/mcp/limits";
+import type { AgentVerdict } from "@/lib/mcp/agent-verdict";
 import type { RedisCmd, RedisPipeline } from "@/lib/redis";
+
+// These tests are about keys, quotas and limits, not about the checks. The real check pulls in the
+// analyzers and several megabytes of model data, whose first import took 2 s alone and more than
+// the 5 s test timeout under load. A fixed verdict keeps the route tests fast and deterministic; the
+// checks themselves are tested in mcp.test.ts.
+vi.mock("@/lib/mcp/check", () => {
+  const verdict: AgentVerdict & { duration_ms: number; engine_version: string } = {
+    decision: "deny", score: 97, verdict: "dangerous", confidence: "high", summary: "Stub verdict.", reasons: [], depth: "fast",
+    complete: true, needs_deep_check: false, checked_url: "https://dhl-paket-zustellung.top/track", final_url: null,
+    domain: "dhl-paket-zustellung.top", page_requests: [], intent_conflict: [], checks_skipped: [], duration_ms: 1, engine_version: "test",
+  };
+  return { ENGINE_VERSION: "test", checkUrl: async () => verdict, checkMessage: async () => { throw new Error("not used here"); } };
+});
+vi.mock("@/lib/scan-message", () => ({ EmptyMessageError: class EmptyMessageError extends Error {} }));
 
 /** Enough of Redis for keys and limits; expiries are accepted and ignored. */
 function fakeRedis() {
@@ -68,7 +83,10 @@ describe("MCP API keys", () => {
     expect(isManagedKey(key)).toBe(true);
     expect(key.startsWith(`mh_live_${record.id}_`)).toBe(true);
     const stored = [...r.hashes.get(`mh:mcp:key:${record.id}`)!.values()].join(" ");
-    expect(stored).not.toContain(key.split("_").pop());
+    // The secret is base64url and can itself contain "_", so it is cut off by length, not split.
+    const secret = key.slice(`mh_live_${record.id}_`.length);
+    expect(secret).toHaveLength(32);
+    expect(stored).not.toContain(secret);
     expect(await lookupKey(r.pipeline, key)).toMatchObject({ id: record.id, name: "Acme", quota: { deep: 100, fast: 0 } });
     expect((await listKeys(r.pipeline)).map((k) => k.id)).toEqual([record.id]);
   });
@@ -131,6 +149,14 @@ describe("MCP limits", () => {
 });
 
 describe("MCP route access", () => {
+  // The first import of the route transforms the MCP SDK and the route's own modules. That is
+  // setup, not part of any one test; afterwards each test re-imports from the transform cache.
+  beforeAll(async () => {
+    await import("@/app/api/mcp/route");
+    // Each test loads the route afresh with its own environment.
+    vi.resetModules();
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
