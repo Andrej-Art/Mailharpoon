@@ -60,8 +60,8 @@ npm run build
 
 ## Security problems
 
-Please do not report a security problem in a public issue. Use the
-[contact form](https://mailharpoon.vercel.app/en/kontakt) instead.
+Please do not report a security problem in a public issue. How to report one, and the rules for
+testing, are in [SECURITY.md](SECURITY.md).
 
 ## License
 
