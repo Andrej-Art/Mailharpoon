@@ -12,12 +12,13 @@ import { parse } from "tldts";
 const MAX_CANDIDATES = 200;
 const MAX_LENGTH = 4096;
 const MAX_DECODINGS = 5;
-// Campaign tags name the site a visitor came from (utm_source=news.ycombinator.com), never a target.
-const TRACKING_PARAM = /^utm_/i;
+// The usual campaign tags name the site a visitor came from (utm_source=news.ycombinator.com),
+// never a target. Only these names: any other utm_… parameter is read like the rest.
+const TRACKING_PARAM = /^utm_(source|medium|campaign|term|content|id)$/i;
 // Endings of country domains that are also common file endings. In the last part of a path,
-// "README.md" or "clip.mov" is a file; there such a name counts only with a further host part
-// in front (www.evil.md). With a scheme or // any host counts as before.
-const FILE_LIKE_ENDING = /^[^.]+\.(md|py|sh|rs|zip|mov)$/i;
+// "README.md" is a file; there such a name counts only with a further host part in front
+// (www.evil.md). With a scheme or // any host counts as before.
+const FILE_LIKE_ENDING = /^[^.]+\.(md|py|sh|rs)$/i;
 
 /** The registrable domain, with platforms (github.io, vercel.app) as their own endings. */
 const registrable = (host: string): string | null => parse(host, { allowPrivateDomains: true }).domain ?? null;

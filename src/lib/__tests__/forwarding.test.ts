@@ -44,7 +44,6 @@ describe("links that carry the address of another site", () => {
     "https://www.google.com/?id=12345678901234567890",
     // A file in the last part of the path, and a campaign tag naming where a visitor came from.
     "https://github.com/acme/tool/blob/main/README.md",
-    "https://www.google.com/v/clip.mov",
     "https://www.google.com/?utm_source=news.ycombinator.com&utm_medium=social",
   ]) {
     it(`does not count ${url}`, () => {
@@ -81,6 +80,14 @@ describe("links that carry the address of another site", () => {
     expect(forwardsElsewhere("https://www.google.com/r?u=evil.md")).toBe(true);
     expect(forwardsElsewhere("https://www.google.com/r?u=https://evil.md/")).toBe(true);
     expect(forwardsElsewhere("https://www.google.com/?utm_source=x&next=https://evil.example/")).toBe(true);
+    // Other endings in the last part of the path, and parameters that only start like a campaign tag.
+    expect(forwardsElsewhere("https://www.google.com/v/clip.mov")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/get/archive.zip")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/?utm_redirect=evil.example")).toBe(true);
+    expect(forwardsElsewhere("https://www.google.com/?utm_target=https://evil.example/")).toBe(true);
+    for (const tag of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"]) {
+      expect(forwardsElsewhere(`https://www.google.com/?${tag}=news.example`), tag).toBe(false);
+    }
   });
 
   it("counts an @ in a value without a scheme", () => {
