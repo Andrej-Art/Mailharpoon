@@ -291,7 +291,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                   <div className="flex justify-between gap-4 pt-1 text-fg">
                     <dt>{m.fusionExample.result}</dt>
                     <dd className="font-bold text-bad">
-                      {example.score} · {m.bands[example.verdict]}
+                      {example.score} · {m.bands[example.verdict as keyof typeof m.bands]}
                     </dd>
                   </div>
                 </dl>

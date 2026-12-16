@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle, ArrowDown, ArrowUp, Bot, Camera, Check, ChevronDown, Copy, Globe, KeyRound, Loader2, Lock, Radar,
-  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldQuestion, Sparkles,
+  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestion, Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
 import { useState, type ReactNode } from "react";
@@ -19,6 +19,7 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
+import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
@@ -31,6 +32,8 @@ const VERDICT = {
   safe: { icon: ShieldCheck, text: "text-safe", border: "border-safe", bg: "bg-safe", tint: "bg-safe-soft" },
   suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn-soft" },
   dangerous: { icon: ShieldAlert, text: "text-danger", border: "border-danger", bg: "bg-danger", tint: "bg-danger-soft" },
+  // Too little was checked for a verdict: neutral, neither the green of "safe" nor a warning.
+  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-line-strong", bg: "bg-ink-muted", tint: "bg-surface-2" },
 } as const;
 
 /** Risk score as one rounded bar on a quiet track. */
@@ -228,9 +231,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
       <div className="mt-4 rounded-[14px] border border-hairline bg-surface">
         <section className="p-5 sm:p-6">
           <h3 className="mb-4 text-lg font-bold">{r.why}</h3>
-          {signals.length === 0 ? (
-            <p className="text-muted">{done ? r.noEvidence : "…"}</p>
-          ) : (
+          {(() => {
+            const note = whyNote(res?.verdict, signals.length, done, r);
+            return note && <p className={clsx("text-muted", signals.length > 0 && "mb-4")}>{note}</p>;
+          })()}
+          {signals.length > 0 && (
             <ul className="space-y-3.5">
               {signals.map((s, i) => {
                 const risk = s.weight > 0;

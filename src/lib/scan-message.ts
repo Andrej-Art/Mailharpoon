@@ -75,7 +75,8 @@ export async function runMessageScan(
       links.push(res.summary);
       const { result } = res.report;
       const malicious = result.topSignals.some((x) => x.override === "malicious");
-      const w = result.verdict === "dangerous" ? 3.2 : result.verdict === "suspicious" ? 1.4 : -0.3;
+      // A link whose page could not be checked ("unknown") earns the message no trust.
+      const w = result.verdict === "dangerous" ? 3.2 : result.verdict === "suspicious" ? 1.4 : result.verdict === "unknown" ? 0 : -0.3;
       sigs.push({
         ...signal("links", `link_${result.verdict}`, w, { domain: res.summary.domain, score: result.score }),
         ...(malicious ? { override: "malicious" as const } : {}),

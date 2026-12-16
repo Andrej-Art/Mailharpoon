@@ -13,7 +13,7 @@ const page = (forms: Partial<PageData["forms"][number]>[], fetched = true): Laye
   status: "ok",
   ms: 1,
   signals: [],
-  data: { fetched, finalUrl: "https://shop.example/track", forms: forms.map((f) => ({ action: "", actionDomain: null, method: "post", hasPassword: false, hasEmail: false, hasCard: false, external: false, ...f })) },
+  data: { fetched, status: fetched ? 200 : null, content: fetched, finalUrl: "https://shop.example/track", forms: forms.map((f) => ({ action: "", actionDomain: null, method: "post", hasPassword: false, hasEmail: false, hasCard: false, external: false, ...f })) },
 });
 
 const verdictFor = (layers: LayerResult[], opts: { depth?: "fast" | "deep"; intent?: string } = {}) =>
@@ -102,7 +102,7 @@ describe("MCP over HTTP", () => {
     const google = await client.callTool({ name: "check_url", arguments: { url: "https://www.google.com/", depth: "fast" } });
     expect(google.structuredContent).toMatchObject({ decision: "allow" });
     const unknown = await client.callTool({ name: "check_url", arguments: { url: "https://baeckerei-meier-muenchen.de/", depth: "fast" } });
-    expect(unknown.structuredContent).toMatchObject({ decision: "ask", needs_deep_check: true });
+    expect(unknown.structuredContent).toMatchObject({ decision: "ask", verdict: "unknown", needs_deep_check: true });
     await client.close();
   });
 
