@@ -325,9 +325,18 @@ export const de: Dict = {
     likelyDangerous: "Wahrscheinlich gefährlich",
     // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
     sourceListed: "GELISTET",
+    // By Google's threat type, always qualified.
     webRiskLead: {
-      url: "Google Web Risk führt diesen Link als mögliche Betrugsseite. Öffnen Sie ihn vorsichtshalber nicht und geben Sie keine Daten ein.",
-      message: "Google Web Risk führt einen Link in dieser Nachricht als mögliche Betrugsseite. Öffnen Sie vorsichtshalber keine Links, antworten Sie nicht und senden Sie weder Geld noch Codes.",
+      url: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt diesen Link als mögliche Betrugsseite. Öffnen Sie ihn vorsichtshalber nicht und geben Sie keine Daten ein.",
+        MALWARE: "Google Web Risk führt diesen Link als Seite, die möglicherweise Schadsoftware verbreitet. Öffnen Sie ihn vorsichtshalber nicht und laden Sie nichts herunter.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt diesen Link als Seite, die möglicherweise unerwünschte Software verbreitet. Öffnen Sie ihn vorsichtshalber nicht und installieren Sie nichts von dort.",
+      } as Record<string, string>,
+      message: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt einen Link in dieser Nachricht als mögliche Betrugsseite. Öffnen Sie vorsichtshalber keine Links, antworten Sie nicht und senden Sie weder Geld noch Codes.",
+        MALWARE: "Google Web Risk führt einen Link in dieser Nachricht als Seite, die möglicherweise Schadsoftware verbreitet. Öffnen Sie vorsichtshalber keine Links und keine Anhänge.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt einen Link in dieser Nachricht als Seite, die möglicherweise unerwünschte Software verbreitet. Öffnen Sie vorsichtshalber keine Links und installieren Sie nichts.",
+      } as Record<string, string>,
     },
     webRisk: {
       title: "Hinweis von Google Web Risk",

@@ -59,7 +59,14 @@ describe("Web Risk warnings", () => {
       const r = getDict(l).report;
       expect(r.likelyDangerous).toMatch(l === "de" ? /^Wahrscheinlich/ : /^Likely/);
       expect(r.sourceListed).toBe(l === "de" ? "GELISTET" : "LISTED");
-      for (const text of [r.webRiskLead.url, r.webRiskLead.message, ...Object.values(r.webRisk.types)]) expect(text).toMatch(/mögliche|möglicherweise|suspected|may/);
+      for (const text of [...Object.values(r.webRiskLead.url), ...Object.values(r.webRiskLead.message), ...Object.values(r.webRisk.types)]) expect(text).toMatch(/mögliche|möglicherweise|suspected|may/);
+      // Each threat type has its own lead, and only phishing is called a scam site.
+      for (const kind of ["url", "message"] as const) {
+        expect(Object.keys(r.webRiskLead[kind]).sort()).toEqual(["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"]);
+        expect(r.webRiskLead[kind].MALWARE).toMatch(l === "de" ? /Schadsoftware/ : /malware/);
+        expect(r.webRiskLead[kind].UNWANTED_SOFTWARE).toMatch(l === "de" ? /unerwünschte Software/ : /unwanted software/);
+        for (const t of ["MALWARE", "UNWANTED_SOFTWARE"]) expect(r.webRiskLead[kind][t]).not.toMatch(/Betrug|scam/i);
+      }
     }
   });
 
@@ -69,6 +76,12 @@ describe("Web Risk warnings", () => {
     expect(v.decision).toBe("deny");
     expect(v.summary).toMatch(/^Likely dangerous .*suspected scam site/);
     expect(v.advisory?.attribution).toEqual({ text: ADVISORY_TEXT, url: ADVISORY_URL });
+    const malware = [intel([{ name: "Google Web Risk", status: "hit", detail: "MALWARE" }])];
+    expect(agentVerdict({ ...input, result: fuse(malware), layers: malware }).summary).toMatch(/^Likely dangerous .*may host malware/);
+    expect(agentVerdict({ ...input, locale: "de", result: fuse(malware), layers: malware }).summary).toMatch(/möglicherweise Schadsoftware.*nichts herunterladen/);
+    expect(agentVerdict({ ...input, result: fuse(malware), layers: malware }).summary).toMatch(/do not download anything/);
+    const unwanted = [intel([{ name: "Google Web Risk", status: "hit", detail: "UNWANTED_SOFTWARE" }])];
+    expect(agentVerdict({ ...input, result: fuse(unwanted), layers: unwanted }).summary).toMatch(/unwanted software\. Do not open it and do not install anything/);
     const other = [intel([{ name: "URLhaus", status: "hit" }], [urlhausHit])];
     const w = agentVerdict({ ...input, result: fuse(other), layers: other });
     expect(w.summary).toMatch(/^Dangerous/);
