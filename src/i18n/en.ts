@@ -322,6 +322,8 @@ export const en = {
     verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous", unknown: "No verdict possible" },
     // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
     likelyDangerous: "Likely dangerous",
+    // "No verdict possible" because a threat list that is set up could not be asked.
+    listsUncheckedLead: "We found no signs of phishing on the page, but could not ask every threat list. Without that check we cannot say whether it is safe. Check the link again later.",
     // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
     sourceListed: "LISTED",
     webRiskLead: {

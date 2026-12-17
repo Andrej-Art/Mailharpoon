@@ -7,13 +7,12 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import type { IntelData } from "@/lib/analyzers/intel";
-import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusion";
+import { clearedByReputation, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
-import { WEB_RISK_SOURCE, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
+import { webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -175,9 +174,10 @@ export function agentVerdict(input: {
   }
   // A threat list that is set up but could not be asked (a failed lookup, or the daily Web Risk
   // budget) leaves the check incomplete: "not checked" is never "safe" (analyzers/intel.ts).
+  // withEvidence (fusion.ts) has already made such a verdict "unknown"; a fast check or a caller
+  // that fused without it is caught here as well.
   let listsUnchecked = false;
-  const intelSources = (layers.find((l) => l.layer === "intel")?.data as IntelData | undefined)?.sources ?? [];
-  if (intelSources.some((s) => s.name === WEB_RISK_SOURCE && s.status === "error") && decision === "allow" && !vouched) {
+  if (webRiskUnchecked(layers) && loaded && !vouched && (decision === "allow" || result.listsUnchecked)) {
     decision = "ask";
     complete = false;
     listsUnchecked = true;
