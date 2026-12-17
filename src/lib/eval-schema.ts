@@ -48,16 +48,22 @@ const sourceEntry = (today: () => Date) =>
 
 /** Counts of the robots.txt phase for one set of ordinary websites (scripts/eval-weekly.mts). */
 const n = z.number().int().min(0).max(100_000);
-const robotsCounts = z.strictObject({
-  drawn: n,
-  disallowed: n,
-  opened: n,
-  "unreachable:dns": n,
-  "unreachable:connection": n,
-  "unreachable:timeout": n,
-  "unreachable:5xx": n,
-  "unreachable:content": n.optional(),
-});
+const robotsCounts = z
+  .strictObject({
+    drawn: n,
+    disallowed: n,
+    opened: n,
+    "unreachable:dns": n,
+    "unreachable:connection": n,
+    "unreachable:timeout": n,
+    "unreachable:5xx": n,
+    "unreachable:content": n,
+  })
+  // Every drawn website is either opened, disallowed or not answering.
+  .refine(
+    (c) => c.opened + c.disallowed + c["unreachable:dns"] + c["unreachable:connection"] + c["unreachable:timeout"] + c["unreachable:5xx"] + c["unreachable:content"] === c.drawn,
+    "robots counts do not add up to drawn",
+  );
 
 export const evalResultSchema = (today: () => Date = () => new Date()) =>
   z.strictObject({
@@ -79,7 +85,10 @@ export const evalResultSchema = (today: () => Date = () => new Date()) =>
     /** What the robots.txt phase drew, excluded and opened, per set (with population "robots-allowed-v1"). */
     robots: z.strictObject({ legit: robotsCounts, platform: robotsCounts }).optional(),
   })
-  .refine((r) => (r.population === undefined) === (r.robots === undefined), "population and robots go together");
+  .refine((r) => (r.population === undefined) === (r.robots === undefined), "population and robots go together")
+  // A scan can fail after robots.txt allowed the website, so a set may have fewer rows than opened pages.
+  .refine((r) => !r.robots || r.sample.legitimate <= r.robots.legit.opened, "more legitimate rows than websites opened")
+  .refine((r) => !r.robots || !r.platform || r.platform.n <= r.robots.platform.opened, "more platform rows than pages opened");
 
 export type EvalResult = z.infer<ReturnType<typeof evalResultSchema>>;
 

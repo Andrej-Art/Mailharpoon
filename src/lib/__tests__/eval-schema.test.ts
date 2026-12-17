@@ -35,7 +35,7 @@ const on = (date: string) => {
 const check = (data: unknown) => parseEvalResult(data, today);
 
 const counts = { drawn: 120, disallowed: 12, opened: 100, "unreachable:dns": 3, "unreachable:connection": 2, "unreachable:timeout": 2, "unreachable:5xx": 1, "unreachable:content": 0 };
-const withRobots = () => ({ population: "robots-allowed-v1", robots: { legit: { ...counts }, platform: { ...counts, drawn: 182, opened: 160 } } });
+const withRobots = () => ({ population: "robots-allowed-v1", robots: { legit: { ...counts }, platform: { ...counts, drawn: 200, opened: 180 } } });
 
 describe("weekly evaluation schema", () => {
   it("accepts a result with the robots.txt population and counts", () => {
@@ -71,6 +71,13 @@ describe("weekly evaluation schema", () => {
     ["a population without robots counts", (d) => (d.population = "robots-allowed-v1")],
     ["robots counts without a population", (d) => (d.robots = withRobots().robots)],
     ["a negative robots count", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, legit: { ...withRobots().robots.legit, disallowed: -1 } } })],
+    ["robots counts that do not add up", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, legit: { ...counts, drawn: 121 } } })],
+    ["robots counts without unreachable:content", (d) => {
+      const r = withRobots();
+      delete (r.robots.legit as Record<string, number>)["unreachable:content"];
+      Object.assign(d, r);
+    }],
+    ["more legitimate rows than websites opened", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, legit: { ...counts, opened: 90, disallowed: 22 } } })],
     ["an unknown robots field", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, platform: { ...withRobots().robots.platform, html: 1 } } })],
   ];
   for (const [name, breakIt] of broken) {
