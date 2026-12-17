@@ -51,9 +51,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          D=$(date -u +%Y-%m-%d)
           # The aggregate stays private next to the rows; it reaches main by a reviewed pull request.
-          if [ -f "../ml/eval-history/$D.json" ]; then mkdir -p eval-rows && cp "../ml/eval-history/$D.json" "eval-rows/$D-summary.json"; fi
+          # Its date comes from the run's own output (a manual start may cross midnight UTC), and only
+          # when this run rewrote latest.json; the checked-in copy is last week's.
+          D=$(date -u +%Y-%m-%d)
+          if ! git -C .. diff --quiet -- ml/eval-history/latest.json; then
+            D=$(node -p 'require("../ml/eval-history/latest.json").date')
+            mkdir -p eval-rows && cp ../ml/eval-history/latest.json "eval-rows/$D-summary.json"
+          else
+            echo "::warning::the evaluation wrote no summary"
+          fi
           git add eval-rows || exit 0
           git diff --cached --quiet || git commit -m "Weekly evaluation $D"
           # Both workflows write to the data repository; take in a push that landed meanwhile.
