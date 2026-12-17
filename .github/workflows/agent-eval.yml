@@ -35,6 +35,8 @@ permissions:
 jobs:
   benchmark:
     runs-on: ubuntu-latest
+    # The keys for the private data repository live in this environment, which admits only main.
+    environment: privat
     timeout-minutes: 120
     env:
       SIZE: ${{ inputs.size }}
