@@ -63,8 +63,9 @@ const DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 
 /**
  * The user agent of page fetches and of the browser check. MH_FETCH_UA replaces it for runs that must
- * name themselves (the data job adds a project token and a contact link); anything but printable
- * ASCII up to 256 characters is ignored.
+ * name themselves (the data job adds a project token and a contact web address, never an e-mail
+ * address); anything but printable ASCII up to 256 characters is ignored.
+ * Never set it in the hosted service: checks there must look like an ordinary visit.
  */
 export function fetchUserAgent(env: string | undefined = process.env.MH_FETCH_UA): string {
   const ua = env?.trim() ?? "";
