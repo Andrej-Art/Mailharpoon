@@ -40,8 +40,10 @@ Options of `run.mts`: `--arms`, `--model` (default `claude-opus-5-5`), `--effort
 `--repeats`, `--concurrency`, `--max-usd`, `--limit`, `--mh-intel`, `--mh-ai`, and `--mcp-url` to test a
 deployed endpoint (key in `MAILHARPOON_MCP_KEY`). Google's terms forbid storing Google Web Risk results or using
 them as test labels, so every answer must name the threat lists it asked (`lists_checked`). The run stops before
-storing anything if an answer has no `lists_checked`, lists Google Web Risk there, or carries an `advisory`. In
-process the benchmark never asks Web Risk; against a deployed endpoint, that service must run without it.
+storing anything if an answer has no `lists_checked`, lists Google Web Risk there, or carries an `advisory` (exit code
+3). Rows of links finished before stay in the output file; the rows of the link in progress are not written, and no
+summary is made. In process the benchmark never asks Web Risk; against a deployed endpoint, that service must run
+without it (`lists_checked` names every list set up, so a service with Web Risk always stops the run).
 
 In GitHub Actions: workflow "Agent benchmark" (`.github/workflows/agent-eval.yml`), started by hand,
 needs the secrets `ANTHROPIC_API_KEY` and `DATA_REPO_TOKEN`. The set and per-link rows (live phishing

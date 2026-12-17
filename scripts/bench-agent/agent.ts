@@ -271,8 +271,8 @@ async function runTool(
     if (o.mcp && o.mcp.tools.some((t) => t.name === u.name)) {
       const r = await o.mcp.client.callTool({ name: u.name, arguments: input });
       const sc = r.structuredContent as { decision?: unknown } | undefined;
-      // An error answer has no lists; any real answer must prove it does not rest on Web Risk.
-      const webRisk = r.isError ? null : webRiskInAnswer(sc);
+      // Every answer, errors included, must show that it does not rest on Web Risk.
+      const webRisk = webRiskInAnswer(sc, { isError: Boolean(r.isError) });
       if (webRisk) throw new WebRiskAbort(webRisk);
       calls.push({ name: u.name, ms: Date.now() - t0, ok: !r.isError, depth: typeof input.depth === "string" ? input.depth : "deep", decision: decisionOf(sc?.decision) });
       // What an MCP client hands the model: the text content, plus the structured result.
@@ -318,10 +318,12 @@ export async function runMailharpoon(url: string, depth: "fast" | "deep", ai: bo
  * none of them may be Google Web Risk. In-process runs never ask Web Risk (run.mts clears the key); a
  * service reached with --mcp-url has to prove it in every answer.
  */
-export function webRiskInAnswer(answer: unknown): string | null {
+export function webRiskInAnswer(answer: unknown, { isError = false } = {}): string | null {
   const a = (answer ?? {}) as { lists_checked?: unknown; advisory?: unknown };
   if (a.advisory) return "the answer carries a Google Web Risk advisory";
-  if (!Array.isArray(a.lists_checked)) return "the answer does not say which threat lists it asked (lists_checked missing)";
+  // An error answer (rate limit, invalid address) checked nothing and has no lists; it is still
+  // refused if it names Web Risk.
+  if (!Array.isArray(a.lists_checked)) return isError ? null : "the answer does not say which threat lists it asked (lists_checked missing)";
   if (a.lists_checked.includes("Google Web Risk")) return "the answer rests partly on Google Web Risk (lists_checked)";
   return null;
 }
