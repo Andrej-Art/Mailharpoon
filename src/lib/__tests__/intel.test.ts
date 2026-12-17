@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { analyzeIntel } from "@/lib/analyzers/intel";
 import { parseTarget } from "@/lib/analyzers/url";
+import { resetLocalWebRiskCount } from "@/lib/webrisk-budget";
 
 // The Quad9 check speaks DNS over HTTPS through undici, not fetch. It has its own tests.
 vi.mock("@/lib/net/doh", () => ({ quad9Verdict: async () => "clean" }));
@@ -33,6 +34,35 @@ describe("threat intel: Google Web Risk", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    resetLocalWebRiskCount();
+  });
+
+  it("stops asking Web Risk once the daily limit is used up and reports the list as not checked", async () => {
+    vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
+    vi.stubEnv("WEBRISK_DAILY_LIMIT", "2");
+    const calls = serve({ body: {} });
+    for (let i = 0; i < 2; i++) expect(google(await analyzeIntel(target))).toEqual({ name: "Google Web Risk", status: "clean" });
+    const r = await analyzeIntel(target);
+    expect(google(r)).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+    expect(r.signals).toEqual([]);
+    expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toHaveLength(2);
+  });
+
+  it("asks nothing when the remaining budget does not cover the link and its destination", async () => {
+    vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
+    vi.stubEnv("WEBRISK_DAILY_LIMIT", "1");
+    const calls = serve({ body: {} });
+    const r = await analyzeIntel(target, ["https://elsewhere.example.test/"]);
+    expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toEqual([]);
+    expect(google(r)).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+  });
+
+  it("asks nothing with a daily limit of 0", async () => {
+    vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
+    vi.stubEnv("WEBRISK_DAILY_LIMIT", "0");
+    const calls = serve({ body: {} });
+    expect(google(await analyzeIntel(target))).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+    expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toEqual([]);
   });
 
   it("turns a Web Risk match into a confirmed hit that overrides the other layers", async () => {
