@@ -6,11 +6,14 @@
 // Per-link rows go to data/ (a checkout of the private data repository), the public repository
 // only receives the aggregate figures.
 // Each run also scores a candidate rule next to the live one, a paired comparison on equal terms.
+// The ordinary websites respect robots.txt (src/lib/net/robots.ts); skipped pages are counted in
+// the result (robotsSkipped), since leaving them out can bias the legitimate sample.
 // Usage: npx tsx scripts/eval-weekly.mts <tranco-top-1m.csv> [sampleSize]
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
 import { evalRow, type EvalRow } from "../src/lib/eval-record";
 import { metricsOf, wilson } from "../src/lib/eval-stats";
+import { robotsChecker, type RobotsVerdict } from "../src/lib/net/robots";
 import { runScan } from "../src/lib/scan";
 
 const [trancoFile, sizeArg] = process.argv.slice(2);
@@ -46,8 +49,24 @@ const legit = shuffle(tranco, seed + 1).slice(0, SIZE).map((d) => `https://${d}`
 // Legitimate pages on hosting platforms, a set the Tranco sample cannot contain (see the file header).
 const platform = readFileSync("scripts/data/legit-platform-pages.txt", "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 
+// The ordinary websites (legit, platform) respect robots.txt: a page whose path is disallowed for
+// "mailharpoon" or "*", or whose robots.txt does not answer (RFC 9309: complete disallow), is skipped
+// and counted, because skipping can bias the sample. Phishing links from the feed are not checked.
+const robots = robotsChecker("mailharpoon");
+const skipped: Record<"legit" | "platform", Record<Exclude<RobotsVerdict, "allowed">, number>> = {
+  legit: { disallowed: 0, unreachable: 0 },
+  platform: { disallowed: 0, unreachable: 0 },
+};
+async function respectRobots(set: "legit" | "platform", urls: string[]): Promise<string[]> {
+  const verdicts = await Promise.all(urls.map((u) => robots(u).catch((): RobotsVerdict => "unreachable")));
+  verdicts.forEach((v) => v !== "allowed" && skipped[set][v]++);
+  return urls.filter((_, i) => verdicts[i] === "allowed");
+}
+const legitAllowed = await respectRobots("legit", legit);
+const platformAllowed = await respectRobots("platform", platform);
+
 const rows: EvalRow[] = [];
-for (const [set, urls] of [["phish", phish], ["legit", legit], ["platform", platform]] as const) {
+for (const [set, urls] of [["phish", phish], ["legit", legitAllowed], ["platform", platformAllowed]] as const) {
   for (let i = 0; i < urls.length; i += 6) {
     await Promise.all(urls.slice(i, i + 6).map(async (url) => {
       try {
@@ -73,7 +92,8 @@ const platformResult = {
   suspicious: Number((pf.filter((r) => r.score >= 35).length / Math.max(pf.length, 1)).toFixed(3)),
   dangerous: Number((pf.filter((r) => r.score >= 70).length / Math.max(pf.length, 1)).toFixed(3)),
 };
-const result = { date, sample: { phishing: p.length, legitimate: n.length }, metrics, candidate, platform: platformResult };
+// robotsSkipped: pages left out because of robots.txt, per set (drawn, but not opened).
+const result = { date, sample: { phishing: p.length, legitimate: n.length }, metrics, candidate, platform: platformResult, robotsSkipped: skipped };
 mkdirSync("ml/eval-history", { recursive: true });
 mkdirSync("data/eval-rows", { recursive: true });
 writeFileSync(`ml/eval-history/${date}.json`, JSON.stringify(result, null, 2) + "\n");
@@ -94,6 +114,7 @@ const table = [
   ...metrics.map((m, i) => `| ${m.threshold} | ${ci(m.recall, p.length)} | ${ci(m.fpr, n.length)} | ${ci(candidate[i].recall, p.length)} | ${ci(candidate[i].fpr, n.length)} |`),
   "",
   `Legitimate pages on hosting platforms (${pf.length}): ${Math.round(platformResult.suspicious * 100)}% at least suspicious, ${Math.round(platformResult.dangerous * 100)}% dangerous.`,
+  `Skipped because of robots.txt (disallowed / no answer): legitimate ${skipped.legit.disallowed} / ${skipped.legit.unreachable}, platform ${skipped.platform.disallowed} / ${skipped.platform.unreachable}.`,
 ].join("\n");
 console.log(table);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table + "\n");
