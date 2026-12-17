@@ -594,6 +594,7 @@ function CheckScene({ k, beat, d }: { k: (typeof ALL_CHECKS)[number][0]; beat: n
         </div>
       );
     case "visual":
+      if (!d.visual) return null;
       return (
         <div className="w-full">
           <div className="grid grid-cols-2 gap-3">
@@ -634,7 +635,8 @@ function CheckScene({ k, beat, d }: { k: (typeof ALL_CHECKS)[number][0]; beat: n
 
 /**
  * The checks as a control panel: pick one and its example plays out on the right. A check whose
- * texts are left out (the AI layer while it is switched off, src/i18n/without-ai.ts) is not shown.
+ * texts are left out (the AI layer and the visual check while the AI is off, src/i18n/without-ai.ts)
+ * is not shown.
  */
 export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode }) {
   const { ref, visible, still } = useStage();

@@ -1,5 +1,6 @@
 // Text of the developer page /[locale]/mcp: Mailharpoon as an MCP server for AI agents.
 import type { Locale } from "@/i18n";
+import { aiEnabled } from "@/lib/ai/enabled";
 
 export interface McpPage {
   meta: { title: string; description: string };
@@ -272,6 +273,31 @@ const en: McpPage = {
 };
 
 export const MCP_PAGE: Record<Locale, McpPage> = { de, en };
+
+// What check_message says about AI analysis while the MCP server runs without it (MCP_AI unset,
+// or no AI provider; see src/app/api/mcp/route.ts).
+const MESSAGE_AI = {
+  de: [
+    "Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern werden vor jeder KI-Analyse entfernt.",
+    "Solange die KI-Schicht aus ist, geht nichts an einen KI-Dienst; ist sie an, werden vorher Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern entfernt. Namen und Anschriften werden nicht entfernt.",
+  ],
+  en: [
+    "Phone numbers, e-mail addresses, IBANs and card numbers are removed before any AI analysis.",
+    "Nothing is sent to an AI service while the AI layer is off; when it is on, phone numbers, e-mail addresses, IBANs and card numbers are removed first. Names and street addresses are not removed.",
+  ],
+} as const;
+
+const mcpAiOn = (env: Record<string, string | undefined>) => env.MCP_AI === "1" && (aiEnabled("page", env) || aiEnabled("message", env));
+
+/** The page texts, following whether the MCP server uses an AI analysis. */
+export function mcpPage(locale: Locale, env: Record<string, string | undefined> = process.env): McpPage {
+  const p = MCP_PAGE[locale];
+  if (mcpAiOn(env)) return p;
+  const [from, to] = MESSAGE_AI[locale];
+  const tools = p.tools.map((t) => (t.name === "check_message" ? { ...t, what: t.what.replace(from, to) } : t));
+  if (tools.every((t, i) => t.what === p.tools[i].what)) throw new Error(`mcp-page: "${from}" not found`);
+  return { ...p, tools };
+}
 
 /** A shortened example of a check_url call and its result, shown on the page in the page's language. */
 const example = (language: Locale, intent: string, summary: string, reasons: [string, string, number][]) => ({

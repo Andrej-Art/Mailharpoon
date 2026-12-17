@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aiEnabled } from "@/lib/ai/enabled";
 import { providerFor } from "@/lib/ai/providers";
+import { MCP_PAGE, mcpPage } from "@/content/mcp-page";
 import { getDict } from "@/i18n";
 import { de } from "@/i18n/de";
 import { en } from "@/i18n/en";
@@ -71,14 +72,31 @@ describe("AI switch", () => {
       const d = getDict(locale);
       const named = texts(d).filter(([path, text]) => namesAi(text) && !ALLOWED.some((re) => re.test(path)));
       expect(named).toEqual([]);
-      expect(Object.keys(d.layers.items)).not.toContain("ai");
+      // The visual brand check builds on the AI's answer, so it goes too, and six checks remain.
+      expect(Object.keys(d.layers.items)).toEqual(["intel", "reputation", "lexical", "brand", "page", "network"]);
       expect(Object.keys(d.layers.demo)).not.toContain("ai");
-      expect(d.how.demo.layers).toHaveLength(7);
-      expect(d.methodology.layers.ai.text).toMatch(locale === "de" ? /derzeit ausgeschaltet/ : /currently switched off/);
-      expect(d.stats.lead).toMatch(locale === "de" ? /arbeiten die Warnlisten zusätzlich mit/ : /the warning lists work on top/);
-      expect(d.methodology.resultsLead).toMatch(locale === "de" ? /arbeiten die Sperrlisten zusätzlich mit/ : /the blocklists work on top/);
+      expect(Object.keys(d.layers.demo)).not.toContain("visual");
+      expect(d.how.demo.layers).toHaveLength(6);
+      expect(d.how.steps[1][1]).toMatch(locale === "de" ? /unter sechs Gesichtspunkten/ : /from six different angles/);
+      expect(d.layers.lead).toMatch(locale === "de" ? /von sechs Seiten/ : /from six angles/);
+      const off = locale === "de" ? /In dieser Installation ist .* derzeit ausgeschaltet/ : /In this installation the .* is currently switched off/;
+      expect(d.methodology.layers.ai.text).toMatch(off);
+      expect(d.methodology.layers.visual.text).toMatch(off);
+      // No unsupported comparison, one term for the lists.
+      for (const text of [d.stats.lead, d.methodology.resultsLead]) {
+        expect(text).toMatch(locale === "de" ? /ergänzen die Warnlisten die Prüfung/ : /the warning lists add to the check/);
+        expect(text).not.toMatch(/Sperrlisten|blocklists|stärker|stronger/i);
+      }
       // Everything else is the same text.
       expect(d.report).toBe((locale === "de" ? de : en).report);
+    });
+
+    it(`MCP page: says that nothing goes to an AI service while the MCP server runs without it (${locale})`, () => {
+      const message = (env: Record<string, string>) => mcpPage(locale, env).tools.find((t) => t.name === "check_message")!.what;
+      expect(message({})).toMatch(locale === "de" ? /Solange die KI-Schicht aus ist, geht nichts an einen KI-Dienst/ : /Nothing is sent to an AI service while the AI layer is off/);
+      expect(message({ ANTHROPIC_API_KEY: "k" })).toMatch(/KI-Dienst|AI service/);
+      expect(mcpPage(locale, { ANTHROPIC_API_KEY: "k", MCP_AI: "1" })).toBe(MCP_PAGE[locale]);
+      expect(message({ ANTHROPIC_API_KEY: "k", MCP_AI: "1" })).toMatch(locale === "de" ? /vor jeder KI-Analyse entfernt/ : /removed before any AI analysis/);
     });
 
     it(`off together with OpenPhish: both switches apply (${locale})`, () => {
