@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-17T00:39:03.454Z",
+ "updated": "2026-12-17T06:08:45.089Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -7968,6 +7968,16 @@
    "headline_en": "Critical Cisco VPN Firewall Flaw Actively Exploited",
    "summary_en": "A critical vulnerability in Cisco firewalls allows remote attackers to execute code without login credentials. Users should ensure their systems are updated to the latest software version.",
    "at": "2026-12-17T00:39:03.450Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf US-Notfallkommunikationssystem",
+   "summary_de": "Das US-Justizministerium untersucht einen Hack seines Notfallkommunikationssystems. Der Angriff nutzte eine Sicherheitslücke aus, um Daten abzugreifen.",
+   "headline_en": "Cyberattack on US Emergency Communications System",
+   "summary_en": "The US Department of Justice is investigating a breach of its emergency communications system. Hackers exploited a vulnerability to gain unauthorized access.",
+   "at": "2026-12-17T06:08:45.084Z",
    "model": "gemma4:12b"
   }
  }
