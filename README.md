@@ -140,6 +140,10 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). All documents and the ter
 
 Security problems: please do not open a public issue; see [SECURITY.md](SECURITY.md).
 
+## For site operators
+
+To test and train its detection, Mailharpoon visits public addresses from phishing feeds. These visits name themselves in the user agent with `MailharpoonResearch` and a link to this repository. Each address is opened at most once a day; pages are not logged into and no forms are filled in. If such a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) and name the address and the time. Checks that people start on the website do not carry this mark.
+
 ## License and attribution
 
 - The code is under the [MIT license](LICENSE.md).
