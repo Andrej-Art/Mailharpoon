@@ -33,15 +33,16 @@ function get(url: string): Promise<number> {
 
 describe("egress proxy for the headless browser", () => {
   it("refuses tunnels to loopback, link-local and private addresses", async () => {
-    for (const t of ["127.0.0.1:443", "[::1]:443", "169.254.169.254:443", "10.0.0.1:443", "192.168.1.1:443", "localhost:443"]) {
+    for (const t of ["127.0.0.1:443", "[::1]:443", "169.254.169.254:443", "168.63.129.16:443", "10.0.0.1:443", "192.168.1.1:443", "localhost:443"]) {
       expect(await connect(t)).toMatch(/403/);
     }
-    expect(proxy.blocked()).toBeGreaterThanOrEqual(6);
+    expect(proxy.blocked()).toBeGreaterThanOrEqual(7);
   });
 
   it("refuses plain HTTP to internal hosts and odd ports", async () => {
     expect(await get("http://127.0.0.1/")).toBe(403);
     expect(await get("http://169.254.169.254/latest/meta-data/")).toBe(403);
+    expect(await get("http://168.63.129.16/machine/")).toBe(403);
     expect(await connect("example.com:22")).toMatch(/403/);
   });
 });
