@@ -8,7 +8,7 @@ problem and what to expect.
 
 Please do not report a security problem in a public issue, pull request or discussion.
 
-Use the [contact form](https://mailharpoon.vercel.app/en/kontakt), choose the topic "Other" and
+Use the [contact form](https://mailharpoon.vercel.app/en/kontakt), choose the topic "Something else" and
 start the message with "Security". Describe the problem and the steps to reproduce it as briefly as
 you can; the form takes up to 5,000 characters and no attachments. We will ask for details if we
 need them.
