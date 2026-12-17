@@ -4,9 +4,9 @@
 import { safeFetch, type FetchResult } from "./safe-fetch";
 
 /** "unreachable:<why>": robots.txt did not answer, which RFC 9309 treats as complete disallow. */
-export type Unreachable = "unreachable:dns" | "unreachable:connection" | "unreachable:timeout" | "unreachable:5xx";
+export type Unreachable = "unreachable:dns" | "unreachable:connection" | "unreachable:timeout" | "unreachable:5xx" | "unreachable:content";
 export type RobotsVerdict = "allowed" | "disallowed" | Unreachable;
-export const UNREACHABLE: Unreachable[] = ["unreachable:dns", "unreachable:connection", "unreachable:timeout", "unreachable:5xx"];
+export const UNREACHABLE: Unreachable[] = ["unreachable:dns", "unreachable:connection", "unreachable:timeout", "unreachable:5xx", "unreachable:content"];
 
 interface Rule {
   allow: boolean;
@@ -38,7 +38,9 @@ export function robotsRules(txt: string, agent: string): Rule[] {
     } else if ((key === "allow" || key === "disallow") && current) {
       inAgents = false;
       // An empty "Disallow:" allows everything; it adds no rule.
-      if (value) current.rules.push({ allow: key === "allow", pattern: value });
+      if (value && value.length <= MAX_PATTERN && (value.match(/\*/g)?.length ?? 0) <= MAX_STARS) {
+        current.rules.push({ allow: key === "allow", pattern: normalizePath(value) });
+      }
     } else {
       inAgents = false;
     }
@@ -48,18 +50,57 @@ export function robotsRules(txt: string, agent: string): Rule[] {
   return chosen.flatMap((g) => g.rules);
 }
 
-function matches(pattern: string, path: string): boolean {
+// Limits for patterns from foreign robots.txt files; a rule beyond them is ignored.
+export const MAX_PATTERN = 512;
+export const MAX_STARS = 16;
+
+const UNRESERVED = /[A-Za-z0-9\-._~]/;
+/**
+ * RFC 9309 2.2.2: compare in one percent-encoding. Escapes of unreserved characters are decoded,
+ * other escapes get upper-case hex, and characters outside ASCII are encoded as UTF-8.
+ */
+export function normalizePath(s: string): string {
+  const escaped = s.replace(/%([0-9a-fA-F]{2})/g, (_, h: string) => {
+    const c = String.fromCharCode(parseInt(h, 16));
+    return UNRESERVED.test(c) ? c : `%${h.toUpperCase()}`;
+  });
+  return escaped.replace(/[^\x00-\x7f]+/g, (m) => encodeURIComponent(m));
+}
+
+/**
+ * Wildcard match without RegExp, in time linear in the path for each "*" (two pointers with one
+ * back-track point), so a hostile pattern cannot stall the run. "$" at the end anchors.
+ */
+export function matches(pattern: string, path: string): boolean {
   const anchored = pattern.endsWith("$");
-  const body = anchored ? pattern.slice(0, -1) : pattern;
-  const re = body
-    .split("*")
-    .map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-    .join(".*");
-  return new RegExp(`^${re}${anchored ? "$" : ""}`).test(path);
+  const p = anchored ? pattern.slice(0, -1) : pattern;
+  let i = 0; // path
+  let j = 0; // pattern
+  let star = -1;
+  let mark = 0;
+  while (i < path.length) {
+    if (j < p.length && p[j] !== "*" && p[j] === path[i]) {
+      i++;
+      j++;
+    } else if (j < p.length && p[j] === "*") {
+      star = j++;
+      mark = i;
+    } else if (j === p.length && !anchored) {
+      return true; // the pattern is a prefix of the path
+    } else if (star >= 0) {
+      j = star + 1;
+      i = ++mark;
+    } else {
+      return false;
+    }
+  }
+  while (j < p.length && p[j] === "*") j++;
+  return j === p.length;
 }
 
 /** Longest matching pattern wins; on a tie, allow wins. No matching rule: allowed. */
-export function robotsAllows(rules: Rule[], path: string): boolean {
+export function robotsAllows(rules: Rule[], rawPath: string): boolean {
+  const path = normalizePath(rawPath);
   if (path === "/robots.txt") return true;
   let best: Rule | null = null;
   for (const r of rules) {
@@ -69,7 +110,7 @@ export function robotsAllows(rules: Rule[], path: string): boolean {
   return best ? best.allow : true;
 }
 
-type Fetcher = (url: string) => Promise<Pick<FetchResult, "ok" | "status" | "body" | "error">>;
+type Fetcher = (url: string) => Promise<Pick<FetchResult, "ok" | "status" | "body" | "error"> & { contentType?: string }>;
 
 /** Why a robots.txt did not answer, from the error of the safe fetch. */
 export function unreachableReason(r: Pick<FetchResult, "ok" | "status" | "error">): Unreachable {
@@ -85,7 +126,8 @@ export function unreachableReason(r: Pick<FetchResult, "ok" | "status" | "error"
  * `concurrency` at a time, with one retry after a timeout:
  * - 2xx: its rules apply;
  * - 4xx: there is no robots.txt, everything is allowed;
- * - 5xx, other status or no answer: unreachable, with the reason (RFC 9309: complete disallow).
+ * - 5xx, other status, a body that is not text, or no answer: unreachable, with the reason
+ *   (RFC 9309: complete disallow).
  */
 export function robotsChecker(agent: string, fetcher: Fetcher = (u) => safeFetch(u, { timeoutMs: 8000 }), concurrency = 6) {
   const cache = new Map<string, Promise<Rule[] | "none" | Unreachable>>();
@@ -104,7 +146,11 @@ export function robotsChecker(agent: string, fetcher: Fetcher = (u) => safeFetch
   const read = async (robotsUrl: string): Promise<Rule[] | "none" | Unreachable> => {
     let r = await limited(() => fetcher(robotsUrl));
     if (!r.ok && r.error === "timeout") r = await limited(() => fetcher(robotsUrl));
-    if (r.ok && r.status !== null && r.status >= 200 && r.status < 300) return robotsRules(r.body, agent);
+    if (r.ok && r.status !== null && r.status >= 200 && r.status < 300) {
+      // A body that is not text (an image, a download) is no robots.txt: not answered, not "allow all".
+      if (r.contentType && !/^text\//i.test(r.contentType)) return "unreachable:content";
+      return robotsRules(r.body, agent);
+    }
     if (r.ok && r.status !== null && r.status >= 400 && r.status < 500) return "none";
     return unreachableReason(r);
   };

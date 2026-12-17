@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { robotsAllows, robotsChecker, robotsRules } from "@/lib/net/robots";
+import { matches, MAX_STARS, normalizePath, robotsAllows, robotsChecker, robotsRules } from "@/lib/net/robots";
 
 const TXT = `# comment
 User-agent: *
@@ -39,6 +39,40 @@ describe("robots.txt rules (RFC 9309)", () => {
 
   it("always allows /robots.txt itself", () => {
     expect(robotsAllows(robotsRules("User-agent: *\nDisallow: /", "x"), "/robots.txt")).toBe(true);
+  });
+});
+
+describe("pattern matching", () => {
+  it.each([
+    ["/", "/anything", true],
+    ["/a", "/abc", true],
+    ["/a$", "/abc", false],
+    ["/a$", "/a", true],
+    ["/*.php", "/x/y.php?q", true],
+    ["/*.php$", "/x/y.php?q", false],
+    ["/a*b*c", "/aXXbYYc/z", true],
+    ["/a*b*c", "/aXXbYY", false],
+    ["*", "/", true],
+    ["/x", "/", false],
+  ] as const)("%s against %s: %s", (pattern, path, want) => expect(matches(pattern, path)).toBe(want));
+
+  it("stays fast on hostile patterns and ignores rules beyond the limits", () => {
+    const hostile = "/" + "*a".repeat(MAX_STARS - 1) + "b";
+    const path = "/" + "a".repeat(20_000);
+    const t = performance.now();
+    expect(matches(hostile, path)).toBe(false);
+    expect(robotsAllows(robotsRules(`User-agent: *\nDisallow: ${hostile}`, "x"), path)).toBe(true);
+    expect(performance.now() - t).toBeLessThan(500);
+    const tooMany = "/" + "*a".repeat(MAX_STARS + 1);
+    expect(robotsRules(`User-agent: *\nDisallow: ${tooMany}`, "x")).toEqual([]);
+    expect(robotsRules(`User-agent: *\nDisallow: /${"a".repeat(600)}`, "x")).toEqual([]);
+  });
+
+  it("compares in one percent-encoding (RFC 9309 2.2.2)", () => {
+    expect(normalizePath("/%7Euser/%2f")).toBe("/~user/%2F");
+    expect(normalizePath("/über")).toBe("/%C3%BCber");
+    expect(robotsAllows(robotsRules("User-agent: *\nDisallow: /%7euser", "x"), "/~user/page")).toBe(false);
+    expect(robotsAllows(robotsRules("User-agent: *\nDisallow: /über", "x"), "/%C3%BCber")).toBe(false);
   });
 });
 
@@ -86,6 +120,11 @@ describe("robotsChecker", () => {
     expect(await check("https://local.test/")).toBe("unreachable:dns");
     expect(await check("https://tls.test/")).toBe("unreachable:connection");
     expect(await check("https://slow.test/")).toBe("unreachable:timeout");
+  });
+
+  it("does not read a body that is not text as robots.txt", async () => {
+    const check = robotsChecker("mailharpoon", async () => ({ ok: true, status: 200, body: "", contentType: "image/png" }));
+    expect(await check("https://img.test/")).toBe("unreachable:content");
   });
 
   it("retries once after a timeout", async () => {

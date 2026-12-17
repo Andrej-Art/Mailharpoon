@@ -132,7 +132,7 @@ const table = [
   `Population of the legitimate set: ${POPULATION} (websites whose robots.txt lets us in); not directly comparable with earlier runs, which opened every drawn website.`,
   ...(["legit", "platform"] as const).map((k) => {
     const c = robotsCounts[k];
-    return `robots.txt, ${k}: drawn ${c.drawn}, disallowed ${c.disallowed}, unreachable dns ${c["unreachable:dns"]} / connection ${c["unreachable:connection"]} / timeout ${c["unreachable:timeout"]} / 5xx ${c["unreachable:5xx"]}, opened ${c.opened}.`;
+    return `robots.txt, ${k}: drawn ${c.drawn}, disallowed ${c.disallowed}, unreachable dns ${c["unreachable:dns"]} / connection ${c["unreachable:connection"]} / timeout ${c["unreachable:timeout"]} / 5xx ${c["unreachable:5xx"]} / not text ${c["unreachable:content"]}, opened ${c.opened}.`;
   }),
 ].join("\n");
 console.log(table);
