@@ -321,9 +321,10 @@ export async function runMailharpoon(url: string, depth: "fast" | "deep", ai: bo
 export function webRiskInAnswer(answer: unknown, { isError = false } = {}): string | null {
   const a = (answer ?? {}) as { lists_checked?: unknown; advisory?: unknown };
   if (a.advisory) return "the answer carries a Google Web Risk advisory";
-  // An error answer (rate limit, invalid address) checked nothing and has no lists; it is still
-  // refused if it names Web Risk.
-  if (!Array.isArray(a.lists_checked)) return isError ? null : "the answer does not say which threat lists it asked (lists_checked missing)";
+  // An error answer (rate limit, invalid address) checked nothing and has no lists, so it may pass,
+  // but only when it carries no decision either; it is still refused if it names Web Risk.
+  const decided = (answer as { decision?: unknown } | null | undefined)?.decision !== undefined;
+  if (!Array.isArray(a.lists_checked)) return isError && !decided ? null : "the answer does not say which threat lists it asked (lists_checked missing)";
   if (a.lists_checked.includes("Google Web Risk")) return "the answer rests partly on Google Web Risk (lists_checked)";
   return null;
 }

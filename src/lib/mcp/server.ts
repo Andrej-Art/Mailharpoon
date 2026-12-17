@@ -80,6 +80,7 @@ const MessageOutput = z.object({
   reasons: z.array(ReasonSchema),
   links: z.array(z.object({ url: z.string(), domain: z.string(), score: z.number(), verdict: Verdict })),
   checks_skipped: z.array(z.string()),
+  complete: z.boolean().optional().describe("false when a check that matters could not run (no verdict, or a link's threat lists not all asked)"),
   duration_ms: z.number(),
   engine_version: z.string(),
   advisory: Advisory.optional(),

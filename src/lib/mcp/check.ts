@@ -72,6 +72,8 @@ export interface MessageCheck {
   reasons: { id: string; text: string; weight: number }[];
   links: { url: string; domain: string; score: number; verdict: Fused["verdict"] }[];
   checks_skipped: string[];
+  /** false when a check that matters could not run: no verdict, or a link's threat lists not all asked. */
+  complete: boolean;
   duration_ms: number;
   engine_version: string;
   /** Set when Google Web Risk lists a checked link: where to learn more and Google's attribution. */
@@ -130,6 +132,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     reasons: ranked.map((s) => ({ id: s.id, text: clipText(signalText(dict, s)), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
     checks_skipped: [...new Set(skipped)],
+    complete: !listsUnchecked && r.verdict !== "unknown",
     duration_ms: Date.now() - started,
     engine_version: ENGINE_VERSION,
     lists_checked: [...new Set((report.links ?? []).flatMap((l) => l.lists ?? []))].sort(),
