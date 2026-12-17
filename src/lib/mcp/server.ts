@@ -43,6 +43,11 @@ const Advisory = z
   })
   .describe("Set when Google Web Risk lists the link. Show the person the attribution (\"Advisory provided by Google\" with its link) and the learn-more link with the warning; the match is a suspicion, not a certainty. Google's data can be wrong in both directions; do not store responses with advisory or use them as training or test labels.");
 
+const ListsChecked = z
+  .array(z.string())
+  .optional()
+  .describe("Names of the threat lists this check covers (set up for this installation; asked, failed or held back by a limit), without results. Lists not set up are left out; a fast check covers none.");
+
 const UrlOutput = z.object({
   decision: Decision.describe("allow: no signs of phishing; ask: check with the person first; deny: do not open, do not enter data"),
   score: z.number().describe("Risk 0-100; 35+ suspicious, 70+ dangerous"),
@@ -63,6 +68,7 @@ const UrlOutput = z.object({
   engine_version: z.string(),
   unwrapped_from: z.string().optional().describe("Security gateway the link was unwrapped from"),
   advisory: Advisory.optional(),
+  lists_checked: ListsChecked,
 });
 
 const MessageOutput = z.object({
@@ -77,6 +83,7 @@ const MessageOutput = z.object({
   duration_ms: z.number(),
   engine_version: z.string(),
   advisory: Advisory.optional(),
+  lists_checked: ListsChecked,
 });
 
 const ERRORS = {

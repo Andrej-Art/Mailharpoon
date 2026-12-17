@@ -76,6 +76,8 @@ export interface MessageCheck {
   engine_version: string;
   /** Set when Google Web Risk lists a checked link: where to learn more and Google's attribution. */
   advisory?: WebRiskAdvisory;
+  /** The threat lists the checks of the message's links asked, by name, without results. */
+  lists_checked: string[];
 }
 
 const MESSAGE_SUMMARY = {
@@ -127,6 +129,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     checks_skipped: [...new Set(skipped)],
     duration_ms: Date.now() - started,
     engine_version: ENGINE_VERSION,
+    lists_checked: [...new Set((report.links ?? []).flatMap((l) => l.lists ?? []))].sort(),
     ...(advisory ? { advisory } : {}),
   };
 }

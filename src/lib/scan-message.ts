@@ -5,7 +5,7 @@ import { fuse } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { analyzeWording } from "./analyzers/message-model";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
-import { webRiskMatch } from "./webrisk-advisory";
+import { listsChecked, webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
 import { parseMessage } from "./text/parse";
 import { redact } from "./text/redact";
@@ -63,6 +63,7 @@ export async function runMessageScan(
             domain: r.target!.registrable,
             ...(webRiskMatch(r.layers) ? { webRisk: webRiskMatch(r.layers)! } : {}),
             ...(r.result.restsOnWebRisk ? { restsOnWebRisk: true } : {}),
+            lists: listsChecked(r.layers),
           };
           emit({ type: "link", link: summary });
           return { summary, report: r };
