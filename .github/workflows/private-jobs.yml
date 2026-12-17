@@ -8,7 +8,7 @@ name: Private data jobs
 #  * nothing is uploaded as an artifact (artifacts of a public repository are public);
 #  * only schedules and manual starts trigger it, never pull requests, so forks get no secret.
 # Access to the private repository: the deploy key DATA_REPO_SSH_KEY (does not expire) or, without
-# it, the token DATA_REPO_TOKEN.
+# it, the token DATA_REPO_TOKEN, both in the environment "privat", which admits only main.
 on:
   schedule:
     - cron: "15 7 * * *" # url-daily: phishing URL collection and daily domain model
@@ -36,6 +36,8 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    # The keys for the private data repository live in this environment, which admits only main.
+    environment: privat
     timeout-minutes: 180
     steps:
       - name: Choose job
