@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Bot, Check, KeyRound, Server, ShieldAlert, ShieldCheck, Terminal, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
-import { MCP_EXAMPLE, MCP_PAGE } from "@/content/mcp-page";
+import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
 import { getDict, isLocale, locales } from "@/i18n";
 import { REPO_URL, SITE_URL } from "@/lib/seo";
@@ -14,7 +14,7 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const p = MCP_PAGE[locale];
+  const p = mcpPage(locale);
   return {
     title: p.meta.title,
     description: p.meta.description,
@@ -66,7 +66,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
-  const p = MCP_PAGE[locale];
+  const p = mcpPage(locale);
 
   return (
     <>
