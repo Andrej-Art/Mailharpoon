@@ -666,6 +666,7 @@ export const de: Dict = {
     historyLead: "Anteil der neuen Phishing-Links, die als „Gefährlich“ erkannt wurden, und Anteil der echten Websites mit Fehlalarm. Jede Messung umfasst {phishing} plus {legitimate} Links, daher schwanken einzelne Wochen um einige Prozentpunkte. Wir zeigen jede Messung, nicht nur die besten.",
     historyCaught: "Erkannt",
     historyFalse: "Fehlalarm",
+    historyBreak: "Ab {date} (gestrichelte Linie) zählen als echte Websites nur noch solche, deren robots.txt uns zulässt; Websites, die uns ausschließen oder deren robots.txt nicht antwortet, fallen heraus. Fehlalarmraten davor und danach sind nicht direkt vergleichbar.",
     threshold: "Schwelle",
     recall: "Erkannte Phishing-Links",
     fpr: "Fehlalarme",

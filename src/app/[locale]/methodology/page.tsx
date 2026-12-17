@@ -117,7 +117,12 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const kbCount = num.format(Math.floor(kb.orgs.length / 1000) * 1000);
   const train = num.format(card.train_size);
   // The first live run from the model card, then every stored weekly run.
-  const history = [{ date: card.live_eval.date, metrics: card.live_eval.rows }, ...evalHistory()];
+  const history: { date: string; population?: string; metrics: { threshold: number; recall: number; fpr: number }[] }[] = [
+    { date: card.live_eval.date, metrics: card.live_eval.rows },
+    ...evalHistory(),
+  ];
+  // The first run measured on another population of real websites (robots.txt): a break in the series.
+  const breakAt = history.findIndex((run, i) => i > 0 && (run.population ?? "") !== (history[i - 1].population ?? ""));
 
   // Change log: hand-written detection changes plus one entry per stored weekly run, newest first.
   // Runs before 4 November used a smaller sample and are only shown in the chart above.
@@ -518,10 +523,10 @@ verdict = dangerous  if p ≥ .70
                 <div className="-mx-1 mt-4 flex flex-1 flex-col overflow-x-auto px-1 pb-1" tabIndex={0} role="group" aria-label={m.historyTitle}>
                 <div className="flex min-w-[34rem] flex-1 flex-col sm:min-w-0">
                 <ol className="flex min-h-56 flex-1 items-end gap-3 border-b border-line-strong sm:gap-6">
-                  {history.map((run) => {
+                  {history.map((run, i) => {
                     const r = run.metrics.find((x) => x.threshold === 70)!;
                     return (
-                      <li key={run.date} className="flex h-full flex-1 flex-col justify-end">
+                      <li key={run.date} className={`flex h-full flex-1 flex-col justify-end ${i === breakAt ? "border-l-2 border-dashed border-line-strong pl-2" : ""}`}>
                         <div className="flex flex-1 items-end justify-center gap-1.5">
                           {[
                             [r.recall, "bg-harpoon", "text-fg"],
@@ -546,6 +551,7 @@ verdict = dangerous  if p ≥ .70
                 </ol>
                 </div>
                 </div>
+                {breakAt > 0 && <p className="mt-3 text-body text-muted">{fill(m.historyBreak, { date: date(history[breakAt].date) })}</p>}
               </div>
             </figure>
           </div>

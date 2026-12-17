@@ -3,7 +3,10 @@
 // Phishing links from feeds and checks in the hosted service do not use it.
 import { safeFetch, type FetchResult } from "./safe-fetch";
 
-export type RobotsVerdict = "allowed" | "disallowed" | "unreachable";
+/** "unreachable:<why>": robots.txt did not answer, which RFC 9309 treats as complete disallow. */
+export type Unreachable = "unreachable:dns" | "unreachable:connection" | "unreachable:timeout" | "unreachable:5xx";
+export type RobotsVerdict = "allowed" | "disallowed" | Unreachable;
+export const UNREACHABLE: Unreachable[] = ["unreachable:dns", "unreachable:connection", "unreachable:timeout", "unreachable:5xx"];
 
 interface Rule {
   allow: boolean;
@@ -66,34 +69,55 @@ export function robotsAllows(rules: Rule[], path: string): boolean {
   return best ? best.allow : true;
 }
 
-type Fetcher = (url: string) => Promise<Pick<FetchResult, "ok" | "status" | "body">>;
+type Fetcher = (url: string) => Promise<Pick<FetchResult, "ok" | "status" | "body" | "error">>;
+
+/** Why a robots.txt did not answer, from the error of the safe fetch. */
+export function unreachableReason(r: Pick<FetchResult, "ok" | "status" | "error">): Unreachable {
+  if (r.ok && r.status !== null && r.status >= 500) return "unreachable:5xx";
+  const e = r.error ?? "";
+  if (e === "timeout") return "unreachable:timeout";
+  if (e === "dns_failed" || e === "no_address" || e.startsWith("non_public_address")) return "unreachable:dns";
+  return "unreachable:connection";
+}
 
 /**
- * Whether `url` may be opened. robots.txt is read once per origin through the safe fetch:
+ * Whether `url` may be opened. robots.txt is read once per origin through the safe fetch, at most
+ * `concurrency` at a time, with one retry after a timeout:
  * - 2xx: its rules apply;
  * - 4xx: there is no robots.txt, everything is allowed;
- * - 5xx or no answer: "unreachable", which RFC 9309 treats as complete disallow.
+ * - 5xx, other status or no answer: unreachable, with the reason (RFC 9309: complete disallow).
  */
-export function robotsChecker(agent: string, fetcher: Fetcher = (u) => safeFetch(u, { timeoutMs: 8000 })) {
-  const cache = new Map<string, Promise<Rule[] | "none" | "unreachable">>();
+export function robotsChecker(agent: string, fetcher: Fetcher = (u) => safeFetch(u, { timeoutMs: 8000 }), concurrency = 6) {
+  const cache = new Map<string, Promise<Rule[] | "none" | Unreachable>>();
+  let running = 0;
+  const waiting: (() => void)[] = [];
+  const limited = async <T,>(fn: () => Promise<T>): Promise<T> => {
+    if (running >= concurrency) await new Promise<void>((r) => waiting.push(r));
+    running++;
+    try {
+      return await fn();
+    } finally {
+      running--;
+      waiting.shift()?.();
+    }
+  };
+  const read = async (robotsUrl: string): Promise<Rule[] | "none" | Unreachable> => {
+    let r = await limited(() => fetcher(robotsUrl));
+    if (!r.ok && r.error === "timeout") r = await limited(() => fetcher(robotsUrl));
+    if (r.ok && r.status !== null && r.status >= 200 && r.status < 300) return robotsRules(r.body, agent);
+    if (r.ok && r.status !== null && r.status >= 400 && r.status < 500) return "none";
+    return unreachableReason(r);
+  };
   return async function check(url: string): Promise<RobotsVerdict> {
     const u = new URL(url);
     let rules = cache.get(u.origin);
     if (!rules) {
-      rules = fetcher(`${u.origin}/robots.txt`).then(
-        (r) => {
-          if (!r.ok || r.status === null || r.status >= 500) return "unreachable" as const;
-          if (r.status >= 400) return "none" as const;
-          if (r.status >= 200 && r.status < 300) return robotsRules(r.body, agent);
-          return "unreachable" as const;
-        },
-        () => "unreachable" as const,
-      );
+      rules = read(`${u.origin}/robots.txt`).catch(() => "unreachable:connection" as const);
       cache.set(u.origin, rules);
     }
     const got = await rules;
-    if (got === "unreachable") return "unreachable";
     if (got === "none") return "allowed";
+    if (typeof got === "string") return got;
     return robotsAllows(got, `${u.pathname}${u.search}`) ? "allowed" : "disallowed";
   };
 }

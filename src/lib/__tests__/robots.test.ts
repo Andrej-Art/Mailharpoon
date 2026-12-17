@@ -43,13 +43,16 @@ describe("robots.txt rules (RFC 9309)", () => {
 });
 
 describe("robotsChecker", () => {
-  const fetcher = (answers: Record<string, { ok: boolean; status: number | null; body: string }>) => {
+  type Answer = { ok: boolean; status: number | null; body: string; error?: string };
+  const fetcher = (answers: Record<string, Answer | Answer[]>) => {
     const asked: string[] = [];
     return {
       asked,
-      fn: async (url: string) => {
+      fn: async (url: string): Promise<Answer> => {
         asked.push(url);
-        return answers[url] ?? { ok: false, status: null, body: "" };
+        const a = answers[url];
+        if (Array.isArray(a)) return a.shift() ?? { ok: false, status: null, body: "", error: "fetch_failed" };
+        return a ?? { ok: false, status: null, body: "", error: "fetch_failed" };
       },
     };
   };
@@ -67,9 +70,48 @@ describe("robotsChecker", () => {
     expect(await check("https://b.test/any")).toBe("allowed");
   });
 
-  it("treats a server error or no answer as unreachable (complete disallow)", async () => {
-    const check = robotsChecker("mailharpoon", fetcher({ "https://c.test/robots.txt": { ok: true, status: 503, body: "" } }).fn);
-    expect(await check("https://c.test/")).toBe("unreachable");
-    expect(await check("https://d.test/")).toBe("unreachable");
+  it("names why robots.txt did not answer (complete disallow)", async () => {
+    const check = robotsChecker(
+      "mailharpoon",
+      fetcher({
+        "https://c.test/robots.txt": { ok: true, status: 503, body: "" },
+        "https://dns.test/robots.txt": { ok: false, status: null, body: "", error: "dns_failed" },
+        "https://local.test/robots.txt": { ok: false, status: null, body: "", error: "non_public_address:10.0.0.1" },
+        "https://tls.test/robots.txt": { ok: false, status: null, body: "", error: "unable to verify the first certificate" },
+        "https://slow.test/robots.txt": { ok: false, status: null, body: "", error: "timeout" },
+      }).fn,
+    );
+    expect(await check("https://c.test/")).toBe("unreachable:5xx");
+    expect(await check("https://dns.test/")).toBe("unreachable:dns");
+    expect(await check("https://local.test/")).toBe("unreachable:dns");
+    expect(await check("https://tls.test/")).toBe("unreachable:connection");
+    expect(await check("https://slow.test/")).toBe("unreachable:timeout");
+  });
+
+  it("retries once after a timeout", async () => {
+    const f = fetcher({
+      "https://e.test/robots.txt": [
+        { ok: false, status: null, body: "", error: "timeout" },
+        { ok: true, status: 200, body: "User-agent: *\nDisallow: /no" },
+      ],
+    });
+    const check = robotsChecker("mailharpoon", f.fn);
+    expect(await check("https://e.test/no")).toBe("disallowed");
+    expect(f.asked).toHaveLength(2);
+  });
+
+  it("asks at most `concurrency` robots.txt at a time", async () => {
+    let now = 0;
+    let peak = 0;
+    const slow = async () => {
+      now++;
+      peak = Math.max(peak, now);
+      await new Promise((r) => setTimeout(r, 5));
+      now--;
+      return { ok: true, status: 404, body: "" };
+    };
+    const check = robotsChecker("mailharpoon", slow, 6);
+    await Promise.all(Array.from({ length: 20 }, (_, i) => check(`https://h${i}.test/`)));
+    expect(peak).toBe(6);
   });
 });
