@@ -52,13 +52,15 @@ export function webRiskAdvisory(layers: LayerResult[]): WebRiskAdvisory | null {
 }
 
 /**
- * The threat lists a check actually asked (answered or failed), by name, without results. Lists
- * that were not asked (no key, switched off, a fast check) are left out. MCP answers carry it as
- * lists_checked, so a stored answer can show that it does not rest on Google Web Risk.
+ * The threat lists a check covers, by name, without results: every list that is set up, whether it
+ * answered, failed, or was held back by a temporary limit (the daily Web Risk budget). Lists that are
+ * not set up (no key, switched off) and fast checks (no lists at all) give none. MCP answers carry it
+ * as lists_checked, so a stored answer can show that it does not rest on Google Web Risk; that the
+ * budget is used up cannot be read from it.
  */
 export function listsChecked(layers: LayerResult[]): string[] {
   const intel = layers.find((l) => l.layer === "intel")?.data as IntelData | undefined;
-  return (intel?.sources ?? []).filter((s) => s.status !== "skipped").map((s) => s.name);
+  return (intel?.sources ?? []).filter((s) => s.status !== "skipped" || s.detail === "daily limit").map((s) => s.name);
 }
 
 /** Whether this installation asks Google Web Risk; then Google's protection notice must be shown. */

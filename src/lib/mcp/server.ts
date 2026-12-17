@@ -46,7 +46,7 @@ const Advisory = z
 const ListsChecked = z
   .array(z.string())
   .optional()
-  .describe("Names of the threat lists this check asked (answered or failed), without results; lists not asked are left out");
+  .describe("Names of the threat lists this check covers (set up for this installation; asked, failed or held back by a limit), without results. Lists not set up are left out; a fast check covers none.");
 
 const UrlOutput = z.object({
   decision: Decision.describe("allow: no signs of phishing; ask: check with the person first; deny: do not open, do not enter data"),

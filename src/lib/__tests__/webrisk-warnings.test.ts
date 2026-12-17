@@ -80,6 +80,10 @@ describe("Web Risk warnings", () => {
       { layer: "intel", status: "ok", ms: 1, signals: [], data: { sources: [{ name: "Google Web Risk", status: "skipped" }, { name: "URLhaus", status: "clean" }, { name: "Quad9", status: "error" }] } },
     ];
     expect(listsChecked(layers)).toEqual(["URLhaus", "Quad9"]);
+    // Held back by the daily budget: still named, so a used-up budget cannot be read from the answer.
+    const budget: LayerResult[] = [{ layer: "intel", status: "ok", ms: 1, signals: [], data: { sources: [{ name: "Google Web Risk", status: "skipped", detail: "daily limit" }, { name: "URLhaus", status: "clean" }] } }];
+    expect(listsChecked(budget)).toEqual(["Google Web Risk", "URLhaus"]);
+    expect(listsChecked([{ ...budget[0], data: { sources: [{ name: "Google Web Risk", status: "error" }] } }])).toEqual(["Google Web Risk"]);
     expect(listsChecked([])).toEqual([]);
     const input = { depth: "deep" as const, locale: "en" as const, checkedUrl: "https://x.test/", domain: "x.test" };
     expect(agentVerdict({ ...input, result: fuse(webRiskOnly), layers: webRiskOnly }).lists_checked).toEqual(["Google Web Risk", "URLhaus"]);
