@@ -19,7 +19,7 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
-import { webRiskAdvisory } from "@/lib/webrisk-advisory";
+import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
 import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
@@ -445,7 +445,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>
                   <span className={clsx(s.status === "hit" ? "text-bad" : s.status === "clean" ? "text-ok" : "text-dim")}>
-                    [{s.status.toUpperCase()}]
+                    [{s.name === WEB_RISK_SOURCE && s.status === "hit" ? r.sourceListed : s.status.toUpperCase()}]
                   </span>
                 </li>
               ))}

@@ -41,7 +41,7 @@ const Advisory = z
     learnMore: z.string().describe("Where the person can learn more about this kind of threat"),
     attribution: z.object({ text: z.string(), url: z.string() }),
   })
-  .describe("Set when Google Web Risk lists the link. Show the person the attribution (\"Advisory provided by Google\" with its link) and the learn-more link with the warning; the match is a suspicion, not a certainty.");
+  .describe("Set when Google Web Risk lists the link. Show the person the attribution (\"Advisory provided by Google\" with its link) and the learn-more link with the warning; the match is a suspicion, not a certainty. Google's data can be wrong in both directions; do not store responses with advisory or use them as training or test labels.");
 
 const UrlOutput = z.object({
   decision: Decision.describe("allow: no signs of phishing; ask: check with the person first; deny: do not open, do not enter data"),

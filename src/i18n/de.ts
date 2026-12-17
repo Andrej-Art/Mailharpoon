@@ -323,6 +323,8 @@ export const de: Dict = {
     verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich", unknown: "Keine Aussage möglich" },
     // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
     likelyDangerous: "Wahrscheinlich gefährlich",
+    // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
+    sourceListed: "GELISTET",
     webRiskLead: {
       url: "Google Web Risk führt diesen Link als mögliche Betrugsseite. Öffnen Sie ihn vorsichtshalber nicht und geben Sie keine Daten ein.",
       message: "Google Web Risk führt einen Link in dieser Nachricht als mögliche Betrugsseite. Öffnen Sie vorsichtshalber keine Links, antworten Sie nicht und senden Sie weder Geld noch Codes.",

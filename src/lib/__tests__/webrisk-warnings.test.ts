@@ -58,6 +58,7 @@ describe("Web Risk warnings", () => {
     for (const l of ["de", "en"] as const) {
       const r = getDict(l).report;
       expect(r.likelyDangerous).toMatch(l === "de" ? /^Wahrscheinlich/ : /^Likely/);
+      expect(r.sourceListed).toBe(l === "de" ? "GELISTET" : "LISTED");
       for (const text of [r.webRiskLead.url, r.webRiskLead.message, ...Object.values(r.webRisk.types)]) expect(text).toMatch(/mögliche|möglicherweise|suspected|may/);
     }
   });
