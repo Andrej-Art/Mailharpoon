@@ -55,7 +55,11 @@ const platform = readFileSync("scripts/data/legit-platform-pages.txt", "utf8").s
 // checked. Leaving pages out changes the legitimate population ("robots-allowed-v1"), so every
 // result names it and counts what was drawn, excluded and opened.
 const POPULATION = "robots-allowed-v1";
-const MAX_DRAWN = SIZE * 10;
+// Bounds for the robots.txt phase, so the job stays within its time limit: at most 300 domains drawn
+// and 10 minutes for the whole phase; whatever is allowed by then is measured, and the report warns.
+const MAX_DRAWN = SIZE * 3;
+const ROBOTS_BUDGET_MS = 10 * 60_000;
+const robotsDeadline = Date.now() + ROBOTS_BUDGET_MS;
 const robots = robotsChecker("mailharpoon");
 type Counts = { drawn: number; disallowed: number; opened: number } & Record<Unreachable, number>;
 const counts = (): Counts => ({ drawn: 0, disallowed: 0, opened: 0, ...Object.fromEntries(UNREACHABLE.map((k) => [k, 0])) }) as Counts;
@@ -67,15 +71,20 @@ async function judge(set: "legit" | "platform", urls: string[]): Promise<string[
   verdicts.forEach((v) => v !== "allowed" && c[v]++);
   return urls.filter((_, i) => verdicts[i] === "allowed");
 }
+// The fixed platform list first; the time budget then bounds how long legitimate domains are drawn.
+const platformAllowed = await judge("platform", platform);
 const legitPool = shuffle(tranco, seed + 1).map((d) => `https://${d}`);
 const legitAllowed: string[] = [];
-for (let at = 0; legitAllowed.length < SIZE && at < Math.min(legitPool.length, MAX_DRAWN); ) {
+for (let at = 0; legitAllowed.length < SIZE && at < Math.min(legitPool.length, MAX_DRAWN) && Date.now() < robotsDeadline; ) {
   const batch = legitPool.slice(at, at + (SIZE - legitAllowed.length));
   at += batch.length;
   legitAllowed.push(...(await judge("legit", batch)));
 }
-const platformAllowed = await judge("platform", platform);
 robotsCounts.legit.opened = legitAllowed.length;
+const robotsWarning =
+  legitAllowed.length < SIZE
+    ? `Only ${legitAllowed.length} of ${SIZE} legitimate domains allowed by robots.txt (${Date.now() >= robotsDeadline ? "time budget of the robots.txt phase used up" : `limit of ${MAX_DRAWN} drawn reached`}); the false alarm rate rests on fewer websites.`
+    : null;
 robotsCounts.platform.opened = platformAllowed.length;
 
 const rows: EvalRow[] = [];
@@ -129,6 +138,7 @@ const table = [
   "",
   `Legitimate pages on hosting platforms (${pf.length}): ${Math.round(platformResult.suspicious * 100)}% at least suspicious, ${Math.round(platformResult.dangerous * 100)}% dangerous.`,
   "",
+  ...(robotsWarning ? [`**Warning:** ${robotsWarning}`, ""] : []),
   `Population of the legitimate set: ${POPULATION} (websites whose robots.txt lets us in); not directly comparable with earlier runs, which opened every drawn website.`,
   ...(["legit", "platform"] as const).map((k) => {
     const c = robotsCounts[k];
@@ -136,6 +146,7 @@ const table = [
   }),
 ].join("\n");
 console.log(table);
+if (robotsWarning) console.log(`::warning::${robotsWarning}`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table + "\n");
 
 const at50 = metrics.find((m) => m.threshold === 50)!;

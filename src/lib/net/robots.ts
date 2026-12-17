@@ -11,6 +11,8 @@ export const UNREACHABLE: Unreachable[] = ["unreachable:dns", "unreachable:conne
 interface Rule {
   allow: boolean;
   pattern: string;
+  /** A rule beyond the limits (MAX_PATTERN, MAX_STARS): its meaning is not checked, so the origin counts as disallowed. */
+  oversized?: true;
 }
 
 /**
@@ -38,7 +40,9 @@ export function robotsRules(txt: string, agent: string): Rule[] {
     } else if ((key === "allow" || key === "disallow") && current) {
       inAgents = false;
       // An empty "Disallow:" allows everything; it adds no rule.
-      if (value && value.length <= MAX_PATTERN && (value.match(/\*/g)?.length ?? 0) <= MAX_STARS) {
+      if (value && (value.length > MAX_PATTERN || (value.match(/\*/g)?.length ?? 0) > MAX_STARS)) {
+        current.rules.push({ allow: false, pattern: "", oversized: true });
+      } else if (value) {
         current.rules.push({ allow: key === "allow", pattern: normalizePath(value) });
       }
     } else {
@@ -50,7 +54,8 @@ export function robotsRules(txt: string, agent: string): Rule[] {
   return chosen.flatMap((g) => g.rules);
 }
 
-// Limits for patterns from foreign robots.txt files; a rule beyond them is ignored.
+// Limits for patterns from foreign robots.txt files. A rule beyond them is not matched; the whole
+// origin then counts as disallowed, so a rule we did not read can never let us in.
 export const MAX_PATTERN = 512;
 export const MAX_STARS = 16;
 
@@ -102,6 +107,7 @@ export function matches(pattern: string, path: string): boolean {
 export function robotsAllows(rules: Rule[], rawPath: string): boolean {
   const path = normalizePath(rawPath);
   if (path === "/robots.txt") return true;
+  if (rules.some((r) => r.oversized)) return false;
   let best: Rule | null = null;
   for (const r of rules) {
     if (!matches(r.pattern, path)) continue;

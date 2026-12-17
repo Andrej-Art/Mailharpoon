@@ -56,16 +56,20 @@ describe("pattern matching", () => {
     ["/x", "/", false],
   ] as const)("%s against %s: %s", (pattern, path, want) => expect(matches(pattern, path)).toBe(want));
 
-  it("stays fast on hostile patterns and ignores rules beyond the limits", () => {
+  it("stays fast on hostile patterns and disallows an origin with rules beyond the limits", () => {
     const hostile = "/" + "*a".repeat(MAX_STARS - 1) + "b";
     const path = "/" + "a".repeat(20_000);
     const t = performance.now();
     expect(matches(hostile, path)).toBe(false);
     expect(robotsAllows(robotsRules(`User-agent: *\nDisallow: ${hostile}`, "x"), path)).toBe(true);
+    expect(robotsAllows(robotsRules(`User-agent: *\nDisallow: ${hostile}`, "x"), "/" + "a".repeat(15) + "b")).toBe(false);
     expect(performance.now() - t).toBeLessThan(500);
     const tooMany = "/" + "*a".repeat(MAX_STARS + 1);
-    expect(robotsRules(`User-agent: *\nDisallow: ${tooMany}`, "x")).toEqual([]);
-    expect(robotsRules(`User-agent: *\nDisallow: /${"a".repeat(600)}`, "x")).toEqual([]);
+    // Beyond the limits, even an "Allow" rule: the origin is disallowed, also for other paths.
+    expect(robotsAllows(robotsRules(`User-agent: *\nAllow: ${tooMany}`, "x"), "/")).toBe(false);
+    expect(robotsAllows(robotsRules(`User-agent: *\nDisallow: /${"a".repeat(600)}`, "x"), "/other")).toBe(false);
+    // Only the group that applies to us counts.
+    expect(robotsAllows(robotsRules(`User-agent: other\nDisallow: ${tooMany}\n\nUser-agent: *\nDisallow:`, "x"), "/")).toBe(true);
   });
 
   it("compares in one percent-encoding (RFC 9309 2.2.2)", () => {
