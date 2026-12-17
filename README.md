@@ -140,6 +140,10 @@ How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). All documents and the ter
 
 Security problems: please do not open a public issue; see [SECURITY.md](SECURITY.md).
 
+## For site operators
+
+To test and train its detection, Mailharpoon opens public web addresses: links from third-party phishing feeds and, for comparison, ordinary websites. Our daily data collection job opens only links from phishing feeds; its visits name themselves in the user agent with `MailharpoonResearch` and a link to this repository, and it opens each address at most once a day. No visit logs into a page or fills in a form. The weekly test, the other measurement runs and checks that people start on the website look like an ordinary browser visit, because many phishing pages hide from visitors that identify as scanners. If a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) with the topic "Something else" and name the address and the time.
+
 ## License and attribution
 
 - The code is under the [MIT license](LICENSE.md).
