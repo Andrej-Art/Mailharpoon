@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle, ArrowDown, ArrowUp, Bot, Camera, Check, ChevronDown, Copy, Globe, KeyRound, Loader2, Lock, Radar,
-  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldQuestion, Sparkles,
+  Mail, RotateCcw, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestion, Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
 import { useState, type ReactNode } from "react";
@@ -19,7 +19,12 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
+import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
+import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
+
+/** The lead for a verdict that rests on Web Risk, by Google's threat type (phishing when unknown). */
+const webRiskLead = (texts: Record<string, string>, type: string | undefined) => texts[type ?? ""] ?? texts.SOCIAL_ENGINEERING;
 
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
@@ -31,6 +36,8 @@ const VERDICT = {
   safe: { icon: ShieldCheck, text: "text-safe", border: "border-safe", bg: "bg-safe", tint: "bg-safe-soft" },
   suspicious: { icon: ShieldQuestion, text: "text-warn", border: "border-warn", bg: "bg-warn", tint: "bg-warn-soft" },
   dangerous: { icon: ShieldAlert, text: "text-danger", border: "border-danger", bg: "bg-danger", tint: "bg-danger-soft" },
+  // Too little was checked for a verdict: neutral, neither the green of "safe" nor a warning.
+  unknown: { icon: ShieldEllipsis, text: "text-ink", border: "border-control", bg: "bg-ink-muted", tint: "bg-surface-2" },
 } as const;
 
 /** Risk score as one rounded bar on a quiet track. */
@@ -86,8 +93,16 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const done = state.phase === "done";
   const verdict = res?.verdict ?? "safe";
   const V = VERDICT[verdict];
+  const noScore = verdict === "unknown";
+  // A "dangerous" verdict that only a Google Web Risk match makes is shown as "likely dangerous".
+  const likely = verdict === "dangerous" && Boolean(res?.restsOnWebRisk);
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
+  const advisory = webRiskAdvisory(state.layers);
+  // A source that did not answer (failed, held back by a limit, or not set up) reads "not checked",
+  // as the privacy policy says; a Web Risk match reads "listed".
+  const sourceLabel = (name: string, status: string) =>
+    status === "error" || status === "skipped" ? t.checks.status.skipped : name === WEB_RISK_SOURCE && status === "hit" ? r.sourceListed : status.toUpperCase();
 
   const lex = get<LexicalData>("lexical")?.data;
   const brand = get<BrandData>("brand")?.data;
@@ -150,17 +165,36 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
             <div className="flex items-center gap-3">
               {res ? <V.icon className={clsx("size-10 shrink-0", V.text)} strokeWidth={1.8} aria-hidden /> : <Loader2 className="size-10 shrink-0 animate-spin text-muted" aria-hidden />}
               <h2 className={clsx("text-[clamp(2rem,5vw,3rem)] leading-none font-bold tracking-tight", res && V.text)}>
-                {res ? r.verdicts[verdict] : "…"}
+                {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 text-body text-ink">{lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
+            {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
+            {advisory && (
+              <div className="mt-4 rounded-[10px] border border-hairline bg-surface px-4 py-3 text-[15px]">
+                <p className="font-semibold text-ink">{r.webRisk.title}</p>
+                <p className="mt-1 text-ink-muted">{r.webRisk.types[advisory.type] ?? r.webRisk.types.SOCIAL_ENGINEERING}</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  <a href={advisory.learnMore} target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-4">{r.webRisk.learnMore} ↗</a>
+                  <a href={advisory.attribution.url} target="_blank" rel="noreferrer" className="text-ink-muted underline underline-offset-4">{advisory.attribution.text} ↗</a>
+                </p>
+              </div>
+            )}
 
             <div className="mt-6">
               <div className="mb-2 flex items-baseline justify-between text-sm font-semibold text-ink-muted">
                 <span>{r.score}</span>
-                <span className={clsx("font-mono text-4xl font-semibold tabular-nums", res && V.text)}>{res?.score ?? "--"}<span className="text-sm font-normal text-ink-muted">/100</span></span>
+                {/* "No verdict possible" shows no number: any score would read as reassurance. */}
+                {noScore ? (
+                  <span className="font-mono text-4xl font-semibold text-ink">
+                    <span aria-hidden>–</span>
+                    <span className="sr-only">{r.verdicts.unknown}</span>
+                  </span>
+                ) : (
+                  <span className={clsx("font-mono text-4xl font-semibold tabular-nums", res && V.text)}>{res?.score ?? "--"}<span className="text-sm font-normal text-ink-muted">/100</span></span>
+                )}
               </div>
-              <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} label={r.score} />
+              {!noScore && <Meter score={res?.score ?? 0} colour={res ? V.bg : "bg-line-strong"} label={r.score} />}
               <p className="mt-2 font-mono text-[14px] text-dim">
                 {!done ? <>{fill(r.progress, { done: progressDone, total: visibleLayers.length })} <span className="animate-blink">_</span></> : `${res ? r.confidence[res.confidence] : ""}, ${r.finishedIn} ${((state.report?.durationMs ?? 0) / 1000).toFixed(1)} s`}
               </p>
@@ -228,9 +262,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
       <div className="mt-4 rounded-[14px] border border-hairline bg-surface">
         <section className="p-5 sm:p-6">
           <h3 className="mb-4 text-lg font-bold">{r.why}</h3>
-          {signals.length === 0 ? (
-            <p className="text-muted">{done ? r.noEvidence : "…"}</p>
-          ) : (
+          {(() => {
+            const note = whyNote(res?.verdict, signals.length, done, r);
+            return note && <p className={clsx("text-muted", signals.length > 0 && "mb-4")}>{note}</p>;
+          })()}
+          {signals.length > 0 && (
             <ul className="space-y-3.5">
               {signals.map((s, i) => {
                 const risk = s.weight > 0;
@@ -270,10 +306,10 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                         const Icon = VERDICT[l.verdict].icon;
                         return <Icon className="size-4" aria-hidden />;
                       })()}
-                      {r.verdicts[l.verdict]}
+                      {l.verdict === "dangerous" && l.restsOnWebRisk ? r.likelyDangerous : r.verdicts[l.verdict]}
                     </span>
                     <span className="font-mono text-xs text-dim">
-                      {r.linkScore} {l.score}/100
+                      {l.verdict === "unknown" ? <span aria-hidden>–</span> : `${r.linkScore} ${l.score}/100`}
                     </span>
                   </div>
                   <p className="font-mono text-[14px] break-all text-muted">{l.url}</p>
@@ -416,7 +452,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>
                   <span className={clsx(s.status === "hit" ? "text-bad" : s.status === "clean" ? "text-ok" : "text-dim")}>
-                    [{s.status.toUpperCase()}]
+                    [{sourceLabel(s.name, s.status)}]
                   </span>
                 </li>
               ))}

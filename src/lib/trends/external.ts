@@ -3,6 +3,7 @@
 // links per registrable domain shows which campaigns are active right now. The counts flow
 // into the "currently circulating" list next to the checks made with Mailharpoon.
 import { parseTarget } from "@/lib/analyzers/url";
+import { openPhishEnabled } from "@/lib/feeds";
 
 export interface ExternalCounts {
   /** Reported links per registrable domain, per service. */
@@ -53,6 +54,7 @@ export async function externalCounts(): Promise<ExternalCounts> {
     console.error(`${name} feed failed`, e instanceof Error ? e.message : e);
     return [];
   };
-  const [op, uh] = await Promise.all([openPhish().catch(failed("OpenPhish")), urlhaus().catch(failed("URLhaus"))]);
-  return { bySource: { OpenPhish: countDomains(op), URLhaus: countDomains(uh) } };
+  const useOpenPhish = openPhishEnabled();
+  const [op, uh] = await Promise.all([useOpenPhish ? openPhish().catch(failed("OpenPhish")) : [], urlhaus().catch(failed("URLhaus"))]);
+  return { bySource: { ...(useOpenPhish ? { OpenPhish: countDomains(op) } : {}), URLhaus: countDomains(uh) } };
 }

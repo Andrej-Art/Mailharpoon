@@ -2,8 +2,9 @@
 // a preliminary verdict instantly; network layers stream in as they finish.
 import { analyzeAi, type AiVerdict } from "./analyzers/ai";
 import { analyzeBrand, ownsBrand, type BrandData } from "./analyzers/brand";
-import { fuse, type Fused } from "./analyzers/fusion";
+import { fuse, withEvidence, type Fused } from "./analyzers/fusion";
 import { analyzeIntel } from "./analyzers/intel";
+import { WEB_RISK_SOURCE, webRiskInUse } from "./webrisk-advisory";
 import { analyzeLexical } from "./analyzers/lexical";
 import { analyzeNetwork } from "./analyzers/network";
 import { analyzePage, type PageData } from "./analyzers/page";
@@ -37,6 +38,14 @@ export interface LinkSummary {
   verdict: Fused["verdict"];
   top: Report["result"]["topSignals"];
   domain: string;
+  /** Google Web Risk's threat type when the link is on its list (src/lib/webrisk-advisory.ts). */
+  webRisk?: string;
+  /** The link's "dangerous" verdict rests on that match alone. */
+  restsOnWebRisk?: boolean;
+  /** No verdict for the link because a threat list that is set up could not be asked. */
+  listsUnchecked?: boolean;
+  /** The threat lists the link check asked (src/lib/webrisk-advisory.ts, listsChecked). */
+  lists?: string[];
 }
 
 export interface Report {
@@ -64,8 +73,16 @@ const timeout = <T,>(p: Promise<T>, ms: number, fallback: T) =>
   Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
 
 const timedOut = (layer: LayerResult["layer"]): LayerResult => ({ layer, status: "error", ms: 0, signals: [], note: "timeout" });
+/**
+ * The threat lists ran out of time. When Google Web Risk is set up it was not asked either: it counts
+ * as "not checked" (status "error"), as a failed lookup does, so the check is not "safe" on that basis.
+ */
+export const intelTimedOut = (): LayerResult => ({
+  ...timedOut("intel"),
+  ...(webRiskInUse() ? { data: { sources: [{ name: WEB_RISK_SOURCE, status: "error" }] } } : {}),
+});
 
-export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean }, emit: (e: ScanEvent) => void): Promise<Report> {
+export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string }, emit: (e: ScanEvent) => void): Promise<Report> {
   const started = Date.now();
   // Check the real destination, not the security gateway that rewrote the link.
   const pasted = parseTarget(raw);
@@ -85,7 +102,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
   const layers: LayerResult[] = [];
   const push = (l: LayerResult) => {
     layers.push(l);
-    emit({ type: "layer", layer: l, preliminary: fuse(layers) });
+    emit({ type: "layer", layer: l, preliminary: withEvidence(fuse(layers), layers, t.href) });
     return l;
   };
 
@@ -105,7 +122,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     pageP.then((p) => {
       if (opts.intel === false) return push({ layer: "intel", status: "skipped", ms: 0, signals: [], note: "disabled" });
       const final = (p.data as PageData | undefined)?.finalUrl;
-      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : []), 6_000, timedOut("intel")).then(push);
+      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, intelTimedOut()).then(push);
     }),
     pageP,
     renderP,
@@ -164,7 +181,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     mode: "url",
     scannedAt: new Date().toISOString(),
     target,
-    result: fuse(layers),
+    result: withEvidence(fuse(layers), layers, t.href),
     layers,
     durationMs: Date.now() - started,
     version: "0.1.0-beta",

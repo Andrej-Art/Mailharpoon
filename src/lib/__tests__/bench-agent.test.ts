@@ -3,7 +3,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { describe, expect, it } from "vitest";
 import { createMailharpoonMcpServer } from "@/lib/mcp/server";
-import { costOf, mcpToolsForClaude, runAgent, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
+import { costOf, mcpToolsForClaude, runAgent, webRiskInAnswer, WebRiskAbort, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
 import { auc, mcnemarP, summarize, tprAtFpr, type Row } from "../../../scripts/bench-agent/metrics";
 
 type Block = Anthropic.Beta.BetaContentBlock;
@@ -126,5 +126,28 @@ describe("agent benchmark metrics", () => {
     expect(s.live.claude_fetch_mailharpoon.used_check_url).toBe(1);
     expect(s.live.claude_fetch_mailharpoon.overrides).toMatchObject({ compared: 3, phish_allowed_after_mh_flag: 1 });
     expect(s.paired[0]).toMatchObject({ a: "claude_fetch_mailharpoon", b: "claude_fetch", links: 3, phish_only_a_flags: 1, phish_only_b_flags: 1 });
+  });
+});
+
+describe("bench-agent and Google Web Risk", () => {
+  it("stores an answer only when it names its threat lists and none of them is Web Risk", () => {
+    expect(webRiskInAnswer({ decision: "ask", lists_checked: ["URLhaus", "Quad9"] })).toBeNull();
+    expect(webRiskInAnswer({ decision: "ask", lists_checked: [] })).toBeNull();
+    expect(webRiskInAnswer({ decision: "ask" })).toMatch(/lists_checked missing/);
+    expect(webRiskInAnswer(undefined)).toMatch(/lists_checked missing/);
+    expect(webRiskInAnswer({ decision: "ask", lists_checked: ["Quad9", "Google Web Risk"] })).toMatch(/Google Web Risk/);
+    expect(webRiskInAnswer({ decision: "deny", lists_checked: [], advisory: { type: "SOCIAL_ENGINEERING" } })).toMatch(/advisory/);
+  });
+
+  it("stops an agent run when an MCP answer rests on Web Risk, instead of treating it as a tool error", async () => {
+    const create: CreateMessage = async () => msg([toolUse("t1", "check_url", { url: "https://x.test/" })], "tool_use");
+    const mcp = {
+      client: { callTool: async () => ({ content: [{ type: "text", text: "Likely dangerous" }], structuredContent: { decision: "deny", lists_checked: ["Google Web Risk"] } }) },
+      tools: [{ name: "check_url", inputSchema: { type: "object" } }],
+      instructions: "",
+    } as unknown as Parameters<typeof runAgent>[0]["mcp"];
+    await expect(
+      runAgent({ arm: "claude_fetch_mailharpoon", url: "https://x.test/", model: "claude-opus-5-5", effort: "low", create, mcp, fetcher: async () => "" } as unknown as Parameters<typeof runAgent>[0]),
+    ).rejects.toBeInstanceOf(WebRiskAbort);
   });
 });

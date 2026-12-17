@@ -13,7 +13,7 @@ vi.mock("@/lib/mcp/check", () => {
   const verdict: AgentVerdict & { duration_ms: number; engine_version: string } = {
     decision: "deny", score: 97, verdict: "dangerous", confidence: "high", summary: "Stub verdict.", reasons: [], depth: "fast",
     complete: true, needs_deep_check: false, checked_url: "https://dhl-paket-zustellung.top/track", final_url: null,
-    domain: "dhl-paket-zustellung.top", page_requests: [], intent_conflict: [], checks_skipped: [], duration_ms: 1, engine_version: "test",
+    domain: "dhl-paket-zustellung.top", page_requests: [], intent_conflict: [], checks_skipped: [], lists_checked: [], duration_ms: 1, engine_version: "test",
   };
   return { ENGINE_VERSION: "test", checkUrl: async () => verdict, checkMessage: async () => { throw new Error("not used here"); } };
 });

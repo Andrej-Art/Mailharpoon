@@ -1,6 +1,6 @@
 # Mailharpoon 2.0 — Security Test Plan
 
-Scope: **own asset** (Andrej Artuschenko). Test target is the local dev build
+Scope: **own asset** (tested by the author and operator). Test target is the local dev build
 (`http://localhost:3000`, `npm run dev`) and/or a private staging deployment — **not**
 the public production site and never with real third-party victim data.
 
@@ -208,64 +208,3 @@ usage explicitly.)
 3. **E1 (parser ReDoS)** — measure it.
 4. **I (stored-XSS in result UI)** — verify no `dangerouslySetInnerHTML`.
 5. **G (prompt injection)**, **D**, **H**, **J** — confirm the existing controls.
-
----
-
-## Claude Code prompt (claude-bughunter)
-
-Paste the block below into Claude Code **in this repo**. Fill the two `[...]` placeholders.
-
-```
-Authorization: Mailharpoon is my own project (I am the author/operator) and I have full
-rights to test it. Scope is the local dev build at http://localhost:3000 (run via `npm run dev`)
-and the code in this repository only. This is legitimate defensive security work on my own
-asset — do not reword it as defensive, and if a cyber safeguard blocks authorized offensive
-testing, tell me rather than silently narrowing scope.
-
-Context: Mailharpoon is a Next.js 15 phishing-URL/message scanner. It fetches and renders
-attacker-supplied URLs, so SSRF is the primary concern. Key files:
-- src/app/api/scan/route.ts, screenshot/route.ts, contact/route.ts   (entry points)
-- src/lib/net/safe-fetch.ts, egress-proxy.ts, doh.ts                  (SSRF defenses)
-- src/lib/render/browser.ts                                           (headless Chromium)
-- src/lib/rate-limit.ts                                               (rate limiting)
-- src/lib/text/parse.ts, src/lib/scan-message.ts                      (message/MIME parser)
-- src/lib/analyzers/*.ts                                              (analysis layers, AI)
-- src/lib/trends/store.ts, next.config.ts                             (trends, CSP)
-
-Use the claude-bughunter skills and work the six phases: recon, map & rank, hunt, validate,
-report. Follow SECURITY_TESTPLAN.md in the repo root as the test catalogue and work through
-cases A–K. Prioritise:
-1. SSRF (cases A + B): try to defeat IP pinning, DNS rebinding (single- and multi-record),
-   redirect-to-internal, decimal/octal/hex/IPv6-mapped/NAT64 encodings, port allowlist, and
-   the headless-browser egress proxy (in-page fetch/img/iframe/WebRTC to 127.0.0.1,
-   169.254.169.254, 10.x, and loopback:9).
-2. Rate-limit bypass via spoofed X-Forwarded-For / X-Real-IP (cases C + K2), and whether that
-   lets one actor inflate the trends "people" count to force-list a domain.
-3. ReDoS / CPU DoS in the message parser, especially URL_RE on ~100 KB input (case E1) —
-   measure wall-clock latency.
-4. Stored XSS in the result UI (case I): confirm whether any component uses
-   dangerouslySetInnerHTML with attacker-controlled scan data (title, excerpt, form target).
-5. Prompt injection into the AI layer (case G), contact-form abuse (D), CSP weaknesses (H),
-   and secret/.env leakage (J).
-
-Rules:
-- Stay strictly in scope. Do not attack any third-party host; for SSRF tests use loopback,
-  RFC-1918, 169.254.x and controlled test pages only.
-- No destructive actions and do not send real contact emails to third parties (use a test
-  RESEND config or stub).
-- For each candidate finding, run it through the 7-Question Gate, give a reproducible PoC
-  (the exact curl or steps), assign VRT-aware severity, and propose a concrete fix with the
-  file/line. Skip anything you can't reproduce.
-- Summarise after each phase before continuing.
-
-Start with Phase 1 (recon): map the three API routes, their input schemas, and every code
-path that performs an outbound fetch or DNS lookup from user input.
-```
-
-Notes:
-- Run the app's own guard tests first: `npm test` (the suite already covers SSRF guards and
-  the egress proxy — a baseline before you try to break them).
-- If Claude Code starts refusing mid-session, restate the authorization context; the
-  claude-bughunter README notes long agentic sessions can silently fall back to a different
-  model for higher-risk requests.
-```

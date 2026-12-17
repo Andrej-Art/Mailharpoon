@@ -40,8 +40,11 @@ export function sightings(report: Report): Sighting[] {
   const visual = layer("visual");
   const brand = aiBrand || (visual?.outcome === "mismatch" ? (visual.brand as string) : null) || null;
   const out: Sighting[] = [];
-  if (report.mode === "url" && report.target && report.result.verdict === "dangerous") out.push({ domain: report.target.registrable, brand });
-  for (const l of report.links ?? []) if (l.verdict === "dangerous") out.push({ domain: l.domain, brand });
+  // A verdict that rests on Google Web Risk alone is not kept: Google allows a warning only while its
+  // answer is valid (src/lib/webrisk-advisory.ts), and the list keeps domains for days.
+  if (report.mode === "url" && report.target && report.result.verdict === "dangerous" && !report.result.restsOnWebRisk)
+    out.push({ domain: report.target.registrable, brand });
+  for (const l of report.links ?? []) if (l.verdict === "dangerous" && !l.restsOnWebRisk) out.push({ domain: l.domain, brand });
   const seen = new Set<string>();
   return out.filter((s) => listable(s.domain) && !seen.has(s.domain) && seen.add(s.domain));
 }

@@ -41,6 +41,8 @@ export const de: Dict = {
     button: "Prüfen",
     scanning: "Prüfung läuft",
     try: "Beispiel testen",
+    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
+    protectionNotice: "Google bemüht sich, möglichst genaue und aktuelle Informationen über unsichere Webseiten bereitzustellen. Google kann jedoch nicht garantieren, dass diese Informationen vollständig und fehlerfrei sind: Manche riskanten Seiten werden möglicherweise nicht erkannt, und manche sicheren Seiten werden möglicherweise irrtümlich als riskant eingestuft.",
     privacy: "Geprüfte Links werden nicht gespeichert. Ist ein Link gefährlich, zählen wir anonym nur seine Domain für die Liste aktueller Warnungen. Die Zielseite wird ausschließlich auf unserem Server geöffnet, niemals auf Ihrem Gerät.",
     examples: ["Gefälschtes PayPal", "Doppelgänger-Domain", "Wikipedia"],
     tabs: { url: "Link prüfen", message: "Nachricht prüfen", qr: "Screenshot / QR-Code" },
@@ -65,7 +67,7 @@ export const de: Dict = {
     steps: [
       ["Link kopieren", "Halten Sie den Link auf dem Smartphone gedrückt oder kopieren Sie ihn am Computer per Rechtsklick. Öffnen Sie ihn nicht."],
       ["Link einfügen", "Mailharpoon öffnet die Seite in einem abgeschotteten Browser auf unserem Server und untersucht sie unter acht Gesichtspunkten."],
-      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen."],
+      ["Ergebnis lesen", "Sie erhalten eine klare Einstufung als sicher, verdächtig oder gefährlich, die Gründe dafür und konkrete Handlungsempfehlungen. Konnte die Seite hinter einem Link nicht geprüft werden, sagen wir das offen: „Keine Aussage möglich“."],
     ],
     demo: {
       label: "So läuft eine Prüfung ab",
@@ -318,33 +320,66 @@ export const de: Dict = {
   report: {
     label: "PRÜFBERICHT",
     score: "Risiko",
-    verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich", unknown: "Keine Aussage möglich" },
+    // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
+    likelyDangerous: "Wahrscheinlich gefährlich",
+    // "No verdict possible" because a threat list that is set up could not be asked.
+    listsUncheckedLead: "Wir haben auf der Seite keine Hinweise auf Phishing gefunden, konnten aber nicht jede Warnliste abfragen. Ohne diese Prüfung können wir nicht sagen, ob sie sicher ist. Prüfen Sie den Link später noch einmal.",
+    // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
+    sourceListed: "GELISTET",
+    // By Google's threat type, always qualified.
+    webRiskLead: {
+      url: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt diesen Link als mögliche Betrugsseite. Öffnen Sie ihn vorsichtshalber nicht und geben Sie keine Daten ein.",
+        MALWARE: "Google Web Risk führt diesen Link als Seite, die möglicherweise Schadsoftware verbreitet. Öffnen Sie ihn vorsichtshalber nicht und laden Sie nichts herunter.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt diesen Link als Seite, die möglicherweise unerwünschte Software verbreitet. Öffnen Sie ihn vorsichtshalber nicht und installieren Sie nichts von dort.",
+      } as Record<string, string>,
+      message: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt einen Link in dieser Nachricht als mögliche Betrugsseite. Öffnen Sie vorsichtshalber keine Links, antworten Sie nicht und senden Sie weder Geld noch Codes.",
+        MALWARE: "Google Web Risk führt einen Link in dieser Nachricht als Seite, die möglicherweise Schadsoftware verbreitet. Öffnen Sie vorsichtshalber keine Links und keine Anhänge.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt einen Link in dieser Nachricht als Seite, die möglicherweise unerwünschte Software verbreitet. Öffnen Sie vorsichtshalber keine Links und installieren Sie nichts.",
+      } as Record<string, string>,
+    },
+    webRisk: {
+      title: "Hinweis von Google Web Risk",
+      types: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt diese Adresse als mögliche Betrugsseite (Phishing).",
+        MALWARE: "Google Web Risk führt diese Adresse als Seite, die möglicherweise Schadsoftware verbreitet.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt diese Adresse als Seite, die möglicherweise unerwünschte Programme anbietet.",
+      } as Record<string, string>,
+      learnMore: "Mehr erfahren",
+    },
     messageLead: {
       safe: "Wir haben in dieser Nachricht keine Anzeichen für Betrug gefunden. Bleiben Sie dennoch aufmerksam, da kein Scanner eine vollständige Sicherheit bieten kann.",
       suspicious: "Diese Nachricht weist mehrere typische Merkmale von Betrugsversuchen auf. Antworten Sie nicht, öffnen Sie keine Links und überweisen Sie kein Geld, bevor Sie die Nachricht überprüft haben.",
       dangerous: "Diese Nachricht weist deutliche Merkmale eines Betrugsversuchs auf. Antworten Sie nicht, öffnen Sie keine Links und senden Sie weder Geld noch Codes.",
+      unknown: "Diese Nachricht ließ sich nicht ausreichend prüfen. Behandeln Sie sie wie eine unbekannte Nachricht.",
     },
     messageActions: {
       safe: ["Sie können die Nachricht wie gewohnt bearbeiten.", "Öffnen Sie Links nur, wenn Sie die Nachricht erwartet haben.", "Wirkt etwas ungewöhnlich, fragen Sie über einen anderen Kanal beim Absender nach."],
       suspicious: ["Öffnen Sie keine Links und keine Anhänge.", "Kontaktieren Sie den angeblichen Absender über eine Ihnen bekannte Telefonnummer oder Website.", "Geben Sie niemals Passwörter, Codes oder Zahlungsdaten weiter."],
       dangerous: ["Antworten Sie nicht und öffnen Sie keine Links.", "Blockieren Sie den Absender und melden Sie die Nachricht als Spam oder Phishing.", "Falls Sie bereits Daten eingegeben oder Geld überwiesen haben, folgen Sie dem Notfallplan weiter unten."],
+      unknown: ["Öffnen Sie keine Links und keine Anhänge, bevor Sie die Nachricht überprüft haben.", "Fragen Sie über einen anderen Kanal beim Absender nach.", "Starten Sie die Prüfung später erneut."],
     },
     verdictLead: {
       safe: "Wir haben keine Hinweise auf Phishing gefunden. Bleiben Sie dennoch aufmerksam, da kein Scanner eine vollständige Sicherheit bieten kann.",
       suspicious: "Mehrere Merkmale dieses Links sind auffällig. Geben Sie hier keine Passwörter oder Zahlungsdaten ein.",
       dangerous: "Dieser Link weist deutliche Merkmale eines Betrugsversuchs auf. Öffnen Sie ihn nicht und geben Sie keine Daten ein.",
+      unknown: "Die Seite hinter diesem Link konnte nicht geprüft werden. Ohne ihren Inhalt können wir nicht sagen, ob sie sicher ist.",
     },
     actionsTitle: "Unsere Empfehlung",
     actions: {
       safe: ["Sie können den Link öffnen.", "Melden Sie sich nur an, wenn Sie dies erwartet haben.", "Bei Zweifeln am Absender fragen Sie über einen anderen Kanal nach."],
       suspicious: ["Geben Sie keine Passwörter oder Zahlungsdaten ein.", "Rufen Sie die Website des Unternehmens auf, indem Sie die Adresse selbst eingeben.", "Klären Sie die Nachricht direkt mit dem Absender."],
       dangerous: ["Öffnen Sie den Link nicht.", "Löschen Sie die Nachricht oder melden Sie sie als Phishing.", "Falls Sie bereits Daten eingegeben haben, folgen Sie dem Notfallplan weiter unten."],
+      unknown: ["Geben Sie auf dieser Seite keine Passwörter oder Zahlungsdaten ein.", "Starten Sie die Prüfung später erneut.", "Rufen Sie die Website des Unternehmens auf, indem Sie die Adresse selbst eingeben."],
     },
     confidence: { low: "geringe Sicherheit", medium: "mittlere Sicherheit", high: "hohe Sicherheit" },
     preliminary: "vorläufiges Ergebnis, Prüfung läuft",
     progress: "Prüfung läuft: {done} von {total} Prüfungen abgeschlossen",
     why: "Begründung",
     noEvidence: "Es wurden keine auffälligen Merkmale festgestellt.",
+    noVerdict: "Die Prüfung hatte zu wenige Signale für ein Urteil. Das heißt nicht, dass der Link sicher ist.",
     raises: "erhöht das Risiko",
     lowers: "senkt das Risiko",
     log: "Prüfprotokoll",
@@ -393,6 +428,8 @@ export const de: Dict = {
     ai: "KI-Analyse",
     aiOff: "Auf dieser Instanz nicht aktiviert.",
     aiBrand: "Vermutlich wird {brand} nachgeahmt.",
+    slotWithheld: "nicht angezeigt",
+    slotNotHost: "kein gültiger Hostname",
     screenshotOwn: "Aufgenommen in einem abgeschotteten Browser auf unserem Server. Die Seite wurde nicht in Ihrem Browser geöffnet.",
     visualOfficial: "Die Seite tritt als {brand} auf und läuft auf einer offiziellen Domain.",
     visualMismatch: "Die Seite tritt als {brand} auf, läuft aber auf {domain}. Diese Domain gehört nicht zu {brand}.",
@@ -567,6 +604,7 @@ export const de: Dict = {
     fusion:
       "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden jede Woche an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
     bands: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    bandsUnknown: "Keine Aussage möglich: Landet ein Link im Bereich „Unbedenklich“, obwohl wir den Inhalt seiner Seite nicht lesen konnten (die Seite antwortete nicht, meldete einen Fehler, war leer oder keine gewöhnliche Webseite) und auch der Ruf der Website sie nicht entlastet, zeigen wir „Keine Aussage möglich“ statt „Unbedenklich“. Führt ein Link auf eine andere Adresse weiter, zählt der Ruf dafür nicht. Hinweise auf „Verdächtig“ oder „Gefährlich“ gelten unverändert.",
     fusionExample: {
       title: "Rechenbeispiel",
       start: "Ausgangswert, die meisten Links sind harmlos",

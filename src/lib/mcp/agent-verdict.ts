@@ -7,11 +7,12 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import type { Fused } from "@/lib/analyzers/fusion";
+import { clearedByReputation, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
-import { signalText } from "@/lib/signal-text";
+import type { Layer, LayerResult } from "@/lib/analyzers/types";
+import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
+import { listsChecked, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -44,6 +45,10 @@ export interface AgentVerdict {
   /** Requests on the page that the stated intent does not need. */
   intent_conflict: DataRequest[];
   checks_skipped: string[];
+  /** Set when Google Web Risk lists the link: where to learn more and Google's attribution. */
+  advisory?: WebRiskAdvisory;
+  /** The threat lists this check asked, by name, without results. */
+  lists_checked: string[];
 }
 
 // Layers a fast check does not run: everything that needs the network.
@@ -66,24 +71,40 @@ const NEEDS: Record<DataRequest, RegExp> = {
 const TEXT = {
   de: {
     deny: "Gefährlich ({score}/100): nicht öffnen und keine Daten eingeben.",
+    // By Google's threat type, qualified; the advice fits the threat.
+    denyWebRisk: {
+      SOCIAL_ENGINEERING: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als mögliche Betrugsseite. Nicht öffnen und keine Daten eingeben.",
+      MALWARE: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als Seite, die möglicherweise Schadsoftware verbreitet. Nicht öffnen und nichts herunterladen.",
+      UNWANTED_SOFTWARE: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als Seite, die möglicherweise unerwünschte Software verbreitet. Nicht öffnen und nichts installieren.",
+    } as Record<string, string>,
     ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
     incomplete: "Die Seite konnte nicht geprüft werden ({score}/100). Später erneut versuchen oder die Person fragen.",
+    listsUnchecked: "Keine Hinweise gefunden, aber nicht jede Warnliste konnte abgefragt werden ({score}/100). Vor einer Dateneingabe die Person fragen.",
     addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
     notLoaded: "Die Seite ließ sich nicht laden ({error}), ihr Inhalt ist daher ungeprüft.",
+    noContent: "Antwort ohne Inhalt",
     conflict: "Die Seite verlangt {what}, was für die angegebene Aufgabe nicht nötig erscheint.",
     intentAsk: "Keine Phishing-Merkmale ({score}/100), aber die Seite verlangt {what}, was die Aufgabe nicht braucht: erst die Person fragen.",
     req: { password: "ein Passwort", payment_card: "Kartendaten", bank_details: "Bankdaten", one_time_code: "einen Bestätigungscode", crypto_wallet: "Zugriff auf eine Krypto-Wallet", personal_data: "persönliche Daten" },
   },
   en: {
     deny: "Dangerous ({score}/100): do not open it and do not enter any data.",
+    // By Google's threat type, qualified; the advice fits the threat.
+    denyWebRisk: {
+      SOCIAL_ENGINEERING: "Likely dangerous ({score}/100): Google Web Risk lists the link as a suspected scam site. Do not open it and do not enter any data.",
+      MALWARE: "Likely dangerous ({score}/100): Google Web Risk lists the link as a site that may host malware. Do not open it and do not download anything.",
+      UNWANTED_SOFTWARE: "Likely dangerous ({score}/100): Google Web Risk lists the link as a site that may distribute unwanted software. Do not open it and do not install anything.",
+    } as Record<string, string>,
     ask: "Suspicious ({score}/100): continue only after checking with the person.",
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
     incomplete: "The page could not be checked ({score}/100). Try again later or ask the person.",
+    listsUnchecked: "No warning signs found, but not every threat list could be asked ({score}/100). Ask the person before entering data.",
     addressOnly: "Only the address was checked, not the content of the page.",
     notLoaded: "The page could not be loaded ({error}), so its content is unchecked.",
+    noContent: "answer without content",
     conflict: "The page asks for {what}, which the stated task does not seem to need.",
     intentAsk: "No signs of phishing ({score}/100), but the page asks for {what}, which the task does not need: ask the person first.",
     req: { password: "a password", payment_card: "card details", bank_details: "bank details", one_time_code: "a one-time code", crypto_wallet: "access to a crypto wallet", personal_data: "personal data" },
@@ -91,11 +112,6 @@ const TEXT = {
 } as const;
 
 const fillIn = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
-
-/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
-function vouchedFor(signals: Signal[]): boolean {
-  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
-}
 
 /** What the loaded page asks for: forms in the fetched and the rendered page, and what the AI analyst saw. */
 export function pageRequests(layers: LayerResult[]): DataRequest[] {
@@ -130,12 +146,11 @@ export function agentVerdict(input: {
   const { result, layers, depth, locale } = input;
   const T = TEXT[locale];
   const dict = getDict(locale);
-  const signals = layers.flatMap((l) => l.signals);
 
   const page = layers.find((l) => l.layer === "page");
   const pageData = page?.data as PageData | undefined;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
-  const loaded = page?.status === "ok" && Boolean(pageData?.fetched);
+  const loaded = pageRead(layers);
   const finalUrl = render?.finalUrl ?? pageData?.finalUrl ?? null;
 
   const skipped = new Set<string>();
@@ -146,14 +161,15 @@ export function agentVerdict(input: {
 
   const requests = depth === "deep" ? pageRequests(layers) : [];
   const conflict = intentConflict(input.intent, requests);
-  const vouched = vouchedFor(signals);
+  const vouched = clearedByReputation(layers, input.checkedUrl);
 
-  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" ? "ask" : "allow";
+  // "unknown" (too little was checked, see withEvidence) is never "allow".
+  let decision: Decision = result.verdict === "dangerous" ? "deny" : result.verdict === "suspicious" || result.verdict === "unknown" ? "ask" : "allow";
   let complete = true;
   let needsDeep = false;
   const extra: Reason[] = [];
 
-  if (decision === "allow" && depth === "fast" && !vouched) {
+  if ((decision === "allow" || result.verdict === "unknown") && depth === "fast" && !vouched) {
     decision = "ask";
     needsDeep = true;
     complete = false;
@@ -162,7 +178,21 @@ export function agentVerdict(input: {
   if (depth === "deep" && !loaded && !vouched && result.verdict !== "dangerous") {
     complete = false;
     if (decision === "allow") decision = "ask";
-    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: pageData?.error ?? page?.note ?? "?" }), weight: 0 });
+    // An answer that showed nothing names its status, or that it was empty.
+    const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? T.noContent : `HTTP ${pageData.status}`) : null;
+    // An error code takes the same check as the placeholders of the signal texts.
+    const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
+    extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
+  }
+  // A threat list that is set up but could not be asked (a failed lookup, or the daily Web Risk
+  // budget) leaves the check incomplete: "not checked" is never "safe" (analyzers/intel.ts).
+  // withEvidence (fusion.ts) has already made such a verdict "unknown"; a fast check or a caller
+  // that fused without it is caught here as well.
+  let listsUnchecked = false;
+  if (webRiskUnchecked(layers) && loaded && !vouched && (decision === "allow" || result.listsUnchecked)) {
+    decision = "ask";
+    complete = false;
+    listsUnchecked = true;
   }
   if (conflict.length) {
     if (decision === "allow") decision = "ask";
@@ -171,17 +201,22 @@ export function agentVerdict(input: {
 
   // Why: the strongest evidence for the decision. For "allow" that includes what speaks for the site.
   const ranked = [...result.topSignals].filter((s) => (decision === "allow" ? true : s.weight > 0));
-  const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))];
+  const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))].map((r) => ({ ...r, text: clipText(r.text) }));
 
   const what = conflict.map((r) => T.req[r]).join(", ");
+  const advisory = webRiskAdvisory(layers);
   const summary = fillIn(
     decision === "deny"
-      ? T.deny
+      ? result.restsOnWebRisk
+        ? (T.denyWebRisk[advisory?.type ?? ""] ?? T.denyWebRisk.SOCIAL_ENGINEERING)
+        : T.deny
       : decision === "allow"
         ? T.allow
         : needsDeep
           ? T.fastUnknown
-          : result.verdict === "safe" && !complete
+          : listsUnchecked
+            ? T.listsUnchecked
+            : (result.verdict === "safe" || result.verdict === "unknown") && !complete
             ? T.incomplete
             : result.verdict === "safe" && conflict.length
               ? T.intentAsk
@@ -194,7 +229,7 @@ export function agentVerdict(input: {
     score: result.score,
     verdict: result.verdict,
     confidence: result.confidence,
-    summary,
+    summary: clipText(summary),
     reasons,
     depth,
     complete,
@@ -205,5 +240,7 @@ export function agentVerdict(input: {
     page_requests: requests,
     intent_conflict: conflict,
     checks_skipped: [...skipped],
+    lists_checked: listsChecked(layers),
+    ...(advisory ? { advisory } : {}),
   };
 }

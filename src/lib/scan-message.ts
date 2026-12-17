@@ -5,6 +5,7 @@ import { fuse } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { analyzeWording } from "./analyzers/message-model";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
+import { listsChecked, webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
 import { parseMessage } from "./text/parse";
 import { redact } from "./text/redact";
@@ -15,7 +16,7 @@ export class EmptyMessageError extends Error {}
 
 export async function runMessageScan(
   raw: string,
-  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean },
+  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string },
   emit: (e: ScanEvent) => void,
 ): Promise<Report> {
   const started = Date.now();
@@ -52,7 +53,7 @@ export async function runMessageScan(
     const results = await Promise.all(
       targets.map(async (l) => {
         try {
-          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false }, () => {});
+          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false, caller: opts.caller }, () => {});
           const summary: LinkSummary = {
             url: r.target!.href,
             text: l.text,
@@ -60,6 +61,10 @@ export async function runMessageScan(
             verdict: r.result.verdict,
             top: r.result.topSignals.slice(0, 3),
             domain: r.target!.registrable,
+            ...(webRiskMatch(r.layers) ? { webRisk: webRiskMatch(r.layers)! } : {}),
+            ...(r.result.restsOnWebRisk ? { restsOnWebRisk: true } : {}),
+            ...(r.result.listsUnchecked ? { listsUnchecked: true } : {}),
+            lists: listsChecked(r.layers),
           };
           emit({ type: "link", link: summary });
           return { summary, report: r };
@@ -75,10 +80,13 @@ export async function runMessageScan(
       links.push(res.summary);
       const { result } = res.report;
       const malicious = result.topSignals.some((x) => x.override === "malicious");
-      const w = result.verdict === "dangerous" ? 3.2 : result.verdict === "suspicious" ? 1.4 : -0.3;
+      // A link whose page could not be checked ("unknown") earns the message no trust.
+      const w = result.verdict === "dangerous" ? 3.2 : result.verdict === "suspicious" ? 1.4 : result.verdict === "unknown" ? 0 : -0.3;
       sigs.push({
         ...signal("links", `link_${result.verdict}`, w, { domain: res.summary.domain, score: result.score }),
         ...(malicious ? { override: "malicious" as const } : {}),
+        // A link that is dangerous only through Google Web Risk passes that on to the message.
+        ...(result.restsOnWebRisk ? { basis: "webrisk" as const } : {}),
       });
     }
     // One dangerous link decides; several safe links should not add up to a lot of trust.

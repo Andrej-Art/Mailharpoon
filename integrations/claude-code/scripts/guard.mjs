@@ -202,6 +202,12 @@ const programName = (word) => (/^https?:|:\/\//i.test(word) ? "" : word.replace(
 const isClient = (w) => !w.doc && (CLIENTS.has(programName(w.text).toLowerCase()) || (w.first && CLIENT_WORDS.has(programName(w.text).toLowerCase())));
 const isShell = (w) => !w.doc && SHELLS.has(programName(w.text).toLowerCase());
 
+// Characters that shellWords takes into a word as they are: outside quotes, those that start no
+// branch of their own inside a word; inside double quotes, all but the escape, substitution and
+// line characters.
+const PLAIN = /[^\s\\'"$()<>;|&`]+/y;
+const QUOTED_PLAIN = /[^"\\`$\n]+/y;
+
 /**
  * The words of a command line as the shell forms them: quotes and escapes are resolved, what
  * stands in quotes stays one word, comments are left out, and the text of a here-document is
@@ -288,6 +294,13 @@ function shellWords(command) {
     } else if (c === '"') {
       let j = i + 1, inner = "";
       for (; j < command.length && command[j] !== '"'; j++) {
+        QUOTED_PLAIN.lastIndex = j;
+        const run = QUOTED_PLAIN.exec(command)?.[0];
+        if (run) {
+          inner += run;
+          j += run.length - 1;
+          continue;
+        }
         if (command[j] === "\\" && j + 1 < command.length && '$`"\\\n'.includes(command[j + 1])) j++;
         else if (command[j] === "`" || (command[j] === "$" && command[j + 1] === "(")) sub = true;
         if (command[j] !== "\n" || command[j - 1] !== "\\") inner += command[j];
@@ -364,7 +377,15 @@ function shellWords(command) {
       end();
       atStart = true;
       afterPrefix = afterOption = false;
-    } else add(c);
+    } else {
+      // The characters after it that none of the branches above would treat apart go into the
+      // word in one piece. One by one, a word of several megabytes left millions of string pieces
+      // for the garbage collector.
+      PLAIN.lastIndex = i + 1;
+      const run = PLAIN.exec(command)?.[0] ?? "";
+      add(c + run);
+      i += run.length;
+    }
   }
   end();
   return words;

@@ -30,6 +30,16 @@ export interface NetworkData {
   asn: { ip: string; org: string | null; asn: string | null; country: string | null; countryCode: string | null } | null;
 }
 
+/**
+ * The code of a certificate error ("DEPTH_ZERO_SELF_SIGNED_CERT"). Node hands it over as the code
+ * itself, although its types name an Error; an Error is read by its code, never by its message.
+ */
+export function tlsErrorCode(e: unknown): string | null {
+  if (typeof e === "string") return e || null;
+  const code = (e as { code?: unknown } | null)?.code;
+  return typeof code === "string" && code ? code : null;
+}
+
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
 const settle = <T,>(p: Promise<T>) => p.then((v) => v, () => null);
 
@@ -51,7 +61,7 @@ function tlsProbe(ip: string, servername: string): Promise<TlsInfo> {
       done({
         available: true,
         authorized: socket.authorized,
-        error: socket.authorizationError ? String(socket.authorizationError) : null,
+        error: tlsErrorCode(socket.authorizationError),
         issuer: first(cert.issuer?.O ?? cert.issuer?.CN),
         subject: first(cert.subject?.CN),
         sans: sans.slice(0, 20),

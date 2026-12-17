@@ -35,7 +35,7 @@ export const signalsDE: Record<string, string> = {
   quad9_blocked: "Der Schutz-DNS-Dienst Quad9 sperrt diese Adresse ({host}). Quad9 bündelt rund 20 Bedrohungsquellen.",
   openphish_hit: "Der Link ist bei OpenPhish als bekannte Phishing-Seite gelistet.",
   gsb_hit: "Google Safe Browsing warnt vor diesem Link ({type}).",
-  webrisk_hit: "Google Web Risk warnt vor diesem Link ({type}).",
+  webrisk_hit: "Google Web Risk führt diesen Link als möglicherweise gefährlich ({type}).",
   urlhaus_hit: "Der Link ist bei URLhaus als Quelle für Schadsoftware gemeldet ({threat}).",
   private_address: "Die Adresse verweist auf ein internes Netzwerk.",
   dns_unresolved: "Die Domain ist nicht erreichbar. Sie ist offline oder wurde bereits abgeschaltet.",
@@ -127,4 +127,5 @@ export const signalsDE: Record<string, string> = {
   link_dangerous: "Ein Link in der Nachricht führt zu einer gefährlichen Seite ({domain}, Risiko {score}).",
   link_suspicious: "Ein Link in der Nachricht führt zu einer verdächtigen Seite ({domain}, Risiko {score}).",
   link_safe: "Die Links in der Nachricht führen zu unauffälligen Seiten.",
+  link_unknown: "Ein Link in der Nachricht ließ sich nicht prüfen ({domain}).",
 };

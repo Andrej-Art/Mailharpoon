@@ -5,6 +5,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { cpuMs } from "./cpu-time";
 import { clean, decide, extractLinks, extractUrls, forCheck, isLocalHost, MAX_URLS, parseRpc, readConfig } from "../../../integrations/claude-code/scripts/guard.mjs";
 
 const GUARD = path.resolve(__dirname, "../../../integrations/claude-code/scripts/guard.mjs");
@@ -284,21 +285,23 @@ describe("link guard: which links a tool call opens", () => {
     }
   });
 
-  it("stays fast on long rows of punctuation, brackets, addresses and here-documents", () => {
-    const started = Date.now();
-    for (const filler of [".", "]", ")", "{"]) {
-      extractLinks("Bash", { command: `curl "xhttps://a.example.org/${filler.repeat(300_000)}x" https://b.example.org/` });
-      extractLinks("Bash", { command: `curl ${filler.repeat(300_000)}://x` });
-    }
-    extractLinks("Bash", { command: `curl x${"https:/".repeat(70_000)}` });
-    extractLinks("Bash", { command: `curl "${"https:/a".repeat(60_000)}"` });
-    extractLinks("Bash", { command: `curl ${"{a//".repeat(100_000)}` });
-    extractLinks("Bash", { command: "cat <<A <<B <<C\n".repeat(20_000) });
-    extractLinks("Bash", { command: `${Array.from({ length: 40_000 }, (_, i) => `cat <<E${i}`).join("\n")}\ncurl https://b.example.org/` });
-    extractLinks("Bash", { command: "cat <<A\nA\n".repeat(100_000) });
-    extractLinks("Bash", { command: `echo ${"$((".repeat(100_000)}` });
-    // Quadratic reading took minutes on these inputs; linear reading takes well under a second.
-    expect(Date.now() - started).toBeLessThan(15_000);
+  // Quadratic reading took minutes on these inputs; linear reading takes at most about 200 ms of
+  // CPU time for each. CPU time, not the clock, so that a busy machine does not fail the test.
+  // One test per input, so that each gets the full test time even when the machine is slow.
+  it.each([
+    ...[".", "]", ")", "{"].flatMap((filler) => [
+      [`a quoted address padded with ${filler}`, `curl "xhttps://a.example.org/${filler.repeat(300_000)}x" https://b.example.org/`],
+      [`a scheme behind a row of ${filler}`, `curl ${filler.repeat(300_000)}://x`],
+    ]),
+    ["a row of https:/", `curl x${"https:/".repeat(70_000)}`],
+    ["a quoted row of https:/a", `curl "${"https:/a".repeat(60_000)}"`],
+    ["a row of {a//", `curl ${"{a//".repeat(100_000)}`],
+    ["three here-documents per line", "cat <<A <<B <<C\n".repeat(20_000)],
+    ["40,000 here-documents without an end", `${Array.from({ length: 40_000 }, (_, i) => `cat <<E${i}`).join("\n")}\ncurl https://b.example.org/`],
+    ["100,000 closed here-documents", "cat <<A\nA\n".repeat(100_000)],
+    ["a row of $((", `echo ${"$((".repeat(100_000)}`],
+  ])("stays fast on %s", (_name, command) => {
+    expect(cpuMs(() => extractLinks("Bash", { command }))).toBeLessThan(1500);
   });
 
   it("survives an argument of several megabytes and still checks the link next to it", () => {
@@ -618,7 +621,14 @@ describe("link guard: as a hook process", () => {
   });
   beforeAll(() => new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => { base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`; resolve(); })));
   afterAll(() => new Promise<void>((resolve) => { server.close(() => resolve()); }));
-  afterEach(() => { hits = []; for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
+  // A hook process still running after its test (one that ran out of time) is stopped before the
+  // next test starts, so that its request is not counted for the next one.
+  const running = new Set<ChildProcessWithoutNullStreams>();
+  afterEach(async () => {
+    await Promise.all([...running].map((p) => new Promise((resolve) => { p.once("close", resolve); p.kill(); })));
+    hits = [];
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
 
   function run(stdin: string, env: Record<string, string> = {}) {
     const cacheDir = mkdtempSync(path.join(tmpdir(), "guard-test-"));
@@ -626,10 +636,14 @@ describe("link guard: as a hook process", () => {
     return new Promise<{ code: number | null; stdout: string; stderr: string; cacheDir: string }>((resolve) => {
       const childEnv: Record<string, string> = { PATH: process.env.PATH ?? "", HOME: cacheDir, CLAUDE_PLUGIN_DATA: cacheDir, MAILHARPOON_URL: base, ...env };
       const p: ChildProcessWithoutNullStreams = spawn(process.execPath, [GUARD], { env: { NODE_ENV: "test", ...childEnv } });
+      running.add(p);
       let stdout = "", stderr = "";
       p.stdout.on("data", (c: Buffer) => (stdout += c));
       p.stderr.on("data", (c: Buffer) => (stderr += c));
-      p.on("close", (code: number | null) => resolve({ code, stdout, stderr, cacheDir }));
+      p.on("close", (code: number | null) => {
+        running.delete(p);
+        resolve({ code, stdout, stderr, cacheDir });
+      });
       p.stdin.end(stdin);
     });
   }

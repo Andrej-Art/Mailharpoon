@@ -1,6 +1,6 @@
 // Text of the developer page /[locale]/mcp: Mailharpoon as an MCP server for AI agents.
-// Figures come from reports/Phishing MCPs im Vergleich.md (measured 12 Dec 2026).
 import type { Locale } from "@/i18n";
+import { aiEnabled } from "@/lib/ai/enabled";
 
 export interface McpPage {
   meta: { title: string; description: string };
@@ -34,11 +34,6 @@ export interface McpPage {
   setupClaude: string;
   setupOther: string;
   setupLocal: string;
-  measureTitle: string;
-  measureLead: string;
-  measure: [string, string, string][];
-  measureNote: string;
-  measureLink: string;
   optionsTitle: string;
   optionsLead: string;
   /** `link`: access = request a key, more = ask for a larger quota, docs = self-hosting guide on GitHub. */
@@ -124,14 +119,6 @@ const de: McpPage = {
   setupClaude: "Claude Code",
   setupOther: "Cursor und andere Clients mit HTTP-Unterstützung",
   setupLocal: "Lokal aus dem Quellcode, über stdio",
-  measureTitle: "Gemessen, nicht versprochen",
-  measureLead: "Vergleich mit fünf quelloffenen Phishing-MCP-Servern auf denselben 2.219 Links, gemessen am 12. Dezember 2026. Alle Server bewerten hier nur die Adresse.",
-  measure: [
-    ["Frische Phishing-Links (OpenPhish, 2. bis 12. Dezember) mindestens als verdächtig erkannt", "90 %", "0 bis 9 %"],
-    ["Erkannt bei höchstens 1 % Fehlalarmen auf 1.000 echten Seiten", "84 %", "39 % (bester andere)"],
-  ],
-  measureNote: "Linke Zahl: Mailharpoon, Prüfung „fast“. Rechte Zahl: die anderen Server.",
-  measureLink: "Bericht mit Methode und Skripten",
   optionsTitle: "Cloud-Dienst oder selbst hosten",
   optionsLead: "Mailharpoon gibt es auf zwei Wegen: als Dienst, den wir betreiben, mit einem freien Kontingent zum Ausprobieren, oder als Open-Source-Software auf Ihrem eigenen Server.",
   options: [
@@ -245,14 +232,6 @@ const en: McpPage = {
   setupClaude: "Claude Code",
   setupOther: "Cursor and other clients with HTTP support",
   setupLocal: "Locally from the source code, over stdio",
-  measureTitle: "Measured, not promised",
-  measureLead: "Compared with five open-source phishing MCP servers on the same 2,219 links, measured on 12 December 2026. All servers judge only the address here.",
-  measure: [
-    ["Fresh phishing links (OpenPhish, 2 to 12 December) rated at least suspicious", "90 %", "0 to 9 %"],
-    ["Detected at no more than 1 % false alarms on 1,000 genuine pages", "84 %", "39 % (best other)"],
-  ],
-  measureNote: "Left: Mailharpoon, “fast” check. Right: the other servers.",
-  measureLink: "Report with method and scripts",
   optionsTitle: "Cloud service or self-hosted",
   optionsLead: "Mailharpoon comes in two ways: as a service we run, with a free quota to try it, or as open-source software on your own server.",
   options: [
@@ -294,6 +273,31 @@ const en: McpPage = {
 };
 
 export const MCP_PAGE: Record<Locale, McpPage> = { de, en };
+
+// What check_message says about AI analysis while the MCP server runs without it (MCP_AI unset,
+// or no AI provider; see src/app/api/mcp/route.ts).
+const MESSAGE_AI = {
+  de: [
+    "Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern werden vor jeder KI-Analyse entfernt.",
+    "Solange die KI-Schicht aus ist, geht nichts an einen KI-Dienst; ist sie an, werden vorher Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern entfernt. Namen und Anschriften werden nicht entfernt.",
+  ],
+  en: [
+    "Phone numbers, e-mail addresses, IBANs and card numbers are removed before any AI analysis.",
+    "Nothing is sent to an AI service while the AI layer is off; when it is on, phone numbers, e-mail addresses, IBANs and card numbers are removed first. Names and street addresses are not removed.",
+  ],
+} as const;
+
+const mcpAiOn = (env: Record<string, string | undefined>) => env.MCP_AI === "1" && (aiEnabled("page", env) || aiEnabled("message", env));
+
+/** The page texts, following whether the MCP server uses an AI analysis. */
+export function mcpPage(locale: Locale, env: Record<string, string | undefined> = process.env): McpPage {
+  const p = MCP_PAGE[locale];
+  if (mcpAiOn(env)) return p;
+  const [from, to] = MESSAGE_AI[locale];
+  const tools = p.tools.map((t) => (t.name === "check_message" ? { ...t, what: t.what.replace(from, to) } : t));
+  if (tools.every((t, i) => t.what === p.tools[i].what)) throw new Error(`mcp-page: "${from}" not found`);
+  return { ...p, tools };
+}
 
 /** A shortened example of a check_url call and its result, shown on the page in the page's language. */
 const example = (language: Locale, intent: string, summary: string, reasons: [string, string, number][]) => ({

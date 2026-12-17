@@ -13,22 +13,48 @@ for (const [addr, prefix] of [
   ["192.0.0.0", 24], ["192.0.2.0", 24], ["192.88.99.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
   ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 4], ["240.0.0.0", 4],
 ] as const) BLOCKED.addSubnet(addr, prefix, "ipv4");
+// Cloud platform service addresses outside the reserved ranges, blocked like the metadata address.
+for (const addr of ["168.63.129.16"]) BLOCKED.addAddress(addr, "ipv4");
 for (const [addr, prefix] of [
   ["::", 128], ["::1", 128], ["100::", 64], ["2001::", 23], ["2001:db8::", 32],
   ["fc00::", 7], ["fe80::", 10], ["ff00::", 8],
+  // Teredo and 6to4 carry an IPv4 address that is not read here: not public.
+  ["2001::", 32], ["2002::", 16],
 ] as const) BLOCKED.addSubnet(addr, prefix, "ipv6");
 
 export function isPublicIp(ip: string): boolean {
   const family = net.isIP(ip);
   if (!family) return false;
   if (family === 6) {
-    // IPv4-mapped / NAT64 addresses must be judged by their embedded IPv4 address.
-    const embedded = ip.match(/^(?:::ffff:|64:ff9b::)(\d+\.\d+\.\d+\.\d+)$/i)?.[1];
-    if (embedded) return isPublicIp(embedded);
-    if (/^(::ffff:|64:ff9b::)/i.test(ip)) return false;
+    // Forms that carry an IPv4 address. Checked here, not in BLOCKED: a BlockList applies IPv6 rules
+    // for these ranges to plain IPv4 addresses as well. The address is canonicalised first, so every
+    // spelling of a form is caught (expanded, dotted or hex).
+    const v6 = canonicalV6(ip);
+    if (v6 === null) return false;
+    // IPv4-mapped (::ffff:0:0/96) and NAT64 well-known prefix (64:ff9b::/96): judged by the IPv4 address.
+    const mapped = v6.match(/^(?:::ffff|64:ff9b:):([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+    if (mapped) return isPublicIp(v4FromGroups(mapped[1], mapped[2]));
+    // Any other form of these prefixes, the local NAT64 prefix 64:ff9b:1::/48 and IPv4-compatible
+    // addresses (::/96) are not read: not public.
+    if (/^(?:::ffff:|64:ff9b:)/.test(v6) || /^::(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4})?)?$/.test(v6)) return false;
   }
   return !BLOCKED.check(ip, family === 4 ? "ipv4" : "ipv6");
 }
+
+/** The canonical (compressed, lower-case, hex) spelling of an IPv6 address, or null. */
+function canonicalV6(ip: string): string | null {
+  try {
+    return new URL(`http://[${ip}]/`).hostname.slice(1, -1);
+  } catch {
+    return null;
+  }
+}
+
+const v4FromGroups = (hi: string, lo: string) => {
+  const a = parseInt(hi, 16);
+  const b = parseInt(lo, 16);
+  return `${a >> 8}.${a & 255}.${b >> 8}.${b & 255}`;
+};
 
 export class BlockedTargetError extends Error {}
 
@@ -57,8 +83,20 @@ function pinnedAgent(address: string, family: 4 | 6) {
   });
 }
 
-export const BROWSER_UA =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
+const DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
+
+/**
+ * The user agent of page fetches and of the browser check. MH_FETCH_UA replaces it for runs that must
+ * name themselves (the data job adds a project token and a contact web address, never an e-mail
+ * address); anything but printable ASCII up to 256 characters is ignored.
+ * Never set it in the hosted service: checks there must look like an ordinary visit.
+ */
+export function fetchUserAgent(env: string | undefined = process.env.MH_FETCH_UA): string {
+  const ua = env?.trim() ?? "";
+  return ua && ua.length <= 256 && /^[\x20-\x7e]+$/.test(ua) ? ua : DEFAULT_UA;
+}
+
+export const BROWSER_UA = fetchUserAgent();
 
 export interface Hop {
   url: string;

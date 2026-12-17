@@ -1,20 +1,37 @@
-// Evaluates the message scanner on ml/text-eval/*.jsonl.
+// Evaluates the message scanner on ml/text-eval/*.jsonl and, if MH_TEXT_EVAL_EN points to the folder with
+// the English sets (kept in the private data repository, text/eval-en), on those too.
 // Links are not fetched (the English corpus is years old and its links are dead), so this
 // measures the content, sender and (if a message provider is configured, see docs/ai-providers.md) AI layers.
-// Usage: npx tsx scripts/eval-text.mts [--dev] [--verbose]
-import { readFileSync, readdirSync } from "node:fs";
+// Usage: [MH_TEXT_EVAL_EN=<folder>] npx tsx scripts/eval-text.mts [--dev] [--verbose]
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { runMessageScan } from "../src/lib/scan-message";
 import { providerFor } from "../src/lib/ai/providers";
 
 const verbose = process.argv.includes("--verbose");
 const provider = providerFor("message");
 const ai = Boolean(provider);
-// --dev evaluates the tuning set (ml/text-dev); the default is the held-out test sets.
-const dir = new URL(process.argv.includes("--dev") ? "../ml/text-dev/" : "../ml/text-eval/", import.meta.url);
+// --dev evaluates the English tuning set (en_dev); the default is the held-out test sets.
+const dev = process.argv.includes("--dev");
+const english = process.env.MH_TEXT_EVAL_EN;
+const files: string[] = [];
+if (!dev) {
+  const local = fileURLToPath(new URL("../ml/text-eval/", import.meta.url));
+  files.push(...readdirSync(local).filter((f) => f.endsWith(".jsonl")).map((f) => join(local, f)));
+}
+if (english) {
+  for (const f of dev ? ["en_dev.jsonl"] : ["en_sample.jsonl"]) {
+    if (!existsSync(join(english, f))) throw new Error(`${f} not found in MH_TEXT_EVAL_EN (${english})`);
+    files.push(join(english, f));
+  }
+} else console.log("English sets skipped: set MH_TEXT_EVAL_EN to the folder text/eval-en of the data repository.");
+if (!files.length) throw new Error("No test set to evaluate.");
 console.log(`AI layer: ${provider ? `${provider.kind} (${provider.model})` : "off"}\n`);
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith(".jsonl"))) {
-  const rows = readFileSync(new URL(file, dir), "utf8").trim().split("\n").map((l) => JSON.parse(l) as { label: number; text: string });
+for (const path of files) {
+  const file = basename(path);
+  const rows = readFileSync(path, "utf8").trim().split("\n").map((l) => JSON.parse(l) as { label: number; text: string });
   const scored: { label: number; score: number; text: string; ids: string[] }[] = [];
   for (let i = 0; i < rows.length; i += 8) {
     await Promise.all(

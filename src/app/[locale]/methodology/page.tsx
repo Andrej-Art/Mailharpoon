@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Scale,
   Server,
+  ShieldEllipsis,
   ShieldQuestion,
   Sparkles,
   type LucideIcon,
@@ -293,7 +294,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                   <div className="flex justify-between gap-4 pt-1 text-fg">
                     <dt>{m.fusionExample.result}</dt>
                     <dd className="font-bold text-bad">
-                      {example.score} · {m.bands[example.verdict]}
+                      {example.score} · {m.bands[example.verdict as keyof typeof m.bands]}
                     </dd>
                   </div>
                 </dl>
@@ -316,6 +317,10 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                     <span className="text-fg">70</span> <span className="max-sm:hidden">·</span> {m.bands.dangerous}
                   </span>
                 </div>
+                <p className="mt-3 flex gap-2 text-sm text-muted">
+                  <ShieldEllipsis className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden />
+                  <span>{m.bandsUnknown}</span>
+                </p>
               </div>
               <details className="group border border-line">
                 <summary className="cursor-pointer px-4 py-2.5 font-mono text-[14px] text-muted hover:text-fg">{m.fusionExample.formula}</summary>

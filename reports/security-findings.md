@@ -2,11 +2,11 @@
 
 - **Target:** Mailharpoon (Next.js 15 phishing URL/message scanner)
 - **Date:** 2026-11-23
-- **Scope & authorization:** Own asset (Andrej Artuschenko, author/operator). Testing was limited
+- **Scope & authorization:** Own asset (tested by the author and operator). Testing was limited
   to the local dev build and the source in this repository. The dev server ran on
   `http://localhost:3001` (port 3000 was already in use locally). No third-party host was attacked;
   SSRF probes used only loopback, RFC-1918, `169.254.0.0/16` and reserved ranges.
-- **Methodology:** claude-bughunter workflow — Recon → Map & Rank → Hunt → Validate → Report,
+- **Methodology:** structured audit workflow (recon → map & rank → hunt → validate → report),
   driven by `SECURITY_TESTPLAN.md` (cases A–K). Every candidate was taken through a reproducibility
   gate; anything that could not be reproduced was dropped.
 - **Baseline:** `npm test` = **444 passed** before any change. After the fixes in this report:
@@ -18,10 +18,10 @@
 
 | ID | Title | Severity | Status |
 |----|-------|----------|--------|
-| F-1 | ReDoS / event-loop DoS in the message parser (`URL_RE`) | High | Fixed (pending commit) |
-| F-2 | Rate-limit bypass via client-controlled `X-Forwarded-For`/`X-Real-IP` | Medium (deployment-dependent) | Fixed (pending commit) |
-| F-3 | Trends "people" count inflation (chains on F-2) | Low | Fixed (pending commit) |
-| F-4 | CSP `script-src` includes `'unsafe-inline'` (and `'unsafe-eval'` in dev) | Nit / hardening | Open (accepted; recommendation) |
+| F-1 | ReDoS / event-loop DoS in the message parser (`URL_RE`) | High | Fixed in `b63b4b8` (2026-11-23) |
+| F-2 | Rate-limit bypass via client-controlled `X-Forwarded-For`/`X-Real-IP` | Medium (deployment-dependent) | Fixed in `c5831d6` (2026-11-23) |
+| F-3 | Trends "people" count inflation (chains on F-2) | Low | Fixed in `c5831d6` (2026-11-23, with F-2) |
+| F-4 | CSP `script-src` includes `'unsafe-inline'` (and `'unsafe-eval'` in dev) | Nit / hardening | Accepted hardening item (no exploitable finding; recommendation) |
 
 All other test-plan cases were checked and held — see **Controls that held**.
 
@@ -135,6 +135,9 @@ front end that forwards a client-supplied `X-Forwarded-For`.
    proxy-appended hops (env, default 1); the index is clamped so a short/forged header can never
    select a left, caller-supplied entry.
 3. Fall back to `"anon"`.
+
+**Precondition:** the fix relies on `x-real-ip` being set by the platform (as on Vercel) or, behind
+a proxy of your own, on `TRUSTED_PROXY_COUNT` matching the number of proxies in front of the app.
 
 **Measured (after fix), live:** rotating left XFF behind one simulated trusted proxy
 (`X-Forwarded-For: 10.0.0.$i, 203.0.113.7`) → **429 after 30**; `X-Real-IP` present with a spoofed
@@ -258,12 +261,11 @@ defense-in-depth only.
 
 ---
 
-## Change inventory (pending commit)
+## Change inventory (`b63b4b8` for F-1, `c5831d6` for F-2 / F-3)
 
 - `src/lib/text/parse.ts` — bounded `URL_RE`; `MAX_SCAN_CHARS` cap in `extractUrls` (F-1).
 - `src/lib/client-ip.ts` — new `clientIp(req)` helper (F-2 / F-3).
-- `src/app/api/scan/route.ts`, `src/app/api/screenshot/route.ts`, `src/app/api/contact/route.ts` —
-  use `clientIp(req)` (F-2 / F-3).
+- `src/app/api/scan/route.ts`, `src/app/api/contact/route.ts` — use `clientIp(req)` (F-2 / F-3).
 - `src/lib/__tests__/redos.test.ts` — new (F-1 regression).
 - `src/lib/__tests__/client-ip.test.ts` — new (F-2 regression).
 - Test suite: **444 → 461 passing.**

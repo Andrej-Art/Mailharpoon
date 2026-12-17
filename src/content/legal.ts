@@ -104,14 +104,13 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     return {
       title: "Datenschutzerklärung",
       lead: "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 14. Dezember 2026",
+      updated: "Stand: 17. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
           h: "2. Hosting und Server-Protokolle",
           p: [
-            "Die Website läuft bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Beim Aufruf jeder Seite verarbeitet Vercel technisch notwendige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser-Kennung (User-Agent) und Referrer. Das ist nötig, um die Seite auszuliefern und gegen Angriffe zu schützen.",
-            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Vercel ist unter dem EU-US Data Privacy Framework zertifiziert. Mit Vercel besteht ein Vertrag über die Auftragsverarbeitung. Die Protokolle werden von Vercel nach kurzer Zeit gelöscht.",
+            "Die Website läuft bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Beim Aufruf jeder Seite verarbeitet Vercel technisch notwendige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser-Kennung (User-Agent) und Referrer. Das ist nötig, um die Seite auszuliefern und gegen Angriffe zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Vercel hat seinen Sitz in den USA, die Daten können dort verarbeitet werden. Wir nutzen derzeit den kostenlosen Tarif von Vercel. Für diesen Tarif besteht nach unserem Kenntnisstand kein gesonderter Vertrag über die Auftragsverarbeitung mit Vercel; ein solcher Vertrag gilt nach Vercels Bedingungen nur für die Tarife Pro und Enterprise. Wir prüfen den Wechsel in einen Tarif mit Vertrag oder zu einem Anbieter in der EU und passen diese Erklärung dann an.",
           ],
         },
         {
@@ -126,7 +125,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "4. Externe Prüfdienste",
           p: ["Für die Prüfung eines Links fragt unser Server öffentliche Sicherheitsdienste ab. Diese erhalten nur den geprüften Link, seine Domain oder die IP-Adresse des Zielservers, nicht Ihre IP-Adresse:"],
           list: [
-            "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland) oder Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), je nach Betriebsart: Abgleich mit Googles Liste gefährlicher Seiten",
+            "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland): Abgleich mit Googles Liste gefährlicher Seiten. Mit Google besteht für diesen Dienst nach den Google-Cloud-Bedingungen ein Vertrag über die Auftragsverarbeitung (Cloud Data Processing Addendum), der Teil dieser Bedingungen ist. Damit die Kosten begrenzt bleiben, gilt ein Tageslimit für Abfragen bei Google. Ist es erreicht oder schlägt die Abfrage fehl, kann das Ergebnis diese Prüfung als „nicht geprüft“ ausweisen und ein Urteil unter Vorbehalt geben.",
             "URLhaus (abuse.ch, Berner Fachhochschule, Schweiz): Abgleich mit bekannten Schadlinks",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
             "Registrierungsstellen der Domain-Endungen über RDAP: Alter und Status der Domain",
@@ -137,8 +136,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         {
           h: "5. KI-Analyse",
           p: [
-            "Für die zweite Meinung nutzen wir das Sprachmodell Claude von Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. Übermittelt werden der Text und Aufbau der geprüften Seite, ein Bildschirmfoto der Zielseite und der Text geprüfter Nachrichten. Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern in Nachrichten entfernen wir vorher automatisch.",
-            "Anthropic verwendet über die Schnittstelle übermittelte Daten nach eigenen Angaben nicht zum Training seiner Modelle und löscht sie nach kurzer Zeit. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.",
+            "Mailharpoon kann einen Sprachmodell-Dienst für eine zweite Meinung nutzen. Das ist derzeit ausgeschaltet; es werden keine Inhalte an einen KI-Dienst übermittelt. Bevor wir die Analyse wieder einschalten, ändern wir diese Erklärung und nennen den Anbieter, die übermittelten Daten und die Rechtsgrundlage.",
           ],
         },
         {
@@ -150,7 +148,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         },
         {
           h: "7. Schutz vor Missbrauch",
-          p: ["Damit der Dienst nicht automatisiert überlastet wird, begrenzen wir die Zahl der Prüfungen pro IP-Adresse. Dafür wird Ihre IP-Adresse höchstens 10 Minuten im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO."],
+          p: ["Damit der Dienst nicht automatisiert überlastet wird, begrenzen wir die Zahl der Prüfungen pro IP-Adresse. Dafür wird Ihre IP-Adresse bis zu 11 Minuten nach Ihrer letzten Anfrage im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.", "Außerdem zählen wir je Tag, wie oft von Ihrer Adresse aus eine Prüfung bei Google Web Risk ausgelöst wurde, damit eine einzelne Quelle das Tageslimit nicht für alle aufbraucht. Dafür speichern wir einen gekürzten, mit einem geheimen Wert gesalzenen Hashwert Ihrer IP-Adresse mit einem Zähler bei Upstash Inc., nicht die IP-Adresse selbst. Der Zähler wird bis zu zwei Tage nach Ihrer letzten Anfrage automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch und Begrenzung der Kosten)."],
         },
         {
           h: "8. Schnittstelle für KI-Agenten (MCP)",
@@ -158,7 +156,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
             "Programme und KI-Agenten können Links und Nachrichten über eine Schnittstelle prüfen lassen (Model Context Protocol, Adresse /api/mcp). Für die geprüften Inhalte gilt dasselbe wie auf der Website (Abschnitte 3 bis 5): Sie werden nur für die Prüfung verarbeitet und danach verworfen, nicht gespeichert. Bei der gründlichen Prüfung kann die KI-Analyse aus Abschnitt 5 hinzukommen.",
             "Nachrichten, die ein Agent prüfen lässt, enthalten oft personenbezogene Daten Dritter, etwa Absender und Empfänger einer E-Mail. Wer die Schnittstelle für Nachrichten anderer Personen nutzt, etwa ein Unternehmen für die E-Mails seiner Beschäftigten oder Kunden, braucht dafür in der Regel einen Vertrag über die Auftragsverarbeitung (Art. 28 DSGVO). Sprechen Sie uns dazu an.",
             "Für Zugangsschlüssel speichern wir einen Hashwert des Schlüssels (nicht den Schlüssel selbst), den Namen, für den er ausgegeben wurde, das Erstellungsdatum, die vereinbarten Kontingente und die Zahl der Prüfungen pro Monat. Die Monatszahlen werden nach etwa 13 Monaten automatisch gelöscht, die übrigen Angaben, wenn der Schlüssel gelöscht wird.",
-            "Um die Zahl der Anfragen zu begrenzen, zählen wir die Prüfungen je Schlüssel oder, ohne Schlüssel, je gekürztem Hashwert der IP-Adresse für jeweils 10 Minuten. Der Zähler wird danach automatisch gelöscht. Diese Daten liegen bei Upstash Inc.",
+            "Um die Zahl der Anfragen zu begrenzen, zählen wir die Prüfungen je Schlüssel oder, ohne Schlüssel, je gekürztem, gesalzenem Hashwert der IP-Adresse in Zeitfenstern von 10 Minuten. Der Zähler wird bis zu 11 Minuten nach Ihrer letzten Anfrage, spätestens 21 Minuten nach Beginn des Fensters, automatisch gelöscht. Diese Daten liegen bei Upstash Inc. (USA) auf Servern in Frankfurt am Main (Deutschland). Nach den Nutzungsbedingungen von Upstash gilt dessen Vertrag über die Auftragsverarbeitung, der Standardvertragsklauseln für einen möglichen Zugriff aus den USA enthält. Wir haben diesen Vertrag nicht gesondert unterzeichnet. Dasselbe zählen wir je Zugangsschlüssel; der Zähler enthält dann die Kennung des Schlüssels in gesalzener, gekürzter Form.",
             "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Erbringung der angeforderten Prüfung und Bereitstellung des Schlüssels), für die Begrenzung der Anfragen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch).",
           ],
         },
@@ -183,8 +181,9 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "11. Kontaktformular und E-Mail",
           p: [
             "Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie erledigt ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
+            "Meldungen zu Sicherheitsproblemen behandeln wir besonders: Zugangsdaten, die eine Meldung enthält, löschen wir sofort nach dem Lesen und tauschen den betroffenen Schlüssel aus. Den Rest der Meldung löschen wir 30 Tage, nachdem das Problem behoben ist. Bitte senden Sie keine Passwörter, Schlüssel oder Daten anderer Personen.",
             "Wenn Sie ein größeres Kontingent für die Schnittstelle anfragen, das es noch nicht gibt, bewahren wir Ihre Nachricht auf, bis wir Ihnen dazu antworten können oder Sie die Anfrage zurückziehen. Dafür genügt eine formlose E-Mail.",
-            "Nachrichten aus dem Kontaktformular (Thema, E-Mail-Adresse, Nachricht und freiwillig Name und betroffener Link) speichert Mailharpoon nicht. Sie werden über den Versanddienst Resend (Resend, Inc., USA) als E-Mail an uns weitergeleitet. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Zum Schutz vor Spam wird Ihre IP-Adresse höchstens eine Stunde im Arbeitsspeicher des Servers gehalten.",
+            "Nachrichten aus dem Kontaktformular (Thema, E-Mail-Adresse, Nachricht und freiwillig Name und betroffener Link) speichert Mailharpoon nicht. Sie werden über den Versanddienst Resend (Resend, Inc., USA) als E-Mail an uns weitergeleitet. Dabei werden die Angaben aus dem Formular in den USA verarbeitet. Wir stützen die Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO (Bearbeitung Ihrer Anfrage). Die vertragliche Grundlage der Übermittlung (Auftragsverarbeitungsvertrag, Standardvertragsklauseln) klären wir mit dem Anbieter und ergänzen sie hier. Zum Schutz vor Spam wird Ihre IP-Adresse bis zu einer Stunde und einer Minute nach Ihrer letzten Nachricht im Arbeitsspeicher des Servers gehalten.",
           ],
         },
         {
@@ -204,14 +203,13 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
   return {
     title: "Privacy policy",
     lead: "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 14 December 2026",
+    updated: "Last updated: 17 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
         h: "2. Hosting and server logs",
         p: [
-          "The website runs on Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Whenever a page is requested, Vercel processes technically necessary data: IP address, time, requested address, browser identifier (user agent) and referrer. This is needed to deliver the page and to protect it against attacks.",
-          "The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working service). Vercel is certified under the EU-US Data Privacy Framework, and a data processing agreement is in place. Vercel deletes the logs after a short time.",
+          "The website runs on Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Whenever a page is requested, Vercel processes technically necessary data: IP address, time, requested address, browser identifier (user agent) and referrer. This is needed to deliver the page and to protect it against attacks. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working service). Vercel is based in the USA; the data may be processed there. We currently use Vercel's free plan. To our knowledge there is no separate data processing agreement with Vercel for this plan; under Vercel's terms such an agreement applies only to the Pro and Enterprise plans. We are examining a move to a plan with such an agreement or to a provider in the EU and will update this statement then.",
         ],
       },
       {
@@ -226,7 +224,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "4. External security services",
         p: ["To check a link, our server queries public security services. They receive only the checked link, its domain or the IP address of the destination server, never your IP address:"],
         list: [
-          "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland) or Google Safe Browsing (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland), depending on the setup: Google's list of dangerous sites",
+          "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland): comparison with Google’s list of dangerous pages. For this service there is a data processing agreement with Google under the Google Cloud terms (Cloud Data Processing Addendum), which forms part of those terms. To keep costs bounded there is a daily limit on lookups at Google. If it is reached or the lookup fails, the result may show this check as “not checked” and give a qualified verdict.",
           "URLhaus (abuse.ch, Bern University of Applied Sciences, Switzerland): known malicious links",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
           "Domain registries via RDAP: age and status of the domain",
@@ -237,8 +235,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       {
         h: "5. AI analysis",
         p: [
-          "For the second opinion we use the language model Claude by Anthropic PBC, 548 Market Street, PMB 90375, San Francisco, CA 94104, USA. We send the text and structure of the checked page, a screenshot of the destination and the text of checked messages. Phone numbers, e-mail addresses, IBANs and card numbers in messages are removed automatically beforehand.",
-          "According to Anthropic, data sent through its API is not used to train its models and is deleted after a short time. The transfer to the USA is based on the EU standard contractual clauses. The legal basis is Art. 6(1)(b) GDPR.",
+          "Mailharpoon can use a language-model service for a second opinion. This is currently switched off; no content is sent to an AI service. Before we switch it on again, we will change this notice and name the provider, the data sent and the legal basis.",
         ],
       },
       {
@@ -248,14 +245,14 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           "The legal basis is Art. 6(1)(f) GDPR (legitimate interest in warning others about current scam sites).",
         ],
       },
-      { h: "7. Abuse protection", p: ["To keep the service from being overloaded automatically, we limit the number of checks per IP address. For this, your IP address is kept in the server's memory for at most 10 minutes and never stored permanently. The legal basis is Art. 6(1)(f) GDPR."] },
+      { h: "7. Abuse protection", p: ["To keep the service from being overloaded automatically, we limit the number of checks per IP address. For this, your IP address is kept in the server’s memory for up to 11 minutes after your last request and is not stored permanently. The legal basis is Art. 6(1)(f) GDPR.", "We also count per day how often a check at Google Web Risk was triggered from your address, so that a single source cannot use up the daily limit for everyone. For this we store a shortened hash of your IP address, salted with a secret value, together with a counter at Upstash Inc., not the IP address itself. The counter is deleted automatically up to two days after your last request. The legal basis is Art. 6(1)(f) GDPR (protection against abuse and limiting costs)."] },
       {
         h: "8. Interface for AI agents (MCP)",
         p: [
           "Programs and AI agents can have links and messages checked through an interface (Model Context Protocol, address /api/mcp). The checked content is treated as on the website (sections 3 to 5): it is processed only for the check and then discarded, not stored. The thorough check may add the AI analysis described in section 5.",
           "Messages an agent has checked often contain personal data of third parties, such as the sender and recipients of an e-mail. Anyone who uses the interface for other people's messages, for example a company for the e-mails of its staff or customers, will usually need a data processing agreement (Art. 28 GDPR). Please contact us about this.",
           "For access keys we store a hash of the key (not the key itself), the name it was issued to, the date it was created, the agreed quotas and the number of checks per month. The monthly figures are deleted automatically after about 13 months, the other details when the key is deleted.",
-          "To limit the number of requests, we count checks per key or, without a key, per shortened hash of the IP address, for 10 minutes at a time. The counter is then deleted automatically. This data is held by Upstash Inc.",
+          "To limit the number of requests, we count checks per key or, without a key, per shortened, salted hash of the IP address, in time windows of 10 minutes. The counter is deleted automatically up to 11 minutes after your last request, and at the latest 21 minutes after the window began. This data is held by Upstash Inc. (USA) on servers in Frankfurt am Main (Germany). Under Upstash's terms of service, Upstash's data processing agreement applies, which contains standard contractual clauses for possible access from the USA. We have not signed this agreement separately. We count the same per access key; the counter then holds the key’s identifier in salted, shortened form.",
           "The legal basis is Art. 6(1)(b) GDPR (providing the requested check and the key) and, for limiting requests, Art. 6(1)(f) GDPR (legitimate interest in preventing abuse).",
         ],
       },
@@ -280,8 +277,9 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "11. Contact form and e-mail",
         p: [
           "If you write to us, we use your details only to answer your request and delete them once it is settled. The legal basis is Art. 6(1)(f) GDPR.",
+          "We handle reports of security problems separately: credentials contained in a report are deleted right after reading, and the affected key is replaced. The rest of the report is deleted 30 days after the problem is fixed. Please do not send passwords, keys or other people’s data.",
           "If you ask for a larger quota for the interface that does not exist yet, we keep your message until we can answer it or until you withdraw the request. An informal e-mail is enough for that.",
-          "Mailharpoon does not store messages from the contact form (topic, e-mail address, message and, optionally, name and the link concerned). They are forwarded to us as an e-mail through the delivery service Resend (Resend, Inc., USA). The transfer to the USA is based on the EU standard contractual clauses. To prevent spam, your IP address is kept in the server's memory for at most one hour.",
+          "Mailharpoon does not store messages from the contact form (topic, e-mail address, message and, optionally, name and the link concerned). They are forwarded to us as an e-mail through the delivery service Resend (Resend, Inc., USA). The details from the form are processed in the USA. We rely on Art. 6(1)(f) GDPR (handling your request). We are clarifying the contractual basis of the transfer (data processing agreement, standard contractual clauses) with the provider and will add it here. To prevent spam, your IP address is kept in the server's memory for up to one hour and one minute after your last message.",
         ],
       },
       {

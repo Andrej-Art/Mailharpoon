@@ -1,7 +1,7 @@
 # Official login pages of brands that phishing imitates most, and of German banks, mail and
 # parcel services. Legitimate pages that look like phishing targets on purpose: a detector that
 # flags a page because it asks for a password belongs in this set's false alarms.
-# Collected 2026-12-12 for the MCP comparison (reports/Phishing MCPs im Vergleich.md).
+# Collected 2026-12-12 for the MCP comparison (scripts/bench-mcps).
 https://accounts.google.com/signin/v2/identifier
 https://login.microsoftonline.com/common/oauth2/v2.0/authorize
 https://login.live.com/login.srf

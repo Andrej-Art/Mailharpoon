@@ -271,6 +271,9 @@ async function runTool(
     if (o.mcp && o.mcp.tools.some((t) => t.name === u.name)) {
       const r = await o.mcp.client.callTool({ name: u.name, arguments: input });
       const sc = r.structuredContent as { decision?: unknown } | undefined;
+      // Every answer, errors included, must show that it does not rest on Web Risk.
+      const webRisk = webRiskInAnswer(sc, { isError: Boolean(r.isError) });
+      if (webRisk) throw new WebRiskAbort(webRisk);
       calls.push({ name: u.name, ms: Date.now() - t0, ok: !r.isError, depth: typeof input.depth === "string" ? input.depth : "deep", decision: decisionOf(sc?.decision) });
       // What an MCP client hands the model: the text content, plus the structured result.
       const text = ((r.content ?? []) as { type: string; text?: string }[]).filter((c) => c.type === "text").map((c) => c.text).join("\n");
@@ -279,6 +282,7 @@ async function runTool(
     calls.push({ name: u.name, ms: 0, ok: false });
     return { type: "tool_result", tool_use_id: u.id, content: `Unknown tool ${u.name}`, is_error: true };
   } catch (e) {
+    if (e instanceof WebRiskAbort) throw e;
     calls.push({ name: u.name, ms: Date.now() - t0, ok: false });
     return { type: "tool_result", tool_use_id: u.id, content: `Tool failed: ${e instanceof Error ? e.message : "error"}`, is_error: true };
   }
@@ -298,8 +302,37 @@ export async function runMailharpoon(url: string, depth: "fast" | "deep", ai: bo
   const start = Date.now();
   try {
     const r = await checkUrl({ url, depth, locale: "en", ai, intel });
+    const webRisk = webRiskInAnswer(r);
+    if (webRisk) throw new WebRiskAbort(webRisk);
     return { decision: r.decision, probability: r.score, reason: r.summary, ms: Date.now() - start, tool_calls: [], usd: 0 };
   } catch (e) {
+    if (e instanceof WebRiskAbort) throw e;
     return { decision: null, probability: null, ms: Date.now() - start, tool_calls: [], error: e instanceof Error ? e.message : "failed" };
+  }
+}
+
+/**
+ * Why a Mailharpoon answer may not be stored, or null when it may. This benchmark stores every answer,
+ * and Google's terms forbid keeping Google Web Risk results or using them as test labels
+ * (src/lib/webrisk-advisory.ts). An answer must show which threat lists it asked (lists_checked), and
+ * none of them may be Google Web Risk. In-process runs never ask Web Risk (run.mts clears the key); a
+ * service reached with --mcp-url has to prove it in every answer.
+ */
+export function webRiskInAnswer(answer: unknown, { isError = false } = {}): string | null {
+  const a = (answer ?? {}) as { lists_checked?: unknown; advisory?: unknown };
+  if (a.advisory) return "the answer carries a Google Web Risk advisory";
+  // An error answer (rate limit, invalid address) checked nothing and has no lists, so it may pass,
+  // but only when it carries no decision either; it is still refused if it names Web Risk.
+  const decided = (answer as { decision?: unknown } | null | undefined)?.decision !== undefined;
+  if (!Array.isArray(a.lists_checked)) return isError && !decided ? null : "the answer does not say which threat lists it asked (lists_checked missing)";
+  if (a.lists_checked.includes("Google Web Risk")) return "the answer rests partly on Google Web Risk (lists_checked)";
+  return null;
+}
+
+/** Stops the whole run, so nothing of an answer that rests on Web Risk is stored. */
+export class WebRiskAbort extends Error {
+  constructor(reason: string) {
+    super(`Stopped before storing: ${reason}. Google's terms forbid keeping Web Risk results; use a service without Web Risk.`);
+    this.name = "WebRiskAbort";
   }
 }

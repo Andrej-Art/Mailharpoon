@@ -40,6 +40,8 @@ export const en = {
     button: "Check",
     scanning: "Checking",
     try: "Try an example",
+    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
+    protectionNotice: "Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.",
     privacy: "Checked links are not stored. If a link is dangerous, we anonymously count only its domain for the list of current warnings. The destination is opened exclusively on our server, never on your device.",
     examples: ["Fake PayPal", "Lookalike domain", "Wikipedia"],
     tabs: { url: "Check a link", message: "Check a message", qr: "Screenshot / QR code" },
@@ -64,7 +66,7 @@ export const en = {
     steps: [
       ["Copy the link", "Press and hold the link on your phone or right-click it on your computer and copy it. Do not open it."],
       ["Paste the link", "Mailharpoon opens the page in an isolated browser on our server and examines it from eight different angles."],
-      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations."],
+      ["Review the result", "You receive a clear rating of safe, suspicious or dangerous, the reasons behind it and specific recommendations. If the page behind a link could not be checked, we say so: “No verdict possible”."],
     ],
     demo: {
       label: "How a check works",
@@ -317,33 +319,66 @@ export const en = {
   report: {
     label: "SCAN_REPORT",
     score: "Risk",
-    verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous" },
+    verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous", unknown: "No verdict possible" },
+    // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
+    likelyDangerous: "Likely dangerous",
+    // "No verdict possible" because a threat list that is set up could not be asked.
+    listsUncheckedLead: "We found no signs of phishing on the page, but could not ask every threat list. Without that check we cannot say whether it is safe. Check the link again later.",
+    // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
+    sourceListed: "LISTED",
+    // By Google's threat type, always qualified.
+    webRiskLead: {
+      url: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists this link as a suspected scam site. To be safe, do not open it and do not enter any data.",
+        MALWARE: "Google Web Risk lists this link as a site that may host malware. To be safe, do not open it and do not download anything.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists this link as a site that may distribute unwanted software. To be safe, do not open it and do not install anything from it.",
+      } as Record<string, string>,
+      message: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists a link in this message as a suspected scam site. To be safe, do not open any links, do not reply and do not send money or codes.",
+        MALWARE: "Google Web Risk lists a link in this message as a site that may host malware. To be safe, do not open any links or attachments.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists a link in this message as a site that may distribute unwanted software. To be safe, do not open any links and do not install anything.",
+      } as Record<string, string>,
+    },
+    webRisk: {
+      title: "Note from Google Web Risk",
+      types: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists this address as a suspected scam site (phishing).",
+        MALWARE: "Google Web Risk lists this address as a site that may spread malware.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists this address as a site that may offer unwanted programs.",
+      } as Record<string, string>,
+      learnMore: "Learn more",
+    },
     messageLead: {
       safe: "We found no signs of a scam in this message. Please remain attentive, as no scanner can guarantee complete security.",
       suspicious: "This message has several characteristics typical of scams. Do not reply, click links or send money until you have verified it.",
       dangerous: "This message shows clear signs of a scam. Do not reply, do not click any links and do not send money or codes.",
+      unknown: "This message could not be checked well enough. Treat it like any unknown message.",
     },
     messageActions: {
       safe: ["You can handle the message as usual.", "Only follow links if you were expecting the message.", "If anything seems unusual, confirm with the sender through another channel."],
       suspicious: ["Do not click any links or open attachments.", "Contact the supposed sender through a phone number or website you know.", "Never share passwords, codes or payment details."],
       dangerous: ["Do not reply and do not click any links.", "Block the sender and report the message as spam or phishing.", "If you have already entered data or sent money, follow the incident response steps below."],
+      unknown: ["Do not click any links or open attachments until you have verified the message.", "Confirm with the sender through another channel.", "Run the check again later."],
     },
     verdictLead: {
       safe: "We found no indication of phishing. Please remain attentive, as no scanner can guarantee complete security.",
       suspicious: "Several characteristics of this link are unusual. Do not enter passwords or payment details here.",
       dangerous: "This link shows clear signs of a fraud attempt. Do not open it and do not enter any information.",
+      unknown: "The page behind this link could not be checked. Without its content we cannot say whether it is safe.",
     },
     actionsTitle: "Our recommendation",
     actions: {
       safe: ["You can open the link.", "Only sign in if you were expecting to.", "If you have doubts about the sender, confirm through another channel."],
       suspicious: ["Do not enter passwords or payment details.", "Visit the company's website by typing the address yourself.", "Verify the message directly with the sender."],
       dangerous: ["Do not open the link.", "Delete the message or report it as phishing.", "If you have already entered information, follow the incident response steps below."],
+      unknown: ["Do not enter passwords or payment details on this page.", "Run the check again later.", "Visit the company's website by typing the address yourself."],
     },
     confidence: { low: "low confidence", medium: "medium confidence", high: "high confidence" },
     preliminary: "preliminary result, check in progress",
     progress: "Checking: {done} of {total} checks completed",
     why: "Reasoning",
     noEvidence: "No notable characteristics were found.",
+    noVerdict: "The check had too few signals for a verdict. This does not mean the link is safe.",
     raises: "increases risk",
     lowers: "reduces risk",
     log: "Scan log",
@@ -392,6 +427,8 @@ export const en = {
     ai: "AI analysis",
     aiOff: "Not enabled on this deployment.",
     aiBrand: "The page likely imitates {brand}.",
+    slotWithheld: "not shown",
+    slotNotHost: "not a valid host name",
     screenshotOwn: "Captured in an isolated browser on our server. The page was not opened in your browser.",
     visualOfficial: "The page presents itself as {brand} and runs on an official domain.",
     visualMismatch: "The page presents itself as {brand} but runs on {domain}, which does not belong to {brand}.",
@@ -566,6 +603,7 @@ export const en = {
     fusion:
       "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing every week. Unlike a black box, every verdict can be traced back to its reasons.",
     bands: { safe: "Safe", suspicious: "Suspicious", dangerous: "Dangerous" },
+    bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although we could not read the content of its page (the page did not answer, reported an error, was empty or was not an ordinary web page) and the site’s reputation does not clear it either, we show “No verdict possible” instead of “Safe”. If a link forwards to another address, the reputation does not count for it. Evidence for “Suspicious” or “Dangerous” stands as found.",
     fusionExample: {
       title: "Worked example",
       start: "Starting point, most links are harmless",

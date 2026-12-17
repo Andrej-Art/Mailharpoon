@@ -3,6 +3,7 @@
 // model you host (e.g. in the EU), or a task-specific classifier. Off when none is configured.
 // The fetched page is attacker-controlled, so it is passed strictly as quoted data and
 // the model returns a schema-constrained verdict – never free-form instructions.
+import { listedBrand } from "@/lib/signal-text";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { providerFor, type AiTask, type ClassifierRequest, type ProviderKind } from "@/lib/ai/providers";
@@ -12,14 +13,22 @@ import type { ParsedTarget } from "./url";
 
 const REQUESTS = ["password", "payment_card", "bank_details", "one_time_code", "crypto_wallet", "personal_data", "file_download", "phone_call", "none"] as const;
 
+// Only the verdict and the risk are required: without them the answer says nothing. Every other
+// field that does not fit falls back to a safe default (null or an empty list) instead of
+// failing the whole answer, so that no field can switch the AI layer off.
+const name = (v: unknown) => (typeof v === "string" && v.length <= 80 ? v : null);
+const strings = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length <= 500).slice(0, max) : []);
+const isRequest = (x: unknown): x is (typeof REQUESTS)[number] => (REQUESTS as readonly unknown[]).includes(x);
+
 const Verdict = z.object({
   verdict: z.enum(["phishing", "suspicious", "legitimate"]),
   risk: z.number().min(0).max(1),
-  impersonated_brand: z.string().nullable(),
-  brand_on_page: z.string().nullable(),
-  brand_domains: z.array(z.string()).max(8),
-  requests: z.array(z.enum(REQUESTS)),
-  reasons: z.array(z.string()).max(4),
+  // A name is only used in answer texts when it is on the brand list.
+  impersonated_brand: z.unknown().optional().transform(name),
+  brand_on_page: z.unknown().optional().transform(name),
+  brand_domains: z.unknown().optional().transform((v) => strings(v, 8)),
+  requests: z.unknown().optional().transform((v) => (Array.isArray(v) ? v.filter(isRequest) : [])),
+  reasons: z.unknown().optional().transform((v) => strings(v, 4)),
 });
 export type AiVerdict = z.infer<typeof Verdict> & {
   /** Who answered: "anthropic", "local" or "classifier", and the model's name. */
@@ -99,7 +108,7 @@ async function classify(
 
   const v: AiVerdict = { ...parsed.data, provider: provider.kind, model: out.model };
   const w = Number(Math.max(floor * provider.weight, scale * provider.weight * (2 * v.risk - 1)).toFixed(2));
-  const signals: Signal[] = [signal("ai", `ai_${v.verdict}`, w, { risk: Math.round(v.risk * 100), brand: v.impersonated_brand ?? "" })];
+  const signals: Signal[] = [signal("ai", `ai_${v.verdict}`, w, { risk: Math.round(v.risk * 100), brand: listedBrand(v.impersonated_brand) ?? "" })];
   return { layer: "ai", status: "ok", ms: Date.now() - start, signals, data: v };
 }
 

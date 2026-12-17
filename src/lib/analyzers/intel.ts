@@ -1,7 +1,9 @@
 // Threat-intelligence layer: known-bad lists. A confirmed hit overrides everything else.
 // Every source is optional; missing API keys simply skip that source.
+import { openPhishEnabled } from "@/lib/feeds";
 import { quad9Verdict } from "@/lib/net/doh";
 import { getJson } from "@/lib/net/safe-fetch";
+import { takeWebRiskLookups } from "@/lib/webrisk-budget";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
@@ -94,7 +96,8 @@ async function urlhaus(url: string, key: string) {
  */
 const unchecked = (results: unknown[]) => results.some((r) => r === null);
 
-export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): Promise<LayerResult<IntelData>> {
+/** `caller` names who asked (the rate limiter's key), for the per-caller share of the Web Risk budget. */
+export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], caller?: string): Promise<LayerResult<IntelData>> {
   const start = Date.now();
   const s: Signal[] = [];
   const sources: IntelData["sources"] = [];
@@ -102,16 +105,19 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
 
   const tasks: Promise<void>[] = [];
 
-  tasks.push(
-    openPhishFeed().then((feed) => {
-      if (!feed) return void sources.push({ name: "OpenPhish", status: "error" });
-      const hit = urls.find((u) => feed.urls.has(u.replace(/\/$/, ""))) ?? (feed.hosts.has(t.hostname) && !t.isPrivateSuffix ? t.hostname : null);
-      if (hit) {
-        s.push({ ...signal("intel", "openphish_hit", 5), override: "malicious" });
-        sources.push({ name: "OpenPhish", status: "hit", detail: hit });
-      } else sources.push({ name: "OpenPhish", status: "clean" });
-    }),
-  );
+  // Switched off (OPENPHISH_ENABLED): not queried and not listed among the sources at all.
+  if (openPhishEnabled()) {
+    tasks.push(
+      openPhishFeed().then((feed) => {
+        if (!feed) return void sources.push({ name: "OpenPhish", status: "error" });
+        const hit = urls.find((u) => feed.urls.has(u.replace(/\/$/, ""))) ?? (feed.hosts.has(t.hostname) && !t.isPrivateSuffix ? t.hostname : null);
+        if (hit) {
+          s.push({ ...signal("intel", "openphish_hit", 5), override: "malicious" });
+          sources.push({ name: "OpenPhish", status: "hit", detail: hit });
+        } else sources.push({ name: "OpenPhish", status: "clean" });
+      }),
+    );
+  }
 
   // Quad9 aggregates about twenty threat feeds into its filtering resolver. It is a strong
   // signal, but not an automatic verdict, because aggregated blocklists do contain mistakes.
@@ -133,9 +139,14 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
   const webRiskKey = process.env.GOOGLE_WEB_RISK_KEY;
   const gsbKey = process.env.GOOGLE_SAFE_BROWSING_KEY;
   if (webRiskKey) {
+    // Lookups are billed, so addresses that are the same once trimmed are asked only once, and
+    // only while today's budget lasts (WEBRISK_DAILY_LIMIT). Past it the list is not checked: it
+    // reports "error" like a failed lookup, never "skipped" like an installation without a key.
+    const lookups = [...new Set(urls.map(forLookup))];
     tasks.push(
-      // Lookups are billed, so addresses that are the same once trimmed are asked only once.
-      Promise.all([...new Set(urls.map(forLookup))].map((u) => webRisk(u, webRiskKey))).then((rs) => {
+      takeWebRiskLookups(lookups.length, { caller }).then(async (allowed) => {
+        if (!allowed) return void sources.push({ name: "Google Web Risk", status: "error" });
+        const rs = await Promise.all(lookups.map((u) => webRisk(u, webRiskKey)));
         const type = rs.find((r) => r);
         if (type) {
           s.push({ ...signal("intel", "webrisk_hit", 5, { type }), override: "malicious" });
