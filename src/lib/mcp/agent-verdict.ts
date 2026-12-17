@@ -12,7 +12,7 @@ import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
-import { webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
+import { listsChecked, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -47,6 +47,8 @@ export interface AgentVerdict {
   checks_skipped: string[];
   /** Set when Google Web Risk lists the link: where to learn more and Google's attribution. */
   advisory?: WebRiskAdvisory;
+  /** The threat lists this check asked, by name, without results. */
+  lists_checked: string[];
 }
 
 // Layers a fast check does not run: everything that needs the network.
@@ -228,6 +230,7 @@ export function agentVerdict(input: {
     page_requests: requests,
     intent_conflict: conflict,
     checks_skipped: [...skipped],
+    lists_checked: listsChecked(layers),
     ...(advisory ? { advisory } : {}),
   };
 }

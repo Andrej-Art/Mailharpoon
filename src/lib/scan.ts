@@ -43,6 +43,8 @@ export interface LinkSummary {
   restsOnWebRisk?: boolean;
   /** No verdict for the link because a threat list that is set up could not be asked. */
   listsUnchecked?: boolean;
+  /** The threat lists the link check asked (src/lib/webrisk-advisory.ts, listsChecked). */
+  lists?: string[];
 }
 
 export interface Report {
