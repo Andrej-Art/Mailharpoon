@@ -3,7 +3,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { describe, expect, it } from "vitest";
 import { createMailharpoonMcpServer } from "@/lib/mcp/server";
-import { costOf, mcpToolsForClaude, runAgent, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
+import { costOf, mcpToolsForClaude, mcpUrlRefusal, runAgent, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
 import { auc, mcnemarP, summarize, tprAtFpr, type Row } from "../../../scripts/bench-agent/metrics";
 
 type Block = Anthropic.Beta.BetaContentBlock;
@@ -126,5 +126,12 @@ describe("agent benchmark metrics", () => {
     expect(s.live.claude_fetch_mailharpoon.used_check_url).toBe(1);
     expect(s.live.claude_fetch_mailharpoon.overrides).toMatchObject({ compared: 3, phish_allowed_after_mh_flag: 1 });
     expect(s.paired[0]).toMatchObject({ a: "claude_fetch_mailharpoon", b: "claude_fetch", links: 3, phish_only_a_flags: 1, phish_only_b_flags: 1 });
+  });
+});
+
+describe("bench-agent and Google Web Risk", () => {
+  it("refuses a remote service (--mcp-url), whose answers may rest on Web Risk", () => {
+    expect(mcpUrlRefusal(undefined)).toBeNull();
+    expect(mcpUrlRefusal("https://mailharpoon.example/api/mcp")).toMatch(/--mcp-url is not allowed.*Web Risk/);
   });
 });

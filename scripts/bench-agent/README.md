@@ -37,9 +37,9 @@ npx tsx scripts/bench-agent/run.mts --set set.json --rows rows.jsonl --summary s
 ```
 
 Options of `run.mts`: `--arms`, `--model` (default `claude-opus-5-5`), `--effort` (default `high`),
-`--repeats`, `--concurrency`, `--max-usd`, `--limit`, `--mh-intel`, `--mh-ai`, and `--mcp-url` to
-test a deployed endpoint instead of the in-process server (key in `MAILHARPOON_MCP_KEY`; a deployed
-server queries its threat lists).
+`--repeats`, `--concurrency`, `--max-usd`, `--limit`, `--mh-intel` and `--mh-ai`. `--mcp-url` (a deployed
+endpoint) is refused for now: a deployed server may answer with Google Web Risk results, and Google's terms
+forbid storing them or using them as test labels. The benchmark also never asks Web Risk itself.
 
 In GitHub Actions: workflow "Agent benchmark" (`.github/workflows/agent-eval.yml`), started by hand,
 needs the secrets `ANTHROPIC_API_KEY` and `DATA_REPO_TOKEN`. The set and per-link rows (live phishing
