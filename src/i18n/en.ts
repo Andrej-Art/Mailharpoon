@@ -665,6 +665,7 @@ export const en = {
     historyLead: "Share of new phishing links rated “Dangerous” and share of real websites with a false alarm. Each test covers {phishing} plus {legitimate} links, so individual weeks vary by a few percentage points. We show every test, not just the best ones.",
     historyCaught: "Caught",
     historyFalse: "False alarm",
+    historyBreak: "From {date} (dashed line), the real websites are only those whose robots.txt lets us in; sites that exclude us or whose robots.txt does not answer are left out. False alarm rates before and after are not directly comparable.",
     threshold: "Threshold",
     recall: "Phishing links caught",
     fpr: "False alarms",
