@@ -4,6 +4,7 @@ import { analyzeAi, type AiVerdict } from "./analyzers/ai";
 import { analyzeBrand, ownsBrand, type BrandData } from "./analyzers/brand";
 import { fuse, withEvidence, type Fused } from "./analyzers/fusion";
 import { analyzeIntel } from "./analyzers/intel";
+import { WEB_RISK_SOURCE, webRiskInUse } from "./webrisk-advisory";
 import { analyzeLexical } from "./analyzers/lexical";
 import { analyzeNetwork } from "./analyzers/network";
 import { analyzePage, type PageData } from "./analyzers/page";
@@ -72,6 +73,14 @@ const timeout = <T,>(p: Promise<T>, ms: number, fallback: T) =>
   Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
 
 const timedOut = (layer: LayerResult["layer"]): LayerResult => ({ layer, status: "error", ms: 0, signals: [], note: "timeout" });
+/**
+ * The threat lists ran out of time. When Google Web Risk is set up it was not asked either: it counts
+ * as "not checked" (status "error"), as a failed lookup does, so the check is not "safe" on that basis.
+ */
+export const intelTimedOut = (): LayerResult => ({
+  ...timedOut("intel"),
+  ...(webRiskInUse() ? { data: { sources: [{ name: WEB_RISK_SOURCE, status: "error" }] } } : {}),
+});
 
 export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string }, emit: (e: ScanEvent) => void): Promise<Report> {
   const started = Date.now();
@@ -113,7 +122,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     pageP.then((p) => {
       if (opts.intel === false) return push({ layer: "intel", status: "skipped", ms: 0, signals: [], note: "disabled" });
       const final = (p.data as PageData | undefined)?.finalUrl;
-      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, timedOut("intel")).then(push);
+      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, intelTimedOut()).then(push);
     }),
     pageP,
     renderP,

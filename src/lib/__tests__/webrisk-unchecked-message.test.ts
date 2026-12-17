@@ -21,10 +21,11 @@ const message = (listsUnchecked: boolean): Report => ({
 describe("check_message when a link's threat lists were not all asked", () => {
   it("asks instead of allowing", async () => {
     report.value = message(false);
-    expect((await checkMessage({ text: "Hi", locale: "en", ai: false })).decision).toBe("allow");
+    const ok = await checkMessage({ text: "Hi", locale: "en", ai: false });
+    expect(ok).toMatchObject({ decision: "allow", complete: true });
     report.value = message(true);
     const r = await checkMessage({ text: "Hi", locale: "en", ai: false });
-    expect(r.decision).toBe("ask");
+    expect(r).toMatchObject({ decision: "ask", complete: false });
     expect(r.summary).toMatch(/not every threat list could be asked/);
     expect((await checkMessage({ text: "Hi", locale: "de", ai: false })).summary).toMatch(/nicht jede Warnliste/);
   });
