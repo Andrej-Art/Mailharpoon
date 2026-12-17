@@ -79,6 +79,8 @@ describe("OpenPhish switch", () => {
   });
 
   it("on: the texts stay as they are", () => {
+    // With the AI layer on as well; texts without it are tested in ai-switch.test.ts.
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
     expect(getDict("de")).toBe(de);
     expect(getDict("en")).toBe(en);
   });

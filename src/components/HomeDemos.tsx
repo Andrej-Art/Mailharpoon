@@ -329,7 +329,7 @@ export function RescuePlan({ t, children }: { t: Help; children?: ReactNode }) {
 
 type How = Dict["how"];
 const HOW_BEATS = [3, 6, 4];
-// Which of the eight checks raise a flag in the example: age, address, brand and page.
+// Which of the checks raise a flag in the example: age, address, brand and page.
 const HOW_FLAGS = [false, true, true, true, true, false, false, false];
 
 function HowScene({ i, beat, d }: { i: number; beat: number; d: How["demo"] }) {
@@ -460,17 +460,16 @@ export function HowDemo({ t, children }: { t: How; children?: ReactNode }) {
 }
 
 type Layers = Dict["layers"];
-const CHECKS = [
-  ["intel", Radar],
-  ["reputation", Globe],
-  ["lexical", Link2],
-  ["brand", Fingerprint],
-  ["page", KeyRound],
-  ["network", Server],
-  ["visual", Eye],
-  ["ai", Sparkles],
+const ALL_CHECKS = [
+  ["intel", Radar, 4],
+  ["reputation", Globe, 2],
+  ["lexical", Link2, 4],
+  ["brand", Fingerprint, 2],
+  ["page", KeyRound, 3],
+  ["network", Server, 3],
+  ["visual", Eye, 3],
+  ["ai", Sparkles, 3],
 ] as const;
-const CHECK_BEATS = [4, 2, 4, 2, 3, 3, 3, 3];
 
 function Browser({ address, tone, children }: { address: string; tone: "ok" | "bad"; children: ReactNode }) {
   return (
@@ -484,7 +483,7 @@ function Browser({ address, tone, children }: { address: string; tone: "ok" | "b
   );
 }
 
-function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: number; d: Layers["demo"] }) {
+function CheckScene({ k, beat, d }: { k: (typeof ALL_CHECKS)[number][0]; beat: number; d: Layers["demo"] }) {
   switch (k) {
     case "intel":
       return (
@@ -595,6 +594,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
         </div>
       );
     case "visual":
+      if (!d.visual) return null;
       return (
         <div className="w-full">
           <div className="grid grid-cols-2 gap-3">
@@ -621,6 +621,7 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
         </div>
       );
     case "ai":
+      if (!d.ai) return null;
       return (
         <div className="w-full">
           <p className="border-l-2 border-line-strong pl-4 text-body text-muted">{hot(d.ai.text, d.ai.hot, beat)}</p>
@@ -632,17 +633,22 @@ function CheckScene({ k, beat, d }: { k: (typeof CHECKS)[number][0]; beat: numbe
   }
 }
 
-/** The eight checks as a control panel: pick one and its example plays out on the right. */
+/**
+ * The checks as a control panel: pick one and its example plays out on the right. A check whose
+ * texts are left out (the AI layer and the visual check while the AI is off, src/i18n/without-ai.ts)
+ * is not shown.
+ */
 export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode }) {
   const { ref, visible, still } = useStage();
-  const { scene, beat, pick, paused } = useScenes(CHECKS.length, (s) => CHECK_BEATS[s], 800, visible, still);
-  const [key] = CHECKS[scene];
+  const checks = ALL_CHECKS.filter(([k]) => k in t.items);
+  const { scene, beat, pick, paused } = useScenes(checks.length, (s) => checks[s][2], 800, visible, still);
+  const [key] = checks[scene];
   return (
     <div ref={ref} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-x-8 [&>*]:min-w-0">
       <div>
         {children}
         <ul className="mt-6 grid grid-cols-4 gap-1.5">
-          {CHECKS.map(([k, Icon], i) => (
+          {checks.map(([k, Icon], i) => (
             <li key={k}>
               <button
                 type="button"
@@ -665,7 +671,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
                   <span
                     key={`${scene}-${visible}`}
                     className="absolute bottom-0 left-0 h-0.5 bg-harpoon"
-                    style={{ animation: visible ? `grow ${(CHECK_BEATS[i] + 4) * 0.8}s linear forwards` : "none" }}
+                    style={{ animation: visible ? `grow ${(checks[i][2] + 4) * 0.8}s linear forwards` : "none" }}
                     aria-hidden
                   />
                 )}
@@ -674,7 +680,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
           ))}
         </ul>
         {/* Every description stays in the page for readers without the animation; only the chosen one is shown. */}
-        {CHECKS.map(([k], i) => (
+        {checks.map(([k], i) => (
           <div key={k} hidden={i !== scene} className="mt-5 max-lg:hidden">
             <h3 className="text-[17px] font-semibold">
               <span className="mr-2 font-mono text-xl text-harpoon">0{i + 1}</span>
@@ -688,7 +694,7 @@ export function ChecksDemo({ t, children }: { t: Layers; children?: ReactNode })
         <div className="flex min-h-80 flex-col border border-line-strong bg-void shadow-[4px_4px_0_0_rgb(0_0_0/0.5)]">
           <p className="flex justify-between border-b border-line px-4 py-2.5 font-sans text-[14px] text-dim uppercase">
             <span>{t.example}</span>
-            <span>0{scene + 1} / 08</span>
+            <span>0{scene + 1} / {String(checks.length).padStart(2, "0")}</span>
           </p>
           <div key={scene} className="flex flex-1 animate-[rise_.35s_ease-out] items-center p-5 sm:p-7" aria-hidden>
             <CheckScene k={key} beat={beat} d={t.demo} />
