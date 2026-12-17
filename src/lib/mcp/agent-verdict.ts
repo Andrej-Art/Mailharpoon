@@ -7,7 +7,7 @@
 //    raise the risk, never lower it: a phishing page cannot be argued into "allow".
 import { getDict, type Locale } from "@/i18n";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import { clearedByReputation, pageRead, type Fused } from "@/lib/analyzers/fusion";
+import { clearedByReputation, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
@@ -81,6 +81,7 @@ const TEXT = {
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
     incomplete: "Die Seite konnte nicht geprüft werden ({score}/100). Später erneut versuchen oder die Person fragen.",
+    listsUnchecked: "Keine Hinweise gefunden, aber nicht jede Warnliste konnte abgefragt werden ({score}/100). Vor einer Dateneingabe die Person fragen.",
     addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
     notLoaded: "Die Seite ließ sich nicht laden ({error}), ihr Inhalt ist daher ungeprüft.",
     noContent: "Antwort ohne Inhalt",
@@ -100,6 +101,7 @@ const TEXT = {
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
     incomplete: "The page could not be checked ({score}/100). Try again later or ask the person.",
+    listsUnchecked: "No warning signs found, but not every threat list could be asked ({score}/100). Ask the person before entering data.",
     addressOnly: "Only the address was checked, not the content of the page.",
     notLoaded: "The page could not be loaded ({error}), so its content is unchecked.",
     noContent: "answer without content",
@@ -182,6 +184,16 @@ export function agentVerdict(input: {
     const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
     extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
   }
+  // A threat list that is set up but could not be asked (a failed lookup, or the daily Web Risk
+  // budget) leaves the check incomplete: "not checked" is never "safe" (analyzers/intel.ts).
+  // withEvidence (fusion.ts) has already made such a verdict "unknown"; a fast check or a caller
+  // that fused without it is caught here as well.
+  let listsUnchecked = false;
+  if (webRiskUnchecked(layers) && loaded && !vouched && (decision === "allow" || result.listsUnchecked)) {
+    decision = "ask";
+    complete = false;
+    listsUnchecked = true;
+  }
   if (conflict.length) {
     if (decision === "allow") decision = "ask";
     extra.push({ id: "intent_conflict", text: fillIn(T.conflict, { what: conflict.map((r) => T.req[r]).join(", ") }), weight: 0 });
@@ -202,7 +214,9 @@ export function agentVerdict(input: {
         ? T.allow
         : needsDeep
           ? T.fastUnknown
-          : (result.verdict === "safe" || result.verdict === "unknown") && !complete
+          : listsUnchecked
+            ? T.listsUnchecked
+            : (result.verdict === "safe" || result.verdict === "unknown") && !complete
             ? T.incomplete
             : result.verdict === "safe" && conflict.length
               ? T.intentAsk

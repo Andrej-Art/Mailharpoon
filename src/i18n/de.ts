@@ -323,6 +323,8 @@ export const de: Dict = {
     verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich", unknown: "Keine Aussage möglich" },
     // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
     likelyDangerous: "Wahrscheinlich gefährlich",
+    // "No verdict possible" because a threat list that is set up could not be asked.
+    listsUncheckedLead: "Wir haben auf der Seite keine Hinweise auf Phishing gefunden, konnten aber nicht jede Warnliste abfragen. Ohne diese Prüfung können wir nicht sagen, ob sie sicher ist. Prüfen Sie den Link später noch einmal.",
     // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
     sourceListed: "GELISTET",
     // By Google's threat type, always qualified.

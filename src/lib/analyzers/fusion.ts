@@ -22,6 +22,8 @@ export interface Fused {
    * Google's terms then require a qualified warning ("likely dangerous"), see src/lib/webrisk-advisory.ts.
    */
   restsOnWebRisk?: boolean;
+  /** "unknown" because a threat list that is set up could not be asked (see withEvidence). */
+  listsUnchecked?: boolean;
 }
 
 /** A signal that rests on a Google Web Risk match. */
@@ -223,6 +225,16 @@ export function clearedByReputation(layers: LayerResult[], url?: string): boolea
  * fuse() stays as it is, because the evaluation measures its verdict.
  */
 export function withEvidence(result: Fused, layers: LayerResult[], url?: string): Fused {
-  if (result.verdict !== "safe" || pageRead(layers) || clearedByReputation(layers, url)) return result;
+  if (result.verdict !== "safe" || clearedByReputation(layers, url)) return result;
+  // Google Web Risk is set up but could not be asked (a failed lookup, or the daily budget): the
+  // page is not "safe" on its content alone, only when its reputation clears it.
+  if (webRiskUnchecked(layers)) return { ...result, verdict: "unknown", confidence: "low", listsUnchecked: true };
+  if (pageRead(layers)) return result;
   return { ...result, verdict: "unknown", confidence: "low" };
+}
+
+/** Google Web Risk is set up for this check but did not answer (status "error" in the intel layer). */
+export function webRiskUnchecked(layers: LayerResult[]): boolean {
+  const sources = (layers.find((l) => l.layer === "intel")?.data as { sources?: { name: string; status: string }[] } | undefined)?.sources ?? [];
+  return sources.some((s) => s.name === "Google Web Risk" && s.status === "error");
 }

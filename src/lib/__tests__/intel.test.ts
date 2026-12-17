@@ -43,7 +43,7 @@ describe("threat intel: Google Web Risk", () => {
     const calls = serve({ body: {} });
     for (let i = 0; i < 2; i++) expect(google(await analyzeIntel(target))).toEqual({ name: "Google Web Risk", status: "clean" });
     const r = await analyzeIntel(target);
-    expect(google(r)).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+    expect(google(r)).toEqual({ name: "Google Web Risk", status: "error" });
     expect(r.signals).toEqual([]);
     expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toHaveLength(2);
   });
@@ -54,14 +54,14 @@ describe("threat intel: Google Web Risk", () => {
     const calls = serve({ body: {} });
     const r = await analyzeIntel(target, ["https://elsewhere.example.test/"]);
     expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toEqual([]);
-    expect(google(r)).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+    expect(google(r)).toEqual({ name: "Google Web Risk", status: "error" });
   });
 
   it("asks nothing with a daily limit of 0", async () => {
     vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
     vi.stubEnv("WEBRISK_DAILY_LIMIT", "0");
     const calls = serve({ body: {} });
-    expect(google(await analyzeIntel(target))).toEqual({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+    expect(google(await analyzeIntel(target))).toEqual({ name: "Google Web Risk", status: "error" });
     expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toEqual([]);
   });
 

@@ -63,6 +63,7 @@ export async function runMessageScan(
             domain: r.target!.registrable,
             ...(webRiskMatch(r.layers) ? { webRisk: webRiskMatch(r.layers)! } : {}),
             ...(r.result.restsOnWebRisk ? { restsOnWebRisk: true } : {}),
+            ...(r.result.listsUnchecked ? { listsUnchecked: true } : {}),
             lists: listsChecked(r.layers),
           };
           emit({ type: "link", link: summary });

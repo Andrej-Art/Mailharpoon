@@ -140,11 +140,12 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], ca
   const gsbKey = process.env.GOOGLE_SAFE_BROWSING_KEY;
   if (webRiskKey) {
     // Lookups are billed, so addresses that are the same once trimmed are asked only once, and
-    // only while today's budget lasts (WEBRISK_DAILY_LIMIT); past it the list counts as not checked.
+    // only while today's budget lasts (WEBRISK_DAILY_LIMIT). Past it the list is not checked: it
+    // reports "error" like a failed lookup, never "skipped" like an installation without a key.
     const lookups = [...new Set(urls.map(forLookup))];
     tasks.push(
       takeWebRiskLookups(lookups.length, { caller }).then(async (allowed) => {
-        if (!allowed) return void sources.push({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
+        if (!allowed) return void sources.push({ name: "Google Web Risk", status: "error" });
         const rs = await Promise.all(lookups.map((u) => webRisk(u, webRiskKey)));
         const type = rs.find((r) => r);
         if (type) {

@@ -81,8 +81,8 @@ export interface MessageCheck {
 }
 
 const MESSAGE_SUMMARY = {
-  de: { deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100).", unknown: "Die Nachricht ließ sich nicht ausreichend prüfen ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird." },
-  en: { deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100).", unknown: "The message could not be checked well enough ({score}/100): verify the sender through a known channel before acting." },
+  de: { listsUnchecked: "Keine Hinweise auf Betrug gefunden, aber nicht jede Warnliste konnte für die Links abgefragt werden ({score}/100). Vor einem Klick den Absender über einen bekannten Weg prüfen.", deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100).", unknown: "Die Nachricht ließ sich nicht ausreichend prüfen ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird." },
+  en: { listsUnchecked: "No signs of a scam found, but not every threat list could be asked for the links ({score}/100). Verify the sender through a known channel before clicking.", deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100).", unknown: "The message could not be checked well enough ({score}/100): verify the sender through a known channel before acting." },
 } as const;
 
 // A message that is "dangerous" only through a Google Web Risk match on one of its links: by
@@ -110,7 +110,10 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
   const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai, caller: opts.caller }, () => {});
   const r = report.result;
   const advisory = webRiskAdvisory(report.layers);
-  const decision = messageDecision(r.verdict);
+  // A link whose threat lists could not all be asked leaves the message unconfirmed: "not checked"
+  // is never "safe" (fusion.ts, withEvidence), so such a message asks instead of allowing.
+  const listsUnchecked = messageDecision(r.verdict) === "allow" && (report.links ?? []).some((l) => l.listsUnchecked);
+  const decision = listsUnchecked ? "ask" : messageDecision(r.verdict);
   const dict = getDict(opts.locale);
   const ranked = r.topSignals.filter((s) => (decision === "allow" ? true : s.weight > 0)).slice(0, 5);
   const skipped = report.layers.filter((l) => l.status !== "ok").map((l) => l.layer as string);
@@ -122,7 +125,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     confidence: r.confidence,
     summary: (decision === "deny" && r.restsOnWebRisk
       ? (MESSAGE_WEB_RISK[opts.locale][advisory?.type ?? ""] ?? MESSAGE_WEB_RISK[opts.locale].SOCIAL_ENGINEERING)
-      : MESSAGE_SUMMARY[opts.locale][r.verdict === "unknown" ? "unknown" : decision]
+      : MESSAGE_SUMMARY[opts.locale][listsUnchecked ? "listsUnchecked" : r.verdict === "unknown" ? "unknown" : decision]
     ).replace("{score}", String(r.score)),
     reasons: ranked.map((s) => ({ id: s.id, text: clipText(signalText(dict, s)), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),

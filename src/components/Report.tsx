@@ -99,6 +99,10 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
   const advisory = webRiskAdvisory(state.layers);
+  // A source that did not answer (failed, held back by a limit, or not set up) reads "not checked",
+  // as the privacy policy says; a Web Risk match reads "listed".
+  const sourceLabel = (name: string, status: string) =>
+    status === "error" || status === "skipped" ? t.checks.status.skipped : name === WEB_RISK_SOURCE && status === "hit" ? r.sourceListed : status.toUpperCase();
 
   const lex = get<LexicalData>("lexical")?.data;
   const brand = get<BrandData>("brand")?.data;
@@ -164,7 +168,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 text-body text-ink">{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
             {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
             {advisory && (
               <div className="mt-4 rounded-[10px] border border-hairline bg-surface px-4 py-3 text-[15px]">
@@ -448,7 +452,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>
                   <span className={clsx(s.status === "hit" ? "text-bad" : s.status === "clean" ? "text-ok" : "text-dim")}>
-                    [{s.name === WEB_RISK_SOURCE && s.status === "hit" ? r.sourceListed : s.status.toUpperCase()}]
+                    [{sourceLabel(s.name, s.status)}]
                   </span>
                 </li>
               ))}
