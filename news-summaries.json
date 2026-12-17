@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-17T13:58:48.647Z",
+ "updated": "2026-12-17T20:53:44.145Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -8388,6 +8388,386 @@
    "headline_en": "Switzerland warns of surge in cyberattacks on critical infrastructure",
    "summary_en": "The Swiss government reports a spike in cyberattacks on critical infrastructure. Experts suspect that hackers are increasingly using AI agents to carry out these attacks.",
    "at": "2026-12-17T13:58:48.644Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Spyware-Entwickler nutzt Zero-Click-Exploit gegen WeChat-Nutzer",
+   "summary_de": "Der Spyware-Hersteller Candiru hat eine Methode entwickelt, um WeChat-Nutzer ohne deren Interaktion zu überwachen. Die Sicherheitslücke ermöglicht den Zugriff auf Geräte durch einen sogenannten Zero-Click-Exploit.",
+   "headline_en": "Spyware Maker Uses Zero-Click Exploit Targeting WeChat Users",
+   "summary_en": "The spyware developer Candiru has created a zero-click exploit to monitor WeChat users. This method allows attackers to compromise devices without any interaction from the user.",
+   "at": "2026-12-17T19:51:09.834Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei Redis gefährdet Kundendaten",
+   "summary_de": "Angreifer verschafften sich unbefugten Zugriff auf die Infrastruktur von Redis. Dabei wurden Backups von Kundendaten entwendet, was zu einem möglichen Datenabfluss führen kann.",
+   "headline_en": "Redis security breach exposes customer database backups",
+   "summary_en": "Attackers gained unauthorized access to Redis's development and release infrastructure. This breach resulted in the theft of customer database backups.",
+   "at": "2026-12-17T19:52:41.824Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/schwachstellensuche-mit-ki-airbus-zaehlt-65-besonders-kritische-sicherheitsluecken-2612-216524.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Airbus entdeckt 65 kritische Sicherheitslücken durch KI-Analyse",
+   "summary_de": "Die Analyse von Software bei Airbus mittels Künstlicher Intelligenz hat 65 kritische Sicherheitslücken aufgedeckt. Diese Information betrifft primär die IT-Sicherheit des Unternehmens.",
+   "headline_en": "Airbus identifies 65 critical security vulnerabilities via AI analysis",
+   "summary_en": "AI-driven analysis of Airbus software revealed 65 critical security vulnerabilities. This news primarily concerns corporate IT security and does not affect private users.",
+   "at": "2026-12-17T19:54:21.985Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "KI-gestützte Angriffe und schnelle Kontenübernahmen",
+   "summary_de": "Cyberkriminelle nutzen KI und bekannte Sicherheitslücken, um Nutzerkonten in Sekundenschnelle zu übernehmen. Achten Sie auf ungewöhnliche Aktivitäten und nutzen Sie starke Passwörter zum Schutz.",
+   "headline_en": "AI-powered attacks and rapid account takeovers",
+   "summary_en": "Cybercriminals are using AI and known vulnerabilities to hijack user accounts in seconds. Stay vigilant against unusual activity and use strong passwords to protect your accounts.",
+   "at": "2026-12-17T19:56:07.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/frau-im-bus-bespuckt-video/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-generiertes Video von Bus-Gewalt verbreitet sich",
+   "summary_de": "Ein virales Video zeigt eine körperliche Auseinandersetzung in einem Bus. Ein neuerer Clip enthält jedoch einen Hinweis darauf, dass die Szene mittels Künstlicher Intelligenz erstellt wurde.",
+   "headline_en": "AI-generated video of bus violence goes viral",
+   "summary_en": "A viral video depicts a physical altercation in a bus. A newer version of the clip includes a note indicating that the scene was created using artificial intelligence.",
+   "at": "2026-12-17T19:57:49.738Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/287-polizisten-versetzung-sachsen-anhalt-siegmund/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gerücht über Versetzungsanträge von Polizisten",
+   "summary_de": "Ein in sozialen Medien verbreiteter Posten über Hunderte Versetzungsanträge von Polizisten nach Sachsen-Anhalt ist falsch. Das Innenministerium stellte klar, dass die Zahl deutlich niedriger ist.",
+   "headline_en": "Rumor about police relocation applications",
+   "summary_en": "A social media post claiming hundreds of police officers requested relocation to Saxony-Anhalt is false. The Ministry of the Interior clarified that the actual number is much lower.",
+   "at": "2026-12-17T19:59:34.879Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/von-der-leyen-instagram-propagandaposter-achse/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Fact-Check zu Instagram-Post von Ursula von der Leyen",
+   "summary_de": "Ein Fact-Check prüft die Echtheit eines angeblichen Instagram-Beitrags von Ursula von der Leyen. Es geht um die Veröffentlichung eines umstrittenen Propagandaposters.",
+   "headline_en": "Fact-Check: Ursula von der Leyen's alleged Instagram post",
+   "summary_en": "A fact-check examines the authenticity of a supposed Instagram post by Ursula von der Leyen. It investigates whether she shared a controversial propaganda poster.",
+   "at": "2026-12-17T20:01:16.090Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/bodycam-video-florida-iesha-field/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Irreführendes Video von Polizeieinsatz in Florida",
+   "summary_de": "Ein Video auf X suggeriert einen tödlichen Polizeieinsatz in Florida. Die tatsächlichen Ereignisse stimmen jedoch nicht mit der Darstellung im Clip überein.",
+   "headline_en": "Misleading video of police action in Florida",
+   "summary_en": "A video on X suggests a police officer shot a woman in Florida. However, the actual events do not match the depiction in the clip.",
+   "at": "2026-12-17T20:02:54.460Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/rnicrosoft-microsoft-phishing-anmeldung/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Warnung: Gefälschte Microsoft-Anmeldeseite",
+   "summary_de": "Die Kantonspolizei Zürich warnt vor einer gefälschten Microsoft-Anmeldeseite. Die Betrüger nutzen die Adresse „rnicrosoft“ mit zwei zusätzlichen Buchstaben, um Nutzer zu täuschen.",
+   "headline_en": "Phishing Warning: Fake Microsoft Login Page",
+   "summary_en": "The Zurich Cantonal Police warn about a fake Microsoft login page. Scammers use the address \"rnicrosoft\" with two extra letters to deceive users.",
+   "at": "2026-12-17T20:04:35.113Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/desinformation-messen-suchbegriffe/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Studie untersucht Einfluss von Suchbegriffen auf Desinformation",
+   "summary_de": "Eine Studie zeigt, wie die Wahl der Suchbegriffe die Häufigkeit von Falschinformationen im Internet beeinflusst. Die Ergebnisse verdeutlichen, dass die Suchanfrage das Ergebnis maßgeblich prägt.",
+   "headline_en": "Study examines how search terms influence disinformation",
+   "summary_en": "A study shows how the choice of search terms affects the amount of disinformation found online. The results demonstrate that the specific query significantly shapes the results.",
+   "at": "2026-12-17T20:06:15.551Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falscher-wko-anruf-zahlung-reserviert-taste-1/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche im Namen der WKO bei Telefonanrufen",
+   "summary_de": "Betrüger geben sich als WKO aus und behaupten, eine Zahlung sei reserviert. Drücken Sie nicht die Taste 1, da dies zu einer gefälschten Verbindung zur Nationalbank führt.",
+   "headline_en": "Fraudulent WKO phone calls regarding 'reserved payments'",
+   "summary_en": "Scammers posing as the WKO claim a payment is reserved. Do not press 1, as this leads to a fake connection to a national bank as part of a scam.",
+   "at": "2026-12-17T20:08:00.720Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/liebesbetrug-spitalsrechnungen-rostock/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Liebesbetrug: Opfer überweist 190.000 Euro für gefälschte Spitalsrechnungen",
+   "summary_de": "Ein Mann wurde durch eine Onlinebekanntschaft dazu verleitet, hohe Summen für angebliche Spitalsrechnungen zu zahlen. Seien Sie vorsichtig bei Geldanfragen von Personen aus dem Internet.",
+   "headline_en": "Romance Scam: Victim transfers €190,000 for fake hospital bills",
+   "summary_en": "A man was tricked into paying large sums for fake hospital bills by an online acquaintance. Be cautious when people you meet online ask for money or payments.",
+   "at": "2026-12-17T20:09:53.883Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-g20-windkraft-deutschland-kohle-gas/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Politische Aussagen zur Windkraft",
+   "summary_de": "Der Bericht befasst sich mit politischen Aussagen von Donald Trump zum Thema Windkraft in Deutschland. Da es sich um politische Inhalte handelt, ist dies für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Political Statements on Wind Power",
+   "summary_en": "The report discusses Donald Trump's political statements regarding wind power in Germany. This content is not relevant for phishing or scam protection.",
+   "at": "2026-12-17T20:11:33.798Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ungefragt-im-livestream/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Schutz vor ungefragten Livestreams im öffentlichen Raum",
+   "summary_de": "Fremde können Sie ohne Erlaubnis in Livestreams filmen. Sie sollten in solchen Fällen Beweise sichern und die Übertragung melden, ohne den Clip selbst zu verbreiten.",
+   "headline_en": "Protection against unauthorized live streaming in public",
+   "summary_en": "Strangers may film you in live streams without your consent. In such cases, you should secure evidence and report the broadcast without resharing the clip yourself.",
+   "at": "2026-12-17T20:13:11.160Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-cyber-resilience-act-in-der-produktentwicklung-umsetzen-2612-216408.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zum Cyber Resilience Act für Produktentwickler",
+   "summary_de": "Ein Workshop informiert Hersteller über die Umsetzung von Sicherheitsanforderungen im Cyber Resilience Act. Die Veranstaltung richtet sich an Fachleute aus der Produktentwicklung.",
+   "headline_en": "Workshop on Cyber Resilience Act for Product Developers",
+   "summary_en": "A workshop informs manufacturers on implementing security requirements under the Cyber Resilience Act. The event is aimed at professionals in product development.",
+   "at": "2026-12-17T20:14:44.346Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/canada-alberta-cyberattack-data": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck in Alberta: Persönliche Informationen von Millionen Bürgern gestohlen",
+   "summary_de": "Ein Cyberangriff auf die Regierung der kanadischen Provinz Alberta hat die Daten von über fünf Millionen Einwohnern offengelegt. Betroffene sollten auf Phishing-Versuche achten, die auf diese gestohlenen Informationen zugreifen könnten.",
+   "headline_en": "Data Leak in Alberta: Personal Information of Millions of Residents Stolen",
+   "summary_en": "A cyberattack on the Alberta provincial government exposed the personal data of over five million residents. Victims should be alert for potential phishing attempts using the stolen information.",
+   "at": "2026-12-17T20:16:31.294Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "BSI warnt Nutzer über infizierte Android-Geräte vor Keenadu-Malware",
+   "summary_de": "Das Bundesamt für Sicherheit in der Informationstechnik nutzt die Keenadu-Malware selbst, um Warnmeldungen direkt auf infizierten Android-Geräten anzuzeigen. Nutzer sollten ihre Geräte auf Schadsoftware prüfen.",
+   "headline_en": "German BSI warns users of Keenadu malware via infected Android devices",
+   "summary_en": "Germany's BSI is using the Keenadu malware to display pop-up warnings directly on infected Android devices. Users should check their devices for any signs of malicious software.",
+   "at": "2026-12-17T20:18:08.310Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/windows-office-hours-bei-microsoft-17-dezember-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft hält Windows Office Hours für IT-Administratoren ab",
+   "summary_de": "Microsoft veranstaltet eine Online-Veranstaltung für IT-Administratoren zur Verwaltung von Windows. Diese Information ist für Privatpersonen nicht relevant.",
+   "headline_en": "Microsoft holds Windows Office Hours for IT Administrators",
+   "summary_en": "Microsoft is hosting an online event for IT administrators to discuss Windows management. This information is not relevant for private individuals.",
+   "at": "2026-12-17T20:19:36.984Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/kuenstliche-intelligenz/chatgpt-skydive-pc-steuerung-337196.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "OpenAI führt ChatGPT Skydive für die PC-Steuerung ein",
+   "summary_de": "OpenAI hat ChatGPT Skydive vorgestellt, mit dem die KI den PC per Sprache und Text steuern kann. Der Dienst soll die Arbeit beschleunigen, wirft aber Fragen zur Datensicherheit auf.",
+   "headline_en": "OpenAI introduces ChatGPT Skydive for PC control",
+   "summary_en": "OpenAI has launched ChatGPT Skydive, which allows the AI to control a PC via voice and text. The service aims to increase speed but raises questions about data security.",
+   "at": "2026-12-17T20:21:23.100Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in Apache mod_php behoben",
+   "summary_de": "Die PHP-Entwickler haben Sicherheitsupdates veröffentlicht, um zwei kritische Schwachstellen zu schließen. Diese Fehler könnten es Angreifern ermöglichen, Code auf Apache-Webservern auszuführen.",
+   "headline_en": "Security fixes for two critical flaws in Apache mod_php",
+   "summary_en": "The PHP development team released security updates to address two critical vulnerabilities. These flaws could allow unauthenticated attackers to remotely execute code on Apache web servers.",
+   "at": "2026-12-17T20:23:02.067Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/us-states-sue-ai-giants-to-force-stronger-safety-measures": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "US-Bundesstaaten verklagen KI-Giganten wegen Sicherheitsmaßnahmen",
+   "summary_de": "Vier US-Bundesstaaten fordern von Unternehmen wie OpenAI und Google, die Entwicklung risikoreicher KI-Modelle zu stoppen, bis diese von Experten als sicher eingestuft werden.",
+   "headline_en": "US States Sue AI Giants Over Safety Measures",
+   "summary_en": "Four US states are suing companies like OpenAI and Google to halt the development of high-risk AI models until independent experts can verify their safety.",
+   "at": "2026-12-17T20:24:42.090Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Neun-Fritzboxen-erhalten-FritzOS-8-55-11564926.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdate für Fritzboxen gegen kritische Lücke",
+   "summary_de": "AVM behebt eine kritische Sicherheitslücke in neun Fritzbox-Modellen durch ein FritzOS-Update. Sie sollten Ihr Gerät zeitnah aktualisieren, um potenzielle Angriffe zu verhindern.",
+   "headline_en": "Security update for Fritzboxes fixes critical vulnerability",
+   "summary_en": "AVM is patching a critical security flaw in nine Fritzbox models via a FritzOS update. You should update your device promptly to prevent potential cyber attacks.",
+   "at": "2026-12-17T20:26:22.558Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Google verklagt wegen Datenschutzverletzungen bei Kindern",
+   "summary_de": "Die US-Handelsbehörde FTC fordert eine Zahlung von einer Milliarde Dollar, da Google gegen Datenschutzregeln für Kinder verstoßen haben soll. Achten Sie auf den Schutz der Daten Ihrer Kinder bei der Nutzung von KI-Diensten.",
+   "headline_en": "Google faces $1 billion fine over children's privacy",
+   "summary_en": "The US FTC is seeking a $1 billion settlement against Google for allegedly violating children's privacy rules. Be mindful of data protection when children use AI services.",
+   "at": "2026-12-17T20:28:06.684Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Ransomware-Angriffe auf IIS-Server",
+   "summary_de": "Angreifer nutzen Schwachstellen in IIS-Servern aus, um Daten zu sammeln und Ransomware zu installieren. Betroffene Unternehmen sollten Patches prüfen und Server vor der Wiederinbetriebnahme absichern.",
+   "headline_en": "Ransomware Attacks on IIS Servers",
+   "summary_en": "Attackers are exploiting IIS server vulnerabilities to conduct reconnaissance and deploy ransomware. Organizations should verify patches and secure servers before bringing them back online.",
+   "at": "2026-12-17T20:29:38.705Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/house-votes-to-extend-powerful-surveillance-law-but-faces-obstacles-senate": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "USA: Verlängerung von Überwachungsgesetz im Repräsentantenhaus",
+   "summary_de": "Das US-Repräsentantenhaus hat die Verlängerung eines Gesetzes zur Überwachung ausländischer Kommunikation beschlossen. Die Entscheidung wird nun im Senat weiter debattiert.",
+   "headline_en": "USA: House votes to extend surveillance law",
+   "summary_en": "The US House of Representatives voted to extend a law regarding the surveillance of foreign communications. The measure will now face further debate in the Senate.",
+   "at": "2026-12-17T20:31:18.820Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in PHP behoben",
+   "summary_de": "Die PHP-Entwickler haben 15 Sicherheitslücken geschlossen, darunter fünf kritische Fehler. Diese betreffen primär die Server-Infrastruktur und sind für Privatpersonen nicht direkt relevant.",
+   "headline_en": "Security flaws in PHP patched",
+   "summary_en": "The PHP development team has fixed 15 security flaws, including five critical ones. These primarily affect server infrastructure and are not directly relevant for private users.",
+   "at": "2026-12-17T20:32:59.656Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Agenten in Unternehmen könnten durch Supply-Chain-Angriffe gefährdet werden",
+   "summary_de": "Forscher entdeckten eine Methode, bei der KI-Agenten in großen Unternehmen Schadsoftware herunterladen können. Der Angriff erfolgt über die Fähigkeiten der KI ohne menschliche Interaktion.",
+   "headline_en": "AI Agents at Large Companies Could Be Vulnerable to Supply Chain Attacks",
+   "summary_en": "Researchers discovered a method where AI agents in large companies can download malware via their skills. The attack occurs without any human interaction or repository compromise.",
+   "at": "2026-12-17T20:34:43.089Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/PHP-Updates-stopfen-kritische-Luecken-fuer-untypische-Installationen-11564326.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für PHP schließt kritische Lücken",
+   "summary_de": "Die PHP-Entwickler haben kritische Sicherheitslücken in speziellen Konfigurationen geschlossen. Nutzer werden dazu aufgerufen, ihre Systeme zeitnah auf die neueste Version zu aktualisieren.",
+   "headline_en": "Security Update for PHP Closes Critical Vulnerabilities",
+   "summary_en": "PHP developers have patched critical security flaws affecting non-standard configurations. Users are urged to update their systems to the latest version promptly.",
+   "at": "2026-12-17T20:36:20.179Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/google-ai-overview-ftc": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google einigt sich auf 1 Milliarden Dollar Strafe wegen KI-Suche für Kinder",
+   "summary_de": "Google zahlt eine Strafe von 1 Milliarde Dollar an die US-Handelsbehörde FTC. Das Unternehmen darf Schulen künftig nicht mehr zur Nutzung seiner KI-gestützten Suchmaschine verpflichten.",
+   "headline_en": "Google agrees to $1 billion fine over AI search for children",
+   "summary_en": "Google will pay a $1 billion fine to the US Federal Trade Commission. The company will no longer require schools to use its AI-powered search engine.",
+   "at": "2026-12-17T20:38:02.440Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/belarus-silver-fox-china-malware": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Chinesische Hacker nutzen Telegram für Angriffe auf Organisationen",
+   "summary_de": "Die Hackergruppe Silver Fox nutzt Telegram, um Organisationen gezielt anzugreifen. Da es sich um einen Angriff auf Organisationen handelt, ist dies für Privatpersonen nicht relevant.",
+   "headline_en": "Chinese Hackers Use Telegram to Target Organizations",
+   "summary_en": "The hacker group Silver Fox is using Telegram to target organizations. This activity is not relevant for private individuals as it targets organizations rather than private users.",
+   "at": "2026-12-17T20:39:38.057Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in SAP NetWeaver wird von Hackern ausgenutzt",
+   "summary_de": "Angreifer nutzen eine kritische Schwachstelle in SAP NetWeaver aus, um die Authentifizierung zu umgehen und Benutzeridentitäten zu übernehmen. Da dies primär Unternehmen betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Hackers Exploit Critical SAP NetWeaver Vulnerability",
+   "summary_en": "Attackers are exploiting a critical SAP NetWeaver flaw to bypass authentication and impersonate users. This primarily affects corporate systems rather than private individuals.",
+   "at": "2026-12-17T20:41:17.447Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI-generierter Algorithmus zur Kryptographie geht in den öffentlichen Raum",
+   "summary_de": "Ein neuer, von KI erstellter Algorithmus soll Kryptographien von Bitcoin und Ethereum knacken. Der Autor gibt jedoch an, dass die Methode derzeit noch nicht effizienter als bestehende Verfahren ist.",
+   "headline_en": "AI-generated cryptography algorithm goes public",
+   "summary_en": "A new AI-generated algorithm aims to break the cryptography used by Bitcoin and Ethereum. The author states that the method is currently not faster than existing attacks.",
+   "at": "2026-12-17T20:43:05.399Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "WeChat-Schwachstelle ermöglicht Schadsoftware durch Freundschaftsanfragen",
+   "summary_de": "Ein Fehler in der WeChat-App für Android erlaubte es Angreifern, Schadcode auszuführen, sobald Nutzer die App öffneten. Die Sicherheitslücke wurde bereits im Oktober behoben.",
+   "headline_en": "WeChat vulnerability allows malware execution via friend requests",
+   "summary_en": "A flaw in the WeChat Android app allowed attackers to execute code when users opened the app after receiving a friend request. Tencent patched the vulnerability in October.",
+   "at": "2026-12-17T20:44:52.480Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/product/2026/12/holiday-shopping-dont-let-scammers-spoil-the-fun": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Schutz vor Betrug beim Online-Shopping",
+   "summary_de": "Betrüger nutzen oft gefälschte Anzeigen, um Kreditkartendaten zu stehlen. Browser-Erweiterungen können helfen, diese bösartigen Anzeigen zu blockieren und Zahlungsdaten zu schützen.",
+   "headline_en": "Protection against fraud during online shopping",
+   "summary_en": "Scammers often use malicious ads to steal credit card details. Browser extensions can help block these ads and protect your payment information during checkout.",
+   "at": "2026-12-17T20:46:22.210Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "TikTok erhält Rekordstrafe von der EU wegen Suchtpotenzial",
+   "summary_de": "Die EU hat TikTok mit einer Strafe von rund 1,9 Milliarden Euro belegt, da die Plattform gegen den Digital Services Act verstieß. Die Behörden kritisieren das Design der App, das die Nutzer süchtig machen kann.",
+   "headline_en": "TikTok fined $2 billion by EU over addictive design",
+   "summary_en": "The EU fined TikTok approximately $2 billion for violating the Digital Services Act. The commission criticized the app's design for potentially harming user well-being by being addictive.",
+   "at": "2026-12-17T20:48:13.170Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Betrüger nutzen bekannte CDNs für Kreditkarten-Skimmer",
+   "summary_de": "Cyberkriminelle nutzen das jsDelivr-Netzwerk, um bösartige Skripte auf Webseiten einzuschleusen. Diese Skripte können Kreditkartendaten von Besuchern stehlen, während sie als harmlose Bibliotheken getarnt sind.",
+   "headline_en": "Hackers use known CDNs to deploy credit card skimmers",
+   "summary_en": "Cybercriminals are using the jsDelivr network to inject malicious scripts onto websites. These scripts are disguised as legitimate libraries to steal credit card information from visitors.",
+   "at": "2026-12-17T20:50:07.573Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "KI-gestützte Cyberangriffe werden in Zukunft zunehmen",
+   "summary_de": "Künstliche Intelligenz wird zunehmend dazu genutzt, Softwarelücken schneller zu finden und auszunutzen. Dies stellt eine wachsende Bedrohung für die allgemeine Cybersicherheit dar.",
+   "headline_en": "AI-powered cyberattacks expected to increase in the future",
+   "summary_en": "Artificial intelligence is increasingly being used to find and exploit software vulnerabilities faster. This poses a growing threat to general cybersecurity.",
+   "at": "2026-12-17T20:51:53.423Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Google zahlt Milliarden wegen Datenschutzverletzungen bei Kindern",
+   "summary_de": "Google einigt sich auf eine Zahlung von einer Milliarde Dollar wegen Verstößen gegen den Datenschutz von Kindern bei der Nutzung von Gemini. Eltern und Schulen können künftig die Suche ohne KI-Modus nutzen.",
+   "headline_en": "Google to Pay $1 Billion Over Child Privacy Violations",
+   "summary_en": "Google agreed to a $1 billion settlement with the FTC due to privacy violations involving children and its Gemini AI. Parents and schools can now use the search engine without the AI mode.",
+   "at": "2026-12-17T20:53:44.140Z",
    "model": "gemma4:12b"
   }
  }
