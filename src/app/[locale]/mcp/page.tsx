@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bot, Check, KeyRound, Server, ShieldAlert, Sh
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
+import { webRiskInUse } from "@/lib/webrisk-advisory";
 import { getDict, isLocale, locales } from "@/i18n";
 import { REPO_URL, SITE_URL } from "@/lib/seo";
 
@@ -82,6 +83,8 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
             <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
             <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>
             <p className="mt-6 measure text-[clamp(1.15rem,1.6vw,1.3rem)] leading-[1.6] text-muted">{p.lead}</p>
+            {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
+            {webRiskInUse() && <p className="mt-4 measure text-[15px] leading-snug text-muted">{t.hero.protectionNotice}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/${locale}/kontakt?topic=mcp_access`} className="focus-ring inline-flex items-center gap-2 border border-harpoon bg-harpoon min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold text-void">
                 {p.cta} <ArrowRight className="size-4" aria-hidden />

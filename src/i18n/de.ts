@@ -41,6 +41,8 @@ export const de: Dict = {
     button: "Prüfen",
     scanning: "Prüfung läuft",
     try: "Beispiel testen",
+    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
+    protectionNotice: "Google bemüht sich, möglichst genaue und aktuelle Informationen über unsichere Webseiten bereitzustellen. Google kann jedoch nicht garantieren, dass diese Informationen vollständig und fehlerfrei sind: Manche riskanten Seiten werden möglicherweise nicht erkannt, und manche sicheren Seiten werden möglicherweise irrtümlich als riskant eingestuft.",
     privacy: "Geprüfte Links werden nicht gespeichert. Ist ein Link gefährlich, zählen wir anonym nur seine Domain für die Liste aktueller Warnungen. Die Zielseite wird ausschließlich auf unserem Server geöffnet, niemals auf Ihrem Gerät.",
     examples: ["Gefälschtes PayPal", "Doppelgänger-Domain", "Wikipedia"],
     tabs: { url: "Link prüfen", message: "Nachricht prüfen", qr: "Screenshot / QR-Code" },
@@ -319,6 +321,23 @@ export const de: Dict = {
     label: "PRÜFBERICHT",
     score: "Risiko",
     verdicts: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich", unknown: "Keine Aussage möglich" },
+    // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
+    likelyDangerous: "Wahrscheinlich gefährlich",
+    // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
+    sourceListed: "GELISTET",
+    webRiskLead: {
+      url: "Google Web Risk führt diesen Link als mögliche Betrugsseite. Öffnen Sie ihn vorsichtshalber nicht und geben Sie keine Daten ein.",
+      message: "Google Web Risk führt einen Link in dieser Nachricht als mögliche Betrugsseite. Öffnen Sie vorsichtshalber keine Links, antworten Sie nicht und senden Sie weder Geld noch Codes.",
+    },
+    webRisk: {
+      title: "Hinweis von Google Web Risk",
+      types: {
+        SOCIAL_ENGINEERING: "Google Web Risk führt diese Adresse als mögliche Betrugsseite (Phishing).",
+        MALWARE: "Google Web Risk führt diese Adresse als Seite, die möglicherweise Schadsoftware verbreitet.",
+        UNWANTED_SOFTWARE: "Google Web Risk führt diese Adresse als Seite, die möglicherweise unerwünschte Programme anbietet.",
+      } as Record<string, string>,
+      learnMore: "Mehr erfahren",
+    },
     messageLead: {
       safe: "Wir haben in dieser Nachricht keine Anzeichen für Betrug gefunden. Bleiben Sie dennoch aufmerksam, da kein Scanner eine vollständige Sicherheit bieten kann.",
       suspicious: "Diese Nachricht weist mehrere typische Merkmale von Betrugsversuchen auf. Antworten Sie nicht, öffnen Sie keine Links und überweisen Sie kein Geld, bevor Sie die Nachricht überprüft haben.",

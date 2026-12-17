@@ -303,3 +303,14 @@ export async function runMailharpoon(url: string, depth: "fast" | "deep", ai: bo
     return { decision: null, probability: null, ms: Date.now() - start, tool_calls: [], error: e instanceof Error ? e.message : "failed" };
   }
 }
+
+/**
+ * Why this run may not use --mcp-url, or null when it may. A running service may ask Google Web Risk,
+ * and this benchmark stores every answer; Google's terms forbid keeping Web Risk results or using them
+ * as test labels (src/lib/webrisk-advisory.ts). Until answers name the threat lists they used, any
+ * remote service is refused.
+ */
+export function mcpUrlRefusal(mcpUrl: string | undefined): string | null {
+  if (!mcpUrl) return null;
+  return "--mcp-url is not allowed: a running service may answer with Google Web Risk results, which this benchmark would store. Run without --mcp-url (in-process, without Web Risk).";
+}

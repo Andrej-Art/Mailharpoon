@@ -19,6 +19,7 @@ import type { VisualData } from "@/lib/analyzers/visual";
 import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
+import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
 import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
@@ -90,8 +91,11 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const verdict = res?.verdict ?? "safe";
   const V = VERDICT[verdict];
   const noScore = verdict === "unknown";
+  // A "dangerous" verdict that only a Google Web Risk match makes is shown as "likely dangerous".
+  const likely = verdict === "dangerous" && Boolean(res?.restsOnWebRisk);
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
+  const advisory = webRiskAdvisory(state.layers);
 
   const lex = get<LexicalData>("lexical")?.data;
   const brand = get<BrandData>("brand")?.data;
@@ -154,10 +158,21 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
             <div className="flex items-center gap-3">
               {res ? <V.icon className={clsx("size-10 shrink-0", V.text)} strokeWidth={1.8} aria-hidden /> : <Loader2 className="size-10 shrink-0 animate-spin text-muted" aria-hidden />}
               <h2 className={clsx("text-[clamp(2rem,5vw,3rem)] leading-none font-bold tracking-tight", res && V.text)}>
-                {res ? r.verdicts[verdict] : "…"}
+                {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 text-body text-ink">{lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{likely ? r.webRiskLead[isMsg ? "message" : "url"] : lead[verdict]}</p>}
+            {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
+            {advisory && (
+              <div className="mt-4 rounded-[10px] border border-hairline bg-surface px-4 py-3 text-[15px]">
+                <p className="font-semibold text-ink">{r.webRisk.title}</p>
+                <p className="mt-1 text-ink-muted">{r.webRisk.types[advisory.type] ?? r.webRisk.types.SOCIAL_ENGINEERING}</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  <a href={advisory.learnMore} target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-4">{r.webRisk.learnMore} ↗</a>
+                  <a href={advisory.attribution.url} target="_blank" rel="noreferrer" className="text-ink-muted underline underline-offset-4">{advisory.attribution.text} ↗</a>
+                </p>
+              </div>
+            )}
 
             <div className="mt-6">
               <div className="mb-2 flex items-baseline justify-between text-sm font-semibold text-ink-muted">
@@ -284,7 +299,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                         const Icon = VERDICT[l.verdict].icon;
                         return <Icon className="size-4" aria-hidden />;
                       })()}
-                      {r.verdicts[l.verdict]}
+                      {l.verdict === "dangerous" && l.restsOnWebRisk ? r.likelyDangerous : r.verdicts[l.verdict]}
                     </span>
                     <span className="font-mono text-xs text-dim">
                       {l.verdict === "unknown" ? <span aria-hidden>–</span> : `${r.linkScore} ${l.score}/100`}
@@ -430,7 +445,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>
                   <span className={clsx(s.status === "hit" ? "text-bad" : s.status === "clean" ? "text-ok" : "text-dim")}>
-                    [{s.status.toUpperCase()}]
+                    [{s.name === WEB_RISK_SOURCE && s.status === "hit" ? r.sourceListed : s.status.toUpperCase()}]
                   </span>
                 </li>
               ))}

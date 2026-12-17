@@ -40,6 +40,8 @@ export const en = {
     button: "Check",
     scanning: "Checking",
     try: "Try an example",
+    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
+    protectionNotice: "Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.",
     privacy: "Checked links are not stored. If a link is dangerous, we anonymously count only its domain for the list of current warnings. The destination is opened exclusively on our server, never on your device.",
     examples: ["Fake PayPal", "Lookalike domain", "Wikipedia"],
     tabs: { url: "Check a link", message: "Check a message", qr: "Screenshot / QR code" },
@@ -318,6 +320,23 @@ export const en = {
     label: "SCAN_REPORT",
     score: "Risk",
     verdicts: { safe: "No risk found", suspicious: "Suspicious", dangerous: "Dangerous", unknown: "No verdict possible" },
+    // When only a Google Web Risk match makes the verdict "dangerous": Google requires a qualified warning.
+    likelyDangerous: "Likely dangerous",
+    // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
+    sourceListed: "LISTED",
+    webRiskLead: {
+      url: "Google Web Risk lists this link as a suspected scam site. To be safe, do not open it and do not enter any data.",
+      message: "Google Web Risk lists a link in this message as a suspected scam site. To be safe, do not open any links, do not reply and do not send money or codes.",
+    },
+    webRisk: {
+      title: "Note from Google Web Risk",
+      types: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists this address as a suspected scam site (phishing).",
+        MALWARE: "Google Web Risk lists this address as a site that may spread malware.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists this address as a site that may offer unwanted programs.",
+      } as Record<string, string>,
+      learnMore: "Learn more",
+    },
     messageLead: {
       safe: "We found no signs of a scam in this message. Please remain attentive, as no scanner can guarantee complete security.",
       suspicious: "This message has several characteristics typical of scams. Do not reply, click links or send money until you have verified it.",

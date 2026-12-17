@@ -15,6 +15,7 @@ import { wilson } from "@/lib/eval-stats";
 import { getThreatStats } from "@/lib/threat-stats";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang } from "@/lib/trends/store";
+import { webRiskInUse } from "@/lib/webrisk-advisory";
 
 // Matches the trends cache, so the list in the side window stays current.
 export const revalidate = 600;
@@ -154,6 +155,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="mt-5 flex measure items-start gap-2.5 text-[15px] leading-snug text-ink-muted">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden /> {t.hero.privacy}
               </p>
+              {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
+              {webRiskInUse() && <p className="mt-3 measure text-[14px] leading-snug text-ink-muted">{t.hero.protectionNotice}</p>}
               {threats && (
                 <p className="mt-5 flex items-center gap-2 border-t border-hairline pt-4 text-[15px] text-ink-muted lg:hidden">
                   <span className="size-2 rounded-full bg-danger" aria-hidden />

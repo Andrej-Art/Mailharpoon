@@ -15,6 +15,8 @@ export interface Signal {
   params?: Record<string, string | number>;
   /** Hard verdicts (blacklist hit) bypass the additive model. */
   override?: "malicious" | "benign";
+  /** Set on signals that rest on a Google Web Risk match (src/lib/webrisk-advisory.ts). */
+  basis?: "webrisk";
 }
 
 export interface LayerResult<T = unknown> {

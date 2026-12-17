@@ -17,7 +17,15 @@ export interface Fused {
   confidence: "low" | "medium" | "high";
   topSignals: Signal[];
   logit: number;
+  /**
+   * The verdict is "dangerous" only because of a Google Web Risk match: without it, it would not be.
+   * Google's terms then require a qualified warning ("likely dangerous"), see src/lib/webrisk-advisory.ts.
+   */
+  restsOnWebRisk?: boolean;
 }
+
+/** A signal that rests on a Google Web Risk match. */
+export const fromWebRisk = (s: Signal) => s.id === "webrisk_hit" || s.basis === "webrisk";
 
 // An unknown site with no evidence either way should land clearly in "safe" (~25).
 export const PRIOR = -1.0;
@@ -164,7 +172,12 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     .sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight))
     .slice(0, 8);
 
-  return { probability, score: Math.round(probability * 100), verdict, confidence, topSignals, logit };
+  const result: Fused = { probability, score: Math.round(probability * 100), verdict, confidence, topSignals, logit };
+  if (verdict === "dangerous" && raw.some(fromWebRisk)) {
+    const without = layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !fromWebRisk(s)) }));
+    if (fuse(without, opts).verdict !== "dangerous") result.restsOnWebRisk = true;
+  }
+  return result;
 }
 
 /** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
