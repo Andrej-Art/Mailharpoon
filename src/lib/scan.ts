@@ -65,7 +65,7 @@ const timeout = <T,>(p: Promise<T>, ms: number, fallback: T) =>
 
 const timedOut = (layer: LayerResult["layer"]): LayerResult => ({ layer, status: "error", ms: 0, signals: [], note: "timeout" });
 
-export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean }, emit: (e: ScanEvent) => void): Promise<Report> {
+export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string }, emit: (e: ScanEvent) => void): Promise<Report> {
   const started = Date.now();
   // Check the real destination, not the security gateway that rewrote the link.
   const pasted = parseTarget(raw);
@@ -105,7 +105,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     pageP.then((p) => {
       if (opts.intel === false) return push({ layer: "intel", status: "skipped", ms: 0, signals: [], note: "disabled" });
       const final = (p.data as PageData | undefined)?.finalUrl;
-      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : []), 6_000, timedOut("intel")).then(push);
+      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, timedOut("intel")).then(push);
     }),
     pageP,
     renderP,

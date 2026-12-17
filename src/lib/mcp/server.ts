@@ -18,6 +18,8 @@ export interface McpServerConfig {
   /** Called once per tool call before any work; returns a refusal when the caller is over its
    *  short-term rate limit ("rate") or its monthly quota ("quota"). */
   limit?: (kind: CheckKind) => LimitResult | Promise<LimitResult>;
+  /** Who is calling (the limiter's caller id), for the per-caller share of the Web Risk budget. */
+  caller?: string;
 }
 
 const INSTRUCTIONS = `Mailharpoon checks links and messages for phishing and scams before you act on them.
@@ -113,7 +115,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
       const refused = await refusal(config, depth, E);
       if (refused) return refused;
       try {
-        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai, intel: config.intel });
+        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai, intel: config.intel, caller: config.caller });
         return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
       } catch (e) {
         if (e instanceof InvalidUrlError) return fail(E.invalid);
@@ -141,7 +143,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
       const refused = await refusal(config, "message", E);
       if (refused) return refused;
       try {
-        const result = await checkMessage({ text, locale: language, ai: config.ai });
+        const result = await checkMessage({ text, locale: language, ai: config.ai, caller: config.caller });
         return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
       } catch (e) {
         if (e instanceof EmptyMessageError) return fail(E.empty);
