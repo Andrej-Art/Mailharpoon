@@ -20,11 +20,11 @@ import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
 import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
+import { whyNote } from "./report-why";
+import type { ScanState } from "./Scanner";
 
 /** The lead for a verdict that rests on Web Risk, by Google's threat type (phishing when unknown). */
 const webRiskLead = (texts: Record<string, string>, type: string | undefined) => texts[type ?? ""] ?? texts.SOCIAL_ENGINEERING;
-import { whyNote } from "./report-why";
-import type { ScanState } from "./Scanner";
 
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.

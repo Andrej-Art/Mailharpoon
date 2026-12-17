@@ -79,13 +79,23 @@ export interface MessageCheck {
 }
 
 const MESSAGE_SUMMARY = {
-  de: { denyWebRisk: "Wahrscheinlich ein Betrugsversuch ({score}/100): Google Web Risk führt einen Link als {threat}. Nicht antworten, keine Links öffnen, nichts bezahlen.", deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100).", unknown: "Die Nachricht ließ sich nicht ausreichend prüfen ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird." },
-  en: { denyWebRisk: "Likely a scam attempt ({score}/100): Google Web Risk lists a link as {threat}. Do not reply, open links or pay anything.", deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100).", unknown: "The message could not be checked well enough ({score}/100): verify the sender through a known channel before acting." },
+  de: { deny: "Betrugsversuch ({score}/100): nicht antworten, keine Links öffnen, nichts bezahlen.", ask: "Verdächtig ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird.", allow: "Keine Hinweise auf Betrug gefunden ({score}/100).", unknown: "Die Nachricht ließ sich nicht ausreichend prüfen ({score}/100): Absender über einen bekannten Weg prüfen, bevor gehandelt wird." },
+  en: { deny: "Scam attempt ({score}/100): do not reply, open links or pay anything.", ask: "Suspicious ({score}/100): verify the sender through a known channel before acting.", allow: "No signs of a scam found ({score}/100).", unknown: "The message could not be checked well enough ({score}/100): verify the sender through a known channel before acting." },
 } as const;
 
-const THREAT: Record<Locale, Record<string, string>> = {
-  de: { SOCIAL_ENGINEERING: "mögliche Betrugsseite", MALWARE: "Seite, die möglicherweise Schadsoftware verbreitet", UNWANTED_SOFTWARE: "Seite, die möglicherweise unerwünschte Software verbreitet" },
-  en: { SOCIAL_ENGINEERING: "a suspected scam site", MALWARE: "a site that may host malware", UNWANTED_SOFTWARE: "a site that may distribute unwanted software" },
+// A message that is "dangerous" only through a Google Web Risk match on one of its links: by
+// Google's threat type, qualified; only phishing is called a scam attempt.
+const MESSAGE_WEB_RISK: Record<Locale, Record<string, string>> = {
+  de: {
+    SOCIAL_ENGINEERING: "Wahrscheinlich ein Betrugsversuch ({score}/100): Google Web Risk führt einen Link als mögliche Betrugsseite. Nicht antworten, keine Links öffnen, nichts bezahlen.",
+    MALWARE: "Wahrscheinlich gefährliche Nachricht ({score}/100): Google Web Risk führt einen Link als Seite, die möglicherweise Schadsoftware verbreitet. Keine Links öffnen und nichts herunterladen.",
+    UNWANTED_SOFTWARE: "Wahrscheinlich gefährliche Nachricht ({score}/100): Google Web Risk führt einen Link als Seite, die möglicherweise unerwünschte Software verbreitet. Keine Links öffnen und nichts installieren.",
+  },
+  en: {
+    SOCIAL_ENGINEERING: "Likely a scam attempt ({score}/100): Google Web Risk lists a link as a suspected scam site. Do not reply, open links or pay anything.",
+    MALWARE: "Likely a harmful message ({score}/100): Google Web Risk lists a link as a site that may host malware. Do not open links and do not download anything.",
+    UNWANTED_SOFTWARE: "Likely a harmful message ({score}/100): Google Web Risk lists a link as a site that may distribute unwanted software. Do not open links and do not install anything.",
+  },
 };
 
 /** The decision for a message verdict. Too little checked ("unknown") is never "allow". */
@@ -108,7 +118,10 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     score: r.score,
     verdict: r.verdict,
     confidence: r.confidence,
-    summary: MESSAGE_SUMMARY[opts.locale][r.verdict === "unknown" ? "unknown" : decision === "deny" && r.restsOnWebRisk ? "denyWebRisk" : decision].replace("{score}", String(r.score)).replace("{threat}", THREAT[opts.locale][advisory?.type ?? ""] ?? THREAT[opts.locale].SOCIAL_ENGINEERING),
+    summary: (decision === "deny" && r.restsOnWebRisk
+      ? (MESSAGE_WEB_RISK[opts.locale][advisory?.type ?? ""] ?? MESSAGE_WEB_RISK[opts.locale].SOCIAL_ENGINEERING)
+      : MESSAGE_SUMMARY[opts.locale][r.verdict === "unknown" ? "unknown" : decision]
+    ).replace("{score}", String(r.score)),
     reasons: ranked.map((s) => ({ id: s.id, text: clipText(signalText(dict, s)), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
     checks_skipped: [...new Set(skipped)],

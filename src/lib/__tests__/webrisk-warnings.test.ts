@@ -78,7 +78,10 @@ describe("Web Risk warnings", () => {
     expect(v.advisory?.attribution).toEqual({ text: ADVISORY_TEXT, url: ADVISORY_URL });
     const malware = [intel([{ name: "Google Web Risk", status: "hit", detail: "MALWARE" }])];
     expect(agentVerdict({ ...input, result: fuse(malware), layers: malware }).summary).toMatch(/^Likely dangerous .*may host malware/);
-    expect(agentVerdict({ ...input, locale: "de", result: fuse(malware), layers: malware }).summary).toMatch(/möglicherweise Schadsoftware/);
+    expect(agentVerdict({ ...input, locale: "de", result: fuse(malware), layers: malware }).summary).toMatch(/möglicherweise Schadsoftware.*nichts herunterladen/);
+    expect(agentVerdict({ ...input, result: fuse(malware), layers: malware }).summary).toMatch(/do not download anything/);
+    const unwanted = [intel([{ name: "Google Web Risk", status: "hit", detail: "UNWANTED_SOFTWARE" }])];
+    expect(agentVerdict({ ...input, result: fuse(unwanted), layers: unwanted }).summary).toMatch(/unwanted software\. Do not open it and do not install anything/);
     const other = [intel([{ name: "URLhaus", status: "hit" }], [urlhausHit])];
     const w = agentVerdict({ ...input, result: fuse(other), layers: other });
     expect(w.summary).toMatch(/^Dangerous/);
