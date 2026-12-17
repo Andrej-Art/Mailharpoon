@@ -5,6 +5,7 @@ import { fuse } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { analyzeWording } from "./analyzers/message-model";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
+import { webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
 import { parseMessage } from "./text/parse";
 import { redact } from "./text/redact";
@@ -60,6 +61,8 @@ export async function runMessageScan(
             verdict: r.result.verdict,
             top: r.result.topSignals.slice(0, 3),
             domain: r.target!.registrable,
+            ...(webRiskMatch(r.layers) ? { webRisk: webRiskMatch(r.layers)! } : {}),
+            ...(r.result.restsOnWebRisk ? { restsOnWebRisk: true } : {}),
           };
           emit({ type: "link", link: summary });
           return { summary, report: r };
@@ -80,6 +83,8 @@ export async function runMessageScan(
       sigs.push({
         ...signal("links", `link_${result.verdict}`, w, { domain: res.summary.domain, score: result.score }),
         ...(malicious ? { override: "malicious" as const } : {}),
+        // A link that is dangerous only through Google Web Risk passes that on to the message.
+        ...(result.restsOnWebRisk ? { basis: "webrisk" as const } : {}),
       });
     }
     // One dangerous link decides; several safe links should not add up to a lot of trust.

@@ -35,6 +35,14 @@ const Confidence = z.enum(["low", "medium", "high"]);
 const ReasonSchema = z.object({ id: z.string(), text: z.string().max(300), weight: z.number() });
 const Request = z.enum(["password", "payment_card", "bank_details", "one_time_code", "crypto_wallet", "personal_data"]);
 
+const Advisory = z
+  .object({
+    type: z.string(),
+    learnMore: z.string().describe("Where the person can learn more about this kind of threat"),
+    attribution: z.object({ text: z.string(), url: z.string() }),
+  })
+  .describe("Set when Google Web Risk lists the link. Show the person the attribution (\"Advisory provided by Google\" with its link) and the learn-more link with the warning; the match is a suspicion, not a certainty.");
+
 const UrlOutput = z.object({
   decision: Decision.describe("allow: no signs of phishing; ask: check with the person first; deny: do not open, do not enter data"),
   score: z.number().describe("Risk 0-100; 35+ suspicious, 70+ dangerous"),
@@ -54,6 +62,7 @@ const UrlOutput = z.object({
   duration_ms: z.number(),
   engine_version: z.string(),
   unwrapped_from: z.string().optional().describe("Security gateway the link was unwrapped from"),
+  advisory: Advisory.optional(),
 });
 
 const MessageOutput = z.object({
@@ -67,6 +76,7 @@ const MessageOutput = z.object({
   checks_skipped: z.array(z.string()),
   duration_ms: z.number(),
   engine_version: z.string(),
+  advisory: Advisory.optional(),
 });
 
 const ERRORS = {

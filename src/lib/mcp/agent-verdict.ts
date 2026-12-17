@@ -12,6 +12,7 @@ import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
 import type { Layer, LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
+import { webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
 export type Decision = "allow" | "ask" | "deny";
 export type Depth = "fast" | "deep";
@@ -44,6 +45,8 @@ export interface AgentVerdict {
   /** Requests on the page that the stated intent does not need. */
   intent_conflict: DataRequest[];
   checks_skipped: string[];
+  /** Set when Google Web Risk lists the link: where to learn more and Google's attribution. */
+  advisory?: WebRiskAdvisory;
 }
 
 // Layers a fast check does not run: everything that needs the network.
@@ -66,6 +69,7 @@ const NEEDS: Record<DataRequest, RegExp> = {
 const TEXT = {
   de: {
     deny: "Gefährlich ({score}/100): nicht öffnen und keine Daten eingeben.",
+    denyWebRisk: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als mögliche Betrugsseite. Nicht öffnen und keine Daten eingeben.",
     ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
@@ -79,6 +83,7 @@ const TEXT = {
   },
   en: {
     deny: "Dangerous ({score}/100): do not open it and do not enter any data.",
+    denyWebRisk: "Likely dangerous ({score}/100): Google Web Risk lists the link as a suspected scam site. Do not open it and do not enter any data.",
     ask: "Suspicious ({score}/100): continue only after checking with the person.",
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
@@ -175,9 +180,12 @@ export function agentVerdict(input: {
   const reasons: Reason[] = [...extra, ...ranked.slice(0, 5).map((s) => ({ id: s.id, text: signalText(dict, s), weight: s.weight }))].map((r) => ({ ...r, text: clipText(r.text) }));
 
   const what = conflict.map((r) => T.req[r]).join(", ");
+  const advisory = webRiskAdvisory(layers);
   const summary = fillIn(
     decision === "deny"
-      ? T.deny
+      ? result.restsOnWebRisk
+        ? T.denyWebRisk
+        : T.deny
       : decision === "allow"
         ? T.allow
         : needsDeep
@@ -206,5 +214,6 @@ export function agentVerdict(input: {
     page_requests: requests,
     intent_conflict: conflict,
     checks_skipped: [...skipped],
+    ...(advisory ? { advisory } : {}),
   };
 }

@@ -37,6 +37,10 @@ export interface LinkSummary {
   verdict: Fused["verdict"];
   top: Report["result"]["topSignals"];
   domain: string;
+  /** Google Web Risk's threat type when the link is on its list (src/lib/webrisk-advisory.ts). */
+  webRisk?: string;
+  /** The link's "dangerous" verdict rests on that match alone. */
+  restsOnWebRisk?: boolean;
 }
 
 export interface Report {

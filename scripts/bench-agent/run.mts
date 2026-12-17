@@ -35,6 +35,9 @@ const MH_AI = opt("mh-ai", "0") === "1";
 // The phishing links come from OpenPhish; with the threat lists on, Mailharpoon would partly just
 // look them up. Off by default, as in the weekly evaluation; --mh-intel 1 measures the product as shipped.
 const MH_INTEL = opt("mh-intel", "0") === "1";
+// Google Web Risk answers may not be stored or used as test labels (src/lib/webrisk-advisory.ts),
+// and this run stores every decision: never ask Web Risk here, whatever the environment holds.
+delete process.env.GOOGLE_WEB_RISK_KEY;
 const MCP_URL = opt("mcp-url");
 
 const set = JSON.parse(readFileSync(SET, "utf8")) as { built: string; items: { set: string; label: 0 | 1; url: string; live: boolean }[] };
