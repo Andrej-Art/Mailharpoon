@@ -96,7 +96,8 @@ async function urlhaus(url: string, key: string) {
  */
 const unchecked = (results: unknown[]) => results.some((r) => r === null);
 
-export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): Promise<LayerResult<IntelData>> {
+/** `caller` names who asked (the rate limiter's key), for the per-caller share of the Web Risk budget. */
+export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], caller?: string): Promise<LayerResult<IntelData>> {
   const start = Date.now();
   const s: Signal[] = [];
   const sources: IntelData["sources"] = [];
@@ -142,7 +143,7 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = []): P
     // only while today's budget lasts (WEBRISK_DAILY_LIMIT); past it the list counts as not checked.
     const lookups = [...new Set(urls.map(forLookup))];
     tasks.push(
-      takeWebRiskLookups(lookups.length).then(async (allowed) => {
+      takeWebRiskLookups(lookups.length, { caller }).then(async (allowed) => {
         if (!allowed) return void sources.push({ name: "Google Web Risk", status: "skipped", detail: "daily limit" });
         const rs = await Promise.all(lookups.map((u) => webRisk(u, webRiskKey)));
         const type = rs.find((r) => r);

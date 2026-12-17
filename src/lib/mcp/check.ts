@@ -45,7 +45,7 @@ export interface UrlCheck extends AgentVerdict {
 }
 
 /** `intel: false` skips the threat lists (for measurements whose phishing links come from those lists). */
-export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean; intel?: boolean }): Promise<UrlCheck> {
+export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean; intel?: boolean; caller?: string }): Promise<UrlCheck> {
   const started = Date.now();
   let layers: LayerResult[];
   let result: Fused;
@@ -54,7 +54,7 @@ export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale
     layers = fastLayers(target);
     result = withEvidence(fuse(layers), layers, target.href);
   } else {
-    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel }, () => {});
+    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel, caller: opts.caller }, () => {});
     layers = report.layers;
     result = report.result;
   }
@@ -85,9 +85,9 @@ export function messageDecision(verdict: Fused["verdict"]): Decision {
   return verdict === "dangerous" ? "deny" : verdict === "suspicious" || verdict === "unknown" ? "ask" : "allow";
 }
 
-export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean }): Promise<MessageCheck> {
+export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean; caller?: string }): Promise<MessageCheck> {
   const started = Date.now();
-  const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai }, () => {});
+  const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai, caller: opts.caller }, () => {});
   const r = report.result;
   const decision = messageDecision(r.verdict);
   const dict = getDict(opts.locale);

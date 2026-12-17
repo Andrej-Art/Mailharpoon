@@ -15,7 +15,7 @@ export class EmptyMessageError extends Error {}
 
 export async function runMessageScan(
   raw: string,
-  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean },
+  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string },
   emit: (e: ScanEvent) => void,
 ): Promise<Report> {
   const started = Date.now();
@@ -52,7 +52,7 @@ export async function runMessageScan(
     const results = await Promise.all(
       targets.map(async (l) => {
         try {
-          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false }, () => {});
+          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false, caller: opts.caller }, () => {});
           const summary: LinkSummary = {
             url: r.target!.href,
             text: l.text,

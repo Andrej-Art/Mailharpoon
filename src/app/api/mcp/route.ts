@@ -62,6 +62,7 @@ const handler = createMcpHandler(({ authInfo }) => {
   return createMailharpoonMcpServer({
     ai: aiEnabled() && process.env.MCP_AI === "1",
     limit: (kind) => takeCheck(redisConfig() ? redisPipeline : null, caller, kind),
+    caller: caller?.id,
   });
 });
 

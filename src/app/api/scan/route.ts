@@ -37,7 +37,9 @@ export async function POST(req: Request) {
       const emit = (e: ScanEvent) => controller.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
       try {
         const report =
-          body.mode === "message" ? await runMessageScan(body.text, { locale: body.locale, ai }, emit) : await runScan(body.url, { locale: body.locale, ai }, emit);
+          body.mode === "message"
+            ? await runMessageScan(body.text, { locale: body.locale, ai, caller: limitKey(ip) }, emit)
+            : await runScan(body.url, { locale: body.locale, ai, caller: limitKey(ip) }, emit);
         // Counted after the response, for the list of currently circulating phishing domains.
         try {
           after(() => recordScan(report, ip));
