@@ -3,14 +3,14 @@
 //   npx tsx scripts/bench-agent/run.mts --set set.json --rows rows.jsonl --summary summary.json \
 //     [--arms claude_url_only,claude_fetch,claude_fetch_mailharpoon,mailharpoon_deep,mailharpoon_fast]
 //     [--model claude-opus-5-5] [--effort high] [--repeats 1] [--concurrency 4] [--max-usd 40] [--limit N]
-//     [--mh-intel 0|1] [--mh-ai 0|1] [--mcp-url …]   (refused for now, see mcpUrlRefusal in agent.ts; Mailharpoon runs in-process)
+//     [--mh-intel 0|1] [--mh-ai 0|1] [--mcp-url https://host/api/mcp]   (default: in-process; key from MAILHARPOON_MCP_KEY; stops if an answer rests on Web Risk)
 // All arms of one link run together, so they see the page at the same moment; fetch_page answers
 // are shared between the two fetching arms. Rows are appended as they finish; a stopped run keeps them.
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { createMailharpoonMcpServer } from "../../src/lib/mcp/server";
-import { anthropicCreate, ARMS, mcpUrlRefusal, costOf, isAgentArm, mcpToolsForClaude, runAgent, runMailharpoon, type Arm, type ArmResult } from "./agent";
+import { anthropicCreate, ARMS, WebRiskAbort, costOf, isAgentArm, mcpToolsForClaude, runAgent, runMailharpoon, type Arm, type ArmResult } from "./agent";
 import { markdown, summarize, type Row } from "./metrics";
 
 const args = process.argv.slice(2);
@@ -39,11 +39,7 @@ const MH_INTEL = opt("mh-intel", "0") === "1";
 // and this run stores every decision: never ask Web Risk here, whatever the environment holds.
 delete process.env.GOOGLE_WEB_RISK_KEY;
 const MCP_URL = opt("mcp-url");
-const refused = mcpUrlRefusal(MCP_URL);
-if (refused) {
-  console.error(refused);
-  process.exit(2);
-}
+
 
 const set = JSON.parse(readFileSync(SET, "utf8")) as { built: string; items: { set: string; label: 0 | 1; url: string; live: boolean }[] };
 const items = set.items.slice(0, Number(opt("limit", String(set.items.length))));
@@ -110,7 +106,14 @@ await Promise.all(
       const item = items[next++];
       for (let repeat = 0; repeat < REPEATS; repeat++) {
         const todo = arms.filter((a) => repeat === 0 || isAgentArm(a));
-        const results = await Promise.all(todo.map((a) => runArm(a, item.url)));
+        const results = await Promise.all(todo.map((a) => runArm(a, item.url))).catch((e) => {
+          // An answer rested on Google Web Risk: stop at once, before this link's rows are stored.
+          if (e instanceof WebRiskAbort) {
+            console.error(e.message);
+            process.exit(3);
+          }
+          throw e;
+        });
         todo.forEach((arm, i) => {
           const row: Row = { run_id: runId, arm, ...(isAgentArm(arm) ? { model: MODEL, effort: EFFORT } : {}), repeat, ...item, ...results[i] };
           spent += row.usd ?? 0;

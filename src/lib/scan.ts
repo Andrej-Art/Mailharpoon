@@ -41,6 +41,8 @@ export interface LinkSummary {
   webRisk?: string;
   /** The link's "dangerous" verdict rests on that match alone. */
   restsOnWebRisk?: boolean;
+  /** The threat lists the link check asked (src/lib/webrisk-advisory.ts, listsChecked). */
+  lists?: string[];
 }
 
 export interface Report {

@@ -51,5 +51,15 @@ export function webRiskAdvisory(layers: LayerResult[]): WebRiskAdvisory | null {
   return linked ? advisoryFor(linked) : null;
 }
 
+/**
+ * The threat lists a check actually asked (answered or failed), by name, without results. Lists
+ * that were not asked (no key, switched off, a fast check) are left out. MCP answers carry it as
+ * lists_checked, so a stored answer can show that it does not rest on Google Web Risk.
+ */
+export function listsChecked(layers: LayerResult[]): string[] {
+  const intel = layers.find((l) => l.layer === "intel")?.data as IntelData | undefined;
+  return (intel?.sources ?? []).filter((s) => s.status !== "skipped").map((s) => s.name);
+}
+
 /** Whether this installation asks Google Web Risk; then Google's protection notice must be shown. */
 export const webRiskInUse = (env: Record<string, string | undefined> = process.env) => Boolean(env.GOOGLE_WEB_RISK_KEY?.trim());
