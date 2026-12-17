@@ -23,6 +23,9 @@ import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
 import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
+/** The lead for a verdict that rests on Web Risk, by Google's threat type (phishing when unknown). */
+const webRiskLead = (texts: Record<string, string>, type: string | undefined) => texts[type ?? ""] ?? texts.SOCIAL_ENGINEERING;
+
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const OPTIONAL_LAYERS: Layer[] = ["render", "pagemodel", "redirect", "visual"];
@@ -165,7 +168,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 text-body text-ink">{likely ? r.webRiskLead[isMsg ? "message" : "url"] : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
             {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
             {advisory && (
               <div className="mt-4 rounded-[10px] border border-hairline bg-surface px-4 py-3 text-[15px]">

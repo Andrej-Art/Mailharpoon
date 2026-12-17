@@ -326,9 +326,18 @@ export const en = {
     listsUncheckedLead: "We found no signs of phishing on the page, but could not ask every threat list. Without that check we cannot say whether it is safe. Check the link again later.",
     // Status of a Google Web Risk match in the list of sources: listed, not a certain finding.
     sourceListed: "LISTED",
+    // By Google's threat type, always qualified.
     webRiskLead: {
-      url: "Google Web Risk lists this link as a suspected scam site. To be safe, do not open it and do not enter any data.",
-      message: "Google Web Risk lists a link in this message as a suspected scam site. To be safe, do not open any links, do not reply and do not send money or codes.",
+      url: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists this link as a suspected scam site. To be safe, do not open it and do not enter any data.",
+        MALWARE: "Google Web Risk lists this link as a site that may host malware. To be safe, do not open it and do not download anything.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists this link as a site that may distribute unwanted software. To be safe, do not open it and do not install anything from it.",
+      } as Record<string, string>,
+      message: {
+        SOCIAL_ENGINEERING: "Google Web Risk lists a link in this message as a suspected scam site. To be safe, do not open any links, do not reply and do not send money or codes.",
+        MALWARE: "Google Web Risk lists a link in this message as a site that may host malware. To be safe, do not open any links or attachments.",
+        UNWANTED_SOFTWARE: "Google Web Risk lists a link in this message as a site that may distribute unwanted software. To be safe, do not open any links and do not install anything.",
+      } as Record<string, string>,
     },
     webRisk: {
       title: "Note from Google Web Risk",

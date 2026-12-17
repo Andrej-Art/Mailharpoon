@@ -71,7 +71,12 @@ const NEEDS: Record<DataRequest, RegExp> = {
 const TEXT = {
   de: {
     deny: "Gefährlich ({score}/100): nicht öffnen und keine Daten eingeben.",
-    denyWebRisk: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als mögliche Betrugsseite. Nicht öffnen und keine Daten eingeben.",
+    // By Google's threat type, qualified; the advice fits the threat.
+    denyWebRisk: {
+      SOCIAL_ENGINEERING: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als mögliche Betrugsseite. Nicht öffnen und keine Daten eingeben.",
+      MALWARE: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als Seite, die möglicherweise Schadsoftware verbreitet. Nicht öffnen und nichts herunterladen.",
+      UNWANTED_SOFTWARE: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als Seite, die möglicherweise unerwünschte Software verbreitet. Nicht öffnen und nichts installieren.",
+    } as Record<string, string>,
     ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
@@ -86,7 +91,12 @@ const TEXT = {
   },
   en: {
     deny: "Dangerous ({score}/100): do not open it and do not enter any data.",
-    denyWebRisk: "Likely dangerous ({score}/100): Google Web Risk lists the link as a suspected scam site. Do not open it and do not enter any data.",
+    // By Google's threat type, qualified; the advice fits the threat.
+    denyWebRisk: {
+      SOCIAL_ENGINEERING: "Likely dangerous ({score}/100): Google Web Risk lists the link as a suspected scam site. Do not open it and do not enter any data.",
+      MALWARE: "Likely dangerous ({score}/100): Google Web Risk lists the link as a site that may host malware. Do not open it and do not download anything.",
+      UNWANTED_SOFTWARE: "Likely dangerous ({score}/100): Google Web Risk lists the link as a site that may distribute unwanted software. Do not open it and do not install anything.",
+    } as Record<string, string>,
     ask: "Suspicious ({score}/100): continue only after checking with the person.",
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
@@ -198,7 +208,7 @@ export function agentVerdict(input: {
   const summary = fillIn(
     decision === "deny"
       ? result.restsOnWebRisk
-        ? T.denyWebRisk
+        ? (T.denyWebRisk[advisory?.type ?? ""] ?? T.denyWebRisk.SOCIAL_ENGINEERING)
         : T.deny
       : decision === "allow"
         ? T.allow
