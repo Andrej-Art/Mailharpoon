@@ -20,6 +20,9 @@ import { fill, type Dict } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
 import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
+
+/** The lead for a verdict that rests on Web Risk, by Google's threat type (phishing when unknown). */
+const webRiskLead = (texts: Record<string, string>, type: string | undefined) => texts[type ?? ""] ?? texts.SOCIAL_ENGINEERING;
 import { whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
@@ -161,7 +164,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
               </h2>
             </div>
-            {res && <p className="mt-4 text-body text-ink">{likely ? r.webRiskLead[isMsg ? "message" : "url"] : lead[verdict]}</p>}
+            {res && <p className="mt-4 text-body text-ink">{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : lead[verdict]}</p>}
             {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
             {advisory && (
               <div className="mt-4 rounded-[10px] border border-hairline bg-surface px-4 py-3 text-[15px]">

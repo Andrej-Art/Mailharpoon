@@ -69,7 +69,8 @@ const NEEDS: Record<DataRequest, RegExp> = {
 const TEXT = {
   de: {
     deny: "Gefährlich ({score}/100): nicht öffnen und keine Daten eingeben.",
-    denyWebRisk: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als mögliche Betrugsseite. Nicht öffnen und keine Daten eingeben.",
+    denyWebRisk: "Wahrscheinlich gefährlich ({score}/100): Google Web Risk führt den Link als {threat}. Nicht öffnen und keine Daten eingeben.",
+    threat: { SOCIAL_ENGINEERING: "mögliche Betrugsseite", MALWARE: "Seite, die möglicherweise Schadsoftware verbreitet", UNWANTED_SOFTWARE: "Seite, die möglicherweise unerwünschte Software verbreitet" } as Record<string, string>,
     ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
@@ -83,7 +84,8 @@ const TEXT = {
   },
   en: {
     deny: "Dangerous ({score}/100): do not open it and do not enter any data.",
-    denyWebRisk: "Likely dangerous ({score}/100): Google Web Risk lists the link as a suspected scam site. Do not open it and do not enter any data.",
+    denyWebRisk: "Likely dangerous ({score}/100): Google Web Risk lists the link as {threat}. Do not open it and do not enter any data.",
+    threat: { SOCIAL_ENGINEERING: "a suspected scam site", MALWARE: "a site that may host malware", UNWANTED_SOFTWARE: "a site that may distribute unwanted software" } as Record<string, string>,
     ask: "Suspicious ({score}/100): continue only after checking with the person.",
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
@@ -195,7 +197,7 @@ export function agentVerdict(input: {
             : result.verdict === "safe" && conflict.length
               ? T.intentAsk
               : T.ask,
-    { score: result.score, what },
+    { score: result.score, what, threat: T.threat[advisory?.type ?? ""] ?? T.threat.SOCIAL_ENGINEERING },
   );
 
   return {
