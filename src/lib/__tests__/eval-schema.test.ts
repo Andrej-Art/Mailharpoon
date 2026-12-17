@@ -34,7 +34,14 @@ const on = (date: string) => {
 };
 const check = (data: unknown) => parseEvalResult(data, today);
 
+const counts = { drawn: 120, disallowed: 12, opened: 100, "unreachable:dns": 3, "unreachable:connection": 2, "unreachable:timeout": 2, "unreachable:5xx": 1, "unreachable:content": 0 };
+const withRobots = () => ({ population: "robots-allowed-v1", robots: { legit: { ...counts }, platform: { ...counts, drawn: 182, opened: 160 } } });
+
 describe("weekly evaluation schema", () => {
+  it("accepts a result with the robots.txt population and counts", () => {
+    expect(check({ ...good, ...withRobots() }).ok).toBe(true);
+  });
+
   it("accepts a complete result and every result stored in the repository", () => {
     expect(check(good).ok).toBe(true);
     const dir = path.resolve(__dirname, "../../../ml/eval-history");
@@ -60,6 +67,11 @@ describe("weekly evaluation schema", () => {
     ["a sample of zero", (d) => (d.sample.legitimate = 0)],
     ["a sample over 100,000", (d) => (d.sample.phishing = 100_001)],
     ["a checksum that is not SHA-256", (d) => (d.sources.legitimate.sha256 = "abc")],
+    ["an unknown population", (d) => Object.assign(d, { population: "all", robots: withRobots().robots })],
+    ["a population without robots counts", (d) => (d.population = "robots-allowed-v1")],
+    ["robots counts without a population", (d) => (d.robots = withRobots().robots)],
+    ["a negative robots count", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, legit: { ...withRobots().robots.legit, disallowed: -1 } } })],
+    ["an unknown robots field", (d) => Object.assign(d, withRobots(), { robots: { ...withRobots().robots, platform: { ...withRobots().robots.platform, html: 1 } } })],
   ];
   for (const [name, breakIt] of broken) {
     it(`rejects ${name}`, () => {

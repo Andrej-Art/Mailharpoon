@@ -46,9 +46,24 @@ const sourceEntry = (today: () => Date) =>
     sha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   });
 
+/** Counts of the robots.txt phase for one set of ordinary websites (scripts/eval-weekly.mts). */
+const n = z.number().int().min(0).max(100_000);
+const robotsCounts = z.strictObject({
+  drawn: n,
+  disallowed: n,
+  opened: n,
+  "unreachable:dns": n,
+  "unreachable:connection": n,
+  "unreachable:timeout": n,
+  "unreachable:5xx": n,
+  "unreachable:content": n.optional(),
+});
+
 export const evalResultSchema = (today: () => Date = () => new Date()) =>
   z.strictObject({
     date: day(today),
+    /** Which legitimate websites the false alarm rate is measured on; absent before robots.txt was respected. */
+    population: z.literal("robots-allowed-v1").optional(),
     sample: z.strictObject({ phishing: count, legitimate: count }),
     metrics,
     candidate: metrics.optional(),
@@ -61,7 +76,10 @@ export const evalResultSchema = (today: () => Date = () => new Date()) =>
       .optional(),
     /** The legitimate list and the phishing source of the run (from the data-branch build on). */
     sources: z.strictObject({ legitimate: sourceEntry(today), phishing: sourceEntry(today) }).optional(),
-  });
+    /** What the robots.txt phase drew, excluded and opened, per set (with population "robots-allowed-v1"). */
+    robots: z.strictObject({ legit: robotsCounts, platform: robotsCounts }).optional(),
+  })
+  .refine((r) => (r.population === undefined) === (r.robots === undefined), "population and robots go together");
 
 export type EvalResult = z.infer<ReturnType<typeof evalResultSchema>>;
 
