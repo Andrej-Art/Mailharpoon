@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-16T18:44:44.705Z",
+ "updated": "2026-12-17T00:39:03.454Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -7818,6 +7818,156 @@
    "headline_en": "Data breach of Julia programming language affects CI systems",
    "summary_en": "Hackers accessed the Julia programming language's CI systems and stole AWS keys and PyPI tokens. Maintainers confirmed that no software artifacts were tampered with during the breach.",
    "at": "2026-12-16T18:44:44.699Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/mc1594989-outlook-classic-wird-bis-2035-unterstuetzt/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft verlängert Support für Outlook Classic bis 2035",
+   "summary_de": "Microsoft unterstützt die klassische Outlook-Version für Windows bis mindestens 2035. Die Software wird dabei an den Microsoft Exchange Server SE angepasst.",
+   "headline_en": "Microsoft extends support for Outlook Classic until 2035",
+   "summary_en": "Microsoft has announced that support for the classic Outlook version on Windows will be extended until at least 2035. The software will be aligned with the Microsoft Exchange Server SE.",
+   "at": "2026-12-17T00:22:10.210Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/kritisches-php-sicherheits-update-kommt-17-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Kritisches PHP-Sicherheitsupdate angekündigt",
+   "summary_de": "Die PHP-Entwickler planen für den 17. Dezember 2026 ein wichtiges Sicherheitsupdate. Da dies primär Softwareentwickler betrifft, ist für Privatpersonen keine direkte Gefahr gegeben.",
+   "headline_en": "Critical PHP Security Update Announced",
+   "summary_en": "PHP maintainers have announced a critical security update for December 17, 2026. This primarily affects developers and does not pose a direct risk to private users.",
+   "at": "2026-12-17T00:23:26.532Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Luxusuhrenhersteller OMEGA",
+   "summary_de": "Hacker haben über eine Schwachstelle in einer Drittanbieter-Komponente auf persönliche Kundendaten von OMEGA zugegriffen. Achten Sie auf verdächtige Nachrichten und schützen Sie Ihre Konten.",
+   "headline_en": "Data Breach at Luxury Watchmaker OMEGA",
+   "summary_en": "Hackers accessed personal customer data of OMEGA by exploiting a vulnerability in a third-party component. Be alert for suspicious messages and secure your accounts.",
+   "at": "2026-12-17T00:24:37.553Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/16/google-suche-verlangt-nach-ergebnisseite-3-eine-anmeldung/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google fordert Anmeldung ab der dritten Ergebnisseite",
+   "summary_de": "Google verlangt Nutzern nun eine Anmeldung, wenn sie auf die dritte Seite der Suchergebnisse blättern. Dies dient dazu, automatisierte Web-Scraper und Bots zu blockieren.",
+   "headline_en": "Google requires login from the third search results page",
+   "summary_en": "Google now requires users to log in when browsing to the third page of search results. This measure is intended to block automated web scrapers and bots.",
+   "at": "2026-12-17T00:25:47.956Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Hostelworld gefährdet Buchungsdaten von Gästen",
+   "summary_de": "Bei der Buchungsplattform Hostelworld wurden Gästedaten durch einen IT-Sicherheitsfehler gestohlen. Betroffene Nutzer sollten auf verdächtige Nachrichten oder Anfragen zu ihren persönlichen Daten achten.",
+   "headline_en": "Hostelworld data breach exposes guest booking details",
+   "summary_en": "A security vulnerability at the booking platform Hostelworld allowed attackers to access guest information. Users should be cautious of suspicious messages or requests regarding their personal data.",
+   "at": "2026-12-17T00:27:01.552Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/warner-senate-intelligence-ai": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "US-Senatsausschuss plant Fokus auf KI-Sicherheit",
+   "summary_de": "Der neue Vorsitzende des US-Senatsausschusses für Geheimdienste plant eine Agenda, die sich stark auf künstliche Intelligenz und nationale Sicherheit konzentriert.",
+   "headline_en": "US Senate Intelligence Committee to focus on AI",
+   "summary_en": "The incoming chair of the Senate Intelligence Committee plans an agenda centered on artificial intelligence and national security for the upcoming year.",
+   "at": "2026-12-17T00:28:11.336Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Gruppen nutzen Sicherheitslücke in NemesIIS",
+   "summary_de": "Cyberkriminelle nutzen eine Sicherheitslücke in NemesIIS, um innerhalb einer Minute Ransomware zu installieren. Diese Warnung richtet sich primär an IT-Sicherheitsexperten und Unternehmen.",
+   "headline_en": "Ransomware Gangs Exploit NemesIIS Bug for Rapid Attacks",
+   "summary_en": "Cybercriminals are using a bug in NemesIIS to deploy ransomware within a minute of initial intrusion. This warning primarily concerns IT security professionals and corporate environments.",
+   "at": "2026-12-17T00:29:24.423Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei Reservierungsdienst Resy",
+   "summary_de": "Der Restaurant-Buchungsdienst Resy wurde nach verdächtigen Aktivitäten für mehrere Stunden offline genommen. Nutzer sollten vorsichtig sein, falls sie persönliche Daten auf der Plattform hinterlegt haben.",
+   "headline_en": "Security incident takes Resy booking service offline",
+   "summary_en": "The restaurant booking service Resy was taken offline for several hours following suspicious activity. Users should remain cautious if they have stored personal data on the platform.",
+   "at": "2026-12-17T00:30:33.897Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Australische Regierung diskutiert Cyberangriffe und KI",
+   "summary_de": "Die australische Regierung plant eine Diskussion über aktuelle Cyberangriffe und die Rolle von Künstlicher Intelligenz. Diese Meldung betrifft primär politische und staatliche Sicherheitsstrategien.",
+   "headline_en": "Australian Government Discusses Cyberattacks and AI",
+   "summary_en": "The Australian government plans to discuss recent cyberattacks and the role of artificial intelligence. This news primarily concerns political and national security strategies.",
+   "at": "2026-12-17T00:31:41.054Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in FortiWeb ermöglicht Erstellung von Admin-Konten",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in Fortinet FortiWeb aus, um Administrator-Accounts zu erstellen und Zugriff auf interne Anwendungen zu erhalten. Dies betrifft primär IT-Infrastrukturen von Unternehmen.",
+   "headline_en": "FortiWeb vulnerability allows hackers to create rogue admin accounts",
+   "summary_en": "Hackers are exploiting a Fortinet FortiWeb authentication bypass to create backdoor admin accounts and access internal applications. This primarily affects enterprise IT infrastructures.",
+   "at": "2026-12-17T00:32:52.781Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Hackerparagraph-Innenminister-wollen-Straffreiheit-fuer-IT-Sicherheitsforscher-11563738.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Reform des Computerstrafrechts für Sicherheitsforscher geplant",
+   "summary_de": "Die Innenministerkonferenz plant eine Reform des Computerstrafrechts. Ziel ist es, ethische Hacker vor Strafverfolgung zu schützen, wenn sie Sicherheitslücken aufdecken.",
+   "headline_en": "Proposed Reform of Computer Crime Laws for Security Researchers",
+   "summary_en": "The Interior Ministers Conference is planning a reform of computer crime laws. The goal is to protect ethical hackers from prosecution when they identify security vulnerabilities.",
+   "at": "2026-12-17T00:34:03.313Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Root-Zugriff",
+   "summary_de": "Eine Schwachstelle im Linux-Kernel erlaubt es unbefugten lokalen Nutzern, Administratorrechte zu erlangen. Dies betrifft vor allem IT-Systeme und Docker-Container.",
+   "headline_en": "Linux Kernel Flaw Allows Unprivileged Users to Gain Root Access",
+   "summary_en": "A vulnerability in the Linux kernel allows local users to gain root privileges. It can also be used to escape from Docker containers under certain conditions.",
+   "at": "2026-12-17T00:35:18.538Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in Cisco-Firewalls bekannt",
+   "summary_de": "Eine kritische Sicherheitslücke in Cisco-Firewall-Software ermöglicht es Hackern, die vollständige Kontrolle über betroffene Geräte zu übernehmen. Betroffene Unternehmen sollten die Software umgehend aktualisieren.",
+   "headline_en": "Critical Security Flaw in Cisco Firewalls Discovered",
+   "summary_en": "A high-severity vulnerability in Cisco firewall software allows hackers to take full control of affected devices. Companies should update their software immediately to stay protected.",
+   "at": "2026-12-17T00:36:29.902Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Klage gegen KI-Unternehmen wegen Sicherheitsrisiken",
+   "summary_de": "Mehrere US-Bundesstaaten verklagen Unternehmen wie OpenAI und Anthropic. Es wird vorgeworfen, dass Warnungen vor den Gefahren neuer KI-Modelle ignoriert wurden.",
+   "headline_en": "Lawsuit against AI giants over safety risks",
+   "summary_en": "Several US states are suing companies like OpenAI and Anthropic. The lawsuit claims these firms ignored internal warnings regarding the dangers of developing new AI models.",
+   "at": "2026-12-17T00:37:40.101Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in Cisco VPN-Firewalls wird aktiv ausgenutzt",
+   "summary_de": "Ein kritischer Fehler in Cisco-Firewalls ermöglicht es Angreifern, ohne Anmeldung Schadcode auszuführen. Betroffene Nutzer sollten sicherstellen, dass ihre Systeme auf dem neuesten Stand sind.",
+   "headline_en": "Critical Cisco VPN Firewall Flaw Actively Exploited",
+   "summary_en": "A critical vulnerability in Cisco firewalls allows remote attackers to execute code without login credentials. Users should ensure their systems are updated to the latest software version.",
+   "at": "2026-12-17T00:39:03.450Z",
    "model": "gemma4:12b"
   }
  }
