@@ -96,6 +96,10 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
   const byLayer = new Map(state.layers.map((l) => [l.layer, l]));
   const get = <T,>(l: Layer) => byLayer.get(l) as LayerResult<T> | undefined;
   const advisory = webRiskAdvisory(state.layers);
+  // A source that did not answer (failed, held back by a limit, or not set up) reads "not checked",
+  // as the privacy policy says; a Web Risk match reads "listed".
+  const sourceLabel = (name: string, status: string) =>
+    status === "error" || status === "skipped" ? t.checks.status.skipped : name === WEB_RISK_SOURCE && status === "hit" ? r.sourceListed : status.toUpperCase();
 
   const lex = get<LexicalData>("lexical")?.data;
   const brand = get<BrandData>("brand")?.data;
@@ -445,7 +449,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
                 <li key={s.name} className="flex items-center justify-between gap-2">
                   <span className="text-muted">{s.name}</span>
                   <span className={clsx(s.status === "hit" ? "text-bad" : s.status === "clean" ? "text-ok" : "text-dim")}>
-                    [{s.name === WEB_RISK_SOURCE && s.status === "hit" ? r.sourceListed : s.status.toUpperCase()}]
+                    [{sourceLabel(s.name, s.status)}]
                   </span>
                 </li>
               ))}
