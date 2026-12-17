@@ -37,8 +37,12 @@ export function evalCounts() {
   };
 }
 
-/** Every stored weekly evaluation, oldest first, read at build time for the methodology page. */
-export function evalHistory(): { date: string; sample?: { phishing: number; legitimate: number }; metrics: EvalMetric[]; candidate?: EvalMetric[] }[] {
+/**
+ * Every stored weekly evaluation, oldest first, read at build time for the methodology page.
+ * `population` names which legitimate websites the false alarm rate is measured on; runs without it
+ * opened every drawn website, runs with "robots-allowed-v1" only those whose robots.txt lets us in.
+ */
+export function evalHistory(): { date: string; population?: string; sample?: { phishing: number; legitimate: number }; metrics: EvalMetric[]; candidate?: EvalMetric[] }[] {
   const dir = join(process.cwd(), "ml", "eval-history");
   return readdirSync(dir)
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
