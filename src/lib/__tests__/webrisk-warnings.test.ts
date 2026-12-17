@@ -6,7 +6,7 @@ import { agentVerdict } from "@/lib/mcp/agent-verdict";
 import type { Report } from "@/lib/scan";
 import { signalText } from "@/lib/signal-text";
 import { sightings } from "@/lib/trends/store";
-import { ADVISORY_TEXT, ADVISORY_URL, advisoryFor, webRiskAdvisory, webRiskInUse } from "@/lib/webrisk-advisory";
+import { ADVISORY_TEXT, ADVISORY_URL, advisoryFor, listsChecked, webRiskAdvisory, webRiskInUse } from "@/lib/webrisk-advisory";
 
 // Google's "User warnings" guidelines for Web Risk (docs.cloud.google.com/web-risk/docs/user-warnings).
 
@@ -73,6 +73,21 @@ describe("Web Risk warnings", () => {
     const w = agentVerdict({ ...input, result: fuse(other), layers: other });
     expect(w.summary).toMatch(/^Dangerous/);
     expect(w.advisory).toBeUndefined();
+  });
+
+  it("names the threat lists a check asked, without results, and leaves out the ones not asked", () => {
+    const layers: LayerResult[] = [
+      { layer: "intel", status: "ok", ms: 1, signals: [], data: { sources: [{ name: "Google Web Risk", status: "skipped" }, { name: "URLhaus", status: "clean" }, { name: "Quad9", status: "error" }] } },
+    ];
+    expect(listsChecked(layers)).toEqual(["URLhaus", "Quad9"]);
+    // Held back by the daily budget: still named, so a used-up budget cannot be read from the answer.
+    const budget: LayerResult[] = [{ layer: "intel", status: "ok", ms: 1, signals: [], data: { sources: [{ name: "Google Web Risk", status: "skipped", detail: "daily limit" }, { name: "URLhaus", status: "clean" }] } }];
+    expect(listsChecked(budget)).toEqual(["Google Web Risk", "URLhaus"]);
+    expect(listsChecked([{ ...budget[0], data: { sources: [{ name: "Google Web Risk", status: "error" }] } }])).toEqual(["Google Web Risk"]);
+    expect(listsChecked([])).toEqual([]);
+    const input = { depth: "deep" as const, locale: "en" as const, checkedUrl: "https://x.test/", domain: "x.test" };
+    expect(agentVerdict({ ...input, result: fuse(webRiskOnly), layers: webRiskOnly }).lists_checked).toEqual(["Google Web Risk", "URLhaus"]);
+    expect(agentVerdict({ ...input, result: fuse(layers), layers }).lists_checked).toEqual(["URLhaus", "Quad9"]);
   });
 
   it("does not keep a verdict that rests on Web Risk in the list of dangerous domains", () => {
