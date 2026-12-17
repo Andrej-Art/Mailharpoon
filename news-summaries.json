@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-17T06:08:45.089Z",
+ "updated": "2026-12-17T13:58:48.647Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -7978,6 +7978,416 @@
    "headline_en": "Cyberattack on US Emergency Communications System",
    "summary_en": "The US Department of Justice is investigating a breach of its emergency communications system. Hackers exploited a vulnerability to gain unauthorized access.",
    "at": "2026-12-17T06:08:45.084Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-ex-mitarbeiter-werfen-openai-und-anthropic-abstriche-bei-der-sicherheit-vor-2612-216507.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsmängel bei KI-Modellen von OpenAI und Anthropic",
+   "summary_de": "Ehemalige Mitarbeiter werfen OpenAI und Anthropic vor, die Sicherheit ihrer KI-Modelle zugunsten des Wettbewerbs vernachlässigt zu haben. Dies betrifft primär die interne Entwicklung und technische Architektur.",
+   "headline_en": "Security flaws in AI models from OpenAI and Anthropic",
+   "summary_en": "Former employees claim that OpenAI and Anthropic may have compromised security to stay competitive. This primarily concerns internal development and technical architecture.",
+   "at": "2026-12-17T13:27:34.436Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/germany-android-malware-infection": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Deutschland nutzt Malware zur Warnung vor Infektionen auf Android-Tablets",
+   "summary_de": "Die deutsche Cybersicherheitsbehörde nutzt die Infrastruktur einer Malware auf günstigen Android-Tablets, um Besitzer per Pop-up-Warnung über Infektionen zu informieren.",
+   "headline_en": "Germany uses malware to alert users of infections on Android tablets",
+   "summary_en": "Germany's cybersecurity agency has taken over a malware's command infrastructure to send pop-up warnings to owners of cheap Android tablets about device infections.",
+   "at": "2026-12-17T13:28:20.193Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/save-europe-act-unterschriften-eu-kommission/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Unterschriftenaktion zum „Save Europe Act“ erreicht hohe Zahlen",
+   "summary_de": "Die Unterschriftenaktion zum „Save Europe Act“ hat bereits über 800.000 Einträge erreicht. Es wird geprüft, ob die EU-Kommission die Forderungen bei Erreichen einer Million Unterschriften prüfen muss.",
+   "headline_en": "Signatures for \"Save Europe Act\" reach high numbers",
+   "summary_en": "The \"Save Europe Act\" petition has surpassed 800,000 entries. It is being examined whether the EU Commission must act if the count reaches one million signatures.",
+   "at": "2026-12-17T13:29:15.430Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ghostbroker-android-malware-verschafft-sich-mit-linux-exploits-root-zugriff-2612-216504.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Android-Malware nutzt Sicherheitslücken für Root-Zugriff",
+   "summary_de": "Eine neue Malware nutzt über 130 Sicherheitslücken, um Root-Zugriff auf Android-Smartphones zu erlangen. Auch eine iOS-Variante wurde entdeckt, weshalb Sie Ihre Geräte aktuell halten sollten.",
+   "headline_en": "Android Malware Exploits Security Flaws for Root Access",
+   "summary_en": "A new malware uses over 130 exploits to gain root access on Android smartphones. An iOS variant also exists, so you should keep your devices updated to stay protected.",
+   "at": "2026-12-17T13:30:06.277Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Warnung vor gefälschten Bankanrufen zur Weihnachtszeit",
+   "summary_de": "Betrüger planen für die Weihnachtszeit eine Welle von gefälschten Bankanrufen. Seien Sie vorsichtig, da die Anzeige des Anrufers auch die korrekte Banknummer enthalten kann.",
+   "headline_en": "Warning: Fake bank calls expected during Christmas season",
+   "summary_en": "Scammers are planning a wave of fake bank calls during the Christmas period. Be cautious because the caller ID may still display the correct bank name and phone number.",
+   "at": "2026-12-17T13:30:57.839Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/container-sicherheit-im-praxistest-wie-fortigate-den-datenverkehr-zwischen-containern-absichert-2612-216452.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Test zur Container-Sicherheit mit Fortigate",
+   "summary_de": "Ein Fachartikel untersucht die Sicherheit von Datenverkehr zwischen Containern durch Fortigate. Der Text richtet sich primär an IT-Spezialisten und Systemadministratoren.",
+   "headline_en": "Container Security Test with Fortigate",
+   "summary_en": "A technical article examines how Fortigate secures data traffic between containers. This information is primarily intended for IT professionals and system administrators.",
+   "at": "2026-12-17T13:31:41.516Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft: Windows-Neuinstallation zur Behebung von Update-Fehlern möglich",
+   "summary_de": "Einige Nutzer könnten Windows neu installieren müssen, um Fehler bei der Installation des Sicherheitsupdates vom Dezember 2024 zu beheben. Dies betrifft technische Probleme beim Update-Prozess.",
+   "headline_en": "Microsoft: Windows reinstallation may be needed to fix update failures",
+   "summary_en": "Some users might need to reinstall Windows to resolve issues with the December 2024 security update. This affects technical failures during the update installation process.",
+   "at": "2026-12-17T13:32:32.282Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrüger nutzen gestohlene Hostelworld-Buchungsdaten für WhatsApp-Scams",
+   "summary_de": "Nach einem Datenleck bei Hostelworld erhalten Kunden betrügerische WhatsApp-Nachrichten mit ihren Buchungsdetails. Seien Sie vorsichtig bei Nachrichten von unbekannten Nummern zu diesem Thema.",
+   "headline_en": "Scammers use stolen Hostelworld booking data for WhatsApp scams",
+   "summary_en": "Following a data breach at Hostelworld, customers are receiving scam WhatsApp messages containing their booking details. Be cautious with messages from unknown numbers regarding bookings.",
+   "at": "2026-12-17T13:33:21.473Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117801393096757871": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der easybank zur Bestätigung der Mobilfunknummer",
+   "summary_de": "Betrüger versenden E-Mails, die eine Bestätigung der Mobilfunknummer für das Online-Banking der easybank fordern. Geben Sie keine Daten auf solche Anfragen hin an, da diese zur Kontosperrung drohen.",
+   "headline_en": "Phishing email posing as easybank to confirm mobile phone number",
+   "summary_en": "Scammers are sending emails claiming that a mobile number confirmation is required to keep easybank online banking active. Do not provide any personal data in response to such threats.",
+   "at": "2026-12-17T13:34:20.074Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/privacy/2026/12/your-private-conversation-could-end-up-on-someone-elses-apple-watch": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple pausiert KI-Funktionen wegen Datenschutzbedenken",
+   "summary_de": "Apple hat zwei KI-gesteuerte Funktionen pausiert, da diese während der Testphase private Gespräche von Fremden aufgezeichnet und zusammengefasst haben könnten.",
+   "headline_en": "Apple pauses AI features due to privacy concerns",
+   "summary_en": "Apple has paused two AI-powered features because beta tests showed they could potentially record and summarize private conversations of strangers.",
+   "at": "2026-12-17T13:35:03.178Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Windows-Kernel wird aktiv ausgenutzt",
+   "summary_de": "Microsoft warnt vor der Ausnutzung einer Schwachstelle im HTTP.sys-Treiber. Da dies primär IT-Infrastrukturen betrifft, sind private Nutzer kaum direkt betroffen.",
+   "headline_en": "Windows Kernel Flaw Actively Exploited by Attackers",
+   "summary_en": "Microsoft warns of an active exploit targeting a flaw in the HTTP.sys kernel driver. This primarily affects enterprise infrastructure rather than private users.",
+   "at": "2026-12-17T13:35:51.732Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/TeamViewer-Luecken-ermoeglichen-Rechteausweitung-und-Schreiben-von-Dateien-11564156.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in TeamViewer-Software behoben",
+   "summary_de": "TeamViewer hat Updates veröffentlicht, um Schwachstellen zu schließen, die eine Rechteausweitung und das Schreiben von Dateien ermöglichten. Nutzer sollten die Software auf den neuesten Stand bringen.",
+   "headline_en": "Security vulnerabilities in TeamViewer software patched",
+   "summary_en": "TeamViewer has released updates to fix vulnerabilities that allowed for privilege escalation and file writing. Users should update their software to the latest version.",
+   "at": "2026-12-17T13:36:33.865Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Gemini-Titanium-Googles-neue-Cyber-KI-findet-140-unbekannte-Chromium-Luecken-11564194.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Google nutzt neue KI zur Analyse von Sicherheitslücken",
+   "summary_de": "Google hat das KI-Modell Gemini Titanium entwickelt, um Schadsoftware zu analysieren und Sicherheitslücken in Chromium zu finden. Dies ist primär eine Nachricht für IT-Sicherheitsexperten.",
+   "headline_en": "Google uses new AI to analyze security vulnerabilities",
+   "summary_en": "Google developed the Gemini Titanium AI model to analyze malware and identify security flaws in Chromium. This news is primarily relevant for IT security professionals.",
+   "at": "2026-12-17T13:37:16.964Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/ki-modell-titanium-cybersicherheit-1779088": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google veröffentlicht KI-Modell Titanium zur Cybersicherheit",
+   "summary_de": "Google hat das KI-Modell Gemini Titanium vorgestellt, das speziell auf Cybersicherheit ausgerichtet ist. Es soll Sicherheitslücken identifizieren und die Abwehr von Angriffen verbessern.",
+   "headline_en": "Google launches Titanium AI model for cybersecurity",
+   "summary_en": "Google has introduced the Gemini Titanium AI model, which is specifically designed for cybersecurity. It aims to identify security vulnerabilities and improve defense against attacks.",
+   "at": "2026-12-17T13:37:58.786Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/smtp-auth-aus-bei-microsoft-365-drucker-und-scanner-per-smtply-per-oauth2-weiter-betreiben/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft schaltet SMTP-Authentifizierung mit Passwort ab",
+   "summary_de": "Microsoft deaktiviert bis Ende 2026 die Anmeldung per Benutzername und Passwort für Exchange Online. Betroffene Geräte wie Scanner oder Drucker müssen dann auf modernere Verfahren wie OAuth2 umgestellt werden.",
+   "headline_en": "Microsoft to disable SMTP authentication with passwords",
+   "summary_en": "Microsoft will disable SMTP authentication using usernames and passwords for Exchange Online by the end of 2026. Devices like scanners or printers will need to be switched to OAuth2.",
+   "at": "2026-12-17T13:38:44.777Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/irl-livestreams-wenn-die-blossstellung-von-passanten-zum-geschaeftsmodell-wird-2612-216443.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Problematik von IRL-Livestreams und Datenschutz",
+   "summary_de": "Der Bericht thematisiert die Bloßstellung von Passanten durch Live-Streams im öffentlichen Raum. Es wird untersucht, wie man sich gegen ungewollte Aufnahmen schützen kann.",
+   "headline_en": "Privacy issues with IRL livestreams",
+   "summary_en": "The report discusses the exposure of passers-by during live streams in public spaces. It examines how individuals can protect themselves against unwanted recordings.",
+   "at": "2026-12-17T13:39:29.767Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/dirty-wrap-acht-jahre-alte-root-luecke-im-tls-modul-des-linux-kernels-entdeckt-2612-216493.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Root-Zugriff",
+   "summary_de": "Eine seit 2018 bestehende Schwachstelle im Linux-Kernel erlaubt Angreifern einen schnellen Root-Zugriff. Dies betrifft vor allem IT-Systeme und die Ausbreitung in Containern.",
+   "headline_en": "Linux Kernel Vulnerability Allows Rapid Root Access",
+   "summary_en": "A long-standing vulnerability in the Linux kernel allows attackers to gain root access in seconds. This primarily affects IT infrastructure and container environments.",
+   "at": "2026-12-17T13:40:17.739Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/gmail-jaenner-2027-mailabruf/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Änderungen bei Gmail-Weiterleitungen ab Januar 2027",
+   "summary_de": "Google passt die Regeln für die Weiterleitung von E-Mails an. Sie sollten prüfen, ob Ihre bestehenden Einstellungen für externe Postfächer noch korrekt funktionieren.",
+   "headline_en": "Changes to Gmail forwarding starting January 2027",
+   "summary_en": "Google is updating its rules for email forwarding. You should check if your current settings for external mailboxes still work as expected.",
+   "at": "2026-12-17T13:41:00.800Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/gemini-titanium-googles-neue-security-ki-soll-astra-und-fable-schlagen-2612-216492.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google stellt neue KI für Sicherheitsforscher vor",
+   "summary_de": "Google hat mit Gemini Titanium eine neue KI-Variante für Sicherheitsforscher veröffentlicht. Das Tool dient dazu, Sicherheitslücken in Software schneller zu identifizieren.",
+   "headline_en": "Google introduces new AI for security researchers",
+   "summary_en": "Google has released Gemini Titanium, a new AI variant designed for security researchers. The tool is intended to help identify software vulnerabilities more quickly.",
+   "at": "2026-12-17T13:41:44.085Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Android-Malware GhostBroker nutzt zahlreiche Sicherheitslücken",
+   "summary_de": "Die Schadsoftware GhostBroker verbreitet sich über eine gefälschte Investment-Plattform und nutzt über 100 Sicherheitslücken, um Administratorrechte auf Android-Geräten zu erlangen.",
+   "headline_en": "GhostBroker Android malware exploits over 100 vulnerabilities",
+   "summary_en": "The GhostBroker malware spreads via a fake investment platform and uses over 100 exploits to gain root access on Android devices. Avoid suspicious investment apps and websites.",
+   "at": "2026-12-17T13:42:28.183Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue Malware auf Android und iOS zur Diebstahl von Kryptowährungen",
+   "summary_de": "Betrüger nutzen eine neue Schadsoftware auf Android- und iOS-Geräten, um Kryptowährungen zu stehlen. Die Malware wird über eine gefälschte Investment-Plattform namens AuroraEx verbreitet.",
+   "headline_en": "New Android and iOS malware targeting crypto savings",
+   "summary_en": "Cybercriminals are using new malware on Android and iOS devices to steal cryptocurrency. The malware is distributed through a fake investment platform called AuroraEx.",
+   "at": "2026-12-17T13:43:11.600Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/cve-2026-131524-bei-cisco-firewalls-asa-ftd-brennt-die-huette-cvss-10-0/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwere Sicherheitslücke in Cisco Firewalls entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke in Cisco ASA und FTD Firewalls wurde identifiziert. Diese Information richtet sich primär an IT-Administratoren zur Sicherung der Netzwerk-Infrastruktur.",
+   "headline_en": "Critical Security Flaw Discovered in Cisco Firewalls",
+   "summary_en": "A critical vulnerability has been identified in Cisco ASA and FTD firewall software. This information is primarily intended for IT administrators to secure network infrastructure.",
+   "at": "2026-12-17T13:43:58.904Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-Tools werden für Erpressung durch Deepfake-Nacktbilder genutzt",
+   "summary_de": "Betrüger nutzen KI-Tools aus dem Darknet, um aus einfachen Fotos pornografische Deepfakes zu erstellen. Diese Bilder werden häufig für Erpressungsversuche gegen Privatpersonen verwendet.",
+   "headline_en": "AI tools used for extortion via deepfake nude images",
+   "summary_en": "Scammers are using dark web AI tools to create pornographic deepfakes from single photos. These images are often used to blackmail and extort private individuals.",
+   "at": "2026-12-17T13:44:44.783Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/oracle24shell-24-jahre-alte-sicherheitsluecke-gefaehrdet-oracle-datenbankserver-2612-216483.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Oracle-Datenbankserver entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke in Oracle-Datenbankservern ermöglicht das Einschleusen von Schadcode. Da dies vor allem IT-Infrastrukturen betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Security Flaw Discovered in Oracle Database Servers",
+   "summary_en": "A critical vulnerability in Oracle Database Servers allows for the injection of malicious code. This primarily affects enterprise infrastructure and poses little risk to private individuals.",
+   "at": "2026-12-17T13:45:27.359Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/anmeldeprobleme-in-microsoft-365-17-12-2026/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Anmeldeprobleme bei Microsoft 365 in Europa",
+   "summary_de": "Einige Nutzer in Europa haben derzeit Schwierigkeiten bei der Anmeldung zu Microsoft 365 Anwendungen. Microsoft hat die Administratoren bereits über diese technischen Probleme informiert.",
+   "headline_en": "Login issues with Microsoft 365 in Europe",
+   "summary_en": "Some users in Europe are currently experiencing difficulties logging into Microsoft 365 applications. Microsoft has already informed administrators about these technical issues.",
+   "at": "2026-12-17T13:46:11.885Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-team/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Jahresrückblick von Mimikama",
+   "summary_de": "Der Verein Mimikama veröffentlicht einen Rückblick auf seine Aktivitäten im Jahr 2026. Dieser Beitrag enthält keine aktuellen Warnungen vor Phishing oder Betrugsmaschen.",
+   "headline_en": "Mimikama Annual Review",
+   "summary_en": "The Mimikama association published a review of its activities in 2026. This article does not contain any current warnings regarding phishing or scams.",
+   "at": "2026-12-17T13:46:51.323Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/betrugsanrufe-im-namen-der-wko/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche im Namen der Wirtschaftskammer Österreich",
+   "summary_de": "Betrüger nutzen automatisierte Anrufe, um sich als Wirtschaftskammer Österreich auszugeben und Zahlungen für Anmeldungen zu fordern. Legen Sie bei solchen Anrufen sofort auf.",
+   "headline_en": "Fraudulent calls impersonating the Austrian Economic Chamber",
+   "summary_en": "Scammers are using automated calls to impersonate the Austrian Economic Chamber and demand payments for registrations. Hang up immediately if you receive such a call.",
+   "at": "2026-12-17T13:47:34.003Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für die Programmiersprache PHP angekündigt",
+   "summary_de": "Die PHP-Foundation plant für den 17. Dezember 2026 ein wichtiges Sicherheitsupdate. Diese Aktualisierung behebt Schwachstellen in allen unterstützten Versionen der Programmiersprache.",
+   "headline_en": "Security update for PHP programming language announced",
+   "summary_en": "The PHP Foundation has scheduled a critical security release for December 17, 2026. This update will address vulnerabilities across all supported versions of the programming language.",
+   "at": "2026-12-17T13:48:21.787Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Barracuda Email-Gateways führt zu Sicherheitsrisiko",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in Barracuda-Geräten aus, um Root-Zugriff zu erlangen und Protokolle zu löschen. Ein Patch wurde bereits veröffentlicht, um die Systeme zu schützen.",
+   "headline_en": "Critical Flaw in Barracuda Email Gateways Exploited by Hackers",
+   "summary_en": "Attackers are exploiting a vulnerability in Barracuda Email Security Gateways to gain root access and delete logs. A patch has been released to address the security flaw.",
+   "at": "2026-12-17T13:49:09.804Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spionage-Gruppe TA393 zielt auf staatliche Sektoren im Golfgebiet ab",
+   "summary_de": "Die Hackergruppe TA393 führt gezielte Phishing-Angriffe gegen Regierungsbehörden und Energieunternehmen in den Emiraten und Saudi-Arabien durch. Da es sich um staatliche Akteure handelt, sind Privatpersonen kaum betroffen.",
+   "headline_en": "Espionage group TA393 targets strategic sectors in the Gulf region",
+   "summary_en": "The threat group TA393 is conducting targeted credential phishing against government and energy organizations in the UAE and Saudi Arabia. This activity primarily affects state entities.",
+   "at": "2026-12-17T13:50:07.801Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Angriffe-auf-22-Luecken-etwa-in-Cisco-ASA-FortiWeb-Veeam-und-SAP-11563882.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Angriffe auf Sicherheitslücken in Unternehmenssoftware gemeldet",
+   "summary_de": "Die US-Behörde CISA meldete Angriffe auf Schwachstellen in Software von Cisco, FortiWeb, Veeam und SAP. Diese Meldung betrifft primär IT-Infrastrukturen und Unternehmen.",
+   "headline_en": "Attacks on vulnerabilities in enterprise software reported",
+   "summary_en": "The US agency CISA reported attacks on vulnerabilities in software from Cisco, FortiWeb, Veeam, and SAP. This news primarily concerns IT infrastructure and corporate systems.",
+   "at": "2026-12-17T13:50:56.173Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/e-books/annas-archive-populaerste-schattenbibliothek-gibt-nach-vier-jahren-auf-337189.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schattenbibliothek Anna’s Archive geht offline",
+   "summary_de": "Die bekannte Schattenbibliothek Anna’s Archive ist nach vier Jahren nicht mehr erreichbar. Die Betreiber haben den Zugriff auf die Server und die Spendengelder verloren.",
+   "headline_en": "Shadow Library Anna’s Archive goes offline",
+   "summary_en": "The popular shadow library Anna’s Archive is no longer accessible after four years. The operators have lost access to their servers and donation funds.",
+   "at": "2026-12-17T13:51:37.002Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/gemini-fuer-kinder-google-zahlt-1-milliarde-us-dollar-rekordstrafe-2612-216479.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Google erhält Rekordstrafe wegen Gemini für Kinder",
+   "summary_de": "Die US-Handelsbehörde FTC verhängt Google eine Rekordstrafe, da der KI-Assistent Gemini für Kinder unter 13 Jahren ohne Erlaubnis freigeschaltet wurde. Achten Sie auf den Datenschutz Ihrer Kinder bei der Nutzung von KI-Anwendungen.",
+   "headline_en": "Google faces record fine over Gemini for children",
+   "summary_en": "The US FTC imposed a record fine on Google for allowing children under 13 to access the Gemini AI assistant without consent. Be mindful of data privacy when children use AI applications.",
+   "at": "2026-12-17T13:52:28.851Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim US-Justizministerium nach KI-gestütztem Angriff",
+   "summary_de": "Hacker haben Zugriff auf ein Notfall-Warnsystem des US-Justizministeriums erlangt und Telefonnummern sowie Textnachrichten von Mitarbeitern gestohlen. Das System wurde zur Sicherheit offline genommen.",
+   "headline_en": "Data breach at US Justice Department following AI-assisted attack",
+   "summary_en": "Hackers breached a US Justice Department emergency alert system and stole employee phone numbers and text communications. The system has been taken offline for security reasons.",
+   "at": "2026-12-17T13:53:17.715Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163381.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Root-Zugriff",
+   "summary_de": "Eine neue Schwachstelle namens Dirty Wrap erlaubt es Angreifern, Root-Rechte zu erlangen oder aus Docker-Containern auszubrechen. Diese Lücke betrifft primär Systemadministratoren und Entwickler.",
+   "headline_en": "Linux Kernel Vulnerability Allows Root Access",
+   "summary_en": "A new vulnerability called Dirty Wrap allows attackers to gain root privileges or escape from Docker containers. This issue primarily affects system administrators and developers.",
+   "at": "2026-12-17T13:54:00.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://grahamcluley.com/smashing-security-podcast-497/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-gesteuerte Hacker und Deepfake-Betrug im Fokus",
+   "summary_de": "Forscher untersuchen, wie Spiele KI-Hacker ablenken können. Zudem wird über den Missbrauch von KI zur Erstellung von Deepfakes und die Gefahr von Betrug in sozialen Medien berichtet.",
+   "headline_en": "AI-driven hackers and deepfake fraud in focus",
+   "summary_en": "Researchers are exploring how games can distract AI hackers. The report also covers the misuse of AI for deepfakes and the risks of scams on social media platforms.",
+   "at": "2026-12-17T13:54:52.928Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/patches-kommen-php-foundation-warnt-vor-kritischen-php-luecken-2612-216476.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in PHP werden behoben",
+   "summary_de": "Die PHP Foundation veröffentlicht Patches für kritische Sicherheitslücken in der Programmiersprache PHP. Diese Information richtet sich primär an IT-Verantwortliche und Entwickler.",
+   "headline_en": "Security patches for PHP vulnerabilities released",
+   "summary_en": "The PHP Foundation is releasing patches to address critical security vulnerabilities in the PHP programming language. This update primarily concerns IT professionals and developers.",
+   "at": "2026-12-17T13:55:33.325Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Drupal-Modul gefährdet Daten",
+   "summary_de": "Eine Sicherheitslücke im JSON:API-Modul von Drupal ermöglicht es Angreifern, geschützte Daten auszulesen. Betroffene Webseiten sollten umgehend auf die neuesten Sicherheitsupdates aktualisieren.",
+   "headline_en": "Security Flaw in Drupal Module Risks Data Exposure",
+   "summary_en": "A critical vulnerability in Drupal's JSON:API module allows attackers to access restricted site data. Affected websites should update to the latest security patches immediately.",
+   "at": "2026-12-17T13:56:19.930Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/windows-11-server-2025-out-of-band-hotpatch-updates-gegen-startprobleme/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Microsoft veröffentlicht Hotpatch-Updates für Windows 11 und Server 2025",
+   "summary_de": "Microsoft hat außerplanmäßige Updates veröffentlicht, um Startprobleme bei Windows 11 und Windows Server 2025 zu beheben. Diese Information richtet sich primär an Systemadministratoren.",
+   "headline_en": "Microsoft releases Hotpatch updates for Windows 11 and Server 2025",
+   "summary_en": "Microsoft has released out-of-band updates to fix potential startup issues on Windows 11 and Windows Server 2025. This update is primarily relevant for system administrators.",
+   "at": "2026-12-17T13:57:09.779Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Schwachstelle in Fortinet FortiWeb ermöglicht Administrator-Zugriff",
+   "summary_de": "Ein kritischer Fehler in der FortiWeb-Software erlaubt es Angreifern, unbefugten Administratorzugriff zu erlangen. Betroffene Unternehmen sollten die verfügbaren Sicherheitsupdates umgehend installieren.",
+   "headline_en": "Critical FortiWeb Flaw Allows Unauthorized Administrator Access",
+   "summary_en": "A critical vulnerability in FortiWeb software allows remote attackers to bypass authentication and gain administrator rights. Affected organizations should apply the available security patches.",
+   "at": "2026-12-17T13:58:01.849Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schweiz warnt vor Zunahme von Cyberangriffen auf kritische Infrastruktur",
+   "summary_de": "Die Schweizer Regierung meldet einen Anstieg von Cyberangriffen auf kritische Infrastrukturen. Experten vermuten, dass Hacker verstärkt KI-Agenten einsetzen, um diese Angriffe durchzuführen.",
+   "headline_en": "Switzerland warns of surge in cyberattacks on critical infrastructure",
+   "summary_en": "The Swiss government reports a spike in cyberattacks on critical infrastructure. Experts suspect that hackers are increasingly using AI agents to carry out these attacks.",
+   "at": "2026-12-17T13:58:48.644Z",
    "model": "gemma4:12b"
   }
  }
