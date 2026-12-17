@@ -2,8 +2,9 @@ name: Agent benchmark
 
 # Measures whether an AI agent decides about links better with Mailharpoon than without
 # (scripts/bench-agent/README.md). Started by hand only: every run costs API credit.
-# The link set and per-link rows go to the private data repository; the public repository only
-# receives the aggregate figures.
+# The link set, the per-link rows and the aggregate figures go to the private data repository only;
+# main is protected and takes no direct pushes. Figures to publish reach ml/eval-history/agent/ by a
+# reviewed pull request.
 on:
   workflow_dispatch:
     inputs:
@@ -30,7 +31,7 @@ on:
         default: "0"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   benchmark:
@@ -78,11 +79,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          mkdir -p ml/eval-history/agent
           mv data/agent-bench/set.json "data/agent-bench/$STAMP-set.json"
           npx tsx scripts/bench-agent/run.mts --set "data/agent-bench/$STAMP-set.json" \
             --arms "$ARMS" --model "$MODEL" --effort "$EFFORT" --repeats "$REPEATS" --max-usd "$MAX_USD" --mh-intel "$MH_INTEL" \
-            --rows "data/agent-bench/$STAMP-rows.jsonl" --summary "ml/eval-history/agent/$STAMP.json"
+            --rows "data/agent-bench/$STAMP-rows.jsonl" --summary "data/agent-bench/$STAMP-summary.json"
 
       - name: Store set and per-link rows (private)
         if: always()
@@ -92,13 +92,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add agent-bench || exit 0
           git diff --cached --quiet || git commit -m "Agent benchmark $STAMP"
+          # No "|| true": a push that fails turns the run red.
           git pull --rebase -q && git push
-
-      - name: Store aggregate result (public)
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ml/eval-history/agent || exit 0
-          git diff --cached --quiet || git commit -m "Agent benchmark $STAMP"
-          git push || true
