@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-18T18:38:42.205Z",
+ "updated": "2026-12-18T22:22:22.401Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9398,6 +9398,96 @@
    "headline_en": "Deloitte Data Breach: Information of nearly 390,000 employees exposed",
    "summary_en": "Attackers stole payroll data from nearly 390,000 employees at the consulting firm Deloitte. Affected individuals should be wary of phishing attempts seeking further personal details.",
    "at": "2026-12-18T18:38:42.199Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "FreshBooks nimmt Systeme wegen Sicherheitsbedrohung offline",
+   "summary_de": "Die Buchhaltungsplattform FreshBooks hat ihre Dienste vorübergehend abgeschaltet, um auf eine Sicherheitsbedrohung zu reagieren. Nutzer konnten zeitweise nicht auf ihre Konten zugreifen.",
+   "headline_en": "FreshBooks takes systems offline due to security threat",
+   "summary_en": "The accounting platform FreshBooks temporarily took its systems offline to respond to a security threat. Customers were unable to access their accounts for over 24 hours.",
+   "at": "2026-12-18T22:12:20.253Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf polnische Energieunternehmen",
+   "summary_de": "Die Energieunternehmen Orlen und Tauron wurden Opfer von Cyberangriffen. Diese haben den Verkauf an Tankstellen gestört und könnten zu einem Abfluss von Daten geführt haben.",
+   "headline_en": "Cyberattacks hit Polish energy giants",
+   "summary_en": "Energy companies Orlen and Tauron were targeted by cyberattacks. These incidents disrupted gas station sales and may have resulted in compromised data.",
+   "at": "2026-12-18T22:13:27.598Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in 1Password-Browser-Erweiterung gefährdet Daten",
+   "summary_de": "Eine Schwachstelle in der 1Password-Erweiterung könnte Namen, E-Mail-Adressen und Kreditkartendaten an beliebige Webseiten übertragen. Nutzer sollten die Erweiterung auf den neuesten Stand bringen.",
+   "headline_en": "Security Flaw in 1Password Browser Extension Could Leak Data",
+   "summary_en": "A vulnerability in the 1Password extension could leak names, email addresses, and credit card data to any website visited while the vault is unlocked. Users should update the extension.",
+   "at": "2026-12-18T22:14:42.191Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/italy-social-media-ban-children": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Italien plantet Gesetz zum Social-Media-Verbot für Kinder",
+   "summary_de": "Italien plant ein Gesetz, das Kindern unter 13 Jahren den Zugang zu sozialen Medien verbieten soll. Damit schließt sich das Land anderen Nationen an, die ähnliche Beschränkungen einführen.",
+   "headline_en": "Italy proposes social media ban for children under 13",
+   "summary_en": "Italy is planning a law to ban social media access for children under 13. This move aligns with several other countries implementing similar restrictions for minors.",
+   "at": "2026-12-18T22:15:58.934Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/hostelworld-breach-whatsapp-booking-scam": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Hostelworld ermöglicht WhatsApp-Betrug",
+   "summary_de": "Hacker haben Namen und Buchungsdetails von Gästen gestohlen. Betrüger nutzen diese Daten nun für WhatsApp-Nachrichten, um Reisende zu zusätzlichen Zahlungen zu überreden.",
+   "headline_en": "Hostelworld data breach enables WhatsApp booking scams",
+   "summary_en": "Hackers stole guest names and booking details from Hostelworld. Scammers are now using this data to send WhatsApp messages and trick travelers into paying for their bookings again.",
+   "at": "2026-12-18T22:17:10.275Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/fritzos-855-update-fuer-diese-9-router-1779381": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Update für Fritz!OS 8.55 veröffentlicht",
+   "summary_de": "Das Unternehmen AVM hat ein Update für neun Fritzbox-Modelle veröffentlicht. Die Aktualisierung verbessert vor allem die WLAN-Funktionen und die Menüführung.",
+   "headline_en": "Update released for Fritz!OS 8.55",
+   "summary_en": "AVM has released an update for nine Fritzbox models. The update primarily improves WLAN functionality and the menu interface.",
+   "at": "2026-12-18T22:18:20.297Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Viele-Luecken-erste-Exploits-Apple-Nutzer-sollten-dringend-patchen-11566672.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken bei Apple-Geräten: Update auf Version 27.3 empfohlen",
+   "summary_de": "Apple-Nutzer sollten ihre Geräte auf die Version 27.3 aktualisieren, um Sicherheitslücken zu schließen. Trotz des Updates existiert für iOS noch eine bekannte Zero-Day-Lücke.",
+   "headline_en": "Security vulnerabilities in Apple devices: Update to version 27.3 recommended",
+   "summary_en": "Apple users should update their devices to version 27.3 to patch security flaws. A known zero-day vulnerability still exists for iOS even after the update.",
+   "at": "2026-12-18T22:19:36.346Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue Schadsoftware SUOMIRAT verbreitet sich über ClickFix-Angriffe",
+   "summary_de": "Die Schadsoftware SUOMIRAT wird über manipulierte WordPress-Seiten und ClickFix-Angriffe verbreitet. Nutzer sollten vorsichtig sein, wenn sie auf Webseiten aufgefordert werden, Befehle in ihren Browsern auszuführen.",
+   "headline_en": "New SUOMIRAT malware spreads via ClickFix attacks",
+   "summary_en": "The SUOMIRAT backdoor is being deployed through compromised WordPress sites using ClickFix social engineering. Users should be cautious if websites prompt them to run commands in their browsers.",
+   "at": "2026-12-18T22:20:58.622Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Mitel-Telefonanlagen werden aktiv ausgenutzt",
+   "summary_de": "Angreifer nutzen Schwachstellen in Mitel MiCollab und MiVoice aus, um Fernsteuerung zu erlangen. Betroffene Unternehmen sollten die vom Hersteller bereitgestellten Sicherheits-Skripte sofort anwenden.",
+   "headline_en": "Hackers exploit security flaws in Mitel communication systems",
+   "summary_en": "Threat actors are exploiting vulnerabilities in Mitel MiCollab and MiVoice to gain remote access. Affected users should apply the manufacturer's hardening scripts to mitigate the risk.",
+   "at": "2026-12-18T22:22:22.396Z",
    "model": "gemma4:12b"
   }
  }
