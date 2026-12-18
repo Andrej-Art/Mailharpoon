@@ -5,6 +5,9 @@ name: Agent benchmark
 # The link set, the per-link rows and the aggregate figures go to the private data repository only;
 # main is protected and takes no direct pushes. Figures to publish reach ml/eval-history/agent/ by a
 # reviewed pull request.
+#
+# PAUSED: do not start until this workflow is hardened (separate jobs for measuring and storing, no
+# data repository key in the job that runs the agent and opens links). The job below is switched off.
 on:
   workflow_dispatch:
     inputs:
@@ -35,6 +38,8 @@ permissions:
 
 jobs:
   benchmark:
+    # Paused until the hardened workflow is merged; see the note at the top.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     # The keys for the private data repository live in this environment, which admits only main.
     environment: privat
