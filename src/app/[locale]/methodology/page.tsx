@@ -25,7 +25,7 @@ import {
 import card from "../../../../ml/model-card.json";
 import wordingCard from "../../../../ml/message-model-card.json";
 import kb from "@/lib/data/brand-kb.json";
-import { evalHistory, latestEval } from "@/lib/eval";
+import { evalHistory, loadLatestEval } from "@/lib/eval";
 import { PRIOR, fuse } from "@/lib/analyzers/fusion";
 import { signal } from "@/lib/analyzers/types";
 import { wilson } from "@/lib/eval-stats";
@@ -99,6 +99,8 @@ function H2({ children }: { children: React.ReactNode }) {
 export default async function Methodology({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  // From the branch eval-data when it is reachable and passes the schema, else the copy in the repository.
+  const { eval: latestEval } = await loadLatestEval();
   const t = getDict(locale);
   const m = t.methodology;
   const num = new Intl.NumberFormat(locale);

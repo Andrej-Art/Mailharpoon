@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import latest from "../../ml/eval-history/latest.json";
+import { parseEvalResult, type EvalResult } from "./eval-schema";
 
 export interface EvalMetric {
   threshold: number;
@@ -9,15 +10,40 @@ export interface EvalMetric {
   fpr: number;
 }
 
-/** `candidate` holds the scores of a fusion rule tested next to the live one, present from November 2026 on. */
-export const latestEval = latest as { date: string; sample: { phishing: number; legitimate: number }; metrics: EvalMetric[]; candidate?: EvalMetric[] };
+export type LatestEval = { date: string; sample: { phishing: number; legitimate: number }; metrics: EvalMetric[]; candidate?: EvalMetric[] };
 
-// The two verdict boundaries of the fusion: suspicious from 35, dangerous from 70.
-const at = (threshold: number) => latestEval.metrics.find((m) => m.threshold === threshold)!;
+/** The copy in the repository: `candidate` holds the scores of a fusion rule tested next to the live one, present from November 2026 on. */
+export const latestEval = latest as LatestEval;
+
+// Written by .github/workflows/weekly-eval.yml to the branch eval-data. Fixed in the code on
+// purpose (no environment variable): the figures on the site are a statement in our name.
+export const EVAL_DATA_URL = "https://raw.githubusercontent.com/Andrej-Art/Mailharpoon/eval-data/latest.json";
+
+/**
+ * The newest weekly evaluation: latest.json from the branch eval-data, read at render time and
+ * checked against the schema. When it cannot be fetched or does not fit, the copy in the
+ * repository is shown.
+ */
+export async function loadLatestEval(fetchImpl: typeof fetch = fetch): Promise<{ eval: LatestEval; from: "eval-data" | "repository" }> {
+  try {
+    const res = await fetchImpl(EVAL_DATA_URL, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10_000) } as RequestInit);
+    if (res.ok) {
+      const parsed = parseEvalResult(await res.json());
+      // The branch must not turn the clock back: an older run than the repository copy is ignored.
+      if (parsed.ok && parsed.value.date >= latestEval.date) return { eval: toLatest(parsed.value), from: "eval-data" };
+      if (!parsed.ok) console.error(`eval-data latest.json rejected: ${parsed.error}`);
+    }
+  } catch {}
+  return { eval: latestEval, from: "repository" };
+}
+
+const toLatest = (r: EvalResult): LatestEval => ({ date: r.date, sample: r.sample, metrics: r.metrics, ...(r.candidate ? { candidate: r.candidate } : {}) });
 
 /** Counts out of the sample per verdict, for both sets: phishing caught, flagged or missed; real sites safe, flagged or wrongly rated dangerous. */
-export function evalCounts() {
-  const { phishing, legitimate } = latestEval.sample;
+export function evalCounts(e: LatestEval = latestEval) {
+  // The two verdict boundaries of the fusion: suspicious from 35, dangerous from 70.
+  const at = (threshold: number) => e.metrics.find((m) => m.threshold === threshold)!;
+  const { phishing, legitimate } = e.sample;
   const count = (rate: number, n: number) => Math.round(rate * n);
   const caught = count(at(70).recall, phishing);
   const flagged = count(at(35).recall, phishing);
