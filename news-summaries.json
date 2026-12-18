@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-17T20:53:44.145Z",
+ "updated": "2026-12-18T00:56:44.278Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -8768,6 +8768,106 @@
    "headline_en": "Google to Pay $1 Billion Over Child Privacy Violations",
    "summary_en": "Google agreed to a $1 billion settlement with the FTC due to privacy violations involving children and its Gemini AI. Parents and schools can now use the search engine without the AI mode.",
    "at": "2026-12-17T20:53:44.140Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/vmware-workstation-pro-26h2-mit-sicherheitspatches/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitspatches für VMware Workstation Pro veröffentlicht",
+   "summary_de": "Broadcom hat Sicherheitsupdates für die Software VMware Workstation Pro veröffentlicht. Diese Aktualisierung dient der Behebung von Sicherheitslücken in der Anwendung.",
+   "headline_en": "Security patches released for VMware Workstation Pro",
+   "summary_en": "Broadcom has released security updates for the VMware Workstation Pro software. This update addresses various security vulnerabilities in the application.",
+   "at": "2026-12-18T00:48:55.629Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/windows-11-microsofts-workaround-fuer-error-0x800f081f-bei-update-kb5135566/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Fehler bei Windows 11 Sicherheitsupdate KB5135566",
+   "summary_de": "Einige Nutzer erhalten bei der Installation des Sicherheitsupdates KB5135566 die Fehlermeldung 0x800f081f. Microsoft hat den Fehler bestätigt und einen Workaround zur Lösung bereitgestellt.",
+   "headline_en": "Error in Windows 11 Security Update KB5135566",
+   "summary_en": "Some users encounter error 0x800f081f when installing security update KB5135566. Microsoft has confirmed the issue and provided a workaround to resolve the installation failure.",
+   "at": "2026-12-18T00:49:54.042Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenlecks-bei-Flaconi-Douglas-Hostelworld-und-weiteren-11565288.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenlecks bei Flaconi, Douglas und Hostelworld",
+   "summary_de": "Mehrere Unternehmen meldeten Sicherheitslücken, durch die Kundendaten von Flaconi, Douglas und Hostelworld gestohlen wurden. Achten Sie auf verdächtige Nachrichten oder Anfragen von diesen Diensten.",
+   "headline_en": "Data leaks at Flaconi, Douglas, and Hostelworld",
+   "summary_en": "Several companies reported security breaches resulting in the theft of customer data from Flaconi, Douglas, and Hostelworld. Be cautious of suspicious messages or requests from these services.",
+   "at": "2026-12-18T00:50:42.990Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Nach-Ionos-Angriff-Betroffene-Aerzte-fuerchten-Identitaetsmissbrauch-11559846.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ionos gefährdet Daten der Bundesärztekammer",
+   "summary_de": "Ein Cyberangriff auf den Anbieter Ionos könnte Daten aus dem eLogbuch der Bundesärztekammer offengelegt haben. Betroffene Ärzte befürchten nun einen möglichen Identitätsmissbrauch.",
+   "headline_en": "Ionos cyberattack risks data from the German Medical Association",
+   "summary_en": "A cyberattack on the provider Ionos may have exposed data from the German Medical Association's eLogbook. Affected doctors are now concerned about potential identity theft.",
+   "at": "2026-12-18T00:51:33.477Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Identitätsprüfung gefährdet Booking.com-Nutzer",
+   "summary_de": "Ein Dienstleister von Booking.com hat persönliche Daten inklusive Ausweisdokumente verleakt. Nutzer sollten auf verdächtige Anfragen zur Identitätsprüfung achten.",
+   "headline_en": "Data Breach at Identity Verification Provider Affects Booking.com Users",
+   "summary_en": "A third-party provider for Booking.com suffered a breach exposing personal data and ID documents. Users should remain vigilant against suspicious identity verification requests.",
+   "at": "2026-12-18T00:52:24.655Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Ransomware-im-Gesundheitswesen-Mehr-Verschluesselung-laengere-Ausfaelle-11565168.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Längere Ausfallzeiten für Krankenhäuser nach Ransomware-Angriffen",
+   "summary_de": "Gesundheitseinrichtungen benötigen nach Ransomware-Angriffen aufgrund von Personalmangel oft fast vier Wochen für die Wiederherstellung ihrer Systeme.",
+   "headline_en": "Longer downtime for hospitals after ransomware attacks",
+   "summary_en": "Healthcare facilities often require nearly four weeks to recover their systems after ransomware attacks due to a shortage of personnel.",
+   "at": "2026-12-18T00:53:09.339Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163404.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf polnischen Ölkonzern Orlen",
+   "summary_de": "Ein mutmaßlicher russischer Hackerangriff hat die Treibstoffversorgung des Konzerns Orlen beeinträchtigt. Teile der Infrastruktur wurden vom Internet getrennt oder mussten komplett geschlossen werden.",
+   "headline_en": "Cyberattack on Polish Oil Company Orlen",
+   "summary_en": "A suspected Russian cyberattack has disrupted the fuel supply of the Orlen group. Parts of the infrastructure were disconnected from the internet or forced to close entirely.",
+   "at": "2026-12-18T00:54:00.366Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Node.js ermöglicht Fernsteuerung",
+   "summary_de": "Eine Schwachstelle in der Node.js-Funktion JSON.parse() erlaubt es Angreifern, Server fernzusteuern. Betroffene Nutzer sollten auf die Version 26.15.1 aktualisieren.",
+   "headline_en": "Node.js Vulnerability Allows Remote Code Execution",
+   "summary_en": "A flaw in the Node.js JSON.parse() function could allow remote attackers to execute code on a server. Users are urged to update to version 26.15.1 immediately.",
+   "at": "2026-12-18T00:54:57.584Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163405.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in PHP und Apache-Modul behoben",
+   "summary_de": "Das PHP-Entwicklungsteam hat 15 Sicherheitslücken geschlossen, darunter zwei kritische Fehler im Apache-Modul. Diese Schwachstellen waren über zwei Jahrzehnte im Code vorhanden.",
+   "headline_en": "Security vulnerabilities in PHP and Apache module patched",
+   "summary_en": "The PHP development team has patched 15 security flaws, including two critical vulnerabilities in the Apache module. These issues had existed in the code for over two decades.",
+   "at": "2026-12-18T00:55:47.236Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/17/eu-kommission-brummt-tiktok-191-milliarden-euro-geldbusse-auf/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "EU-Kommission verhängt TikTok eine Geldstrafe von 1,91 Milliarden Euro",
+   "summary_de": "Die EU-Kommission hat TikTok wegen Verstößen gegen das Gesetz über digitale Dienste bestraft. Das Unternehmen wurde beschuldigt, die schädlichen Auswirkungen seiner Suchtmechanismen nicht ausreichend zu bekämpfen.",
+   "headline_en": "EU Commission fines TikTok 1.91 billion euros",
+   "summary_en": "The EU Commission fined TikTok for violating the Digital Services Act. The company was accused of failing to adequately address the harmful effects of its addictive features.",
+   "at": "2026-12-18T00:56:44.274Z",
    "model": "gemma4:12b"
   }
  }
