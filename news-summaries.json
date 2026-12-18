@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-18T00:56:44.278Z",
+ "updated": "2026-12-18T10:16:45.539Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -8868,6 +8868,206 @@
    "headline_en": "EU Commission fines TikTok 1.91 billion euros",
    "summary_en": "The EU Commission fined TikTok for violating the Digital Services Act. The company was accused of failing to adequately address the harmful effects of its addictive features.",
    "at": "2026-12-18T00:56:44.274Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/vm-ausbruch-moeglich-broadcom-warnt-vor-kritischen-vmware-luecken-2612-216536.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Kritische Sicherheitslücken in VMware-Produkten gemeldet",
+   "summary_de": "Broadcom warnt vor 13 Sicherheitslücken in VMware-Produkten, die einen Ausbruch aus virtuellen Maschinen ermöglichen. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Critical Security Vulnerabilities Reported in VMware Products",
+   "summary_en": "Broadcom warns of 13 security flaws in VMware products that could allow escaping from virtual machines. This news primarily affects IT professionals and enterprise environments.",
+   "at": "2026-12-18T09:52:57.839Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in SonicWall-Geräten wird aktiv ausgenutzt",
+   "summary_de": "Angreifer nutzen eine Sicherheitslücke in SonicWall SMA1000 Geräten aus, um die Authentifizierung zu umgehen. Betroffene Unternehmen sollten die kürzlich veröffentlichten Sicherheitsupdates installieren.",
+   "headline_en": "Critical SonicWall SMA1000 Vulnerability Actively Exploited",
+   "summary_en": "Attackers are exploiting a critical authentication bypass vulnerability in SonicWall SMA1000 devices. Affected organizations should apply the recently released security patches.",
+   "at": "2026-12-18T09:54:12.785Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-persoenliche-antworten/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama veröffentlicht Statistik zu persönlichen Antworten",
+   "summary_de": "Die Plattform Mimikama veröffentlicht eine Statistik über die Anzahl der persönlichen Antworten auf Nutzeranfragen im Jahr 2026. Der Beitrag dient der internen Dokumentation und enthält keine neuen Warnungen vor Betrug.",
+   "headline_en": "Mimikama publishes statistics on personal responses",
+   "summary_en": "The Mimikama platform shares a statistic regarding the number of personal responses provided to user inquiries in 2026. The post is for documentation and contains no new scam warnings.",
+   "at": "2026-12-18T09:55:28.300Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in PingAM, Barracuda und Drupal werden aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA warnt vor aktiv ausgenutzten Sicherheitslücken in Software von Ping Identity, Barracuda und Drupal. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Active Exploitation of Vulnerabilities in PingAM, Barracuda, and Drupal",
+   "summary_en": "The US agency CISA has flagged active exploitation of security flaws in Ping Identity, Barracuda, and Drupal software. This information is primarily relevant for IT professionals and companies.",
+   "at": "2026-12-18T09:56:53.171Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/openai-openais-neues-modell-soll-pins-aus-videos-erraten-koennen-2612-216533.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-Modell von OpenAI kann Passwörter aus Videos erraten",
+   "summary_de": "Ein neues Modell von OpenAI kann Lippenbewegungen in Videos analysieren, um PINs und Passwörter zu erraten. Achten Sie darauf, keine sensiblen Daten in Videos zu zeigen.",
+   "headline_en": "OpenAI's new AI model can guess passwords from videos",
+   "summary_en": "A new OpenAI model can analyze lip movements in videos to guess PINs and passwords. Be careful not to show sensitive information in video recordings.",
+   "at": "2026-12-18T09:58:02.148Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/VMware-Angreifer-koennen-aus-virtuellen-Maschinen-ausbrechen-11565586.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken bei VMware ermöglichen Ausbruch aus virtuellen Maschinen",
+   "summary_de": "Mehrere Sicherheitslücken in VMware-Produkten könnten es Angreifern ermöglichen, aus virtuellen Maschinen auszubrechen. Betroffene Nutzer sollten die verfügbaren Sicherheitspatches zeitnah installieren.",
+   "headline_en": "VMware vulnerabilities allow attackers to escape virtual machines",
+   "summary_en": "Several security flaws in VMware products could allow attackers to escape from virtual machines. Affected users should install the available security patches promptly.",
+   "at": "2026-12-18T09:59:10.426Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/hypo-phishing/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Welle im Namen der HYPO Oberösterreich",
+   "summary_de": "Betrüger versenden gefälschte Nachrichten zur Bestätigung von Nutzungsbedingungen. Sie setzen die Nutzer unter Zeitdruck, um an Online-Banking-Zugänge und persönliche Daten zu gelangen.",
+   "headline_en": "Phishing wave impersonating HYPO Oberösterreich",
+   "summary_en": "Scammers are sending fake messages requesting confirmation of terms of use. They use time pressure to steal online banking access and personal data.",
+   "at": "2026-12-18T10:00:26.383Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei 1Password durch gefälschtes Vorstellungsgespräch",
+   "summary_de": "Ein Sicherheitsvorfall bei 1Password führte zum Diebstahl von Kundendaten. Die Angreifer infizierten zuerst den Computer eines Entwicklers durch ein gefälschtes Vorstellungsgespräch.",
+   "headline_en": "1Password data breach linked to fake job interview",
+   "summary_en": "A security breach at 1Password led to the theft of customer data. Attackers first infected a developer's computer using a fake job interview to gain access.",
+   "at": "2026-12-18T10:01:40.276Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Angriffe-auf-Barracuda-ESG-Drupal-PingAM-und-SonicWall-11565434.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in Barracuda, Drupal, PingAM und SonicWall",
+   "summary_de": "Angreifer nutzen Sicherheitslücken in verschiedenen Softwareprodukten aus. Nutzer sollten die Systeme umgehend auf den neuesten Stand aktualisieren, um Angriffe zu verhindern.",
+   "headline_en": "Security Vulnerabilities in Barracuda, Drupal, PingAM, and SonicWall",
+   "summary_en": "Attackers are exploiting security flaws in various software products. Users should update their systems immediately to prevent potential attacks.",
+   "at": "2026-12-18T10:02:47.440Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/nach-update-panne-microsoft-raet-zur-neuinstallation-von-windows-11-2612-216532.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft empfiehlt Neuinstallation von Windows 11 nach Update-Fehler",
+   "summary_de": "Ein Fehler beim Dezember-Update für Windows 11 führt häufig zu Abbruchmeldungen. Microsoft verteilt zwar einen Fix, empfiehlt aber in manchen Fällen eine Neuinstallation des Systems.",
+   "headline_en": "Microsoft recommends Windows 11 reinstallation after update error",
+   "summary_en": "A bug in the December update for Windows 11 often causes installation failures. Microsoft has released a fix, but a full system reinstallation may still be necessary in some cases.",
+   "at": "2026-12-18T10:04:00.272Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/us-gesetz-gegen-china-technik-was-auf-mercedes-bmw-und-vw-zukommt-2612-216527.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "US-Gesetz gegen chinesische Autotechnik",
+   "summary_de": "Der US-Kongress plant Gesetze gegen chinesische Autotechnik. Dies könnte Auswirkungen auf deutsche Automobilhersteller und deren Lieferketten haben.",
+   "headline_en": "US Law Against Chinese Automotive Technology",
+   "summary_en": "The US Congress is planning legislation to restrict Chinese automotive technology. This could impact German car manufacturers and their supply chains.",
+   "at": "2026-12-18T10:05:04.120Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-ein-eigenes-ki-labor-fuer-it-und-cybersecurity-aufbauen-2612-216409.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zum Aufbau eines lokalen KI-Labors für IT-Sicherheit",
+   "summary_de": "Ein Workshop zeigt, wie man ein lokales KI-Labor mit Ollama und Open WebUI auf eigener Hardware aufbaut. Dies richtet sich primär an IT-Fachkräfte und Entwickler.",
+   "headline_en": "Workshop on setting up a local AI lab for IT security",
+   "summary_en": "A workshop demonstrates how to build a local AI lab using Ollama and Open WebUI on private hardware. This information is primarily intended for IT professionals and developers.",
+   "at": "2026-12-18T10:06:14.175Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Passwort-Manager 1Password durch Fake-Jobangebot",
+   "summary_de": "Ein Angreifer stahl Kundendaten, nachdem er durch ein gefälschtes Vorstellungsgespräch Zugriff auf interne Systeme erhielt. Die verschlüsselten Tresore blieben laut 1Password jedoch unversehrt.",
+   "headline_en": "Data Leak at Password Manager 1Password via Fake Job Offer",
+   "summary_en": "An attacker stole customer account records after gaining access through a fake job interview. 1Password stated that encrypted vaults and security keys remained unaffected.",
+   "at": "2026-12-18T10:07:34.114Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücken in Acronis Backup Plugin für cPanel entdeckt",
+   "summary_de": "Angreifer können durch Schwachstellen im Acronis Backup Plugin für cPanel & WHM Berechtigungen auf Linux-Hosting-Servern eskalieren. Betroffene Nutzer sollten auf die Version 1.9.3.1039 aktualisieren.",
+   "headline_en": "Security Flaws in Acronis Backup Plugin for cPanel Discovered",
+   "summary_en": "Attackers can exploit vulnerabilities in the Acronis Backup plugin for cPanel & WHM to escalate privileges on Linux hosting servers. Users should update to version 1.9.3.1039.",
+   "at": "2026-12-18T10:08:59.420Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in ServiceNow AI Platform behoben",
+   "summary_de": "Ein kritischer Fehler in der ServiceNow AI Platform ermöglichte unbefugten Codeausführungen. Die Sicherheitslücke wurde bereits durch Updates behoben.",
+   "headline_en": "Security Flaw in ServiceNow AI Platform Patched",
+   "summary_en": "A critical vulnerability in the ServiceNow AI Platform could allow unauthenticated code execution. The flaw has been addressed in recent software updates.",
+   "at": "2026-12-18T10:10:12.094Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei SonicWall SMA 1000 Geräten gemeldet",
+   "summary_de": "Eine kritische Schwachstelle in der Management-API von SonicWall SMA 1000 Geräten ermöglicht das Umgehen der Authentifizierung. Betroffene Unternehmen sollten die bereitgestellten Sicherheitsupdates umgehend installieren.",
+   "headline_en": "Critical Vulnerability Reported in SonicWall SMA 1000 Appliances",
+   "summary_en": "A critical vulnerability in the management API of SonicWall SMA 1000 appliances allows for authentication bypass. Affected organizations should install the available security patches immediately.",
+   "at": "2026-12-18T10:11:33.032Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken in VMware-Software entdeckt",
+   "summary_de": "Broadcom hat Updates für 13 Sicherheitslücken in VMware-Produkten veröffentlicht. Diese Schwachstellen könnten es Angreifern ermöglichen, Schadcode auf den Host-Systemen auszuführen.",
+   "headline_en": "Security Flaws Discovered in VMware Software",
+   "summary_en": "Broadcom released updates for 13 security vulnerabilities in VMware products. These flaws could allow attackers to execute arbitrary code on host systems.",
+   "at": "2026-12-18T10:12:47.448Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/crypto-thefts-hit-record-ten-billion": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Rekordwert bei Krypto-Diebstählen im Jahr 2026",
+   "summary_de": "Kriminelle Gruppen, insbesondere aus Nordkorea, haben im Jahr 2026 über 10 Milliarden Dollar an Kryptowährungen gestohlen. Diese Daten betreffen primär Investoren und professionelle Akteure im Kryptosektor.",
+   "headline_en": "Record $10 Billion in Crypto Theft Reported for 2026",
+   "summary_en": "Hackers, primarily from North Korea, stole over $10 billion in cryptocurrency in 2026. This trend mainly affects professional crypto investors and large-scale blockchain transactions.",
+   "at": "2026-12-18T10:14:10.614Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/russian-hacker-artem-revenskii-sentenced": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Russischer Hacker wegen Cyberangriffen auf Energieanlagen verurteilt",
+   "summary_de": "Ein russischer Hacker wurde wegen Cyberangriffen auf Energieinfrastrukturen und Hotels in den USA und Europa zu einer Gefängnisstrafe verurteilt. Der Vorfall betrifft primär staatliche und industrielle Ziele.",
+   "headline_en": "Russian Hacker Sentenced for Cyberattacks on Energy Infrastructure",
+   "summary_en": "A Russian national was sentenced to prison for launching cyberattacks against energy facilities and hotels in the US and Europe. These attacks primarily targeted industrial and state infrastructure.",
+   "at": "2026-12-18T10:15:27.629Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/azure-storage-probleme-vom-13-12-2026-durch-eigene-sicherheitsscans/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Ausfall von Azure Storage durch interne Sicherheitschecks",
+   "summary_de": "Ein mehrstündiger weltweiter Ausfall von Azure Storage am 13.12.2026 wurde durch die eigenen Sicherheits-Tools von Microsoft verursacht. Dies betrifft primär IT-Infrastrukturen und keine privaten Endverbraucher.",
+   "headline_en": "Azure Storage outage caused by internal security scans",
+   "summary_en": "A multi-hour global outage of Azure Storage on December 13, 2026, was caused by Microsoft's own security tools. This primarily affects IT infrastructure rather than private users.",
+   "at": "2026-12-18T10:16:45.533Z",
    "model": "gemma4:12b"
   }
  }
