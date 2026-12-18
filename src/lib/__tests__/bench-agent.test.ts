@@ -3,7 +3,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { describe, expect, it } from "vitest";
 import { createMailharpoonMcpServer } from "@/lib/mcp/server";
-import { costOf, mcpToolsForClaude, runAgent, webRiskInAnswer, WebRiskAbort, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
+import { costOf, depthOf, mcpToolsForClaude, runAgent, webRiskInAnswer, WebRiskAbort, stripHtml, systemPrompt, type CreateMessage } from "../../../scripts/bench-agent/agent";
 import { auc, mcnemarP, summarize, tprAtFpr, type Row } from "../../../scripts/bench-agent/metrics";
 
 type Block = Anthropic.Beta.BetaContentBlock;
@@ -112,7 +112,7 @@ describe("agent benchmark metrics", () => {
     const row = (arm: Row["arm"], url: string, label: 0 | 1, decision: Row["decision"], extra: Partial<Row> = {}): Row => ({
       run_id: "r", arm, repeat: 0, set: label ? "phish" : "legit", label, url, live: true, decision, probability: decision === "deny" ? 90 : decision === "ask" ? 50 : 5, ms: 1000, tool_calls: [], usd: 0.1, ...extra,
     });
-    const mh = (decision: Row["decision"]) => ({ tool_calls: [{ name: "check_url", ms: 5, ok: true, depth: "deep", decision: decision! }] });
+    const mh = (decision: Row["decision"]) => ({ tool_calls: [{ name: "check_url", ms: 5, ok: true, depth: "deep" as const, decision: decision! }] });
     const rows = [
       row("claude_fetch", "p1", 1, "allow"),
       row("claude_fetch", "p2", 1, "deny"),
@@ -149,5 +149,15 @@ describe("bench-agent and Google Web Risk", () => {
     await expect(
       runAgent({ arm: "claude_fetch_mailharpoon", url: "https://x.test/", model: "claude-opus-5-5", effort: "low", create, mcp, fetcher: async () => "" } as unknown as Parameters<typeof runAgent>[0]),
     ).rejects.toBeInstanceOf(WebRiskAbort);
+  });
+});
+
+describe("depthOf", () => {
+  it("records only fast, deep or other", () => {
+    expect(depthOf(undefined)).toBe("deep");
+    expect(depthOf("deep")).toBe("deep");
+    expect(depthOf("fast")).toBe("fast");
+    expect(depthOf("https://example.com/")).toBe("other");
+    expect(depthOf(3)).toBe("other");
   });
 });

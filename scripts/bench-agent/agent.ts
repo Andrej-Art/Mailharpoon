@@ -15,12 +15,15 @@ export const isAgentArm = (a: Arm) => a.startsWith("claude_");
 
 export type Decision = "allow" | "ask" | "deny";
 
+/** The depth the agent asked check_url for; the server's default is "deep", anything else is recorded as "other". */
+export const depthOf = (d: unknown): "fast" | "deep" | "other" => (d === undefined || d === "deep" ? "deep" : d === "fast" ? "fast" : "other");
+
 export interface ToolCall {
   name: string;
   ms: number;
   ok: boolean;
   /** check_url only: depth asked for and the decision returned. */
-  depth?: string;
+  depth?: "fast" | "deep" | "other";
   decision?: Decision;
 }
 
@@ -274,7 +277,7 @@ async function runTool(
       // Every answer, errors included, must show that it does not rest on Web Risk.
       const webRisk = webRiskInAnswer(sc, { isError: Boolean(r.isError) });
       if (webRisk) throw new WebRiskAbort(webRisk);
-      calls.push({ name: u.name, ms: Date.now() - t0, ok: !r.isError, depth: typeof input.depth === "string" ? input.depth : "deep", decision: decisionOf(sc?.decision) });
+      calls.push({ name: u.name, ms: Date.now() - t0, ok: !r.isError, depth: depthOf(input.depth), decision: decisionOf(sc?.decision) });
       // What an MCP client hands the model: the text content, plus the structured result.
       const text = ((r.content ?? []) as { type: string; text?: string }[]).filter((c) => c.type === "text").map((c) => c.text).join("\n");
       return { type: "tool_result", tool_use_id: u.id, content: sc ? `${text}\n${JSON.stringify(sc)}` : text, is_error: Boolean(r.isError) };

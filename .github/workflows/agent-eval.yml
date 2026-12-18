@@ -2,12 +2,15 @@ name: Agent benchmark
 
 # Measures whether an AI agent decides about links better with Mailharpoon than without
 # (scripts/bench-agent/README.md). Started by hand only: every run costs API credit.
-# The link set, the per-link rows and the aggregate figures go to the private data repository only;
-# main is protected and takes no direct pushes. Figures to publish reach ml/eval-history/agent/ by a
-# reviewed pull request.
-#
-# PAUSED: do not start until this workflow is hardened (separate jobs for measuring and storing, no
-# data repository key in the job that runs the agent and opens links). The job below is switched off.
+# Two jobs with separate rights, as in the weekly evaluation:
+#   measure  builds the link set, runs the agent and opens the links. It holds only the benchmark's own
+#            Anthropic key (ANTHROPIC_API_KEY_BENCH, low spend limit, environment "benchmark"), no key
+#            of the data repository, no token rights, no cache. It hands on set, rows and summary only
+#            encrypted with a public age key (artifacts of a public repository are public).
+#   store    decrypts, checks the files with plain Node (scripts/bench-agent/check-store.mjs: fixed
+#            names, sizes, known fields) and pushes them to agent-bench/ in the private data repository.
+#            It opens no link and runs nothing from "measure". Environment "privat" (main only).
+# Figures to publish reach ml/eval-history/agent/ by a reviewed pull request.
 on:
   workflow_dispatch:
     inputs:
@@ -36,14 +39,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: agent-eval
+  cancel-in-progress: false
+
+env:
+  # Public key of the age key pair for this benchmark's files; the private key is the secret
+  # AGENT_BENCH_AGE_KEY in the environment "privat". Set by Andrej (see the pull request).
+  AGENT_BENCH_AGE_RECIPIENT: "age1REPLACE_WITH_THE_PUBLIC_KEY"
+
 jobs:
-  benchmark:
-    # Paused until the hardened workflow is merged; see the note at the top.
-    if: ${{ false }}
+  measure:
     runs-on: ubuntu-latest
-    # The keys for the private data repository live in this environment, which admits only main.
-    environment: privat
     timeout-minutes: 120
+    # Holds only the benchmark's own Anthropic key; the environment admits only main.
+    environment: benchmark
+    permissions: {}
+    outputs:
+      stamp: ${{ steps.stamp.outputs.stamp }}
     env:
       SIZE: ${{ inputs.size }}
       ARMS: ${{ inputs.arms }}
@@ -53,7 +66,123 @@ jobs:
       MAX_USD: ${{ inputs.max_usd }}
       MH_INTEL: ${{ inputs.mh_intel }}
     steps:
+      - name: Check the age recipient
+        run: |
+          set -eu
+          case "$AGENT_BENCH_AGE_RECIPIENT" in
+            age1REPLACE*|"") echo "::error::AGENT_BENCH_AGE_RECIPIENT is not set in agent-eval.yml"; exit 1 ;;
+            age1*) ;;
+            *) echo "::error::AGENT_BENCH_AGE_RECIPIENT is not an age public key"; exit 1 ;;
+          esac
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Environment of this job (names only)
+        run: env | cut -d= -f1 | sort | tr '\n' ' '
+
+      - name: Download Tranco list
+        run: |
+          set -eu
+          curl -sSfL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
+          unzip -o -q tranco.zip
+
+      - name: Build link set
+        id: stamp
+        run: |
+          set -eu
+          STAMP=$(date -u +%Y-%m-%dT%H-%M)
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/bench"
+          npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size "$SIZE" --out "$RUNNER_TEMP/bench/$STAMP-set.json"
+
+      - name: Run benchmark
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_BENCH }}
+        run: |
+          set -eu
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::no ANTHROPIC_API_KEY_BENCH in the environment benchmark"; exit 1; }
+          B="$RUNNER_TEMP/bench"
+          npx tsx scripts/bench-agent/run.mts --set "$B/$STAMP-set.json" \
+            --arms "$ARMS" --model "$MODEL" --effort "$EFFORT" --repeats "$REPEATS" --max-usd "$MAX_USD" --mh-intel "$MH_INTEL" \
+            --rows "$B/$STAMP-rows.jsonl" --summary "$B/$STAMP-summary.json"
+
+      - name: Encrypt set, rows and summary
+        # Also after a run that stopped early, as long as there is a set: what was measured is kept.
+        if: ${{ !cancelled() && steps.stamp.outputs.stamp != '' }}
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age >/dev/null
+          B="$RUNNER_TEMP/bench"
+          tar -C "$B" -cf "$RUNNER_TEMP/bench.tar" .
+          age -r "$AGENT_BENCH_AGE_RECIPIENT" -o "$RUNNER_TEMP/bench.tar.age" "$RUNNER_TEMP/bench.tar"
+          rm -rf "$B" "$RUNNER_TEMP/bench.tar"
+
+      - name: Hand on the encrypted files
+        if: ${{ !cancelled() && hashFiles(format('{0}/bench.tar.age', runner.temp)) != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agent-bench
+          path: ${{ runner.temp }}/bench.tar.age
+          if-no-files-found: error
+          retention-days: 1
+
+  store:
+    needs: measure
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.measure.outputs.stamp != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the age key and the deploy key of the data repository; the environment admits only main.
+    environment: privat
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/bench-agent/check-store.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: agent-bench
+          path: in
+
+      - name: Decrypt and check (plain Node, nothing from measure is run)
+        env:
+          AGE_KEY: ${{ secrets.AGENT_BENCH_AGE_KEY }}
+          STAMP: ${{ needs.measure.outputs.stamp }}
+        run: |
+          set -eu
+          # STAMP comes from measure: check its form before it is used anywhere.
+          # Bash regex on the whole string (grep -x would accept a matching first line of several).
+          [[ "$STAMP" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::bad stamp"; exit 1; }
+          checked=0
+          trap 'rm -f "$RUNNER_TEMP/age.key"; [ "$checked" = 1 ] || rm -rf "$RUNNER_TEMP/bench"' EXIT
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age >/dev/null
+          umask 077
+          printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
+          age -d -i "$RUNNER_TEMP/age.key" -o "$RUNNER_TEMP/bench.tar" in/bench.tar.age
+          # Only plain files with the expected names, nothing outside the target directory.
+          tar -tf "$RUNNER_TEMP/bench.tar" | grep -vxE "\./|\./$STAMP-(set\.json|rows\.jsonl|summary\.json)" && { echo "::error::unexpected entries in the archive"; exit 1; } || true
+          # Entry types before anything is unpacked: "./" may be a directory, every other entry a regular file
+          # (no symlinks, hardlinks, devices or further directories).
+          tar -tvf "$RUNNER_TEMP/bench.tar" | awk '{ t = substr($1, 1, 1); if (!(t == "-" || (t == "d" && $NF == "./" && NF == 6))) bad = 1 } END { exit bad }' || { echo "::error::archive holds entries that are not regular files"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/bench"
+          tar -C "$RUNNER_TEMP/bench" --no-same-owner --no-same-permissions -xf "$RUNNER_TEMP/bench.tar"
+          rm -f "$RUNNER_TEMP/bench.tar"
+          node scripts/bench-agent/check-store.mjs "$RUNNER_TEMP/bench" "$STAMP"
+          checked=1
 
       - name: Check out private data repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -63,40 +192,24 @@ jobs:
           ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
           path: data
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Download Tranco list
-        run: |
-          curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
-          unzip -o -q tranco.zip
-
-      - name: Build link set (private)
-        run: |
-          mkdir -p data/agent-bench
-          echo "STAMP=$(date -u +%Y-%m-%dT%H-%M)" >> "$GITHUB_ENV"
-          npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size "$SIZE" --out data/agent-bench/set.json
-
-      - name: Run benchmark
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          mv data/agent-bench/set.json "data/agent-bench/$STAMP-set.json"
-          npx tsx scripts/bench-agent/run.mts --set "data/agent-bench/$STAMP-set.json" \
-            --arms "$ARMS" --model "$MODEL" --effort "$EFFORT" --repeats "$REPEATS" --max-usd "$MAX_USD" --mh-intel "$MH_INTEL" \
-            --rows "data/agent-bench/$STAMP-rows.jsonl" --summary "data/agent-bench/$STAMP-summary.json"
-
-      - name: Store set and per-link rows (private)
-        if: always()
+      - name: Store set, rows and summary (private)
         working-directory: data
+        env:
+          STAMP: ${{ needs.measure.outputs.stamp }}
         run: |
+          set -eu
+          mkdir -p agent-bench
+          cp "$RUNNER_TEMP/bench/"* agent-bench/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add agent-bench || exit 0
-          git diff --cached --quiet || git commit -m "Agent benchmark $STAMP"
+          git add agent-bench
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Agent benchmark $STAMP"
+          # Other workflows write to the data repository too; take in a push that landed meanwhile.
           # No "|| true": a push that fails turns the run red.
-          git pull --rebase -q && git push
+          git pull --rebase -q
+          git push -q
+
+      - name: Remove the decrypted files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/bench" "$RUNNER_TEMP/age.key"
