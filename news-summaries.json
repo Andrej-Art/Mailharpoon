@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-18T10:16:45.539Z",
+ "updated": "2026-12-18T18:38:42.205Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9068,6 +9068,336 @@
    "headline_en": "Azure Storage outage caused by internal security scans",
    "summary_en": "A multi-hour global outage of Azure Storage on December 13, 2026, was caused by Microsoft's own security tools. This primarily affects IT infrastructure rather than private users.",
    "at": "2026-12-18T10:16:45.533Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/windows-11-noch-ein-boot-loop-vbs-problem-dez-2026/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Boot-Schleifen bei Windows 11 durch Treiber-Konflikte",
+   "summary_de": "Einige Windows 11-Rechner geraten aufgrund von Treiber-Konflikten in eine Boot-Schleife. Das Problem betrifft die Systemstabilität und ist kein direkter Betrugsversuch.",
+   "headline_en": "Windows 11 Boot Loops Caused by Driver Conflicts",
+   "summary_en": "Some Windows 11 computers are entering boot loops due to specific driver conflicts. This is a technical system issue and not a phishing or scam attempt.",
+   "at": "2026-12-18T17:49:15.165Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke bei Govee-Smart-Home-Geräten entdeckt",
+   "summary_de": "Über 37 Millionen Govee-Geräte sind durch einen öffentlich zugänglichen Schlüssel anfällig für Fernübernahmen. Nutzer sollten ihre Geräte auf Firmware-Updates prüfen, um den Zugriff zu verhindern.",
+   "headline_en": "Security Flaw Exposed in Govee Smart Home Devices",
+   "summary_en": "Over 37 million Govee devices are vulnerable to remote takeover due to an exposed key. Users should check for firmware updates to secure their smart home products.",
+   "at": "2026-12-18T17:50:56.496Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Cyberangriff-auf-Mineraloelkonzern-Orlen-stoert-Kartenzahlungen-11566595.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf polnischen Energiekonzern Orlen",
+   "summary_de": "Ein Hackerangriff auf den Energiekonzern Orlen hat Kartenzahlungen und den Flughafen Warschau gestört. Die Raffinerien des Unternehmens sind von dem Angriff nicht betroffen.",
+   "headline_en": "Cyberattack on Polish energy giant Orlen",
+   "summary_en": "A cyberattack on the energy group Orlen disrupted card payments and Warsaw Airport. The company's refineries were not affected by the incident.",
+   "at": "2026-12-18T17:52:29.729Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Einschreiben-Quishing-Ausgekluegelte-Betrugsmaschen-zielen-auf-apoBank-Kunden-11563567.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Gefälschte apoBank-Briefe zur Erpressung",
+   "summary_de": "Betrüger versenden gefälschte Briefe und Einschreiben im Namen der apoBank. Achten Sie auf verdächtige Aufforderungen und geben Sie keine persönlichen Daten an unbekannte Absender weiter.",
+   "headline_en": "Fake apoBank letters used in phishing scams",
+   "summary_en": "Fraudsters are sending fake letters and registered mail pretending to be from apoBank. Be cautious of suspicious requests and do not share personal information with unknown senders.",
+   "at": "2026-12-18T17:54:12.554Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117808222152247316": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen von ELSTER zur angeblichen Steuererstattung",
+   "summary_de": "Betrüger versenden E-Mails, die eine Steuererstattung durch ELSTER vortäuschen. Sie fordern die Eingabe persönlicher Daten unter Androhung von Zwangsgeldern, um den Vorgang abzuschließen.",
+   "headline_en": "Phishing emails posing as ELSTER regarding tax refunds",
+   "summary_en": "Scammers are sending emails pretending to be ELSTER to request personal data for a fake tax refund. They threaten legal action or fines if the information is not provided.",
+   "at": "2026-12-18T17:56:26.430Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Suedkorea-will-Strafmass-fuer-Cyberattacken-verdoppeln-11566412.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Südkorea plant härtere Strafen für Cyberattacken",
+   "summary_de": "Die südkoreanische Regierung plant, die Strafen für Cyberattacken zu verdoppeln. Diese Maßnahme richtet sich primär gegen staatliche oder geschäftliche Akteure.",
+   "headline_en": "South Korea plans tougher penalties for cyberattacks",
+   "summary_en": "The South Korean government plans to double penalties for cyberattacks. This measure primarily targets state or business actors rather than private individuals.",
+   "at": "2026-12-18T17:57:45.351Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/british-tax-agency-hacked-and-never-told-victims": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei britischer Steuerbehörde betrifft Millionen von Bürgern",
+   "summary_de": "Die britische Steuerbehörde HMRC wurde dafür kritisiert, dass sie Millionen von Bürgern nicht über einen Datendiebstahl informiert hat. Der Hack geschah durch eine bekannte Sicherheitslücke in einem Webserver.",
+   "headline_en": "Data leak at British tax agency affects millions of citizens",
+   "summary_en": "The British tax authority HMRC was reprimanded for failing to notify millions of people about a data theft. The breach occurred due to an unpatched security vulnerability in a web server.",
+   "at": "2026-12-18T17:59:21.207Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf polnische Energieunternehmen gefährden Kundendaten",
+   "summary_de": "Die Energieunternehmen Orlen und Tauron melden schwere Cyberangriffe. Es besteht das Risiko von Dienstunterbrechungen und dem Diebstahl privater Kundendaten.",
+   "headline_en": "Cyberattacks on Polish energy giants threaten customer data",
+   "summary_en": "Energy companies Orlen and Tauron have reported major cyberattacks. These incidents may lead to service disruptions and the theft of private customer data.",
+   "at": "2026-12-18T18:00:44.262Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/internetkontrolle-russland-koennte-mobiles-surfen-per-vpn-verteuern-2612-216563.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Russland plant mögliche Kostensteigerungen für VPN-Nutzung",
+   "summary_de": "Es gibt Berichte über mögliche Aufpreise für mobiles Surfen über VPN-Dienste in Russland. Dies betrifft primär die Kostenstruktur für Nutzer und ist kein direkter Betrugsversuch.",
+   "headline_en": "Russia may increase costs for mobile VPN usage",
+   "summary_en": "Reports suggest potential surcharges for mobile data traffic via VPN in Russia. This affects service costs rather than being a direct phishing or scam attempt.",
+   "at": "2026-12-18T18:02:14.071Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Booking.com gefährdet Ausweisdokumente",
+   "summary_de": "Ein Sicherheitsvorfall bei einem Identitätsanbieter könnte dazu geführt haben, dass Ausweisdokumente und Fotos von Booking.com-Kunden gestohlen wurden. Seien Sie vorsichtig bei verdächtigen Anfragen zu Ihren persönlichen Daten.",
+   "headline_en": "Booking.com data breach puts ID documents at risk",
+   "summary_en": "A breach at an identity verification provider may have exposed ID documents and photos of Booking.com customers. Be cautious of suspicious requests regarding your personal data.",
+   "at": "2026-12-18T18:03:38.307Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsrisiken bei KI-Chatbots in Unternehmen",
+   "summary_de": "KI-Chatbots können sensible Informationen preisgeben oder Unternehmensrichtlinien verletzen. Unternehmen benötigen automatisierte Sicherheitsprüfungen, um diese Risiken zu minimieren.",
+   "headline_en": "Security Risks of AI Chatbots in Organizations",
+   "summary_en": "AI chatbots can disclose sensitive information or violate company policies. Organizations need automated security testing and updated guardrails to manage these risks.",
+   "at": "2026-12-18T18:04:56.736Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Warnung vor gefälschter Firma zur Spionage und Malware-Installation",
+   "summary_de": "Das FBI warnt vor der gefälschten Firma CITA Lab, die als Tarnung für nordkoreanische Hacker dient. Betroffene werden durch gefälschte Jobinterviews dazu verleitet, Malware auf ihren Rechnern zu installieren.",
+   "headline_en": "FBI warns of fake company used for malware and cyberattacks",
+   "summary_en": "The FBI warns about a fake company called CITA Lab used by North Korean hackers. They lure victims into fake job interviews and code reviews to secretly install malware on their computers.",
+   "at": "2026-12-18T18:06:36.733Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Firewall-Distribution-IPFire-bekommt-neues-Netzwerk-Monitoring-11566223.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "IPFire bietet neue Messwerte zur Fehlersuche",
+   "summary_de": "Das Update Core 207 für die Firewall IPFire liefert neue Daten zur Analyse von Netzwerkproblemen wie VPN-Auslastung oder WLAN-Geschwindigkeit.",
+   "headline_en": "IPFire provides new metrics for troubleshooting",
+   "summary_en": "The Core 207 update for the IPFire firewall provides new metrics to help diagnose network issues such as VPN load or slow Wi-Fi speeds.",
+   "at": "2026-12-18T18:07:58.287Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Windows-Update-Fehler-0x800f081f-Reparatur-oder-Ueberinstallation-empfohlen-11566169.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Fehler bei Windows-Updates wird gemeldet",
+   "summary_de": "Einige Nutzer erleben Fehler beim Installieren von Windows-Updates. Experten empfehlen in diesem Fall eine Reparatur oder eine Neuinstallation des Systems.",
+   "headline_en": "Error reported during Windows updates",
+   "summary_en": "Some users are experiencing errors when installing Windows updates. Experts recommend performing a repair or a clean reinstallation of the operating system.",
+   "at": "2026-12-18T18:09:17.790Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/systemd-263-Doppelt-haelt-besser-auch-beim-Entsperren-11566031.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neue Funktionen in systemd 263 für Linux-Nutzer",
+   "summary_de": "Die neue Version von systemd bietet verbesserte Funktionen zur doppelten Absicherung von Festplatten und zum Fortsetzen von Sitzungen. Diese Änderungen richten sich primär an Systemadministratoren und Linux-Nutzer.",
+   "headline_en": "New features in systemd 263 for Linux users",
+   "summary_en": "The new systemd version introduces enhanced features for double-securing hard drives and resuming terminal sessions. These updates are primarily aimed at system administrators and Linux users.",
+   "at": "2026-12-18T18:10:48.273Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Anonymisierendes-Linux-Tails-7-19-1-schliesst-Sicherheitsluecken-11566079.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für das anonyme Betriebssystem Tails",
+   "summary_de": "Das Betriebssystem Tails veröffentlicht ein Zwischenrelease der Version 7.19.1. Dieses Update schließt Sicherheitslücken und behebt bestehende Fehler im System.",
+   "headline_en": "Security update for the anonymous operating system Tails",
+   "summary_en": "The Tails operating system has released an unplanned interim version 7.19.1. This update addresses security vulnerabilities and fixes various system errors.",
+   "at": "2026-12-18T18:12:11.047Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/bill-gates-letztes-weihnachten/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Video verbreitet Warnung vor dem „letzten Weihnachten“",
+   "summary_de": "Ein Video verbreitet die Falschmeldung, Bill Gates habe vor einem „letzten Weihnachten“ gewarnt. Solche irreführenden Inhalte dienen oft dazu, Panik zu schüren oder Klicks zu generieren.",
+   "headline_en": "Fake video spreads warning about the \"last Christmas\"",
+   "summary_en": "A video falsely claims that Bill Gates issued a warning about a \"last Christmas.\" Such misleading content is often used to create panic or generate clicks.",
+   "at": "2026-12-18T18:13:43.602Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/angebliche-kuendigung-email-konto-bitcoin-betrug-sindelfingen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche: Fake-Kündigung führt zum Diebstahl von Bitcoins",
+   "summary_de": "Betrüger täuschen eine fehlgeschlagene E-Mail-Kontokündigung vor und leiten Opfer über einen Link zu einem gefälschten Bitcoin-Anbieter weiter. Seien Sie vorsichtig bei Anrufen von angeblichen Support-Mitarbeitern.",
+   "headline_en": "Fraud Alert: Fake email cancellation leads to Bitcoin theft",
+   "summary_en": "Scammers claim an email account cancellation failed and trick victims into clicking a link to a fake Bitcoin provider. Be cautious of unsolicited calls from alleged support staff.",
+   "at": "2026-12-18T18:15:24.087Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/politische-deepfakes-ki-test-name-foto/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Deepfake-Tests zeigen hohe Erkennungsrate bei KI-Videos",
+   "summary_de": "Ein Test zeigt, dass Personen in KI-generierten Videos oft an ihren Fotos erkennbar sind. Dies verdeutlicht die Schwierigkeit, sich gegen täuschend echte Deepfakes zu schützen.",
+   "headline_en": "Deepfake tests show high recognition rate in AI-generated videos",
+   "summary_en": "A study shows that people are often recognizable in AI-generated videos based on their photos. This highlights the difficulty of protecting against highly realistic deepfakes.",
+   "at": "2026-12-18T18:16:54.784Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/patientendaten-dzr-abz-aaa-arztrechnung-pruefen/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenabfluss bei Abrechnungszentren: Vorsicht bei Rechnungen",
+   "summary_de": "Nach einem Datenleck bei drei Abrechnungszentren könnten Rechnungen manipuliert sein. Überprüfen Sie die IBAN vor der Zahlung, um Betrug durch falsche Bankverbindungen zu vermeiden.",
+   "headline_en": "Data Leak at Billing Centers: Check IBANs on Invoices",
+   "summary_en": "A data leak at three billing centers may lead to manipulated invoices. Always verify the IBAN before making a payment to avoid fraud from incorrect bank details.",
+   "at": "2026-12-18T18:18:30.894Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in LiteLLM Proxy gefährdet KI-Schlüssel",
+   "summary_de": "Eine Schwachstelle im LiteLLM-Proxy ermöglicht es Angreifern, die volle Kontrolle über das Gateway zu übernehmen und API-Schlüssel zu stehlen. Dies betrifft primär Unternehmen, die diese Software zur Verwaltung ihrer KI-Anbindungen nutzen.",
+   "headline_en": "Security Flaw in LiteLLM Proxy Risks AI Provider Keys",
+   "summary_en": "A vulnerability in the LiteLLM proxy allows attackers to take full administrative control and steal API keys. This primarily affects companies using the software to manage their AI connections.",
+   "at": "2026-12-18T18:20:13.689Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/bargeld-200-euro-weihnachten-falsche-boersen-zeitung/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake-Seite imitiert Börsen-Zeitung wegen Bargeld-Limit",
+   "summary_de": "Eine gefälschte Webseite imitiert die Börsen-Zeitung, um Nutzer zu einer angeblichen Änderung der täglichen Bargeldgrenze zu führen. Achten Sie auf verdächtige Links und geben Sie keine persönlichen Daten auf unbekannten Seiten ein.",
+   "headline_en": "Fake site mimics Börsen-Zeitung regarding cash withdrawal limits",
+   "summary_en": "A fraudulent website mimics the Börsen-Zeitung to mislead users about daily cash withdrawal limits. Be cautious of suspicious links and do not enter personal information on unknown sites.",
+   "at": "2026-12-18T18:21:52.810Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Gefälschte Nachrichten-Websites werden für Spionage genutzt",
+   "summary_de": "Mutmaßliche iranische Hacker nutzen gefälschte Seiten von CBS News und dem Atlantic Council, um Schadsoftware zu verbreiten. Die Kampagne richtet sich gezielt gegen Experten und ehemalige Regierungsmitarbeiter.",
+   "headline_en": "Fake News Sites Used to Deliver Spyware",
+   "summary_en": "Suspected Iranian hackers are using fake Atlantic Council and CBS News pages to distribute backdoors. The campaign specifically targets think-tank fellows and former government officials.",
+   "at": "2026-12-18T18:23:33.563Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Dirty-Wrap-Linux-Luecke-verschafft-Root-Rechte-11565544.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Linux-Schwachstelle „Dirty Wrap“ ermöglicht Rechteausweitung",
+   "summary_de": "Eine Sicherheitslücke namens „Dirty Wrap“ erlaubt es lokalen Nutzern unter Linux, Root-Rechte zu erlangen. Diese Schwachstelle betrifft primär die Systemadministration und IT-Infrastrukturen.",
+   "headline_en": "Linux vulnerability \"Dirty Wrap\" allows privilege escalation",
+   "summary_en": "A security flaw called \"Dirty Wrap\" allows local users on Linux systems to gain root privileges. This vulnerability primarily affects system administration and IT infrastructure.",
+   "at": "2026-12-18T18:24:55.972Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/british-brands-report-wave-of-christmas-breaches": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei über 20 Marken in Großbritannien",
+   "summary_de": "Mehr als 20 Unternehmen in Großbritannien meldeten Cyberangriffe, bei denen persönliche Daten wie Adressen und Rezepte gestohlen wurden. Betroffene sollten auf verdächtige Nachrichten oder Anrufe aus diesen Quellen achten.",
+   "headline_en": "Data breach hits over 20 brands in the UK",
+   "summary_en": "Over 20 UK brands reported cyberattacks where personal data like addresses and prescriptions were stolen. Be cautious of suspicious messages or calls originating from these sources.",
+   "at": "2026-12-18T18:26:29.902Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Herausforderungen bei der Absicherung von KI-Anwendungen",
+   "summary_de": "Der Bericht beschreibt die Schwierigkeit, Sicherheitsbarrieren für KI-Anwendungen gegen echte Angriffe wie Prompt-Injections zu testen. Dies betrifft primär IT-Sicherheitsteams und Entwickler.",
+   "headline_en": "Challenges in Securing AI Applications Against Real Attacks",
+   "summary_en": "The report discusses the difficulty of testing AI security guardrails against real attacks like prompt injections. This primarily concerns IT security teams and developers.",
+   "at": "2026-12-18T18:28:02.248Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Barracuda Email-Gateway behoben",
+   "summary_de": "Barracuda Networks hat Patches für eine Schwachstelle in seinem Email Security Gateway veröffentlicht. Die Lücke wurde bereits für Command-Injection-Angriffe ausgenutzt.",
+   "headline_en": "Security Patch Released for Barracuda Email Gateway Vulnerability",
+   "summary_en": "Barracuda Networks has released security patches to fix a vulnerability in its Email Security Gateway. The flaw was already being exploited in command injection attacks.",
+   "at": "2026-12-18T18:29:25.998Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/pfizer-liste-46-nebenwirkungen-comirnaty-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Überprüfung von Behauptungen zu einer angeblichen Pfizer-Geheimliste",
+   "summary_de": "Eine Überprüfung von Informationen zu einer vermeintlichen Pfizer-Geheimliste ergab Unregelmäßigkeiten bei den Verlinkungen. Die Angaben zu Corona-Impfungen wurden auf ihre Richtigkeit geprüft.",
+   "headline_en": "Verification of claims regarding an alleged Pfizer secret list",
+   "summary_en": "An investigation into a supposed Pfizer secret list revealed inconsistencies in the links. The information regarding COVID-19 vaccinations was checked for accuracy.",
+   "at": "2026-12-18T18:30:58.229Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken im Apache Traffic Server behoben",
+   "summary_de": "Die Apache Software Foundation hat 39 Sicherheitslücken in einem Caching-Proxy geschlossen. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Security Flaws Patched in Apache Traffic Server",
+   "summary_en": "The Apache Software Foundation fixed 39 security flaws in a caching proxy. This primarily affects IT infrastructure and has little direct impact on private individuals.",
+   "at": "2026-12-18T18:32:26.544Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/vertrauliche-beweismittel-und-ki-gericht-untersagt-codex-zugriff-auf-airbnb-akten-2612-216544.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Gericht untersagt KI-Zugriff auf vertrauliche Airbnb-Akten",
+   "summary_de": "Ein Gericht hat den Zugriff einer KI auf vertrauliche Akten untersagt. Dies zeigt, dass bereits der lokale Zugriff durch KI-Agenten gegen Geheimhaltungsvorschriften verstoßen kann.",
+   "headline_en": "Court bans AI access to confidential Airbnb files",
+   "summary_en": "A court blocked an AI's access to confidential files. This highlights that even local access by AI agents can violate confidentiality agreements.",
+   "at": "2026-12-18T18:33:59.268Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/google-gemini-private-chats-fotos/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Datenschutz bei Google Gemini: Mitarbeiter Dritter können Fotos sehen",
+   "summary_de": "Google beauftragt externe Firmen mit der Prüfung von Chats. Dabei können Mitarbeiter dieser Unternehmen Zugriff auf private Fotos haben, die Sie an Gemini gesendet haben.",
+   "headline_en": "Privacy Alert: Third-party employees may see your photos on Google Gemini",
+   "summary_en": "Google hires external companies to review chats. This means employees of these firms could potentially see private photos that you have shared with the Gemini AI.",
+   "at": "2026-12-18T18:35:27.565Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/sicherheits-news-zum-18-12-2026-der-helle-wahnsinn/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anstieg der Cybersicherheitsvorfälle im Jahr 2026",
+   "summary_de": "Der Bericht beschreibt einen massiven Anstieg von Cybersicherheitsvorfällen seit Oktober 2026. Da es sich um eine allgemeine Analyse für IT-Sicherheit handelt, sind keine spezifischen Betrugsmaschen für Privatpersonen enthalten.",
+   "headline_en": "Increase in Cybersecurity Incidents in 2026",
+   "summary_en": "The report describes a massive surge in cybersecurity incidents since October 2026. As it is a general analysis for IT security, it contains no specific scams targeting private individuals.",
+   "at": "2026-12-18T18:37:05.007Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Deloitte: Informationen von fast 390.000 Mitarbeitern gestohlen",
+   "summary_de": "Bei der Beratungsfirma Deloitte wurden Daten von fast 390.000 Mitarbeitern gestohlen. Betroffene sollten auf Phishing-Versuche achten, die versuchen, an weitere persönliche Informationen zu gelangen.",
+   "headline_en": "Deloitte Data Breach: Information of nearly 390,000 employees exposed",
+   "summary_en": "Attackers stole payroll data from nearly 390,000 employees at the consulting firm Deloitte. Affected individuals should be wary of phishing attempts seeking further personal details.",
+   "at": "2026-12-18T18:38:42.199Z",
    "model": "gemma4:12b"
   }
  }
