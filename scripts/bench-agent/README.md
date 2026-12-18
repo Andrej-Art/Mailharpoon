@@ -46,6 +46,6 @@ summary is made. In process the benchmark never asks Web Risk; against a deploye
 without it (`lists_checked` names every list set up, so a service with Web Risk always stops the run).
 
 In GitHub Actions: workflow "Agent benchmark" (`.github/workflows/agent-eval.yml`), started by hand,
-needs the secrets `ANTHROPIC_API_KEY` and `DATA_REPO_TOKEN`. The set, the per-link rows (live phishing
+needs the secrets `ANTHROPIC_API_KEY` and `DATA_REPO_SSH_KEY` (environment `privat`). The set, the per-link rows (live phishing
 links) and the aggregate go to the private data repository only; figures to publish reach
 `ml/eval-history/agent/` by a reviewed pull request.
