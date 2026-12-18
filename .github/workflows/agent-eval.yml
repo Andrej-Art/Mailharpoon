@@ -163,6 +163,9 @@ jobs:
           STAMP: ${{ needs.measure.outputs.stamp }}
         run: |
           set -eu
+          # STAMP comes from measure: check its form before it is used anywhere.
+          # Bash regex on the whole string (grep -x would accept a matching first line of several).
+          [[ "$STAMP" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::bad stamp"; exit 1; }
           checked=0
           trap 'rm -f "$RUNNER_TEMP/age.key"; [ "$checked" = 1 ] || rm -rf "$RUNNER_TEMP/bench"' EXIT
           sudo apt-get update -qq
@@ -172,6 +175,9 @@ jobs:
           age -d -i "$RUNNER_TEMP/age.key" -o "$RUNNER_TEMP/bench.tar" in/bench.tar.age
           # Only plain files with the expected names, nothing outside the target directory.
           tar -tf "$RUNNER_TEMP/bench.tar" | grep -vxE "\./|\./$STAMP-(set\.json|rows\.jsonl|summary\.json)" && { echo "::error::unexpected entries in the archive"; exit 1; } || true
+          # Entry types before anything is unpacked: "./" may be a directory, every other entry a regular file
+          # (no symlinks, hardlinks, devices or further directories).
+          tar -tvf "$RUNNER_TEMP/bench.tar" | awk '{ t = substr($1, 1, 1); if (!(t == "-" || (t == "d" && $NF == "./" && NF == 6))) bad = 1 } END { exit bad }' || { echo "::error::archive holds entries that are not regular files"; exit 1; }
           mkdir -p "$RUNNER_TEMP/bench"
           tar -C "$RUNNER_TEMP/bench" --no-same-owner --no-same-permissions -xf "$RUNNER_TEMP/bench.tar"
           rm -f "$RUNNER_TEMP/bench.tar"
