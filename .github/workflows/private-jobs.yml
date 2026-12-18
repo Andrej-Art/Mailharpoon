@@ -16,15 +16,14 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "script in ci/ of the data repository, without .sh"
+        description: "job of the data repository (ci/<job>.sh on its main branch)"
         required: true
+        type: choice
+        options: [url-daily, text-dataset]
         default: url-daily
       backfill_days:
-        description: "url-daily only: days to collect"
+        description: "url-daily only: days to collect (1-90)"
         default: "3"
-      data_ref:
-        description: "branch of the data repository"
-        default: main
 
 permissions:
   contents: read
@@ -51,7 +50,12 @@ jobs:
             "0 3 * * 0") JOB=text-dataset ;;
             *) JOB="$INPUT" ;;
           esac
-          [[ "$JOB" =~ ^[a-z0-9-]+$ ]] || { echo "invalid job name"; exit 1; }
+          # Only these two jobs run here; the input is a fixed choice, and
+          # this check holds also for a start through the API.
+          case "$JOB" in
+            url-daily|text-dataset) ;;
+            *) echo "job not allowed"; exit 1 ;;
+          esac
           echo "name=$JOB" >> "$GITHUB_OUTPUT"
           echo "job: $JOB"
 
@@ -59,7 +63,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: Andrej-Art/mailharpoon-data
-          ref: ${{ inputs.data_ref || 'main' }}
+          # Always main of the data repository, never another branch: the job script comes from there.
+          ref: main
           # Deploy key of the data repository, an environment secret of "privat" (main only).
           ssh-key: ${{ secrets.DATA_REPO_SSH_KEY }}
 
@@ -82,6 +87,8 @@ jobs:
           BACKFILL_DAYS: ${{ inputs.backfill_days || '3' }}
           MH_RUNNER_NOTE: public repository runner
         run: |
+          case "$JOB" in url-daily|text-dataset) ;; *) echo "job not allowed"; exit 1 ;; esac
+          [[ "$BACKFILL_DAYS" =~ ^[0-9]{1,2}$ ]] && [ "$BACKFILL_DAYS" -ge 1 ] && [ "$BACKFILL_DAYS" -le 90 ] || { echo "backfill_days must be 1-90"; exit 1; }
           [ -f "ci/$JOB.sh" ] || { echo "no such job"; exit 1; }
           LOG="$RUNNER_TEMP/job.log"
           set +e
