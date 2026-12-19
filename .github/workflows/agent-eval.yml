@@ -46,7 +46,12 @@ concurrency:
 env:
   # Public key of the age key pair for this benchmark's files; the private key is the secret
   # AGENT_BENCH_AGE_KEY in the environment "privat". Set by Andrej (see the pull request).
-  AGENT_BENCH_AGE_RECIPIENT: "age1REPLACE_WITH_THE_PUBLIC_KEY"
+  # A post-quantum hybrid recipient (age1pq1...), which needs age 1.3.0 or later.
+  AGENT_BENCH_AGE_RECIPIENT: "age1pq1zqfyarvfx4gnpy8dldk6s6jyea9gqcz3v0ajkxwn02evry6tasmznt493cggwwuj5mywwk3pvc7f9sv4jc50sz6464fv0c93pzft0n895xjgt3mgcygwctpg2yumrmg62l72x04c2zvh4myz4da3sqa2kwqr987u5xu936ceqyejfv5j06rfdss8rpym29zuzpju6lhjc6cwyxyty2k9ww7w0hf4232vsfcvsnu59qy8zwjr6j46d444xnqjxsm95lxr05vff5e8v70xnvcznjp5ed9p8ye4cnc49n9cnj7m80a90gf504prh9axqet98g2pe9qcge2jm5970us8xxjtf9vtd94lcgsqxa7t08pycfyt94989g03semvr5en65eqhk0z5pn3e3884t94cycz2cdhtvmpd6442thx5snghfk9zcjk6zdr45r4ht5kwm9j0n9peaqvr9g6wlkrft727qemwjpfc0yunrve22pmw3setfzgu2vhntsyvheye0wctw5h4wsucdgddh967njzpuh5xe80veng6yj45cnq74g3w9gxzkwu8gfgmpfptx4y6cdv0tqcwmqa6mzdsw7fcgsqc4gy3zz63rvsxnxk725h0vdj22wqs54y2e04dswjshxvrmrrwxlgse93zrfg8qjnzukqpwct025k05zh3zhcuq246vu20mr5h75gvfyvkfu4gxrusuuf0p3ne2r8s43pgmnmcwpl7cgnrzyz2xl4v2rnfqnynq679wywhuc4vyvx0vhyn03z72r94dc0y5sgj8q9qv9vx5pa6eah2qc8x53sucdk5yws49hm7q4kzv5vxg5pz3d447hus4u8vwknlfm4dyekrcs6zjzqqfjuvyvregcj9yq3zzxr0j9x8073y9h9q468ex9p24w4zn0tpxscfnzd8eym7n6426xfc4p2zn9k6vjjadzcy66fnstrsetkfx4q53gclfn337mvnzk92ddajxc9ju2glq5980u8sdjj2rkdeqyjaq3a2gmqfqd6nke205ndkfr63y99uwv0avyswcv606l22687wsgdwpytlh4g7xx8h28yquqsqr9zdkcz7353razeyu6hnx55eqlcfysvvrnu8qkzv6snnv6avvkyjvv0hdq9zfgygtmg508vxurzntrgnn4u928jer23jggh929uslrap94k2vz9wdgaw4x4tdguz6shfwavs73ydyh5xgj9yx8y9sqc923zp68gjqfpg9dxxmrxgwuy3zz5t80kj6z29tyq8z7w0uyfcc36kcvqnqlzzkf5kfu38pr0ujcfrqt4z87v0t57epjl2f9kujzzfxwutnjd0ym3cjyrr7p56qkx8cljq558jvnjschhld9003yzpejtn8uncapl7fmatg4efmmqhkkt3lrcylpnhv3scjup7z5h36j2g09wsw2dsq8athxzga9v4wgydnd6r0vyy55xp739k9cvudk34rh7283389gdfsrqckv2pygnylukqqzsfskf7597z5shwz8u5w63ng25w9crgzqucf62stgxwqyrkpxewhr9494yetjnsenm2whejp43my736ytf4gncyvegsrgxdp2c8gmykq3tn4e675rz8y7jn86nk2vlrwjxct4npq3kp8eajpknppd9np49t5fpemlyhur5gq7yy6ray4y0p09f0ucfgdnsg9kdvqk6ujpkfsmycwaqvgw2ygls6x0du4ctdx982n0zwwevg4etynpfc3f9u4xgz23zse64kqcckktvg4dxulaf3ud69dsh238pxuyh2z93x2vetxmj2wxshsa8rf9tjcr036qsy2jvuxlq8gvqehhx5rqfh984z5n694nxsnh4t4h9jr5slevhnxf2mhcrqeh02l5cgnqsycltrlsduzuw8vf7925ppkgl95cj525a"
+  # age is built from source with the Go toolchain of the runner, pinned to a version and to the module
+  # hash in the Go checksum database (sum.golang.org); the Ubuntu package (1.1.1) cannot read age1pq1 keys.
+  AGE_VERSION: v1.3.1
+  AGE_MODULE_SUM: "h1:hbzdQOJkuaMEpRCLSN1/C5DX74RPcNCk6oqhKMXmZi0="
 
 jobs:
   measure:
@@ -74,6 +79,27 @@ jobs:
             age1*) ;;
             *) echo "::error::AGENT_BENCH_AGE_RECIPIENT is not an age public key"; exit 1 ;;
           esac
+
+      - name: Install age (pinned)
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOTOOLCHAIN: local
+          GOFLAGS: -mod=readonly
+        run: |
+          set -eu
+          export GOBIN="$RUNNER_TEMP/age-bin"
+          go install "filippo.io/age/cmd/age@$AGE_VERSION"
+          # The module hash the build used must be the pinned one (go verifies it against sum.golang.org).
+          go version -m "$GOBIN/age" | grep -qxF "$(printf '\tmod\tfilippo.io/age\t%s\t%s' "$AGE_VERSION" "$AGE_MODULE_SUM")" \
+            || { echo "::error::age build does not match the pinned module hash"; exit 1; }
+          echo "$GOBIN" >> "$GITHUB_PATH"
+
+      - name: Test the age recipient
+        run: |
+          set -eu
+          [ "$(age --version)" = "$AGE_VERSION" ] || { echo "::error::unexpected age version"; exit 1; }
+          echo test | age -r "$AGENT_BENCH_AGE_RECIPIENT" > /dev/null
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -120,8 +146,6 @@ jobs:
         if: ${{ !cancelled() && steps.stamp.outputs.stamp != '' }}
         run: |
           set -eu
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq age >/dev/null
           B="$RUNNER_TEMP/bench"
           tar -C "$B" -cf "$RUNNER_TEMP/bench.tar" .
           age -r "$AGENT_BENCH_AGE_RECIPIENT" -o "$RUNNER_TEMP/bench.tar.age" "$RUNNER_TEMP/bench.tar"
@@ -157,6 +181,21 @@ jobs:
           name: agent-bench
           path: in
 
+      - name: Install age (pinned)
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOTOOLCHAIN: local
+          GOFLAGS: -mod=readonly
+        run: |
+          set -eu
+          export GOBIN="$RUNNER_TEMP/age-bin"
+          go install "filippo.io/age/cmd/age@$AGE_VERSION"
+          # The module hash the build used must be the pinned one (go verifies it against sum.golang.org).
+          go version -m "$GOBIN/age" | grep -qxF "$(printf '\tmod\tfilippo.io/age\t%s\t%s' "$AGE_VERSION" "$AGE_MODULE_SUM")" \
+            || { echo "::error::age build does not match the pinned module hash"; exit 1; }
+          echo "$GOBIN" >> "$GITHUB_PATH"
+
       - name: Decrypt and check (plain Node, nothing from measure is run)
         env:
           AGE_KEY: ${{ secrets.AGENT_BENCH_AGE_KEY }}
@@ -168,8 +207,7 @@ jobs:
           [[ "$STAMP" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::bad stamp"; exit 1; }
           checked=0
           trap 'rm -f "$RUNNER_TEMP/age.key"; [ "$checked" = 1 ] || rm -rf "$RUNNER_TEMP/bench"' EXIT
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq age >/dev/null
+          [ "$(age --version)" = "$AGE_VERSION" ] || { echo "::error::unexpected age version"; exit 1; }
           umask 077
           printf '%s\n' "$AGE_KEY" > "$RUNNER_TEMP/age.key"
           age -d -i "$RUNNER_TEMP/age.key" -o "$RUNNER_TEMP/bench.tar" in/bench.tar.age

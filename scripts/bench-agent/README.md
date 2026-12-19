@@ -52,3 +52,5 @@ key; `store` decrypts them, checks them with `check-store.mjs` and pushes them t
 repository with `DATA_REPO_SSH_KEY` and `AGENT_BENCH_AGE_KEY` (environment `privat`). The set, the
 per-link rows (live phishing links) and the aggregate stay in the private data repository; figures to
 publish reach `ml/eval-history/agent/` by a reviewed pull request.
+The age key pair is post-quantum hybrid (`age1pq1…`), so both jobs build age 1.3.1 from source with
+`go install`, pinned to its module hash in the Go checksum database; the Ubuntu package is too old.
