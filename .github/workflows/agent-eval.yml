@@ -63,6 +63,8 @@ jobs:
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
     env:
+      # Registration queries only within the registries' terms (.env.example, MH_RDAP).
+      MH_RDAP: comnet
       SIZE: ${{ inputs.size }}
       ARMS: ${{ inputs.arms }}
       MODEL: ${{ inputs.model }}

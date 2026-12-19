@@ -45,7 +45,7 @@ export interface ReputationData {
   firstCertAt: string | null;
   certCount: number | null;
   /** Why registration data may be missing: some registries (e.g. DENIC for .de) never publish dates. */
-  rdapNote: "ok" | "no_dates" | "failed" | "not_applicable";
+  rdapNote: "ok" | "no_dates" | "failed" | "not_applicable" | "not_queried";
   ctNote: "ok" | "skipped_popular" | "failed" | "not_applicable";
 }
 
@@ -75,6 +75,41 @@ const RDAP_EXTRA: Record<string, string> = {
   li: "https://rdap.nic.ch/",
   io: "https://rdap.identitydigital.services/rdap/",
 };
+
+/**
+ * Which domains get a registration (RDAP) query, from MH_RDAP:
+ *   unset or "all"  every registrable domain (the default)
+ *   "comnet"        only .com and .net, one query at a time and at least a second apart in this process
+ *   "off"           none
+ * Any other value counts as "off". Batch runs (evaluations, data jobs) set "comnet" or "off" so that
+ * their queries stay within the terms of the registries.
+ */
+export function rdapMode(): "all" | "comnet" | "off" {
+  const v = process.env.MH_RDAP;
+  if (v === undefined || v === "" || v === "all") return "all";
+  return v === "comnet" ? "comnet" : "off";
+}
+const COMNET = new Set(["com", "net"]);
+let rdapGate: Promise<unknown> = Promise.resolve();
+let rdapLastStart = 0;
+function spaced<T>(fn: () => Promise<T>): Promise<T> {
+  const run = rdapGate.then(async () => {
+    const wait = rdapLastStart + 1000 - Date.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    rdapLastStart = Date.now();
+    return fn();
+  });
+  rdapGate = run.catch(() => undefined);
+  return run;
+}
+
+/** The registration query for a domain, or undefined when MH_RDAP leaves it out. */
+function rdapFor(domain: string): Promise<RdapDomain | null> | undefined {
+  const mode = rdapMode();
+  if (mode === "all") return rdap(domain);
+  if (mode === "comnet" && COMNET.has(domain.split(".").pop() ?? "")) return spaced(() => rdap(domain));
+  return undefined;
+}
 
 async function rdap(domain: string): Promise<RdapDomain | null> {
   const server = await rdapServer(domain.split(".").pop()!);
@@ -141,9 +176,10 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
   // request, so it always runs. The certificate history (crt.sh) can return tens of thousands of
   // rows for big sites, so it is only fetched for domains outside the popularity list.
   if (!t.isIp && !t.isPrivateSuffix) {
-    const [r, ct] = await Promise.all([rdap(t.icannDomain), rank ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
+    const query = rdapFor(t.icannDomain);
+    const [r, ct] = await Promise.all([query ?? Promise.resolve(null), rank ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
     data.ctNote = rank ? "skipped_popular" : ct ? "ok" : "failed";
-    data.rdapNote = !r ? "failed" : r.events?.some((e) => e.eventAction === "registration") ? "ok" : "no_dates";
+    data.rdapNote = !query ? "not_queried" : !r ? "failed" : r.events?.some((e) => e.eventAction === "registration") ? "ok" : "no_dates";
 
     if (r?.events) {
       const reg = r.events.find((e) => e.eventAction === "registration")?.eventDate ?? null;

@@ -409,6 +409,7 @@ export const en = {
     skippedPopular: "not looked up for very well-known domains",
     unavailable: "currently unavailable",
     notApplicable: "not applicable",
+    notQueried: "not queried",
     firstCert: "First certificate (CT)",
     tls: "TLS certificate",
     issuer: "Issuer",

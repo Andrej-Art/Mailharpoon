@@ -42,6 +42,9 @@ jobs:
           unzip -o -q tranco.zip
 
       - name: Run evaluation
+        env:
+          # Registration queries only within the registries' terms (.env.example, MH_RDAP).
+          MH_RDAP: comnet
         run: npx tsx scripts/eval-weekly.mts top-1m.csv 100
 
       - name: Store per-link rows (private)
