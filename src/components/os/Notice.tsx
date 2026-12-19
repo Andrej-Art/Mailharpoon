@@ -9,12 +9,24 @@ const KEY = "mh-notice";
 /** One-time privacy note in the style of a text-mode dialog. Nothing to consent to: the only cookie is the language picked with the switch. */
 export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
+  // While someone types into a field the soft keyboard takes half the screen; the note steps aside
+  // so it never sits on the field. It comes back when the field loses focus.
+  const [typing, setTyping] = useState(false);
   useEffect(() => {
     try {
       setOpen(!localStorage.getItem(KEY));
     } catch {}
+    const isField = (t: EventTarget | null) => t instanceof HTMLElement && t.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select");
+    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
+    const onOut = () => setTyping(false);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
   }, []);
-  if (!open) return null;
+  if (!open || typing) return null;
   const close = () => {
     setOpen(false);
     try {

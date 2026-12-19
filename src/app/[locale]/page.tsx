@@ -209,7 +209,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <H2>{t.layers.title}</H2>
               <p className="mt-4 text-muted">{t.layers.lead}</p>
             </ChecksDemo>
-            <Link href={`/${locale}/methodology`} className="mt-6 inline-flex items-center gap-2 font-mono text-[14px] text-muted hover:text-harpoon">
+            <Link href={`/${locale}/methodology`} className="mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-accent hover:underline">
               {t.layers.link} <ArrowRight className="size-4" />
             </Link>
           </Window>

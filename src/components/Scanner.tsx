@@ -228,6 +228,8 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                 autoCapitalize="off"
                 spellCheck={false}
                 inputMode="url"
+                enterKeyHint="go"
+                onFocus={keepSubmitVisible}
                 onPaste={onPasteImage}
                 className="min-h-14 min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink caret-accent outline-none placeholder:text-ink-faint"
               />
@@ -258,9 +260,10 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
               placeholder={t.hero.messagePlaceholder}
               rows={7}
               maxLength={100_000}
+              onFocus={keepSubmitVisible}
               onPaste={onPasteImage}
               spellCheck={false}
-              className="block w-full resize-y bg-transparent p-4 text-[16px] leading-relaxed text-ink caret-accent outline-none placeholder:text-ink-faint"
+              className="block w-full resize-y bg-transparent p-4 text-[16px] max-sm:h-36 leading-relaxed text-ink caret-accent outline-none placeholder:text-ink-faint"
             />
             <div className="flex items-center justify-between gap-3 border-t border-hairline pl-4">
               <span className="font-mono text-[14px] text-ink-faint tabular-nums">
@@ -298,6 +301,19 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
       {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} onReset={reset} />, slot)}
     </>
   );
+}
+
+/**
+ * On a phone the soft keyboard covers the lower part of the screen when a field gets focus. The
+ * browser scrolls the field into view, but the submit button below it can stay hidden, so this
+ * scrolls just far enough to show the button as well.
+ */
+function keepSubmitVisible(e: React.FocusEvent<HTMLElement>) {
+  const button = e.currentTarget.closest("form")?.querySelector<HTMLElement>('button[type="submit"]');
+  if (!button || !window.matchMedia("(pointer: coarse)").matches) return;
+  const show = () => button.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  window.visualViewport?.addEventListener("resize", show, { once: true });
+  window.setTimeout(show, 400);
 }
 
 function SubmitButton({ busy, disabled, t }: { busy: boolean; disabled: boolean; t: Dict }) {

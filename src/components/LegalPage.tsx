@@ -17,8 +17,8 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
     <>
       <SiteNav t={t} locale={locale} path={path} />
       <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
-          <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
+        <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2">
+          <Link href={`/${locale}`} className="-my-3 inline-flex min-h-11 items-center hover:text-fg">{t.nav.home}</Link>
           <span>/</span>
           <span>{title}</span>
         </nav>
