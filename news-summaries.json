@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-18T22:22:22.401Z",
+ "updated": "2026-12-19T05:33:15.573Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9488,6 +9488,46 @@
    "headline_en": "Hackers exploit security flaws in Mitel communication systems",
    "summary_en": "Threat actors are exploiting vulnerabilities in Mitel MiCollab and MiVoice to gain remote access. Affected users should apply the manufacturer's hardening scripts to mitigate the risk.",
    "at": "2026-12-18T22:22:22.396Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/19/sicherheits-news-zum-19-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheits-News zum 19.12.2026",
+   "summary_de": "Der Beitrag fasst aktuelle Sicherheitsmeldungen und Cybervorfälle zusammen. Da es sich um allgemeine IT-Sicherheitsnews handelt, sind keine spezifischen Betrugsmaschen für Privatpersonen enthalten.",
+   "headline_en": "Security News for December 19, 2026",
+   "summary_en": "This article summarizes recent security reports and cyber incidents. It contains general IT security news and does not list specific scams targeting private individuals.",
+   "at": "2026-12-19T05:29:40.003Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/19/eine-hotelbuchung-mit-mutmasslichem-datenabfluss-aus-nov-2025/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Hotelbuchung führt zu Kreditkartenbetrug",
+   "summary_de": "Ein mutmaßlicher Datenabfluss bei einer Online-Hotelbuchung führte zum Diebstahl von Kreditkartendaten. Achten Sie auf verdächtige Aktivitäten bei Ihren Buchungen und prüfen Sie Ihre Abrechnungen.",
+   "headline_en": "Hotel booking data leak leads to credit card fraud",
+   "summary_en": "A suspected data leak from an online hotel booking resulted in stolen credit card details. Monitor your booking accounts and check your bank statements for unauthorized transactions.",
+   "at": "2026-12-19T05:30:54.690Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Quest Diagnostics betrifft 2,45 Millionen Patienten",
+   "summary_de": "Bei dem Laborunternehmen Quest Diagnostics wurden persönliche und medizinische Daten von rund 2,45 Millionen Personen gestohlen. Achten Sie auf verdächtige Anfragen und schützen Sie Ihre Gesundheitsdaten.",
+   "headline_en": "Quest Diagnostics breach exposes data of 2.45 million patients",
+   "summary_en": "The clinical laboratory Quest Diagnostics confirmed a data breach affecting approximately 2.45 million individuals. Be cautious of suspicious inquiries and protect your personal health information.",
+   "at": "2026-12-19T05:32:06.257Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/18/reisebuchungen-sicherheitsvorfaelle-bei-booking-com-feratel-osb-hostelworld/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Datenlecks bei großen Reisebuchungsportalen",
+   "summary_de": "Mehrere Reiseplattformen wie Booking.com und Hostelworld verzeichneten Sicherheitsvorfälle. Nutzer sollten auf verdächtige Nachrichten oder Phishing-Versuche im Zusammenhang mit ihren Buchungen achten.",
+   "headline_en": "Data leaks at major travel booking platforms",
+   "summary_en": "Several travel platforms including Booking.com and Hostelworld experienced security incidents. Users should be wary of suspicious messages or phishing attempts related to their bookings.",
+   "at": "2026-12-19T05:33:15.568Z",
    "model": "gemma4:12b"
   }
  }
