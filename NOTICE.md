@@ -89,6 +89,17 @@ copyright line of their own.
 
 All other dependencies are installed through npm under their own licenses (`package-lock.json`).
 
+## Fonts
+
+The website serves these fonts to the browser (loaded through `next/font/google` and served from
+Mailharpoon's own origin):
+
+- **Geist** and **Geist Mono**: Copyright 2026 The Geist Project Authors
+  (https://github.com/vercel/geist-font). License: SIL Open Font License, Version 1.1
+  (https://openfontlicense.org). The copyright notice and the license text are included in this
+  repository and served with the site:
+  [`public/licenses/OFL-1.1-Geist.txt`](public/licenses/OFL-1.1-Geist.txt).
+
 ## Named voluntarily
 
 These sources do not require attribution. We name them because the wording model and the brand
