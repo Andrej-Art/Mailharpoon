@@ -34,8 +34,8 @@ export default async function RssPage({ params }: { params: Promise<{ locale: st
     <>
       <SiteNav t={t} locale={locale} path="/news/rss" />
       <main className="mx-auto max-w-[1400px] space-y-8 px-3 pt-10 sm:px-4">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2">
-          <Link href={`/${locale}`} className="hover:text-fg">{t.nav.home}</Link>
+        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2 pointer-coarse:items-center">
+          <Link href={`/${locale}`} className="hover:text-fg pointer-coarse:-my-3 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t.nav.home}</Link>
           <span>/</span>
           <Link href={`/${locale}/news`} className="hover:text-fg">{t.nav.news}</Link>
         </nav>

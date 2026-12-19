@@ -12,6 +12,7 @@ export function LangSwitch({ to, href }: { to: Locale; href: string }) {
     <Link
       href={href}
       hrefLang={to}
+      prefetch={false}
       onClick={() => {
         document.cookie = `${LANG_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax; secure`;
       }}

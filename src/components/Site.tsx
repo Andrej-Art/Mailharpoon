@@ -125,18 +125,18 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
         <ul className="text-[15px] text-ink-muted">
           {[...navGroups(t, locale).home, ...navGroups(t, locale).pages].map(([href, label]) => (
             <li key={href}>
-              <Link className="inline-flex min-h-10 items-center hover:text-ink" href={href}>
+              <Link className="inline-flex min-h-10 items-center hover:text-ink pointer-coarse:min-h-11 pointer-coarse:min-w-11" href={href}>
                 {label}
               </Link>
             </li>
           ))}
         </ul>
         <ul className="text-[15px] text-ink-muted">
-          <li><a className="inline-flex min-h-10 items-center hover:text-ink" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></li>
+          <li><a className="inline-flex min-h-10 items-center hover:text-ink pointer-coarse:min-h-11 pointer-coarse:min-w-11" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></li>
           {legalPagesLive() && (
             <>
-              <li><Link className="inline-flex min-h-10 items-center hover:text-ink" href={`/${locale}/impressum`}>{t.footer.imprint}</Link></li>
-              <li><Link className="inline-flex min-h-10 items-center hover:text-ink" href={`/${locale}/datenschutz`}>{t.footer.privacy}</Link></li>
+              <li><Link className="inline-flex min-h-10 items-center hover:text-ink pointer-coarse:min-h-11 pointer-coarse:min-w-11" href={`/${locale}/impressum`}>{t.footer.imprint}</Link></li>
+              <li><Link className="inline-flex min-h-10 items-center hover:text-ink pointer-coarse:min-h-11 pointer-coarse:min-w-11" href={`/${locale}/datenschutz`}>{t.footer.privacy}</Link></li>
             </>
           )}
           <li className="py-2 text-[14px] text-ink-faint">{t.footer.rights}</li>
