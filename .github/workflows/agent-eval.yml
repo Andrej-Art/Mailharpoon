@@ -86,8 +86,18 @@ jobs:
           GOSUMDB: sum.golang.org
           GOTOOLCHAIN: local
           GOFLAGS: -mod=readonly
+          # Nothing may bypass the proxy or the checksum database.
+          GONOSUMDB: ""
+          GONOSUMCHECK: ""
+          GONOPROXY: ""
+          GOPRIVATE: ""
+          GOINSECURE: ""
         run: |
           set -eu
+          go version
+          # age v1.3.1 needs Go 1.24; with GOTOOLCHAIN=local an older runner Go must fail here, clearly.
+          v="$(go env GOVERSION)"; v="${v#go}"
+          [ "$(printf '%s\n' 1.24 "$v" | sort -V | head -1)" = 1.24 ] || { echo "::error::Go $v on the runner, age $AGE_VERSION needs Go 1.24 or later"; exit 1; }
           export GOBIN="$RUNNER_TEMP/age-bin"
           go install "filippo.io/age/cmd/age@$AGE_VERSION"
           # The module hash the build used must be the pinned one (go verifies it against sum.golang.org).
@@ -187,8 +197,18 @@ jobs:
           GOSUMDB: sum.golang.org
           GOTOOLCHAIN: local
           GOFLAGS: -mod=readonly
+          # Nothing may bypass the proxy or the checksum database.
+          GONOSUMDB: ""
+          GONOSUMCHECK: ""
+          GONOPROXY: ""
+          GOPRIVATE: ""
+          GOINSECURE: ""
         run: |
           set -eu
+          go version
+          # age v1.3.1 needs Go 1.24; with GOTOOLCHAIN=local an older runner Go must fail here, clearly.
+          v="$(go env GOVERSION)"; v="${v#go}"
+          [ "$(printf '%s\n' 1.24 "$v" | sort -V | head -1)" = 1.24 ] || { echo "::error::Go $v on the runner, age $AGE_VERSION needs Go 1.24 or later"; exit 1; }
           export GOBIN="$RUNNER_TEMP/age-bin"
           go install "filippo.io/age/cmd/age@$AGE_VERSION"
           # The module hash the build used must be the pinned one (go verifies it against sum.golang.org).
