@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-19T12:56:24.016Z",
+ "updated": "2026-12-19T19:17:37.838Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9668,6 +9668,46 @@
    "headline_en": "Security Flaws in Acronis Backup Plugins for Linux Servers",
    "summary_en": "Two high-severity vulnerabilities in Acronis Backup plugins for cPanel and WebHost Manager are being actively exploited. These flaws affect Linux hosting servers and require plugin updates.",
    "at": "2026-12-19T12:56:24.009Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/netzpolitik/vorratsdatenspeicherung-ip-speicherfrist-337210.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Bundestag beschließt dreimonatige Speicherung von IP-Adressen",
+   "summary_de": "Der Bundestag hat eine Speicherpflicht für IP-Adressen über einen Zeitraum von drei Monaten beschlossen. Diese Maßnahme betrifft die allgemeine Vorratsdatenspeicherung im Internet.",
+   "headline_en": "German Parliament approves three-month retention of IP addresses",
+   "summary_en": "The Bundestag has passed a law requiring IP addresses to be stored for three months. This measure concerns general data retention on the internet.",
+   "at": "2026-12-19T19:13:29.696Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Schädliche Software über gefälschte Fehlerbehebungen auf GitHub",
+   "summary_de": "Angreifer posten gefälschte Lösungen zu Fehlermeldungen in GitHub-Projekten. Diese enthalten PowerShell-Befehle, die bei Ausführung Schadsoftware auf dem System installieren.",
+   "headline_en": "Malware distributed via fake bug fixes on GitHub",
+   "summary_en": "Attackers are posting fake fixes for bug reports in GitHub repositories. These include PowerShell commands that install malware if executed by the user.",
+   "at": "2026-12-19T19:14:55.621Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Konami betrifft bis zu 2,24 Millionen Konten",
+   "summary_de": "Hacker haben Zugriff auf Kundendaten im Online-Shop Konami Style erlangt. Betroffene Daten stammen teilweise aus dem Jahr 2003, weshalb Nutzer ihre Passwörter ändern sollten.",
+   "headline_en": "Konami data breach affects up to 2.24 million accounts",
+   "summary_en": "Hackers accessed customer data on the Konami Style online store. Users should change their passwords as the breach includes account information dating back to 2003.",
+   "at": "2026-12-19T19:16:18.251Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Node-js-26-15-1-schliesst-kritische-Sicherheitsluecke-11566952.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Kritisches Sicherheitsupdate für Node.js veröffentlicht",
+   "summary_de": "Die Node.js-Entwickler haben die Version 26.15.1 als kritisches Sicherheitsupdate eingestuft. Diese Meldung richtet sich primär an Softwareentwickler und IT-Profis.",
+   "headline_en": "Critical Security Update Released for Node.js",
+   "summary_en": "The Node.js project has designated version 26.15.1 as a critical security update. This information is primarily relevant for software developers and IT professionals.",
+   "at": "2026-12-19T19:17:37.832Z",
    "model": "gemma4:12b"
   }
  }
