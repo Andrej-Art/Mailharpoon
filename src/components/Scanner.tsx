@@ -311,9 +311,16 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
 function keepSubmitVisible(e: React.FocusEvent<HTMLElement>) {
   const button = e.currentTarget.closest("form")?.querySelector<HTMLElement>('button[type="submit"]');
   if (!button || !window.matchMedia("(pointer: coarse)").matches) return;
-  const show = () => button.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  window.visualViewport?.addEventListener("resize", show, { once: true });
-  window.setTimeout(show, 400);
+  const viewport = window.visualViewport;
+  const show = () => {
+    viewport?.removeEventListener("resize", show);
+    window.clearTimeout(timer);
+    button.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  // Whichever comes first: the keyboard resizing the viewport, or 400 ms. The other is cancelled,
+  // so a later resize (turning the phone) does not scroll unexpectedly.
+  viewport?.addEventListener("resize", show);
+  const timer = window.setTimeout(show, 400);
 }
 
 function SubmitButton({ busy, disabled, t }: { busy: boolean; disabled: boolean; t: Dict }) {

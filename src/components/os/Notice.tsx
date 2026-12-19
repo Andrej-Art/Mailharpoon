@@ -12,12 +12,20 @@ export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
   // While someone types into a field the soft keyboard takes half the screen; the note steps aside
   // so it never sits on the field. It comes back when the field loses focus.
   const [typing, setTyping] = useState(false);
+  // Focus goes to "Verstanden" only when the note first appears, never when it returns after typing.
+  const [returned, setReturned] = useState(false);
   useEffect(() => {
     try {
       setOpen(!localStorage.getItem(KEY));
     } catch {}
     const isField = (t: EventTarget | null) => t instanceof HTMLElement && t.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select");
-    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
+    // Only on touch screens, where a soft keyboard takes the space; desktop behaviour is unchanged.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const onIn = (e: FocusEvent) => {
+      if (!touch || !isField(e.target)) return;
+      setTyping(true);
+      setReturned(true);
+    };
     const onOut = () => setTyping(false);
     document.addEventListener("focusin", onIn);
     document.addEventListener("focusout", onOut);
@@ -41,7 +49,7 @@ export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
         </h2>
         <p>{n.body}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button onClick={close} className="tui-btn tui-btn-primary" autoFocus>
+          <button onClick={close} className="tui-btn tui-btn-primary" autoFocus={!returned}>
             {n.ok}
           </button>
           <Link href={`/${locale}#faq`} onClick={close} className="tui-btn">
