@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-19T05:33:15.573Z",
+ "updated": "2026-12-19T12:56:24.016Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9528,6 +9528,146 @@
    "headline_en": "Data leaks at major travel booking platforms",
    "summary_en": "Several travel platforms including Booking.com and Hostelworld experienced security incidents. Users should be wary of suspicious messages or phishing attempts related to their bookings.",
    "at": "2026-12-19T05:33:15.568Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Shelly-Cloud-Ruecksetzen-der-Zugangsdaten-nach-Cybervorfall-11566942.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Shelly Cloud fordert neue Zugangsdaten nach Cybervorfall",
+   "summary_de": "Nutzer der Shelly Cloud für Heimautomatisierung müssen ihre Zugangsdaten aufgrund eines IT-Vorfalls zurücksetzen. Erstellen Sie bitte neue Passwörter, um die Sicherheit Ihres Kontos zu gewährleisten.",
+   "headline_en": "Shelly Cloud requires new login credentials after cyber incident",
+   "summary_en": "Users of Shelly Cloud for home automation must reset their login credentials following a cyber incident. Please create new passwords to ensure your account remains secure.",
+   "at": "2026-12-19T12:31:58.491Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/19/surface-laptop-ultra/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Firmware-Update für Surface Laptop Ultra behebt Absturzfehler",
+   "summary_de": "Microsoft hat ein Firmware-Update veröffentlicht, das unerwartete Neustarts und Systemabstürze beim Surface Laptop Ultra behebt. Nutzer sollten das Update installieren, um die Systemstabilität zu gewährleisten.",
+   "headline_en": "Firmware Update for Surface Laptop Ultra Fixes Reboot Bug",
+   "summary_en": "Microsoft released a firmware update to fix unexpected reboots and system crashes on the Surface Laptop Ultra. Users should install the update to ensure stable device operation.",
+   "at": "2026-12-19T12:33:51.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163434.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Bundestag beschließt Vorratsdatenspeicherung für IP-Adressen",
+   "summary_de": "Der Bundestag hat eine dreimonatige Speicherung von IP-Adressen beschlossen. Diese Entscheidung betrifft die allgemeine Überwachung von Internetverbindungen im Rahmen der Vorratsdatenspeicherung.",
+   "headline_en": "Bundestag approves data retention for all IP addresses",
+   "summary_en": "The German parliament has approved a three-month retention period for IP addresses. This decision affects the general monitoring of internet connections under data retention rules.",
+   "at": "2026-12-19T12:35:43.567Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/19/libreoffice-ist-keine-freie-software-mehr/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Änderung der Satzung von LibreOffice",
+   "summary_de": "Die Document Foundation hat ihre Satzung geändert, wodurch LibreOffice künftig nicht mehr als freie Software gilt. Dies betrifft primär die Software-Lizenzierung und keine direkten Betrugsmaschen.",
+   "headline_en": "Changes to LibreOffice Charter",
+   "summary_en": "The Document Foundation has updated its charter, meaning LibreOffice will no longer be classified as free software. This change concerns software licensing and does not involve scams.",
+   "at": "2026-12-19T12:37:34.886Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/datenpanne-bei-identitaetspruefung-booking-com-warnt-vor-diebstahl-von-ausweisdaten-2612-216567.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenpanne bei Booking.com betrifft Ausweisdaten",
+   "summary_de": "Booking.com warnt vor einem Datenleck bei einem Dienstleister. Dabei könnten persönliche Ausweisdaten und Verifizierungsbilder gestohlen worden sein.",
+   "headline_en": "Booking.com data breach affects identity documents",
+   "summary_en": "Booking.com warns of a data breach at a verification service provider. Personal identity documents and verification photos may have been stolen.",
+   "at": "2026-12-19T12:39:14.094Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/vorratsdatenspeicherung-was-ihr-jetzt-wissen-und-tun-solltet/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Wiedereinführung der Vorratsdatenspeicherung in Deutschland",
+   "summary_de": "Der Bundestag hat die Speicherung von IP-Adressen durch Internetanbieter für drei Monate beschlossen. Diese Maßnahme betrifft die flächendeckende Überwachung von Internetnutzern ohne konkreten Anlass.",
+   "headline_en": "Reintroduction of Data Retention in Germany",
+   "summary_en": "The Bundestag has decided to mandate internet providers to store IP addresses for three months. This measure involves widespread monitoring of internet users without any specific suspicion.",
+   "at": "2026-12-19T12:41:16.923Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-kostenlose-hilfen/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Mimikama bietet kostenlose Hilfsmittel gegen Cyberkriminalität",
+   "summary_de": "Mimikama stellt zwölf kostenlose Web-Apps bereit, die Nutzer im Ernstfall unterstützen oder zum Üben dienen. Diese Tools helfen dabei, sich besser gegen Betrug im Internet zu schützen.",
+   "headline_en": "Mimikama offers free tools to combat cybercrime",
+   "summary_en": "Mimikama provides twelve free web apps to help users in emergencies or for practice. These tools are designed to help people better protect themselves against online scams.",
+   "at": "2026-12-19T12:43:05.717Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/bundestag-ip-adressen-drei-monate-auf-vorrat-2612-216565.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Vorratsdatenspeicherung: Provider müssen IP-Adressen länger speichern",
+   "summary_de": "Internetanbieter sollen künftig IP-Adressen ohne konkreten Verdacht drei Monate lang speichern. Der Bundesdatenschutzbeauftragte kritisiert diesen Zeitraum als zu lang.",
+   "headline_en": "Data Retention: Providers to store IP addresses for longer periods",
+   "summary_en": "Internet providers will be required to store IP addresses for three months without suspicion. The Federal Data Protection Commissioner criticizes this period as being too long.",
+   "at": "2026-12-19T12:44:58.890Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163432.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Berichte über Tod des Sicherheitsforschers Nightmare Eclipse",
+   "summary_de": "Es gibt unbestätigte Berichte über den Tod des Sicherheitsforschers Abdelhamid Naceri. Da es sich um eine Nachricht für IT-Sicherheit handelt, ist sie für Privatpersonen nicht relevant.",
+   "headline_en": "Reports on the death of security researcher Nightmare Eclipse",
+   "summary_en": "There are unconfirmed reports regarding the death of security researcher Abdelhamid Naceri. This news is primarily relevant for IT professionals and not for private individuals.",
+   "at": "2026-12-19T12:46:50.947Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/afd-sachsen-anhalt-verfassungstreue-erklaerung/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Beamtenbelehrung in Sachsen-Anhalt",
+   "summary_de": "In Sachsen-Anhalt wird diskutiert, ob die Landesregierung einen Absatz zur Menschenwürde in der Belehrung für Beamte streichen darf. Dies ist eine politische Debatte und keine Betrugsmasche.",
+   "headline_en": "Discussion on Civil Servant Instruction in Saxony-Anhalt",
+   "summary_en": "There is a political debate in Saxony-Anhalt regarding whether the government can remove a clause on human dignity from the civil servant instruction. This is not a scam or fraud.",
+   "at": "2026-12-19T12:48:44.328Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke im Linux-Kernel entdeckt",
+   "summary_de": "Forscher von Google Project Zero haben eine kritische Schwachstelle im Linux-Kernel identifiziert. Da dies primär IT-Infrastrukturen betrifft, ist für Privatpersonen keine direkte Gefahr gegeben.",
+   "headline_en": "Security Flaw in Linux Kernel Discovered",
+   "summary_en": "Google Project Zero researchers identified a critical flaw in the Linux kernel's TCP code. This primarily affects server infrastructure and does not pose a direct risk to private users.",
+   "at": "2026-12-19T12:50:42.086Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-epstein-1992-astra-lippenlesen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Video über Trump und Epstein ist unbelegt",
+   "summary_de": "Ein virales Video zeigt ein angebliches Gespräch aus dem Jahr 1992. Die darin enthaltenen Aussagen sind jedoch nicht belegt und wurden mittels KI erstellt.",
+   "headline_en": "AI-generated video about Trump and Epstein is unverified",
+   "summary_en": "A viral video claims to show a conversation from 1992. However, the statements in the clip are unverified and were created using AI technology.",
+   "at": "2026-12-19T12:52:31.513Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Meta Muse Apps auf dem App Store stehlen Facebook-Konten",
+   "summary_de": "Fünf gefälschte Apps im Apple App Store versuchen, Facebook-Konten zu übernehmen, selbst wenn die Zwei-Faktor-Authentifizierung aktiviert ist. Laden Sie Apps nur aus offiziellen Quellen herunter.",
+   "headline_en": "Fake Meta Muse Apps on App Store Hijack Facebook Accounts",
+   "summary_en": "Five fake apps on the Apple App Store are attempting to hijack Facebook accounts even with two-factor authentication enabled. Only download apps from official sources.",
+   "at": "2026-12-19T12:54:27.996Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücken in Acronis Backup Plugins für Linux-Server",
+   "summary_de": "Zwei Sicherheitslücken in Acronis Backup Plugins für cPanel und WebHost Manager werden aktiv ausgenutzt. Diese Schwachstellen betreffen Linux-Hosting-Server und erfordern Updates der Plugins.",
+   "headline_en": "Security Flaws in Acronis Backup Plugins for Linux Servers",
+   "summary_en": "Two high-severity vulnerabilities in Acronis Backup plugins for cPanel and WebHost Manager are being actively exploited. These flaws affect Linux hosting servers and require plugin updates.",
+   "at": "2026-12-19T12:56:24.009Z",
    "model": "gemma4:12b"
   }
  }
