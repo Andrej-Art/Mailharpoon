@@ -194,7 +194,7 @@ Plattform-Betreiber und Wortlisten (je unter 6 KB).
 | --- | --- | --- | --- |
 | `ci.yml` | Push auf `main`, jeder Pull Request | Tests, Typprüfung, Lint, Build; kein Python | 20 min |
 | `weekly-eval.yml` | montags 05:00 UTC | Wochentest ohne KI und Warnlisten, schreibt Zeilen und Zusammenfassung ins private Daten-Repository; nach `ml/eval-history/` per geprüftem Pull Request | 45 min |
-| `private-jobs.yml` | täglich 07:15 UTC (Domain-Modell), sonntags 03:00 UTC (Nachrichtendaten) | führt Skripte des Daten-Repositorys aus | 180 min |
+| `private-jobs.yml` | sonntags 03:00 UTC (Nachrichtendaten); die tägliche URL-Sammlung läuft seit Dezember 2026 im Daten-Repository selbst | führt Skripte des Daten-Repositorys aus | 180 min |
 | `news.yml` | alle 3 Stunden | Zwei Jobs: `summarise` schreibt die Zusammenfassungen mit einem lokalen offenen Modell auf der CPU (mit Caches, nur Leserecht) und gibt das Ergebnis als Artefakt weiter; `store` (Schreibrecht, kein Cache, keine Installation) prüft die Datei mit `scripts/check-news-summaries.mjs` und pusht sie auf den Zweig `news-data`, nur von `main` | 150 min (`store` 10 min) |
 | `news-models.yml` | von Hand, Push auf `claude/**` | vergleicht Modelle für die News | 120 min |
 | `page-text-eval.yml` | von Hand, Push auf `claude/**` | Livetest des Seitentext-Modells | 120 min |
