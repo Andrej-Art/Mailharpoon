@@ -44,6 +44,9 @@ jobs:
           unzip -o -q tranco.zip
 
       - name: Run evaluation
+        env:
+          # No registration queries in batch runs until crt.sh has a limiter too (.env.example, MH_RDAP).
+          MH_RDAP: "off"
         run: npx tsx scripts/eval-weekly.mts top-1m.csv 100
 
       - name: Store per-link rows (private)

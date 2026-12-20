@@ -104,7 +104,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     return {
       title: "Datenschutzerklärung",
       lead: "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 17. Dezember 2026",
+      updated: "Stand: 20. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
@@ -128,7 +128,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
             "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland): Abgleich mit Googles Liste gefährlicher Seiten. Mit Google besteht für diesen Dienst nach den Google-Cloud-Bedingungen ein Vertrag über die Auftragsverarbeitung (Cloud Data Processing Addendum), der Teil dieser Bedingungen ist. Damit die Kosten begrenzt bleiben, gilt ein Tageslimit für Abfragen bei Google. Ist es erreicht oder schlägt die Abfrage fehl, kann das Ergebnis diese Prüfung als „nicht geprüft“ ausweisen und ein Urteil unter Vorbehalt geben.",
             "URLhaus (abuse.ch, Berner Fachhochschule, Schweiz): Abgleich mit bekannten Schadlinks",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
-            "Registrierungsstellen der Domain-Endungen über RDAP: Alter und Status der Domain",
+            "VeriSign, Inc. (USA), Registrierungsstelle für .com und .net, über RDAP: Alter und Status der Domain. Andere Domain-Endungen, auch .de, fragen wir nicht ab. Das Ergebnis je Domain (Registrierungsdatum, Ablauf, Status, Registrar) halten wir bis zu 30 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
             "crt.sh (Sectigo Limited, Vereinigtes Königreich): öffentliche Protokolle ausgestellter Zertifikate",
             "ipwho.is: Land und Netzbetreiber des Zielservers",
           ],
@@ -203,7 +203,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
   return {
     title: "Privacy policy",
     lead: "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 17 December 2026",
+    updated: "Last updated: 20 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
@@ -227,7 +227,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland): comparison with Google’s list of dangerous pages. For this service there is a data processing agreement with Google under the Google Cloud terms (Cloud Data Processing Addendum), which forms part of those terms. To keep costs bounded there is a daily limit on lookups at Google. If it is reached or the lookup fails, the result may show this check as “not checked” and give a qualified verdict.",
           "URLhaus (abuse.ch, Bern University of Applied Sciences, Switzerland): known malicious links",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
-          "Domain registries via RDAP: age and status of the domain",
+          "VeriSign, Inc. (USA), registry for .com and .net, via RDAP: age and status of the domain. We do not query other domain endings, .de included. We keep the result per domain (registration date, expiry, status, registrar) at Upstash Inc. for up to 30 days; it contains no data about you.",
           "crt.sh (Sectigo Limited, United Kingdom): public logs of issued certificates",
           "ipwho.is: country and network of the destination server",
         ],

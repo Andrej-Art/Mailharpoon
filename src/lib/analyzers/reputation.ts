@@ -5,6 +5,7 @@ import { platformOwner } from "./platform";
 import tranco from "@/lib/data/tranco-top100k.json";
 import lexicon from "@/lib/data/lexicon.json";
 import { getJson } from "@/lib/net/safe-fetch";
+import { registration } from "@/lib/rdap";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
@@ -24,16 +25,6 @@ export function isUserContentHost(t: ParsedTarget): boolean {
   return t.subdomain.split(".").some((l) => /\d{4,}/.test(l) || l.length >= 20);
 }
 
-interface RdapEvent {
-  eventAction: string;
-  eventDate: string;
-}
-interface RdapDomain {
-  events?: RdapEvent[];
-  entities?: { roles?: string[]; vcardArray?: [string, [string, object, string, string][]] }[];
-  status?: string[];
-}
-
 export interface ReputationData {
   trancoRank: number | null;
   userContentPlatform: boolean;
@@ -45,43 +36,13 @@ export interface ReputationData {
   firstCertAt: string | null;
   certCount: number | null;
   /** Why registration data may be missing: some registries (e.g. DENIC for .de) never publish dates. */
-  rdapNote: "ok" | "no_dates" | "failed" | "not_applicable";
+  rdapNote: "ok" | "no_dates" | "failed" | "not_applicable" | "not_queried";
   ctNote: "ok" | "skipped_popular" | "failed" | "not_applicable";
 }
 
 const DAY = 86_400_000;
 
 const UA = { "user-agent": "Mailharpoon/0.1-beta (+https://github.com/Andrej-Art/Mailharpoon)", accept: "application/rdap+json" };
-let bootstrap: { at: number; servers: Map<string, string> } | null = null;
-
-/** IANA RDAP bootstrap (RFC 9224): TLD -> authoritative RDAP base URL. */
-async function rdapServer(tld: string): Promise<string | null> {
-  if (!bootstrap || Date.now() - bootstrap.at > 24 * 3600_000) {
-    const data = await getJson<{ services: [string[], string[]][] }>("https://data.iana.org/rdap/dns.json", { headers: UA }, 4000);
-    if (data) {
-      const servers = new Map<string, string>();
-      for (const [tlds, urls] of data.services) for (const t of tlds) servers.set(t, urls.find((u) => u.startsWith("https")) ?? urls[0]);
-      bootstrap = { at: Date.now(), servers };
-    }
-  }
-  return bootstrap?.servers.get(tld) ?? RDAP_EXTRA[tld] ?? null;
-}
-
-// Registries with a public RDAP service that is missing from the IANA bootstrap file
-// (checked 2026-11-01). DENIC and SWITCH answer, but never publish registration dates.
-const RDAP_EXTRA: Record<string, string> = {
-  de: "https://rdap.denic.de/",
-  ch: "https://rdap.nic.ch/",
-  li: "https://rdap.nic.ch/",
-  io: "https://rdap.identitydigital.services/rdap/",
-};
-
-async function rdap(domain: string): Promise<RdapDomain | null> {
-  const server = await rdapServer(domain.split(".").pop()!);
-  const base = server ? server.replace(/\/?$/, "/") : "https://rdap.org/";
-  return getJson<RdapDomain>(`${base}domain/${encodeURIComponent(domain)}`, { headers: UA, redirect: "follow" }, 5000);
-}
-
 async function firstCertificate(domain: string): Promise<{ first: string | null; count: number } | null> {
   const rows = await getJson<{ not_before: string }[]>(
     `https://crt.sh/?q=${encodeURIComponent(domain)}&output=json&deduplicate=Y`,
@@ -141,18 +102,19 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
   // request, so it always runs. The certificate history (crt.sh) can return tens of thousands of
   // rows for big sites, so it is only fetched for domains outside the popularity list.
   if (!t.isIp && !t.isPrivateSuffix) {
-    const [r, ct] = await Promise.all([rdap(t.icannDomain), rank ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
+    // Registration data only where the registry's terms allow it (src/lib/rdap.ts).
+    const [reg0, ct] = await Promise.all([registration(t.icannDomain), rank ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
     data.ctNote = rank ? "skipped_popular" : ct ? "ok" : "failed";
-    data.rdapNote = !r ? "failed" : r.events?.some((e) => e.eventAction === "registration") ? "ok" : "no_dates";
+    const r = reg0.data;
+    data.rdapNote = reg0.note !== "queried" ? reg0.note : !r ? "failed" : r.registeredAt ? "ok" : "no_dates";
 
-    if (r?.events) {
-      const reg = r.events.find((e) => e.eventAction === "registration")?.eventDate ?? null;
-      const exp = r.events.find((e) => e.eventAction === "expiration")?.eventDate ?? null;
+    if (r) {
+      const reg = r.registeredAt;
+      const exp = r.expiresAt;
       data.registeredAt = reg;
       data.expiresAt = exp;
-      data.rdapStatus = r.status ?? [];
-      const registrar = r.entities?.find((e) => e.roles?.includes("registrar"));
-      data.registrar = registrar?.vcardArray?.[1]?.find((v) => v[0] === "fn")?.[3] ?? null;
+      data.rdapStatus = r.status;
+      data.registrar = r.registrar;
       // On a user-content platform the registration belongs to the platform, not to the page on it.
       if (reg && !userContent) {
         const age = Math.floor((Date.now() - Date.parse(reg)) / DAY);

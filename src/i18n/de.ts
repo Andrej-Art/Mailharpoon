@@ -410,6 +410,7 @@ export const de: Dict = {
     skippedPopular: "bei sehr bekannten Domains nicht abgefragt",
     unavailable: "derzeit nicht abrufbar",
     notApplicable: "nicht zutreffend",
+    notQueried: "nicht abgefragt",
     firstCert: "Erstes Zertifikat (CT)",
     tls: "TLS-Zertifikat",
     issuer: "Aussteller",

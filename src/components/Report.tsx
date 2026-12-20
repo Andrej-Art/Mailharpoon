@@ -127,6 +127,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
     : note === "skipped_popular" ? r.skippedPopular
     : note === "failed" ? r.unavailable
     : note === "not_applicable" ? r.notApplicable
+    : note === "not_queried" ? r.notQueried
     : null;
   const rdapReason = reasonFor(rep?.rdapNote);
   const ctReason = reasonFor(rep?.ctNote);
