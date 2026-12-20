@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: "Is This Link Safe? Link & Scam Checker for Emails and Texts, Free to Try | Mailharpoon",
     description:
-      "Check links, emails and text messages for phishing and scams within seconds. Mailharpoon explains every result in plain words. Free to try, no sign-up – currently a pilot, scope may change.",
+      "Check links, emails and text messages for phishing and scams within seconds. Mailharpoon explains every result in plain words. Free to try, no sign-up (pilot).",
     ogTitle: "Is this link or message a scam? Check it in seconds.",
   },
   nav: { menu: "Menu", lightMode: "Switch to light mode", darkMode: "Switch to dark mode", scanner: "Link checker", news: "News", how: "How it works", learn: "Spot phishing", help: "Incident response", guides: "Guides", faq: "FAQ", methodology: "Methodology", mcp: "For AI agents", contact: "Contact", github: "GitHub", scan: "Check a link", home: "Home", pages: "More pages" },
@@ -200,7 +200,7 @@ export const en = {
       ["What are the warning signs of a phishing email?", "Typical signs include time pressure, a generic greeting, a sender address that does not match the company, language errors and links that lead to a different domain than expected."],
       ["Is this email a scam? How can I check?", "Copy the email into the \"Check message\" tab. For the most reliable result, paste the full source (\"Show original\" in Gmail, \"View source\" in Outlook). Mailharpoon then also checks whether the sender address is genuine and whether the links lead where they claim."],
       ["How can I tell if a text message is a scam?", "Typical scam texts ask you to pay a small parcel fee, claim your account has been locked or come from a supposed relative with a new number. Paste the text into Mailharpoon and you will receive an assessment within seconds."],
-      ["Is the scam checker free?", "Free to try: checking on the website costs nothing and needs no sign-up. Mailharpoon is currently a pilot, and its scope may change. The source code is publicly available."],
+      ["Is the scam checker free?", "Free to try: checking on the website costs nothing and needs no sign-up. Mailharpoon is currently a pilot, and its scope may change. To prevent overload, the number of checks per internet connection within a time window is limited. The source code is publicly available."],
     ],
   },
   guides: {

@@ -126,7 +126,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               browserRequirements: "Requires JavaScript",
               inLanguage: locale,
               isAccessibleForFree: true,
-              offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
               featureList: [t.hero.tabs.url, t.hero.tabs.message, t.hero.tabs.qr, ...Object.values(t.layers.items).map((x) => x.title)],
             },
             { "@type": "Organization", name: SITE_NAME, url: abs("/"), logo: abs("/mark.svg"), sameAs: [REPO_URL] },
