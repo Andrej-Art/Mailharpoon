@@ -14,7 +14,6 @@ import { abs, JsonLd, REPO_URL, SITE_NAME } from "@/lib/seo";
 import { evalCounts, latestEval } from "@/lib/eval";
 import { wilson } from "@/lib/eval-stats";
 import { showsRun } from "@/content/measurements";
-import { getThreatStats } from "@/lib/threat-stats";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang } from "@/lib/trends/store";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
@@ -97,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   const os = t.os;
-  const [threats, trends] = await Promise.all([getThreatStats(), cachedTrends().catch(() => null)]);
+  const trends = await cachedTrends().catch(() => null);
   const stamp = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date());
   const clicked = GUIDES.find((g) => g.id === "clicked")!;
   // Measured rates only from runs cleared for publication (src/content/measurements.ts).
@@ -162,12 +161,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </p>
               {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
               {webRiskInUse() && <p className="mt-3 measure text-[14px] leading-snug text-ink-muted">{t.hero.protectionNotice}</p>}
-              {threats && (
-                <p className="mt-5 flex items-center gap-2 border-t border-hairline pt-4 text-[15px] text-ink-muted lg:hidden">
-                  <span className="size-2 rounded-full bg-danger" aria-hidden />
-                  {fill(os.threatLine, { n: threats.activePhishing.toLocaleString(locale) })}
-                </p>
-              )}
             </div>
 
             {/* Beside the scanner: the mascot and what is circulating right now. */}
@@ -188,7 +181,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </ol>
                 ) : (
                   <p className="mt-3 text-[15px] leading-snug">
-                    {threats ? fill(os.threatLine, { n: threats.activePhishing.toLocaleString(locale) }) : os.threatUnknown}
+                    {os.threatUnknown}
                   </p>
                 )}
                 <Link href={`/${locale}/news`} className="mt-2 flex min-h-11 items-center gap-1.5 border-t border-hairline pt-2 text-[15px] font-semibold text-accent hover:underline">

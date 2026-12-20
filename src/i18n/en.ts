@@ -26,7 +26,6 @@ export const en = {
       guide: "Guide",
     },
     threatTitle: "Threat level",
-    threatLine: "{n} active phishing pages in the OpenPhish feed right now",
     threatUnknown: "Live threat data unavailable",
     trendsAll: "See all warnings",
     updated: "Updated {time}",
@@ -93,7 +92,7 @@ export const en = {
     example: "Example",
     link: "Technical details",
     demo: {
-      intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
+      intel: { lists: ["URLhaus", "Quad9", "Google Web Risk"], hit: "Match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
       reputation: { real: "mybank.com", realAge: "since 1995", fake: "mybank-account24.net", fakeAge: "for 3 days", note: "The younger the domain, the higher the risk." },
       lexical: { domain: "secure-login-customer-4821.top", parts: [["secure", "lure word"], ["login", "lure word"], ["4821", "string of digits"], [".top", "frequently abused ending"]], note: "Many parts, no clear name: typical of fakes." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Capital I instead of lowercase l", note: "Barely distinguishable in many fonts, unambiguous to us." },
@@ -514,7 +513,7 @@ export const en = {
     aiNote: "The summaries are written by an open language model (Gemma) that we run ourselves, from the original reports. The linked source is always authoritative.",
     empty: "There are no new reports right now. Please check back later.",
     trendTitle: "Circulating right now",
-    trendLead: "Dangerous domains checked with Mailharpoon or currently reported by OpenPhish and URLhaus. Domains that Mailharpoon users checked as well come first. A domain noticed only on Mailharpoon appears once at least {n} different people checked it in the last {days} days.",
+    trendLead: "Dangerous domains checked with Mailharpoon or currently reported by URLhaus. Domains that Mailharpoon users checked as well come first. A domain noticed only on Mailharpoon appears once at least {n} different people checked it in the last {days} days.",
     trendBrands: "Impersonated brands on Mailharpoon:",
     trendPeople: "{n} people on Mailharpoon",
     trendPerson: "1 person on Mailharpoon",
@@ -559,9 +558,9 @@ export const en = {
     layers: {
       intel: {
         name: "Threat lists",
-        text: "The fastest route to a clear verdict. We query four independent warning lists that record new phishing and malware addresses around the clock. A confirmed hit takes precedence over every other signal.",
-        tech: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"],
-        readout: [["source", "OpenPhish"], ["status", "listed"], ["risk", "≥ 98 / 100"]],
+        text: "The fastest route to a clear verdict. We query three independent warning lists that record new phishing and malware addresses around the clock. A confirmed hit takes precedence over every other signal.",
+        tech: ["URLhaus", "Quad9", "Google Web Risk"],
+        readout: [["source", "URLhaus"], ["status", "listed"], ["risk", "≥ 98 / 100"]],
       },
       reputation: {
         name: "Origin and age",

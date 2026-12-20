@@ -27,7 +27,6 @@ export const de: Dict = {
       guide: "Ratgeber",
     },
     threatTitle: "Bedrohungslage",
-    threatLine: "{n} aktive Phishing-Seiten derzeit im OpenPhish-Feed",
     threatUnknown: "Live-Bedrohungsdaten nicht verfügbar",
     trendsAll: "Alle Warnungen ansehen",
     updated: "Stand {time} Uhr",
@@ -94,7 +93,7 @@ export const de: Dict = {
     example: "Beispiel",
     link: "Technische Details",
     demo: {
-      intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
+      intel: { lists: ["URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
       lexical: { domain: "sicher-login-kunde-4821.top", parts: [["sicher", "Lockwort"], ["login", "Lockwort"], ["4821", "Zahlenfolge"], [".top", "oft missbrauchte Endung"]], note: "Viele Teile, kein klarer Name: typisch für Fälschungen." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Großes I statt kleinem l", note: "In vielen Schriften kaum zu unterscheiden, für uns eindeutig." },
@@ -515,7 +514,7 @@ export const de: Dict = {
     aiNote: "Die Zusammenfassungen schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben, auf Grundlage der Originalmeldungen. Maßgeblich ist immer die verlinkte Quelle.",
     empty: "Gerade liegen keine neuen Meldungen vor. Bitte schauen Sie später wieder vorbei.",
     trendTitle: "Gerade im Umlauf",
-    trendLead: "Gefährliche Domains, die mit Mailharpoon geprüft wurden oder die OpenPhish und URLhaus gerade melden. Oben stehen Domains, die auch Mailharpoon-Nutzer geprüft haben. Eine Domain, die nur bei Mailharpoon auffällt, erscheint erst, wenn sie in den letzten {days} Tagen mindestens {n} verschiedene Personen geprüft haben.",
+    trendLead: "Gefährliche Domains, die mit Mailharpoon geprüft wurden oder die URLhaus gerade meldet. Oben stehen Domains, die auch Mailharpoon-Nutzer geprüft haben. Eine Domain, die nur bei Mailharpoon auffällt, erscheint erst, wenn sie in den letzten {days} Tagen mindestens {n} verschiedene Personen geprüft haben.",
     trendBrands: "Gefälschte Marken bei Mailharpoon:",
     trendPeople: "{n} Personen bei Mailharpoon",
     trendPerson: "1 Person bei Mailharpoon",
@@ -560,9 +559,9 @@ export const de: Dict = {
     layers: {
       intel: {
         name: "Betrugslisten",
-        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen vier unabhängige Warnlisten ab, die rund um die Uhr neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
-        tech: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"],
-        readout: [["quelle", "OpenPhish"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
+        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen drei unabhängige Warnlisten ab, die rund um die Uhr neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
+        tech: ["URLhaus", "Quad9", "Google Web Risk"],
+        readout: [["quelle", "URLhaus"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
       },
       reputation: {
         name: "Herkunft und Alter",

@@ -33,7 +33,6 @@ export const signalsEN: Record<string, string> = {
   registry_hold: "The domain has been suspended by its registry.",
   fresh_certificate: "The first security certificate was issued only {days} days ago.",
   quad9_blocked: "The protective DNS service Quad9 blocks this address ({host}). Quad9 combines around 20 threat feeds.",
-  openphish_hit: "The link is listed by OpenPhish as a known phishing page.",
   gsb_hit: "Google Safe Browsing warns against this link ({type}).",
   webrisk_hit: "Google Web Risk lists this link as possibly dangerous ({type}).",
   urlhaus_hit: "The link is reported on URLhaus as a source of malware ({threat}).",

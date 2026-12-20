@@ -33,7 +33,6 @@ export const signalsDE: Record<string, string> = {
   registry_hold: "Die Domain wurde von der Vergabestelle gesperrt.",
   fresh_certificate: "Das erste Sicherheitszertifikat wurde erst vor {days} Tagen ausgestellt.",
   quad9_blocked: "Der Schutz-DNS-Dienst Quad9 sperrt diese Adresse ({host}). Quad9 bündelt rund 20 Bedrohungsquellen.",
-  openphish_hit: "Der Link ist bei OpenPhish als bekannte Phishing-Seite gelistet.",
   gsb_hit: "Google Safe Browsing warnt vor diesem Link ({type}).",
   webrisk_hit: "Google Web Risk führt diesen Link als möglicherweise gefährlich ({type}).",
   urlhaus_hit: "Der Link ist bei URLhaus als Quelle für Schadsoftware gemeldet ({threat}).",
