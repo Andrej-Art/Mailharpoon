@@ -63,8 +63,9 @@ jobs:
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
     env:
-      # No registration queries in batch runs until crt.sh has a limiter too (.env.example, MH_RDAP).
+      # No registration or certificate queries in batch runs (.env.example, MH_RDAP and MH_CT).
       MH_RDAP: "off"
+      MH_CT: "off"
       SIZE: ${{ inputs.size }}
       ARMS: ${{ inputs.arms }}
       MODEL: ${{ inputs.model }}
