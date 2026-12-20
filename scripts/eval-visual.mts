@@ -2,15 +2,17 @@
 // Every URL is scanned twice with the AI layer on and threat lists off:
 //   before  = plain HTML fetch, AI reads text only (the previous pipeline)
 //   after   = headless browser, AI also sees the screenshot, brand check against Wikidata
-// Sets: fresh OpenPhish URLs, random legitimate domains (Tranco rank 300k+), and genuine
+// Sets: fresh OpenPhish URLs, random legitimate websites (CrUX Germany, bucket 1,000,000), and genuine
 // login pages of well-known brands, the hardest case for a brand-mismatch check.
-// Usage: npx tsx scripts/eval-visual.mts <tranco-top-1m.csv> [perSet]
+// Usage: npx tsx scripts/eval-visual.mts <crux-country-list.csv> [perSet]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
+import { popularRank } from "../src/lib/analyzers/reputation";
 import { stripUrl } from "../src/lib/eval-record";
+import { cruxOrigins } from "../src/lib/eval-sources";
 import { runScan, type Report } from "../src/lib/scan";
 
-const [trancoFile, sizeArg] = process.argv.slice(2);
+const [cruxFile, sizeArg] = process.argv.slice(2);
 const SIZE = Number(sizeArg ?? 30);
 
 const LOGINS = [
@@ -46,8 +48,8 @@ const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter(Boolean), see
   seen.add(d);
   return true;
 }).slice(0, SIZE);
-const tranco = readFileSync(trancoFile, "utf8").split("\n").slice(300_000).map((l) => l.split(",")[1]?.trim()).filter(Boolean) as string[];
-const legit = shuffle(tranco, seed + 1).slice(0, SIZE).map((d) => `https://${d}`);
+const crux = cruxOrigins(readFileSync(cruxFile, "utf8"), "1000000", (d) => popularRank(d) !== null);
+const legit = shuffle(crux, seed + 1).slice(0, SIZE);
 
 type Row = { set: string; url: string; before: number; after: number; visual: string | null; brand: string | null; renderMs: number | null; aiBefore: string | null; aiAfter: string | null };
 const rows: Row[] = [];
