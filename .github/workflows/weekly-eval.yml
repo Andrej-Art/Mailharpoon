@@ -70,9 +70,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The aggregate stays private next to the rows; it reaches main by a reviewed pull request.
           # Its date comes from the run's own output (a manual start may cross midnight UTC), and only
-          # when this run rewrote latest.json; the checked-in copy is last week's.
+          # when this run rewrote latest.json; the checked-in copy is last week's (or a placeholder).
+          # `git status --porcelain` also reports the file if it is untracked, which `git diff` would miss.
           D=$(date -u +%Y-%m-%d)
-          if ! git -C .. diff --quiet -- ml/eval-history/latest.json; then
+          if [ -n "$(git -C .. status --porcelain -- ml/eval-history/latest.json)" ]; then
             D=$(node -p 'require("../ml/eval-history/latest.json").date')
             mkdir -p eval-rows && cp ../ml/eval-history/latest.json "eval-rows/$D-summary.json"
           else
