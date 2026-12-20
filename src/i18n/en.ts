@@ -677,6 +677,7 @@ export const en = {
     changelogCandidate: "Test variant: {falseAlarms} and {falseFlagged} false alarms, {caught} rated “Dangerous”.",
     changelogLead: "Every change to the detection and every weekly test, with its date, so each measurement can be matched to the right version.",
     changelog: [
+      ["2026-12-20", "One threat list was dropped. Links that only it listed are no longer marked “Dangerous” directly but judged by the detector alone. The effect on detection has not been measured."],
       ["2026-12-04", "New model for the content of the loaded page: 300 decision trees read 63 features of the page code, such as password and card fields, form targets, a brand in the title on a foreign domain, the share of external resources and the amount of text. On its own it raises a page to “Suspicious” at most, but it can clear an ordinary page. Trained on the Phishing Website Dataset from Zenodo (CC BY 4.0) and on pages Mailharpoon opened itself."],
       ["2026-12-04", "Screenshots of messages are now read by your browser itself (Tesseract text recognition) instead of an AI service; the image no longer leaves your device. The summaries under “News” are written by an open language model (Gemma) that we run ourselves."],
       ["2026-11-30", "New domain model, trained also on phishing reports from around the world of the last three months and on the sites visited most often in Germany. The model is now retrained and tested daily."],

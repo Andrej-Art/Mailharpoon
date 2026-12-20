@@ -678,6 +678,7 @@ export const de: Dict = {
     changelogCandidate: "Testvariante: {falseAlarms} und {falseFlagged} Fehlalarme, {caught} als „Gefährlich“ erkannt.",
     changelogLead: "Jede Änderung an der Erkennung und jede Wochenmessung, mit Datum. So lässt sich jede Messung der richtigen Version zuordnen.",
     changelog: [
+      ["2026-12-20", "Eine Warnliste ist weggefallen. Links, die nur dort standen, werden nicht mehr direkt als „Gefährlich“ markiert, sondern allein vom Detektor beurteilt. Die Wirkung auf die Erkennung ist nicht gemessen."],
       ["2026-12-04", "Neues Modell für den Inhalt der geladenen Seite: 300 Entscheidungsbäume lesen 63 Merkmale des Seitencodes, etwa Passwort- und Kartenfelder, Formularziele, eine Marke im Titel auf fremder Domain, den Anteil fremder Ressourcen und die Textmenge. Allein bringt es eine Seite höchstens auf „Verdächtig“, eine gewöhnliche Seite kann es aber entlasten. Trainiert am Phishing Website Dataset von Zenodo (CC BY 4.0) und an Seiten, die Mailharpoon selbst geöffnet hat."],
       ["2026-12-04", "Screenshots von Nachrichten liest jetzt Ihr Browser selbst (Texterkennung Tesseract) statt eines KI-Dienstes, das Bild verlässt Ihr Gerät nicht mehr. Die Zusammenfassungen unter „Aktuelles“ schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben."],
       ["2026-11-30", "Neues Domain-Modell, trainiert auch an weltweiten Phishing-Meldungen der letzten drei Monate und an den in Deutschland meistbesuchten Seiten. Das Modell wird jetzt täglich neu trainiert und getestet."],
