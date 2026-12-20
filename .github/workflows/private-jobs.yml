@@ -9,9 +9,10 @@ name: Private data jobs
 #  * only schedules and manual starts trigger it, never pull requests, so forks get no secret.
 # Access to the private repository: the deploy key DATA_REPO_SSH_KEY, an environment secret of
 # "privat", which admits only main.
+# The phishing URL collection (url-daily) no longer runs here: it has one writer, url-daily.yml in the
+# data repository, which stores it on a data branch there.
 on:
   schedule:
-    - cron: "15 7 * * *" # url-daily: phishing URL collection and daily domain model
     - cron: "0 3 * * 0" # text-dataset: German message dataset and baseline, weekly
   workflow_dispatch:
     inputs:
@@ -19,11 +20,8 @@ on:
         description: "job of the data repository (ci/<job>.sh on its main branch)"
         required: true
         type: choice
-        options: [url-daily, text-dataset]
-        default: url-daily
-      backfill_days:
-        description: "url-daily only: days to collect (1-90)"
-        default: "3"
+        options: [text-dataset]
+        default: text-dataset
 
 permissions:
   contents: read
@@ -46,14 +44,13 @@ jobs:
           INPUT: ${{ inputs.job }}
         run: |
           case "$SCHEDULE" in
-            "15 7 * * *") JOB=url-daily ;;
             "0 3 * * 0") JOB=text-dataset ;;
             *) JOB="$INPUT" ;;
           esac
-          # Only these two jobs run here; the input is a fixed choice, and
+          # Only this job runs here; the input is a fixed choice, and
           # this check holds also for a start through the API.
           case "$JOB" in
-            url-daily|text-dataset) ;;
+            text-dataset) ;;
             *) echo "job not allowed"; exit 1 ;;
           esac
           echo "name=$JOB" >> "$GITHUB_OUTPUT"
@@ -84,11 +81,9 @@ jobs:
       - name: Run job (output stays private)
         env:
           JOB: ${{ steps.job.outputs.name }}
-          BACKFILL_DAYS: ${{ inputs.backfill_days || '3' }}
           MH_RUNNER_NOTE: public repository runner
         run: |
-          case "$JOB" in url-daily|text-dataset) ;; *) echo "job not allowed"; exit 1 ;; esac
-          [[ "$BACKFILL_DAYS" =~ ^[0-9]{1,2}$ ]] && [ "$BACKFILL_DAYS" -ge 1 ] && [ "$BACKFILL_DAYS" -le 90 ] || { echo "backfill_days must be 1-90"; exit 1; }
+          case "$JOB" in text-dataset) ;; *) echo "job not allowed"; exit 1 ;; esac
           [ -f "ci/$JOB.sh" ] || { echo "no such job"; exit 1; }
           LOG="$RUNNER_TEMP/job.log"
           set +e
