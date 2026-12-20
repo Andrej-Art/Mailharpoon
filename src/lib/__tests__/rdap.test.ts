@@ -52,6 +52,12 @@ describe("RDAP within the registries' terms", () => {
     expect(toRegistration(ANSWER)).toEqual({ registeredAt: "2020-01-01T00:00:00Z", expiresAt: "2030-01-01T00:00:00Z", status: ["client transfer prohibited"], registrar: "Example Registrar" });
   });
 
+  it("cuts long registrar names and status entries", () => {
+    const r = toRegistration({ status: ["x".repeat(100)], entities: [{ roles: ["registrar"], vcardArray: ["vcard", [["fn", {}, "text", "y".repeat(300)]]] }] });
+    expect(r.status[0]).toHaveLength(64);
+    expect(r.registrar).toHaveLength(120);
+  });
+
   it(".de: no query, not applicable", async () => {
     const t = deps();
     expect(await registration("beispiel.de", t.d)).toEqual({ note: "not_applicable", data: null });

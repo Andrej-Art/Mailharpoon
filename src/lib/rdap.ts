@@ -61,8 +61,8 @@ export function toRegistration(r: RdapDomain): Registration {
   return {
     registeredAt: r.events?.find((e) => e.eventAction === "registration")?.eventDate ?? null,
     expiresAt: r.events?.find((e) => e.eventAction === "expiration")?.eventDate ?? null,
-    status: Array.isArray(r.status) ? r.status.filter((x) => typeof x === "string").slice(0, 20) : [],
-    registrar: registrar?.vcardArray?.[1]?.find((v) => v[0] === "fn")?.[3] ?? null,
+    status: Array.isArray(r.status) ? r.status.filter((x) => typeof x === "string").slice(0, 20).map((x) => x.slice(0, 64)) : [],
+    registrar: registrar?.vcardArray?.[1]?.find((v) => v[0] === "fn")?.[3]?.slice(0, 120) ?? null,
   };
 }
 

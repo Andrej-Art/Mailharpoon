@@ -43,8 +43,8 @@ jobs:
         run: curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q tranco.zip
       - name: Live check
         env:
-          # Registration queries only within the registries' terms (.env.example, MH_RDAP).
-          MH_RDAP: comnet
+          # No registration queries in batch runs until crt.sh has a limiter too (.env.example, MH_RDAP).
+          MH_RDAP: "off"
         run: |
           set -o pipefail
           npx tsx scripts/eval-page-text.mts top-1m.csv "${{ inputs.n || '150' }}" | tee report.md
