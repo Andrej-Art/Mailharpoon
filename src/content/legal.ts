@@ -130,7 +130,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
             "VeriSign, Inc. (USA), Registrierungsstelle für .com und .net, über RDAP: Alter und Status der Domain. Andere Domain-Endungen, auch .de, fragen wir nicht ab. Das Ergebnis je Domain (Registrierungsdatum, Ablauf, Status, Registrar) halten wir bis zu 30 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
             "crt.sh (Sectigo Limited, Vereinigtes Königreich): öffentliche Protokolle ausgestellter Zertifikate",
-            "ipwho.is: Land und Netzbetreiber des Zielservers",
+            "ipwho.is: Land und Netzbetreiber des Zielservers. Das Ergebnis je IP-Adresse des Zielservers (Land, Netzbetreiber, AS-Nummer) halten wir bis zu 7 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
           ],
         },
         {
@@ -229,7 +229,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
           "VeriSign, Inc. (USA), registry for .com and .net, via RDAP: age and status of the domain. We do not query other domain endings, .de included. We keep the result per domain (registration date, expiry, status, registrar) at Upstash Inc. for up to 30 days; it contains no data about you.",
           "crt.sh (Sectigo Limited, United Kingdom): public logs of issued certificates",
-          "ipwho.is: country and network of the destination server",
+          "ipwho.is: country and network of the destination server. We keep the result per destination server IP address (country, network operator, AS number) at Upstash Inc. for up to 7 days; it contains no data about you.",
         ],
       },
       {

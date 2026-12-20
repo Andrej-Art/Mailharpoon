@@ -207,11 +207,18 @@ function fail(url: string, hops: Hop[], error: string): FetchResult {
 
 /** Small JSON GET helper for third-party APIs (trusted hosts, still time-boxed). */
 export async function getJson<T>(url: string, init: RequestInit = {}, timeoutMs = 5000): Promise<T | null> {
+  return (await getJsonStatus<T>(url, init, timeoutMs)).data;
+}
+
+/** Like getJson, but also returns the HTTP status (null on a network error or timeout), so a caller can stop after 429 or 403. */
+export async function getJsonStatus<T>(url: string, init: RequestInit = {}, timeoutMs = 5000): Promise<{ status: number | null; data: T | null }> {
+  let status: number | null = null;
   try {
     const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs), cache: "no-store" });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
+    status = res.status;
+    if (!res.ok) return { status, data: null };
+    return { status, data: (await res.json()) as T };
   } catch {
-    return null;
+    return { status, data: null };
   }
 }

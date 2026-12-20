@@ -9,12 +9,14 @@
 // day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). Without Redis each
 // instance counts for itself; on Vercel it then gets a twentieth of the limit. Within one process the
 // queries run one at a time and at least two seconds apart. Redirects are refused (redirect: "error"),
-// so an answer can only come from the server the bootstrap names.
+// so an answer can only come from the server the bootstrap names. After a 429 or 403 from Verisign the
+// service makes no further query for the rest of the UTC day (legal review of #68).
 //
 // Keys, all without personal data:
 //   mh:rdap:d:<domain>   the derived registration values of one domain, 30 days
 //   mh:rdap:<YYYY-MM-DD> queries of that day, 2 days
-import { getJson } from "@/lib/net/safe-fetch";
+//   mh:rdap:stop:<YYYY-MM-DD> set after a 429 or 403 that day, 2 days
+import { getJsonStatus } from "@/lib/net/safe-fetch";
 import { redisConfig, redisPipeline, type RedisPipeline } from "@/lib/redis";
 
 /** What the reputation layer uses of a registration record. */
@@ -70,14 +72,14 @@ export function toRegistration(r: RdapDomain): Registration {
 }
 
 export interface RdapDeps {
-  fetchJson: <T>(url: string, init: RequestInit, ms: number) => Promise<T | null>;
+  fetchJson: <T>(url: string, init: RequestInit, ms: number) => Promise<{ status: number | null; data: T | null }>;
   redis: RedisPipeline | null;
   now: () => number;
   env: Record<string, string | undefined>;
 }
 
 const defaultDeps = (): RdapDeps => ({
-  fetchJson: (url, init, ms) => getJson(url, init, ms),
+  fetchJson: (url, init, ms) => getJsonStatus(url, init, ms),
   redis: redisConfig() ? redisPipeline : null,
   now: Date.now,
   env: process.env,
@@ -86,7 +88,7 @@ const defaultDeps = (): RdapDeps => ({
 let bootstrap: { at: number; servers: Map<string, string> } | null = null;
 async function verisignServer(tld: string, deps: RdapDeps): Promise<string | null> {
   if (!bootstrap || deps.now() - bootstrap.at > 24 * 3600_000) {
-    const data = await deps.fetchJson<{ services: [string[], string[]][] }>("https://data.iana.org/rdap/dns.json", { headers: UA }, 4000);
+    const { data } = await deps.fetchJson<{ services: [string[], string[]][] }>("https://data.iana.org/rdap/dns.json", { headers: UA }, 4000);
     if (data?.services) {
       const servers = new Map<string, string>();
       for (const [tlds, urls] of data.services) for (const t of tlds) servers.set(t, urls.find((u) => u.startsWith("https")) ?? urls[0]);
@@ -112,12 +114,36 @@ function oneAtATime<T>(fn: () => Promise<T>, now: () => number): Promise<T> {
 
 let local = { day: "", count: 0 };
 let loggedDay = "";
+let stoppedDay = "";
+const dayOf = (now: number) => new Date(now).toISOString().slice(0, 10);
+
+/** Whether Verisign refused a query today (429 or 403), in this process or, through Redis, in another one. */
+async function stopped(deps: RdapDeps): Promise<boolean> {
+  const day = dayOf(deps.now());
+  if (stoppedDay === day) return true;
+  if (!deps.redis) return false;
+  try {
+    const [v] = await deps.redis([["GET", `mh:rdap:stop:${day}`]]);
+    if (v === null || v === undefined) return false;
+    stoppedDay = day;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function stop(deps: RdapDeps) {
+  const day = dayOf(deps.now());
+  stoppedDay = day;
+  console.warn("rdap: refused by the registry, no further query today");
+  if (deps.redis) await deps.redis([["SET", `mh:rdap:stop:${day}`, 1, "EX", COUNT_TTL_S]]).catch(() => undefined);
+}
 
 /** Counts one query for today and says whether it may be made. */
 async function takeQuery(deps: RdapDeps): Promise<boolean> {
   const limit = rdapDailyLimit(deps.env);
   if (limit === 0) return false;
-  const day = new Date(deps.now()).toISOString().slice(0, 10);
+  const day = dayOf(deps.now());
   let ok: boolean;
   try {
     if (!deps.redis) throw new Error("no redis");
@@ -168,9 +194,17 @@ export async function registration(domain: string, partial: Partial<RdapDeps> = 
   const hit = await cached(d, deps);
   if (hit) return { note: "queried", data: hit };
   const server = await verisignServer(tld, deps);
-  if (!server) return { note: "not_queried", data: null };
+  if (!server || (await stopped(deps))) return { note: "not_queried", data: null };
   if (!(await takeQuery(deps))) return { note: "not_queried", data: null };
-  const raw = await oneAtATime(() => deps.fetchJson<RdapDomain>(`${server}domain/${encodeURIComponent(d)}`, { headers: UA, redirect: "error" }, 5000), deps.now);
+  const { status, data: raw } = await oneAtATime(async () => {
+    // Another query may have been refused while this one waited at the gate.
+    if (stoppedDay === dayOf(deps.now())) return { status: null, data: null };
+    return deps.fetchJson<RdapDomain>(`${server}domain/${encodeURIComponent(d)}`, { headers: UA, redirect: "error" }, 5000);
+  }, deps.now);
+  if (status === 429 || status === 403) {
+    await stop(deps);
+    return { note: "not_queried", data: null };
+  }
   if (!raw) return { note: "queried", data: null };
   const r = toRegistration(raw);
   await store(d, r, deps);
@@ -184,4 +218,5 @@ export function resetRdapState() {
   lastStart = 0;
   local = { day: "", count: 0 };
   loggedDay = "";
+  stoppedDay = "";
 }
