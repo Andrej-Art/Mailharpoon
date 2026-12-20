@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { FaqChat } from "@/components/FaqChat";
 import { ChecksDemo, HowDemo, RescuePlan, SpotDemo } from "@/components/HomeDemos";
+import { BetaNotice } from "@/components/BetaNotice";
 import { Scanner } from "@/components/Scanner";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
@@ -144,6 +145,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="mx-auto grid max-w-[1200px] gap-6 px-3 pt-6 pb-10 sm:px-5 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:pt-14 lg:pb-14">
             <div className="win min-w-0 animate-rise p-5 sm:p-8 lg:p-10">
               <p className="eyebrow">{os.tagline}</p>
+              <BetaNotice label={t.beta.label} text={t.beta.site} className="mt-3" />
               <h1 className="mt-3 text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.025em]">
                 {t.hero.title1} <span className="text-accent">{t.hero.title2}</span>
               </h1>

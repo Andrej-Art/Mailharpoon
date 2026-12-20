@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Bot, Check, KeyRound, Server, ShieldAlert, ShieldCheck, Terminal, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/Site";
+import { BetaNotice } from "@/components/BetaNotice";
 import { Window } from "@/components/os/Window";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
@@ -81,6 +82,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         <Window as="article" title="MCP" hideTitle>
           <div className="max-w-3xl p-1 sm:p-4">
             <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
+            <BetaNotice label={t.beta.label} text={t.beta.mcp} className="mt-3" />
             <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>
             <p className="mt-6 measure text-[clamp(1.15rem,1.6vw,1.3rem)] leading-[1.6] text-muted">{p.lead}</p>
             {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}

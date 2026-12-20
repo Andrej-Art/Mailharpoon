@@ -2,9 +2,9 @@ import { signalsEN } from "./signals.en";
 
 export const en = {
   meta: {
-    title: "Is This Link Safe? Link & Scam Checker for Emails and Texts, Free to Try | Mailharpoon",
+    title: "Is This Link Safe? Link & Scam Checker for Emails and Texts, Free in Beta | Mailharpoon",
     description:
-      "Check links, emails and text messages for phishing and scams within seconds. Mailharpoon explains every result in plain words. Free to try, no sign-up (pilot).",
+      "Check links, emails and text messages for phishing and scams within seconds. Mailharpoon explains every result in plain words. Free, no sign-up (beta).",
     ogTitle: "Is this link or message a scam? Check it in seconds.",
   },
   nav: { menu: "Menu", lightMode: "Switch to light mode", darkMode: "Switch to dark mode", scanner: "Link checker", news: "News", how: "How it works", learn: "Spot phishing", help: "Incident response", guides: "Guides", faq: "FAQ", methodology: "Methodology", mcp: "For AI agents", contact: "Contact", github: "GitHub", scan: "Check a link", home: "Home", pages: "More pages" },
@@ -200,7 +200,7 @@ export const en = {
       ["What are the warning signs of a phishing email?", "Typical signs include time pressure, a generic greeting, a sender address that does not match the company, language errors and links that lead to a different domain than expected."],
       ["Is this email a scam? How can I check?", "Copy the email into the \"Check message\" tab. For the most reliable result, paste the full source (\"Show original\" in Gmail, \"View source\" in Outlook). Mailharpoon then also checks whether the sender address is genuine and whether the links lead where they claim."],
       ["How can I tell if a text message is a scam?", "Typical scam texts ask you to pay a small parcel fee, claim your account has been locked or come from a supposed relative with a new number. Paste the text into Mailharpoon and you will receive an assessment within seconds."],
-      ["Is the scam checker free?", "Free to try: checking on the website costs nothing and needs no sign-up. Mailharpoon is currently a pilot, and its scope may change. To prevent overload, the number of checks per internet connection within a time window is limited. The source code is publicly available."],
+      ["Is the scam checker free?", "Yes, during the beta: checking on the website costs nothing and needs no sign-up. An improved model is in the works; there is no availability commitment. To prevent overload, the number of checks per internet connection within a time window is limited. The source code is publicly available."],
     ],
   },
   guides: {
@@ -215,12 +215,12 @@ export const en = {
   },
   cta: {
     title: "When in doubt, check it.",
-    sub: "Paste the suspicious link here. The check takes a few seconds and is free to try.",
+    sub: "Paste the suspicious link here. The check takes a few seconds and is free during the beta.",
     button: "Check a link now",
     placeholder: "Paste a suspicious link …",
   },
   footer: {
-    tagline: "A link checker with transparent results. Free to try, currently a pilot.",
+    tagline: "A link checker with transparent results. Free during the beta.",
     disclaimer: "Mailharpoon provides a risk assessment, not a guarantee. If in doubt, contact the sender through a channel you already know.",
     rights: "Open source under the MIT license",
     made: "Developed by Andrej Artuschenko",
@@ -260,6 +260,11 @@ export const en = {
       send_failed: "The message could not be sent. Please write to us directly at {email}.",
     },
     direct: "Or directly by e-mail:",
+  },
+  beta: {
+    label: "Beta",
+    site: "Free and no sign-up. An improved model is in the works.",
+    mcp: "Free during the beta, with a personal key. An improved model is in the works.",
   },
   notice: {
     title: "Privacy note",
