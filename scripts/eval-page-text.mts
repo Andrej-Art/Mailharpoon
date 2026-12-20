@@ -2,16 +2,18 @@
 // .github/workflows/page-text-eval.yml. Each link is scanned once; the same layers are then fused
 // without the pagemodel layer, with the page model alone (as live today) and with the page text
 // model mixed in at several shares, so every variant sees exactly the same pages.
-// Groups: fresh OpenPhish phishing (one link per domain), random Tranco domains ranked 300k+,
+// Groups: fresh OpenPhish phishing (one link per domain), random CrUX websites (Germany, bucket 1,000,000),
 // the curated genuine platform pages and genuine login pages of brands.
 // Prints aggregate figures only: no link, domain or page content leaves this script.
-// Usage: npx tsx scripts/eval-page-text.mts <tranco-top-1m.csv> [N per group]
+// Usage: npx tsx scripts/eval-page-text.mts <crux-country-list.csv> [N per group]
 import { readFileSync } from "node:fs";
 import { parse } from "tldts";
 import { fuse } from "../src/lib/analyzers/fusion";
 import { pageModelWeight, type PageModelData } from "../src/lib/analyzers/page-model";
 import { pageTextModelReady } from "../src/lib/analyzers/page-text-model";
 import type { LayerResult } from "../src/lib/analyzers/types";
+import { popularRank } from "../src/lib/analyzers/reputation";
+import { cruxOrigins } from "../src/lib/eval-sources";
 import { runScan } from "../src/lib/scan";
 
 let socketErrors = 0;
@@ -22,7 +24,7 @@ process.on("unhandledRejection", () => void socketErrors++);
 process.env.MH_PAGE_TEXT_SCORE = "1";
 delete process.env.PAGE_TEXT_MIX;
 
-const [trancoFile, nArg] = process.argv.slice(2);
+const [cruxFile, nArg] = process.argv.slice(2);
 const N = Number(nArg ?? 100);
 const MIXES = [0.25, 0.5, 0.75, 1];
 if (!pageTextModelReady()) {
@@ -54,8 +56,8 @@ const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter(Boolean), see
     return true;
   })
   .slice(0, N);
-const tranco = readFileSync(trancoFile, "utf8").split("\n").slice(300_000).map((l) => l.split(",")[1]?.trim()).filter(Boolean) as string[];
-const legit = shuffle(tranco, seed + 1).slice(0, N).map((d) => `https://${d}`);
+const crux = cruxOrigins(readFileSync(cruxFile, "utf8"), "1000000", (d) => popularRank(d) !== null);
+const legit = shuffle(crux, seed + 1).slice(0, N);
 const groups: [string, string[]][] = [
   ["phish", phish],
   ["legit", legit],
@@ -115,7 +117,7 @@ const by = (s: string, xs = rows) => xs.filter((r) => r.set === s);
 function table(title: string, xs: Row[]) {
   console.log(`\n### ${title}\n`);
   console.log(`Links: ${sets.map((s) => `${s} ${by(s, xs).length}`).join(", ")}\n`);
-  console.log("| Variante | Phishing ≥ verdächtig | Phishing gefährlich | Tranco ≥ verdächtig | Tranco gefährlich | Plattform ≥ verdächtig | Plattform gefährlich | Marken-Login ≥ verdächtig | Marken-Login gefährlich | ROC-AUC Phishing gegen alle echten |");
+  console.log("| Variante | Phishing ≥ verdächtig | Phishing gefährlich | CrUX ≥ verdächtig | CrUX gefährlich | Plattform ≥ verdächtig | Plattform gefährlich | Marken-Login ≥ verdächtig | Marken-Login gefährlich | ROC-AUC Phishing gegen alle echten |");
   console.log("|---|---|---|---|---|---|---|---|---|---|");
   for (const v of variants) {
     const cells = sets.flatMap((s) => [pct(by(s, xs), (r) => r.scores[v] >= 35), pct(by(s, xs), (r) => r.scores[v] >= 70)]);
@@ -131,7 +133,7 @@ table("All links", rows);
 table("Links whose page loaded", rows.filter((r) => r.loaded));
 const read = rows.filter((r) => r.loaded && r.tp !== null && r.fp !== null);
 console.log("\n### The two models alone, on pages they read\n");
-console.log("| Modell | ROC-AUC Phishing gegen Tranco | gegen Plattform | gegen Marken-Login | gegen alle echten | Phishing ≥ 0,5 | Tranco ≥ 0,5 | Plattform ≥ 0,5 | Marken-Login ≥ 0,5 |");
+console.log("| Modell | ROC-AUC Phishing gegen CrUX | gegen Plattform | gegen Marken-Login | gegen alle echten | Phishing ≥ 0,5 | CrUX ≥ 0,5 | Plattform ≥ 0,5 | Marken-Login ≥ 0,5 |");
 console.log("|---|---|---|---|---|---|---|---|---|");
 for (const [name, k] of [["Seitenmodell (Merkmale)", "fp"], ["Seitentext-Modell", "tp"]] as const) {
   const v = (s: string) => by(s, read).map((r) => r[k] as number);

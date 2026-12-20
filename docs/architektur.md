@@ -173,7 +173,8 @@ allein stammen aus verschiedenen Tests, sind untereinander nicht vergleichbar un
 das Urteil der App.
 
 Dazu gebündelte Daten in `src/lib/data/`: Markenwissensbasis aus Wikidata `brand-kb.json`
-(3,77 MB), Tranco-Liste der ersten 100.000 Domains `tranco-top100k.json` (1,46 MB), Marken,
+(3,77 MB), Bekanntheitsliste aus dem Chrome UX Report `crux-popular.json` (rund 143.000 Domains in den
+Rang-Gruppen bis 100.000, global und Deutschland, 2,3 MB; Prüfsumme in `crux-popular.sha256`), Marken,
 Plattform-Betreiber und Wortlisten (je unter 6 KB).
 
 ### 2.9 Grenze zum Daten-Repository

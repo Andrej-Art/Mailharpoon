@@ -127,11 +127,19 @@ jobs:
       - name: Environment of this job (names only)
         run: env | cut -d= -f1 | sort | tr '\n' ' '
 
-      - name: Download Tranco list
+      - name: Download CrUX list (top origins visited from Germany, CC BY 4.0, see NOTICE.md)
+        env:
+          # Read-only job token, for the API rate limit.
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          curl -sSfL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
-          unzip -o -q tranco.zip
+          set -euo pipefail
+          # Same source as the weekly evaluation (github.com/zakird/crux-top-lists), newest month.
+          LIST=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
+          # The name comes from another repository's API answer and goes into a URL: only YYYYMM.csv.gz.
+          [[ "$LIST" =~ ^[0-9]{6}\.csv\.gz$ ]] || { echo "::error::unexpected file name in the CrUX list folder"; exit 1; }
+          # At most 200 MB unpacked.
+          curl -fsSL "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/country/de/$LIST" | gunzip | head -c 200000001 > crux-de.csv
+          if [ "$(stat -c %s crux-de.csv)" -gt 200000000 ]; then echo "::error::CrUX list larger than 200 MB"; exit 1; fi
 
       - name: Build link set
         id: stamp
@@ -141,7 +149,7 @@ jobs:
           echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
           echo "STAMP=$STAMP" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/bench"
-          npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size "$SIZE" --out "$RUNNER_TEMP/bench/$STAMP-set.json"
+          npx tsx scripts/bench-agent/build-set.mts --crux crux-de.csv --size "$SIZE" --out "$RUNNER_TEMP/bench/$STAMP-set.json"
 
       - name: Run benchmark
         env:

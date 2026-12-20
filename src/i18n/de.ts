@@ -411,8 +411,9 @@ export const de: Dict = {
     age: "Alter",
     days: "Tage",
     registrar: "Registrar",
-    popularity: "Bekanntheit (Tranco)",
-    notRanked: "nicht unter den Top 100.000",
+    popularity: "Bekanntheit (Chrome UX Report)",
+    notRanked: "nicht unter den 100.000 meistbesuchten",
+    ranked: "unter den {n} meistbesuchten",
     notPublished: "von der Vergabestelle für .{tld} nicht veröffentlicht",
     skippedPopular: "bei sehr bekannten Domains nicht abgefragt",
     unavailable: "derzeit nicht abrufbar",
@@ -566,7 +567,7 @@ export const de: Dict = {
       reputation: {
         name: "Herkunft und Alter",
         text: "Wann wurde die Domain registriert, wann ihr erstes Zertifikat ausgestellt, und wie viele Menschen besuchen sie? Frisch registrierte Domains mit brandneuem Zertifikat gehören in aktuellen Studien zu den stärksten Hinweisen auf Phishing.",
-        tech: ["RDAP", "Certificate Transparency", "Tranco"],
+        tech: ["RDAP", "Certificate Transparency", "Chrome UX Report"],
         readout: [["registriert", "vor 3 Tagen"], ["zertifikat", "vor 2 Tagen"], ["bekanntheit", "keine"]],
       },
       lexical: {

@@ -1,6 +1,6 @@
 name: Page text model (live check)
 
-# Scans fresh phishing links, random Tranco domains ranked 300k+, the curated genuine platform pages
+# Scans fresh phishing links, random CrUX websites (Germany, rank bucket 1,000,000), the curated genuine platform pages
 # and genuine brand login pages once with Mailharpoon (no AI, threat lists off) and compares the page
 # model alone with the page model mixed with the page text model. Links are opened only here, by
 # Mailharpoon's own pipeline, as in the weekly evaluation. The log and the job summary carry
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       n:
-        description: "phishing links and Tranco domains"
+        description: "phishing links and CrUX websites"
         default: "150"
       seed:
         description: "sample seed (empty: from the date)"
@@ -39,8 +39,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Download Tranco list
-        run: curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q tranco.zip
+      - name: Download CrUX list (top origins visited from Germany, CC BY 4.0, see NOTICE.md)
+        env:
+          # Read-only job token, for the API rate limit.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Same source as the weekly evaluation (github.com/zakird/crux-top-lists), newest month.
+          LIST=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
+          # The name comes from another repository's API answer and goes into a URL: only YYYYMM.csv.gz.
+          [[ "$LIST" =~ ^[0-9]{6}\.csv\.gz$ ]] || { echo "::error::unexpected file name in the CrUX list folder"; exit 1; }
+          # At most 200 MB unpacked.
+          curl -fsSL "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/country/de/$LIST" | gunzip | head -c 200000001 > crux-de.csv
+          if [ "$(stat -c %s crux-de.csv)" -gt 200000000 ]; then echo "::error::CrUX list larger than 200 MB"; exit 1; fi
       - name: Live check
         env:
           # No registration or certificate queries in batch runs (.env.example, MH_RDAP and MH_CT).
@@ -48,5 +59,5 @@ jobs:
           MH_CT: "off"
         run: |
           set -o pipefail
-          npx tsx scripts/eval-page-text.mts top-1m.csv "${{ inputs.n || '150' }}" | tee report.md
+          npx tsx scripts/eval-page-text.mts crux-de.csv "${{ inputs.n || '150' }}" | tee report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"

@@ -410,8 +410,9 @@ export const en = {
     age: "Age",
     days: "days",
     registrar: "Registrar",
-    popularity: "Popularity (Tranco)",
-    notRanked: "not in top 100,000",
+    popularity: "Popularity (Chrome UX Report)",
+    notRanked: "not among the 100,000 most visited",
+    ranked: "among the {n} most visited",
     notPublished: "not published by the .{tld} registry",
     skippedPopular: "not looked up for very well-known domains",
     unavailable: "currently unavailable",
@@ -565,7 +566,7 @@ export const en = {
       reputation: {
         name: "Origin and age",
         text: "When was the domain registered, when was its first certificate issued, and how many people visit it? In recent studies, newly registered domains with brand-new certificates are among the strongest signs of phishing.",
-        tech: ["RDAP", "Certificate Transparency", "Tranco"],
+        tech: ["RDAP", "Certificate Transparency", "Chrome UX Report"],
         readout: [["registered", "3 days ago"], ["certificate", "2 days ago"], ["popularity", "none"]],
       },
       lexical: {

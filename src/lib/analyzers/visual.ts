@@ -8,7 +8,7 @@ import { platformOwner } from "./platform";
 import { BRANDS } from "./lexical-features";
 import { brandsIn } from "./brand";
 import { kbBrandAt, kbDomainsFor } from "./brand-kb";
-import { isUserContentHost, trancoRank } from "./reputation";
+import { isUserContentHost, popularRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
 import type { AiVerdict } from "./ai";
@@ -73,7 +73,7 @@ export function analyzeVisual(ai: AiVerdict, finalUrl: string, ms = 0): LayerRes
   }
 
   // Large, established sites show other brands all the time (news, shops, reviews).
-  const rank = trancoRank(domain);
+  const rank = popularRank(domain);
   const popular = !userContent && rank !== null && rank <= 50_000;
   // The model's own list of official domains may only spare a domain, never condemn one.
   const claimed = new Set(ai.brand_domains.map(reg).filter(Boolean));

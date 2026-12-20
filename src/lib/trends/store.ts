@@ -5,7 +5,7 @@
 // Storage is Upstash Redis via its REST API (src/lib/redis.ts).
 import { createHash } from "node:crypto";
 import type { Report } from "@/lib/scan";
-import { trancoRank } from "@/lib/analyzers/reputation";
+import { popularRank } from "@/lib/analyzers/reputation";
 import { parseTarget } from "@/lib/analyzers/url";
 import type { ExternalCounts } from "./external";
 import { redisConfig, redisPipeline, type RedisCmd } from "@/lib/redis";
@@ -29,7 +29,7 @@ export interface Sighting {
 // Shared file hosts hold the files of countless unrelated users, so they say nothing either.
 const SHARED_HOSTS = /\.githubusercontent\.com$/;
 const listable = (domain: string) => {
-  const rank = trancoRank(domain);
+  const rank = popularRank(domain);
   return Boolean(domain) && !SHARED_HOSTS.test(domain) && (rank === null || rank > 10_000);
 };
 

@@ -181,9 +181,16 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
   return result;
 }
 
-/** A site whose own reputation clears it: very popular, or the official domain of a known brand. */
+/**
+ * A site whose own reputation clears it: the official domain of a known brand, or very popular. Since
+ * the CrUX list (security review of #77) only the first 10,000 vouch (weight -2.8 or lower; buckets
+ * 50,000 and 100,000 keep their weight in the fusion), and popularity never vouches against a strong
+ * red signal (weight +2 or more).
+ */
 export function vouchedFor(signals: Signal[]): boolean {
-  return signals.some((s) => (s.id === "tranco_rank" && s.weight <= -1.8) || s.id === "official_brand_domain" || s.id === "dest_official_brand");
+  if (signals.some((s) => s.id === "official_brand_domain" || s.id === "dest_official_brand")) return true;
+  if (signals.some((s) => s.weight >= 2)) return false;
+  return signals.some((s) => s.id === "tranco_rank" && s.weight <= -2.8);
 }
 
 const success = (status: number | null | undefined) => typeof status === "number" && status >= 200 && status < 300;
