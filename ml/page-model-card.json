@@ -81,51 +81,6 @@
         "false_positive_rate": 0.0102
       },
       "below_0.1_share_legit": 0.7946
-    },
-    "crawl": {
-      "n_phish": 352,
-      "n_legit": 487,
-      "roc_auc": 0.9636,
-      "pr_auc": 0.9643,
-      "at_0.5": {
-        "recall": 0.8722,
-        "false_positive_rate": 0.0493
-      },
-      "at_0.9": {
-        "recall": 0.6562,
-        "false_positive_rate": 0.0
-      },
-      "below_0.1_share_legit": 0.7947
-    },
-    "crawl_phish_vs_tranco": {
-      "n_phish": 352,
-      "n_legit": 340,
-      "roc_auc": 0.9639,
-      "pr_auc": 0.9721,
-      "at_0.5": {
-        "recall": 0.8722,
-        "false_positive_rate": 0.0588
-      },
-      "at_0.9": {
-        "recall": 0.6562,
-        "false_positive_rate": 0.0
-      },
-      "below_0.1_share_legit": 0.7912
-    },
-    "crawl_phish_vs_platform": {
-      "n_phish": 352,
-      "n_legit": 147,
-      "roc_auc": 0.9628,
-      "pr_auc": 0.9866,
-      "at_0.5": {
-        "recall": 0.8722,
-        "false_positive_rate": 0.0272
-      },
-      "at_0.9": {
-        "recall": 0.6562,
-        "false_positive_rate": 0.0
-      },
-      "below_0.1_share_legit": 0.8027
     }
   },
   "split_counts": {

@@ -550,7 +550,6 @@ export const en = {
       dangerous: "of new phishing links rated “Dangerous”",
       flagged: "flagged at least as “Suspicious”",
       falseAlarms: "false alarms on real websites",
-      model: "caught by the domain model alone on fresh phishing on own domains",
     },
     layersLabel: "LAYERS",
     layersTitle: "The eight checks in detail",
@@ -630,14 +629,6 @@ export const en = {
       "Free hosting platforms such as github.io, vercel.app or pages.dev have a second model. There the page owner only chooses the front part of the address, and that is what it rates. It learned from phishing on such platforms, from real names of GitHub users and projects and from over 1,000 real project pages linked on GitHub. Pages that demonstrably belong to a brand, such as microsoft.github.io, are recognised as official.",
     ],
     modelFacts: ["Trained on {n} domains", "{features} explainable features, no black box", "Runs directly inside Mailharpoon, no external service", "Tested on scam sites it never saw while learning"],
-    modelBars: {
-      fresh: "of brand-new scam domains caught",
-      freshNote: "Tested on {n} scam domains from the second half of November 2026 that the model never saw while learning. Pages on hosting platforms are not counted, a separate model handles them.",
-      falseAlarms: "of unknown real domains taken for phishing",
-      falseAlarmsNote: "Tested on {n} random real domains outside the well-known sites. For unknown domains visited from Germany it is 6.4 %. This is why the model never decides alone: its rating is one hint among many.",
-      auc: "of pairs ranked correctly",
-      aucNote: "Show the model one scam domain and one real domain, and in this share of cases it rates the scam domain as riskier.",
-    },
     reader: {
       label: "How the model reads an address",
       reading: "reading…",

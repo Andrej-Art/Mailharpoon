@@ -551,7 +551,6 @@ export const de: Dict = {
       dangerous: "der neuen Phishing-Links als „Gefährlich“ erkannt",
       flagged: "zumindest als „Verdächtig“ markiert",
       falseAlarms: "Fehlalarme bei echten Websites",
-      model: "Treffer des Domain-Modells allein bei frischem Phishing auf eigenen Domains",
     },
     layersLabel: "PRÜFSCHICHTEN",
     layersTitle: "Die acht Prüfungen im Detail",
@@ -631,14 +630,6 @@ export const de: Dict = {
       "Für kostenlose Hosting-Plattformen wie github.io, vercel.app oder pages.dev gibt es ein zweites Modell. Dort wählt der Seitenbetreiber nur den vorderen Teil der Adresse, und genau den bewertet es. Gelernt hat es an Phishing auf solchen Plattformen, an echten Namen von GitHub-Nutzern und -Projekten und an über 1.000 echten Projektseiten, die auf GitHub verlinkt sind. Seiten, die nachweislich einer Marke gehören, etwa microsoft.github.io, erkennt Mailharpoon als offiziell.",
     ],
     modelFacts: ["Trainiert auf {n} Domains", "{features} nachvollziehbare Merkmale, keine Blackbox", "Rechnet direkt in Mailharpoon, ohne externen Dienst", "Geprüft an Betrugsseiten, die es beim Lernen nie gesehen hat"],
-    modelBars: {
-      fresh: "der brandneuen Betrugsdomains erkannt",
-      freshNote: "Getestet an {n} Betrugsdomains aus der zweiten Novemberhälfte 2026, die das Modell beim Lernen nie gesehen hat. Seiten auf Hosting-Plattformen sind nicht mitgezählt, für sie ist ein eigenes Modell zuständig.",
-      falseAlarms: "der unbekannten echten Domains für Phishing gehalten",
-      falseAlarmsNote: "Getestet an {n} zufälligen echten Domains abseits der bekannten Seiten. Bei unbekannten Domains, die in Deutschland aufgerufen werden, sind es 6,4 %. Allein entscheidet das Modell deshalb nie, sein Urteil ist ein Hinweis unter vielen.",
-      auc: "der Paare richtig eingeordnet",
-      aucNote: "Legt man dem Modell eine Betrugsdomain und eine echte Domain vor, hält es in diesem Anteil der Fälle die Betrugsdomain für riskanter.",
-    },
     reader: {
       label: "So liest das Modell eine Adresse",
       reading: "liest…",

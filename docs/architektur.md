@@ -240,8 +240,7 @@ die Prüfungen einen.
 | Zeitbudget einer gründlichen Prüfung im ungünstigsten Fall | 14 s (`page`) + 24 s (`render`) + 22 s (`ai`) = 60 s, gleich `maxDuration` | `scan.ts`, `api/scan/route.ts` |
 | Anfragen nach außen je gründlicher Link-Prüfung, ohne Browser | 6 bis 23 HTTP- und TLS-Anfragen plus 5 DNS-Abfragen; aus dem Code gezählt, nicht gemessen | siehe unten |
 | Anfragen des Browsers je Prüfung | nicht gemessen; begrenzt auf 160 gleichzeitige Verbindungen und 25 MB | `egress-proxy.ts` |
-| Wochentest, letzter Lauf | vorübergehend ausgeblendet, neue Messung folgt | `ml/eval-history/2026-12-14.json` |
-| Wochentest, alle Läufe mit 100 + 100 Links (6 Läufe, 04.11. bis 14.12.2026) | vorübergehend ausgeblendet, neue Messung folgt | `ml/eval-history/` |
+| Wochentest | Die Läufe bis 14.12.2026 (OpenPhish und Tranco) sind am 20.12.2026 aus dem aktuellen Stand entfernt, nur noch in der Git-Historie; eine neue Messung folgt | `ml/eval-history/README.md` |
 
 Die 6 gründlichen Prüfungen auf der Vorschau, nacheinander, 15.12.2026:
 
@@ -302,10 +301,8 @@ gekennzeichnet.
    Tests prüfen TypeScript gegen Referenzdateien, die die Python-Seite einmal erzeugt hat.
    Vermutung: Eine Änderung an `ml/*.py` ohne neue Referenzdatei bleibt in der CI grün.
 4. **Der Wochentest ist zu klein, um Umbauten zu beurteilen.** 100 + 100 Links je Lauf; bei
-   Schwelle 70 schwanken sechs Läufe um 8 Punkte bei der Erkennung und 6 Punkte bei den
-   Fehlalarmen. Für den 07.12.2026 gibt es keinen Lauf in `ml/eval-history/`; die Ursache ist
-   nicht geklärt. Die Zahlen vom 03.12.2026, die bis zum 16.12.2026 im README standen, stehen
-   nicht in `ml/eval-history/`; das README nennt seither keine Messwerte mehr.
+   dieser Größe schwanken einzelne Läufe allein durch Zufall um mehrere Punkte. Die Läufe bis 14.12.2026 sind am 20.12.2026 aus dem aktuellen
+   Stand entfernt worden (Quellen OpenPhish und Tranco); das README nennt keine Messwerte mehr.
 5. **Altlasten in der Git-Geschichte.** Bis zum 16.12.2026 lag unter `legacy/` der Altbestand
    der ersten Version, 183 MB in versionierten Dateien, darunter das v1-Modell zweimal (je
    31,9 MB) und ein Demo-GIF (87 MB). Der Ordner ist aus dem Arbeitsbaum entfernt (#41), bleibt
