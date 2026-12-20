@@ -75,6 +75,10 @@ jobs:
           D=$(date -u +%Y-%m-%d)
           if [ -n "$(git -C .. status --porcelain -- ml/eval-history/latest.json)" ]; then
             D=$(node -p 'require("../ml/eval-history/latest.json").date')
+            # The date becomes part of a file name: accept nothing but YYYY-MM-DD.
+            if ! [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::error::latest.json has no valid date"; exit 1
+            fi
             mkdir -p eval-rows && cp ../ml/eval-history/latest.json "eval-rows/$D-summary.json"
           else
             echo "::warning::the evaluation wrote no summary"
