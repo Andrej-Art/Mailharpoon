@@ -1,6 +1,7 @@
 // Threat-intelligence layer: known-bad lists. A confirmed hit overrides everything else.
-// Every source is optional; missing API keys simply skip that source. OpenPhish is no longer
-// asked (legal review, December 2026: its data may not be used for detection).
+// Every source is optional; missing API keys simply skip that source. OpenPhish and URLhaus are no
+// longer asked (legal review, December 2026: OpenPhish may not be used for detection, URLhaus is
+// free for not-for-profit purposes only).
 import { quad9Verdict } from "@/lib/net/doh";
 import { getJson } from "@/lib/net/safe-fetch";
 import { takeWebRiskLookups } from "@/lib/webrisk-budget";
@@ -60,14 +61,6 @@ async function webRisk(uri: string, key: string): Promise<string | null> {
   if (!r || typeof r !== "object" || Array.isArray(r) || "error" in r) return null;
   const types = (r as { threat?: { threatTypes?: unknown } }).threat?.threatTypes;
   return (Array.isArray(types) ? types : []).find((x): x is string => WEB_RISK_THREATS.includes(x)) ?? "";
-}
-
-async function urlhaus(url: string, key: string) {
-  return getJson<{ query_status: string; threat?: string; url_status?: string }>(
-    "https://urlhaus-api.abuse.ch/v1/url/",
-    { method: "POST", headers: { "Auth-Key": key }, body: new URLSearchParams({ url }) },
-    4000,
-  );
 }
 
 /**
@@ -131,19 +124,6 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], ca
       }),
     );
   } else sources.push({ name: "Google Web Risk", status: "skipped" });
-
-  const uhKey = process.env.URLHAUS_AUTH_KEY;
-  if (uhKey) {
-    tasks.push(
-      Promise.all(urls.map((u) => urlhaus(u, uhKey))).then((rs) => {
-        const hit = rs.find((r) => r?.query_status === "ok");
-        if (hit) {
-          s.push({ ...signal("intel", "urlhaus_hit", 5, { threat: hit.threat ?? "malware" }), override: "malicious" });
-          sources.push({ name: "URLhaus", status: "hit", detail: `${hit.threat ?? ""} ${hit.url_status ?? ""}`.trim() });
-        } else sources.push({ name: "URLhaus", status: unchecked(rs) ? "error" : "clean" });
-      }),
-    );
-  } else sources.push({ name: "URLhaus", status: "skipped" });
 
   await Promise.all(tasks);
   return { layer: "intel", status: "ok", ms: Date.now() - start, signals: s, data: { sources } };

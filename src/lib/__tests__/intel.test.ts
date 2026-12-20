@@ -167,15 +167,24 @@ describe("threat intel: Google Web Risk", () => {
     expect(calls.map((c) => c.url.searchParams.get("uri"))).toEqual(["https://login.example.test/konto"]);
   });
 
-  it("applies the same rule to Safe Browsing and URLhaus: one failed lookup means not checked", async () => {
+  it("applies the same rule to Safe Browsing: one failed lookup means not checked", async () => {
     vi.stubEnv("GOOGLE_WEB_RISK_KEY", "");
     vi.stubEnv("GOOGLE_SAFE_BROWSING_KEY", "sb-key");
-    vi.stubEnv("URLHAUS_AUTH_KEY", "uh-key");
-    // Both services get the address in the request body. The lookup of the destination fails.
-    serve((_url, body) => (decodeURIComponent(body).includes("ziel.example.test") ? { status: 503 } : { body: { query_status: "no_results" } }));
+    // The address goes in the request body. The lookup of the destination fails.
+    serve((_url, body) => (decodeURIComponent(body).includes("ziel.example.test") ? { status: 503 } : { body: {} }));
     const r = await analyzeIntel(target, ["https://ziel.example.test/"]);
     const status = (name: string) => r.data?.sources.find((s) => s.name === name)?.status;
-    expect([status("Google Safe Browsing"), status("URLhaus")]).toEqual(["error", "error"]);
+    expect(status("Google Safe Browsing")).toBe("error");
+  });
+
+  it("no longer asks URLhaus, even with a key set (legal review)", async () => {
+    vi.stubEnv("GOOGLE_WEB_RISK_KEY", "");
+    vi.stubEnv("GOOGLE_SAFE_BROWSING_KEY", "");
+    vi.stubEnv("URLHAUS_AUTH_KEY", "uh-key");
+    const calls = serve();
+    const r = await analyzeIntel(target);
+    expect(calls.map((c) => c.url.hostname)).not.toContain("urlhaus-api.abuse.ch");
+    expect(r.data?.sources.map((s) => s.name)).not.toContain("URLhaus");
   });
 
   it("prefers Web Risk when both keys are set and does not call Safe Browsing", async () => {

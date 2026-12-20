@@ -166,11 +166,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {/* Beside the scanner: the mascot and what is circulating right now. */}
             <aside className="hidden space-y-6 lg:block">
               <Image src="/logo.png" alt="" width={512} height={438} className="mx-auto w-full max-w-[240px]" />
-              <div className="win p-5">
-                <p className="eyebrow">{os.threatTitle}</p>
-                <p className="mt-1 text-[14px] text-ink-faint">{fill(os.updated, { time: stamp })}</p>
-                {trends?.domains.length ? (
-                  // Domains are text, never links, so nobody opens them by accident.
+              {/* Shown only while a permitted source or Mailharpoon's own checks fill it; an empty box would read like an error. */}
+              {trends?.domains.length ? (
+                <div className="win p-5">
+                  <p className="eyebrow">{os.threatTitle}</p>
+                  <p className="mt-1 text-[14px] text-ink-faint">{fill(os.updated, { time: stamp })}</p>
+                  {/* Domains are text, never links, so nobody opens them by accident. */}
                   <ol className="mt-3 divide-y divide-hairline">
                     {trends.domains.slice(0, 3).map((e) => (
                       <li key={e.name} className="py-2.5">
@@ -179,15 +180,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       </li>
                     ))}
                   </ol>
-                ) : (
-                  <p className="mt-3 text-[15px] leading-snug">
-                    {os.threatUnknown}
-                  </p>
-                )}
-                <Link href={`/${locale}/news`} className="mt-2 flex min-h-11 items-center gap-1.5 border-t border-hairline pt-2 text-[15px] font-semibold text-accent hover:underline">
-                  {os.trendsAll} <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </div>
+                  <Link href={`/${locale}/news`} className="mt-2 flex min-h-11 items-center gap-1.5 border-t border-hairline pt-2 text-[15px] font-semibold text-accent hover:underline">
+                    {os.trendsAll} <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              ) : null}
             </aside>
           </div>
           <div id="report-slot" className="relative mx-auto max-w-[1200px] scroll-mt-20 px-3 pb-14 empty:hidden sm:px-5" />

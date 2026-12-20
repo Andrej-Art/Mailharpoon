@@ -35,7 +35,6 @@ export const signalsDE: Record<string, string> = {
   quad9_blocked: "Der Schutz-DNS-Dienst Quad9 sperrt diese Adresse ({host}). Quad9 bündelt rund 20 Bedrohungsquellen.",
   gsb_hit: "Google Safe Browsing warnt vor diesem Link ({type}).",
   webrisk_hit: "Google Web Risk führt diesen Link als möglicherweise gefährlich ({type}).",
-  urlhaus_hit: "Der Link ist bei URLhaus als Quelle für Schadsoftware gemeldet ({threat}).",
   private_address: "Die Adresse verweist auf ein internes Netzwerk.",
   dns_unresolved: "Die Domain ist nicht erreichbar. Sie ist offline oder wurde bereits abgeschaltet.",
   no_tls: "Die Seite verfügt über kein gültiges Sicherheitszertifikat.",

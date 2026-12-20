@@ -104,8 +104,9 @@ describe("AI switch", () => {
       const d = getDict(locale);
       expect(texts(d).filter(([, text]) => /openphish/i.test(text))).toEqual([]);
       expect(texts(locale === "de" ? de : en).filter(([, text]) => /openphish/i.test(text))).toEqual([]);
+      expect(texts(locale === "de" ? de : en).filter(([, text]) => /urlhaus/i.test(text))).toEqual([]);
       expect(Object.keys(d.layers.items)).not.toContain("ai");
-      expect(d.layers.demo.intel.lists).toEqual(["URLhaus", "Quad9", "Google Web Risk"]);
+      expect(d.layers.demo.intel.lists).toEqual(["Quad9", "Google Web Risk"]);
     });
   }
 });

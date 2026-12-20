@@ -27,7 +27,6 @@ export const de: Dict = {
       guide: "Ratgeber",
     },
     threatTitle: "Bedrohungslage",
-    threatUnknown: "Live-Bedrohungsdaten nicht verfügbar",
     trendsAll: "Alle Warnungen ansehen",
     updated: "Stand {time} Uhr",
   },
@@ -93,7 +92,7 @@ export const de: Dict = {
     example: "Beispiel",
     link: "Technische Details",
     demo: {
-      intel: { lists: ["URLhaus", "Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
+      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
       lexical: { domain: "sicher-login-kunde-4821.top", parts: [["sicher", "Lockwort"], ["login", "Lockwort"], ["4821", "Zahlenfolge"], [".top", "oft missbrauchte Endung"]], note: "Viele Teile, kein klarer Name: typisch für Fälschungen." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Großes I statt kleinem l", note: "In vielen Schriften kaum zu unterscheiden, für uns eindeutig." },
@@ -514,7 +513,7 @@ export const de: Dict = {
     aiNote: "Die Zusammenfassungen schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben, auf Grundlage der Originalmeldungen. Maßgeblich ist immer die verlinkte Quelle.",
     empty: "Gerade liegen keine neuen Meldungen vor. Bitte schauen Sie später wieder vorbei.",
     trendTitle: "Gerade im Umlauf",
-    trendLead: "Gefährliche Domains, die mit Mailharpoon geprüft wurden oder die URLhaus gerade meldet. Oben stehen Domains, die auch Mailharpoon-Nutzer geprüft haben. Eine Domain, die nur bei Mailharpoon auffällt, erscheint erst, wenn sie in den letzten {days} Tagen mindestens {n} verschiedene Personen geprüft haben.",
+    trendLead: "Gefährliche Domains, die mit Mailharpoon geprüft wurden. Oben stehen Domains, die auch Mailharpoon-Nutzer geprüft haben. Eine Domain, die nur bei Mailharpoon auffällt, erscheint erst, wenn sie in den letzten {days} Tagen mindestens {n} verschiedene Personen geprüft haben.",
     trendBrands: "Gefälschte Marken bei Mailharpoon:",
     trendPeople: "{n} Personen bei Mailharpoon",
     trendPerson: "1 Person bei Mailharpoon",
@@ -559,9 +558,9 @@ export const de: Dict = {
     layers: {
       intel: {
         name: "Betrugslisten",
-        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen drei unabhängige Warnlisten ab, die rund um die Uhr neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
-        tech: ["URLhaus", "Quad9", "Google Web Risk"],
-        readout: [["quelle", "URLhaus"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
+        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen Warnlisten ab (Quad9, Google Web Risk), die neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
+        tech: ["Quad9", "Google Web Risk"],
+        readout: [["quelle", "Google Web Risk"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
       },
       reputation: {
         name: "Herkunft und Alter",
@@ -678,7 +677,7 @@ export const de: Dict = {
     changelogCandidate: "Testvariante: {falseAlarms} und {falseFlagged} Fehlalarme, {caught} als „Gefährlich“ erkannt.",
     changelogLead: "Jede Änderung an der Erkennung und jede Wochenmessung, mit Datum. So lässt sich jede Messung der richtigen Version zuordnen.",
     changelog: [
-      ["2026-12-20", "Eine Warnliste ist weggefallen. Links, die nur dort standen, werden nicht mehr direkt als „Gefährlich“ markiert, sondern allein vom Detektor beurteilt. Die Wirkung auf die Erkennung ist nicht gemessen."],
+      ["2026-12-20", "Zwei Warnlisten sind weggefallen. Links, die nur dort standen, werden nicht mehr direkt als „Gefährlich“ markiert, sondern allein vom Detektor beurteilt. Die Wirkung auf die Erkennung ist nicht gemessen."],
       ["2026-12-04", "Neues Modell für den Inhalt der geladenen Seite: 300 Entscheidungsbäume lesen 63 Merkmale des Seitencodes, etwa Passwort- und Kartenfelder, Formularziele, eine Marke im Titel auf fremder Domain, den Anteil fremder Ressourcen und die Textmenge. Allein bringt es eine Seite höchstens auf „Verdächtig“, eine gewöhnliche Seite kann es aber entlasten. Trainiert am Phishing Website Dataset von Zenodo (CC BY 4.0) und an Seiten, die Mailharpoon selbst geöffnet hat."],
       ["2026-12-04", "Screenshots von Nachrichten liest jetzt Ihr Browser selbst (Texterkennung Tesseract) statt eines KI-Dienstes, das Bild verlässt Ihr Gerät nicht mehr. Die Zusammenfassungen unter „Aktuelles“ schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben."],
       ["2026-11-30", "Neues Domain-Modell, trainiert auch an weltweiten Phishing-Meldungen der letzten drei Monate und an den in Deutschland meistbesuchten Seiten. Das Modell wird jetzt täglich neu trainiert und getestet."],

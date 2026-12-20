@@ -44,12 +44,12 @@ describe("weekly evaluation sources", () => {
     expect(script).toContain("not comparable with earlier runs");
   });
 
-  it("neither the service nor any workflow or script fetches the OpenPhish feed any more (legal review)", () => {
+  it("neither the service nor any workflow or script fetches OpenPhish or URLhaus any more (legal review)", () => {
     expect(existsSync(".github/workflows/archive-feeds.yml")).toBe(false);
     expect(existsSync("src/lib/feeds.ts")).toBe(false);
     const code = (dir: string) => readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.(mts|ts|tsx|mjs|js|py)$/.test(f) && !f.includes("__tests__")).map((f) => `${dir}/${f}`);
     const files = [...readdirSync(".github/workflows").map((f) => `.github/workflows/${f}`), ...code("scripts"), ...code("src")];
-    const offenders = files.filter((f) => /openphish\/public_feed|openphish\.com\/feed/i.test(readFileSync(f, "utf8")));
+    const offenders = files.filter((f) => /openphish\/public_feed|openphish\.com\/feed|urlhaus(-api)?\.abuse\.ch/i.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });
 });

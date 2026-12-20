@@ -73,7 +73,7 @@ eines Mail-Gateways entpackt (`src/lib/analyzers/unwrap.ts`). Dann:
 | Ruf (`reputation`): Tranco, RDAP, crt.sh | `analyzers/reputation.ts` | ja | 9 s | sofort |
 | Netzwerk und TLS (`network`) | `analyzers/network.ts` | ja | 9 s | sofort |
 | Seite (`page`) | `analyzers/page.ts` über `net/safe-fetch.ts` | ja | 14 s | sofort |
-| Warnlisten (`intel`): Quad9, Web Risk oder Safe Browsing, URLhaus | `analyzers/intel.ts`, `net/doh.ts` | ja | 6 s | nach `page` (prüft auch die Zieladresse) |
+| Warnlisten (`intel`): Quad9, Web Risk oder Safe Browsing | `analyzers/intel.ts`, `net/doh.ts` | ja | 6 s | nach `page` (prüft auch die Zieladresse) |
 | Browser (`render`) | `analyzers/render.ts`, `render/browser.ts`, `net/egress-proxy.ts` | ja | 24 s | nach `page` |
 | Seitenmodell (`pagemodel`) | `analyzers/page-model.ts` | nein | keine | nach `page` und `render` |
 | Ziel nach Weiterleitungen (`redirect`) | in `scan.ts` | nein | keine | nach `page` |
@@ -212,7 +212,6 @@ die Prüfungen einen.
 | Geprüfte Seite selbst | `page`, `render`, `network` | nein | Schicht meldet Fehler oder „nicht aufgelöst“; die Prüfung läuft weiter |
 | Quad9 (DoH) | `intel` | nein | Quelle `error`, kein Signal |
 | Google Web Risk oder Safe Browsing | `intel` | ja | ohne Schlüssel `skipped`, bei Fehler `error` |
-| URLhaus | `intel`, Trendliste | ja | ohne Schlüssel `skipped` |
 | IANA-RDAP-Liste, Registries, rdap.org | `reputation` (Domain-Alter) | nein | `rdapNote: failed`, kein Alterssignal |
 | crt.sh | `reputation` (erstes Zertifikat), nur außerhalb der Tranco-Liste | nein | `ctNote: failed` |
 | ipwho.is | `network` (Hoster, Land) | nein | kein ASN im Bericht |
@@ -258,7 +257,7 @@ Zählung der Anfragen je gründlicher Link-Prüfung einer gewöhnlichen, auflös
 | `page` | 1 | 7 | Weiterleitungen, höchstens 6 |
 | `reputation` | 1 | 3 | RDAP-Liste im Speicher, crt.sh nur außerhalb der Tranco-Liste |
 | `network` | 2 (TLS, ipwho.is) | 2 | dazu 5 DNS-Abfragen (Adresse, MX, NS, TXT, DMARC) |
-| `intel` | 2 (Quad9) | 9 | Schlüssel für Web Risk und URLhaus, Zieladresse weicht ab |
+| `intel` | 2 (Quad9) | 9 | Schlüssel für Web Risk, Zieladresse weicht ab |
 | `ai` | 0 | 2 | KI an, zweiter Versuch bei Ablehnung |
 | Summe | 6 | 23 | |
 
@@ -269,10 +268,10 @@ den MCP-Server.
 ## 4. Was das für Selbstbetreiber heißt
 
 - **Ohne jeden Schlüssel lauffähig.** Ohne Schlüssel laufen alle Schichten außer Web Risk
-  oder Safe Browsing, URLhaus, KI und visueller Markenprüfung; diese melden `skipped`.
+  oder Safe Browsing, KI und visueller Markenprüfung; diese melden `skipped`.
   Die gebündelten Modelle und Daten reichen für `fast` ganz ohne Netz.
-- **OpenPhish wird nicht mehr genutzt** (Rechtsvotum Dezember 2026): weder als Warnliste noch auf
-  der Startseite noch in der Trendliste.
+- **OpenPhish und URLhaus werden nicht mehr genutzt** (Rechtsvotum Dezember 2026): weder als
+  Warnliste noch auf der Startseite noch in der Trendliste.
 - **Chrome wird gebraucht**, sonst setzt `render` aus (`renderEnabled` in
   `render/browser.ts`). Mit `RENDER_DISABLED=1` lässt es sich abschalten.
 - **Redis ist optional.** Ohne Redis zählen Grenzen je Prozess, Kontingente je Schlüssel
