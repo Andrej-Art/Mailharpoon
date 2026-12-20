@@ -8,7 +8,7 @@ import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
 import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
-import { isUserContentHost, popularRank } from "./reputation";
+import { isUserContentHost, popularRankOfHost } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 
@@ -178,7 +178,7 @@ export function renderSignals(t: ParsedTarget, fetched: LayerResult<PageData> | 
       const dest = parseTarget(r.finalUrl);
       // A brand's own page forwarding elsewhere (twitter.github.io to twitter.dev), or any page
       // forwarding to a well-known site (jquery.github.io to github.com), is not a cloaking trick.
-      const rank = popularRank(dest.registrable);
+      const rank = popularRankOfHost(dest);
       const harmless = isOfficialDomain(t.registrable) || (rank !== null && rank <= 100_000 && !isUserContentHost(dest)) || forwardsToOwnName(t, r.finalUrl);
       if (!harmless) out.push(signal(R, "js_redirect", 0.7, { domain: r.finalDomain }));
       for (const s of analyzeBrand(dest).signals) {

@@ -19,6 +19,13 @@ describe("CrUX popularity list (replaces the Tranco top 100k)", () => {
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(popular.size);
     expect(popular.month).toMatch(/^\d{6}$/);
     expect(popular.license).toBe("CC BY 4.0");
+    // Supply chain (security review of #77): pinned commit and file digests, never main.
+    expect(popular.obtained_from.commit).toMatch(/^[0-9a-f]{40}$/);
+    for (const f of Object.values(popular.obtained_from.files)) {
+      expect(f.url).toContain(`/${popular.obtained_from.commit}/`);
+      expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
+    }
+    expect(popular.source_url).toBe("https://developer.chrome.com/docs/crux");
   });
 
   it("lists each domain once, in its best bucket", () => {

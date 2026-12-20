@@ -29,7 +29,7 @@ describe("Web Risk not checked", () => {
   });
 
   it("keeps allow for a site its reputation clears", () => {
-    const reputation: LayerResult = { layer: "reputation", status: "ok", ms: 1, signals: [signal("reputation", "tranco_rank", -2.5, { rank: 50 })] };
+    const reputation: LayerResult = { layer: "reputation", status: "ok", ms: 1, signals: [signal("reputation", "tranco_rank", -3.5, { rank: 1000 })] };
     expect(verdictFor([intel("error"), page, reputation]).decision).toBe("allow");
   });
 });
@@ -40,7 +40,7 @@ describe("Web Risk not checked: verdict on the website and in the report", () =>
     expect(withEvidence(fuse(layers), layers, "https://small-shop.example/")).toMatchObject({ verdict: "unknown", listsUnchecked: true });
     expect(withEvidence(fuse([intel("clean"), page]), [intel("clean"), page], "https://small-shop.example/").verdict).toBe("safe");
     expect(withEvidence(fuse([intel("skipped"), page]), [intel("skipped"), page], "https://small-shop.example/").verdict).toBe("safe");
-    const reputation: LayerResult = { layer: "reputation", status: "ok", ms: 1, signals: [signal("reputation", "tranco_rank", -2.5, { rank: 50 })] };
+    const reputation: LayerResult = { layer: "reputation", status: "ok", ms: 1, signals: [signal("reputation", "tranco_rank", -3.5, { rank: 1000 })] };
     const cleared = [intel("error"), page, reputation];
     expect(withEvidence(fuse(cleared), cleared, "https://small-shop.example/").verdict).toBe("safe");
   });

@@ -24,6 +24,17 @@ export function popularRank(domain: string): number | null {
   return RANKS.get(domain) ?? null;
 }
 
+/**
+ * Popularity of the host itself (security review of #77): beyond the first 10,000 only the
+ * registrable domain or its www host inherit the domain's popularity, since phishing on other
+ * people's subdomains of mid-sized domains is a common pattern.
+ */
+export function popularRankOfHost(t: Pick<ParsedTarget, "hostname" | "registrable">): number | null {
+  const rank = popularRank(t.registrable);
+  if (rank === null || rank <= 10_000) return rank;
+  return t.hostname === t.registrable || t.hostname === `www.${t.registrable}` ? rank : null;
+}
+
 const USER_CONTENT = lexicon.user_content_hosts;
 export function isUserContentHost(t: ParsedTarget): boolean {
   if (USER_CONTENT.some((h) => t.hostname === h || t.hostname.endsWith("." + h))) return true;
@@ -76,7 +87,7 @@ export function localReputation(t: ParsedTarget): { signals: Signal[]; rank: num
   const userContent = isUserContentHost(t);
 
   const shortener = SHORTENERS.has(t.registrable);
-  const rank = t.isIp ? null : popularRank(t.registrable);
+  const rank = t.isIp ? null : popularRankOfHost(t);
   if (rank && shortener) {
     // A popular shortener says nothing about where it points; the redirect layer judges the target.
   } else if (rank) {

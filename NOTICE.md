@@ -19,10 +19,12 @@ the repository.
   (https://developer.chrome.com/docs/crux). "CrUX datasets by Google are licensed under a Creative
   Commons Attribution 4.0 International License" (https://developer.chrome.com/docs/crux/methodology,
   https://creativecommons.org/licenses/by/4.0/). Obtained from the monthly lists at
-  https://github.com/zakird/crux-top-lists. Changes: origins reduced to registrable domains, global
-  and German lists merged with the best rank bucket per domain, only buckets up to 100,000 kept
-  (`scripts/build-popular.mts`; month, size and checksum in the file). Used to recognise
-  well-known websites.
+  https://github.com/zakird/crux-top-lists (month 2026-11, commit
+  a0a59c5ec8d35e19975f04c456719b14769698d7; SHA-256 of the files in `crux-popular.json`).
+  Changes: origins reduced to registrable domains, global and German lists merged with the best
+  rank bucket per domain, only buckets up to 100,000 kept (`scripts/build-popular.mts`; month, size
+  and checksum in the file). Used to recognise well-known websites. The list is provided without
+  warranty of any kind; being on it says that many people visit a site, not that it is safe.
 
 ## Data in the weekly evaluation
 
