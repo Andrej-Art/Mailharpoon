@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-19T19:17:37.838Z",
+ "updated": "2026-12-20T00:03:16.696Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9708,6 +9708,46 @@
    "headline_en": "Critical Security Update Released for Node.js",
    "summary_en": "The Node.js project has designated version 26.15.1 as a critical security update. This information is primarily relevant for software developers and IT professionals.",
    "at": "2026-12-19T19:17:37.832Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/20/praxisbericht-nemesiis-in-exchange-protokollen-teil-4/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Analyse von NemesIIS in Exchange-Protokollen",
+   "summary_de": "Der Bericht analysiert technische Schwachstellen in IIS und .NET. Diese Informationen richten sich primär an IT-Experten und betreffen keine privaten Nutzer direkt.",
+   "headline_en": "Analysis of NemesIIS in Exchange Logs",
+   "summary_en": "The report analyzes technical vulnerabilities in IIS and .NET. This information is primarily for IT experts and does not directly affect private users.",
+   "at": "2026-12-19T23:59:16.985Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/20/tailscale-basiertes-remote-desktop-programm/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Neue Remote-Desktop-Projekte auf GitHub",
+   "summary_de": "Es gibt neue Projekte für Remote-Desktop-Verbindungen und ein Remote-Browser-Protokoll. Diese Informationen richten sich primär an IT-Interessierte und Entwickler.",
+   "headline_en": "New Remote Desktop Projects on GitHub",
+   "summary_en": "New projects for remote desktop connections and a remote browser protocol have been released. This information is primarily relevant for IT enthusiasts and developers.",
+   "at": "2026-12-20T00:00:33.703Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/20/erweiterte-datenloeschung-fuer-windows-11-geraete/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Neue Funktion zur Datenlöschung für Windows 11",
+   "summary_de": "Microsoft führt eine Funktion zur erweiterten Datenlöschung für Windows 11 ein. Diese richtet sich primär an Administratoren im geschäftlichen Umfeld zur sicheren Wiederverwendung von Geräten.",
+   "headline_en": "New Data Erasure Feature for Windows 11",
+   "summary_en": "Microsoft is introducing an enhanced data erasure feature for Windows 11. It is designed for administrators to securely wipe data when repurposing or decommissioning business devices.",
+   "at": "2026-12-20T00:01:59.335Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/19/sicherheitsvorfall-bei-shelly-das-muss-man-wissen/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Shelly Cloud: Nutzer sollten Passwörter ändern",
+   "summary_de": "Der Smart-Home-Hersteller Shelly meldet einen Cybervorfall mit Datenabfluss. Nutzer sollten ihre Shelly Cloud-Passwörter umgehend ändern, um ihr Konto zu schützen.",
+   "headline_en": "Data leak at Shelly Cloud: Users advised to change passwords",
+   "summary_en": "Smart home manufacturer Shelly reported a cyber incident involving a data breach. Users are advised to change their Shelly Cloud passwords immediately to secure their accounts.",
+   "at": "2026-12-20T00:03:16.689Z",
    "model": "gemma4:12b"
   }
  }
