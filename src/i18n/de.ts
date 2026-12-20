@@ -5,7 +5,7 @@ export const de: Dict = {
   meta: {
     title: "Link prüfen: Link-Checker für Phishing, Fake-SMS und Betrugsmails | Mailharpoon",
     description:
-      "Prüfen Sie Links, E-Mails und SMS in wenigen Sekunden auf Phishing und Betrug. Mailharpoon erklärt jedes Ergebnis verständlich. Kostenlos und ohne Anmeldung.",
+      "Prüfen Sie Links, E-Mails und SMS in wenigen Sekunden auf Phishing und Betrug. Mailharpoon erklärt jedes Ergebnis verständlich. Zum Ausprobieren kostenlos und ohne Anmeldung – derzeit Pilotphase, Umfang kann sich ändern.",
     ogTitle: "Link oder Nachricht verdächtig? In Sekunden prüfen.",
   },
   nav: { menu: "Menü", lightMode: "Zum hellen Modus wechseln", darkMode: "Zum dunklen Modus wechseln", scanner: "Link-Checker", news: "Aktuelles", how: "Anleitung", learn: "Phishing erkennen", help: "Notfallplan", guides: "Ratgeber", faq: "FAQ", methodology: "Methodik", mcp: "Für KI-Agenten", contact: "Kontakt", github: "GitHub", scan: "Link prüfen", home: "Startseite", pages: "Weitere Seiten" },
@@ -201,7 +201,7 @@ export const de: Dict = {
       ["Welche Warnsignale gibt es bei Phishing-Mails?", "Typisch sind Zeitdruck, eine unpersönliche Anrede, eine Absenderadresse, die nicht zum Unternehmen passt, sprachliche Fehler und Links, die auf eine andere Domain als erwartet führen."],
       ["Wie prüfe ich, ob eine E-Mail echt ist?", "Kopieren Sie die E-Mail in den Reiter „Nachricht prüfen“. Am zuverlässigsten ist das Ergebnis, wenn Sie den vollständigen Quelltext einfügen (in Gmail „Original anzeigen“, in Outlook „Quelle anzeigen“). Mailharpoon prüft dann auch, ob die Absenderadresse echt ist und ob die Links dorthin führen, wohin sie vorgeben."],
       ["Wie erkenne ich eine Betrugs-SMS?", "Typische Betrugs-SMS verlangen eine kleine Paketgebühr, behaupten eine Kontosperrung oder stammen angeblich von Angehörigen mit neuer Nummer. Fügen Sie die SMS in Mailharpoon ein und Sie erhalten innerhalb von Sekunden eine Einschätzung."],
-      ["Ist der Link-Checker kostenlos?", "Ja. Mailharpoon ist vollständig kostenlos und ohne Anmeldung nutzbar. Der Quellcode ist öffentlich einsehbar."],
+      ["Ist der Link-Checker kostenlos?", "Zum Ausprobieren ja: Die Prüfung auf der Website ist kostenlos und ohne Anmeldung nutzbar. Derzeit ist Mailharpoon in der Pilotphase, der Umfang kann sich ändern. Der Quellcode ist öffentlich einsehbar."],
     ],
   },
   guides: {
@@ -216,12 +216,12 @@ export const de: Dict = {
   },
   cta: {
     title: "Im Zweifel prüfen.",
-    sub: "Fügen Sie den verdächtigen Link hier ein. Die Prüfung dauert wenige Sekunden und ist kostenlos.",
+    sub: "Fügen Sie den verdächtigen Link hier ein. Die Prüfung dauert wenige Sekunden und ist zum Ausprobieren kostenlos.",
     button: "Jetzt Link prüfen",
     placeholder: "Verdächtigen Link einfügen …",
   },
   footer: {
-    tagline: "Kostenloser Link-Checker mit nachvollziehbaren Ergebnissen.",
+    tagline: "Link-Checker mit nachvollziehbaren Ergebnissen. Zum Ausprobieren kostenlos, derzeit Pilotphase.",
     disclaimer: "Mailharpoon liefert eine Risikoeinschätzung und keine Garantie. Wenden Sie sich im Zweifel über einen Ihnen bekannten Kontaktweg an den Absender.",
     rights: "Open Source unter MIT-Lizenz",
     made: "Entwickelt von Andrej Artuschenko",

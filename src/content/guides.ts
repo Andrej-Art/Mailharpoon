@@ -143,7 +143,7 @@ export const GUIDES: Guide[] = [
         slug: "link-auf-sicherheit-pruefen",
         title: "Link auf Sicherheit prüfen: So erkennen Sie gefährliche URLs",
         description:
-          "So überprüfen Sie einen Link, bevor Sie ihn öffnen: fünf einfache Prüfschritte ohne Fachkenntnisse und ein kostenloser Link-Checker für Zweifelsfälle.",
+          "So überprüfen Sie einen Link, bevor Sie ihn öffnen: fünf einfache Prüfschritte ohne Fachkenntnisse und ein Link-Checker für Zweifelsfälle, zum Ausprobieren kostenlos.",
         h1: "Link auf Sicherheit prüfen, bevor Sie klicken",
         intro:
           "Ein Klick ist schnell erfolgt, und gerade auf dem Smartphone ist das tatsächliche Ziel eines Links oft nicht erkennbar. Mit wenigen Prüfschritten lässt sich das zuverlässig feststellen, ohne technisches Vorwissen und ohne den Link zu öffnen.",
@@ -187,7 +187,7 @@ export const GUIDES: Guide[] = [
         slug: "how-to-check-if-a-link-is-safe",
         title: "How to Check if a Link Is Safe Before You Click",
         description:
-          "Five straightforward ways to check whether a link is safe without opening it, plus a free link checker for cases of doubt.",
+          "Five straightforward ways to check whether a link is safe without opening it, plus a link checker for cases of doubt, free to try.",
         h1: "How to check whether a link is safe",
         intro:
           "A click happens quickly, and on a smartphone the actual destination of a link is often not visible. A few simple checks are enough to find out reliably, without technical knowledge and without opening the link.",
