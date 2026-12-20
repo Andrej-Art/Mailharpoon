@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-20T05:18:09.636Z",
+ "updated": "2026-12-20T12:46:17.166Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9748,6 +9748,76 @@
    "headline_en": "Data leak at Shelly Cloud: Users advised to change passwords",
    "summary_en": "Smart home manufacturer Shelly reported a cyber incident involving a data breach. Users are advised to change their Shelly Cloud passwords immediately to secure their accounts.",
    "at": "2026-12-20T00:03:16.689Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Buchungsplattform-Trivago-Deals-Offenbar-Datenleck-11567124.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Trivago Deals führt zu Phishing-Angriffen",
+   "summary_de": "Ein IT-Vorfall bei der Buchungsplattform Trivago Deals hat offenbar zu einem Datenleck geführt. Betroffene Kunden erhalten nun gezielte Phishing-Nachrichten zu ihren Hotelbuchungen.",
+   "headline_en": "Data leak at Trivago Deals leads to phishing attacks",
+   "summary_en": "An IT incident at the booking platform Trivago Deals has reportedly caused a data leak. Customers are now receiving targeted phishing messages regarding their hotel bookings.",
+   "at": "2026-12-20T12:38:51.807Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/selfhosting-im-praxiseinsatz-was-es-kostet-die-kontrolle-ueber-seine-daten-zurueckzuholen-2612-216554.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Erfahrungsbericht zum Selfhosting von Daten",
+   "summary_de": "Ein Experte berichtet über die Kosten und Sicherheitsaspekte beim Betrieb eines eigenen Heimservers. Der Text richtet sich primär an technisch interessierte Nutzer und IT-Experten.",
+   "headline_en": "Experience report on self-hosting data",
+   "summary_en": "An expert describes the costs and security aspects of running a private home server. The content is primarily aimed at tech-savvy users and IT professionals.",
+   "at": "2026-12-20T12:40:04.801Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-warnradar/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Mimikama warnt vor über 480 aktuellen Betrugsmaschen",
+   "summary_de": "Die Plattform Mimikama hat über 480 Warnungen vor aktuellen Betrugsmaschen veröffentlicht. Davon entfielen 319 Fälle auf Phishing-Versuche.",
+   "headline_en": "Mimikama warns of over 480 current scam schemes",
+   "summary_en": "The Mimikama platform has published over 480 warnings regarding current scams. Out of these, 319 cases were identified as phishing attempts.",
+   "at": "2026-12-20T12:41:16.220Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163441.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Passwortänderung für Shelly Cloud nach Sicherheitsvorfall erforderlich",
+   "summary_de": "Nach einem Angriff auf die Cloud-Infrastruktur von Shelly müssen Nutzer der Smart-Home-App ihr Passwort ändern. Der Vorfall beeinträchtigt zudem bestehende Verknüpfungen im vernetzten Zuhause.",
+   "headline_en": "Password change required for Shelly Cloud after security breach",
+   "summary_en": "Users of the Shelly smart home app must change their passwords following a cloud infrastructure attack. The incident also affects existing connections within the smart home network.",
+   "at": "2026-12-20T12:42:27.210Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163440.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft plant Post-Quanten-Verschlüsselung für 2027",
+   "summary_de": "Microsoft plant, die Verschlüsselung bis Ende 2027 auf Quantencomputer-resistent zu machen. Dies betrifft primär die technische Infrastruktur und Hardware-Kompatibilität von Windows-11-PCs.",
+   "headline_en": "Microsoft plans post-quantum encryption for 2027",
+   "summary_en": "Microsoft plans to implement quantum-resistant encryption by the end of 2027. This update affects the technical infrastructure and hardware compatibility of Windows 11 PCs.",
+   "at": "2026-12-20T12:43:43.775Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/20/sicherheits-news-sammelbeitrag-zum-20-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Hugendubel nach erneutem Cyberangriff",
+   "summary_de": "Der Buchhändler Hugendubel wurde erneut Opfer eines Cyberangriffs. Nutzer sollten vorsichtig sein und auf verdächtige Nachrichten oder Anfragen bezüglich ihrer persönlichen Daten achten.",
+   "headline_en": "Data leak at Hugendubel following another cyberattack",
+   "summary_en": "The bookseller Hugendubel has fallen victim to another cyberattack. Users should remain cautious and watch out for suspicious messages or requests regarding their personal data.",
+   "at": "2026-12-20T12:44:58.582Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/Nestle": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Nestlé betrifft über eine Million Konten",
+   "summary_de": "Bei Nestlé wurden Daten von über einer Million Mitarbeitern und externen Gästen gestohlen. Die geleakten Informationen umfassen Namen, Telefonnummern und E-Mail-Adressen von Mitarbeitern sowie Kunden.",
+   "headline_en": "Data breach at Nestlé affects over one million accounts",
+   "summary_en": "A data breach at Nestlé exposed information for over one million employees and external guests. The leaked data includes names, phone numbers, and email addresses of staff and some customers.",
+   "at": "2026-12-20T12:46:17.161Z",
    "model": "gemma4:12b"
   }
  }
