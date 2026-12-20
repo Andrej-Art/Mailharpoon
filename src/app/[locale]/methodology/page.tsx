@@ -29,6 +29,7 @@ import { evalHistory, latestEval } from "@/lib/eval";
 import { PRIOR, fuse } from "@/lib/analyzers/fusion";
 import { signal } from "@/lib/analyzers/types";
 import { wilson } from "@/lib/eval-stats";
+import { showsRun } from "@/content/measurements";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
 import { DomainReader, GrowBar } from "@/components/DomainReader";
@@ -117,17 +118,21 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const kbCount = num.format(Math.floor(kb.orgs.length / 1000) * 1000);
   const train = num.format(card.train_size);
   // The first live run from the model card, then every stored weekly run.
+  // Measured rates only from runs cleared for publication (src/content/measurements.ts).
+  const measured = showsRun(latestEval.date);
+  const audited = showsRun(card.audit.date);
+  const wordingMeasured = showsRun(wordingCard.created);
   const history: { date: string; population?: string; metrics: { threshold: number; recall: number; fpr: number }[] }[] = [
     { date: card.live_eval.date, metrics: card.live_eval.rows },
     ...evalHistory(),
-  ];
+  ].filter((run) => showsRun(run.date));
   // The first run measured on another population of real websites (robots.txt): a break in the series.
   const breakAt = history.findIndex((run, i) => i > 0 && (run.population ?? "") !== (history[i - 1].population ?? ""));
 
   // Change log: hand-written detection changes plus one entry per stored weekly run, newest first.
   // Runs before 4 November used a smaller sample and are only shown in the chart above.
   const runEntries = evalHistory()
-    .filter((run) => run.sample && run.date >= "2026-11-04")
+    .filter((run) => run.sample && run.date >= "2026-11-04" && showsRun(run.date))
     .map((run) => {
       const r = (rows: typeof run.metrics, threshold: number) => rows.find((x) => x.threshold === threshold)!;
       const parts = (rows: typeof run.metrics) => ({
@@ -141,9 +146,14 @@ export default async function Methodology({ params }: { params: Promise<{ locale
     });
   const changelog = [...runEntries, ...m.changelog].sort((a, b) => b[0].localeCompare(a[0]));
 
+  const weekly = measured
+    ? [
+        [fill(m.log.caught, { pct: pct(at(70).recall) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
+        [fill(m.log.falseAlarms, { pct: pct(1 - at(70).fpr) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
+      ]
+    : [];
   const log = [
-    [fill(m.log.caught, { pct: pct(at(70).recall) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
-    [fill(m.log.falseAlarms, { pct: pct(1 - at(70).fpr) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
+    ...weekly,
     [fill(m.log.train, { n: train }), m.log.model],
     [fill(m.log.kb, { n: kbCount }), "Wikidata"],
     [m.log.layers, m.log.perLink],
@@ -165,7 +175,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
               <ol className="relative space-y-2.5">
                 {log.map(([text, meta], i) => (
                   <li key={text} className="flex flex-wrap items-center gap-x-3 gap-y-1 border border-line-strong bg-panel/95 px-4 py-3 shadow-[3px_3px_0_0_rgb(0_0_0/0.5)]">
-                    <span className={i < 2 ? "size-2 shrink-0 bg-ok" : "size-2 shrink-0 bg-harpoon"} aria-hidden />
+                    <span className={i < weekly.length ? "size-2 shrink-0 bg-ok" : "size-2 shrink-0 bg-harpoon"} aria-hidden />
                     <span className="min-w-0 flex-1 basis-48 font-mono text-[14px] tracking-wide text-fg uppercase">{text}</span>
                     <span className="shrink-0 font-mono text-[14px] text-dim max-sm:basis-full max-sm:pl-5">{meta}</span>
                   </li>
@@ -178,15 +188,16 @@ export default async function Methodology({ params }: { params: Promise<{ locale
           <div className="border-t border-line p-5 sm:p-10">
             <Kicker icon={FlaskConical}>{m.resultsLabel}</Kicker>
             <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
-              <H2>{m.resultsTitle}</H2>
-              <p className="max-w-xl text-muted lg:justify-self-end">{m.resultsLead}</p>
+              <H2>{measured ? m.resultsTitle : t.beta.measurementTitle}</H2>
+              <p className="max-w-xl text-muted lg:justify-self-end">{measured ? m.resultsLead : t.beta.measurementPending}</p>
             </div>
+            {measured && (
             <dl className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {[
                 [at(70).recall, phishing, m.results.dangerous],
                 [at(35).recall, phishing, m.results.flagged],
                 [at(70).fpr, legitimate, m.results.falseAlarms],
-                [card.audit.own_domain_recall, card.audit.own_domain_n, m.results.model],
+                ...(audited ? [[card.audit.own_domain_recall, card.audit.own_domain_n, m.results.model]] : []),
               ].map(([rate, n, label]) => (
                 <div key={label} className="flex min-h-40 flex-col justify-between bg-panel p-5">
                   <dd>
@@ -197,6 +208,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                 </div>
               ))}
             </dl>
+            )}
           </div>
         </Window>
 
@@ -364,7 +376,8 @@ verdict = dangerous  if p ≥ .70
             <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <DomainReader readings={READINGS} t={m.reader} />
               <div className="border border-line-strong bg-panel/95 p-5">
-                {[
+                {!audited && <p className="mb-5 text-body text-muted">{t.beta.measurementPending}</p>}
+                {audited && [
                   [m.modelBars.fresh, fill(m.modelBars.freshNote, { n: num.format(card.audit.own_domain_n) }), card.audit.own_domain_recall],
                   [m.modelBars.falseAlarms, fill(m.modelBars.falseAlarmsNote, { n: num.format(card.audit.legit_n) }), card.audit.legit_false_positive_rate],
                   [m.modelBars.auc, m.modelBars.aucNote, card.audit.own_domain_roc_auc],
@@ -380,7 +393,7 @@ verdict = dangerous  if p ≥ .70
                     <p className="mt-2 text-sm leading-relaxed text-muted">{note}</p>
                   </div>
                 ))}
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">
+                <p className={`font-mono text-[14px] text-dim ${audited ? "mt-5 border-t border-line pt-4" : ""}`}>
                   {fill(m.modelLine, { trees: card.iterations, features: card.features.length, n: train })}
                 </p>
               </div>
@@ -412,7 +425,8 @@ verdict = dangerous  if p ≥ .70
             </div>
             <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <div className="border border-line-strong bg-panel/95 p-5">
-                {(() => {
+                {!wordingMeasured && <p className="text-body text-muted">{t.beta.measurementPending}</p>}
+                {wordingMeasured && (() => {
                   const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
                   return [
                     [m.wordingBars.suspicious, g.with_wording_layer.at_least_suspicious, g.today.at_least_suspicious],
@@ -431,7 +445,7 @@ verdict = dangerous  if p ≥ .70
                     </div>
                   ));
                 })()}
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">{m.wordingBars.note}</p>
+                {wordingMeasured && <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">{m.wordingBars.note}</p>}
               </div>
             </div>
           </div>
@@ -462,6 +476,13 @@ verdict = dangerous  if p ≥ .70
             })}
           </ol>
 
+          {!measured && (
+            <div className="mt-12">
+              <h3 className="text-xl font-bold">{m.historyTitle}</h3>
+              <p className="measure mt-3 text-body text-muted">{t.beta.measurementPending}</p>
+            </div>
+          )}
+          {measured && (
           <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&>*]:min-w-0">
             <div>
               <h3 className="text-xl font-bold">{m.historyTitle}</h3>
@@ -555,10 +576,11 @@ verdict = dangerous  if p ≥ .70
               </div>
             </figure>
           </div>
+          )}
 
           <div className="mt-12 border-t border-line pt-10">
             <h3 className="text-xl font-bold">{m.changelogTitle}</h3>
-            <p className="mt-2 text-muted">{m.changelogLead}</p>
+            <p className="measure mt-2 text-muted">{measured ? m.changelogLead : t.beta.changelogPending}</p>
             <ol className="mt-6 border-l border-line-strong">
               {changelog.map(([day, text]) => (
                 <li key={text} className="relative pb-5 pl-6 last:pb-0">

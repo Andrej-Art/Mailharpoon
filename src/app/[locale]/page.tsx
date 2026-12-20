@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { FaqChat } from "@/components/FaqChat";
 import { ChecksDemo, HowDemo, RescuePlan, SpotDemo } from "@/components/HomeDemos";
+import { BetaNotice } from "@/components/BetaNotice";
 import { Scanner } from "@/components/Scanner";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Window } from "@/components/os/Window";
@@ -12,6 +13,7 @@ import { fill, getDict, isLocale } from "@/i18n";
 import { abs, JsonLd, REPO_URL, SITE_NAME } from "@/lib/seo";
 import { evalCounts, latestEval } from "@/lib/eval";
 import { wilson } from "@/lib/eval-stats";
+import { showsRun } from "@/content/measurements";
 import { getThreatStats } from "@/lib/threat-stats";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang } from "@/lib/trends/store";
@@ -101,6 +103,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const counts = evalCounts();
   const evalDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(latestEval.date));
   const evalVars = { ...counts, date: evalDate };
+  // Measured rates only from runs cleared for publication (src/content/measurements.ts).
+  const measured = showsRun(latestEval.date);
   // The 95 % Wilson range in whole percent, so the weekly sample is not shown as more precise than it is.
   const percent = new Intl.NumberFormat(locale, { style: "percent" });
   const share = (k: number, n: number) => percent.format(n ? k / n : 0);
@@ -144,6 +148,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="mx-auto grid max-w-[1200px] gap-6 px-3 pt-6 pb-10 sm:px-5 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:pt-14 lg:pb-14">
             <div className="win min-w-0 animate-rise p-5 sm:p-8 lg:p-10">
               <p className="eyebrow">{os.tagline}</p>
+              <BetaNotice label={t.beta.label} text={t.beta.site} className="mt-3" />
               <h1 className="mt-3 text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.025em]">
                 {t.hero.title1} <span className="text-accent">{t.hero.title2}</span>
               </h1>
@@ -216,9 +221,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* ---------- Stats ---------- */}
           <Window title={os.windows.stats}>
             <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
-              <H2>{t.stats.title}</H2>
-              <p className="max-w-xl text-muted lg:justify-self-end">{fill(t.stats.lead, evalVars)}</p>
+              <H2>{measured ? t.stats.title : t.beta.measurementTitle}</H2>
+              <p className="max-w-xl text-muted lg:justify-self-end">{measured ? fill(t.stats.lead, evalVars) : t.beta.measurementPending}</p>
             </div>
+            {measured && (
             <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-2">
               <TestPanel
                 kicker={t.stats.phish.kicker}
@@ -253,14 +259,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 ]}
               />
             </div>
-            <div className="grid gap-px border-x border-b border-line bg-line sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr]">
+            )}
+            <div className={`grid gap-px border-x border-b border-line bg-line ${measured ? "" : "mt-8 border-t"} sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr]`}>
               {t.stats.more.map(({ value, label }) => (
                 <div key={label} className="bg-void p-6">
                   <p className="font-mono text-4xl leading-none font-semibold tabular-nums">{value}</p>
                   <p className="mt-3 text-sm leading-snug text-muted">{label}</p>
                 </div>
               ))}
-              <div className="flex flex-col justify-between gap-5 bg-panel-2 p-6 sm:col-span-2 lg:col-span-1">
+              <div className="flex flex-col justify-between gap-5 bg-panel-2 p-6">
                 <div>
                   <p className="flex items-center gap-2 font-semibold">
                     <span className="size-2.5 bg-harpoon" aria-hidden /> {t.stats.ctaTitle}

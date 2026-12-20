@@ -4,7 +4,7 @@
 
 > Mailharpoon prüft Links und Nachrichten auf Phishing und begründet jedes Urteil. Es läuft als Website, als MCP-Server für KI-Agenten und als Link-Wächter für Claude Code, im Cloud-Dienst oder auf dem eigenen Server.
 
-> **Beta.** Mailharpoon runs as a free pilot without an availability commitment. The detection models are retrained and tested continuously, so results can change.
+> **Beta.** Mailharpoon is free during the beta, without an availability commitment. The detection models are retrained and tested continuously, so results can change.
 
 ## What it does
 
@@ -27,7 +27,7 @@
 ## Try it
 
 - **Website:** [mailharpoon.vercel.app](https://mailharpoon.vercel.app) (German and English).
-- **Hosted pilot for agents:** access keys and quotas are being introduced; quotas may change, and there is no commitment. Endpoint and setup: [MCP page](https://mailharpoon.vercel.app/en/mcp).
+- **Hosted endpoint for agents (beta):** access keys and quotas are being introduced; quotas may change, and there is no commitment. Endpoint and setup: [MCP page](https://mailharpoon.vercel.app/en/mcp).
 - **Self-hosted:**
 
   ```bash
@@ -89,7 +89,7 @@ Full description of today's design, with file references: [docs/architektur.md](
 
 We publish how we measure. Weekly results go into the repository with their date and sample size; if a weekly run did not happen, there is no file for that week.
 
-- **Weekly live test** (`scripts/eval-weekly.mts`, every Monday via GitHub Actions). The AI layer and all threat lists are off, so it measures what the detector itself can do. Sets: fresh phishing links from third-party feeds (one per registrable domain), random legitimate domains outside the bundled popularity list (not necessarily outside the training data), and legitimate pages on hosting platforms. The ordinary websites respect `robots.txt`: legitimate domains are drawn until 100 are allowed, and each result counts what was drawn, excluded and opened. Since then the false alarm rate is measured on websites whose `robots.txt` lets us in (`population: "robots-allowed-v1"`), which is not directly comparable with earlier runs. Results: [`ml/eval-history/`](ml/eval-history/), current figures on the [methodology page](https://mailharpoon.vercel.app/en/methodology).
+- **Weekly live test** (`scripts/eval-weekly.mts`, every Monday via GitHub Actions). The AI layer and all threat lists are off, so it measures what the detector itself can do. Sets: fresh phishing links from third-party feeds (one per registrable domain), random legitimate domains outside the bundled popularity list (not necessarily outside the training data), and legitimate pages on hosting platforms. The ordinary websites respect `robots.txt`: legitimate domains are drawn until 100 are allowed, and each result counts what was drawn, excluded and opened. Since then the false alarm rate is measured on websites whose `robots.txt` lets us in (`population: "robots-allowed-v1"`), which is not directly comparable with earlier runs. Figures from the runs so far are no longer published; a new measurement with freely usable sources will follow, with date, sample size and 95 % interval.
 - **Model tests** on held-out data that the model never saw in training, split by registrable domain or by time. Results: the model cards under [`ml/`](ml/).
 - **Message checks** against an English public corpus and German test sets (`scripts/eval-text.mts`, [ml/text-eval](ml/text-eval/README.md)).
 
