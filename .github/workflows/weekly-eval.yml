@@ -45,8 +45,9 @@ jobs:
 
       - name: Run evaluation
         env:
-          # No registration queries in batch runs until crt.sh has a limiter too (.env.example, MH_RDAP).
+          # No registration or certificate queries in batch runs (.env.example, MH_RDAP and MH_CT).
           MH_RDAP: "off"
+          MH_CT: "off"
         run: npx tsx scripts/eval-weekly.mts top-1m.csv 100
 
       - name: Store per-link rows (private)
