@@ -37,7 +37,13 @@ export interface ReputationData {
   certCount: number | null;
   /** Why registration data may be missing: some registries (e.g. DENIC for .de) never publish dates. */
   rdapNote: "ok" | "no_dates" | "failed" | "not_applicable" | "not_queried";
-  ctNote: "ok" | "skipped_popular" | "failed" | "not_applicable";
+  ctNote: "ok" | "skipped_popular" | "failed" | "not_applicable" | "not_queried";
+}
+
+/** MH_CT: unset or empty looks up certificate history at crt.sh; "off" (or any other value) does not. */
+export function ctMode(env: Record<string, string | undefined> = process.env): "on" | "off" {
+  const v = env.MH_CT;
+  return v === undefined || v === "" || v === "on" ? "on" : "off";
 }
 
 const DAY = 86_400_000;
@@ -103,8 +109,10 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
   // rows for big sites, so it is only fetched for domains outside the popularity list.
   if (!t.isIp && !t.isPrivateSuffix) {
     // Registration data only where the registry's terms allow it (src/lib/rdap.ts).
-    const [reg0, ct] = await Promise.all([registration(t.icannDomain), rank ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
-    data.ctNote = rank ? "skipped_popular" : ct ? "ok" : "failed";
+    // MH_CT=off (batch evaluations): no crt.sh request, reported as not queried rather than failed.
+    const ctOff = ctMode() === "off";
+    const [reg0, ct] = await Promise.all([registration(t.icannDomain), rank || ctOff ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
+    data.ctNote = rank ? "skipped_popular" : ctOff ? "not_queried" : ct ? "ok" : "failed";
     const r = reg0.data;
     data.rdapNote = reg0.note !== "queried" ? reg0.note : !r ? "failed" : r.registeredAt ? "ok" : "no_dates";
 

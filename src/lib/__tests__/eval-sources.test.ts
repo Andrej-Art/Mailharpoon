@@ -32,6 +32,6 @@ describe("weekly evaluation sources", () => {
     expect(script.replace(/const RULED_OUT[\s\S]*?;\n/, "")).not.toMatch(/openphish\.com|tranco-list\.eu|raw\.githubusercontent\.com\/openphish/i);
     expect(workflow).not.toMatch(/openphish\.com|openphish\/|tranco-list\.eu|top-1m/i);
     expect(script).toContain('const POPULATION = "free-sources-v1"');
-    expect(workflow).toMatch(/MH_RDAP: "off"/);
+    expect(workflow).toMatch(/MH_RDAP: "off"\n\s*MH_CT: "off"/);
   });
 });
