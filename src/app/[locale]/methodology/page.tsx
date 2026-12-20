@@ -580,7 +580,7 @@ verdict = dangerous  if p ≥ .70
 
           <div className="mt-12 border-t border-line pt-10">
             <h3 className="text-xl font-bold">{m.changelogTitle}</h3>
-            <p className="mt-2 text-muted">{m.changelogLead}</p>
+            <p className="measure mt-2 text-muted">{measured ? m.changelogLead : t.beta.changelogPending}</p>
             <ol className="mt-6 border-l border-line-strong">
               {changelog.map(([day, text]) => (
                 <li key={text} className="relative pb-5 pl-6 last:pb-0">
