@@ -41,10 +41,13 @@ jobs:
 
       # Only freely usable sources (legal review before the beta): no OpenPhish, no Tranco list.
       - name: Download CrUX list (top origins visited from Germany, CC BY 4.0, see NOTICE.md)
+        env:
+          # Read-only job token (permissions: contents: read), for the API rate limit.
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Same source as the data repository (github.com/zakird/crux-top-lists), newest month.
-          LIST=$(curl -fsSL https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
+          LIST=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
           # The name comes from another repository's API answer and goes into a URL: only YYYYMM.csv.gz.
           [[ "$LIST" =~ ^[0-9]{6}\.csv\.gz$ ]] || { echo "::error::unexpected file name in the CrUX list folder"; exit 1; }
           # At most 200 MB unpacked, so a broken or hostile archive cannot fill the runner.

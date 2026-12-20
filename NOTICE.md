@@ -17,10 +17,13 @@ its terms are under review. The English message test sets are no longer part of 
 The weekly evaluation (`scripts/eval-weekly.mts`) downloads these lists on each run; they are not
 stored in this repository.
 
-- **Chrome UX Report** (Google): top origins visited from Germany, as published monthly in
-  https://github.com/zakird/crux-top-lists. "CrUX datasets by Google are licensed under a Creative
+- **Chrome UX Report (CrUX)** by Google: top origins visited from Germany
+  (https://developer.chrome.com/docs/crux). "CrUX datasets by Google are licensed under a Creative
   Commons Attribution 4.0 International License" (https://developer.chrome.com/docs/crux/methodology,
-  https://creativecommons.org/licenses/by/4.0/). Used as the legitimate websites.
+  https://creativecommons.org/licenses/by/4.0/). Obtained from the monthly lists at
+  https://github.com/zakird/crux-top-lists. Changes: a random sample from rank group 1,000,000, one
+  origin per registrable domain, cleaned of domains on the bundled popularity list and of websites
+  whose robots.txt does not let us in. Used as the legitimate websites.
 - **phishunt.io**: phishing links, released into the public domain under CC0 1.0 (phishunt.io Terms
   of Service, section 7). Named voluntarily.
 

@@ -42,6 +42,12 @@ globalThis.fetch = ((input: Parameters<typeof fetch>[0], init?: Parameters<typeo
   return realFetch(input, init);
 }) as typeof fetch;
 
+// Registration and certificate lookups stay off in this batch run, also when it is started by hand.
+if (process.env.MH_RDAP !== "off" || process.env.MH_CT !== "off") {
+  console.error("::error::set MH_RDAP=off and MH_CT=off for the weekly evaluation");
+  process.exit(1);
+}
+
 const [cruxFile, sizeArg] = process.argv.slice(2);
 if (!cruxFile || /tranco|top-1m/i.test(cruxFile)) {
   console.error("Usage: eval-weekly.mts <crux-country-list.csv> [sampleSize] (the Tranco list is ruled out)");
@@ -178,7 +184,19 @@ const platformResult = {
 };
 // population: which legitimate websites the false alarm rate is measured on; robots: per set, how
 // many were drawn, excluded by robots.txt (disallowed, or unreachable by reason) and opened.
-const result = { date, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, candidate, platform: platformResult, robots: robotsCounts };
+// For the site (methodology review of #75): n, date and the 95% Wilson interval per threshold, and
+// what the figures do not show yet.
+const round3 = (x: number) => Math.round(x * 1000) / 1000;
+const intervals = metrics.map((m) => {
+  const r = wilson(Math.round(m.recall * p.length), p.length);
+  const f = wilson(Math.round(m.fpr * n.length), n.length);
+  return { threshold: m.threshold, recall: { low: round3(r.low), high: round3(r.high) }, fpr: { low: round3(f.low), high: round3(f.high) } };
+});
+const notes = [
+  `single run, new population (${POPULATION}), not comparable with earlier runs`,
+  "Phishing domains may overlap with training data; not checked.",
+];
+const result = { date, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, intervals, notes, candidate, platform: platformResult, robots: robotsCounts };
 mkdirSync("ml/eval-history", { recursive: true });
 mkdirSync("data/eval-rows", { recursive: true });
 writeFileSync(`ml/eval-history/${date}.json`, JSON.stringify(result, null, 2) + "\n");
@@ -202,6 +220,7 @@ const table = [
   "",
   ...(robotsWarning ? [`**Warning:** ${robotsWarning}`, ""] : []),
   `Population: ${POPULATION} (phishunt.io and CrUX, websites whose robots.txt lets us in); not comparable with earlier runs, which used OpenPhish and the Tranco list.`,
+  ...notes.slice(1),
   ...(["legit", "platform"] as const).map((k) => {
     const c = robotsCounts[k];
     return `robots.txt, ${k}: drawn ${c.drawn}, disallowed ${c.disallowed}, unreachable dns ${c["unreachable:dns"]} / connection ${c["unreachable:connection"]} / timeout ${c["unreachable:timeout"]} / 5xx ${c["unreachable:5xx"]} / not text ${c["unreachable:content"]}, opened ${c.opened}.`;

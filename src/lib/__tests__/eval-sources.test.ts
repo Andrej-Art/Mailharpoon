@@ -37,5 +37,10 @@ describe("weekly evaluation sources", () => {
     expect(workflow).toContain('[[ "$LIST" =~ ^[0-9]{6}\\.csv\\.gz$ ]]');
     expect(workflow).toMatch(/gunzip \| head -c 200000001/);
     expect(script).toContain("FEED_MAX_BYTES = 20_000_000");
+    // Code review of #75: a run by hand is refused without both switches off.
+    expect(script).toMatch(/process\.env\.MH_RDAP !== "off" \|\| process\.env\.MH_CT !== "off"/);
+    // Methodology review of #75: the result carries intervals and the caveats.
+    expect(script).toContain("Phishing domains may overlap with training data; not checked.");
+    expect(script).toContain("not comparable with earlier runs");
   });
 });
