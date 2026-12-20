@@ -70,7 +70,23 @@ if (!feedRes.ok) {
   console.error(`::error::phishunt.io feed answered ${feedRes.status}`);
   process.exit(1);
 }
-const feed = await feedRes.text();
+// At most 20 MB of feed text, so a broken or hostile answer cannot exhaust the runner.
+const FEED_MAX_BYTES = 20_000_000;
+if (Number(feedRes.headers.get("content-length") ?? 0) > FEED_MAX_BYTES) {
+  console.error("::error::phishunt.io feed larger than 20 MB");
+  process.exit(1);
+}
+const feedChunks: Uint8Array[] = [];
+let feedBytes = 0;
+for await (const chunk of feedRes.body as unknown as AsyncIterable<Uint8Array>) {
+  feedBytes += chunk.byteLength;
+  if (feedBytes > FEED_MAX_BYTES) {
+    console.error("::error::phishunt.io feed larger than 20 MB");
+    process.exit(1);
+  }
+  feedChunks.push(chunk);
+}
+const feed = Buffer.concat(feedChunks).toString("utf8");
 const seen = new Set<string>();
 const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /^https?:\/\//i.test(l)), seed).filter((u) => {
   const d = parse(u, { allowPrivateDomains: true }).domain;

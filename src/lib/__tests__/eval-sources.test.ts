@@ -33,5 +33,9 @@ describe("weekly evaluation sources", () => {
     expect(workflow).not.toMatch(/openphish\.com|openphish\/|tranco-list\.eu|top-1m/i);
     expect(script).toContain('const POPULATION = "free-sources-v1"');
     expect(workflow).toMatch(/MH_RDAP: "off"\n\s*MH_CT: "off"/);
+    // Security review of #75: file name checked, sizes capped.
+    expect(workflow).toContain('[[ "$LIST" =~ ^[0-9]{6}\\.csv\\.gz$ ]]');
+    expect(workflow).toMatch(/gunzip \| head -c 200000001/);
+    expect(script).toContain("FEED_MAX_BYTES = 20_000_000");
   });
 });

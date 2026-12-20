@@ -45,7 +45,11 @@ jobs:
           set -euo pipefail
           # Same source as the data repository (github.com/zakird/crux-top-lists), newest month.
           LIST=$(curl -fsSL https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
-          curl -fsSL "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/country/de/$LIST" | gunzip > crux-de.csv
+          # The name comes from another repository's API answer and goes into a URL: only YYYYMM.csv.gz.
+          [[ "$LIST" =~ ^[0-9]{6}\.csv\.gz$ ]] || { echo "::error::unexpected file name in the CrUX list folder"; exit 1; }
+          # At most 200 MB unpacked, so a broken or hostile archive cannot fill the runner.
+          curl -fsSL "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/country/de/$LIST" | gunzip | head -c 200000001 > crux-de.csv
+          if [ "$(stat -c %s crux-de.csv)" -gt 200000000 ]; then echo "::error::CrUX list larger than 200 MB"; exit 1; fi
           echo "CrUX Germany $LIST, $(wc -l < crux-de.csv) lines"
 
       - name: Run evaluation
