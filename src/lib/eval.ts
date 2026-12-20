@@ -1,4 +1,4 @@
-// The latest weekly evaluation (scripts/eval-weekly.mts), shown on the home and methodology pages.
+// The weekly evaluation (scripts/eval-weekly.mts), shown on the home and methodology pages.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import latest from "../../ml/eval-history/latest.json";
@@ -9,15 +9,27 @@ export interface EvalMetric {
   fpr: number;
 }
 
-/** `candidate` holds the scores of a fusion rule tested next to the live one, present from November 2026 on. */
-export const latestEval = latest as { date: string; sample: { phishing: number; legitimate: number }; metrics: EvalMetric[]; candidate?: EvalMetric[] };
+/** One weekly run. `candidate` holds the scores of a fusion rule tested next to the live one. */
+export interface EvalRun {
+  date: string;
+  sample: { phishing: number; legitimate: number };
+  metrics: EvalMetric[];
+  candidate?: EvalMetric[];
+}
 
-// The two verdict boundaries of the fusion: suspicious from 35, dangerous from 70.
-const at = (threshold: number) => latestEval.metrics.find((m) => m.threshold === threshold)!;
+/**
+ * The newest run, or null while `latest.json` holds no run yet (the earlier runs were removed on
+ * 20 Dec 2026). A placeholder file stays checked in, so this import always resolves and the weekly
+ * workflow sees the rewritten file as a change.
+ */
+export const latestEval: EvalRun | null =
+  "date" in latest && "metrics" in latest ? (latest as unknown as EvalRun) : null;
 
 /** Counts out of the sample per verdict, for both sets: phishing caught, flagged or missed; real sites safe, flagged or wrongly rated dangerous. */
-export function evalCounts() {
-  const { phishing, legitimate } = latestEval.sample;
+export function evalCounts(run: EvalRun) {
+  // The two verdict boundaries of the fusion: suspicious from 35, dangerous from 70.
+  const at = (threshold: number) => run.metrics.find((m) => m.threshold === threshold)!;
+  const { phishing, legitimate } = run.sample;
   const count = (rate: number, n: number) => Math.round(rate * n);
   const caught = count(at(70).recall, phishing);
   const flagged = count(at(35).recall, phishing);

@@ -100,11 +100,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [threats, trends] = await Promise.all([getThreatStats(), cachedTrends().catch(() => null)]);
   const stamp = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date());
   const clicked = GUIDES.find((g) => g.id === "clicked")!;
-  const counts = evalCounts();
-  const evalDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(latestEval.date));
-  const evalVars = { ...counts, date: evalDate };
   // Measured rates only from runs cleared for publication (src/content/measurements.ts).
-  const measured = showsRun(latestEval.date);
+  const run = latestEval && showsRun(latestEval.date) ? latestEval : null;
+  const measured = run !== null;
+  const counts = run && evalCounts(run);
+  const evalDate = run ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(run.date)) : "";
+  const evalVars = { ...counts, date: evalDate };
   // The 95 % Wilson range in whole percent, so the weekly sample is not shown as more precise than it is.
   const percent = new Intl.NumberFormat(locale, { style: "percent" });
   const share = (k: number, n: number) => percent.format(n ? k / n : 0);
@@ -224,7 +225,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <H2>{measured ? t.stats.title : t.beta.measurementTitle}</H2>
               <p className="max-w-xl text-muted lg:justify-self-end">{measured ? fill(t.stats.lead, evalVars) : t.beta.measurementPending}</p>
             </div>
-            {measured && (
+            {counts && (
             <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-2">
               <TestPanel
                 kicker={t.stats.phish.kicker}

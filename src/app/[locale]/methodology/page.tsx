@@ -107,25 +107,23 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const date = (d: string, month: "long" | "short" = "long") =>
     new Intl.DateTimeFormat(locale, { day: "numeric", month, year: month === "long" ? "numeric" : undefined, timeZone: "UTC" }).format(new Date(d));
 
-  const at = (threshold: number) => latestEval.metrics.find((r) => r.threshold === threshold)!;
+  // Measured rates only from runs cleared for publication (src/content/measurements.ts).
+  const run = latestEval && showsRun(latestEval.date) ? latestEval : null;
+  const measured = run !== null;
+  const at = (threshold: number) => run!.metrics.find((r) => r.threshold === threshold)!;
   // The 95 % Wilson range of a rate measured on n links, so a small sample is never overstated.
   const range = (rate: number, n: number) => {
     const w = wilson(Math.round(rate * n), n);
     return fill(m.interval, { low: pct(w.low), high: pct(w.high) });
   };
-  const { phishing, legitimate } = latestEval.sample;
-  const candidate = latestEval.candidate;
+  // Without a shown run, the test description names the script's default sample (eval-weekly.mts).
+  const { phishing, legitimate } = run?.sample ?? { phishing: 100, legitimate: 100 };
+  const candidate = run?.candidate;
   const kbCount = num.format(Math.floor(kb.orgs.length / 1000) * 1000);
   const train = num.format(card.train_size);
-  // The first live run from the model card, then every stored weekly run.
-  // Measured rates only from runs cleared for publication (src/content/measurements.ts).
-  const measured = showsRun(latestEval.date);
-  const audited = showsRun(card.audit.date);
   const wordingMeasured = showsRun(wordingCard.created);
-  const history: { date: string; population?: string; metrics: { threshold: number; recall: number; fpr: number }[] }[] = [
-    { date: card.live_eval.date, metrics: card.live_eval.rows },
-    ...evalHistory(),
-  ].filter((run) => showsRun(run.date));
+  // Every stored weekly run cleared for publication.
+  const history = evalHistory().filter((r) => showsRun(r.date));
   // The first run measured on another population of real websites (robots.txt): a break in the series.
   const breakAt = history.findIndex((run, i) => i > 0 && (run.population ?? "") !== (history[i - 1].population ?? ""));
 
@@ -146,10 +144,10 @@ export default async function Methodology({ params }: { params: Promise<{ locale
     });
   const changelog = [...runEntries, ...m.changelog].sort((a, b) => b[0].localeCompare(a[0]));
 
-  const weekly = measured
+  const weekly = run
     ? [
-        [fill(m.log.caught, { pct: pct(at(70).recall) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
-        [fill(m.log.falseAlarms, { pct: pct(1 - at(70).fpr) }), fill(m.log.week, { date: date(latestEval.date, "short") })],
+        [fill(m.log.caught, { pct: pct(at(70).recall) }), fill(m.log.week, { date: date(run.date, "short") })],
+        [fill(m.log.falseAlarms, { pct: pct(1 - at(70).fpr) }), fill(m.log.week, { date: date(run.date, "short") })],
       ]
     : [];
   const log = [
@@ -191,13 +189,12 @@ export default async function Methodology({ params }: { params: Promise<{ locale
               <H2>{measured ? m.resultsTitle : t.beta.measurementTitle}</H2>
               <p className="max-w-xl text-muted lg:justify-self-end">{measured ? m.resultsLead : t.beta.measurementPending}</p>
             </div>
-            {measured && (
+            {run && (
             <dl className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {[
                 [at(70).recall, phishing, m.results.dangerous],
                 [at(35).recall, phishing, m.results.flagged],
                 [at(70).fpr, legitimate, m.results.falseAlarms],
-                ...(audited ? [[card.audit.own_domain_recall, card.audit.own_domain_n, m.results.model]] : []),
               ].map(([rate, n, label]) => (
                 <div key={label} className="flex min-h-40 flex-col justify-between bg-panel p-5">
                   <dd>
@@ -376,24 +373,8 @@ verdict = dangerous  if p ≥ .70
             <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <DomainReader readings={READINGS} t={m.reader} />
               <div className="border border-line-strong bg-panel/95 p-5">
-                {!audited && <p className="mb-5 text-body text-muted">{t.beta.measurementPending}</p>}
-                {audited && [
-                  [m.modelBars.fresh, fill(m.modelBars.freshNote, { n: num.format(card.audit.own_domain_n) }), card.audit.own_domain_recall],
-                  [m.modelBars.falseAlarms, fill(m.modelBars.falseAlarmsNote, { n: num.format(card.audit.legit_n) }), card.audit.legit_false_positive_rate],
-                  [m.modelBars.auc, m.modelBars.aucNote, card.audit.own_domain_roc_auc],
-                ].map(([label, note, value]) => (
-                  <div key={label as string} className="mb-6 last:mb-0">
-                    <p className="flex items-baseline gap-3">
-                      <span className="shrink-0 font-mono text-4xl whitespace-nowrap text-fg tabular-nums">{pct(value as number)}</span>
-                      <span className="text-sm text-fg">{label}</span>
-                    </p>
-                    <div className="mt-2">
-                      <GrowBar value={value as number} />
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{note}</p>
-                  </div>
-                ))}
-                <p className={`font-mono text-[14px] text-dim ${audited ? "mt-5 border-t border-line pt-4" : ""}`}>
+                {!measured && <p className="mb-5 text-body text-muted">{t.beta.measurementPending}</p>}
+                <p className="font-mono text-[14px] text-dim">
                   {fill(m.modelLine, { trees: card.iterations, features: card.features.length, n: train })}
                 </p>
               </div>
@@ -482,14 +463,14 @@ verdict = dangerous  if p ≥ .70
               <p className="measure mt-3 text-body text-muted">{t.beta.measurementPending}</p>
             </div>
           )}
-          {measured && (
+          {run && (
           <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&>*]:min-w-0">
             <div>
               <h3 className="text-xl font-bold">{m.historyTitle}</h3>
               <p className="mt-3 leading-relaxed text-muted">{fill(m.historyLead, { phishing, legitimate })}</p>
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full border border-line text-left font-mono text-xs [hyphens:auto] sm:text-sm">
-                  <caption className="mb-2 text-left font-mono text-[14px] text-dim">{date(latestEval.date)}</caption>
+                  <caption className="mb-2 text-left font-mono text-[14px] text-dim">{date(run.date)}</caption>
                   <thead className="bg-panel-2 text-[14px] text-muted uppercase">
                     <tr>
                       <th className="p-2 align-bottom font-normal sm:p-3">{m.threshold}</th>
@@ -499,7 +480,7 @@ verdict = dangerous  if p ≥ .70
                     </tr>
                   </thead>
                   <tbody>
-                    {latestEval.metrics.map((r, i) => (
+                    {run.metrics.map((r, i) => (
                       <tr key={r.threshold} className="border-t border-line">
                         <td className="p-2 text-harpoon sm:p-3">
                           {r.threshold} <span className="block text-dim sm:inline">{m.thresholdNames[r.threshold]}</span>
