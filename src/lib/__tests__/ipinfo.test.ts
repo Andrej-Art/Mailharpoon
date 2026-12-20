@@ -36,7 +36,7 @@ describe("ipwho.is within its terms", () => {
   it("caches the derived values per IP for seven days", async () => {
     const t = deps();
     await ipOwner("203.0.113.7", t.d);
-    expect(JSON.parse(t.kv.get("mh:ip:203.0.113.7")!)).toEqual(toIpOwner(ANSWER));
+    expect(JSON.parse(t.kv.get("mh:ip:203.0.113.7")!).v).toEqual(toIpOwner(ANSWER));
     expect(await ipOwner("203.0.113.7", t.d)).toEqual(toIpOwner(ANSWER));
     // Another instance reads Redis instead of asking again.
     resetIpInfoState();
@@ -56,6 +56,39 @@ describe("ipwho.is within its terms", () => {
     const next = deps(200, { redis: t.d.redis, now: () => Date.now() + 86_400_000 });
     resetIpInfoState();
     expect(await ipOwner("203.0.113.10", next.d)).not.toBeNull();
+  });
+
+  it("does not keep a value from Redis past seven days after its lookup", async () => {
+    const t = deps();
+    const start = Date.now();
+    await ipOwner("203.0.113.12", { ...t.d, now: () => start });
+    resetIpInfoState();
+    // Six days later another instance copies it into memory, with the time of the lookup.
+    await ipOwner("203.0.113.12", { ...t.d, now: () => start + 6 * 86_400_000 });
+    expect(t.urls).toHaveLength(1);
+    // Two more days and it is asked again, although the copy in memory is only two days old.
+    await ipOwner("203.0.113.12", { ...t.d, now: () => start + 8 * 86_400_000 });
+    expect(t.urls).toHaveLength(2);
+  });
+
+  it("sends one request at a time and none after a 429 that came while it waited", async () => {
+    let active = 0;
+    let most = 0;
+    const urls: string[] = [];
+    const d: Partial<IpInfoDeps> = {
+      redis: null,
+      fetchJson: async (url) => {
+        urls.push(url);
+        active++;
+        most = Math.max(most, active);
+        await new Promise((r) => setTimeout(r, 10));
+        active--;
+        return { status: 429, data: null };
+      },
+    };
+    await Promise.all(["203.0.113.20", "203.0.113.21", "203.0.113.22"].map((ip) => ipOwner(ip, d)));
+    expect(most).toBe(1);
+    expect(urls).toHaveLength(1);
   });
 
   it("works without Redis", async () => {
