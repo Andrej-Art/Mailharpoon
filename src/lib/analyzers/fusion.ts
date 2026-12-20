@@ -91,8 +91,7 @@ const CANDIDATE_WEIGHTS: Record<string, number> = { hidden_iframe: 0.2, tech_lar
 // demos. The platform weights count in full only next to something else that points to phishing.
 const PLATFORM_BASE = new Set(["free_hosting", "user_content_platform"]);
 const PLATFORM_ALONE = 0.25;
-// The platform model's probability for the page name, below which the name counts as ordinary
-// (about 88 % of real GitHub names, 30 % of phishing names on platforms; ml/platform-model-card.json).
+// The platform model's probability for the page name, below which the name counts as ordinary.
 const ORDINARY_NAME_P = 50;
 
 /** `raw` decides whether anything besides the platform points to phishing, before other candidate weights apply. */

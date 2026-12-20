@@ -10,7 +10,7 @@ const SHORTENERS = new Set(lexicon.shorteners);
 const PATH_KEYWORDS = lexicon.suspicious_keywords.filter((k) => k.length >= 4);
 // The model's list is frozen (it is a trained feature); heuristics may use a longer list.
 const FREE_HOSTING = [...lexicon.free_hosting_suffixes, ...lexicon.free_hosting_extra];
-// Below this the platform model stays silent; see ml/platform-model-card.json for the trade-off.
+// Below this the platform model stays silent.
 const PLATFORM_MIN_P = 0.8;
 
 export interface LexicalData {
