@@ -14,7 +14,6 @@ import { abs, JsonLd, REPO_URL, SITE_NAME } from "@/lib/seo";
 import { evalCounts, latestEval } from "@/lib/eval";
 import { wilson } from "@/lib/eval-stats";
 import { showsRun } from "@/content/measurements";
-import { getThreatStats } from "@/lib/threat-stats";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang } from "@/lib/trends/store";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
@@ -97,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   const os = t.os;
-  const [threats, trends] = await Promise.all([getThreatStats(), cachedTrends().catch(() => null)]);
+  const trends = await cachedTrends().catch(() => null);
   const stamp = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date());
   const clicked = GUIDES.find((g) => g.id === "clicked")!;
   // Measured rates only from runs cleared for publication (src/content/measurements.ts).
@@ -162,22 +161,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </p>
               {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
               {webRiskInUse() && <p className="mt-3 measure text-[14px] leading-snug text-ink-muted">{t.hero.protectionNotice}</p>}
-              {threats && (
-                <p className="mt-5 flex items-center gap-2 border-t border-hairline pt-4 text-[15px] text-ink-muted lg:hidden">
-                  <span className="size-2 rounded-full bg-danger" aria-hidden />
-                  {fill(os.threatLine, { n: threats.activePhishing.toLocaleString(locale) })}
-                </p>
-              )}
             </div>
 
             {/* Beside the scanner: the mascot and what is circulating right now. */}
             <aside className="hidden space-y-6 lg:block">
               <Image src="/logo.png" alt="" width={512} height={438} className="mx-auto w-full max-w-[240px]" />
-              <div className="win p-5">
-                <p className="eyebrow">{os.threatTitle}</p>
-                <p className="mt-1 text-[14px] text-ink-faint">{fill(os.updated, { time: stamp })}</p>
-                {trends?.domains.length ? (
-                  // Domains are text, never links, so nobody opens them by accident.
+              {/* Shown only while a permitted source or Mailharpoon's own checks fill it; an empty box would read like an error. */}
+              {trends?.domains.length ? (
+                <div className="win p-5">
+                  <p className="eyebrow">{os.threatTitle}</p>
+                  <p className="mt-1 text-[14px] text-ink-faint">{fill(os.updated, { time: stamp })}</p>
+                  {/* Domains are text, never links, so nobody opens them by accident. */}
                   <ol className="mt-3 divide-y divide-hairline">
                     {trends.domains.slice(0, 3).map((e) => (
                       <li key={e.name} className="py-2.5">
@@ -186,15 +180,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                       </li>
                     ))}
                   </ol>
-                ) : (
-                  <p className="mt-3 text-[15px] leading-snug">
-                    {threats ? fill(os.threatLine, { n: threats.activePhishing.toLocaleString(locale) }) : os.threatUnknown}
-                  </p>
-                )}
-                <Link href={`/${locale}/news`} className="mt-2 flex min-h-11 items-center gap-1.5 border-t border-hairline pt-2 text-[15px] font-semibold text-accent hover:underline">
-                  {os.trendsAll} <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </div>
+                  <Link href={`/${locale}/news`} className="mt-2 flex min-h-11 items-center gap-1.5 border-t border-hairline pt-2 text-[15px] font-semibold text-accent hover:underline">
+                    {os.trendsAll} <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              ) : null}
             </aside>
           </div>
           <div id="report-slot" className="relative mx-auto max-w-[1200px] scroll-mt-20 px-3 pb-14 empty:hidden sm:px-5" />

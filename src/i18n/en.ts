@@ -26,8 +26,6 @@ export const en = {
       guide: "Guide",
     },
     threatTitle: "Threat level",
-    threatLine: "{n} active phishing pages in the OpenPhish feed right now",
-    threatUnknown: "Live threat data unavailable",
     trendsAll: "See all warnings",
     updated: "Updated {time}",
   },
@@ -93,7 +91,7 @@ export const en = {
     example: "Example",
     link: "Technical details",
     demo: {
-      intel: { lists: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"], hit: "Match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
+      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Example: match · reported 2 hours ago", none: "no entry", note: "One match is enough for a clear verdict." },
       reputation: { real: "mybank.com", realAge: "since 1995", fake: "mybank-account24.net", fakeAge: "for 3 days", note: "The younger the domain, the higher the risk." },
       lexical: { domain: "secure-login-customer-4821.top", parts: [["secure", "lure word"], ["login", "lure word"], ["4821", "string of digits"], [".top", "frequently abused ending"]], note: "Many parts, no clear name: typical of fakes." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Capital I instead of lowercase l", note: "Barely distinguishable in many fonts, unambiguous to us." },
@@ -514,7 +512,7 @@ export const en = {
     aiNote: "The summaries are written by an open language model (Gemma) that we run ourselves, from the original reports. The linked source is always authoritative.",
     empty: "There are no new reports right now. Please check back later.",
     trendTitle: "Circulating right now",
-    trendLead: "Dangerous domains checked with Mailharpoon or currently reported by OpenPhish and URLhaus. Domains that Mailharpoon users checked as well come first. A domain noticed only on Mailharpoon appears once at least {n} different people checked it in the last {days} days.",
+    trendLead: "Dangerous domains checked with Mailharpoon. Domains that Mailharpoon users checked as well come first. A domain noticed only on Mailharpoon appears once at least {n} different people checked it in the last {days} days.",
     trendBrands: "Impersonated brands on Mailharpoon:",
     trendPeople: "{n} people on Mailharpoon",
     trendPerson: "1 person on Mailharpoon",
@@ -559,9 +557,9 @@ export const en = {
     layers: {
       intel: {
         name: "Threat lists",
-        text: "The fastest route to a clear verdict. We query four independent warning lists that record new phishing and malware addresses around the clock. A confirmed hit takes precedence over every other signal.",
-        tech: ["OpenPhish", "URLhaus", "Quad9", "Google Web Risk"],
-        readout: [["source", "OpenPhish"], ["status", "listed"], ["risk", "≥ 98 / 100"]],
+        text: "The fastest route to a clear verdict. We query warning lists (Quad9, Google Web Risk) that record new phishing and malware addresses. A hit in a warning list takes precedence over every other signal.",
+        tech: ["Quad9", "Google Web Risk"],
+        readout: [["example", "Google Web Risk"], ["status", "listed"], ["risk", "≥ 98 / 100"]],
       },
       reputation: {
         name: "Origin and age",
@@ -678,6 +676,7 @@ export const en = {
     changelogCandidate: "Test variant: {falseAlarms} and {falseFlagged} false alarms, {caught} rated “Dangerous”.",
     changelogLead: "Every change to the detection and every weekly test, with its date, so each measurement can be matched to the right version.",
     changelog: [
+      ["2026-12-20", "Two threat lists were dropped. Links that only they listed are no longer marked “Dangerous” directly but judged by the detector alone. The effect on detection has not been measured."],
       ["2026-12-04", "New model for the content of the loaded page: 300 decision trees read 63 features of the page code, such as password and card fields, form targets, a brand in the title on a foreign domain, the share of external resources and the amount of text. On its own it raises a page to “Suspicious” at most, but it can clear an ordinary page. Trained on the Phishing Website Dataset from Zenodo (CC BY 4.0) and on pages Mailharpoon opened itself."],
       ["2026-12-04", "Screenshots of messages are now read by your browser itself (Tesseract text recognition) instead of an AI service; the image no longer leaves your device. The summaries under “News” are written by an open language model (Gemma) that we run ourselves."],
       ["2026-11-30", "New domain model, trained also on phishing reports from around the world of the last three months and on the sites visited most often in Germany. The model is now retrained and tested daily."],

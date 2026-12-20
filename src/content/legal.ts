@@ -126,7 +126,6 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           p: ["Für die Prüfung eines Links fragt unser Server öffentliche Sicherheitsdienste ab. Diese erhalten nur den geprüften Link, seine Domain oder die IP-Adresse des Zielservers, nicht Ihre IP-Adresse:"],
           list: [
             "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland): Abgleich mit Googles Liste gefährlicher Seiten. Mit Google besteht für diesen Dienst nach den Google-Cloud-Bedingungen ein Vertrag über die Auftragsverarbeitung (Cloud Data Processing Addendum), der Teil dieser Bedingungen ist. Damit die Kosten begrenzt bleiben, gilt ein Tageslimit für Abfragen bei Google. Ist es erreicht oder schlägt die Abfrage fehl, kann das Ergebnis diese Prüfung als „nicht geprüft“ ausweisen und ein Urteil unter Vorbehalt geben.",
-            "URLhaus (abuse.ch, Berner Fachhochschule, Schweiz): Abgleich mit bekannten Schadlinks",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
             "VeriSign, Inc. (USA), Registrierungsstelle für .com und .net, über RDAP: Alter und Status der Domain. Andere Domain-Endungen, auch .de, fragen wir nicht ab. Das Ergebnis je Domain (Registrierungsdatum, Ablauf, Status, Registrar) halten wir bis zu 30 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
             "crt.sh (Sectigo Limited, Vereinigtes Königreich): öffentliche Protokolle ausgestellter Zertifikate",
@@ -225,7 +224,6 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         p: ["To check a link, our server queries public security services. They receive only the checked link, its domain or the IP address of the destination server, never your IP address:"],
         list: [
           "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland): comparison with Google’s list of dangerous pages. For this service there is a data processing agreement with Google under the Google Cloud terms (Cloud Data Processing Addendum), which forms part of those terms. To keep costs bounded there is a daily limit on lookups at Google. If it is reached or the lookup fails, the result may show this check as “not checked” and give a qualified verdict.",
-          "URLhaus (abuse.ch, Bern University of Applied Sciences, Switzerland): known malicious links",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
           "VeriSign, Inc. (USA), registry for .com and .net, via RDAP: age and status of the domain. We do not query other domain endings, .de included. We keep the result per domain (registration date, expiry, status, registrar) at Upstash Inc. for up to 30 days; it contains no data about you.",
           "crt.sh (Sectigo Limited, United Kingdom): public logs of issued certificates",

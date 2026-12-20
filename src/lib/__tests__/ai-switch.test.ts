@@ -56,7 +56,7 @@ describe("AI switch", () => {
   });
 
   it("on: the texts stay as they are", () => {
-    stub({ ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "", OPENPHISH_ENABLED: "" });
+    stub({ ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "" });
     expect(getDict("de")).toBe(de);
     expect(getDict("en")).toBe(en);
   });
@@ -99,12 +99,14 @@ describe("AI switch", () => {
       expect(message({ ANTHROPIC_API_KEY: "k", MCP_AI: "1" })).toMatch(locale === "de" ? /vor jeder KI-Analyse entfernt/ : /removed before any AI analysis/);
     });
 
-    it(`off together with OpenPhish: both switches apply (${locale})`, () => {
-      stub({ ...OFF, OPENPHISH_ENABLED: "0" });
+    it(`no text names OpenPhish, which is no longer used (${locale})`, () => {
+      stub(OFF);
       const d = getDict(locale);
-      expect(texts(d).filter(([path, text]) => /openphish/i.test(text) && !["signals.openphish_hit", "os.threatLine"].includes(path))).toEqual([]);
+      expect(texts(d).filter(([, text]) => /openphish/i.test(text))).toEqual([]);
+      expect(texts(locale === "de" ? de : en).filter(([, text]) => /openphish/i.test(text))).toEqual([]);
+      expect(texts(locale === "de" ? de : en).filter(([, text]) => /urlhaus/i.test(text))).toEqual([]);
       expect(Object.keys(d.layers.items)).not.toContain("ai");
-      expect(d.layers.demo.intel.lists).toEqual(["URLhaus", "Quad9", "Google Web Risk"]);
+      expect(d.layers.demo.intel.lists).toEqual(["Quad9", "Google Web Risk"]);
     });
   }
 });

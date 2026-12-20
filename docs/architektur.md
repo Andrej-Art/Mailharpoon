@@ -73,7 +73,7 @@ eines Mail-Gateways entpackt (`src/lib/analyzers/unwrap.ts`). Dann:
 | Ruf (`reputation`): Tranco, RDAP, crt.sh | `analyzers/reputation.ts` | ja | 9 s | sofort |
 | Netzwerk und TLS (`network`) | `analyzers/network.ts` | ja | 9 s | sofort |
 | Seite (`page`) | `analyzers/page.ts` über `net/safe-fetch.ts` | ja | 14 s | sofort |
-| Warnlisten (`intel`): OpenPhish, Quad9, Web Risk oder Safe Browsing, URLhaus | `analyzers/intel.ts`, `net/doh.ts` | ja | 6 s | nach `page` (prüft auch die Zieladresse) |
+| Warnlisten (`intel`): Quad9, Web Risk oder Safe Browsing | `analyzers/intel.ts`, `net/doh.ts` | ja | 6 s | nach `page` (prüft auch die Zieladresse) |
 | Browser (`render`) | `analyzers/render.ts`, `render/browser.ts`, `net/egress-proxy.ts` | ja | 24 s | nach `page` |
 | Seitenmodell (`pagemodel`) | `analyzers/page-model.ts` | nein | keine | nach `page` und `render` |
 | Ziel nach Weiterleitungen (`redirect`) | in `scan.ts` | nein | keine | nach `page` |
@@ -85,7 +85,7 @@ als „geprüft“ (`timedOut` in `scan.ts`). Fehlt ein Schlüssel, meldet die Q
 (`intel.ts`).
 
 Die Fusion (`fuse` in `analyzers/fusion.ts`) addiert die gewichteten Signale zu einem Wert von
-0 bis 100 und leitet daraus „sicher“, „verdächtig“ oder „gefährlich“ ab. Ein bestätigter Treffer
+0 bis 100 und leitet daraus „sicher“, „verdächtig“ oder „gefährlich“ ab. Ein Treffer
 auf einer Warnliste setzt das Urteil auf „gefährlich“ (`override` in `intel.ts`).
 
 Danach prüft `withEvidence` in derselben Datei, ob genug geprüft wurde, um „sicher“ zu sagen.
@@ -118,7 +118,7 @@ ohne Browser und ohne KI. Danach optional die KI-Schicht auf dem geschwärzten T
   (`--host-resolver-rules` in `render/browser.ts`).
 - `src/lib/net/doh.ts`: DNS über HTTPS zu Quad9 (gefilterter und ungefilterter Resolver im
   Vergleich).
-- Anfragen an feste, im Code stehende Dienste (OpenPhish-Feed, Redis, KI-Anbieter, E-Mail-Dienst,
+- Anfragen an feste, im Code stehende Dienste (Redis, KI-Anbieter, E-Mail-Dienst,
   News-Feeds) laufen über das normale `fetch`. Adressen, die ein Nutzer oder eine geprüfte
   Seite liefert, laufen über `safe-fetch.ts` oder den Egress-Proxy.
 
@@ -210,10 +210,8 @@ die Prüfungen einen.
 | Dienst | Wofür | Schlüssel oder Schalter | Wenn er ausfällt |
 | --- | --- | --- | --- |
 | Geprüfte Seite selbst | `page`, `render`, `network` | nein | Schicht meldet Fehler oder „nicht aufgelöst“; die Prüfung läuft weiter |
-| OpenPhish-Feed (GitHub) | `intel`, Startseite, Trendliste | nein; abschaltbar mit `OPENPHISH_ENABLED=0` (`src/lib/feeds.ts`), dann an allen drei Stellen weder abgefragt noch genannt | Quelle `error`; der Feed wird 30 min im Speicher gehalten |
 | Quad9 (DoH) | `intel` | nein | Quelle `error`, kein Signal |
 | Google Web Risk oder Safe Browsing | `intel` | ja | ohne Schlüssel `skipped`, bei Fehler `error` |
-| URLhaus | `intel`, Trendliste | ja | ohne Schlüssel `skipped` |
 | IANA-RDAP-Liste, Registries, rdap.org | `reputation` (Domain-Alter) | nein | `rdapNote: failed`, kein Alterssignal |
 | crt.sh | `reputation` (erstes Zertifikat), nur außerhalb der Tranco-Liste | nein | `ctNote: failed` |
 | ipwho.is | `network` (Hoster, Land) | nein | kein ASN im Bericht |
@@ -259,7 +257,7 @@ Zählung der Anfragen je gründlicher Link-Prüfung einer gewöhnlichen, auflös
 | `page` | 1 | 7 | Weiterleitungen, höchstens 6 |
 | `reputation` | 1 | 3 | RDAP-Liste im Speicher, crt.sh nur außerhalb der Tranco-Liste |
 | `network` | 2 (TLS, ipwho.is) | 2 | dazu 5 DNS-Abfragen (Adresse, MX, NS, TXT, DMARC) |
-| `intel` | 2 (Quad9) | 9 | OpenPhish-Feed im Speicher, Schlüssel für Web Risk und URLhaus, Zieladresse weicht ab |
+| `intel` | 2 (Quad9) | 9 | Schlüssel für Web Risk, Zieladresse weicht ab |
 | `ai` | 0 | 2 | KI an, zweiter Versuch bei Ablehnung |
 | Summe | 6 | 23 | |
 
@@ -270,10 +268,10 @@ den MCP-Server.
 ## 4. Was das für Selbstbetreiber heißt
 
 - **Ohne jeden Schlüssel lauffähig.** Ohne Schlüssel laufen alle Schichten außer Web Risk
-  oder Safe Browsing, URLhaus, KI und visueller Markenprüfung; diese melden `skipped`.
+  oder Safe Browsing, KI und visueller Markenprüfung; diese melden `skipped`.
   Die gebündelten Modelle und Daten reichen für `fast` ganz ohne Netz.
-- **OpenPhish ist abschaltbar.** Wer den Feed nicht nutzen darf oder will, setzt
-  `OPENPHISH_ENABLED=0` (`src/lib/feeds.ts`).
+- **OpenPhish und URLhaus werden nicht mehr genutzt** (seit Dezember 2026): weder als
+  Warnliste noch auf der Startseite noch in der Trendliste.
 - **Chrome wird gebraucht**, sonst setzt `render` aus (`renderEnabled` in
   `render/browser.ts`). Mit `RENDER_DISABLED=1` lässt es sich abschalten.
 - **Redis ist optional.** Ohne Redis zählen Grenzen je Prozess, Kontingente je Schlüssel
@@ -308,14 +306,9 @@ gekennzeichnet.
    aber in der Git-Geschichte. Ein vollständiger Klon lädt ihn deshalb weiter mit; ein flacher
    Klon (`git clone --depth 1`) enthält ihn nicht mehr. Die Größe eines Klons nach dem Entfernen
    ist nicht gemessen.
-6. **Zustand liegt im Speicher der Instanz.** OpenPhish-Feed (30 min), RDAP-Liste, Browser und
-   ohne Redis auch die Grenzen leben je Instanz. Vermutung: Auf Funktionen mit Kaltstart lädt
-   jede neue Instanz den Feed neu und kostet die erste Prüfung Zeit. Nicht gemessen.
-7. **Derselbe Feed an drei Stellen.** Der OpenPhish-Feed wird in `analyzers/intel.ts`,
-   `threat-stats.ts` und `trends/external.ts` getrennt geladen, mit drei verschiedenen
-   Zwischenspeichern (30 min, 1 h, 30 min). Der Schalter `OPENPHISH_ENABLED` in
-   `src/lib/feeds.ts` gilt für alle drei Stellen; die drei Abrufe gibt es weiter.
-8. **Die Version steht an fünf Stellen.** `0.1.0-beta` ist in `scan.ts`, `scan-message.ts`,
+6. **Zustand liegt im Speicher der Instanz.** RDAP-Liste, Browser und
+   ohne Redis auch die Grenzen leben je Instanz.
+7. **Die Version steht an fünf Stellen.** `0.1.0-beta` ist in `scan.ts`, `scan-message.ts`,
    `api/scan/route.ts`, `mcp/check.ts` und `analyzers/intel.ts` (`clientVersion`) fest
    eingetragen, getrennt von `package.json` (`0.1.0`).
 

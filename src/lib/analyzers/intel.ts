@@ -1,6 +1,6 @@
-// Threat-intelligence layer: known-bad lists. A confirmed hit overrides everything else.
-// Every source is optional; missing API keys simply skip that source.
-import { openPhishEnabled } from "@/lib/feeds";
+// Threat-intelligence layer: known-bad lists. A hit in a list overrides everything else.
+// Every source is optional; missing API keys simply skip that source. OpenPhish and URLhaus are
+// sources not used (since December 2026).
 import { quad9Verdict } from "@/lib/net/doh";
 import { getJson } from "@/lib/net/safe-fetch";
 import { takeWebRiskLookups } from "@/lib/webrisk-budget";
@@ -9,26 +9,6 @@ import type { ParsedTarget } from "./url";
 
 export interface IntelData {
   sources: { name: string; status: "hit" | "clean" | "skipped" | "error"; detail?: string }[];
-}
-
-const OPENPHISH_FEED = "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt";
-let openphish: { at: number; urls: Set<string>; hosts: Set<string> } | null = null;
-
-async function openPhishFeed() {
-  if (openphish && Date.now() - openphish.at < 30 * 60_000) return openphish;
-  try {
-    const res = await fetch(OPENPHISH_FEED, { signal: AbortSignal.timeout(4000), cache: "no-store" });
-    if (!res.ok) return openphish;
-    const lines = (await res.text()).split("\n").map((l) => l.trim()).filter(Boolean);
-    const hosts = new Set<string>();
-    for (const l of lines) {
-      try {
-        hosts.add(new URL(l).hostname.toLowerCase());
-      } catch {}
-    }
-    openphish = { at: Date.now(), urls: new Set(lines.map((l) => l.replace(/\/$/, ""))), hosts };
-  } catch {}
-  return openphish;
 }
 
 async function safeBrowsing(url: string, key: string) {
@@ -82,14 +62,6 @@ async function webRisk(uri: string, key: string): Promise<string | null> {
   return (Array.isArray(types) ? types : []).find((x): x is string => WEB_RISK_THREATS.includes(x)) ?? "";
 }
 
-async function urlhaus(url: string, key: string) {
-  return getJson<{ query_status: string; threat?: string; url_status?: string }>(
-    "https://urlhaus-api.abuse.ch/v1/url/",
-    { method: "POST", headers: { "Auth-Key": key }, body: new URLSearchParams({ url }) },
-    4000,
-  );
-}
-
 /**
  * A link and its destination after redirects are looked up separately. Without a hit the list
  * only counts as clean when every lookup answered: "not checked" is never "safe".
@@ -104,20 +76,6 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], ca
   const urls = [...new Set([t.href, ...extraUrls])];
 
   const tasks: Promise<void>[] = [];
-
-  // Switched off (OPENPHISH_ENABLED): not queried and not listed among the sources at all.
-  if (openPhishEnabled()) {
-    tasks.push(
-      openPhishFeed().then((feed) => {
-        if (!feed) return void sources.push({ name: "OpenPhish", status: "error" });
-        const hit = urls.find((u) => feed.urls.has(u.replace(/\/$/, ""))) ?? (feed.hosts.has(t.hostname) && !t.isPrivateSuffix ? t.hostname : null);
-        if (hit) {
-          s.push({ ...signal("intel", "openphish_hit", 5), override: "malicious" });
-          sources.push({ name: "OpenPhish", status: "hit", detail: hit });
-        } else sources.push({ name: "OpenPhish", status: "clean" });
-      }),
-    );
-  }
 
   // Quad9 aggregates about twenty threat feeds into its filtering resolver. It is a strong
   // signal, but not an automatic verdict, because aggregated blocklists do contain mistakes.
@@ -165,19 +123,6 @@ export async function analyzeIntel(t: ParsedTarget, extraUrls: string[] = [], ca
       }),
     );
   } else sources.push({ name: "Google Web Risk", status: "skipped" });
-
-  const uhKey = process.env.URLHAUS_AUTH_KEY;
-  if (uhKey) {
-    tasks.push(
-      Promise.all(urls.map((u) => urlhaus(u, uhKey))).then((rs) => {
-        const hit = rs.find((r) => r?.query_status === "ok");
-        if (hit) {
-          s.push({ ...signal("intel", "urlhaus_hit", 5, { threat: hit.threat ?? "malware" }), override: "malicious" });
-          sources.push({ name: "URLhaus", status: "hit", detail: `${hit.threat ?? ""} ${hit.url_status ?? ""}`.trim() });
-        } else sources.push({ name: "URLhaus", status: unchecked(rs) ? "error" : "clean" });
-      }),
-    );
-  } else sources.push({ name: "URLhaus", status: "skipped" });
 
   await Promise.all(tasks);
   return { layer: "intel", status: "ok", ms: Date.now() - start, signals: s, data: { sources } };
