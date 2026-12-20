@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-20T12:46:17.166Z",
+ "updated": "2026-12-20T19:57:57.807Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9818,6 +9818,176 @@
    "headline_en": "Data breach at Nestlé affects over one million accounts",
    "summary_en": "A data breach at Nestlé exposed information for over one million employees and external guests. The leaked data includes names, phone numbers, and email addresses of staff and some customers.",
    "at": "2026-12-20T12:46:17.161Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/epstein-flugliste-fbi-st-thomas/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Epstein-Flugliste auf Social Media",
+   "summary_de": "In sozialen Medien wird über eine vermeintliche Flugliste von Jeffrey Epsteins Privatjet diskutiert. Da es sich hierbei um politische Themen handelt, ist es für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Discussion about Epstein flight list on social media",
+   "summary_en": "Social media posts are discussing a supposed flight log from Jeffrey Epstein's private jet. This is a political topic and is not relevant for protecting against scams.",
+   "at": "2026-12-20T19:28:52.169Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/booking-com-ausweisdaten-fotos-identitaetspruefung/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitswarnung bei Booking.com wegen möglicher Datenleckage",
+   "summary_de": "Ein Dienstleister von Booking.com könnte unbefugten Zugriff auf Ausweisdaten und Fotos ermöglicht haben. Es ist derzeit noch unklar, ob die Daten tatsächlich kopiert wurden.",
+   "headline_en": "Security warning for Booking.com due to potential data leak",
+   "summary_en": "A service provider for Booking.com may have allowed unauthorized access to ID documents and photos. It is currently unclear if the data was actually copied.",
+   "at": "2026-12-20T19:30:39.916Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falsche-elster-mail-heiligabend-zwangsgeld/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Falsche ELSTER-E-Mail droht mit Zwangsgeld",
+   "summary_de": "Betrüger versenden gefälschte ELSTER-E-Mails, um persönliche Daten für eine angebliche Steuererstattung zu stehlen. Die Nachrichten drohen mit Zwangsgeldern und kurzen Fristen, um Druck aufzubauen.",
+   "headline_en": "Fake ELSTER email threatens with fines",
+   "summary_en": "Scammers are sending fake ELSTER emails to steal personal data under the guise of a tax refund. The messages use short deadlines and threats of fines to pressure victims into clicking.",
+   "at": "2026-12-20T19:32:32.788Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/tiktok-reichweite-wahlrisiken-eu/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "EU prüft TikTok-Reichweite im Kontext von Wahlrisiken",
+   "summary_de": "EU-Abgeordnete diskutieren die hohe Reichweite der AfD auf TikTok. Es wird geprüft, welche Pflichten die Plattform bei der Vermeidung von Manipulationen hat.",
+   "headline_en": "EU examines TikTok reach regarding election risks",
+   "summary_en": "EU lawmakers are discussing the high reach of the AfD on TikTok. They are evaluating the platform's obligations to prevent potential manipulation during elections.",
+   "at": "2026-12-20T19:34:23.401Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/rethinkdns-apps-gezielt-mit-firewall-regeln-kontrollieren-teil-2/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Anleitung zur App-Kontrolle mit RethinkDNS unter Android",
+   "summary_de": "Der Artikel beschreibt technische Methoden zur Überwachung und Einschränkung von App-Verbindungen unter Android. Diese Informationen richten sich primär an IT-Experten und Entwickler.",
+   "headline_en": "Guide on App Control with RethinkDNS on Android",
+   "summary_en": "The article describes technical methods for monitoring and restricting app connections on Android. This information is primarily intended for IT experts and developers.",
+   "at": "2026-12-20T19:36:21.040Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/wer-sieht-meine-instagram-lesezeichen/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Datenschutz bei Instagram: Wer kann Ihre Lesezeichen sehen?",
+   "summary_de": "Ihre privaten Instagram-Lesezeichen sind geschützt. Mitglieder in Gruppenchats können jedoch gemeinsam erstellte Sammlungen einsehen, sobald sie der Gruppe beitreten.",
+   "headline_en": "Instagram Privacy: Who can see your bookmarks?",
+   "summary_en": "Your private Instagram bookmarks remain hidden from others. However, members of a group chat can access shared collections already present in that group.",
+   "at": "2026-12-20T19:38:10.871Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-epstein-video-ki-faelschung-reporter/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptungen über Trump und Epstein-Akten",
+   "summary_de": "Es kursieren Falschinformationen über ein Gespräch zwischen Donald Trump und einem Reporter bezüglich der Epstein-Akten. Die Behauptungen basieren auf einem erfundenen Dialog.",
+   "headline_en": "False Claims About Trump and Epstein Files",
+   "summary_en": "False information is circulating regarding a conversation between Donald Trump and a reporter about the Epstein files. These claims are based on a fabricated dialogue.",
+   "at": "2026-12-20T19:40:00.977Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/weidel-verfassungsschutz-emails-mitlesen/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Diskussion über Überwachung durch den Verfassungsschutz",
+   "summary_de": "Alice Weidel wirft dem Verfassungsschutz vor, Anfragen für Interviewtermine mitzulesen. Der Beitrag erläutert die rechtlichen Kontrollen für solche Überwachungsmaßnahmen.",
+   "headline_en": "Discussion on surveillance by the Office for the Protection of the Constitution",
+   "summary_en": "Alice Weidel accused the Office for the Protection of the Constitution of monitoring interview requests. The article explains the legal controls required for such surveillance.",
+   "at": "2026-12-20T19:41:50.536Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "US-Senat verlängert Überwachungsbefugnisse (FISA)",
+   "summary_de": "Der US-Senat hat die Verlängerung des Foreign Intelligence Surveillance Act beschlossen. Diese Maßnahme betrifft primär staatliche Überwachungsbefugnisse und ist für Privatpersonen nicht relevant.",
+   "headline_en": "US Senate approves FISA renewal",
+   "summary_en": "The US Senate voted to reauthorize Section 702 of the Foreign Intelligence Surveillance Act. This legislation concerns government surveillance and does not directly affect private individuals.",
+   "at": "2026-12-20T19:43:37.369Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Nominierung für Cyber-Direktor verzögert sich",
+   "summary_de": "Die Bestätigung der neuen Nationalen Cyber-Direktorin durch den Kongress wurde verschoben. Diese Nachricht betrifft primär politische Prozesse und keine privaten Nutzer.",
+   "headline_en": "Nomination for Cyber Director delayed",
+   "summary_en": "The confirmation of the new National Cyber Director by Congress has been delayed. This news primarily concerns political processes and does not affect private users.",
+   "at": "2026-12-20T19:45:20.273Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hacker wegen Angriffs auf US-Energieinfrastruktur verurteilt",
+   "summary_de": "Ein Hacker wurde wegen der Zusammenarbeit mit einer russischen Gruppe bei Angriffen auf Öl- und Gasanlagen verurteilt. Dieser Vorfall betrifft primär die staatliche Infrastruktur.",
+   "headline_en": "Hacker Sentenced for Attacks on U.S. Energy Infrastructure",
+   "summary_en": "A hacker was sentenced to 100 months in prison for collaborating with a Russian state-sponsored group to disrupt oil and gas facilities. This incident primarily affects national infrastructure.",
+   "at": "2026-12-20T19:47:13.734Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ios-und-macos-apple-updates-muessen-wegen-exploits-eingespielt-werden-2612-216586.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Wichtige Sicherheitsupdates für iOS und macOS verfügbar",
+   "summary_de": "Apple hat Sicherheitslücken in iOS und macOS geschlossen, für die bereits Exploits existieren. Sie sollten die neuesten Updates umgehend installieren, um Ihr Gerät zu schützen.",
+   "headline_en": "Important security updates for iOS and macOS available",
+   "summary_en": "Apple has patched security vulnerabilities in iOS and macOS that are already being exploited. You should install the latest updates immediately to keep your device secure.",
+   "at": "2026-12-20T19:48:53.338Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Oesterreich-Verfassungsgerichtshof-kippt-den-Bundestrojaner-11567252.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Österreich: Verfassungsgerichtshof kippt Bundestrojaner",
+   "summary_de": "Der Verfassungsgerichtshof in Wien hat die Messenger-Überwachung durch den Staat aufgehoben. Der Einsatz staatlicher Malware bleibt nur noch in sehr engen Grenzen möglich.",
+   "headline_en": "Austria: Constitutional Court Overturns State Trojan",
+   "summary_en": "The Constitutional Court in Vienna has overturned state messenger surveillance. The use of state malware is now only permitted under very strict limitations.",
+   "at": "2026-12-20T19:50:37.946Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/kuenstliche-intelligenz/openai-astra-verborgene-informationen-337239.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "KI-Modell Astra kann verborgene Informationen rekonstruieren",
+   "summary_de": "Das KI-Modell OpenAI Astra kann Texte erkennen und geschredderte Dokumente rekonstruieren. Dies wirft Fragen zum Datenschutz auf, betrifft jedoch primär technische Entwicklungen.",
+   "headline_en": "AI model Astra can reconstruct hidden information",
+   "summary_en": "The OpenAI Astra model can recognize text and reconstruct shredded documents. This development raises privacy questions but primarily concerns technical AI capabilities.",
+   "at": "2026-12-20T19:52:32.345Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/epstein-akten-ki-setzt-182-geschredderte-dokumente-zusammen-2612-216582.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "KI rekonstruiert geschredderte Dokumente von Jeffrey Epstein",
+   "summary_de": "Ein Student nutzte künstliche Intelligenz, um 182 zerstörte Dokumente aus FBI-Fotos wiederherzustellen. Dieser Fall betrifft primär den Datenschutz und die Sicherheit von Informationen.",
+   "headline_en": "AI reconstructs shredded documents from Jeffrey Epstein files",
+   "summary_en": "A student used artificial intelligence to reconstruct 182 shredded documents from FBI photos. This case highlights privacy concerns and the risks of data reconstruction via AI.",
+   "at": "2026-12-20T19:54:20.350Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Hugendubel-und-ebook-de-erneut-von-Cyberangriff-betroffen-11567198.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf Hugendubel und ebook.de",
+   "summary_de": "Die Online-Shops von Hugendubel und ebook.de sind nach einem Cyberangriff vorübergehend nicht erreichbar. Dies ist bereits der zweite ähnlicher Vorfall in diesem Jahr.",
+   "headline_en": "Cyberattack on Hugendubel and ebook.de",
+   "summary_en": "The online shops of Hugendubel and ebook.de are temporarily unavailable following a cyberattack. This is the second similar incident reported this year.",
+   "at": "2026-12-20T19:56:03.506Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163442.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei 1Password-Browser-Erweiterung",
+   "summary_de": "Über die Browser-Erweiterung von 1Password konnten Angreifer Namen und E-Mail-Adressen auslesen. Nutzer müssen aktiv werden, da die aktuellen Updates die Sicherheitslücke nur teilweise schließen.",
+   "headline_en": "Security Flaw in 1Password Browser Extension",
+   "summary_en": "Attackers could extract names and email addresses via the 1Password browser extension. Users must take action because recent updates only partially fix the security vulnerability.",
+   "at": "2026-12-20T19:57:57.800Z",
    "model": "gemma4:12b"
   }
  }
