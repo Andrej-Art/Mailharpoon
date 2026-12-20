@@ -4,7 +4,7 @@
 
 > Mailharpoon prüft Links und Nachrichten auf Phishing und begründet jedes Urteil. Es läuft als Website, als MCP-Server für KI-Agenten und als Link-Wächter für Claude Code, im Cloud-Dienst oder auf dem eigenen Server.
 
-> **Beta.** Mailharpoon runs as a free pilot without an availability commitment. The detection models are retrained and tested continuously, so results can change.
+> **Beta.** Mailharpoon is free during the beta, without an availability commitment. The detection models are retrained and tested continuously, so results can change.
 
 ## What it does
 
@@ -27,7 +27,7 @@
 ## Try it
 
 - **Website:** [mailharpoon.vercel.app](https://mailharpoon.vercel.app) (German and English).
-- **Hosted pilot for agents:** access keys and quotas are being introduced; quotas may change, and there is no commitment. Endpoint and setup: [MCP page](https://mailharpoon.vercel.app/en/mcp).
+- **Hosted endpoint for agents (beta):** access keys and quotas are being introduced; quotas may change, and there is no commitment. Endpoint and setup: [MCP page](https://mailharpoon.vercel.app/en/mcp).
 - **Self-hosted:**
 
   ```bash

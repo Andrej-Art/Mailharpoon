@@ -201,7 +201,7 @@ export const de: Dict = {
       ["Welche Warnsignale gibt es bei Phishing-Mails?", "Typisch sind Zeitdruck, eine unpersönliche Anrede, eine Absenderadresse, die nicht zum Unternehmen passt, sprachliche Fehler und Links, die auf eine andere Domain als erwartet führen."],
       ["Wie prüfe ich, ob eine E-Mail echt ist?", "Kopieren Sie die E-Mail in den Reiter „Nachricht prüfen“. Am zuverlässigsten ist das Ergebnis, wenn Sie den vollständigen Quelltext einfügen (in Gmail „Original anzeigen“, in Outlook „Quelle anzeigen“). Mailharpoon prüft dann auch, ob die Absenderadresse echt ist und ob die Links dorthin führen, wohin sie vorgeben."],
       ["Wie erkenne ich eine Betrugs-SMS?", "Typische Betrugs-SMS verlangen eine kleine Paketgebühr, behaupten eine Kontosperrung oder stammen angeblich von Angehörigen mit neuer Nummer. Fügen Sie die SMS in Mailharpoon ein und Sie erhalten innerhalb von Sekunden eine Einschätzung."],
-      ["Ist der Link-Checker kostenlos?", "Ja, während der Beta: Die Prüfung auf der Website ist kostenlos und ohne Anmeldung nutzbar. Ein verbessertes Modell ist in Arbeit; eine Zusage zur Verfügbarkeit gibt es nicht. Zum Schutz vor Überlastung ist die Zahl der Prüfungen je Internetanschluss in einem Zeitfenster begrenzt. Der Quellcode ist öffentlich einsehbar."],
+      ["Ist der Link-Checker kostenlos?", "Ja, während der Beta: Die Prüfung auf der Website ist kostenlos und ohne Anmeldung nutzbar. Ein neues Modell ist in Arbeit; eine Zusage zur Verfügbarkeit gibt es nicht. Zum Schutz vor Überlastung ist die Zahl der Prüfungen je Internetanschluss in einem Zeitfenster begrenzt. Der Quellcode ist öffentlich einsehbar."],
     ],
   },
   guides: {
@@ -264,8 +264,8 @@ export const de: Dict = {
   },
   beta: {
     label: "Beta",
-    site: "Kostenlos und ohne Anmeldung. Ein verbessertes Modell ist in Arbeit.",
-    mcp: "Kostenlos während der Beta, mit persönlichem Schlüssel. Ein verbessertes Modell ist in Arbeit.",
+    site: "Kostenlos während der Beta und ohne Anmeldung. Ein neues Modell ist in Arbeit.",
+    mcp: "Kostenlos während der Beta, mit persönlichem Schlüssel. Ein neues Modell ist in Arbeit.",
     measurementTitle: "Neue Messung folgt",
     measurementPending: "Eine neue Messung mit frei nutzbaren Quellen folgt. Bis dahin gilt: Mailharpoon ist eine Beta und kann sich irren.",
   },

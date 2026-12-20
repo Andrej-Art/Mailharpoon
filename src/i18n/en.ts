@@ -200,7 +200,7 @@ export const en = {
       ["What are the warning signs of a phishing email?", "Typical signs include time pressure, a generic greeting, a sender address that does not match the company, language errors and links that lead to a different domain than expected."],
       ["Is this email a scam? How can I check?", "Copy the email into the \"Check message\" tab. For the most reliable result, paste the full source (\"Show original\" in Gmail, \"View source\" in Outlook). Mailharpoon then also checks whether the sender address is genuine and whether the links lead where they claim."],
       ["How can I tell if a text message is a scam?", "Typical scam texts ask you to pay a small parcel fee, claim your account has been locked or come from a supposed relative with a new number. Paste the text into Mailharpoon and you will receive an assessment within seconds."],
-      ["Is the scam checker free?", "Yes, during the beta: checking on the website costs nothing and needs no sign-up. An improved model is in the works; there is no availability commitment. To prevent overload, the number of checks per internet connection within a time window is limited. The source code is publicly available."],
+      ["Is the scam checker free?", "Yes, during the beta: checking on the website costs nothing and needs no sign-up. A new model is in the works; there is no availability commitment. To prevent overload, the number of checks per internet connection within a time window is limited. The source code is publicly available."],
     ],
   },
   guides: {
@@ -263,8 +263,8 @@ export const en = {
   },
   beta: {
     label: "Beta",
-    site: "Free and no sign-up. An improved model is in the works.",
-    mcp: "Free during the beta, with a personal key. An improved model is in the works.",
+    site: "Free during the beta, no sign-up. A new model is in the works.",
+    mcp: "Free during the beta, with a personal key. A new model is in the works.",
     measurementTitle: "New measurement coming",
     measurementPending: "A new measurement with freely usable sources will follow. Until then: Mailharpoon is a beta and can be wrong.",
   },
