@@ -1,7 +1,7 @@
 // How often other services currently report a domain, counted per registrable domain to show which
-// campaigns are active right now. No source is in use at the moment: OpenPhish and URLhaus are no
-// longer counted (legal review, December 2026); permitted lists (CERT Polska, the phishunt API
-// without OpenPhish or Google flags) follow in a separate change. The counts flow
+// campaigns are active right now. No source is in use at the moment: OpenPhish and URLhaus are
+// sources not used (since December 2026); other lists (CERT Polska, the phishunt API without
+// OpenPhish or Google flags) follow in a separate change. The counts flow
 // into the "currently circulating" list next to the checks made with Mailharpoon.
 import { parseTarget } from "@/lib/analyzers/url";
 

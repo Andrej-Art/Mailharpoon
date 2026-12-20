@@ -92,7 +92,7 @@ export const de: Dict = {
     example: "Beispiel",
     link: "Technische Details",
     demo: {
-      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
+      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Beispiel: Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
       lexical: { domain: "sicher-login-kunde-4821.top", parts: [["sicher", "Lockwort"], ["login", "Lockwort"], ["4821", "Zahlenfolge"], [".top", "oft missbrauchte Endung"]], note: "Viele Teile, kein klarer Name: typisch für Fälschungen." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Großes I statt kleinem l", note: "In vielen Schriften kaum zu unterscheiden, für uns eindeutig." },
@@ -558,9 +558,9 @@ export const de: Dict = {
     layers: {
       intel: {
         name: "Betrugslisten",
-        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen Warnlisten ab (Quad9, Google Web Risk), die neue Phishing- und Schadsoftware-Adressen erfassen. Ein bestätigter Treffer hat Vorrang vor allen anderen Signalen.",
+        text: "Der schnellste Weg zu einem klaren Urteil. Wir fragen Warnlisten ab (Quad9, Google Web Risk), die neue Phishing- und Schadsoftware-Adressen erfassen. Ein Treffer in einer Warnliste hat Vorrang vor allen anderen Signalen.",
         tech: ["Quad9", "Google Web Risk"],
-        readout: [["quelle", "Google Web Risk"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
+        readout: [["beispiel", "Google Web Risk"], ["status", "gelistet"], ["risiko", "≥ 98 / 100"]],
       },
       reputation: {
         name: "Herkunft und Alter",

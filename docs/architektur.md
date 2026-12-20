@@ -85,7 +85,7 @@ als „geprüft“ (`timedOut` in `scan.ts`). Fehlt ein Schlüssel, meldet die Q
 (`intel.ts`).
 
 Die Fusion (`fuse` in `analyzers/fusion.ts`) addiert die gewichteten Signale zu einem Wert von
-0 bis 100 und leitet daraus „sicher“, „verdächtig“ oder „gefährlich“ ab. Ein bestätigter Treffer
+0 bis 100 und leitet daraus „sicher“, „verdächtig“ oder „gefährlich“ ab. Ein Treffer
 auf einer Warnliste setzt das Urteil auf „gefährlich“ (`override` in `intel.ts`).
 
 Danach prüft `withEvidence` in derselben Datei, ob genug geprüft wurde, um „sicher“ zu sagen.
@@ -270,7 +270,7 @@ den MCP-Server.
 - **Ohne jeden Schlüssel lauffähig.** Ohne Schlüssel laufen alle Schichten außer Web Risk
   oder Safe Browsing, KI und visueller Markenprüfung; diese melden `skipped`.
   Die gebündelten Modelle und Daten reichen für `fast` ganz ohne Netz.
-- **OpenPhish und URLhaus werden nicht mehr genutzt** (Rechtsvotum Dezember 2026): weder als
+- **OpenPhish und URLhaus werden nicht mehr genutzt** (seit Dezember 2026): weder als
   Warnliste noch auf der Startseite noch in der Trendliste.
 - **Chrome wird gebraucht**, sonst setzt `render` aus (`renderEnabled` in
   `render/browser.ts`). Mit `RENDER_DISABLED=1` lässt es sich abschalten.

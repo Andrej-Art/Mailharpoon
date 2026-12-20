@@ -1,7 +1,6 @@
-// Threat-intelligence layer: known-bad lists. A confirmed hit overrides everything else.
-// Every source is optional; missing API keys simply skip that source. OpenPhish and URLhaus are no
-// longer asked (legal review, December 2026: OpenPhish may not be used for detection, URLhaus is
-// free for not-for-profit purposes only).
+// Threat-intelligence layer: known-bad lists. A hit in a list overrides everything else.
+// Every source is optional; missing API keys simply skip that source. OpenPhish and URLhaus are
+// sources not used (since December 2026).
 import { quad9Verdict } from "@/lib/net/doh";
 import { getJson } from "@/lib/net/safe-fetch";
 import { takeWebRiskLookups } from "@/lib/webrisk-budget";

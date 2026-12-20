@@ -65,7 +65,7 @@ describe("threat intel: Google Web Risk", () => {
     expect(calls.filter((c) => c.url.hostname === "webrisk.googleapis.com")).toEqual([]);
   });
 
-  it("turns a Web Risk match into a confirmed hit that overrides the other layers", async () => {
+  it("turns a Web Risk match into a list hit that overrides the other layers", async () => {
     vi.stubEnv("GOOGLE_WEB_RISK_KEY", "wr-key");
     serve({ body: { threat: { threatTypes: ["SOCIAL_ENGINEERING"], expireTime: "2026-12-14T20:00:00Z" } } });
     const r = await analyzeIntel(target);
@@ -177,7 +177,7 @@ describe("threat intel: Google Web Risk", () => {
     expect(status("Google Safe Browsing")).toBe("error");
   });
 
-  it("no longer asks URLhaus, even with a key set (legal review)", async () => {
+  it("does not ask URLhaus, a source not used, even with a key set", async () => {
     vi.stubEnv("GOOGLE_WEB_RISK_KEY", "");
     vi.stubEnv("GOOGLE_SAFE_BROWSING_KEY", "");
     vi.stubEnv("URLHAUS_AUTH_KEY", "uh-key");
