@@ -58,7 +58,14 @@ interface Item {
 const items: Item[] = [];
 
 // Fresh phishing: oversample, keep the first SIZE that still answer.
-const feed = await (await fetch("https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt")).text();
+// OpenPhish may not be used for detection, product development or measurements (legal review,
+// December 2026); the weekly evaluation uses phishunt.io instead (scripts/eval-weekly.mts).
+function ruledOut(): void {
+  console.error("::error::this tool drew its phishing links from the OpenPhish feed, which is ruled out; switch it to phishunt.io like scripts/eval-weekly.mts before running it");
+  process.exit(1);
+}
+ruledOut();
+const feed: string = "";
 const seen = new Set<string>();
 const candidates = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /^https?:\/\//.test(l)), seed).filter((u) => {
   const d = parse(u, { allowPrivateDomains: true }).domain;

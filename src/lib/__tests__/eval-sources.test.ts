@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { cruxOrigins } from "@/lib/eval-sources";
 
@@ -42,5 +42,15 @@ describe("weekly evaluation sources", () => {
     // Methodology review of #75: the result carries intervals and the caveats.
     expect(script).toContain("Phishing domains may overlap with training data; not checked.");
     expect(script).toContain("not comparable with earlier runs");
+  });
+
+  it("no workflow or script fetches the OpenPhish feed any more (legal review)", () => {
+    expect(existsSync(".github/workflows/archive-feeds.yml")).toBe(false);
+    const files = [
+      ...readdirSync(".github/workflows").map((f) => `.github/workflows/${f}`),
+      ...readdirSync("scripts", { recursive: true }).map(String).filter((f) => /\.(mts|ts|mjs|js|py)$/.test(f)).map((f) => `scripts/${f}`),
+    ];
+    const offenders = files.filter((f) => /openphish\/public_feed|openphish\.com\/feed/i.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });
