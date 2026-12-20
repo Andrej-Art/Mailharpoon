@@ -35,6 +35,19 @@ const defaultDeps = (): IpInfoDeps => ({
 
 const memory = new Map<string, { at: number; v: IpOwner | null }>();
 let stoppedDay = "";
+let gate: Promise<unknown> = Promise.resolve();
+
+function oneAtATime<T>(fn: () => Promise<T>): Promise<T> {
+  const run = gate.then(fn);
+  gate = run.catch(() => undefined);
+  return run;
+}
+
+function remember(ip: string, at: number, v: IpOwner) {
+  memory.delete(ip);
+  if (memory.size >= MEMORY_MAX) memory.delete(memory.keys().next().value!);
+  memory.set(ip, { at, v });
+}
 
 const dayOf = (now: number) => new Date(now).toISOString().slice(0, 10);
 
@@ -66,16 +79,22 @@ export async function ipOwner(ip: string, partial: Partial<IpInfoDeps> = {}): Pr
         return null;
       }
       if (typeof cached === "string") {
-        const v = JSON.parse(cached) as IpOwner;
-        memory.set(ip, { at: now, v });
-        return v;
+        // The time of the lookup travels with the value, so a copy in memory never outlives the 7 days.
+        const c = JSON.parse(cached) as { at?: number; v?: IpOwner };
+        if (c.v && typeof c.at === "number" && now - c.at < CACHE_TTL_S * 1000) {
+          remember(ip, c.at, c.v);
+          return c.v;
+        }
       }
     } catch {
       // Without Redis the memory cache and the in-process stop still apply.
     }
   }
 
-  const { status, data } = await deps.fetchJson(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,country_code,connection`, 3000);
+  // One request at a time per process; one that waited behind a 429 is not sent.
+  const { status, data } = await oneAtATime(() =>
+    stoppedDay === day ? Promise.resolve({ status: null, data: null }) : deps.fetchJson(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,country_code,connection`, 3000),
+  );
   if (status === 429) {
     stoppedDay = day;
     console.warn("ipwho.is: limit reached, no further request today");
@@ -84,9 +103,8 @@ export async function ipOwner(ip: string, partial: Partial<IpInfoDeps> = {}): Pr
   }
   const v = status === 200 ? toIpOwner(data) : null;
   if (v) {
-    if (memory.size >= MEMORY_MAX) memory.delete(memory.keys().next().value!);
-    memory.set(ip, { at: now, v });
-    if (deps.redis) await deps.redis([["SET", `mh:ip:${ip}`, JSON.stringify(v), "EX", CACHE_TTL_S]]).catch(() => undefined);
+    remember(ip, now, v);
+    if (deps.redis) await deps.redis([["SET", `mh:ip:${ip}`, JSON.stringify({ at: now, v }), "EX", CACHE_TTL_S]]).catch(() => undefined);
   }
   return v;
 }
@@ -95,4 +113,5 @@ export async function ipOwner(ip: string, partial: Partial<IpInfoDeps> = {}): Pr
 export function resetIpInfoState() {
   memory.clear();
   stoppedDay = "";
+  gate = Promise.resolve();
 }
