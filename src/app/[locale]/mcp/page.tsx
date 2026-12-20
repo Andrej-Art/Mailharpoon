@@ -7,7 +7,7 @@ import { Window } from "@/components/os/Window";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
 import { getDict, isLocale, locales } from "@/i18n";
-import { REPO_URL, SITE_URL } from "@/lib/seo";
+import { ogLocale, REPO_URL, SITE_URL } from "@/lib/seo";
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
@@ -19,6 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: p.meta.title,
     description: p.meta.description,
     alternates: { canonical: `/${locale}/mcp`, languages: { de: "/de/mcp", en: "/en/mcp", "x-default": "/en/mcp" } },
+    openGraph: { title: p.meta.title, description: p.meta.description, url: `/${locale}/mcp`, type: "website", locale: ogLocale[locale] },
+    twitter: { card: "summary_large_image", title: p.meta.title, description: p.meta.description },
   };
 }
 

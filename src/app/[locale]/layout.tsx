@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getDict, isLocale, locales } from "@/i18n";
 import { ogLocale, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Notice } from "@/components/os/Notice";
+import { Analytics } from "@/components/Analytics";
+import { statsNoticeSentence } from "@/lib/analytics";
 import "../globals.css";
 
 const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
@@ -53,7 +55,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body className="min-h-dvh overflow-x-clip">
         {children}
-        <Notice n={getDict(locale).notice} locale={locale} />
+        <Notice n={{ ...getDict(locale).notice, body: getDict(locale).notice.body + statsNoticeSentence(locale) }} locale={locale} />
+        <Analytics />
       </body>
     </html>
   );
