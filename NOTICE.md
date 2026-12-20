@@ -9,8 +9,20 @@ other sources under their own terms.
 
 **How the data is used.** The datasets below were used to train or test Mailharpoon's models.
 The repository ships the trained models (`src/lib/model/`); the models are derived from the data.
-The repository also contains a small reference data file (`src/lib/data/tranco-top100k.json`);
-its terms are under review. The English message test sets are no longer part of the repository.
+The repository also ships a popularity list derived from the Chrome UX Report
+(`src/lib/data/crux-popular.json`, see below). The English message test sets are no longer part of
+the repository.
+
+## Data shipped with the service
+
+- **Chrome UX Report (CrUX)** by Google: top origins worldwide and visited from Germany
+  (https://developer.chrome.com/docs/crux). "CrUX datasets by Google are licensed under a Creative
+  Commons Attribution 4.0 International License" (https://developer.chrome.com/docs/crux/methodology,
+  https://creativecommons.org/licenses/by/4.0/). Obtained from the monthly lists at
+  https://github.com/zakird/crux-top-lists. Changes: origins reduced to registrable domains, global
+  and German lists merged with the best rank bucket per domain, only buckets up to 100,000 kept
+  (`scripts/build-popular.mts`; month, size and checksum in the file). Used to recognise
+  well-known websites.
 
 ## Data in the weekly evaluation
 

@@ -25,7 +25,7 @@ export const signalsEN: Record<string, string> = {
   typosquat_subdomain: "The component \"{label}\" imitates \"{brand}\".",
   mixed_script: "The address combines characters from different alphabets ({scripts}).",
   official_brand_domain: "This is the official domain of {brand}.",
-  tranco_rank: "A very well-known website, ranked {rank} among the most visited domains worldwide.",
+  tranco_rank: "A very well-known website, among the {rank} most visited domains (Chrome UX Report, worldwide or Germany).",
   user_content_platform: "Anyone can publish their own pages on {host}, so the platform's reputation carries little weight here.",
   domain_age: "The domain was registered only {days} days ago.",
   domain_age_old: "The domain has existed for more than {years} years.",

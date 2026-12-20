@@ -1,19 +1,25 @@
-// Reputation layer: popularity (Tranco), domain age (RDAP) and certificate history (CT logs).
+// Reputation layer: popularity (Chrome UX Report), domain age (RDAP) and certificate history (CT logs).
 // Newly registered domains with freshly issued certificates are among the strongest
 // predictors of phishing in recent measurement studies.
 import { platformOwner } from "./platform";
-import tranco from "@/lib/data/tranco-top100k.json";
+import popular from "@/lib/data/crux-popular.json";
 import lexicon from "@/lib/data/lexicon.json";
 import { getJson } from "@/lib/net/safe-fetch";
 import { registration } from "@/lib/rdap";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
+// Popularity from the Chrome UX Report (CrUX, by Google, CC BY 4.0; built by scripts/build-popular.mts,
+// see NOTICE.md). CrUX publishes rank buckets, not ranks: the value is the bucket's upper bound (1,000,
+// 5,000, 10,000, 50,000 or 100,000), so a rule "rank <= 10_000" keeps its meaning. Domains outside the
+// first 100,000 are not listed.
 let RANKS: Map<string, number> | null = null;
-export function trancoRank(domain: string): number | null {
+export function popularRank(domain: string): number | null {
   if (!RANKS) {
     RANKS = new Map();
-    tranco.list.split("\n").forEach((d, i) => RANKS!.set(d, i + 1));
+    for (const [bucket, list] of Object.entries(popular.buckets as Record<string, string>)) {
+      if (list) for (const d of list.split("\n")) RANKS.set(d, Number(bucket));
+    }
   }
   return RANKS.get(domain) ?? null;
 }
@@ -26,7 +32,8 @@ export function isUserContentHost(t: ParsedTarget): boolean {
 }
 
 export interface ReputationData {
-  trancoRank: number | null;
+  /** CrUX rank bucket (upper bound) of the registrable domain, or null outside the first 100,000. */
+  popularRank: number | null;
   userContentPlatform: boolean;
   registeredAt: string | null;
   expiresAt: string | null;
@@ -69,7 +76,7 @@ export function localReputation(t: ParsedTarget): { signals: Signal[]; rank: num
   const userContent = isUserContentHost(t);
 
   const shortener = SHORTENERS.has(t.registrable);
-  const rank = t.isIp ? null : trancoRank(t.registrable);
+  const rank = t.isIp ? null : popularRank(t.registrable);
   if (rank && shortener) {
     // A popular shortener says nothing about where it points; the redirect layer judges the target.
   } else if (rank) {
@@ -91,7 +98,7 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
   const { rank, userContent } = local;
 
   const data: ReputationData = {
-    trancoRank: rank,
+    popularRank: rank,
     userContentPlatform: userContent,
     registeredAt: null,
     expiresAt: null,

@@ -17,7 +17,7 @@ import { parse } from "tldts";
 import { evalRow, type EvalRow } from "../src/lib/eval-record";
 import { metricsOf, wilson } from "../src/lib/eval-stats";
 import { robotsChecker, UNREACHABLE, type RobotsVerdict, type Unreachable } from "../src/lib/net/robots";
-import { trancoRank } from "../src/lib/analyzers/reputation";
+import { popularRank } from "../src/lib/analyzers/reputation";
 import { cruxOrigins } from "../src/lib/eval-sources";
 import { runScan } from "../src/lib/scan";
 
@@ -105,7 +105,7 @@ const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /^http
 // with Tranco ranks 300,001 and lower, only the far end is drawn: the bucket 1,000,000 (ranks 500,001
 // to 1,000,000), one origin per registrable domain, none on the bundled popularity list.
 const CRUX_BUCKET = "1000000";
-const crux = cruxOrigins(readFileSync(cruxFile, "utf8"), CRUX_BUCKET, (d) => trancoRank(d) !== null);
+const crux = cruxOrigins(readFileSync(cruxFile, "utf8"), CRUX_BUCKET, (d) => popularRank(d) !== null);
 if (crux.length < SIZE * 3) {
   console.error(`::error::only ${crux.length} CrUX origins in bucket ${CRUX_BUCKET}; is ${cruxFile} a CrUX list?`);
   process.exit(1);

@@ -1,11 +1,13 @@
 // Builds the link set for the agent benchmark at run time, because phishing pages live for hours.
-//   npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size 50 --out set.json
+//   npx tsx scripts/bench-agent/build-set.mts --crux crux-de.csv --size 50 --out set.json
 // Sets: fresh OpenPhish links (one per registrable domain, only pages that still answer), random
-// legitimate home pages outside the Tranco top 300k, official login pages of often imitated
+// legitimate home pages from the CrUX list (Germany, rank bucket 1,000,000, none on the bundled list), official login pages of often imitated
 // brands, and legitimate pages on hosting platforms. Every link is probed once; "live" means it
 // answered with a status below 400.
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
+import { popularRank } from "../../src/lib/analyzers/reputation";
+import { cruxOrigins } from "../../src/lib/eval-sources";
 import { safeFetch } from "../../src/lib/net/safe-fetch";
 
 const args = process.argv.slice(2);
@@ -15,7 +17,7 @@ const opt = (name: string, dflt?: string) => {
 };
 const SIZE = Number(opt("size", "50"));
 const OUT = opt("out", "set.json")!;
-const TRANCO = opt("tranco");
+const CRUX = opt("crux");
 const seed = Number(opt("seed", new Date().toISOString().slice(0, 10).replace(/-/g, "")));
 
 function shuffle<T>(xs: T[], s0: number): T[] {
@@ -73,10 +75,10 @@ for (let i = 0; i < Math.min(candidates.length, SIZE * 10) && items.length < SIZ
 console.error(`phishing: ${items.length} live of ${candidates.length} candidates`);
 
 const legit: Omit<Item, "live">[] = [];
-if (TRANCO) {
-  const tail = lines(TRANCO).slice(300_000).map((l) => l.split(",")[1]).filter(Boolean);
-  legit.push(...shuffle(tail, seed + 1).slice(0, SIZE).map((d) => ({ set: "legit_tranco_tail_home", label: 0 as const, url: `https://${d}` })));
-} else console.error("no --tranco file: skipping random legitimate home pages");
+if (CRUX) {
+  const tail = cruxOrigins(readFileSync(CRUX, "utf8"), "1000000", (d) => popularRank(d) !== null);
+  legit.push(...shuffle(tail, seed + 1).slice(0, SIZE).map((url) => ({ set: "legit_crux_tail_home", label: 0 as const, url })));
+} else console.error("no --crux file: skipping random legitimate home pages");
 const half = Math.max(1, Math.ceil(SIZE / 2));
 legit.push(...shuffle(lines("scripts/data/legit-brand-logins.txt"), seed + 2).slice(0, half).map((url) => ({ set: "legit_brand_logins", label: 0 as const, url })));
 legit.push(...shuffle(lines("scripts/data/legit-platform-pages.txt"), seed + 3).slice(0, half).map((url) => ({ set: "legit_platform_pages", label: 0 as const, url })));

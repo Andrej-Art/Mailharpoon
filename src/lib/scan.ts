@@ -10,7 +10,7 @@ import { analyzeNetwork } from "./analyzers/network";
 import { analyzePage, type PageData } from "./analyzers/page";
 import { analyzePageModel } from "./analyzers/page-model";
 import { analyzeRender, type RenderData } from "./analyzers/render";
-import { isUserContentHost, trancoRank } from "./analyzers/reputation";
+import { isUserContentHost, popularRank } from "./analyzers/reputation";
 import { analyzeReputation } from "./analyzers/reputation";
 import { signal, type LayerResult } from "./analyzers/types";
 import { unwrapUrl } from "./analyzers/unwrap";
@@ -141,7 +141,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
       if (dest.registrable !== t.registrable) {
         const started = Date.now();
         const sigs = [...analyzeLexical(dest).signals, ...analyzeBrand(dest).signals];
-        const rank = trancoRank(dest.registrable);
+        const rank = popularRank(dest.registrable);
         if (rank && rank <= 10_000 && !isUserContentHost(dest)) sigs.push(signal("redirect", "dest_popular", -2.0, { domain: dest.registrable, rank }));
         // A link that only forwards to the official site of the brand in its name is harmless:
         // the visitor ends up at the real bank (volksbank-mittelhessen.de to vb-mittelhessen.de).

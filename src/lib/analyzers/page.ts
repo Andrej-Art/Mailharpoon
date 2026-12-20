@@ -7,7 +7,7 @@ import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand 
 import { pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
 import { pageTextLogit, pageTextWanted } from "./page-text-model";
-import { isUserContentHost, trancoRank } from "./reputation";
+import { isUserContentHost, popularRank } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
@@ -63,7 +63,7 @@ function popularTarget(href: string, base: string): boolean {
     const url = new URL(href, base);
     const d = reg(url.href);
     const p = parse(url.href, { allowPrivateDomains: true });
-    const rank = d ? trancoRank(d) : null;
+    const rank = d ? popularRank(d) : null;
     return rank !== null && rank <= 100_000 && !isUserContentHost({ hostname: url.hostname, subdomain: p.subdomain ?? "" } as ParsedTarget);
   } catch {
     return false;

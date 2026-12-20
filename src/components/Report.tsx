@@ -374,7 +374,7 @@ export function Report({ state, t, onReset }: { state: ScanState; t: Dict; onRes
           <Box title={r.domain} icon={<Globe className="size-3.5" />}>
             <dl>
               <Row k={r.domain} v={state.target?.registrable} />
-              <Row k={r.popularity} v={rep ? (rep.trancoRank ? `#${rep.trancoRank.toLocaleString()}` : r.notRanked) : null} />
+              <Row k={r.popularity} v={rep ? (rep.popularRank ? fill(r.ranked, { n: rep.popularRank.toLocaleString() }) : r.notRanked) : null} />
               <Row k={r.registered} v={fmtDate(rep?.registeredAt) ?? rdapReason} />
               <Row k={r.age} v={rep?.ageDays != null ? `${rep.ageDays.toLocaleString()} ${r.days}` : rdapReason} />
               <Row k={r.registrar} v={rep?.registrar ?? (rep?.rdapNote === "ok" ? fill(r.notPublished, { tld }) : rdapReason)} />

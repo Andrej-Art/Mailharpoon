@@ -1,5 +1,5 @@
 // Live zero-day evaluation: blacklists disabled, fresh OpenPhish URLs vs. unknown
-// legitimate domains (Tranco ranks outside the bundled top-100k allowlist).
+// legitimate domains (outside the bundled CrUX popularity list).
 // Usage: npx tsx scripts/eval-live.mts <phish.txt> <legit.txt>
 import { readFileSync } from "node:fs";
 import { runScan } from "../src/lib/scan";
