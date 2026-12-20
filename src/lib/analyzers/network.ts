@@ -1,7 +1,8 @@
 // Network layer: DNS records, TLS certificate and hosting infrastructure.
 import dns from "node:dns/promises";
 import tls from "node:tls";
-import { getJson, isPublicIp, resolvePublic } from "@/lib/net/safe-fetch";
+import { ipOwner } from "@/lib/ipinfo";
+import { isPublicIp, resolvePublic } from "@/lib/net/safe-fetch";
 import { isUserContentHost } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -119,23 +120,11 @@ export async function analyzeNetwork(t: ParsedTarget): Promise<LayerResult<Netwo
 
   const [tlsInfo, asn] = await Promise.all([
     tlsProbe(pinned.address, t.hostname),
-    isPublicIp(pinned.address)
-      ? getJson<{ success: boolean; country?: string; country_code?: string; connection?: { asn?: number; org?: string; isp?: string } }>(
-          `https://ipwho.is/${pinned.address}?fields=success,country,country_code,connection`,
-          {},
-          3000,
-        )
-      : null,
+    // ipwho.is within its terms: cached per IP, no retry after 429 (src/lib/ipinfo.ts).
+    isPublicIp(pinned.address) ? ipOwner(pinned.address) : null,
   ]);
   data.tls = tlsInfo;
-  if (asn?.success)
-    data.asn = {
-      ip: pinned.address,
-      org: asn.connection?.org ?? asn.connection?.isp ?? null,
-      asn: asn.connection?.asn ? `AS${asn.connection.asn}` : null,
-      country: asn.country ?? null,
-      countryCode: asn.country_code ?? null,
-    };
+  if (asn) data.asn = { ip: pinned.address, ...asn };
 
   if (!tlsInfo.available) s.push(signal(N, "no_tls", t.scheme === "https" ? 0.6 : 0.3));
   else if (!tlsInfo.hostnameMatch) s.push(signal(N, "tls_mismatch", 1.4, { subject: tlsInfo.subject ?? "?" }));

@@ -26,7 +26,7 @@ function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
     fetchJson: async <T,>(url: string, init: RequestInit) => {
       urls.push({ url, at: Date.now() });
       inits.push({ url, redirect: init.redirect });
-      return (url.includes("data.iana.org") ? ("bootstrap" in over ? over.bootstrap : BOOTSTRAP) : ANSWER) as T;
+      return { status: 200, data: (url.includes("data.iana.org") ? ("bootstrap" in over ? over.bootstrap : BOOTSTRAP) : ANSWER) as T };
     },
     redis,
     now: Date.now,
@@ -124,5 +124,30 @@ describe("RDAP within the registries' terms", () => {
     expect(at).toHaveLength(3);
     for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBeGreaterThanOrEqual(1990);
     expect(t.inits.filter((x) => x.url.includes("/domain/")).every((x) => x.redirect === "error")).toBe(true);
+  }, 15_000);
+
+  it("after a 429 or 403 from Verisign makes no further query that UTC day", async () => {
+    for (const code of [429, 403]) {
+      const t = deps();
+      let domainCalls = 0;
+      t.d.fetchJson = async <T,>(url: string) => {
+        if (url.includes("data.iana.org")) return { status: 200, data: BOOTSTRAP as T };
+        domainCalls++;
+        return { status: code, data: null };
+      };
+      expect((await registration("d1.com", t.d)).note).toBe("not_queried");
+      expect([...t.kv.keys()].some((k) => k.startsWith("mh:rdap:stop:"))).toBe(true);
+      expect((await registration("d2.com", t.d)).note).toBe("not_queried");
+      expect(domainCalls).toBe(1);
+      // Another instance sees the stop through Redis.
+      resetRdapState();
+      expect((await registration("d3.net", t.d)).note).toBe("not_queried");
+      expect(domainCalls).toBe(1);
+      // The next UTC day queries again.
+      resetRdapState();
+      const t2 = deps({ redis: t.d.redis, now: () => Date.now() + 86_400_000 });
+      expect((await registration("d4.com", t2.d)).note).toBe("queried");
+      resetRdapState();
+    }
   }, 15_000);
 });
