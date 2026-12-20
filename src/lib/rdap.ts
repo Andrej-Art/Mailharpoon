@@ -5,13 +5,14 @@
 // forbids automated bulk queries), and neither is any other ending whose registry terms have not been
 // read. MH_RDAP=off switches every query off (evaluations and data jobs).
 //
-// In the hosted service each answer is kept in Redis for 3 days per domain, and the queries of a UTC
+// In the hosted service each answer is kept in Redis for 30 days per domain, and the queries of a UTC
 // day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). Without Redis each
 // instance counts for itself; on Vercel it then gets a twentieth of the limit. Within one process the
-// queries run one at a time and at least a second apart.
+// queries run one at a time and at least two seconds apart. Redirects are refused (redirect: "error"),
+// so an answer can only come from the server the bootstrap names.
 //
 // Keys, all without personal data:
-//   mh:rdap:d:<domain>   the derived registration values of one domain, 3 days
+//   mh:rdap:d:<domain>   the derived registration values of one domain, 30 days
 //   mh:rdap:<YYYY-MM-DD> queries of that day, 2 days
 import { getJson } from "@/lib/net/safe-fetch";
 import { redisConfig, redisPipeline, type RedisPipeline } from "@/lib/redis";
@@ -31,7 +32,9 @@ export type RegistrationOutcome =
 export const RDAP_TLDS = new Set(["com", "net"]);
 export const DEFAULT_RDAP_DAILY_LIMIT = 300;
 const VERISIGN = /^https:\/\/rdap\.verisign\.com\//;
-const CACHE_TTL_S = 3 * 86_400;
+// At most one query per domain in 30 days (Verisign's terms as read in hq#50).
+const CACHE_TTL_S = 30 * 86_400;
+const GAP_MS = 2000;
 const COUNT_TTL_S = 2 * 86_400;
 const HOSTED_LOCAL_PART = 20;
 const UA = { "user-agent": "Mailharpoon/0.1-beta (+https://github.com/Andrej-Art/Mailharpoon)", accept: "application/rdap+json" };
@@ -98,7 +101,7 @@ let gate: Promise<unknown> = Promise.resolve();
 let lastStart = 0;
 function oneAtATime<T>(fn: () => Promise<T>, now: () => number): Promise<T> {
   const run = gate.then(async () => {
-    const wait = lastStart + 1000 - now();
+    const wait = lastStart + GAP_MS - now();
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     lastStart = now();
     return fn();
@@ -167,7 +170,7 @@ export async function registration(domain: string, partial: Partial<RdapDeps> = 
   const server = await verisignServer(tld, deps);
   if (!server) return { note: "not_queried", data: null };
   if (!(await takeQuery(deps))) return { note: "not_queried", data: null };
-  const raw = await oneAtATime(() => deps.fetchJson<RdapDomain>(`${server}domain/${encodeURIComponent(d)}`, { headers: UA, redirect: "follow" }, 5000), deps.now);
+  const raw = await oneAtATime(() => deps.fetchJson<RdapDomain>(`${server}domain/${encodeURIComponent(d)}`, { headers: UA, redirect: "error" }, 5000), deps.now);
   if (!raw) return { note: "queried", data: null };
   const r = toRegistration(raw);
   await store(d, r, deps);

@@ -13,6 +13,7 @@ const ANSWER: Parameters<typeof toRegistration>[0] & { notices: unknown[] } = {
 /** A fetch stand-in that records the URLs, and a Redis stand-in that keeps values and counters. */
 function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
   const urls: { url: string; at: number }[] = [];
+  const inits: { url: string; redirect?: string }[] = [];
   const kv = new Map<string, string | number>();
   const redis = async (cmds: RedisCmd[]) =>
     cmds.map(([op, key, v]) => {
@@ -22,8 +23,9 @@ function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
       return op === "EXPIRE" ? 1 : kv.get(k) ?? null;
     });
   const d: RdapDeps = {
-    fetchJson: async <T,>(url: string) => {
+    fetchJson: async <T,>(url: string, init: RequestInit) => {
       urls.push({ url, at: Date.now() });
+      inits.push({ url, redirect: init.redirect });
       return (url.includes("data.iana.org") ? ("bootstrap" in over ? over.bootstrap : BOOTSTRAP) : ANSWER) as T;
     },
     redis,
@@ -32,7 +34,7 @@ function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
     ...over,
   };
   const rdapUrls = () => urls.filter((u) => u.url.includes("/domain/"));
-  return { d, urls, rdapUrls, kv };
+  return { d, urls, rdapUrls, kv, inits };
 }
 
 afterEach(() => resetRdapState());
@@ -115,11 +117,12 @@ describe("RDAP within the registries' terms", () => {
     }
   });
 
-  it("queries one at a time, at least a second apart", async () => {
+  it("queries one at a time, at least two seconds apart, and refuses redirects", async () => {
     const t = deps();
     await Promise.all(["c1.com", "c2.net", "c3.com"].map((d) => registration(d, t.d)));
     const at = t.rdapUrls().map((u) => u.at);
     expect(at).toHaveLength(3);
-    for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBeGreaterThanOrEqual(990);
-  }, 10_000);
+    for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBeGreaterThanOrEqual(1990);
+    expect(t.inits.filter((x) => x.url.includes("/domain/")).every((x) => x.redirect === "error")).toBe(true);
+  }, 15_000);
 });
