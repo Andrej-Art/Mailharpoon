@@ -1,6 +1,7 @@
 name: Weekly evaluation
 
-# Measures zero-day detection on fresh phishing every Monday. The per-link rows and the aggregate go
+# Measures zero-day detection on fresh phishing (phishunt.io) against legitimate websites (CrUX) every
+# Monday. The per-link rows and the aggregate go
 # to the private data repository only (eval-rows/). main is protected and takes no direct pushes; the
 # figures reach ml/eval-history/, which the methodology page reads at build time, by a reviewed pull
 # request (#17 and #19 replace this workflow with a data branch for that).
@@ -38,16 +39,20 @@ jobs:
 
       - run: npm ci
 
-      - name: Download Tranco list
+      # Only freely usable sources (legal review before the beta): no OpenPhish, no Tranco list.
+      - name: Download CrUX list (top origins visited from Germany, CC BY 4.0, see NOTICE.md)
         run: |
-          curl -sSL -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
-          unzip -o -q tranco.zip
+          set -euo pipefail
+          # Same source as the data repository (github.com/zakird/crux-top-lists), newest month.
+          LIST=$(curl -fsSL https://api.github.com/repos/zakird/crux-top-lists/contents/data/country/de | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).map(x=>x.name).sort().pop()))')
+          curl -fsSL "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/country/de/$LIST" | gunzip > crux-de.csv
+          echo "CrUX Germany $LIST, $(wc -l < crux-de.csv) lines"
 
       - name: Run evaluation
         env:
           # No registration queries in batch runs until crt.sh has a limiter too (.env.example, MH_RDAP).
           MH_RDAP: "off"
-        run: npx tsx scripts/eval-weekly.mts top-1m.csv 100
+        run: npx tsx scripts/eval-weekly.mts crux-de.csv 100
 
       - name: Store per-link rows (private)
         if: always()

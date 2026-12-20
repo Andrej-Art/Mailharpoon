@@ -1,22 +1,52 @@
 // Weekly zero-day evaluation, run by .github/workflows/weekly-eval.yml.
-// Fresh OpenPhish URLs vs. random legitimate domains outside the bundled popularity list,
-// with every threat list switched off, so it measures what the detector itself can do.
+// Fresh phishing URLs from phishunt.io (CC0) vs. random legitimate websites from the Chrome UX Report
+// (CrUX, top origins visited from Germany, CC BY 4.0, see NOTICE.md) outside the bundled popularity
+// list, with every threat list switched off, so it measures what the detector itself can do.
+// Only freely usable sources (legal review before the beta): no OpenPhish and no Tranco list; the
+// script stops if anything still asks them.
 // Every link is stored with its score and signals (query strings, addresses and tokens removed),
 // so errors can be inspected, weeks pooled and new fusion rules replayed on the same links.
 // Per-link rows go to data/ (a checkout of the private data repository), the public repository
 // only receives the aggregate figures.
 // Each run also scores a candidate rule next to the live one, a paired comparison on equal terms.
 // The ordinary websites respect robots.txt (src/lib/net/robots.ts); the result names the population
-// ("robots-allowed-v1") and counts what was drawn, excluded and opened, since that changes the sample.
-// Usage: npx tsx scripts/eval-weekly.mts <tranco-top-1m.csv> [sampleSize]
+// ("free-sources-v1") and counts what was drawn, excluded and opened, since that changes the sample.
+// Usage: npx tsx scripts/eval-weekly.mts <crux-country-list.csv> [sampleSize]
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
 import { evalRow, type EvalRow } from "../src/lib/eval-record";
 import { metricsOf, wilson } from "../src/lib/eval-stats";
 import { robotsChecker, UNREACHABLE, type RobotsVerdict, type Unreachable } from "../src/lib/net/robots";
+import { trancoRank } from "../src/lib/analyzers/reputation";
+import { cruxOrigins } from "../src/lib/eval-sources";
 import { runScan } from "../src/lib/scan";
 
-const [trancoFile, sizeArg] = process.argv.slice(2);
+// Sources the legal review ruled out for this evaluation: any request to them ends the run.
+const RULED_OUT = (u: URL) =>
+  /(^|\.)openphish\.com$/i.test(u.hostname) ||
+  /(^|\.)tranco-list\.eu$/i.test(u.hostname) ||
+  (u.hostname === "raw.githubusercontent.com" && /^\/openphish\//i.test(u.pathname));
+const realFetch = globalThis.fetch;
+globalThis.fetch = ((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+  const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  let u: URL | null = null;
+  try {
+    u = new URL(href);
+  } catch {
+    u = null;
+  }
+  if (u && RULED_OUT(u)) {
+    console.error(`::error::request to a source ruled out for this evaluation (${u.hostname}); stopping`);
+    process.exit(1);
+  }
+  return realFetch(input, init);
+}) as typeof fetch;
+
+const [cruxFile, sizeArg] = process.argv.slice(2);
+if (!cruxFile || /tranco|top-1m/i.test(cruxFile)) {
+  console.error("Usage: eval-weekly.mts <crux-country-list.csv> [sampleSize] (the Tranco list is ruled out)");
+  process.exit(1);
+}
 const SIZE = Number(sizeArg ?? 100);
 // Hard floor: the job fails only on a clear breakdown, because a weekly live set is noisy.
 const MIN_RECALL_AT_50 = 0.3;
@@ -34,27 +64,43 @@ function shuffle<T>(xs: T[], seed: number): T[] {
 }
 
 const seed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
-const feed = await (await fetch("https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt")).text();
+// phishunt.io: Terms of Service section 7 releases the data under CC0 1.0 (license list, 17.12.2026).
+const feedRes = await fetch("https://phishunt.io/feed.txt", { signal: AbortSignal.timeout(30_000), cache: "no-store" });
+if (!feedRes.ok) {
+  console.error(`::error::phishunt.io feed answered ${feedRes.status}`);
+  process.exit(1);
+}
+const feed = await feedRes.text();
 const seen = new Set<string>();
-const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter(Boolean), seed).filter((u) => {
+const phish = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /^https?:\/\//i.test(l)), seed).filter((u) => {
   const d = parse(u, { allowPrivateDomains: true }).domain;
   if (!d || seen.has(d)) return false;
   seen.add(d);
   return true;
 }).slice(0, SIZE);
 
-const tranco = readFileSync(trancoFile, "utf8").split("\n").slice(300_000).map((l) => l.split(",")[1]?.trim()).filter(Boolean) as string[];
+// CrUX lists origins in rank buckets (1000, 5000, 10000, 50000, 100000, 500000, 1000000). As before
+// with Tranco ranks 300,001 and lower, only the far end is drawn: the bucket 1,000,000 (ranks 500,001
+// to 1,000,000), one origin per registrable domain, none on the bundled popularity list.
+const CRUX_BUCKET = "1000000";
+const crux = cruxOrigins(readFileSync(cruxFile, "utf8"), CRUX_BUCKET, (d) => trancoRank(d) !== null);
+if (crux.length < SIZE * 3) {
+  console.error(`::error::only ${crux.length} CrUX origins in bucket ${CRUX_BUCKET}; is ${cruxFile} a CrUX list?`);
+  process.exit(1);
+}
 
-// Legitimate pages on hosting platforms, a set the Tranco sample cannot contain (see the file header).
+// Legitimate pages on hosting platforms, a set the CrUX sample cannot contain (see the file header).
 const platform = readFileSync("scripts/data/legit-platform-pages.txt", "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 
 // The ordinary websites (legit, platform) respect robots.txt (src/lib/net/robots.ts): a page whose
 // path is disallowed for "mailharpoon" or "*", or whose robots.txt does not answer (RFC 9309: complete
-// disallow), is not opened. Legitimate domains are drawn from the Tranco list until SIZE are allowed;
+// disallow), is not opened. Legitimate websites are drawn from the CrUX list until SIZE are allowed;
 // the platform pages are a fixed list and are only counted. Phishing links from the feed are not
-// checked. Leaving pages out changes the legitimate population ("robots-allowed-v1"), so every
-// result names it and counts what was drawn, excluded and opened.
-const POPULATION = "robots-allowed-v1";
+// checked. "free-sources-v1": phishunt.io and CrUX instead of OpenPhish and Tranco, robots.txt as in
+// "robots-allowed-v1"; not comparable with earlier runs, so every result names it and counts what
+// was drawn, excluded and opened.
+const POPULATION = "free-sources-v1";
+const SOURCES = { phishing: "phishunt.io (CC0 1.0)", legitimate: `Chrome UX Report, Germany, rank bucket ${CRUX_BUCKET} (CC BY 4.0)` };
 // Bounds for the robots.txt phase, so the job stays within its time limit: at most 300 domains drawn
 // and 10 minutes for the whole phase; whatever is allowed by then is measured, and the report warns.
 const MAX_DRAWN = SIZE * 3;
@@ -73,7 +119,7 @@ async function judge(set: "legit" | "platform", urls: string[]): Promise<string[
 }
 // The fixed platform list first; the time budget then bounds how long legitimate domains are drawn.
 const platformAllowed = await judge("platform", platform);
-const legitPool = shuffle(tranco, seed + 1).map((d) => `https://${d}`);
+const legitPool = shuffle(crux, seed + 1);
 const legitAllowed: string[] = [];
 for (let at = 0; legitAllowed.length < SIZE && at < Math.min(legitPool.length, MAX_DRAWN) && Date.now() < robotsDeadline; ) {
   const batch = legitPool.slice(at, at + (SIZE - legitAllowed.length));
@@ -116,7 +162,7 @@ const platformResult = {
 };
 // population: which legitimate websites the false alarm rate is measured on; robots: per set, how
 // many were drawn, excluded by robots.txt (disallowed, or unreachable by reason) and opened.
-const result = { date, population: POPULATION, sample: { phishing: p.length, legitimate: n.length }, metrics, candidate, platform: platformResult, robots: robotsCounts };
+const result = { date, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, candidate, platform: platformResult, robots: robotsCounts };
 mkdirSync("ml/eval-history", { recursive: true });
 mkdirSync("data/eval-rows", { recursive: true });
 writeFileSync(`ml/eval-history/${date}.json`, JSON.stringify(result, null, 2) + "\n");
@@ -130,7 +176,7 @@ const ci = (rate: number, total: number) => {
 };
 const table = [
   `### Mailharpoon weekly evaluation (${date})`,
-  `${p.length} fresh phishing URLs, ${n.length} legitimate domains, threat lists off. 95% Wilson intervals in brackets.`,
+  `${p.length} fresh phishing URLs (${SOURCES.phishing}), ${n.length} legitimate websites (${SOURCES.legitimate}), threat lists off. 95% Wilson intervals in brackets.`,
   "",
   "| Threshold | Phishing detected | False alarms | Candidate: detected | Candidate: false alarms |",
   "|---|---|---|---|---|",
@@ -139,7 +185,7 @@ const table = [
   `Legitimate pages on hosting platforms (${pf.length}): ${Math.round(platformResult.suspicious * 100)}% at least suspicious, ${Math.round(platformResult.dangerous * 100)}% dangerous.`,
   "",
   ...(robotsWarning ? [`**Warning:** ${robotsWarning}`, ""] : []),
-  `Population of the legitimate set: ${POPULATION} (websites whose robots.txt lets us in); not directly comparable with earlier runs, which opened every drawn website.`,
+  `Population: ${POPULATION} (phishunt.io and CrUX, websites whose robots.txt lets us in); not comparable with earlier runs, which used OpenPhish and the Tranco list.`,
   ...(["legit", "platform"] as const).map((k) => {
     const c = robotsCounts[k];
     return `robots.txt, ${k}: drawn ${c.drawn}, disallowed ${c.disallowed}, unreachable dns ${c["unreachable:dns"]} / connection ${c["unreachable:connection"]} / timeout ${c["unreachable:timeout"]} / 5xx ${c["unreachable:5xx"]} / not text ${c["unreachable:content"]}, opened ${c.opened}.`;
