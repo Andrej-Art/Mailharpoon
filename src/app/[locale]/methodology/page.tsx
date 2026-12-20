@@ -121,6 +121,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   // Measured rates only from runs cleared for publication (src/content/measurements.ts).
   const measured = showsRun(latestEval.date);
   const audited = showsRun(card.audit.date);
+  const wordingMeasured = showsRun(wordingCard.created);
   const history: { date: string; population?: string; metrics: { threshold: number; recall: number; fpr: number }[] }[] = [
     { date: card.live_eval.date, metrics: card.live_eval.rows },
     ...evalHistory(),
@@ -424,7 +425,8 @@ verdict = dangerous  if p ≥ .70
             </div>
             <div className={`flex flex-col justify-center gap-5 border-t border-line p-5 sm:p-10 lg:border-t-0 lg:border-l bg-panel-2`}>
               <div className="border border-line-strong bg-panel/95 p-5">
-                {(() => {
+                {!wordingMeasured && <p className="text-body text-muted">{t.beta.measurementPending}</p>}
+                {wordingMeasured && (() => {
                   const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
                   return [
                     [m.wordingBars.suspicious, g.with_wording_layer.at_least_suspicious, g.today.at_least_suspicious],
@@ -443,7 +445,7 @@ verdict = dangerous  if p ≥ .70
                     </div>
                   ));
                 })()}
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">{m.wordingBars.note}</p>
+                {wordingMeasured && <p className="mt-5 border-t border-line pt-4 font-mono text-[14px] text-dim">{m.wordingBars.note}</p>}
               </div>
             </div>
           </div>

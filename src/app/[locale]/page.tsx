@@ -260,14 +260,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               />
             </div>
             )}
-            <div className={`grid gap-px border-x border-b border-line bg-line ${measured ? "" : "mt-8 border-t"} sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr]`}>
+            <div className={`grid gap-px border-x border-b border-line bg-line ${measured ? "" : "mt-8 border-t"} sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr]`}>
               {t.stats.more.map(({ value, label }) => (
                 <div key={label} className="bg-void p-6">
                   <p className="font-mono text-4xl leading-none font-semibold tabular-nums">{value}</p>
                   <p className="mt-3 text-sm leading-snug text-muted">{label}</p>
                 </div>
               ))}
-              <div className="flex flex-col justify-between gap-5 bg-panel-2 p-6 sm:col-span-2 lg:col-span-1">
+              <div className="flex flex-col justify-between gap-5 bg-panel-2 p-6">
                 <div>
                   <p className="flex items-center gap-2 font-semibold">
                     <span className="size-2.5 bg-harpoon" aria-hidden /> {t.stats.ctaTitle}

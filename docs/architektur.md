@@ -161,19 +161,16 @@ Referenzdateien, die die Python-Seite erzeugt (`src/lib/__tests__/parity.test.ts
 
 | Modell | Datei | Größe | Training | Wirkt im Urteil | Kennzahl laut Modellkarte (Klassifikator allein) |
 | --- | --- | --- | --- | --- | --- |
-| Domain-Modell | `domain-model.json` | 853 KB | `ml/train.py`, 495.027 Zeilen | ja (`lexical`) | ROC-AUC 0,868 auf 1.935 neuen Phishing-Domains gegen 20.000 Tranco-Domains, Prüfung 30.11.2026 (`ml/model-card.json`) |
-| Plattform-Modell | `platform-model.json` | 519 KB | `ml/train_platform.py`, 22.624 Zeilen | ja (`lexical`) | ROC-AUC 0,935 auf 934 Phishing- und 1.897 echten Seiten (`ml/platform-model-card.json`) |
-| Seitenmodell | `page-model.json` | 238 KB | `ml/train_page.py`, 15.001 Zeilen | ja (`pagemodel`) | ROC-AUC 0,995 auf Zenodo (836 Phishing, 1.081 echt), 0,964 auf frischen Seiten (352 Phishing, 487 echt) (`ml/page-model-card.json`) |
-| Seitentext-Modell | `page-text-model.json` | 1,22 MB | `ml/train_page_text.py`, 169.053 Zeilen | nein: Anteil 0 (`PAGE_TEXT_MIX = 0` in `analyzers/page-text-model.ts`) | ROC-AUC 0,9675 auf 7.636 Phishing- und 8.984 echten Seiten (`ml/page-text-model-card.json`) |
-| Wortlautmodell (Deutsch) | `message-model.json` | 1,06 MB | im Daten-Repository, 14.115 Zeilen | ja (`wording`), Lizenz CC BY-NC 4.0 | ROC-AUC 0,997 im zeitlich getrennten Test, 1.880 Zeilen (`ml/message-model-card.json`) |
+| Domain-Modell | `domain-model.json` | 853 KB | `ml/train.py`, 495.027 Zeilen | ja (`lexical`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/model-card.json`) |
+| Plattform-Modell | `platform-model.json` | 519 KB | `ml/train_platform.py`, 22.624 Zeilen | ja (`lexical`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/platform-model-card.json`) |
+| Seitenmodell | `page-model.json` | 238 KB | `ml/train_page.py`, 15.001 Zeilen | ja (`pagemodel`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/page-model-card.json`) |
+| Seitentext-Modell | `page-text-model.json` | 1,22 MB | `ml/train_page_text.py`, 169.053 Zeilen | nein: Anteil 0 (`PAGE_TEXT_MIX = 0` in `analyzers/page-text-model.ts`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/page-text-model-card.json`) |
+| Wortlautmodell (Deutsch) | `message-model.json` | 1,06 MB | im Daten-Repository, 14.115 Zeilen | ja (`wording`), Lizenz CC BY-NC 4.0 | vorübergehend ausgeblendet, neue Messung folgt (`ml/message-model-card.json`) |
 
-Die Kennzahlen stammen aus verschiedenen Tests und gelten für den Klassifikator allein. Sie sind
-untereinander nicht vergleichbar und sagen nichts über das Urteil der App. Beispiel: Laut
-derselben Modellkarte stuft die App mit dem Wortlautmodell 81 % von 389 deutschen Phishing-Mails
-mindestens als verdächtig ein, ohne das Modell 45 % (Messung vom 30.11.2026, mit Inhalts- und
-Absenderprüfung, ohne KI und Linkabruf; `ml/message-model-card.json`, Feld
-`evaluation_in_mailharpoon`: `with_wording_layer` 0,81, `today` 0,45). Gefährlich stuft sie
-45 % ein. Die ROC-AUC von 0,997 ist also nicht die Leistung der App.
+Die bisherigen Kennzahlen sind vorübergehend ausgeblendet (Entscheidung vom 20.12.2026 nach dem
+Votum des Rechtsprüfers); eine neue Messung folgt. Auch dann gilt: Kennzahlen eines Klassifikators
+allein stammen aus verschiedenen Tests, sind untereinander nicht vergleichbar und sagen nichts über
+das Urteil der App.
 
 Dazu gebündelte Daten in `src/lib/data/`: Markenwissensbasis aus Wikidata `brand-kb.json`
 (3,77 MB), Tranco-Liste der ersten 100.000 Domains `tranco-top100k.json` (1,46 MB), Marken,
@@ -243,8 +240,8 @@ die Prüfungen einen.
 | Zeitbudget einer gründlichen Prüfung im ungünstigsten Fall | 14 s (`page`) + 24 s (`render`) + 22 s (`ai`) = 60 s, gleich `maxDuration` | `scan.ts`, `api/scan/route.ts` |
 | Anfragen nach außen je gründlicher Link-Prüfung, ohne Browser | 6 bis 23 HTTP- und TLS-Anfragen plus 5 DNS-Abfragen; aus dem Code gezählt, nicht gemessen | siehe unten |
 | Anfragen des Browsers je Prüfung | nicht gemessen; begrenzt auf 160 gleichzeitige Verbindungen und 25 MB | `egress-proxy.ts` |
-| Wochentest, letzter Lauf | Schwelle 70: 87 % erkannt, 2 % Fehlalarme, je 100 Links; Plattform-Seiten 6,3 % mindestens verdächtig, 1,1 % gefährlich (174 Seiten) | `ml/eval-history/2026-12-14.json` |
-| Wochentest, alle Läufe mit 100 + 100 Links (6 Läufe, 04.11. bis 14.12.2026) | Schwelle 70: erkannt 83 bis 91 %, Fehlalarme 2 bis 8 % | `ml/eval-history/` |
+| Wochentest, letzter Lauf | vorübergehend ausgeblendet, neue Messung folgt | `ml/eval-history/2026-12-14.json` |
+| Wochentest, alle Läufe mit 100 + 100 Links (6 Läufe, 04.11. bis 14.12.2026) | vorübergehend ausgeblendet, neue Messung folgt | `ml/eval-history/` |
 
 Die 6 gründlichen Prüfungen auf der Vorschau, nacheinander, 15.12.2026:
 
