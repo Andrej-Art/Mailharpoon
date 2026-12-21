@@ -1,6 +1,8 @@
 // Legal notice (Impressum, § 5 DDG and § 18 Abs. 2 MStV) and privacy policy (Art. 13 GDPR).
 // The operator's details are kept in one place below. The privacy policy describes the data flows
 // of the code as of November 2026: when a new external service is added, add it here as well.
+import { SITE_URL } from "@/lib/seo";
+import { analyticsProvider, analyticsHost } from "@/lib/analytics";
 
 /** Operator details. Fill in before publishing; the pages refuse to build with placeholders left. */
 export const OPERATOR = {
@@ -32,9 +34,37 @@ export interface LegalSection {
   after?: string[];
 }
 
-const SITE = "https://mailharpoon.vercel.app";
+const SITE = SITE_URL;
 
 const address = () => [OPERATOR.name, OPERATOR.street, OPERATOR.city].join("\n");
+
+/** Visitor statistics are off unless NEXT_PUBLIC_ANALYTICS names a provider; the texts below follow that setting. */
+const STATS = analyticsProvider();
+function statsParagraphs(locale: "de" | "en"): string[] {
+  if (!STATS) return [];
+  const host = analyticsHost();
+  const ownServer = STATS === "plausible" && host !== "https://plausible.io";
+  if (locale === "de") {
+    const who =
+      STATS === "vercel"
+        ? "mit Vercel Web Analytics, einem Dienst des oben genannten Hosters"
+        : ownServer
+          ? `mit der Open-Source-Software Plausible auf einem von uns betriebenen Server (${host.replace(/^https?:\/\//, "")})`
+          : "mit Plausible Analytics (Plausible Insights OÜ, Västriku tn 2, 50403 Tartu, Estland), gehostet in der EU";
+    return [
+      `Besuchsstatistik: Um zu sehen, wie viele Menschen Mailharpoon nutzen und über welche Seiten sie kommen, zählen wir Seitenaufrufe ${who}. Dabei wird kein Cookie gesetzt und niemand wiedererkannt: Aus IP-Adresse und Browser-Kennung entsteht ein Hash mit täglich wechselndem Salz, der nach 24 Stunden keinem Gerät mehr zugeordnet werden kann; die IP-Adresse selbst wird nicht gespeichert. Wir sehen Seitenaufrufe, Herkunftsseite, Land, Browser und Gerätetyp, nie Personen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, das Angebot zu verstehen und zu verbessern). Eine Einwilligung ist nicht nötig, weil nichts auf Ihrem Gerät gespeichert oder ausgelesen wird (§ 25 TDDDG).${STATS === "plausible" && !ownServer ? " Der Vertrag über die Auftragsverarbeitung ist Teil der Nutzungsbedingungen von Plausible." : ""}`,
+    ];
+  }
+  const who =
+    STATS === "vercel"
+      ? "with Vercel Web Analytics, a service of the hosting provider named above"
+      : ownServer
+        ? `with the open-source software Plausible on a server we run ourselves (${host.replace(/^https?:\/\//, "")})`
+        : "with Plausible Analytics (Plausible Insights OÜ, Västriku tn 2, 50403 Tartu, Estonia), hosted in the EU";
+  return [
+    `Visitor statistics: To see how many people use Mailharpoon and which pages they come from, we count page views ${who}. No cookie is set and nobody is recognised: IP address and browser identifier are turned into a hash with a salt that changes daily, so after 24 hours it can no longer be linked to any device, and the IP address itself is not stored. We see page views, referring page, country, browser and device type, never people. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in understanding and improving the service). No consent is needed, because nothing is stored on or read from your device (§ 25 TDDDG).${STATS === "plausible" && !ownServer ? " The data processing agreement is part of Plausible's terms of service." : ""}`,
+  ];
+}
 
 export function legalNotice(locale: "de" | "en"): { title: string; lead: string; sections: LegalSection[] } {
   const contact = [
@@ -103,7 +133,9 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
   if (locale === "de")
     return {
       title: "Datenschutzerklärung",
-      lead: "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
+      lead: STATS
+        ? "Mailharpoon braucht keine Anmeldung, setzt keine Werbung und keine Tracking-Cookies ein, zählt Besuche nur ohne Cookies und ohne Wiedererkennung (Abschnitt 2) und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum."
+        : "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
       updated: "Stand: 20. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
@@ -111,6 +143,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           h: "2. Hosting und Server-Protokolle",
           p: [
             "Die Website läuft bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Beim Aufruf jeder Seite verarbeitet Vercel technisch notwendige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser-Kennung (User-Agent) und Referrer. Das ist nötig, um die Seite auszuliefern und gegen Angriffe zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Vercel hat seinen Sitz in den USA, die Daten können dort verarbeitet werden. Wir nutzen derzeit den kostenlosen Tarif von Vercel. Für diesen Tarif besteht nach unserem Kenntnisstand kein gesonderter Vertrag über die Auftragsverarbeitung mit Vercel; ein solcher Vertrag gilt nach Vercels Bedingungen nur für die Tarife Pro und Enterprise. Wir prüfen den Wechsel in einen Tarif mit Vertrag oder zu einem Anbieter in der EU und passen diese Erklärung dann an.",
+            ...statsParagraphs("de"),
           ],
         },
         {
@@ -161,7 +194,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         },
         {
           h: "9. Cookies und lokaler Speicher",
-          p: ["Mailharpoon setzt kein Tracking ein. Gespeichert wird nur, was Sie selbst einstellen:"],
+          p: [STATS ? "Mailharpoon setzt keine Tracking-Cookies ein; die Besuchsstatistik (Abschnitt 2) kommt ohne Cookies aus. Gespeichert wird nur, was Sie selbst einstellen:" : "Mailharpoon setzt kein Tracking ein. Gespeichert wird nur, was Sie selbst einstellen:"],
           list: [
             "Cookie „mh-lang“: die Sprache, die Sie über den Sprachknopf gewählt haben. Es wird erst beim Umschalten gesetzt und ist ein Jahr gültig.",
             "Lokaler Speicher „mh-theme“: ob Sie den hellen oder dunklen Modus gewählt haben.",
@@ -201,7 +234,9 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     };
   return {
     title: "Privacy policy",
-    lead: "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
+    lead: STATS
+      ? "Mailharpoon needs no sign-up, uses no ads and no tracking cookies, counts visits only without cookies and without recognising anyone (section 2), and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why."
+      : "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
     updated: "Last updated: 20 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
@@ -209,6 +244,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         h: "2. Hosting and server logs",
         p: [
           "The website runs on Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Whenever a page is requested, Vercel processes technically necessary data: IP address, time, requested address, browser identifier (user agent) and referrer. This is needed to deliver the page and to protect it against attacks. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working service). Vercel is based in the USA; the data may be processed there. We currently use Vercel's free plan. To our knowledge there is no separate data processing agreement with Vercel for this plan; under Vercel's terms such an agreement applies only to the Pro and Enterprise plans. We are examining a move to a plan with such an agreement or to a provider in the EU and will update this statement then.",
+          ...statsParagraphs("en"),
         ],
       },
       {
@@ -256,7 +292,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       },
       {
         h: "9. Cookies and local storage",
-        p: ["Mailharpoon uses no tracking. Only what you set yourself is stored:"],
+        p: [STATS ? "Mailharpoon uses no tracking cookies; the visitor statistics (section 2) work without cookies. Only what you set yourself is stored:" : "Mailharpoon uses no tracking. Only what you set yourself is stored:"],
         list: [
           "Cookie “mh-lang”: the language you picked with the language switch. It is only set when you switch and is valid for one year.",
           "Local storage “mh-theme”: whether you picked the light or dark mode.",

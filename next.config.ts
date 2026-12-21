@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
+import { analyticsCspSources, analyticsHost, analyticsProvider } from "./src/lib/analytics";
 
+// Visitor statistics (src/lib/analytics.ts): Vercel is same-origin, Plausible needs its host for script and beacon.
+const stats = analyticsCspSources(analyticsProvider(), analyticsHost());
 const csp = [
   "default-src 'self'",
   // 'wasm-unsafe-eval' lets the in-browser OCR (Tesseract.js, public/tesseract/) compile WebAssembly; it allows no JavaScript eval.
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  ["script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'", ...stats.script].join(" ") + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  ["connect-src 'self'", ...stats.connect].join(" "),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

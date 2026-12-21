@@ -5,11 +5,11 @@ name: Weekly evaluation
 # to the private data repository only (eval-rows/). main is protected and takes no direct pushes; the
 # figures reach ml/eval-history/, which the methodology page reads at build time, by a reviewed pull
 # request (#17 and #19 replace this workflow with a data branch for that).
-# PAUSED: the schedule is off while the queries to domain registries are aligned with their terms.
-# To resume, restore:
-#   schedule:
-#     - cron: "0 5 * * 1"
+# Resumed on 2026-12-20: registry queries follow the registries' terms since #68, and batch runs set
+# MH_RDAP=off below, so the weekly run makes no registration query at all.
 on:
+  schedule:
+    - cron: "0 5 * * 1"
   workflow_dispatch:
 
 permissions:

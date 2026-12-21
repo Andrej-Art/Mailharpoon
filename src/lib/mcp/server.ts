@@ -126,7 +126,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
         language: z.enum(["de", "en"]).default("en").describe("Language of summary and reasons"),
       }),
       outputSchema: UrlOutput,
-      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async ({ url, depth, intent, language }) => {
       const E = ERRORS[language];
@@ -154,7 +154,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
         language: z.enum(["de", "en"]).default("en"),
       }),
       outputSchema: MessageOutput,
-      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async ({ text, language }) => {
       const E = ERRORS[language];
