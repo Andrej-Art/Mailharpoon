@@ -68,7 +68,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
     <>
       <SiteNav t={t} locale={locale} path="/mcp" section="mcp" />
       <main>
-        <Band image="/collage/banner-agenten.png" crumb={p.label} title={s.titles.mcp} lead={p.lead} caption={s.figs.agenten}>
+        <Band image="/collage/banner-agenten.png" crumb={p.label} title={s.titles.mcp} lead={p.lead}>
           {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
           {webRiskInUse() && <p className="small max-w-[54ch]">{t.hero.protectionNotice}</p>}
           <p className="flex flex-wrap items-center gap-3">
@@ -195,7 +195,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
               <Term label={p.setupOther}>{SETUP.other}</Term>
               <p className="crumb mt-6">{p.setupLocal}</p>
               <Term label={p.setupLocal}>{SETUP.local}</Term>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} caption={s.figs.eye} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
             </div>
           </div>
         </section>

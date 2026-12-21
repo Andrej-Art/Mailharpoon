@@ -78,22 +78,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
             {webRiskInUse() && <p className="privacy text-[12px] text-ink-faint">{t.hero.protectionNotice}</p>}
           </div>
-          <p className="scene-cap">
-            <i />
-            {s.figs.hero}
-          </p>
           {/* Shown only while a permitted source or Mailharpoon's own checks fill it; an empty box would read like an error. */}
           {trends?.domains.length ? (
             <aside className="hud">
               <p className="crumb">
-                {t.os.threatTitle} · {fill(t.os.updated, { time: stamp })}
+                {t.os.threatTitle}, {fill(t.os.updated, { time: stamp })}
               </p>
               <div className="hud-rows">
                 {/* Domains are text, never links, so nobody opens them by accident. */}
                 {trends.domains.slice(0, 3).map((e) => (
                   <span key={e.name} className="contents">
                     <span className="domain">{defang(e.name)}</span>
-                    <span className="why">{[e.brand, ...trendEvidence(t.news, e)].filter(Boolean).join(" · ")}</span>
+                    <span className="why">{[e.brand, ...trendEvidence(t.news, e)].filter(Boolean).join(", ")}</span>
                   </span>
                 ))}
               </div>
@@ -159,7 +155,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <p className="cursor mb-0">{demo.scanning.replace(/\s*…$/, "")} </p>
                 </div>
               </div>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} caption={s.figs.eye} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
             </div>
           </div>
         </section>
@@ -210,7 +206,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <p className="small mb-0">{t.layers.demo.reputation.note}</p>
                 </div>
               </div>
-              <Plate src="/collage/checks.png" width={1600} height={900} caption={s.figs.checks} className="mt-[18px]" />
+              <Plate src="/collage/checks.png" width={1600} height={900} className="mt-[18px]" />
             </div>
           </div>
         </section>
@@ -248,7 +244,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
             </div>
             <div>
-              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" caption={s.figs.chase} />
+              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" />
             </div>
           </div>
         </section>
@@ -268,7 +264,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
               <div className="bs-mark">
                 <Image src="/brand/mailharpoon-mark.png" alt={s.brand.markAlt} width={160} height={160} />
-                <span className="crumb">{s.brand.mark}</span>
               </div>
               <div className="bs-text">
                 <p className="motto">

@@ -1,13 +1,12 @@
 import Image from "next/image";
 
-/** An engraving plate: the halftone collage with scanlines, a hairline and a mono caption. */
-export function Plate({ src, caption, width, height, ratio = "16 / 9", className = "" }: { src: string; caption: string; width: number; height: number; ratio?: string; className?: string }) {
+/** An engraving plate: the halftone collage with scanlines and a hairline. No caption under it. */
+export function Plate({ src, width, height, ratio = "16 / 9", className = "" }: { src: string; width: number; height: number; ratio?: string; className?: string }) {
   return (
     <figure className={`plate ${className}`}>
       <div className="plate-img" style={{ aspectRatio: ratio }}>
         <Image src={src} alt="" width={width} height={height} sizes="(max-width: 960px) 100vw, 560px" />
       </div>
-      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -18,14 +17,12 @@ export function Band({
   crumb,
   title,
   lead,
-  caption,
   children,
 }: {
   image: string;
   crumb: string;
   title: [string, string] | string;
   lead?: string;
-  caption: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -49,10 +46,6 @@ export function Band({
         {lead && <p className="lead">{lead}</p>}
         {children}
       </div>
-      <p className="scene-cap">
-        <i />
-        {caption}
-      </p>
     </section>
   );
 }

@@ -499,12 +499,13 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
 
           {!isMsg && done && rendered?.screenshot && (
             <Panel title="screenshot">
+              {/* The promise about where the shot was taken stands above the image, never under it. */}
+              <p className="small mb-2">{r.screenshotOwn}</p>
               <figure className="plate">
                 <div className="plate-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={rendered.screenshot} alt="Screenshot" className="w-full" />
                 </div>
-                <figcaption>{r.screenshotOwn}</figcaption>
               </figure>
             </Panel>
           )}

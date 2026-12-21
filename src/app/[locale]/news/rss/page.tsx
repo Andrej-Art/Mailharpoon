@@ -33,7 +33,7 @@ export default async function RssPage({ params }: { params: Promise<{ locale: st
     <>
       <SiteNav t={t} locale={locale} path="/news/rss" section="news" />
       <main>
-        <Band image="/collage/banner-aktuelles.png" crumb={t.news.rss} title={r.title} lead={r.lead} caption={t.site.figs.aktuelles} />
+        <Band image="/collage/banner-aktuelles.png" crumb={t.news.rss} title={r.title} lead={r.lead} />
         <section className="block">
           <div className="wrap two">
             <div>

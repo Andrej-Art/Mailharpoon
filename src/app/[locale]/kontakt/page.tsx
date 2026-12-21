@@ -25,7 +25,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <>
       <SiteNav t={t} locale={locale} path="/kontakt" section="contact" />
       <main>
-        <Band image="/collage/banner-kontakt.png" crumb={c.title} title={s.titles.contact} lead={c.lead} caption={s.figs.kontakt} />
+        <Band image="/collage/banner-kontakt.png" crumb={c.title} title={s.titles.contact} lead={c.lead} />
         <section className="block">
           <div className="wrap two">
             <div>
@@ -46,7 +46,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   <p className="small mb-0">{s.direct.note}</p>
                 </div>
               </div>
-              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" caption={s.figs.chase} className="mt-[18px]" />
+              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" className="mt-[18px]" />
             </div>
           </div>
         </section>

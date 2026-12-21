@@ -11,7 +11,7 @@ export function LegalPage({ t, locale, path, title, lead, updated, sections }: {
     <>
       <SiteNav t={t} locale={locale} path={path} />
       <main>
-        <Band image="/collage/banner-rechtliches.png" crumb={t.site.legalLabel} title={`${title}.`} lead={lead} caption={t.site.figs.rechtliches}>
+        <Band image="/collage/banner-rechtliches.png" crumb={t.site.legalLabel} title={`${title}.`} lead={lead}>
           {updated && <p className="crumb plain">{updated}</p>}
         </Band>
         <section className="block">

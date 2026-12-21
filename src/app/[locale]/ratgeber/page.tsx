@@ -45,7 +45,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
       />
       <SiteNav t={t} locale={locale} path="/ratgeber" section="guides" />
       <main>
-        <Band image="/collage/banner-ratgeber.png" crumb={t.nav.guides} title={s.titles.guides} lead={s.guidesLead} caption={s.figs.ratgeber} />
+        <Band image="/collage/banner-ratgeber.png" crumb={t.nav.guides} title={s.titles.guides} lead={s.guidesLead} />
 
         {/* ---------- The four guides ---------- */}
         <section className="block">
@@ -112,7 +112,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
               </p>
             </div>
             <div>
-              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" caption={s.figs.chase} />
+              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" />
             </div>
           </div>
         </section>

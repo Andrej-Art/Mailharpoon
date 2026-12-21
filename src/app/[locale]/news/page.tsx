@@ -115,7 +115,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
       />
       <SiteNav t={t} locale={locale} path="/news" section="news" />
       <main>
-        <Band image="/collage/banner-aktuelles.png" crumb={n.label} title={s.titles.news} lead={`${n.lead} ${fill(n.updated, { time: stamp })}.`} caption={s.figs.aktuelles}>
+        <Band image="/collage/banner-aktuelles.png" crumb={n.label} title={s.titles.news} lead={`${n.lead} ${fill(n.updated, { time: stamp })}.`}>
           <dl className="facts three">
             {facts.map(([value, label]) => (
               <div key={label} className="fact">

@@ -27,14 +27,14 @@ export default async function EmergencyPage({ params }: { params: Promise<{ loca
     <>
       <SiteNav t={t} locale={locale} path="/notfallplan" section="help" />
       <main>
-        <Band image="/collage/banner-notfallplan.png" crumb={t.nav.help} title={s.titles.help} lead={t.help.lead} caption={s.figs.notfallplan} />
+        <Band image="/collage/banner-notfallplan.png" crumb={t.nav.help} title={s.titles.help} lead={t.help.lead} />
         <section className="block">
           <div className="wrap two">
             <div>
               <RescuePlan t={t.help}>
                 <p className="crumb">{t.help.plan.ask}</p>
               </RescuePlan>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} caption={s.figs.eye} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
             </div>
             <div>
               <p className="crumb">{s.stepLabel}</p>

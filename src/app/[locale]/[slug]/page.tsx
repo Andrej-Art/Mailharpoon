@@ -87,10 +87,9 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
       <main>
         <Band
           image="/collage/banner-ratgeber.png"
-          crumb={`${t.nav.guides} · ${t.guides.updated} ${date(g.updated)} · ${g.minutes} ${t.guides.minutes}`}
+          crumb={`${t.nav.guides}, ${t.guides.updated} ${date(g.updated)}, ${g.minutes} ${t.guides.minutes}`}
           title={title}
           lead={c.intro}
-          caption={s.figs.ratgeber}
         />
 
         <section id="guide" className="block">

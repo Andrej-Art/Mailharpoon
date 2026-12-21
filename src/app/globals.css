@@ -275,8 +275,6 @@
   .privacy i { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--color-safe); border-radius: 50%; margin-top: 4px; position: relative; }
   .privacy i::after { content: ""; position: absolute; left: 3px; top: 1px; width: 4px; height: 7px; border: solid var(--color-safe); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   .hero .privacy { justify-content: center; margin: 14px auto 0; max-width: 74ch; text-align: left; background: rgb(var(--canvas-rgb) / 0.78); padding: 8px 12px; }
-  .scene-cap { position: absolute; left: 28px; bottom: 18px; margin: 0; z-index: 3; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); display: flex; align-items: center; gap: 8px; background: rgb(var(--canvas-rgb) / 0.6); padding: 3px 8px 3px 6px; }
-  .scene-cap i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); animation: pulse 2s ease-in-out infinite; flex: none; }
   .hud { position: absolute; right: 28px; bottom: 22px; width: 262px; z-index: 3; background: rgb(var(--canvas-rgb) / 0.8); border: 1px solid var(--color-hairline-strong); padding: 12px 14px; backdrop-filter: blur(4px); animation: layer-in 1.2s 1.2s cubic-bezier(.2,.7,.2,1) both; }
   .hud .crumb { margin-bottom: 6px; display: block; }
   .hud-rows { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 12.5px; color: var(--color-ink-muted); margin-bottom: 8px; }
@@ -290,7 +288,6 @@
   .plate-img { position: relative; overflow: hidden; border: 1px solid var(--color-hairline); background: var(--color-surface); }
   .plate-img img { width: 100%; height: 100%; object-fit: cover; }
   .plate-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); mix-blend-mode: multiply; }
-  .plate figcaption { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); margin-top: 8px; }
 
   /* ---------- Decision strip ---------- */
   .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-hairline); }
@@ -376,7 +373,6 @@
   .bs-card img { width: 250px; height: auto; }
   .bs-mark { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .bs-mark img { width: 160px; height: 160px; object-fit: contain; }
-  .bs-mark .crumb { margin: 0; }
   .motto { font-family: var(--font-display); font-weight: 200; font-size: 64px; line-height: 0.95; margin: 0 0 12px; }
   .motto em { font-style: normal; color: var(--color-accent); }
   /* The plugin with its icon, the mark, above the install terminal. */
@@ -393,7 +389,6 @@
   .band-text { position: relative; z-index: 2; padding-top: 72px; padding-bottom: 56px; max-width: 1180px; width: 100%; }
   .band h1 { font-size: clamp(48px, 6.4vw, 96px); max-width: 14ch; margin: 6px 0 20px; }
   .band .lead { max-width: 54ch; margin-bottom: 18px; }
-  .band .scene-cap { left: auto; right: 28px; }
   .band .facts { max-width: 640px; margin: 8px 0 0; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .fact b { display: block; font-family: var(--font-display); font-weight: 300; font-size: 48px; line-height: 1; margin-bottom: 4px; }
@@ -524,7 +519,6 @@
     .hero-center { padding-top: 40px; padding-bottom: 96px; }
     .hero h1 { font-size: clamp(44px, 12vw, 64px); }
     .hud { display: none; }
-    .scene-cap { left: 16px; bottom: 12px; }
     .two, .two.wide-left { grid-template-columns: 1fr; }
     .top nav, .by { display: none; }
     .strip { grid-template-columns: 1fr; }
@@ -574,7 +568,6 @@
     .strip .cell { padding: 16px; }
     .block { padding: 56px 0 40px; }
     .verdict .score b { font-size: 72px; }
-    .scene-cap, .band .scene-cap { left: 16px; right: auto; }
     .foot-cols { grid-template-columns: 1fr; }
   }
 }
@@ -583,7 +576,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .scene-cap i, .hud, .slides { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides { animation: none !important; transition: none !important; }
   .stage-fit { transform: translate(-50%, -50%) !important; transition: none; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {

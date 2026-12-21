@@ -118,7 +118,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
     <>
       <SiteNav t={t} locale={locale} path="/methodology" section="methodology" />
       <main>
-        <Band image="/collage/banner-methodik.png" crumb={m.label} title={s.titles.methodology} lead={m.lead} caption={s.figs.methodik}>
+        <Band image="/collage/banner-methodik.png" crumb={m.label} title={s.titles.methodology} lead={m.lead}>
           <div className="facts three">
             {facts.map(([b, label]) => (
               <div key={label} className="fact">
