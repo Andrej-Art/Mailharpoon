@@ -1,5 +1,8 @@
 # Agent benchmark: an AI agent with and without Mailharpoon
 
+**Ruled out until switched to allowed sources:** the source of the phishing links is ruled out, so the
+workflow (`.github/workflows/agent-eval.yml`) and `build-set.mts` stop before they do anything.
+
 Does an agent that is about to open a link decide better when it can ask Mailharpoon first? The
 protocol (question, hypotheses, metrics, costs) is in
 `reports/Messprotokoll Agent mit und ohne Mailharpoon.md`.
@@ -23,8 +26,8 @@ output; the server-side refusal fallback is on, and a row records when it answer
 - All arms of one link run at the same moment, and `fetch_page` answers are cached per link, so
   both fetching agents see the identical response.
 - Mailharpoon's AI analyst is off (`--mh-ai 0`), so no Claude call hides inside the Mailharpoon arms.
-- Threat lists are off by default (`--mh-intel 0`): the phishing links come from OpenPhish, which
-  Mailharpoon would otherwise partly just look up. `--mh-intel 1` measures the product as shipped.
+- Threat lists are off by default (`--mh-intel 0`): phishing links from a threat feed would let
+  Mailharpoon partly just look them up. `--mh-intel 1` measures the product as shipped.
 - Primary figures are on links that answered when the set was built (`live`); a dead phishing page
   tells a fetching agent nothing. Figures over all links are reported next to them.
 

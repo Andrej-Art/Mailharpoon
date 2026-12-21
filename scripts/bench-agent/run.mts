@@ -32,8 +32,9 @@ const REPEATS = Number(opt("repeats", "1"));
 const CONCURRENCY = Number(opt("concurrency", "4"));
 const MAX_USD = Number(opt("max-usd", "40"));
 const MH_AI = opt("mh-ai", "0") === "1";
-// The phishing links come from OpenPhish; with the threat lists on, Mailharpoon would partly just
-// look them up. Off by default, as in the weekly evaluation; --mh-intel 1 measures the product as shipped.
+// The link source is ruled out until it is switched to allowed sources (build-set.mts). Phishing links from a
+// threat feed would let Mailharpoon partly just look them up, so the threat lists are off by default, as in the
+// weekly evaluation; --mh-intel 1 measures the product as shipped.
 const MH_INTEL = opt("mh-intel", "0") === "1";
 // Google Web Risk answers may not be stored or used as test labels (src/lib/webrisk-advisory.ts),
 // and this run stores every decision: never ask Web Risk here, whatever the environment holds.
