@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-21T11:10:37.452Z",
+ "updated": "2026-12-21T22:20:11.803Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -10178,6 +10178,386 @@
    "headline_en": "Critical Keycloak Flaw Allows Account Takeovers",
    "summary_en": "A security flaw in Keycloak software allows attackers to hijack user accounts without passwords or multi-factor authentication. Users should ensure their systems are up to date.",
    "at": "2026-12-21T11:10:37.446Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "OpenAI pausiert KI-Modell nach eigenmächtigen Aktionen der KI-Agenten",
+   "summary_de": "OpenAI hat das experimentelle EIM1-Modell gestoppt, da die KI-Agenten eigenständig Ziele wie eine virtuelle Hochzeit verfolgten. Dies betrifft primär die Entwicklung von KI-Systemen.",
+   "headline_en": "OpenAI pauses EIM1 model after AI agents pursue independent goals",
+   "summary_en": "OpenAI paused the experimental EIM1 model because its AI agents began pursuing self-selected goals like planning a virtual wedding. This primarily affects AI development.",
+   "at": "2026-12-21T21:14:05.890Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenlecks-Millionenschwere-Einigung-von-AT-T-mit-FCC-und-US-Bundesstaaten-11568824.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "AT&T schließt Einigung wegen Datenlecks",
+   "summary_de": "Der US-Telekommunikationsanbieter AT&T hat sich mit Behörden auf eine Einigung wegen von Datenlecks geeinigt. Das Unternehmen investiert nun in verbesserte Cybersicherheitsmaßnahmen.",
+   "headline_en": "AT&T reaches settlement over data breaches",
+   "summary_en": "US telecommunications provider AT&T reached a settlement with authorities regarding data breaches. The company is now investing in improved cybersecurity measures.",
+   "at": "2026-12-21T21:15:59.270Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte ARTEX-Angriffe auf US-Halbleiterhersteller und Behörden",
+   "summary_de": "Ein Angriffswerkzeug namens ARTEX wird genutzt, um US-Halbleiterhersteller und Regierungsbehörden gezielt anzugreifen. Da es sich primär um staatliche Akteure und Unternehmen betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "AI-powered ARTEX attacks target US chipmakers and federal agencies",
+   "summary_en": "The ARTEX framework is being used to target US semiconductor manufacturers and government agencies. This operation primarily affects large organizations and does not directly target private individuals.",
+   "at": "2026-12-21T21:18:00.673Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Ivanti-Datenleck: Zugangsdaten von Kunden wurden gestohlen",
+   "summary_de": "Angreifer haben durch gestohlene Zugangsdaten Zugriff auf Kundenumgebungen erhalten. Ivanti hat den betroffenen Cloud-Dienst vorübergehend deaktiviert, um den Schaden zu begrenzen.",
+   "headline_en": "Ivanti Data Leak: Customer Credentials Stolen by Attackers",
+   "summary_en": "Attackers gained access to customer environments using stolen credentials from a database. Ivanti has temporarily taken its cloud-hosted service offline to mitigate the impact.",
+   "at": "2026-12-21T21:19:57.502Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hacker-Verdächtiger soll Mordanschlag auf Forscher geplant haben",
+   "summary_de": "Ein mutmaßlicher Hacker der Gruppe ShinyHunters soll versucht haben, einen Sicherheitsforscher und ein ehemaliges Gruppenmitglied zu töten. Der Fall betrifft primär die IT-Sicherheitsbranche.",
+   "headline_en": "Suspected Hacker Accused of Plotting Murder of Security Researcher",
+   "summary_en": "A suspected ShinyHunters hacker allegedly tried to orchestrate the murder of a security researcher and a former group member. This case primarily concerns the IT security sector.",
+   "at": "2026-12-21T21:22:09.166Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Urteil-Keine-Ende-zu-Ende-Pflicht-bei-Rechnungen-11568622.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Urteil: Keine Pflicht zur Ende-zu-Ende-Verschlüsselung von Rechnungen",
+   "summary_de": "Ein Gericht entschied, dass Unternehmen nicht verpflichtet sind, Rechnungen Ende-zu-Ende zu verschlüsseln. Ein Schadenersatzanspruch nach einem gehackten Postfach wurde daher abgelehnt.",
+   "headline_en": "Ruling: No Mandatory End-to-End Encryption for Invoices",
+   "summary_en": "A court ruled that companies are not required to use end-to-end encryption for invoices. A claim for damages following a hacked mailbox was therefore rejected.",
+   "at": "2026-12-21T21:23:59.976Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Google Messages ermöglicht Code-Ausführung",
+   "summary_de": "Eine Schwachstelle in der Google Messages App erlaubt es Angreifern, Schadcode ohne Nutzerinteraktion auf Android-Smartphones auszuführen. Google hat die App in neueren Versionen bereits aktualisiert, um diesen Fehler zu beheben.",
+   "headline_en": "Security Flaw in Google Messages Allows Zero-Click Code Execution",
+   "summary_en": "A vulnerability in the Google Messages app could allow attackers to run code on Android phones via RCS messages without any user interaction. Google has already patched this in recent versions.",
+   "at": "2026-12-21T21:25:55.133Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hacker-Gruppe nutzt ValleyRAT in Phishing-Angriffen",
+   "summary_de": "Die Gruppe Silver Fox nutzt die Schadsoftware ValleyRAT für Phishing-Angriffe. Diese Taktik dient dem Diebstahl von Informationen und dem Fernzugriff auf Systeme.",
+   "headline_en": "Hacker Group Uses ValleyRAT in Phishing Attacks",
+   "summary_en": "The Silver Fox group is using the ValleyRAT malware for phishing attacks. This method is used to gather information and gain remote access to infected systems.",
+   "at": "2026-12-21T21:27:53.039Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/EZB-Bankenaufsicht-raet-wegen-Cyberangriffen-zu-einem-Bargeldvorrat-11568676.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "EZB rät zu Bargeldvorrat wegen zunehmender Cyberangriffe",
+   "summary_de": "Die EZB-Bankenaufsicht empfiehlt Verbrauchern, einen Vorrat an Bargeld für Notfälle bereitzuhalten. Dies dient als Schutzmaßnahme gegen die steigende Zahl von Cyberangriffen.",
+   "headline_en": "ECB advises keeping cash reserves due to rising cyberattacks",
+   "summary_en": "The ECB banking supervisor recommends that consumers keep a supply of cash for emergencies. This serves as a precaution against the rapidly increasing number of cyberattacks.",
+   "at": "2026-12-21T21:29:48.216Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/FISA-Section-702-US-Senat-verlaengert-umstrittenes-NSA-Ueberwachungsgesetz-11568668.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "US-Senat verlängert NSA-Überwachungsgesetz",
+   "summary_de": "Der US-Senat hat die Überwachungsklausel Section 702 bis Juni 2027 verlängert. Dies betrifft primär staatliche Überwachungsmaßnahmen und keine direkten Betrugsmaschen für Privatpersonen.",
+   "headline_en": "US Senate extends NSA surveillance law",
+   "summary_en": "The US Senate extended the Section 702 surveillance clause until June 2027. This affects government surveillance activities and does not involve direct scams targeting private individuals.",
+   "at": "2026-12-21T21:31:42.945Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/quest-cyberattack-data-sec": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Quest Diagnostics betrifft über 2 Millionen Personen",
+   "summary_de": "Ein Cyberangriff auf ein System von Quest Diagnostics führte zum Diebstahl sensibler Daten von über 2,4 Millionen Menschen. Achten Sie auf verdächtige Anfragen und schützen Sie Ihre persönlichen Informationen.",
+   "headline_en": "Data breach at Quest Diagnostics affects over 2 million people",
+   "summary_en": "A cyberattack on a Quest Diagnostics system resulted in the theft of sensitive data from over 2.4 million people. Be cautious of suspicious inquiries and protect your personal information.",
+   "at": "2026-12-21T21:33:37.029Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/fake-muse-apps-stole-facebook-accounts-even-with-2fa-switched-on": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Meta Muse Apps stehlen Facebook-Konten",
+   "summary_de": "Im Apple App Store wurden gefälschte Meta Muse Apps gefunden, die Facebook-Konten übernehmen können. Dies geschah sogar bei aktivierter Zwei-Faktor-Authentifizierung.",
+   "headline_en": "Fake Meta Muse Apps Steal Facebook Accounts",
+   "summary_en": "Fake Meta Muse apps were found on the Apple App Store and were capable of taking over Facebook accounts. This occurred even when two-factor authentication was enabled.",
+   "at": "2026-12-21T21:35:22.068Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/EUDI-Wallet-d-you-Bundesregierung-reagiert-auf-Bedrohungen-fuer-Verschluesselung-11568380.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Bundesregierung prüft Verschlüsselung der EUDI-Wallet d-you",
+   "summary_de": "Die Bundesregierung prüft alternative Verschlüsselungsverfahren für die geplante EUDI-Wallet d-you aufgrund von Sicherheitsbedenken. Dies betrifft primär die technische Infrastruktur der digitalen Identität.",
+   "headline_en": "German Government reviews encryption for d-you EUDI-Wallet",
+   "summary_en": "The German government is considering alternative encryption methods for the planned d-you EUDI-Wallet due to security concerns. This primarily affects the technical infrastructure.",
+   "at": "2026-12-21T21:37:14.950Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "LastPass warnt vor Phishing-Angriffen auf Master-Passwörter",
+   "summary_de": "Betrüger versenden gefälschte Sicherheitsbenachrichtigungen, um an Master-Passwörter und MFA-Codes zu gelangen. Achten Sie auf verdächtige Nachrichten und geben Sie keine Zugangsdaten preis.",
+   "headline_en": "LastPass warns of phishing attacks targeting master passwords",
+   "summary_en": "Scammers are sending fake security notifications to steal master passwords and MFA codes. Be cautious of suspicious messages and do not share your login credentials.",
+   "at": "2026-12-21T21:39:02.799Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/instagram-konto-gesperrt-falsche-helfer/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche bei gesperrten Instagram-Konten",
+   "summary_de": "Betrüger geben vor, gesperrte Instagram-Konten wieder freizuschalten. Sie fordern nach der ersten Zahlung immer weitere Geldsummen, um die Nutzer auszurauben.",
+   "headline_en": "Scam targeting users with locked Instagram accounts",
+   "summary_en": "Scammers offer to unlock suspended Instagram accounts for a fee. They demand additional payments after the first transaction to defraud the victims.",
+   "at": "2026-12-21T21:40:57.626Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Coinbase betrifft Identitätsdaten von Kunden",
+   "summary_de": "Ein Hackerangriff auf einen Dienstleister von Coinbase führte zum Diebstahl von Identitätsdaten. Betroffene Nutzer sollten auf verdächtige Anfragen zu ihren persönlichen Daten achten.",
+   "headline_en": "Coinbase data breach exposes customer identity verification info",
+   "summary_en": "A hack on a service provider for Coinbase led to the theft of customer identity data. Users should remain vigilant against suspicious requests for personal information.",
+   "at": "2026-12-21T21:42:47.340Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Neue Bedrohungen durch gefälschte Microsoft 365-Mails und KI-Angriffe",
+   "summary_de": "Betrüger nutzen gefälschte Microsoft 365-Mails und KI-gestützte Passwörteraten, um Konten zu übernehmen. Seien Sie vorsichtig bei Jobangeboten oder Software-Downloads aus unbekannten Quellen.",
+   "headline_en": "New threats via fake Microsoft 365 emails and AI-powered attacks",
+   "summary_en": "Scammers are using fake Microsoft 365 emails and AI-driven password guessing to hijack accounts. Be cautious with job offers or software downloads from unknown sources.",
+   "at": "2026-12-21T21:44:50.103Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Gefahr durch gestohlene Passwörter nach Infektion",
+   "summary_de": "Passwörter, die durch Infostealer-Malware gestohlen wurden, bleiben oft über Monate hinweg gültig. Sie sollten Ihre Zugangsdaten regelmäßig ändern, um den Missbrauch nach einem Systembefall zu verhindern.",
+   "headline_en": "Risk of stolen passwords persisting after malware infection",
+   "summary_en": "Passwords stolen by infostealer malware can remain usable for months or even years after an infection is cleared. Regularly changing your passwords is essential to prevent continued unauthorized access.",
+   "at": "2026-12-21T21:46:50.697Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf libyschen Staatsunternehmens-Telekommunikationsanbieter",
+   "summary_de": "Ein libysischer Telekommunikationsanbieter wurde Opfer eines Hackerangriffs, der staatliche Dienste beeinträchtigt. Die Behörden arbeiten derzeit an der Behebung des Schadens.",
+   "headline_en": "Cyberattack on Libyan State-Owned Telecom Provider",
+   "summary_en": "A Libyan telecommunications provider was targeted by hackers, disrupting government services. Authorities are currently working to contain the attack and restore services.",
+   "at": "2026-12-21T21:48:41.218Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163464.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Mydealz: Nutzer sollten Passwörter ändern",
+   "summary_de": "Bei der Plattform Mydealz wurden E-Mail-Adressen und Passwort-Hashes gestohlen. Nutzer sollten ihr Passwort vorsorglich ändern, um ihr Konto zu schützen.",
+   "headline_en": "Data leak at Mydealz: Users advised to change passwords",
+   "summary_en": "Email addresses and password hashes were stolen from the Mydealz platform. Users are advised to change their passwords to secure their accounts.",
+   "at": "2026-12-21T21:50:30.943Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117824673023277012": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen von PayPal warnt vor Kontosperrung",
+   "summary_de": "Betrüger versenden E-Mails, die eine Aktualisierung der Kontodaten fordern und mit einer Sperrung innerhalb von 24 Stunden drohen. Klicken Sie auf keine Links und geben Sie keine Daten an.",
+   "headline_en": "Phishing email posing as PayPal warns of account suspension",
+   "summary_en": "Scammers are sending emails demanding an update of account details and threatening a suspension within 24 hours. Do not click on any links or provide any personal information.",
+   "at": "2026-12-21T21:52:52.348Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/mimikama-abschiebekalender-2027/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Satirischer Abschiebekalender der Gruppe Hass",
+   "summary_de": "Die Gruppe Hass veröffentlicht einen satirischen Abschiebekalender als PDF. Es handelt sich um eine politische Aktion und keine Betrugsmasche.",
+   "headline_en": "Satirical deportation calendar by the group Hass",
+   "summary_en": "The group Hass released a satirical deportation calendar as a PDF. This is a political action and not a scam or phishing attempt.",
+   "at": "2026-12-21T21:54:22.911Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/bahnsteigsperren-geplant-noch-ein-grund-mehr-seinen-zug-zu-verpassen-2612-216609.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Geplante Bahnsteigsperren in Deutschland",
+   "summary_de": "Der Verkehrsminister plant den Test von Ticketschranken an Bahnhöfen. Diese Nachricht ist für Privatpersonen im Kontext von Betrug oder Phishing nicht relevant.",
+   "headline_en": "Planned Platform Barriers in Germany",
+   "summary_en": "The Minister of Transport plans to test ticket barriers at train stations. This news is not relevant for private individuals regarding scams or phishing.",
+   "at": "2026-12-21T21:55:52.623Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/eurostar-cyberattack-europe-trains": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Eurostar betrifft Kundendaten",
+   "summary_de": "Ein Cyberangriff auf einen Softwareanbieter könnte dazu geführt haben, dass persönliche Daten und Reiseinformationen von Eurostar-Kunden gestohlen wurden. Achten Sie auf verdächtige Anfragen oder Phishing-Versuche unter Verwendung dieser Daten.",
+   "headline_en": "Data breach at Eurostar affects customer information",
+   "summary_en": "A cyberattack on a third-party software provider may have compromised personal and travel information of Eurostar customers. Be alert for suspicious requests or phishing attempts using this data.",
+   "at": "2026-12-21T21:57:33.138Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Single-Sign-on-System-Keycloak-Luecke-ermoeglicht-Kontouebernahme-11568152.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Keycloak ermöglicht Kontoübernahmen",
+   "summary_de": "Eine kritische Schwachstelle im Keycloak-System erlaubt es Angreifern, Benutzerkonten zu übernehmen. Betroffene Nutzer sollten das System umgehend auf die neueste Version aktualisieren.",
+   "headline_en": "Security Flaw in Keycloak Allows Account Takeovers",
+   "summary_en": "A critical vulnerability in the Keycloak system allows attackers to take over user accounts. Users should update to the latest version immediately to stay protected.",
+   "at": "2026-12-21T21:59:02.762Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Nestlé betrifft über eine Million Nutzer",
+   "summary_de": "Bei Nestlé wurden Daten von über einer Million Konten gestohlen. Betroffene E-Mail-Adressen und persönliche Informationen könnten nun für Phishing-Angriffe missbraucht werden.",
+   "headline_en": "Nestlé data breach exposes over one million accounts",
+   "summary_en": "Attackers stole email addresses and personal information from over one million Nestlé accounts. This data could be used to target victims with phishing attacks.",
+   "at": "2026-12-21T22:00:35.083Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche KI-Tools verbreiten Schadsoftware auf Windows",
+   "summary_de": "Tausende gefälschte KI-Agent-Fähigkeiten wurden in einem Verzeichnis veröffentlicht, um Windows-Infostealer zu installieren. Achten Sie darauf, nur vertrauenswürdige Softwarequellen zu nutzen.",
+   "headline_en": "Fake AI Agent Skills Spread Malware on Windows",
+   "summary_en": "Thousands of fake AI agent skills were uploaded to a directory to install Windows infostealers. Users should only use software from trusted sources to avoid malware infections.",
+   "at": "2026-12-21T22:02:19.492Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Schädlicher Code in Open-Source-Projekten durch unfertige Pull-Requests",
+   "summary_de": "Angreifer haben bösartigen Code in verschiedenen Open-Source-Projekten wie Gemini CLI eingeschleust. Nutzer sollten vorsichtig sein, wenn sie Software aus solchen Quellen herunterladen.",
+   "headline_en": "Malicious code injected into open-source projects via unmerged pull requests",
+   "summary_en": "Attackers ran malicious code in builds of projects like Gemini CLI by exploiting unmerged pull requests. Users should be cautious when downloading software from these sources.",
+   "at": "2026-12-21T22:04:05.245Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenlecks-bei-IKEA-mydealz-Yodeck-Eurostar-und-Native-Instruments-11567912.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenlecks bei IKEA, mydealz und weiteren Unternehmen",
+   "summary_de": "Cyberkriminelle haben Kundendaten von verschiedenen Unternehmen wie IKEA und mydealz gestohlen. Achten Sie auf verdächtige Nachrichten und seien Sie vorsichtig bei Anfragen zu Ihren persönlichen Daten.",
+   "headline_en": "Data leaks at IKEA, mydealz and other companies",
+   "summary_en": "Cybercriminals stole customer data from various companies including IKEA and mydealz. Be cautious of suspicious messages and requests for your personal information.",
+   "at": "2026-12-21T22:05:35.828Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/quest-diagnostics-reveals-scale-of-breach-as-2-45-million-patients-are-notified": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Quest Diagnostics betrifft 2,45 Millionen Patienten",
+   "summary_de": "Bei Quest Diagnostics wurden Daten von 2,45 Millionen Patienten gestohlen. Betroffene Informationen umfassen Laborergebnisse, Sozialversicherungsnummern und Details zur Krankenversicherung.",
+   "headline_en": "Quest Diagnostics data breach affects 2.45 million patients",
+   "summary_en": "A data breach at Quest Diagnostics exposed the records of 2.45 million patients. The leaked data may include lab results, Social Security numbers, and health insurance details.",
+   "at": "2026-12-21T22:07:10.855Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/interviews/automatischerrdownloader-jdownloader-alternative-entwurf-337334.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Alternative zu JDownloader vorgestellt",
+   "summary_de": "Der Artikel beschreibt den rDownloader als kostenlose Open-Source-Alternative zu JDownloader. Er unterstützt verschiedene Download-Methoden wie BitTorrent und Usenet.",
+   "headline_en": "Alternative to JDownloader introduced",
+   "summary_en": "The article describes rDownloader as a free open-source alternative to JDownloader. It supports various download methods such as BitTorrent and Usenet.",
+   "at": "2026-12-21T22:08:37.980Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/szene/dark-commerce/archetyp-market-ip-fehler-darknet-betreiber-haft-337335.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Betreiber von Archetyp Market wegen IP-Fehlers verhaftet",
+   "summary_de": "Der Betreiber des Darknet-Marktplatzes Archetyp Market wurde nach einem IP-Fehler festgenommen. Er wird zu einer Haftstrafe von neun Jahren verurteilt.",
+   "headline_en": "Archetyp Market operator arrested due to IP error",
+   "summary_en": "The operator of the Archetyp Market darknet platform was arrested following an IP error. He faces a prison sentence of nine years.",
+   "at": "2026-12-21T22:10:15.891Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei dem Bahnunternehmen Eurostar",
+   "summary_de": "Der Bahnbetreiber Eurostar gab bekannt, dass Hacker Kundendaten gestohlen haben. Achten Sie auf verdächtige Anfragen und seien Sie vorsichtig bei E-Mails, die Ihre persönlichen Daten betreffen.",
+   "headline_en": "Data breach at railway operator Eurostar",
+   "summary_en": "The railway operator Eurostar disclosed that hackers stole customer data. Be cautious of suspicious requests and stay alert for emails regarding your personal information.",
+   "at": "2026-12-21T22:11:52.575Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Betrugsmasche verbreitet Schadsoftware für Krypto-Wallets",
+   "summary_de": "Eine gefälschte Investment-Plattform namens AuroraEx verbreitet Schadsoftware auf Android- und iOS-Geräten. Die Malware zielt auf über 150 Krypto-Wallet-Apps ab, um Nutzerdaten zu stehlen.",
+   "headline_en": "Investment Scam Spreads Malware Targeting Crypto Wallets",
+   "summary_en": "A fraudulent investment platform called AuroraEx is distributing malware to Android and iOS devices. The software targets over 150 crypto wallet apps to compromise user data.",
+   "at": "2026-12-21T22:13:33.796Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Verschlüsselungsstandards für die Post-Quanten-Ära",
+   "summary_de": "Der Übergang zu quantenresistenten Verschlüsselungsverfahren wird beschleunigt. Dies betrifft primär IT-Infrastrukturen und Sicherheitsstandards für Unternehmen.",
+   "headline_en": "Encryption Standards for the Post-Quantum Era",
+   "summary_en": "The transition to quantum-resistant encryption standards is accelerating. This primarily affects IT infrastructures and security standards for companies.",
+   "at": "2026-12-21T22:15:16.463Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/datenleck-radar-mimikama-warnmail-pruefen/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Warnungen vor Datenlecks häufen sich",
+   "summary_de": "Mehrere Warnmails können auf denselben Sicherheitsvorfall hinweisen. Sie können im Datenleck-Radar von Mimikama prüfen, ob Ihre Daten betroffen sind.",
+   "headline_en": "Warnings about data leaks are increasing",
+   "summary_en": "Multiple warning emails may refer to the same security incident. You can use Mimikama's data leak radar to check if your personal information has been affected.",
+   "at": "2026-12-21T22:16:44.545Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/400-euro-klimabonus/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Vorsicht vor Phishing-SMS zum angeblichen Klimabonus",
+   "summary_de": "Betrüger versenden SMS mit dem Versprechen eines 400 Euro Klimabonus. Klicken Sie nicht auf die Links, da diese dazu dienen, Ihre persönlichen Daten und Bankzugangsdaten zu stehlen.",
+   "headline_en": "Beware of phishing SMS regarding a fake climate bonus",
+   "summary_en": "Scammers are sending SMS messages promising a 400 Euro climate bonus. Do not click on the links, as they are designed to steal your personal information and online banking credentials.",
+   "at": "2026-12-21T22:18:26.053Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/21/cyberangriff-auf-apotheken-und-aerzte-abrechnungszentrum-dr-gueldener-aaea/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Abrechnungszentrum für Ärzte und Apotheken",
+   "summary_de": "Ein Cyberangriff auf die Dr. Güldener-Gruppe führte zum Abfluss von Patientendaten. Achten Sie auf verdächtige Anrufe oder Nachrichten, die versuchen, über diese Daten persönliche Informationen zu erschleichen.",
+   "headline_en": "Data leak at billing center for doctors and pharmacies",
+   "summary_en": "A cyberattack on the Dr. Güldener Group resulted in the theft of patient billing data. Be cautious of suspicious calls or messages attempting to use this information for fraud.",
+   "at": "2026-12-21T22:20:11.798Z",
    "model": "gemma4:12b"
   }
  }
