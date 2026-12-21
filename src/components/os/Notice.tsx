@@ -42,9 +42,9 @@ export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
     } catch {}
   };
   return (
-    <div role="dialog" aria-labelledby="notice-title" className="fixed inset-x-3 top-[4.5rem] z-40 animate-rise sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-5 sm:w-80">
-      <div className="tui notice px-4 py-3.5 text-[14px] leading-snug sm:px-5 sm:py-4 sm:text-[15px] sm:leading-normal">
-        <h2 id="notice-title" className="tui-title">
+    <div role="dialog" aria-labelledby="notice-title" className="fixed inset-x-3 top-[4.5rem] z-30 animate-rise sm:inset-x-auto sm:top-auto sm:right-5 sm:bottom-5 sm:w-80">
+      <div className="tui px-4 py-3.5 text-[13.5px] leading-snug text-ink-muted sm:px-5 sm:py-4 sm:leading-normal">
+        <h2 id="notice-title" className="tui-title mb-1 text-ink">
           {n.title}
         </h2>
         <p>{n.body}</p>
@@ -52,7 +52,7 @@ export function Notice({ n, locale }: { n: Dict["notice"]; locale: Locale }) {
           <button onClick={close} className="tui-btn tui-btn-primary" autoFocus={!returned}>
             {n.ok}
           </button>
-          <Link href={`/${locale}#faq`} onClick={close} className="tui-btn">
+          <Link href={`/${locale}/ratgeber#faq`} onClick={close} className="tui-btn">
             {n.more}
           </Link>
         </div>

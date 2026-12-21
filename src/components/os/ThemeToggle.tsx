@@ -9,7 +9,7 @@ const KEY = "mh-theme";
 const systemTheme = (): Theme => (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 
 /** Light/dark switch. Without a stored choice the page follows the system setting. */
-export function ThemeToggle({ labels }: { labels: { light: string; dark: string } }) {
+export function ThemeToggle({ labels, className = "" }: { labels: { light: string; dark: string }; className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
@@ -27,14 +27,8 @@ export function ThemeToggle({ labels }: { labels: { light: string; dark: string 
 
   const label = theme === "light" ? labels.dark : labels.light;
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="focus-ring grid size-11 place-items-center rounded-[10px] text-ink-muted hover:bg-surface-2 hover:text-ink"
-      aria-label={label}
-      title={label}
-    >
-      {theme === "light" ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
+    <button type="button" onClick={toggle} className={`focus-ring ${className}`} aria-label={label} title={label}>
+      {theme === "light" ? <Moon className="size-3.5" aria-hidden /> : <Sun className="size-3.5" aria-hidden />}
     </button>
   );
 }
