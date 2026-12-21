@@ -22,9 +22,10 @@ describe("parity fixtures are synthetic", () => {
     for (const { host } of hosts) expect(MARKER.test(firstLabel(host)), host).toBe(true);
   });
 
-  it("the domain fixtures cover hosting platforms and the low end of the model", () => {
+  // Independent of the model: which names score below 0.5 changes with every model, so only the inputs are checked.
+  it("the domain fixtures cover hosting platforms and include the unremarkable documentation names", () => {
     const free = FEATURE_NAMES.indexOf("is_free_hosting");
     expect(domains.filter((d) => d.features[free] === 1).length).toBeGreaterThanOrEqual(10);
-    expect(domains.filter((d) => d.p < 0.5).length).toBeGreaterThanOrEqual(4);
+    for (const name of FIXED) expect(domains.some((d) => d.domain === name), name).toBe(true);
   });
 });
