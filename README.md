@@ -1,14 +1,18 @@
-# <img src="public/logo-160.png" width="64" align="top" /> Mailharpoon
+<img src="public/brand/mailharpoon-card-sticker.png" width="180" alt="Mailharpoon" />
+
+# Mailharpoon
+
+**Erst prüfen. Dann klicken.**
 
 **Explainable phishing checks for links and messages, for people and for AI agents.**
 
-> Mailharpoon prüft Links und Nachrichten auf Phishing und begründet jedes Urteil. Es läuft als Website, als MCP-Server für KI-Agenten und als Link-Wächter für Claude Code, im Cloud-Dienst oder auf dem eigenen Server.
+> Mailharpoon prüft Links und Nachrichten auf Phishing und begründet jedes Urteil. Es läuft als Website, als MCP-Server für KI-Agenten und als Link-Wächter für Claude Code, im Cloud-Dienst oder auf dem eigenen Server. Mailharpoon ist ein Projekt von iSecNewton.
 
 > **Beta.** Mailharpoon is free during the beta, without an availability commitment. The detection models are retrained and tested continuously, so results can change.
 
 ## What it does
 
-- **Checks a link** across several layers (threat lists, domain reputation, own models, brand impersonation, the live page in an isolated browser, the destination after redirects, network and TLS) and fuses the evidence into one 0–100 risk score with the reasons.
+- **Checks a link** across several layers (threat lists, domain reputation, own models, brand impersonation, the live page in an isolated browser, the destination after redirects, network and TLS) and fuses the evidence into one risk score from 0 to 100 with the reasons.
 - **Checks a message**: email (ideally the full source), SMS or chat, pasted as text or as a screenshot. Scam patterns in German and English, sender authentication, and up to three links through the full link check.
 - **Answers AI agents** through an MCP server with `allow`, `ask` or `deny` and the reasons.
 - **Guards Claude Code**: a hook asks Mailharpoon before the agent opens a link.
@@ -46,7 +50,7 @@ Agents that open links or read mail can ask Mailharpoon first. Two tools (`src/l
 - **`check_url`** `{ url, depth: "fast" | "deep", intent?, language: "de" | "en" }`. `fast` reads only the address, in milliseconds and without any request. `deep` runs the full check of the website and takes seconds.
 - **`check_message`** `{ text, language }` checks an email, SMS or chat message, including up to three links in it.
 
-Both return `decision` (`allow`, `ask` or `deny`), a 0–100 score, a one-sentence `summary`, `reasons`, `checks_skipped` and `complete`. Three rules shape the decision:
+Both return `decision` (`allow`, `ask` or `deny`), a score from 0 to 100, a one-sentence `summary`, `reasons`, `checks_skipped` and `complete`. Three rules shape the decision:
 
 - **"Not checked" is never "safe".** `fast` answers `allow` only for sites whose reputation clears them; otherwise `ask` with `needs_deep_check: true`.
 - **The agent may pass its task as `intent`** ("track a parcel"). If the page asks for a password, card details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask`. The intent can raise the risk, never lower it.
@@ -77,7 +81,7 @@ The MCP server is a tool an agent *may* call. The link guard is a hook that Clau
 
 ## How it works
 
-A link check runs the layers in parallel where it can. The plain page fetch comes first; the browser render, the threat lists for the final address and the destination check start once it is in. Each layer reports signals with a weight and a reason. A fusion step adds them up with a cap per layer and turns the sum into the 0–100 score. A confirmed hit on a threat list decides on its own.
+A link check runs the layers in parallel where it can. The plain page fetch comes first; the browser render, the threat lists for the final address and the destination check start once it is in. Each layer reports signals with a weight and a reason. A fusion step adds them up with a cap per layer and turns the sum into a score from 0 to 100. A confirmed hit on a threat list decides on its own.
 
 Data used by the models, by kind: third-party feeds and datasets, under their own terms, of phishing and legitimate addresses and pages; lists of frequently visited websites; an open knowledge base of organisations and their official domains; and German messages from public and synthetic sources. Training runs in isolated jobs outside this repository; the repository holds the trained models, not the training data.
 
