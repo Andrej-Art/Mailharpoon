@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-20T19:57:57.807Z",
+ "updated": "2026-12-21T00:36:51.414Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -9988,6 +9988,36 @@
    "headline_en": "Security Flaw in 1Password Browser Extension",
    "summary_en": "Attackers could extract names and email addresses via the 1Password browser extension. Users must take action because recent updates only partially fix the security vulnerability.",
    "at": "2026-12-20T19:57:57.800Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/21/reisebuchungen-sicherheitsvorfaelle-bei-amadeus-euro-star-voffice-trivago/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfälle bei Reisebuchungsplattformen wie Trivago und Amadeus",
+   "summary_de": "Mehrere Reiseplattformen wie Trivago, Amadeus und vOffice verzeichneten Sicherheitsvorfälle. Nutzer sollten auf verdächtige Nachrichten oder Anfragen zur Preisgabe von Daten achten.",
+   "headline_en": "Security Incidents at Travel Booking Platforms like Trivago and Amadeus",
+   "summary_en": "Several travel platforms including Trivago, Amadeus, and vOffice experienced security incidents. Users should be cautious of suspicious messages or requests for personal data.",
+   "at": "2026-12-21T00:34:24.189Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/21/office-online-server-erreicht-am-31-12-2026-end-of-support/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Ende des Supports für Microsoft Office Online Server",
+   "summary_de": "Der Microsoft Office Online Server wird am 31. Dezember 2026 nicht mehr unterstützt. Dies betrifft primär Administratoren und Unternehmen, die diesen speziellen Server verwalten.",
+   "headline_en": "End of Support for Microsoft Office Online Server",
+   "summary_en": "The Microsoft Office Online Server will reach its end of support on December 31, 2026. This primarily affects IT administrators and companies managing this specific server.",
+   "at": "2026-12-21T00:35:36.613Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/us-reservisten-israels-armee-idf-satire/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Satire-Beitrag über US-Reservisten in Israel verbreitet sich",
+   "summary_de": "Ein Instagram-Beitrag verbreitet die falsche Nachricht, dass US-Reservisten automatisch in der israelischen Armee dienen sollten. Da der Hinweis auf Satire fehlt, könnte die Meldung für Verwirrung sorgen.",
+   "headline_en": "Satire post about US reservists in Israel spreads online",
+   "summary_en": "An Instagram post falsely claims that US reservists should automatically serve in the Israeli army. The post is missing a satire disclaimer, which may lead to confusion.",
+   "at": "2026-12-21T00:36:51.409Z",
    "model": "gemma4:12b"
   }
  }
