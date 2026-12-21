@@ -1,63 +1,62 @@
 ---
-version: 1
+version: 2
 name: Mailharpoon
-description: Design system of the Mailharpoon website. Calm, legible and trustworthy - a security product that explains instead of impressing. One brand accent (harpoon pink), a quiet violet-tinted neutral ladder, semantic verdict colours that are never decorative, two typefaces, no effects over text.
+description: Design system of the Mailharpoon website in the family look of iSecNewton. Same ground, type and plates as the company site; Mailharpoon keeps its pink as the product accent. Square corners, mono labels, halftone engravings, thin condensed headlines.
 
 colors:
-  light:
-    canvas: "#f7f6fa"
-    surface: "#ffffff"
-    surface-2: "#f0eef5"
-    hairline: "#e2deea"
-    hairline-strong: "#bdb5cc"
-    control: "#857c96"
-    ink: "#16121d"
-    ink-muted: "#4b4559"
-    ink-faint: "#655e73"
-    accent: "#b8106a"
-    on-accent: "#ffffff"
-    accent-soft: "#fbe7f1"
-    safe: "#146c3c"
-    safe-soft: "#e6f4ec"
-    warn: "#835400"
-    warn-soft: "#fcf1d8"
-    danger: "#b3261e"
-    danger-soft: "#fcebe9"
   dark:
-    canvas: "#100c16"
-    surface: "#18131f"
-    surface-2: "#211b2b"
-    hairline: "#2e2739"
-    hairline-strong: "#4a4159"
-    control: "#7d7392"
-    ink: "#f2eff7"
-    ink-muted: "#c4bdd0"
-    ink-faint: "#9e97ac"
-    accent: "#ff5aa8"
-    on-accent: "#16050e"
-    accent-soft: "#3a1530"
-    safe: "#56c98d"
-    safe-soft: "#11291d"
-    warn: "#f0b54a"
-    warn-soft: "#2e2410"
-    danger: "#ff7b6b"
-    danger-soft: "#341614"
+    canvas: "#070B26"
+    surface: "#0C1133"
+    surface-2: "#111740"
+    hairline: "rgba(170, 185, 255, 0.14)"
+    hairline-strong: "rgba(170, 185, 255, 0.32)"
+    ink: "#F2F4FF"
+    ink-muted: "#A3ABCF"
+    ink-faint: "#6C7499"
+    accent: "#FF5AA8"
+    accent-hover: "#FF80BC"
+    on-accent: "#16050E"
+    accent-soft: "rgba(255, 90, 168, 0.14)"
+    safe: "#56C98D"
+    warn: "#F0B54A"
+    danger: "#FF7B6B"
+    cobalt: "#0052CC"
+    pale: "#A0B8FF"
+  light:
+    canvas: "#F3F4F8"
+    surface: "#FFFFFF"
+    surface-2: "#E9EBF3"
+    hairline: "rgba(20, 24, 60, 0.14)"
+    hairline-strong: "rgba(20, 24, 60, 0.32)"
+    ink: "#0E1020"
+    ink-muted: "#4A5070"
+    ink-faint: "#6B7190"
+    accent: "#B8106A"
+    accent-hover: "#9A0D59"
+    on-accent: "#FFFFFF"
+    accent-soft: "rgba(184, 16, 106, 0.10)"
+    safe: "#146C3C"
+    warn: "#835400"
+    danger: "#B3261E"
 
 typography:
-  family-sans: "Geist, system-ui, sans-serif"
-  family-mono: "Geist Mono, ui-monospace, Menlo, monospace"
-  display: { size: "clamp(2.25rem, 5vw, 3.5rem)", weight: 700, line-height: 1.08, tracking: "-0.025em" }
-  h2: { size: "clamp(1.625rem, 3vw, 2.25rem)", weight: 700, line-height: 1.15, tracking: "-0.02em" }
-  h3: { size: "1.25rem", weight: 600, line-height: 1.3 }
-  lead: { size: "clamp(1.125rem, 1.6vw, 1.3125rem)", weight: 400, line-height: 1.6 }
-  body: { size: "1.0625rem (17px), 1.125rem (18px) from 640px", weight: 400, line-height: 1.65 }
-  small: { size: "0.9375rem (15px)", weight: 400, line-height: 1.55 }
-  eyebrow: { size: "0.875rem (14px)", weight: 600, tracking: "0.06em", case: uppercase }
-  mono: { size: "0.875rem (14px) minimum", features: "tabular-nums" }
+  family-display: "Antonio, Oswald, Arial Narrow, sans-serif"
+  family-sans: "IBM Plex Sans, Helvetica Neue, Arial, sans-serif"
+  family-mono: "IBM Plex Mono, Menlo, Consolas, monospace"
+  h1: { family: display, size: "clamp(56px, 7vw, 108px)", weight: 200, line-height: 0.92, second-line: accent }
+  h2: { family: display, size: "clamp(40px, 4.6vw, 64px)", weight: 300, line-height: 0.96 }
+  h3: { family: display, size: "28px", weight: 400, line-height: 1.1 }
+  lead: { size: "19px", weight: 400, line-height: 1.55, colour: ink-muted, measure: "56ch" }
+  body: { size: "16px", weight: 400, line-height: 1.6 }
+  small: { size: "13.5px", colour: ink-muted }
+  crumb: { family: mono, size: "11px", tracking: "0.1em", case: uppercase, prefix: "// " }
+  button: { family: display, size: "14px", weight: 500, tracking: "0.08em", case: uppercase }
+  row-name: { family: display, size: "16px", weight: 500, tracking: "0.04em", case: uppercase }
+  big-number: { family: display, size: "48px to 96px", weight: 200 to 300, line-height: 1 }
 
-spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
-radius: { sm: 6px, md: 10px, lg: 14px, pill: 9999px }
-measure: 36em (about 70 characters)
+spacing: [4, 8, 12, 16, 24, 32, 48, 64, 88]
+radius: { all: 0 }
+measure: 56ch for leads, 36em for running text
 tap-target: 44px on touch, 24px minimum anywhere
 ---
 
@@ -65,173 +64,113 @@ tap-target: 44px on touch, 24px minimum anywhere
 
 ## Overview
 
-Mailharpoon tells people whether a link or a message is a scam, and why. Someone arrives here
-unsure, often worried, sometimes after they already clicked. The design has one job: make the
-answer easy to find and easy to read. It should feel like a calm, competent colleague, not a
-hacker movie.
+Mailharpoon is a project by iSecNewton and wears the family look of the company site: a deep
+blue ground, thin condensed headlines, mono labels, square corners and collages in the manner of
+antique engravings, halftoned and laid under scanlines. Mailharpoon keeps its pink as the product
+accent; the company's cobalt only appears in the Newton badge of the endorsement.
+
+The mock this system follows lives in the iSecNewton repository (`mock/mailharpoon/`). Where the
+mock shortens a text, the site keeps its full text.
 
 **Principles**
 
-1. **Clarity before effect.** No glow, scanlines, animated gradients or pixel fonts on
-   anything people read or press. Personality lives in the mascot, the pink and the wording.
-2. **One accent.** Harpoon pink (`accent`) marks the brand, the primary action and links.
-   There is exactly one filled pink button per view.
-3. **Verdict colours mean something.** `safe`, `warn` and `danger` are reserved for verdicts,
-   measured results and warnings. They never decorate. A verdict is always colour **plus**
-   icon **plus** word ("Gefährlich", "Verdächtig", "Unbedenklich", "Keine Aussage möglich"), because pink and red have
-   similar lightness and about 8 % of men do not see red and green apart.
-   The fourth verdict, "No verdict possible" (`unknown`, too little was checked), is neutral on
-   purpose: `ShieldEllipsis`, `ink` text, `surface-2` fill and a `control` border (at least
-   3 : 1). It never uses `safe` green, and it shows no score and no risk bar, because any number
-   would read as reassurance.
-4. **The scanner is the hero.** The input is visible without scrolling on every screen size
-   (measured: 488 px from the top on a 390 × 844 phone). The privacy notice sits at the top
-   on phones and in the bottom-right corner from 640 px, so it never covers the input. Nothing is placed above it that
-   competes with it.
-5. **Legible by default.** Body text 17 to 18 px, lines no wider than 68 characters, every
-   text pair at least 4.5 : 1 in both themes, every touch target 44 px.
-6. **Light and dark are equals.** The page follows the system setting; the toggle overrides
-   it. Every token exists in both themes and every pair is checked in both.
-
-**Key characteristics**
-
-- Quiet violet-tinted neutrals: a canvas, a white (or lifted dark) surface for cards, and a
-  second surface for inset areas. Hierarchy comes from this ladder and from hairlines, not
-  from shadows.
-- Cards with 14 px corners and a 1 px hairline. Buttons and inputs with 10 px corners.
-- Two typefaces: Geist for everything people read, Geist Mono for domains, code and numbers.
-  Both are self-hosted through `next/font` at build time (SIL Open Font License); the
-  browser never contacts a font service.
-- The captain mascot appears at most twice per page (hero and closing call to action), never
-  inside cards and never behind text.
+1. **The check field is the centre.** The hero puts the field in the middle of the collage, large
+   (68 px high, up to 880 px wide), focused on load where there is a mouse. Everything else on the
+   start page follows it: the three decisions, the result, how it works, how we spot a fake.
+2. **One accent.** Pink marks the brand, the primary action, the active tab, the number of a row
+   and the second line of every headline. There is one filled pink button per view.
+3. **Verdict colours mean something.** `safe`, `warn` and `danger` are reserved for verdicts and
+   measured results. A verdict is always colour plus dot plus word ("gefährlich · deny"). "No
+   verdict possible" is neutral: muted text, no score.
+4. **Type does the work.** Antonio at weight 200 to 300 for headlines and big numbers, IBM Plex
+   Sans for reading, IBM Plex Mono for labels, crumbs, numbers and code. No bold weights.
+5. **Plates, not photos.** Every image is a halftoned engraving collage with a hairline, a
+   scanline overlay and a mono caption ("Fig. 3 · …"). Text never sits on an image without the
+   vignette or the band gradient underneath.
+6. **Light and dark are equals.** The page follows the system setting; the toggle overrides it.
+   The light theme keeps the same structure with a pale ground.
 
 ## Colors
 
-All values are in the front matter and in `src/app/globals.css` as `--color-*` tokens.
-Measured contrast ratios (WCAG 2.x formula), checked 16.12.2026:
-
-| Pair | Light | Dark |
-| --- | --- | --- |
-| ink on canvas / surface | 17.1 / 18.4 | 17.0 / 16.0 |
-| ink-muted on canvas / surface-2 | 8.5 / 8.0 | 10.6 / 9.2 |
-| ink-faint on canvas / surface-2 | 5.7 / 5.4 | 6.9 / 6.0 |
-| accent on canvas / surface | 5.9 / 6.3 | 6.7 / 6.3 |
-| on-accent on accent (button) | 6.3 | 6.9 |
-| safe / warn / danger on their soft fill | 5.7 / 5.8 / 5.7 | 7.5 / 8.3 / 6.5 |
-| control (input border) on surface | 3.9 | 4.1 |
-
-Rules:
-
-- Text uses `ink`, `ink-muted` or `ink-faint`. `ink-faint` is for secondary text of 14 px
-  and up (at least 5.4 : 1 in both themes).
-- `hairline` and `hairline-strong` are for decoration (card edges, dividers). Anything that
-  marks an interactive control uses `control` (at least 3 : 1).
-- Never hard-code a colour in a component. If a component needs a colour that does not exist,
-  add a token in both themes and check it.
-- Focus is a 2 px `accent` outline with 2 px offset on every interactive element. Text
-  fields show it as a 2 px `accent` ring around the whole field.
+All values are in the front matter and in `src/app/globals.css` as `--color-*` tokens. The
+translucent vignettes and band gradients use the ground as RGB channels (`--canvas-rgb`), so they
+work in both themes. The older names (`void`, `panel`, `fg`, `muted`, `dim`, `harpoon`, `ok`,
+`bad`) are aliases of the semantic tokens.
 
 ## Typography
 
-| Role | Size | Weight | Line height | Use |
-| --- | --- | --- | --- | --- |
-| display | clamp(36-56 px) | 700 | 1.08 | One `h1` per page |
-| h2 | clamp(26-36 px) | 700 | 1.15 | Section titles |
-| h3 | 20 px | 600 | 1.3 | Card titles |
-| lead | 18-21 px | 400 | 1.6 | First paragraph under a title |
-| body | 17 px, 18 px from 640 px | 400 | 1.65 | All running text |
-| small | 15 px | 400 | 1.55 | Sources, notes, captions |
-| eyebrow | 14 px caps, +0.06em | 600 | 1.4 | Label above a section title |
-| mono | 14 px minimum | 400-600 | 1.5 | Domains, code, scores, measured numbers (tabular) |
+Three families, self-hosted through `next/font/google` (SIL Open Font License, notices in
+`NOTICE.md` and `public/licenses/`):
 
-- Running text (`.text-body`) carries `max-width: 36em` itself. Other text sits in a column of
-  at most `36em` (utility `.measure`), about 70
-  characters at the font size of the element it sits on. Put it on the text element itself;
-  on a container it measures against the body size, so larger text inside gets fewer
-  characters. `ch` is not used: prose averages narrower than the `0`
-  glyph, so `68ch` gave 80 to 93 characters per line.
-- Text in fields people type into is at least 16 px; below that iOS zooms into the field.
-- Domains from checked links are always mono and defanged (`example[.]com`), never links.
-- Numbers that are compared (scores, percentages) use `tabular-nums`.
+| Role | Family | Use |
+| --- | --- | --- |
+| display | Antonio 200–500 | h1 to h4, buttons, nav labels, row names, big numbers |
+| sans | IBM Plex Sans 400–500 | running text, leads, descriptions |
+| mono | IBM Plex Mono 400–500 | crumbs, tags, numbers, code, domains, status labels |
+
+Headlines are thin and large with a line height near 0.95; the second line of a page title is
+pink (`h1 em`). Crumbs are mono, 11 px, uppercase, letter-spaced 0.1 em and prefixed with "// "
+(by CSS, hidden from screen readers). Domains from checked links are always mono and defanged.
 
 ## Layout
 
-- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Sections are 64 px apart on mobile and
-  96 px on desktop. Cards have 24 px padding on mobile and 32 px on desktop.
-- Content width: 1200 px for the home page and header, 1152 px for content pages,
-  `.measure` for text. One column on phones; two or three card
-  columns from 768 px.
-- Page rhythm on the home page: navigation, hero with scanner, report slot, how it works,
-  measured results, spotting phishing, what to do after a click, guides, FAQ, closing call to
-  action, footer. Every section starts with eyebrow, `h2` and at most one lead paragraph.
+- Content width 1180 px (`.wrap`), 28 px side padding, 16 px below 600 px.
+- Sections are `.block`: 88 px above, 64 px below, a hairline between them, an optional outlined
+  background word (`.bgword`) in the top right.
+- Two columns (`.two`) from 960 px, one column below.
+- Sub-pages start with the band (`.band`): the page's collage, the left-to-right gradient, crumb,
+  title with the pink second line, lead, and facts or buttons where the page has them.
+- The result of a check renders directly below the hero, full width, in the same layout as the
+  mock's result section.
 
 ## Components
 
-**Navigation.** Sticky bar, 64 px high, surface colour with a hairline below. Logo mark and
-word "Mailharpoon" on the left, with a "Beta" pill from 640 px. From 1280 px five text links
-(15 px, weight 500), the active one in `accent` with a 2 px underline. On the right: one
-filled "Link prüfen" button (from 640 px), GitHub (from 640 px), theme toggle and language
-switch as 44 px squares, and the menu, which holds every page at every width.
+**Announcement bar.** Pink, mono uppercase, with a small dark button.
 
-**Buttons.** Primary: `accent` fill, `on-accent` text, 10 px radius, 48 px high, 16-17 px
-weight 600. Secondary: surface fill with a `control` border. Tertiary: text link with arrow.
-No uppercase labels, no shadows, no movement on hover; hover darkens or lightens the fill.
+**Top bar.** 64 px, sticky, blurred ground. Emblem and word "Mailharpoon" with a square Beta tag,
+the pages as Antonio uppercase links with a pink underline for the current one, then the pink
+"Link prüfen" button, theme and language as small mono squares, and the endorsement "ein Projekt
+von iSecNewton" with the Newton badge. Below 960 px the pages fold into a "Menü" dropdown that
+also holds contact, the other language and the theme switch; below 600 px the endorsement and the
+Beta tag are hidden.
 
-**Card (formerly "window").** `surface` fill, 1 px `hairline`, 14 px radius. An optional
-eyebrow names the section. Cards never nest more than once; an inset area inside a card uses
-`surface-2` without a border.
+**Buttons.** `.btn`: pink fill, Antonio 14 px uppercase, square. `.btn.ghost`: transparent with a
+strong hairline. `.link`: underlined uppercase text.
 
-**Scanner (signature component).** One card that holds the `h1`, the lead and the input.
-Tabs for link, message and screenshot sit above the field as a segmented control: a
-`surface-2` track with 44 px buttons; the active one is a `surface` tile with `accent` text
-and a 1 px lift. The input is 56 px high with a `control`
-border and a filled primary button. Example links below are 44 px chips.
+**Check field (signature component).** `.checker.big`: tabs as mono chips, the field with the
+pink button on the right (stacked below 600 px), example chips, and the privacy line on a dark
+backdrop. Focus lights the field pink.
 
-**Verdict (signature component).** The result card leads with the verdict: a 2 px border and
-soft fill in the verdict colour, icon, verdict word in h2 size, one sentence, then the risk
-score in mono with a single rounded bar (`role="meter"`). Beside it, or below on phones, "what
-to do now" as numbered steps. Under the card, the reasons in plain language, each with an up or
-down marker that screen readers hear as words. The technical check report follows with one
-status pill per check (`OK`, flagged, not checked) instead of bracketed terminal labels; raw
-data stays folded away below.
+**Tables.** `.table` with `.row`: number in pink mono, name in Antonio uppercase with a plain
+description below, and a mono meta cell on the right. Used for reasons, checks, guides, limits
+and sources.
 
-**Notice.** A card with `surface` fill, `hairline-strong` border and a soft shadow: under
-the header on phones, a 320 px card in the bottom-right corner from 640 px. It never covers
-the scanner input.
+**Steps.** `.steps` with `.step`: a thin pink number ("01_"), an Antonio title and a muted text.
 
-**Shadows.** Only floating layers (notice, menu) get a soft shadow; the active scanner tab
-gets a 1 px lift. Cards and buttons have none.
+**Panel.** `.panel`: surface fill, strong hairline, a mono head row and a body.
 
-**Fields.** 48 px or more high, 10 px radius, `control` border, 16 to 17 px text, focus as
-an `accent` border plus a 2 px ring. Hints below a field in 15 px `ink-muted`.
+**Verdict.** `.verdict`: the score as a thin 96 px number in the verdict colour, "/ 100", the
+verdict word with its decision ("gefährlich · deny"), the lead sentence and a mono line with the
+link, time, confidence and duration.
 
-**Code.** `surface-2` fill, 10 px radius, 14 px mono, horizontally scrollable with
-`tabindex="0"` and a label.
+**Plates.** `.plate` with `.plate-img`: the image, a hairline, scanlines and a mono caption.
 
-## Do and don't
+**Slider.** `.slider` on the methodology page: eight tabs, one slide per layer with a readout
+panel, a progress bar, counter and arrows. Autoplays every six seconds while on screen, pauses
+under the pointer, follows tabs, arrow keys and swipes, and stands still with reduced motion.
 
-Do:
-- Say the verdict first, in one word, then explain.
-- Use the eyebrow, `h2`, lead pattern for every section.
-- Keep one filled button per view.
-- Test every new colour pair in both themes before using it.
+**Notice.** `.tui`: a small square dialog in the bottom right from 640 px, under the header on
+phones.
 
-Don't:
-- Use pink for warnings or red for branding.
-- Put text on images, gradients or textures.
-- Use pixel or display fonts for interface text.
-- Animate anything that carries information; respect `prefers-reduced-motion`.
-- Load fonts, scripts or images from other servers.
+## Motion
+
+The hero's collage reveals with a CRT-on clip, the bait spot pulses and pings, the sweep runs down
+every nine seconds, and the plate follows a fine pointer a little. `prefers-reduced-motion`
+disables all of it, the slider's autoplay and every transition.
 
 ## Responsive behaviour
 
-- Designed for 390 px first, then 768 px and 1280 px.
-- Touch targets 44 × 44 px; inline text links are exempt but get 4 px underline offset.
-- No horizontal scrolling of the page at any width; only code blocks scroll inside.
-
-## How to check a change
-
-Run the readability measurement from the proposal (`mailharpoon-hq/vorschlaege/
-2026-12-16-frontend-lesbarkeit/messung.js`) against a local production build, before and
-after: font sizes, characters per line, touch targets, axe WCAG 2.2 AA, scanner position,
-in light and dark, at 390 and 1440 px.
+- Designed for 1440 px, 834 px and 390 px; no horizontal scrolling at any width.
+- Field and button stack below 600 px; slider tabs show four per row on phones; two-column
+  sections become one column below 960 px; footer columns go 4, 2, 1.
+- Touch targets 44 × 44 px where people tap; inline links get a 4 px underline offset.

@@ -123,11 +123,16 @@ All other dependencies are installed through npm under their own licenses (`pack
 The website serves these fonts to the browser (loaded through `next/font/google` and served from
 Mailharpoon's own origin):
 
-- **Geist** and **Geist Mono**: Copyright 2026 The Geist Project Authors
-  (https://github.com/vercel/geist-font). License: SIL Open Font License, Version 1.1
+- **Antonio**: Copyright 2011 The Antonio Project Authors
+  (https://github.com/vernnobile/AntonioFont). License: SIL Open Font License, Version 1.1
   (https://openfontlicense.org). The copyright notice and the license text are included in this
   repository and served with the site:
-  [`public/licenses/OFL-1.1-Geist.txt`](public/licenses/OFL-1.1-Geist.txt).
+  [`public/licenses/OFL-1.1-Antonio.txt`](public/licenses/OFL-1.1-Antonio.txt).
+- **IBM Plex Sans** and **IBM Plex Mono**: Copyright 2017 IBM Corp. (https://github.com/IBM/plex),
+  Reserved Font Name "Plex". License: SIL Open Font License, Version 1.1
+  (https://openfontlicense.org). The copyright notice and the license text are included in this
+  repository and served with the site:
+  [`public/licenses/OFL-1.1-IBM-Plex.txt`](public/licenses/OFL-1.1-IBM-Plex.txt).
 
 ## Named voluntarily
 
