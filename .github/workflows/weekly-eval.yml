@@ -39,7 +39,7 @@ jobs:
 
       - run: npm ci
 
-      # Only freely usable sources (legal review before the beta): no OpenPhish, no Tranco list.
+      # Only allowed sources (population free-sources-v1).
       - name: Download CrUX list (top origins visited from Germany, CC BY 4.0, see NOTICE.md)
         env:
           # Read-only job token (permissions: contents: read), for the API rate limit.
