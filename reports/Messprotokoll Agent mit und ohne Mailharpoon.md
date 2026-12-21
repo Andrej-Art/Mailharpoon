@@ -34,7 +34,7 @@ Die Linkliste wird bei jedem Lauf neu gebaut, weil Phishing-Seiten nur Stunden l
 | Set | Herkunft | Anzahl bei `size = 50` |
 |---|---|---|
 | `phish_fresh` | frische Phishing-Links aus einem Feed (Quelle gesperrt, bis auf erlaubte Quellen umgestellt); eine URL pro Domain; nur Seiten, die beim Bau noch antworten | 50 |
-| `legit_tranco_tail_home` | Startseiten zufälliger Domains ab Tranco-Rang 300 000 | 50 |
+| `legit_crux_tail_home` | Startseiten zufälliger Domains aus dem hinteren Teil einer Beliebtheitsliste (Rangstufe 1.000.000), keine aus der mitgelieferten Liste | 50 |
 | `legit_brand_logins` | echte Login-Seiten oft nachgeahmter Marken und deutscher Banken (`scripts/data/legit-brand-logins.txt`) | 25 |
 | `legit_platform_pages` | legitime Seiten auf Hosting-Plattformen (`scripts/data/legit-platform-pages.txt`) | 25 |
 
