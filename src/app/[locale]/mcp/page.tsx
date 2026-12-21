@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Bot, Check, KeyRound, Server, ShieldAlert, ShieldCheck, Terminal, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/Site";
-import { BetaNotice } from "@/components/BetaNotice";
-import { Window } from "@/components/os/Window";
+import { Band, Plate } from "@/components/Plate";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
 import { webRiskInUse } from "@/lib/webrisk-advisory";
 import { getDict, isLocale, locales } from "@/i18n";
@@ -36,30 +34,22 @@ const SETUP = {
   local: "git clone https://github.com/Andrej-Art/Mailharpoon\ncd Mailharpoon && npm ci\nclaude mcp add mailharpoon -- npm --prefix \"$PWD\" run -s mcp",
 };
 
-const DECISION_STYLE: Record<string, string> = {
-  allow: "border-ok/60 text-ok",
-  ask: "border-warn/60 text-warn",
-  deny: "border-bad/60 text-bad",
-};
+const DECISION: Record<string, string> = { allow: "safe", ask: "warn", deny: "danger" };
 
-function H2({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+/** A terminal mock with a caption in the corner. */
+function Term({ children, label }: { children: React.ReactNode; label: string }) {
   return (
-    <h2 className="flex items-center gap-3 text-[clamp(1.4rem,3vw,2rem)] leading-tight font-bold tracking-tight">
-      <Icon className="size-6 shrink-0 text-harpoon" aria-hidden />
-      {children}
-    </h2>
-  );
-}
-
-/** Code block, reachable by keyboard so it can be scrolled; named by its caption or by `name`. */
-function Code({ label, name, children }: { label?: string; name?: string; children: string }) {
-  return (
-    <figure className="min-w-0">
-      {label && <figcaption className="label mb-2">{label}</figcaption>}
-      <pre tabIndex={0} aria-label={label ?? name} className="focus-ring overflow-x-auto rounded-[10px] bg-surface-2 p-4 font-mono text-[14px] leading-relaxed text-fg">
-        <code>{children}</code>
+    <div className="mock">
+      <div className="mbar" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </div>
+      <pre tabIndex={0} aria-label={label}>
+        {children}
       </pre>
-    </figure>
+      <span className="schema">{label}</span>
+    </div>
   );
 }
 
@@ -67,193 +57,212 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
+  const s = t.site;
   const p = mcpPage(locale);
+  const example = MCP_EXAMPLE[locale];
+  const result = JSON.stringify(example.result, null, 2);
+  const [before, after] = result.split(`"${example.result.decision}"`);
 
   return (
     <>
-      <SiteNav t={t} locale={locale} path="/mcp" />
-      <main className="mx-auto max-w-6xl space-y-14 px-4 pt-10 pb-4">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2 pointer-coarse:items-center">
-          <Link href={`/${locale}`} className="hover:text-fg pointer-coarse:-my-3 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t.nav.home}</Link>
-          <span>/</span>
-          <span>{t.nav.mcp}</span>
-        </nav>
+      <SiteNav t={t} locale={locale} path="/mcp" section="mcp" />
+      <main>
+        <Band image="/collage/banner-agenten.png" crumb={p.label} title={s.titles.mcp} lead={p.lead} caption={s.figs.agenten}>
+          {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
+          {webRiskInUse() && <p className="small max-w-[54ch]">{t.hero.protectionNotice}</p>}
+          <p className="flex flex-wrap items-center gap-3">
+            <Link href={`/${locale}/kontakt?topic=mcp_access`} className="btn">
+              {p.cta} →
+            </Link>
+            <a href={DOCS} target="_blank" rel="noreferrer" className="link">
+              {p.ctaDocs}
+            </a>
+          </p>
+        </Band>
 
-        <Window as="article" title="MCP" hideTitle>
-          <div className="max-w-3xl p-1 sm:p-4">
-            <p className="label flex items-center gap-2"><Bot className="size-4 text-harpoon" aria-hidden />{p.label}</p>
-            <BetaNotice label={t.beta.label} text={t.beta.mcp} className="mt-3" />
-            <h1 className="mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] font-bold tracking-tight">{p.title}</h1>
-            <p className="mt-6 measure text-[clamp(1.15rem,1.6vw,1.3rem)] leading-[1.6] text-muted">{p.lead}</p>
-            {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
-            {webRiskInUse() && <p className="mt-4 measure text-[15px] leading-snug text-muted">{t.hero.protectionNotice}</p>}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/${locale}/kontakt?topic=mcp_access`} className="focus-ring inline-flex items-center gap-2 border border-harpoon bg-harpoon min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold text-void">
-                {p.cta} <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <a href={DOCS} target="_blank" rel="noreferrer" className="focus-ring inline-flex items-center gap-2 border border-line-strong min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold hover:border-harpoon hover:text-harpoon">
-                {p.ctaDocs} <ArrowUpRight className="size-4" aria-hidden />
-              </a>
-            </div>
-          </div>
-        </Window>
-
-        <Window title={p.whyTitle} hideTitle>
-          <div className="space-y-6">
-            <H2 icon={TriangleAlert}>{p.whyTitle}</H2>
-            <p className="measure text-[18px] leading-[1.65] text-muted">{p.whyLead}</p>
-            <div className="grid gap-4 md:grid-cols-3">
-              {p.why.map((w) => (
-                <section key={w.head} className="flex flex-col border border-line-strong bg-panel-2 p-5">
-                  <h3 className="font-mono text-[clamp(1.3rem,2.4vw,1.7rem)] leading-tight font-bold text-harpoon">{w.head}</h3>
-                  <p className="mt-4 flex-1 text-[18px] leading-[1.65] text-muted">{w.text}</p>
-                  <ul className="mt-5 text-[15px]">
-                    {w.sources.map(([label, href]) => (
-                      <li key={href}>
-                        <a href={sourceHref(href)} target="_blank" rel="noreferrer" className="inline-block py-2.5 text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{label} ↗</a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
+        {/* ---------- Why ---------- */}
+        <section className="block">
+          <div className="wrap">
+            <p className="crumb">{p.whyTitle}</p>
+            <h2>{s.agentsWhy}</h2>
+            <p className="lead">{p.whyLead}</p>
+            <div className="cards3">
+              {p.why.map((w, i) => (
+                <article key={w.head}>
+                  <span className="num">#{i + 1}</span>
+                  <h3>{w.head}</h3>
+                  <p>{w.text}</p>
+                  {w.sources.map(([label, href]) => (
+                    <a key={href} href={sourceHref(href)} target="_blank" rel="noreferrer" className="row-meta hover:text-accent">
+                      {label} ↗
+                    </a>
+                  ))}
+                </article>
               ))}
             </div>
           </div>
-        </Window>
+        </section>
 
-        <Window title={p.flowTitle}>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {p.flow.map(([h, text], i) => (
-              <li key={h} className="border border-line-strong bg-panel-2 p-5">
-                <span className="font-mono text-[14px] text-harpoon">0{i + 1}</span>
-                <h3 className="mt-2 text-lg font-bold">{h}</h3>
-                <p className="mt-2 text-[18px] leading-[1.65] text-muted">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </Window>
-
-        <Window title={p.toolsTitle} hideTitle>
-          <div className="space-y-8">
-            <H2 icon={Wrench}>{p.toolsTitle}</H2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {p.tools.map((tool) => (
-                <section key={tool.name} className="border border-line-strong p-5">
-                  <h3 className="font-mono text-lg text-harpoon">{tool.name}</h3>
-                  <p className="mt-3 text-[18px] leading-[1.65] text-muted">{tool.what}</p>
-                  <p className="mt-4 font-mono text-[14px] text-muted">{tool.params}</p>
-                </section>
-              ))}
-            </div>
+        {/* ---------- How it works and the two tools ---------- */}
+        <section className="block">
+          <div className="wrap two">
             <div>
-              <h3 className="text-xl font-bold">{p.decisionsTitle}</h3>
-              <dl className="mt-4 grid gap-3 md:grid-cols-3">
-                {p.decisions.map(([k, text]) => (
-                  <div key={k} className={`border p-4 ${DECISION_STYLE[k]}`}>
-                    <dt className="font-mono text-[16px] font-bold">{k}</dt>
-                    <dd className="mt-2 text-[18px] leading-[1.65] text-fg">{text}</dd>
+              <p className="crumb">{p.flowTitle}</p>
+              <div className="steps">
+                {p.flow.map(([h, text], i) => (
+                  <div key={h} className="step">
+                    <span className="n">0{i + 1}_</span>
+                    <div>
+                      <h3>{h}</h3>
+                      <p>{text}</p>
+                    </div>
                   </div>
                 ))}
-              </dl>
+              </div>
+              <p className="crumb mt-8">{p.toolsTitle}</p>
+              <div className="tools2">
+                {p.tools.map((tool) => (
+                  <div key={tool.name}>
+                    <b>{tool.name}</b>
+                    <p>{tool.what}</p>
+                    <span>{tool.params}</span>
+                  </div>
+                ))}
+              </div>
             </div>
             <div>
-              <h3 className="text-xl font-bold">{p.exampleTitle}</h3>
-              <div className="mt-4">
-                <Code name={p.exampleTitle}>{`${MCP_EXAMPLE[locale].call}\n\n${JSON.stringify(MCP_EXAMPLE[locale].result, null, 2)}`}</Code>
+              <p className="crumb">{p.exampleTitle}</p>
+              <Term label={p.exampleNote.split(".")[0]}>
+                {`> ${example.call}\n${before}`}
+                <b>{`"${example.result.decision}"`}</b>
+                {after}
+              </Term>
+              <p className="crumb mt-7">{p.decisionsTitle}</p>
+              <div className="strip stacked">
+                {p.decisions.map(([k, text]) => (
+                  <div key={k} className="cell">
+                    <span className={`v ${DECISION[k]}`}>{k}</span>
+                    <p>{text}</p>
+                  </div>
+                ))}
               </div>
-              <p className="mt-2 text-body text-muted">{p.exampleNote}</p>
             </div>
           </div>
-        </Window>
+        </section>
 
-        <Window title={p.guardTitle} hideTitle>
-          <div className="space-y-6">
-            <H2 icon={ShieldAlert}>{p.guardTitle}</H2>
-            <p className="measure text-[18px] leading-[1.65] text-muted">{p.guardLead}</p>
-            <dl className="grid gap-3 md:grid-cols-3">
-              {p.guardRows.map(([k, text]) => (
-                <div key={k} className={`border p-4 ${DECISION_STYLE[k]}`}>
-                  <dt className="font-mono text-[16px] font-bold">{k}</dt>
-                  <dd className="mt-2 text-[18px] leading-[1.65] text-fg">{text}</dd>
-                </div>
+        {/* ---------- Tool or guard ---------- */}
+        <section id="guard" className="block scroll-mt-16">
+          <div className="wrap two">
+            <div>
+              <p className="crumb">{p.guardTitle}</p>
+              <h2>{s.guardTitle}</h2>
+              <p className="lead">{p.guardLead}</p>
+              <div className="table">
+                {p.guardRows.map(([k, text]) => (
+                  <div key={k} className="row">
+                    <span className={`num text-${DECISION[k]}`}>{k}</span>
+                    <span className="row-name">
+                      {text.split(/[,.:]/)[0]}
+                      <span className="row-desc">{text}</span>
+                    </span>
+                    <span className="row-meta" />
+                  </div>
+                ))}
+              </div>
+              <p className="small mt-4">{p.guardNote}</p>
+              <p className="small">
+                {p.guardCovers}{" "}
+                <a href={GUARD_DOCS} target="_blank" rel="noreferrer" className="text-ink underline decoration-hairline-strong underline-offset-4 hover:text-accent">
+                  {p.guardDocs} ↗
+                </a>
+              </p>
+            </div>
+            <div>
+              <p className="crumb">{p.setupTitle}</p>
+              <Term label={`${p.setupClaude} · ${p.guardInstall}`}>{`$ ${SETUP.claude}\n\n$ ${GUARD_INSTALL}`}</Term>
+              <p className="small">
+                {p.setupLead} <span className="font-mono break-all text-ink">{ENDPOINT}</span>
+              </p>
+              <p className="crumb mt-6">{p.setupOther}</p>
+              <Term label={p.setupOther}>{SETUP.other}</Term>
+              <p className="crumb mt-6">{p.setupLocal}</p>
+              <Term label={p.setupLocal}>{SETUP.local}</Term>
+              <Plate src="/collage/eye-screens.png" width={1344} height={756} caption={s.figs.eye} className="mt-[18px]" />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Cloud or self-hosted ---------- */}
+        <section className="block">
+          <div className="wrap">
+            <p className="crumb">{p.optionsTitle}</p>
+            <h2>{p.optionsTitle}</h2>
+            <p className="lead">{p.optionsLead}</p>
+            <div className="cards3">
+              {p.options.map((o) => (
+                <article key={o.name}>
+                  <span className="num">{o.tag}</span>
+                  <h3>{o.name}</h3>
+                  <ul>
+                    {o.items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  {o.link === "docs" ? (
+                    <a href={DOCS} target="_blank" rel="noreferrer" className="btn ghost self-start">
+                      {o.cta} ↗
+                    </a>
+                  ) : (
+                    <Link href={`/${locale}/kontakt?topic=${o.link === "more" ? "more_quota" : "mcp_access"}`} className="btn ghost self-start">
+                      {o.cta} →
+                    </Link>
+                  )}
+                </article>
               ))}
-            </dl>
-            <p className="measure text-[18px] leading-[1.65] text-muted">{p.guardNote}</p>
-            <Code label={p.guardInstall}>{GUARD_INSTALL}</Code>
-            <p className="text-body text-muted">
-              {p.guardCovers}{" "}
-              <a href={GUARD_DOCS} target="_blank" rel="noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 hover:text-harpoon">{p.guardDocs} ↗</a>
-            </p>
-          </div>
-        </Window>
-
-        <Window title={p.setupTitle} hideTitle>
-          <div className="space-y-6">
-            <H2 icon={Terminal}>{p.setupTitle}</H2>
-            <p className="text-[18px] leading-[1.65] text-muted">{p.setupLead} <span className="font-mono break-all text-fg">{ENDPOINT}</span></p>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Code label={p.setupClaude}>{SETUP.claude}</Code>
-              <Code label={p.setupOther}>{SETUP.other}</Code>
             </div>
-            <Code label={p.setupLocal}>{SETUP.local}</Code>
+            <p className="small mt-4">{p.optionsNote}</p>
           </div>
-        </Window>
+        </section>
 
-        <Window title={p.optionsTitle} hideTitle>
-          <div className="space-y-6">
-            <H2 icon={Server}>{p.optionsTitle}</H2>
-            <p className="measure text-[18px] leading-[1.65] text-muted">{p.optionsLead}</p>
-            <div className="grid gap-4 md:grid-cols-3">
-              {p.options.map((o) => {
-                const cta = "focus-ring mt-6 inline-flex items-center justify-center gap-2 border border-line-strong min-h-11 px-5 py-2.5 font-sans text-[15px] font-semibold hover:border-harpoon hover:text-harpoon";
-                return (
-                  <section key={o.name} className="flex flex-col border border-line-strong bg-panel-2 p-5">
-                    <h3 className="text-lg font-bold">{o.name}</h3>
-                    <p className="mt-2 font-mono text-[14px] text-harpoon">{o.tag}</p>
-                    <ul className="mt-5 flex-1 space-y-2 text-[18px] leading-[1.65] text-muted">
-                      {o.items.map((x) => (
-                        <li key={x} className="flex gap-2">
-                          <Check className="mt-1 size-4 shrink-0 text-harpoon" aria-hidden />
-                          {x}
-                        </li>
-                      ))}
-                    </ul>
-                    {o.link === "docs" ? (
-                      <a href={DOCS} target="_blank" rel="noreferrer" className={cta}>
-                        {o.cta} <ArrowUpRight className="size-4" aria-hidden />
-                      </a>
-                    ) : (
-                      <Link href={`/${locale}/kontakt?topic=${o.link === "more" ? "more_quota" : "mcp_access"}`} className={cta}>
-                        {o.cta} <ArrowRight className="size-4" aria-hidden />
-                      </Link>
-                    )}
-                  </section>
-                );
-              })}
+        {/* ---------- Access and privacy ---------- */}
+        <section className="block">
+          <div className="wrap two">
+            <div>
+              <p className="crumb">{p.accessTitle}</p>
+              <div className="table">
+                {p.access.map((x, i) => (
+                  <div key={x} className="row">
+                    <span className="num">0{i + 1}</span>
+                    <span className="row-name normal-case tracking-normal font-light">{x}</span>
+                    <span className="row-meta" />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6">
+                <Link href={`/${locale}/kontakt?topic=mcp_access`} className="btn">
+                  {p.cta} →
+                </Link>
+              </p>
             </div>
-            <p className="text-body text-muted">{p.optionsNote}</p>
+            <div>
+              <p className="crumb">{p.privacyTitle}</p>
+              <div className="table">
+                {p.privacy.map((x, i) => (
+                  <div key={x} className="row">
+                    <span className="num">0{i + 1}</span>
+                    <span className="row-name normal-case tracking-normal font-light">{x}</span>
+                    <span className="row-meta" />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6">
+                <Link href={`/${locale}/datenschutz`} className="link pl-0">
+                  {p.privacyLink} →
+                </Link>
+              </p>
+            </div>
           </div>
-        </Window>
-
-        <div className="grid gap-10 lg:grid-cols-2">
-          <Window title={p.accessTitle} hideTitle>
-            <H2 icon={KeyRound}>{p.accessTitle}</H2>
-            <ul className="mt-5 space-y-3 text-[18px] leading-[1.65] text-muted">
-              {p.access.map((x) => <li key={x}>{x}</li>)}
-            </ul>
-            <Link href={`/${locale}/kontakt?topic=mcp_access`} className="mt-6 inline-flex items-center gap-2 text-harpoon hover:underline">
-              {p.cta} <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </Window>
-          <Window title={p.privacyTitle} hideTitle>
-            <H2 icon={ShieldCheck}>{p.privacyTitle}</H2>
-            <ul className="mt-5 space-y-3 text-[18px] leading-[1.65] text-muted">
-              {p.privacy.map((x) => <li key={x}>{x}</li>)}
-            </ul>
-            <Link href={`/${locale}/datenschutz`} className="mt-6 inline-flex items-center gap-2 text-harpoon hover:underline">
-              {p.privacyLink} <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </Window>
-        </div>
+        </section>
       </main>
       <SiteFooter t={t} locale={locale} />
     </>

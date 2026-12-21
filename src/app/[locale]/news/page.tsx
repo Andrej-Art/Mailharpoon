@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Rss } from "lucide-react";
 import { NewsFeed, type NewsCard } from "@/components/NewsFeed";
+import { Band } from "@/components/Plate";
 import { ScrollList } from "@/components/ScrollList";
 import { SiteFooter, SiteNav } from "@/components/Site";
-import { Window } from "@/components/os/Window";
 import { fill, getDict, isLocale } from "@/i18n";
 import { getNews } from "@/lib/news/news";
 import { NEWS_SOURCES } from "@/lib/news/sources";
@@ -39,6 +38,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   const n = t.news;
+  const s = t.site;
   const [items, trends] = await Promise.all([getNews(), cachedTrends().catch(() => null)]);
   const tz = { timeZone: "Europe/Berlin" } as const;
   const month = new Intl.DateTimeFormat(locale, { ...tz, month: "short" });
@@ -46,13 +46,13 @@ export default async function News({ params }: { params: Promise<{ locale: strin
   const ymd = new Intl.DateTimeFormat("en-CA", tz);
   const today = items.filter((i) => ymd.format(new Date(i.published)) === ymd.format(new Date())).length;
   const cards: NewsCard[] = items.map((item) => {
-    const s = item.summary;
+    const sum = item.summary;
     return {
       id: item.id,
       link: item.link,
-      headline: s ? (locale === "de" ? s.headline_de : s.headline_en) : item.title,
-      summary: s ? (locale === "de" ? s.summary_de : s.summary_en) : null,
-      topic: s?.topic ?? null,
+      headline: sum ? (locale === "de" ? sum.headline_de : sum.headline_en) : item.title,
+      summary: sum ? (locale === "de" ? sum.summary_de : sum.summary_en) : null,
+      topic: sum?.topic ?? null,
       source: item.sourceName,
       foreign: item.sourceLang === locale ? null : locale === "de" ? n.sourceEn : n.sourceDe,
       warning: item.warning,
@@ -63,19 +63,19 @@ export default async function News({ params }: { params: Promise<{ locale: strin
   });
   // Domains are text, never links, so nobody opens them by accident.
   const domainRow = (e: TrendEntry) => (
-    <li key={e.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2">
-      <span className="font-mono break-all text-bad">
-        {defang(e.name)}
-        {e.brand && <span className="ml-2 font-sans text-xs text-dim">{e.brand}</span>}
-      </span>
-      <span className="flex flex-wrap gap-x-3 font-mono text-xs text-dim">
-        {trendEvidence(n, e).map((x) => (
-          <span key={x}>{x}</span>
-        ))}
-      </span>
+    <li key={e.name}>
+      <div>
+        <b>{defang(e.name)}</b>
+        <span>{[e.brand, ...trendEvidence(n, e)].filter(Boolean).join(" · ")}</span>
+      </div>
     </li>
   );
-  const stamp = new Intl.DateTimeFormat(locale, { ...tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const stamp = new Intl.DateTimeFormat(locale, { ...tz, day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const facts: [number, string][] = [
+    [today, n.statToday],
+    [items.filter((i) => i.warning).length, n.statWarnings],
+    [NEWS_SOURCES.length, n.statSources],
+  ];
 
   return (
     <>
@@ -112,96 +112,80 @@ export default async function News({ params }: { params: Promise<{ locale: strin
           ],
         }}
       />
-      <SiteNav t={t} locale={locale} path="/news" />
-      <main className="mx-auto max-w-6xl px-4 pt-10">
-        <Window as="article" title={t.os.windows.news} bodyClassName="p-0" hideTitle>
-          <div className="grid lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
-            <aside className="space-y-8 border-line p-5 sm:p-8 lg:border-r">
-              <div>
-                <p className="label flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <span className="flex items-center gap-2">
-                    <span className="size-2 animate-pulse bg-ok" aria-hidden />
-                    {fill(n.updated, { time: stamp })}
-                  </span>
-                </p>
-                <h1 className="mt-4 text-[clamp(2rem,4vw,2.6rem)] leading-[1.08] font-bold tracking-tight">{n.title}</h1>
-                <p className="mt-4 text-muted">{n.lead}</p>
+      <SiteNav t={t} locale={locale} path="/news" section="news" />
+      <main>
+        <Band image="/collage/banner-aktuelles.png" crumb={n.label} title={s.titles.news} lead={`${n.lead} ${fill(n.updated, { time: stamp })}.`} caption={s.figs.aktuelles}>
+          <dl className="facts three">
+            {facts.map(([value, label]) => (
+              <div key={label} className="fact">
+                <dd>
+                  <b>{value}</b>
+                </dd>
+                <dt>
+                  <span>{label}</span>
+                </dt>
               </div>
-
-              <dl className="grid grid-cols-3 border border-line text-center">
-                {[
-                  [n.statToday, today],
-                  [n.statWarnings, items.filter((i) => i.warning).length],
-                  [n.statSources, NEWS_SOURCES.length],
-                ].map(([label, value], i) => (
-                  <div key={label} className={i > 0 ? "border-l border-line px-1.5 py-3" : "px-1.5 py-3"}>
-                    <dd className="font-mono text-2xl text-fg">{value}</dd>
-                    <dt className="mt-1 text-[14px] leading-snug font-semibold hyphens-auto text-ink-muted">{label}</dt>
+            ))}
+          </dl>
+        </Band>
+        <section className="block">
+          <div className="wrap two wide-left">
+            <div>
+              {cards.length === 0 ? <p className="lead">{n.empty}</p> : <NewsFeed items={cards} n={n} />}
+              {items.some((i) => i.summary) && <p className="small mt-8">{n.aiNote}</p>}
+            </div>
+            <div>
+              {trends && (
+                <section className="panel" aria-labelledby="trends">
+                  <div className="head">
+                    <span id="trends">{n.trendTitle}</span>
                   </div>
-                ))}
-              </dl>
-
-              {/* The intro scrolls away; the tools stay in view next to the feed. */}
-              <div className="space-y-6 lg:sticky lg:top-20">
-                {trends && (
-                  <section className="panel p-4" aria-labelledby="trends">
-                    <h2 id="trends" className="flex items-center gap-2 font-bold">
-                      <span className="size-2 bg-bad" aria-hidden />
-                      {n.trendTitle}
-                    </h2>
-                    <p className="mt-1 text-sm text-muted">{n.trendShort}</p>
+                  <div className="body">
+                    <p className="small">{n.trendShort}</p>
                     {trends.domains.length === 0 ? (
-                      <p className="mt-3 text-sm text-dim">{fill(n.trendEmpty, { n: trends.minPeople })}</p>
+                      <p className="small mb-0">{fill(n.trendEmpty, { n: trends.minPeople })}</p>
                     ) : (
-                      <ScrollList label={n.trendTitle} className="mt-3 max-h-[11rem] divide-y divide-line pr-2 text-[14px]">
+                      <ScrollList label={n.trendTitle} className="domains max-h-[16rem] pr-2">
                         {trends.domains.map(domainRow)}
                       </ScrollList>
                     )}
-                    <details className="group mt-3 text-sm">
-                      <summary className="min-h-11 cursor-pointer py-2.5 text-muted underline decoration-harpoon/60 underline-offset-4 hover:text-fg">{n.trendHow}</summary>
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-[13px] text-ink-muted underline decoration-hairline-strong underline-offset-4 hover:text-ink">{n.trendHow}</summary>
                       {trends.brands.length > 0 && (
-                        <p className="mt-3">
-                          <span className="label mr-2">{n.trendBrands}</span>
+                        <p className="small mt-3">
+                          <span className="crumb plain mr-2 mb-0 inline">{n.trendBrands}</span>
                           {trends.brands.map((e, i) => (
                             <span key={e.name}>
                               {i > 0 && ", "}
-                              <b>{e.name}</b> <span className="text-dim">({fill(n.trendPeople, { n: e.people })})</span>
+                              <b className="text-ink">{e.name}</b> ({fill(n.trendPeople, { n: e.people })})
                             </span>
                           ))}
                         </p>
                       )}
-                      <p className="mt-3 text-dim">
-                        {fill(n.trendLead, {
-                          n: trends.minPeople,
-                          days: trends.days,
-                        })}
-                      </p>
+                      <p className="small mt-3 mb-0">{fill(n.trendLead, { n: trends.minPeople, days: trends.days })}</p>
                     </details>
-                  </section>
-                )}
-
-                <div className="panel space-y-3 p-4">
-                  <p className="font-bold">{n.ctaTitle}</p>
-                  <Link href={`/${locale}#scanner`} className="btn btn-primary w-full">
-                    {n.cta} <ArrowRight className="size-4" />
-                  </Link>
+                  </div>
+                </section>
+              )}
+              <div className="panel mt-[18px]">
+                <div className="head">
+                  <span>{n.ctaTitle}</span>
                 </div>
-
-                <div className="space-y-3">
-                  <p className="text-sm text-muted">{n.subscribeText}</p>
-                  <Link href={`/${locale}/news/rss`} className="inline-flex items-center gap-2 font-mono text-[14px] text-harpoon hover:underline">
-                    <Rss className="size-4" aria-hidden /> {n.rss}
-                  </Link>
+                <div className="body">
+                  <p className="small">{n.subscribeText}</p>
+                  <p className="mb-0 flex flex-wrap items-center gap-3">
+                    <Link href={`/${locale}#scanner`} className="btn">
+                      {n.cta}
+                    </Link>
+                    <Link href={`/${locale}/news/rss`} className="link">
+                      {n.rss}
+                    </Link>
+                  </p>
                 </div>
               </div>
-            </aside>
-
-            <div className="border-t border-line p-5 sm:p-8 lg:border-t-0">
-              {cards.length === 0 ? <p className="panel p-5 text-muted">{n.empty}</p> : <NewsFeed items={cards} n={n} />}
-              {items.some((i) => i.summary) && <p className="mt-10 text-sm text-dim">{n.aiNote}</p>}
             </div>
           </div>
-        </Window>
+        </section>
       </main>
       <SiteFooter t={t} locale={locale} />
     </>

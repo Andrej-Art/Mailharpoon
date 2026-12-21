@@ -22,7 +22,7 @@ export function ReadingProgress({ target }: { target: string }) {
     };
   }, [target]);
   return (
-    <div className="fixed inset-x-0 top-[65px] z-40 h-1 bg-transparent" aria-hidden>
+    <div className="fixed inset-x-0 top-16 z-30 h-0.5 bg-transparent" aria-hidden>
       <div className="h-full origin-left bg-accent" style={{ transform: `scaleX(${p})` }} />
     </div>
   );

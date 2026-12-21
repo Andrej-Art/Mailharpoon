@@ -7,13 +7,13 @@ import { useState } from "react";
 export function CopyField({ value, label, copied }: { value: string; label: string; copied: string }) {
   const [done, setDone] = useState(false);
   return (
-    <div className="flex flex-col border border-line-strong bg-void sm:flex-row">
+    <div className="field max-sm:stack">
       <input
         readOnly
         value={value}
         aria-label={label}
         onFocus={(e) => e.target.select()}
-        className="min-w-0 flex-1 bg-transparent px-4 py-3.5 font-mono text-[14px] text-fg outline-none"
+        className="min-h-12"
       />
       <button
         type="button"
@@ -22,7 +22,7 @@ export function CopyField({ value, label, copied }: { value: string; label: stri
           setDone(true);
           setTimeout(() => setDone(false), 2000);
         }}
-        className="btn btn-primary shrink-0 justify-center max-sm:border-x-0 max-sm:border-b-0"
+        className="btn shrink-0"
       >
         {done ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
         {done ? copied : label}

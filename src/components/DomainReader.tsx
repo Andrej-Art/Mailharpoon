@@ -67,9 +67,9 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
   const tone = r.score >= 70 ? "text-bad" : r.score >= 35 ? "text-warn" : "text-ok";
 
   return (
-    <div ref={ref} className="border border-line-strong bg-panel/95 shadow-[4px_4px_0_0_rgb(0_0_0/0.5)]">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
-        <p className="label">{t.label}</p>
+    <div ref={ref} className="panel">
+      <div className="head">
+        <span>{t.label}</span>
         <div className="flex gap-1.5">
           {readings.map((x, i) => (
             <button
@@ -81,7 +81,7 @@ export function DomainReader({ readings, t }: { readings: DomainReading[]; t: Te
                 setIndex(i);
                 setStep(0);
               }}
-              className="focus-ring group grid size-6 place-items-center rounded-full"
+              className="focus-ring group grid size-6 place-items-center"
             >
               <span className={clsx("size-2.5 rounded-full border", i === index ? "border-harpoon bg-harpoon" : "border-line-strong bg-transparent group-hover:border-harpoon")} />
             </button>

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Mail } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { Band, Plate } from "@/components/Plate";
 import { SiteFooter, SiteNav } from "@/components/Site";
-import { Window } from "@/components/os/Window";
 import { OPERATOR } from "@/content/legal";
 import { getDict, isLocale, locales } from "@/i18n";
 
@@ -22,29 +20,36 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   const c = t.contact;
+  const s = t.site;
   return (
     <>
-      <SiteNav t={t} locale={locale} path="/kontakt" />
-      <main className="mx-auto max-w-6xl space-y-8 px-4 pt-10">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap gap-2 pointer-coarse:items-center">
-          <Link href={`/${locale}`} className="hover:text-fg pointer-coarse:-my-3 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t.nav.home}</Link>
-          <span>/</span>
-          <span>{c.title}</span>
-        </nav>
-        <Window title={c.title} hideTitle>
-          <div className="relative max-w-2xl">
-            <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-bold tracking-tight">{c.title}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{c.lead}</p>
-            <div className="mt-8">
+      <SiteNav t={t} locale={locale} path="/kontakt" section="contact" />
+      <main>
+        <Band image="/collage/banner-kontakt.png" crumb={c.title} title={s.titles.contact} lead={c.lead} caption={s.figs.kontakt} />
+        <section className="block">
+          <div className="wrap two">
+            <div>
               <ContactForm t={c} locale={locale} email={OPERATOR.email} />
             </div>
-            <p className="mt-8 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm text-muted">
-              <Mail className="size-4 text-harpoon" aria-hidden />
-              {c.direct}
-              <a href={`mailto:${OPERATOR.email}`} className="font-mono text-fg hover:text-harpoon">{OPERATOR.email}</a>
-            </p>
+            <div>
+              <div className="panel">
+                <div className="head">
+                  <span>{s.direct.title}</span>
+                </div>
+                <div className="body">
+                  <p>
+                    {s.direct.lead}{" "}
+                    <a href={`mailto:${OPERATOR.email}`} className="font-mono text-ink hover:text-accent">
+                      {OPERATOR.email}
+                    </a>
+                  </p>
+                  <p className="small mb-0">{s.direct.note}</p>
+                </div>
+              </div>
+              <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" caption={s.figs.chase} className="mt-[18px]" />
+            </div>
           </div>
-        </Window>
+        </section>
       </main>
       <SiteFooter t={t} locale={locale} />
     </>
