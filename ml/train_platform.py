@@ -22,7 +22,7 @@ contains trigram statistics only.
 
 Outputs:
     src/lib/model/platform-model.json    trees + label trigram table
-    src/lib/model/platform-parity.json   sample vectors for the TS parity test (phishing labels only)
+    src/lib/model/platform-parity.json   TS parity fixtures, invented names (ml/synthetic_parity.py)
     ml/platform-model-card.json          held-out metrics
 """
 
@@ -169,12 +169,9 @@ def main():
         "trees": export_trees(model),
         "tldRisk": {}, "tldPrior": 0.0, "ngramLlr": ctx["ngramLlr"], "ngramUnseen": ctx["ngramUnseen"],
     }, separators=(",", ":")))
-    sample = random.Random(SEED).sample(list(test.host[test.y == 1]), 60)
-    Xs = featurize(sample, {**ctx, "tldRisk": {}, "tldPrior": 0.0})
-    (MODEL_DIR / "platform-parity.json").write_text(json.dumps([
-        {"host": h, "features": Xs.iloc[i].tolist(), "p": round(float(q), 8)}
-        for i, (h, q) in enumerate(zip(sample, model.predict_proba(Xs)[:, 1]))
-    ]))
+    # Parity fixtures from invented names only, never from training or test data.
+    import synthetic_parity
+    synthetic_parity.main()
     (ROOT / "ml" / "platform-model-card.json").write_text(json.dumps(card, indent=2) + "\n")
 
 
