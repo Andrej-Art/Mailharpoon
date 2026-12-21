@@ -11,14 +11,13 @@ platforms are left out: the platform model judges those (src/lib/analyzers/platf
 
 Outputs (consumed by the Next.js app):
     src/lib/model/domain-model.json   gradient-boosted trees + TLD risk table
-    src/lib/model/parity.json         sample vectors for the TS parity test
+    src/lib/model/parity.json         TS parity fixtures, invented names (ml/synthetic_parity.py)
     ml/model-card.json                metrics for the transparency page
 """
 
 import argparse
 import ipaddress
 import json
-import random
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -255,13 +254,9 @@ def main():
         **ctx,
     }, separators=(",", ":")))
 
-    rnd = random.Random(SEED)
-    sample = rnd.sample(list(test.domain), 150) + rnd.sample(top10k, 50) + list(fresh.domain[:50])
-    Xs = featurize(sample, ctx)
-    (MODEL_DIR / "parity.json").write_text(json.dumps([
-        {"domain": d, "features": Xs.iloc[i].tolist(), "p": round(float(p), 8)}
-        for i, (d, p) in enumerate(zip(sample, model.predict_proba(Xs)[:, 1]))
-    ]))
+    # Parity fixtures from invented names only, never from training or test data.
+    import synthetic_parity
+    synthetic_parity.main()
     # Keep the hand-recorded evaluations (live_eval, audit) that this script does not produce.
     card_path = ROOT / "ml" / "model-card.json"
     if card_path.exists():
