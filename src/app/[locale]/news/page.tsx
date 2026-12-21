@@ -8,7 +8,7 @@ import { SiteFooter, SiteNav } from "@/components/Site";
 import { fill, getDict, isLocale } from "@/i18n";
 import { getNews } from "@/lib/news/news";
 import { NEWS_SOURCES } from "@/lib/news/sources";
-import { abs, JsonLd, ogLocale, SITE_NAME } from "@/lib/seo";
+import { abs, JsonLd, ogImage, ogLocale, SITE_NAME } from "@/lib/seo";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang, type TrendEntry } from "@/lib/trends/store";
 
@@ -18,7 +18,8 @@ export const revalidate = 900;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const n = getDict(locale).news;
+  const t = getDict(locale);
+  const n = t.news;
   const url = `/${locale}/news`;
   return {
     title: n.metaTitle,
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: { de: "/de/news", en: "/en/news", "x-default": "/en/news" },
       types: { "application/rss+xml": [{ url: `${url}/feed.xml`, title: n.feedTitle }] },
     },
-    openGraph: { siteName: SITE_NAME, title: n.metaTitle, description: n.description, locale: ogLocale[locale], type: "website", url },
-    twitter: { card: "summary_large_image", title: n.metaTitle, description: n.description },
+    openGraph: { siteName: SITE_NAME, title: n.metaTitle, description: n.description, locale: ogLocale[locale], type: "website", url, images: [ogImage(locale, t.meta.ogAlt)] },
+    twitter: { card: "summary_large_image", title: n.metaTitle, description: n.description, images: [ogImage(locale, t.meta.ogAlt)] },
   };
 }
 

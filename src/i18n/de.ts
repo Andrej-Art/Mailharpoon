@@ -7,6 +7,7 @@ export const de: Dict = {
     description:
       "Prüfen Sie Links, E-Mails und SMS in wenigen Sekunden auf Phishing und Betrug. Mailharpoon erklärt jedes Ergebnis verständlich. Kostenlos und ohne Anmeldung (Beta).",
     ogTitle: "Link oder Nachricht verdächtig? In Sekunden prüfen.",
+    ogAlt: "Mailharpoon: Erst prüfen. Dann klicken.",
   },
   nav: { menu: "Menü", lightMode: "Zum hellen Modus wechseln", darkMode: "Zum dunklen Modus wechseln", scanner: "Link-Checker", news: "Aktuelles", how: "Anleitung", learn: "Phishing erkennen", help: "Notfallplan", guides: "Ratgeber", faq: "FAQ", methodology: "Methodik", mcp: "Für KI-Agenten", contact: "Kontakt", github: "GitHub", scan: "Link prüfen", home: "Startseite", pages: "Weitere Seiten" },
   // Texts of the iSecNewton family look: announcement bar, endorsement, footer columns, plate captions.
@@ -22,6 +23,17 @@ export const de: Dict = {
     cols: { check: "Prüfen", know: "Wissen", agents: "Für Agenten", legal: "Rechtliches" },
     links: { checkLink: "Link prüfen", checkMessage: "Nachricht prüfen", warnings: "Aktuelle Warnungen", methodology: "Methodik und Messwerte", mcp: "MCP-Server", plugin: "Claude-Code-Plugin", source: "Quellcode auf GitHub", licenses: "Lizenzen" },
     free: "kostenlos, ohne Anmeldung",
+    // The brand block of the start page: the card, the mark and the motto, set on 21 December 2026.
+    brand: {
+      word: "Marke",
+      crumb: "Marke · gesetzt am 21. Dezember 2026",
+      title: "Karte, Zeichen, Satz.",
+      lead: "Die Karte mit dem Harpunier trägt den Namen. Das Zeichen, die Harpune durch den Brief, steht dort, wo kein Platz für die Karte ist: Browser-Symbol, MCP-Verzeichnis, Plugin. Der Satz steht unter beidem.",
+      cardAlt: "Mailharpoon-Karte: der Harpunier mit dem aufgespießten Brief",
+      markAlt: "Zeichen: die Harpune durch den Brief",
+      mark: "Zeichen",
+      note: "Weiß auf Pink für Aufkleber und Social, Pink auf Dunkel und Navy auf Hell für die Seite. Die Figur ist eine Linienzeichnung, KI-erzeugt nach dem alten Maskottchen und im Impressum gekennzeichnet.",
+    },
     strip: {
       safe: ["sicher", "Keine Anzeichen für Phishing gefunden. Sie können den Link öffnen."],
       warn: ["verdächtig", "Unklar oder folgenreich. Sie entscheiden, mit den Gründen vor Augen."],
@@ -100,8 +112,8 @@ export const de: Dict = {
   },
   hero: {
     label: "LINK_CHECKER",
-    title1: "Link prüfen,",
-    title2: "bevor Sie klicken.",
+    title1: "Erst prüfen.",
+    title2: "Dann klicken.",
     lead: "Sie haben einen verdächtigen Link, eine E-Mail oder eine SMS erhalten? Fügen Sie sie hier ein. Mailharpoon prüft alles in einer geschützten Umgebung und erklärt Ihnen verständlich, ob es sich um Betrug handelt.",
     placeholder: "Link einfügen, zum Beispiel https://paypa1-login.com",
     button: "Prüfen",

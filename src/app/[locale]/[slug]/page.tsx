@@ -6,7 +6,7 @@ import { Band, CheckCta } from "@/components/Plate";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { getDict, isLocale, locales } from "@/i18n";
-import { abs, JsonLd, ogLocale, SITE_NAME } from "@/lib/seo";
+import { abs, JsonLd, ogImage, ogLocale, SITE_NAME } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       canonical: guidePath(locale, g),
       languages: { de: guidePath("de", g), en: guidePath("en", g), "x-default": guidePath("en", g) },
     },
-    openGraph: { type: "article", title: c.title, description: c.description, url: guidePath(locale, g), locale: ogLocale[locale], modifiedTime: g.updated },
+    openGraph: { type: "article", title: c.title, description: c.description, url: guidePath(locale, g), locale: ogLocale[locale], modifiedTime: g.updated, images: [ogImage(locale, getDict(locale).meta.ogAlt)] },
   };
 }
 
@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
               datePublished: g.updated,
               mainEntityOfPage: abs(guidePath(locale, g)),
               author: { "@type": "Person", name: "Andrej Artuschenko" },
-              publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: abs("/collage/emblem.png") } },
+              publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: abs("/brand/mailharpoon-card-sticker.png") } },
             },
             {
               "@type": "BreadcrumbList",

@@ -6,6 +6,7 @@ export const en = {
     description:
       "Check links, emails and text messages for phishing and scams within seconds. Mailharpoon explains every result in plain words. Free, no sign-up (beta).",
     ogTitle: "Is this link or message a scam? Check it in seconds.",
+    ogAlt: "Mailharpoon: Check first. Then click.",
   },
   nav: { menu: "Menu", lightMode: "Switch to light mode", darkMode: "Switch to dark mode", scanner: "Link checker", news: "News", how: "How it works", learn: "Spot phishing", help: "Incident response", guides: "Guides", faq: "FAQ", methodology: "Methodology", mcp: "For AI agents", contact: "Contact", github: "GitHub", scan: "Check a link", home: "Home", pages: "More pages" },
   // Texts of the iSecNewton family look: announcement bar, endorsement, footer columns, plate captions.
@@ -21,6 +22,17 @@ export const en = {
     cols: { check: "Check", know: "Learn", agents: "For agents", legal: "Legal" },
     links: { checkLink: "Check a link", checkMessage: "Check a message", warnings: "Current warnings", methodology: "Methodology and measurements", mcp: "MCP server", plugin: "Claude Code plugin", source: "Source code on GitHub", licenses: "Licences" },
     free: "free, no sign-up",
+    // The brand block of the start page: the card, the mark and the motto, set on 21 December 2026.
+    brand: {
+      word: "Brand",
+      crumb: "Brand · set on 21 December 2026",
+      title: "Card, mark, motto.",
+      lead: "The card with the harpooner carries the name. The mark, the harpoon through the letter, stands where there is no room for the card: browser icon, MCP directory, plugin. The motto sits under both.",
+      cardAlt: "Mailharpoon card: the harpooner with the pierced letter",
+      markAlt: "Mark: the harpoon through the letter",
+      mark: "Mark",
+      note: "White on pink for stickers and social media, pink on dark and navy on light for the site. The figure is a line drawing, AI-generated after the former mascot and credited in the imprint.",
+    },
     strip: {
       safe: ["safe", "No signs of phishing found. You can open the link."],
       warn: ["suspicious", "Unclear or consequential. You decide, with the reasons in view."],
@@ -99,8 +111,8 @@ export const en = {
   },
   hero: {
     label: "LINK_CHECKER",
-    title1: "Is this link safe?",
-    title2: "Check before you click.",
+    title1: "Check first.",
+    title2: "Then click.",
     lead: "Received a suspicious link, email or text message? Paste it here. Mailharpoon checks it in an isolated environment and explains clearly whether it is a scam.",
     placeholder: "Paste a link, for example https://paypa1-login.com",
     button: "Check",

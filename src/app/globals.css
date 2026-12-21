@@ -138,6 +138,15 @@
   color-scheme: light;
 }
 
+/* The brand card: pink lines on the dark theme, navy on the light one. Both are in the markup. */
+.card-mini .on-light { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .card-mini .on-dark { display: none; }
+  :root:not([data-theme="dark"]) .card-mini .on-light { display: block; }
+}
+:root[data-theme="light"] .card-mini .on-dark { display: none; }
+:root[data-theme="light"] .card-mini .on-light { display: block; }
+
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { width: 0; } to { width: 100%; } }
@@ -209,7 +218,9 @@
   .top { border-bottom: 1px solid var(--color-hairline); position: sticky; top: 0; background: rgb(var(--canvas-rgb) / 0.92); backdrop-filter: blur(8px); z-index: 40; }
   .top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: 0.01em; color: var(--color-ink); }
-  .brand img { width: 30px; height: 30px; }
+  /* The card as a small lockup, 1000 × 1320 like the files; the height comes from the context. */
+  .card-mini { display: inline-block; flex: none; height: 42px; aspect-ratio: 1000 / 1320; }
+  .card-mini img { width: 100%; height: 100%; object-fit: contain; }
   .brand .tag { margin-left: 4px; }
   .top nav { display: flex; gap: 22px; margin-left: 12px; }
   .top nav a { font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-muted); padding: 6px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
@@ -352,13 +363,27 @@
   /* ---------- Footer ---------- */
   .foot { padding: 56px 0 40px; }
   .foot .endorse { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; font-family: var(--font-display); font-weight: 300; font-size: 22px; }
-  .foot .endorse img { width: 40px; height: 40px; }
+  .foot .endorse .card-mini { height: 52px; }
   .foot .endorse small { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); }
   .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 30px; }
   .foot h4 { font-size: 15px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
   .foot-cols a { display: block; font-size: 14px; color: var(--color-ink-muted); padding: 2px 0; }
   .foot-cols a:hover { color: var(--color-ink); }
   .foot .fine { text-transform: none; letter-spacing: 0.02em; font-size: 11.5px; margin: 0 0 6px; }
+
+  /* ---------- Brand block of the start page: card, mark, motto ---------- */
+  .brandset { display: grid; grid-template-columns: 250px 200px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 10px; }
+  .bs-card img { width: 250px; height: auto; }
+  .bs-mark { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .bs-mark img { width: 160px; height: 160px; object-fit: contain; }
+  .bs-mark .crumb { margin: 0; }
+  .motto { font-family: var(--font-display); font-weight: 200; font-size: 64px; line-height: 0.95; margin: 0 0 12px; }
+  .motto em { font-style: normal; color: var(--color-accent); }
+  /* The plugin with its icon, the mark, above the install terminal. */
+  .plugin-id { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+  .plugin-id img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+  .plugin-id b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--color-ink); }
+  .plugin-id small { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-faint); }
 
   /* ---------- Banner band of the sub-pages ---------- */
   .band { position: relative; overflow: hidden; border-bottom: 1px solid var(--color-hairline); min-height: 520px; display: flex; align-items: flex-end; }
@@ -517,6 +542,7 @@
     .tabs8 button span { display: none; }
     .slide { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 18px; }
     .slide-text h3 { font-size: 30px; }
+    .brandset { grid-template-columns: 1fr; justify-items: start; }
     /* Menu on small screens */
     .menu-btn { display: inline-flex; align-items: center; background: transparent; color: var(--color-ink); border: 1px solid var(--color-hairline-strong); font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 11px; cursor: pointer; }
     .top .wrap { gap: 12px; }
@@ -532,7 +558,8 @@
     .bar { font-size: 10px; padding: 7px 12px; gap: 10px; }
     .bar a { font-size: 12px; padding: 3px 8px; }
     .top .wrap { height: 56px; gap: 10px; padding: 0 16px; }
-    .brand { font-size: 20px; gap: 8px; } .brand img { width: 26px; height: 26px; } .brand .tag { display: none; }
+    .brand { font-size: 20px; gap: 8px; } .brand .card-mini { height: 34px; } .brand .tag { display: none; }
+    .motto { font-size: 48px; }
     .top .btn { font-size: 12px; padding: 8px 10px; white-space: nowrap; }
     .top .by { display: none; }
     .menu-btn { padding: 7px 9px; font-size: 12px; }

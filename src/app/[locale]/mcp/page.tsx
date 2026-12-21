@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteNav } from "@/components/Site";
@@ -179,6 +180,13 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
             </div>
             <div>
               <p className="crumb">{p.setupTitle}</p>
+              <div className="plugin-id">
+                <Image src="/brand/mailharpoon-mark.png" alt="" width={96} height={96} />
+                <span>
+                  <b>mailharpoon-guard</b>
+                  <small>{p.guardInstall}</small>
+                </span>
+              </div>
               <Term label={`${p.setupClaude} · ${p.guardInstall}`}>{`$ ${SETUP.claude}\n\n$ ${GUARD_INSTALL}`}</Term>
               <p className="small">
                 {p.setupLead} <span className="font-mono break-all text-ink">{ENDPOINT}</span>

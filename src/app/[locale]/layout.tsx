@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Antonio, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, locales } from "@/i18n";
-import { ogLocale, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ogImage, ogLocale, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Notice } from "@/components/os/Notice";
 import "../globals.css";
 
@@ -27,8 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: SITE_NAME,
     authors: [{ name: "Andrej Artuschenko", url: REPO_URL }],
     alternates: { canonical: `/${locale}`, languages: { de: "/de", en: "/en", "x-default": "/en" } },
-    openGraph: { siteName: SITE_NAME, title: t.meta.ogTitle, description: t.meta.description, locale: ogLocale[locale], type: "website", url: `/${locale}` },
-    twitter: { card: "summary_large_image", title: t.meta.ogTitle, description: t.meta.description },
+    openGraph: { siteName: SITE_NAME, title: t.meta.ogTitle, description: t.meta.description, locale: ogLocale[locale], type: "website", url: `/${locale}`, images: [ogImage(locale, t.meta.ogAlt)] },
+    twitter: { card: "summary_large_image", title: t.meta.ogTitle, description: t.meta.description, images: [ogImage(locale, t.meta.ogAlt)] },
+    // The mark, the harpoon through the letter, as the browser icon; the 512 also serves as the touch icon.
+    icons: {
+      icon: [
+        { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/favicon-512.png", sizes: "512x512", type: "image/png" }],
+    },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     formatDetection: { telephone: false, email: false },
   };

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { legalPagesLive } from "@/content/legal";
 import type { Dict, Locale } from "@/i18n";
 import { REPO_URL } from "@/lib/seo";
+import { BrandCard } from "./Brand";
 import { TopBar, type NavLink } from "./TopBar";
 
 /** Pages the header can mark as the current one. */
@@ -71,7 +71,7 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
     <footer className="foot">
       <div className="wrap">
         <div className="endorse">
-          <Image src="/collage/badge.png" alt="" width={192} height={192} />
+          <BrandCard />
           <div>
             {s.endorse}
             <small>{s.endorseSub}</small>

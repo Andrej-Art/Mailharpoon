@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n";
+import { BrandCard } from "./Brand";
 import { LangSwitch } from "./LangSwitch";
 import { ThemeToggle } from "./os/ThemeToggle";
 
@@ -70,7 +71,7 @@ export function TopBar({
   return (
     <div className="wrap" ref={ref}>
       <Link className="brand" href={`/${locale}`}>
-        <Image src="/collage/emblem.png" alt="" width={420} height={420} priority />
+        <BrandCard priority />
         Mailharpoon <span className="tag accent">{beta}</span>
       </Link>
       <nav id="site-nav" className={clsx(open && "open")} aria-label="Navigation">

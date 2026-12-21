@@ -127,7 +127,18 @@ pink (`h1 em`). Crumbs are mono, 11 px, uppercase, letter-spaced 0.1 em and pref
 
 **Announcement bar.** Pink, mono uppercase, with a small dark button.
 
-**Top bar.** 64 px, sticky, blurred ground. Emblem and word "Mailharpoon" with a square Beta tag,
+**Brand.** The logo is the card (`public/brand/mailharpoon-card-*.png`, 1000 × 1320): the name in
+Antonio over the harpooner with the pierced letter, a comic line drawing. Pink lines on the dark
+theme, navy on the light one, white on pink (the sticker) for social media and the brand block of
+the start page. `BrandCard` in `src/components/Brand.tsx` renders both colourings; `.card-mini` in
+the stylesheet shows the one for the current theme. The mark, the harpoon through the letter
+(`public/brand/mailharpoon-mark.png`), stands where the card has no room: browser icon
+(`public/favicon-48.png`, `public/favicon-512.png`), plugin icon, the plugin lockup on the MCP page.
+The motto "Erst prüfen. Dann klicken." / "Check first. Then click." is the hero headline, the text
+of the brand block and of the Open Graph card (`public/brand/og-de.png`, `og-en.png`). The former
+mascot files stay in `public/` and are not shown. Decided on 21 December 2026 (issue #81).
+
+**Top bar.** 64 px, sticky, blurred ground. The card (42 px tall) and the word "Mailharpoon" with a square Beta tag,
 the pages as Antonio uppercase links with a pink underline for the current one, then the pink
 "Link prüfen" button, theme and language as small mono squares, and the endorsement "ein Projekt
 von iSecNewton" with the Newton badge. Below 960 px the pages fold into a "Menü" dropdown that
