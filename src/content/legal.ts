@@ -99,6 +99,12 @@ export function legalNotice(locale: "de" | "en"): { title: string; lead: string;
           h: "Quellcode",
           p: ["Der Quellcode von Mailharpoon steht unter der MIT-Lizenz und ist auf GitHub öffentlich einsehbar: https://github.com/Andrej-Art/Mailharpoon"],
         },
+        {
+          h: "Bildnachweis",
+          p: [
+            "Die Collagen auf dieser Website sind KI-erzeugt nach Art alter Stiche (Higgsfield, Dezember 2026) und von uns gerastert; sie sind als KI-erzeugt gekennzeichnet. Die Figur auf der Mailharpoon-Karte, der Harpunier mit dem aufgespießten Brief, ist eine Comic-Linienzeichnung, KI-erzeugt nach dem früheren Maskottchen (Higgsfield, Dezember 2026) und als KI-erzeugt gekennzeichnet. Die Walfang-Szene: A. Burnham Shute, Illustration zu Moby-Dick, 1892, gemeinfrei.",
+          ],
+        },
       ],
     };
   return {
@@ -124,6 +130,12 @@ export function legalNotice(locale: "de" | "en"): { title: string; lead: string;
         ],
       },
       { h: "Source code", p: ["Mailharpoon's source code is published under the MIT licence on GitHub: https://github.com/Andrej-Art/Mailharpoon"] },
+      {
+        h: "Image credits",
+        p: [
+          "The collages on this website are AI-generated in the manner of antique engravings (Higgsfield, December 2026) and halftoned by us; they are labelled as AI-generated. The figure on the Mailharpoon card, the harpooner with the pierced letter, is a comic line drawing, AI-generated after the former mascot (Higgsfield, December 2026) and labelled as AI-generated. The whaling scene: A. Burnham Shute, illustration for Moby-Dick, 1892, public domain.",
+        ],
+      },
     ],
   };
 }

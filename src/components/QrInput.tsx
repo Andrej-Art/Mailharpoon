@@ -108,9 +108,9 @@ export function QrInput({
 
   const busy = state === "busy" || state === "reading";
   return (
-    <div className="p-4">
+    <div className="w-full p-3">
       <label
-        className="flex cursor-pointer flex-col items-center justify-center gap-3 border border-dashed border-line-strong px-4 py-8 text-center hover:border-harpoon sm:flex-row sm:gap-5 sm:text-left"
+        className="flex cursor-pointer flex-col items-center justify-center gap-3 border border-dashed border-hairline-strong px-4 py-6 text-center hover:border-accent sm:flex-row sm:gap-5 sm:text-left"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
@@ -126,8 +126,8 @@ export function QrInput({
           <ImageUp className="size-7 shrink-0 text-harpoon" />
         )}
         <span className="flex flex-col gap-1.5">
-          <span className="font-semibold">{state === "reading" ? t.hero.qrReading : t.hero.qrPick}</span>
-          <span className="max-w-md text-sm text-muted">{t.hero.qrHint}</span>
+          <span className="font-display text-[20px] leading-tight">{state === "reading" ? t.hero.qrReading : t.hero.qrPick}</span>
+          <span className="small max-w-md">{t.hero.qrHint}</span>
         </span>
         <input ref={inputRef} type="file" accept="image/*" className="sr-only" onChange={(e) => handle(e.target.files?.[0])} />
       </label>

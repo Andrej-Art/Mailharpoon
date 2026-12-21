@@ -1,18 +1,12 @@
 "use client";
 
-import clsx from "clsx";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Send } from "lucide-react";
 import type { Dict, Locale } from "@/i18n";
 import { fill } from "@/i18n";
 import { TOPICS } from "@/lib/contact-topics";
 
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; code: keyof Dict["contact"]["errors"]; fields: string[] };
-
-// 17 px text: below 16 px iOS zooms into the field on focus. Control border for 3:1 against the card.
-// The error border is a variant, so it comes after border-control in the CSS and wins.
-const field = "block min-h-12 w-full rounded-[10px] border border-control bg-void px-3.5 py-2.5 text-base text-ink caret-accent outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-danger";
 
 export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: Locale; email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -41,58 +35,59 @@ export function ContactForm({ t, locale, email }: { t: Dict["contact"]; locale: 
     setStatus({ kind: "error", code: code in t.errors ? code : "send_failed", fields: json?.fields ?? [] });
   }
 
-  if (status.kind === "sent") return <p className="rounded-[12px] border border-safe/50 bg-safe-soft p-5 text-base text-ink" role="status">{t.sent}</p>;
+  if (status.kind === "sent") return <p className="border border-safe bg-safe-soft p-5 text-ink" role="status">{t.sent}</p>;
 
   const bad = (name: string) => status.kind === "error" && status.fields.includes(name);
   const showLink = topic === "wrong_rating" || topic === "listed_domain";
 
   return (
-    <form onSubmit={submit} className="space-y-5" noValidate>
-      <div>
-        <label htmlFor="c-topic" className="label">{t.topic}</label>
-        <select id="c-topic" name="topic" value={topic} onChange={(e) => setTopic(e.target.value as (typeof TOPICS)[number])} className={clsx(field, "mt-2")}>
-          {TOPICS.map((k) => (
-            <option key={k} value={k}>{t.topics[k]}</option>
-          ))}
-        </select>
+    <>
+      <p className="crumb">{t.topic}</p>
+      {/* The topic as a row of chips; the chosen one is sent with the form as before. */}
+      <div className="choices wrap-choices" role="radiogroup" aria-label={t.topic}>
+        {TOPICS.map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={topic === k} onClick={() => setTopic(k)} className="focus-ring">
+            {t.topics[k]}
+          </button>
+        ))}
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="c-name" className="label">{t.name}</label>
-          <input id="c-name" name="name" maxLength={120} autoComplete="name" className={clsx(field, "mt-2")} />
+      <form onSubmit={submit} className="form" noValidate>
+        <input type="hidden" name="topic" value={topic} />
+        <label>
+          <span>{t.name}</span>
+          <input id="c-name" name="name" maxLength={120} autoComplete="name" />
+        </label>
+        <label>
+          <span>{t.email}</span>
+          <input id="c-email" name="email" type="email" required maxLength={254} autoComplete="email" aria-invalid={bad("email")} placeholder={t.emailHint} />
+        </label>
+        {showLink && (
+          <label>
+            <span>{t.link}</span>
+            <input id="c-link" name="link" maxLength={2048} spellCheck={false} placeholder="https://" className="font-mono" />
+          </label>
+        )}
+        <label>
+          <span>{t.message}</span>
+          <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={6} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} />
+        </label>
+        {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
+        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="c-website">Website</label>
+          <input id="c-website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
-        <div>
-          <label htmlFor="c-email" className="label">{t.email}</label>
-          <input id="c-email" name="email" type="email" required maxLength={254} autoComplete="email" aria-invalid={bad("email")} className={clsx(field, "mt-2")} />
-          <p className="mt-1.5 text-sm text-muted">{t.emailHint}</p>
-        </div>
-      </div>
-      {showLink && (
-        <div>
-          <label htmlFor="c-link" className="label">{t.link}</label>
-          <input id="c-link" name="link" maxLength={2048} spellCheck={false} className={clsx(field, "mt-2 font-mono")} />
-        </div>
-      )}
-      <div>
-        <label htmlFor="c-message" className="label">{t.message}</label>
-        <textarea key={prefill} defaultValue={prefill} id="c-message" name="message" required minLength={10} maxLength={5000} rows={7} placeholder={t.messagePlaceholder} aria-invalid={bad("message")} className={clsx(field, "mt-2 resize-y leading-relaxed")} />
-      </div>
-      {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
-      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="c-website">Website</label>
-        <input id="c-website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-      <p className="text-sm text-muted">
-        {t.privacy.split("{link}")[0]}
-        <Link href={`/${locale}/datenschutz`} className="text-harpoon underline underline-offset-4">{t.privacyLink}</Link>
-        {t.privacy.split("{link}")[1]}
-      </p>
-      {status.kind === "error" && (
-        <p className="rounded-[12px] border border-danger/50 bg-danger-soft p-4 text-base text-ink" role="alert">{fill(t.errors[status.code], { email })}</p>
-      )}
-      <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary">
-        <Send className="size-4" aria-hidden /> {status.kind === "sending" ? t.sending : t.send}
-      </button>
-    </form>
+        <p className="small mb-0">
+          {t.privacy.split("{link}")[0]}
+          <Link href={`/${locale}/datenschutz`} className="text-accent underline underline-offset-4">{t.privacyLink}</Link>
+          {t.privacy.split("{link}")[1]}
+        </p>
+        {status.kind === "error" && (
+          <p className="border border-danger bg-danger-soft p-4 text-ink" role="alert">{fill(t.errors[status.code], { email })}</p>
+        )}
+        <button type="submit" disabled={status.kind === "sending"} className="btn">
+          {status.kind === "sending" ? t.sending : t.send}
+        </button>
+      </form>
+    </>
   );
 }

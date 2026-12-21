@@ -9,11 +9,14 @@ import { signalText } from "@/lib/signal-text";
 
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const ONLY_WHEN_RUN: Layer[] = ["render", "pagemodel", "redirect", "visual"];
+// How many rows the report shows before the rest folds away behind "show all".
+const SHOWN = 12;
 
 type RowStatus = CheckStatus | "pending";
 
 interface Row {
   key: string;
+  layer: Layer;
   label: string;
   status: RowStatus;
   signals: Signal[];
@@ -22,82 +25,86 @@ interface Row {
 const tone = (status: RowStatus, signals: Signal[]) =>
   status === "risk"
     ? Math.max(...signals.map((s) => s.weight)) >= 2
-      ? "text-bad"
-      : "text-warn"
-    : status === "trust" || status === "pass"
-      ? "text-ok"
-      : status === "pending"
-        ? "text-harpoon"
-        : "text-dim";
+      ? "st-risk"
+      : "st-warn"
+    : status === "trust"
+      ? "st-trust"
+      : status === "pass"
+        ? "st-pass"
+        : status === "pending"
+          ? "st-pending"
+          : "st-none";
 
-/** Every check of a link scan with its outcome, like the technical report of Mailharpoon 1. */
+/** Every check of a link scan with its outcome, as one flat table in the order of the layers. */
 export function CheckReport({ t, layers, done }: { t: Dict; layers: LayerResult[]; done: boolean }) {
   const c = t.checks;
   const byLayer = new Map(layers.map((l) => [l.layer, l]));
   const pending = (layer: Layer) => !done && !byLayer.has(layer);
 
   const intel = byLayer.get("intel")?.data as IntelData | undefined;
-  const groups: { layer: Layer; rows: Row[] }[] = [
-    {
-      layer: "intel",
-      rows: intel
-        ? intel.sources.map((s) => ({
-            key: s.name,
-            label: fill(c.listed, { name: s.name }),
-            status: s.status === "hit" ? "risk" : s.status === "clean" ? "pass" : "skipped",
-            signals: s.status === "hit" ? (byLayer.get("intel")?.signals ?? []) : [],
-          }))
-        : [{ key: "intel", label: t.layerNames.intel, status: pending("intel") ? "pending" : "skipped", signals: [] }],
-    },
+  const rows: Row[] = [
+    ...(intel
+      ? intel.sources.map((s) => ({
+          key: s.name,
+          layer: "intel" as Layer,
+          label: fill(c.listed, { name: s.name }),
+          status: (s.status === "hit" ? "risk" : s.status === "clean" ? "pass" : "skipped") as RowStatus,
+          signals: s.status === "hit" ? (byLayer.get("intel")?.signals ?? []) : [],
+        }))
+      : [{ key: "intel", layer: "intel" as Layer, label: t.layerNames.intel, status: (pending("intel") ? "pending" : "skipped") as RowStatus, signals: [] }]),
     ...evaluateChecks(layers)
       .filter((g) => g.ran || !ONLY_WHEN_RUN.includes(g.layer) || (pending(g.layer) && g.layer === "render"))
-      .map((g) => ({
-        layer: g.layer,
-        rows: g.rows.map((r) => ({
-          key: r.id,
+      .flatMap((g) =>
+        g.rows.map((r) => ({
+          key: `${g.layer}-${r.id}`,
+          layer: g.layer,
           label: c.items[r.id] ?? (r.signals[0] ? signalText(t, r.signals[0]) : r.id),
           status: (pending(g.layer) ? "pending" : r.status) as RowStatus,
           signals: r.signals,
         })),
-      })),
+      ),
   ];
 
-  const rows = groups.flatMap((g) => g.rows).filter((r) => r.status !== "skipped" && r.status !== "pending");
+  const counted = rows.filter((r) => r.status !== "skipped" && r.status !== "pending");
   const label = (s: RowStatus) => (s === "pending" ? "…" : c.status[s]);
+  const row = (r: Row, i: number) => (
+    <div key={r.key} className="row" title={r.status === "skipped" ? c.status.skipped : undefined}>
+      <span className="num">{String(i + 1).padStart(2, "0")}</span>
+      <span className={clsx("row-name", (r.status === "skipped" || r.status === "none") && "text-ink-faint")}>
+        {r.label}
+        <span className="row-desc">
+          {r.status === "risk" || r.status === "trust" ? r.signals.map((s) => signalText(t, s)).join(" ") : t.layerNames[r.layer]}
+        </span>
+      </span>
+      <span className={clsx("row-meta", tone(r.status, r.signals))}>{label(r.status)}</span>
+    </div>
+  );
 
   return (
-    <section className="mt-4 rounded-[14px] border border-hairline bg-surface" aria-labelledby="check-report">
-      <h3 id="check-report" className="px-5 pt-5 text-lg font-bold sm:px-6 sm:pt-6">
-        {c.title}
-      </h3>
-      <p className="measure px-5 pt-2 text-sm text-muted sm:px-6">
+    <div className="techreport mt-12" aria-labelledby="check-report">
+      <p className="crumb">{c.title}</p>
+      <h2 id="check-report">{t.site.report.heading}</h2>
+      <p className="lead">
         {done
-          ? fill(c.lead, { total: rows.length, risk: rows.filter((r) => r.status === "risk").length, trust: rows.filter((r) => r.status === "trust").length })
+          ? fill(c.lead, { total: counted.length, risk: counted.filter((r) => r.status === "risk").length, trust: counted.filter((r) => r.status === "trust").length })
           : c.running}
       </p>
-      <div className="gap-x-8 p-5 sm:p-6 lg:columns-2">
-        {groups.map((g) => (
-          <div key={g.layer} className="mb-6 break-inside-avoid">
-            <h4 className="eyebrow mb-2 border-b border-hairline pb-1.5 text-ink">{t.layerNames[g.layer]}</h4>
-            <ul className="space-y-2 text-[15px]">
-              {g.rows.map((r) => (
-                <li key={r.key} className="grid grid-cols-[9rem_1fr] items-start gap-3">
-                  <span className={clsx("justify-self-start rounded-full border border-current px-2 text-[14px] leading-6 font-semibold whitespace-nowrap", tone(r.status, r.signals))}>{label(r.status)}</span>
-                  <span className={r.status === "skipped" || r.status === "none" ? "text-dim" : "text-fg"}>
-                    {r.label}
-                    {(r.status === "risk" || r.status === "trust") &&
-                      r.signals.map((s, i) => (
-                        <span key={`${s.id}-${i}`} className="mt-0.5 block text-[14px] leading-snug text-muted">
-                          {signalText(t, s)}
-                        </span>
-                      ))}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="legend">
+        <span className="st-risk">{c.status.risk}</span>
+        <span className="st-trust">{c.status.trust}</span>
+        <span className="st-pass">{c.status.pass}</span>
+        <span className="st-none">{c.status.none}</span>
+        <span className="st-none">{c.status.skipped}</span>
       </div>
-    </section>
+      <div className="table checks">{rows.slice(0, SHOWN).map(row)}</div>
+      {rows.length > SHOWN && (
+        <details className="morechecks">
+          <summary>
+            <span className="btn ghost">{fill(t.site.report.showAll, { n: rows.length })}</span>
+          </summary>
+          <div className="table checks">{rows.slice(SHOWN).map((r, i) => row(r, i + SHOWN))}</div>
+        </details>
+      )}
+    </div>
   );
 }

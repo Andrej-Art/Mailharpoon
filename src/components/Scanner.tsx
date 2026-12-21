@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ImageUp, Link2, Loader2, MessageSquareText, Search, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Fused } from "@/lib/analyzers/fusion";
@@ -47,6 +47,7 @@ export interface ScanState {
 
 const initial = (mode: Mode): ScanState => ({ phase: "idle", mode, layers: [], links: [] });
 
+/** The check field in the centre of the hero: tabs, field, examples. The result renders below the hero. */
 export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
   const [mode, setMode] = useState<Tab>("url");
   const [url, setUrl] = useState("");
@@ -144,10 +145,16 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
   useEffect(() => {
     // The report renders full-width below the hero, outside this narrow column.
     setSlot(document.getElementById("report-slot"));
-    const initialUrl = new URLSearchParams(window.location.search).get("url");
+    const params = new URLSearchParams(window.location.search);
+    const initialUrl = params.get("url");
     if (initialUrl) {
       setUrl(initialUrl);
       scan("url", initialUrl);
+    } else if (params.get("tab") === "message") {
+      setMode("message");
+    } else if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      // On a desktop the field is ready to paste into; on a phone the keyboard would cover the page.
+      document.getElementById("scan-url")?.focus({ preventScroll: true });
     }
     return () => abortRef.current?.abort();
   }, [scan]);
@@ -180,45 +187,34 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
     document.getElementById(mode === "url" ? "scan-url" : "scan-text")?.focus();
   };
 
+  const tabLabel = (m: Tab) => (m === "qr" ? t.hero.tabs.qr : t.hero.tabsShort[m]);
+
   return (
-    <>
-      <div role="tablist" aria-label="Mode" className="mb-3 inline-flex max-w-full gap-1 rounded-[12px] bg-surface-2 p-1">
+    <div className="checker big">
+      <div role="tablist" aria-label="Mode" className="tabs">
         {(["url", "message", "qr"] as const).map((m) => (
-          <button
-            key={m}
-            role="tab"
-            aria-selected={mode === m}
-            onClick={() => setMode(m)}
-            className={clsx(
-              "focus-ring flex min-h-11 items-center gap-2 rounded-[9px] px-3 text-[15px] font-semibold whitespace-nowrap transition-colors sm:px-4",
-              mode === m ? "bg-surface text-accent shadow-[0_1px_2px_rgb(0_0_0/0.12)]" : "text-ink-muted hover:text-ink",
-            )}
-          >
-            {m === "url" ? <Link2 className="size-4" /> : m === "message" ? <MessageSquareText className="size-4" /> : <ImageUp className="size-4" />}
-            <span className="sm:hidden">{t.hero.tabsShort[m]}</span>
-            <span className="max-sm:hidden">{t.hero.tabs[m]}</span>
+          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className="focus-ring">
+            {tabLabel(m)}
           </button>
         ))}
       </div>
 
       {mode === "qr" ? (
-        <div className="overflow-hidden rounded-[10px] border border-control bg-void">
+        <div className="field stack">
           <QrInput t={t} onDecoded={onQr} onText={onScreenshotText} pasted={pasted} />
         </div>
       ) : (
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          scan(scanMode, scanMode === "url" ? url : text);
-        }}
-        className="overflow-hidden rounded-[10px] border border-control bg-void focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
-        role="search"
-      >
-        {mode === "url" ? (
-          <div className="flex flex-col sm:flex-row sm:items-stretch">
-            <label htmlFor="scan-url" className="sr-only">URL</label>
-            <div className="flex min-w-0 flex-1 items-center gap-3 px-4">
-              <Link2 className="size-5 shrink-0 text-ink-faint" aria-hidden />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            scan(scanMode, scanMode === "url" ? url : text);
+          }}
+          className={clsx("field", mode === "message" && "stack")}
+          role="search"
+        >
+          {mode === "url" ? (
+            <>
+              <label htmlFor="scan-url" className="sr-only">URL</label>
               <input
                 id="scan-url"
                 value={url}
@@ -231,7 +227,6 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                 enterKeyHint="go"
                 onFocus={keepSubmitVisible}
                 onPaste={onPasteImage}
-                className="min-h-14 min-w-0 flex-1 bg-transparent py-3 font-mono text-[16px] text-ink caret-accent outline-none placeholder:text-ink-faint"
               />
               {url && (
                 <button
@@ -242,64 +237,63 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                   }}
                   aria-label={t.hero.clear}
                   title={t.hero.clear}
-                  className="-mr-2 grid size-11 shrink-0 place-items-center text-ink-faint transition-colors hover:text-ink focus-visible:text-ink"
+                  className="grid w-10 shrink-0 place-items-center text-ink-faint transition-colors hover:text-ink focus-visible:text-ink"
                 >
-                  <X className="size-5" aria-hidden />
+                  <X className="size-4" aria-hidden />
                 </button>
               )}
-            </div>
-            <SubmitButton busy={busy} disabled={!url.trim()} t={t} />
-          </div>
-        ) : (
-          <div>
-            <label htmlFor="scan-text" className="sr-only">{t.hero.tabs.message}</label>
-            <textarea
-              id="scan-text"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={t.hero.messagePlaceholder}
-              rows={7}
-              maxLength={100_000}
-              onFocus={keepSubmitVisible}
-              onPaste={onPasteImage}
-              spellCheck={false}
-              className="block w-full resize-y bg-transparent p-4 text-[16px] max-sm:h-36 leading-relaxed text-ink caret-accent outline-none placeholder:text-ink-faint"
-            />
-            <div className="flex items-center justify-between gap-3 border-t border-hairline pl-4">
-              <span className="font-mono text-[14px] text-ink-faint tabular-nums">
-                {text.length.toLocaleString(locale)} {t.hero.chars}
-              </span>
-              <SubmitButton busy={busy} disabled={!text.trim()} t={t} />
-            </div>
-          </div>
-        )}
-      </form>
+              <SubmitButton busy={busy} disabled={!url.trim()} t={t} />
+            </>
+          ) : (
+            <>
+              <label htmlFor="scan-text" className="sr-only">{t.hero.tabs.message}</label>
+              <textarea
+                id="scan-text"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={t.hero.messagePlaceholder}
+                rows={6}
+                maxLength={100_000}
+                onFocus={keepSubmitVisible}
+                onPaste={onPasteImage}
+                spellCheck={false}
+                className="block w-full resize-y leading-relaxed max-sm:h-36"
+              />
+              <div className="flex items-center justify-between gap-3 border-t border-hairline-strong pl-4">
+                <span className="font-mono text-[12px] text-ink-faint tabular-nums">
+                  {text.length.toLocaleString(locale)} {t.hero.chars}
+                </span>
+                <SubmitButton busy={busy} disabled={!text.trim()} t={t} className="!border-t-0 !border-l" />
+              </div>
+            </>
+          )}
+        </form>
       )}
 
       {examples.length > 0 && (
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-[15px] text-ink-muted">{t.hero.try}:</span>
-        {examples.map((ex, i) => (
-          <button
-            key={ex}
-            type="button"
-            onClick={() => {
-              if (scanMode === "url") setUrl(ex);
-              else setText(ex);
-              scan(scanMode, ex);
-            }}
-            className="focus-ring inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-[15px] text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            {exampleLabels[i]}
-          </button>
-        ))}
-      </div>
+        <div className="examples">
+          <span className="border-0 p-0 text-ink-muted">{t.hero.try}:</span>
+          {examples.map((ex, i) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => {
+                if (scanMode === "url") setUrl(ex);
+                else setText(ex);
+                scan(scanMode, ex);
+              }}
+              className="focus-ring"
+            >
+              {exampleLabels[i]}
+            </button>
+          ))}
+        </div>
       )}
-      {mode === "message" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.messagePrivacy}</p>}
-      {mode === "qr" && <p className="mt-3 measure text-[15px] text-ink-muted">{t.hero.qrPrivacy}</p>}
+      {mode === "message" && <p className="small mt-3 mb-0">{t.hero.messagePrivacy}</p>}
+      {mode === "qr" && <p className="small mt-3 mb-0">{t.hero.qrPrivacy}</p>}
 
-      {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} onReset={reset} />, slot)}
-    </>
+      {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} locale={locale} onReset={reset} />, slot)}
+    </div>
   );
 }
 
@@ -323,10 +317,10 @@ function keepSubmitVisible(e: React.FocusEvent<HTMLElement>) {
   const timer = window.setTimeout(show, 400);
 }
 
-function SubmitButton({ busy, disabled, t }: { busy: boolean; disabled: boolean; t: Dict }) {
+function SubmitButton({ busy, disabled, t, className }: { busy: boolean; disabled: boolean; t: Dict; className?: string }) {
   return (
-    <button type="submit" disabled={busy || disabled} className="btn btn-primary m-1.5 min-h-12 disabled:cursor-not-allowed disabled:opacity-50 sm:px-7">
-      {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Search className="size-4" aria-hidden />}
+    <button type="submit" disabled={busy || disabled} className={clsx("btn", className)}>
+      {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
       {busy ? t.hero.scanning : t.hero.button}
     </button>
   );

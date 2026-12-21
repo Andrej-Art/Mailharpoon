@@ -25,6 +25,9 @@ const ALLOWED = [
   /^methodology\.layers\.(ai|visual)\./,
   /^methodology\.(resultsLead|loop\.0\.1|wording\.\d+|wordingBars\.note)$/,
   /^stats\.lead$/,
+  // Family look: the company's tagline, AI agents as users of the MCP server, the label of the AI
+  // check, and the brand note that names the AI as the origin of the drawing.
+  /^site\.(endorseSub|titles\.mcp\.\d|layerMeta\.ai|brand\.note)$/,
 ];
 const namesAi = (text: string) => /\bKI\b|\bKI-|\bAI\b|Sprachmodell|language model/.test(text);
 
