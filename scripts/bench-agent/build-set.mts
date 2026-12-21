@@ -1,6 +1,6 @@
 // Builds the link set for the agent benchmark at run time, because phishing pages live for hours.
 //   npx tsx scripts/bench-agent/build-set.mts --crux crux-de.csv --size 50 --out set.json
-// Sets: fresh OpenPhish links (one per registrable domain, only pages that still answer), random
+// Sets: fresh phishing links (one per registrable domain, only pages that still answer), random
 // legitimate home pages from the CrUX list (Germany, rank bucket 1,000,000, none on the bundled list), official login pages of often imitated
 // brands, and legitimate pages on hosting platforms. Every link is probed once; "live" means it
 // answered with a status below 400.
@@ -58,10 +58,10 @@ interface Item {
 const items: Item[] = [];
 
 // Fresh phishing: oversample, keep the first SIZE that still answer.
-// OpenPhish may not be used for detection, product development or measurements (legal review,
-// December 2026); the weekly evaluation uses phishunt.io instead (scripts/eval-weekly.mts).
+// The former source of these links is ruled out until the tool is switched to allowed sources, as the
+// weekly evaluation was (scripts/eval-weekly.mts).
 function ruledOut(): void {
-  console.error("::error::this tool drew its phishing links from the OpenPhish feed, which is ruled out; switch it to phishunt.io like scripts/eval-weekly.mts before running it");
+  console.error("::error::ruled out until switched to allowed sources (see scripts/eval-weekly.mts)");
   process.exit(1);
 }
 ruledOut();
@@ -77,7 +77,7 @@ const candidates = shuffle(feed.split("\n").map((l) => l.trim()).filter((l) => /
 for (let i = 0; i < Math.min(candidates.length, SIZE * 10) && items.length < SIZE; i += SIZE) {
   const batch = candidates.slice(i, i + SIZE);
   const live = await probe(batch);
-  for (const url of batch) if (live.get(url) && items.length < SIZE) items.push({ set: "phish_openphish_fresh", label: 1, url, live: true });
+  for (const url of batch) if (live.get(url) && items.length < SIZE) items.push({ set: "phish_fresh", label: 1, url, live: true });
 }
 console.error(`phishing: ${items.length} live of ${candidates.length} candidates`);
 

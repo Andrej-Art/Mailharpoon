@@ -33,8 +33,8 @@ Die Linkliste wird bei jedem Lauf neu gebaut, weil Phishing-Seiten nur Stunden l
 
 | Set | Herkunft | Anzahl bei `size = 50` |
 |---|---|---|
-| `phish_openphish_fresh` | aktueller OpenPhish-Feed; eine URL pro Domain; nur Seiten, die beim Bau noch antworten | 50 |
-| `legit_tranco_tail_home` | Startseiten zufälliger Domains ab Tranco-Rang 300 000 | 50 |
+| `phish_fresh` | frische Phishing-Links aus einem Feed (Quelle gesperrt, bis auf erlaubte Quellen umgestellt); eine URL pro Domain; nur Seiten, die beim Bau noch antworten | 50 |
+| `legit_crux_tail_home` | Startseiten zufälliger Domains aus dem hinteren Teil einer Beliebtheitsliste (Rangstufe 1.000.000), keine aus der mitgelieferten Liste | 50 |
 | `legit_brand_logins` | echte Login-Seiten oft nachgeahmter Marken und deutscher Banken (`scripts/data/legit-brand-logins.txt`) | 25 |
 | `legit_platform_pages` | legitime Seiten auf Hosting-Plattformen (`scripts/data/legit-platform-pages.txt`) | 25 |
 
@@ -44,7 +44,7 @@ Die beiden letzten Sets sind die schweren Fälle: Seiten, die nach einem Passwor
 
 - **Gleiche Seite:** Alle Arme eines Links laufen gleichzeitig. `fetch_page` speichert die Antwort pro Link, sodass B und C exakt dieselbe Antwort sehen. Phishing-Kits antworten beim zweiten Besuch oft anders.
 - **Kein Claude in Mailharpoon:** Mailharpoons eigener KI-Analyst ist aus.
-- **Keine Sperrlisten:** Mailharpoon fragt standardmäßig keine Sperrlisten ab, weil die Phishing-Links selbst aus OpenPhish stammen. Ein zweiter Lauf mit `mh_intel = 1` misst das Produkt im ausgelieferten Zustand.
+- **Keine Sperrlisten:** Mailharpoon fragt standardmäßig keine Sperrlisten ab, weil die Phishing-Links selbst aus einem Feed stammen. Ein zweiter Lauf mit `mh_intel = 1` misst das Produkt im ausgelieferten Zustand.
 - **Hauptzahlen nur für erreichbare Links:** Eine tote Phishing-Seite sagt einem ladenden Agenten nichts. Die Zahlen über alle Links stehen daneben.
 - **Echte MCP-Anbindung in Arm C:** Die Werkzeugbeschreibung und die Server-Anweisungen kommen so beim Agenten an, wie ein MCP-Client sie weitergibt. Ob er `check_url` nutzt, entscheidet der Agent selbst; das wird gemessen.
 
@@ -93,7 +93,7 @@ Die Mailharpoon-Arme kosten nichts außer Laufzeit.
 ## Grenzen der Messung
 
 - **Cloaking:** Phishing-Kits zeigen Bots oft harmlose Seiten. Das trifft B, C und D gleich. Die Zahlen gelten daher für einen Agenten ohne Browser.
-- **Labels:** OpenPhish kann Fehleinträge enthalten. Der Tranco-Rest kann einzelne bösartige Domains enthalten. Auffällige Fälle werden in den privaten Zeilen nachgeprüft.
+- **Labels:** Ein Feed kann Fehleinträge enthalten. Die echten Domains können einzelne bösartige enthalten. Auffällige Fälle werden in den privaten Zeilen nachgeprüft.
 - **Nur eine Formulierung der Aufgabe:** Eine andere Formulierung kann Claude vorsichtiger oder sorgloser machen. Eine Variante ist für später vorgesehen.
 - **Modellversionen ändern sich:** Modell, Effort und Engine-Version stehen in jeder Zusammenfassung.
 - **Mögliches Vorwissen von Mailharpoon:** Seine Modelle wurden mit älteren Feeds trainiert. Frische Links begrenzen diesen Vorteil, schließen ihn aber nicht aus.
