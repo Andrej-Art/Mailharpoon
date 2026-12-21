@@ -33,7 +33,7 @@ on:
         description: "Stop starting new links once this much is spent"
         default: "40"
       mh_intel:
-        description: "1 = Mailharpoon queries threat lists (the phishing links come from OpenPhish, so 0 is the fair default)"
+        description: "1 = Mailharpoon queries threat lists (0 is the fair default when the phishing links come from a threat feed)"
         default: "0"
 
 permissions:
@@ -74,6 +74,13 @@ jobs:
       MAX_USD: ${{ inputs.max_usd }}
       MH_INTEL: ${{ inputs.mh_intel }}
     steps:
+      # The link source of this benchmark is ruled out; it stops here until it is switched to allowed sources
+      # (scripts/bench-agent/build-set.mts), before any key, build or download is used.
+      - name: Ruled out until switched to allowed sources
+        run: |
+          echo "::error::the link source of this benchmark is ruled out until it is switched to allowed sources"
+          exit 1
+
       - name: Check the age recipient
         run: |
           set -eu
