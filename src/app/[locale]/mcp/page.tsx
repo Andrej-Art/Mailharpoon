@@ -187,7 +187,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
                   <small>{p.guardInstall}</small>
                 </span>
               </div>
-              <Term label={`${p.setupClaude} · ${p.guardInstall}`}>{`$ ${SETUP.claude}\n\n$ ${GUARD_INSTALL}`}</Term>
+              <Term label={`${p.setupClaude}, ${p.guardInstall}`}>{`$ ${SETUP.claude}\n\n$ ${GUARD_INSTALL}`}</Term>
               <p className="small">
                 {p.setupLead} <span className="font-mono break-all text-ink">{ENDPOINT}</span>
               </p>

@@ -3,35 +3,34 @@ import { signalsDE } from "./signals.de";
 
 export const de: Dict = {
   meta: {
-    title: "Link prüfen: Link-Checker für Phishing, Fake-SMS und Betrugsmails | Mailharpoon",
+    title: "Link prüfen: Link-Checker für Phishing, Fake-SMS und Betrugsmails, Mailharpoon",
     description:
       "Prüfen Sie Links, E-Mails und SMS in wenigen Sekunden auf Phishing und Betrug. Mailharpoon erklärt jedes Ergebnis verständlich. Kostenlos und ohne Anmeldung (Beta).",
     ogTitle: "Link oder Nachricht verdächtig? In Sekunden prüfen.",
     ogAlt: "Mailharpoon: Erst prüfen. Dann klicken.",
   },
   nav: { menu: "Menü", lightMode: "Zum hellen Modus wechseln", darkMode: "Zum dunklen Modus wechseln", scanner: "Link-Checker", news: "Aktuelles", how: "Anleitung", learn: "Phishing erkennen", help: "Notfallplan", guides: "Ratgeber", faq: "FAQ", methodology: "Methodik", mcp: "Für KI-Agenten", contact: "Kontakt", github: "GitHub", scan: "Link prüfen", home: "Startseite", pages: "Weitere Seiten" },
-  // Texts of the iSecNewton family look: announcement bar, endorsement, footer columns, plate captions.
+  // Texts of the iSecNewton family look: announcement bar, endorsement, footer columns.
   site: {
-    announce: "Offene Beta ab 1. Januar 2027 · kostenlos · ohne Konto",
+    announce: "Offene Beta ab 1. Januar 2027, kostenlos und ohne Konto",
     announceNews: "Aktuelles",
     announceCheck: "Link prüfen",
     by: "ein Projekt von",
     byName: "iSecNewton",
     otherLanguage: "English",
     endorse: "Mailharpoon ist ein Projekt von iSecNewton",
-    endorseSub: "Sicherheit für den KI-Alltag · Egelsbach, Hessen",
+    endorseSub: "Sicherheit für den KI-Alltag aus Egelsbach, Hessen",
     cols: { check: "Prüfen", know: "Wissen", agents: "Für Agenten", legal: "Rechtliches" },
     links: { checkLink: "Link prüfen", checkMessage: "Nachricht prüfen", warnings: "Aktuelle Warnungen", methodology: "Methodik und Messwerte", mcp: "MCP-Server", plugin: "Claude-Code-Plugin", source: "Quellcode auf GitHub", licenses: "Lizenzen" },
     free: "kostenlos, ohne Anmeldung",
     // The brand block of the start page: the card, the mark and the motto, set on 21 December 2026.
     brand: {
       word: "Marke",
-      crumb: "Marke · gesetzt am 21. Dezember 2026",
+      crumb: "Marke, gesetzt am 21. Dezember 2026",
       title: "Karte, Zeichen, Satz.",
       lead: "Die Karte mit dem Harpunier trägt den Namen. Das Zeichen, die Harpune durch den Brief, steht dort, wo kein Platz für die Karte ist: Browser-Symbol, MCP-Verzeichnis, Plugin. Der Satz steht unter beidem.",
       cardAlt: "Mailharpoon-Karte: der Harpunier mit dem aufgespießten Brief",
       markAlt: "Zeichen: die Harpune durch den Brief",
-      mark: "Zeichen",
       note: "Weiß auf Pink für Aufkleber und Social, Pink auf Dunkel und Navy auf Hell für die Seite. Die Figur ist eine Linienzeichnung, KI-erzeugt nach dem alten Maskottchen und im Impressum gekennzeichnet.",
     },
     strip: {
@@ -72,7 +71,7 @@ export const de: Dict = {
       showAll: "Alle {n} Prüfungen anzeigen",
       details: "Rohdaten",
     },
-    layerMeta: { intel: "Warnlisten", reputation: "RDAP · CT", lexical: "Eigenes Modell", brand: "Markenliste", page: "Browser-Lauf", network: "DNS · TLS", visual: "Screenshot", ai: "Sprachmodell" } as Record<string, string>,
+    layerMeta: { intel: "Warnlisten", reputation: "RDAP, CT", lexical: "Eigenes Modell", brand: "Markenliste", page: "Browser-Lauf", network: "DNS, TLS", visual: "Screenshot", ai: "Sprachmodell" } as Record<string, string>,
     prev: "Zurück",
     next: "Weiter",
   },
@@ -159,7 +158,7 @@ export const de: Dict = {
     example: "Beispiel",
     link: "Technische Details",
     demo: {
-      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Beispiel: Treffer · gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
+      intel: { lists: ["Quad9", "Google Web Risk"], hit: "Beispiel: Treffer, gemeldet vor 2 Stunden", none: "kein Eintrag", note: "Ein Treffer genügt für ein klares Urteil." },
       reputation: { real: "sparkasse.de", realAge: "seit 1995", fake: "spk-konto24.net", fakeAge: "seit 3 Tagen", note: "Je jünger die Domain, desto größer das Risiko." },
       lexical: { domain: "sicher-login-kunde-4821.top", parts: [["sicher", "Lockwort"], ["login", "Lockwort"], ["4821", "Zahlenfolge"], [".top", "oft missbrauchte Endung"]], note: "Viele Teile, kein klarer Name: typisch für Fälschungen." },
       brand: { fake: "paypaI.com", real: "paypal.com", reveal: "Großes I statt kleinem l", note: "In vielen Schriften kaum zu unterscheiden, für uns eindeutig." },
@@ -677,6 +676,7 @@ export const de: Dict = {
     fusion:
       "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden jede Woche an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
     bands: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
+    bandRange: "{from} bis {to}",
     bandsUnknown: "Keine Aussage möglich: Landet ein Link im Bereich „Unbedenklich“, obwohl wir den Inhalt seiner Seite nicht lesen konnten (die Seite antwortete nicht, meldete einen Fehler, war leer oder keine gewöhnliche Webseite) und auch der Ruf der Website sie nicht entlastet, zeigen wir „Keine Aussage möglich“ statt „Unbedenklich“. Führt ein Link auf eine andere Adresse weiter, zählt der Ruf dafür nicht. Hinweise auf „Verdächtig“ oder „Gefährlich“ gelten unverändert.",
     fusionExample: {
       title: "Rechenbeispiel",
@@ -717,7 +717,7 @@ export const de: Dict = {
         tldCommon: "Endung .{v}, überwiegend von seriösen Seiten genutzt",
       },
     },
-    modelLine: "{trees} Entscheidungsbäume · {features} Merkmale · {n} Domains",
+    modelLine: "{trees} Entscheidungsbäume, {features} Merkmale, {n} Domains",
     loopLabel: "VERBESSERUNG",
     loopTitle: "So verbessern wir die Erkennung",
     loopLead: "Phishing verändert sich ständig. Darum endet unsere Arbeit nicht mit dem Training, sondern beginnt jede Woche von vorn.",

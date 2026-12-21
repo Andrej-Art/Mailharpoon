@@ -152,7 +152,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                       </dd>
                       <dt>
                         <span>
-                          {label} · {range(rate as number, n as number)} · {fill(m.log.week, { date: date(run.date, "short") })}
+                          {label}, {range(rate as number, n as number)}, {fill(m.log.week, { date: date(run.date, "short") })}
                         </span>
                       </dt>
                     </div>
@@ -181,9 +181,9 @@ export default async function Methodology({ params }: { params: Promise<{ locale
               <h2>{m.fusionTitle}</h2>
               <p className="lead">{m.fusion}</p>
               <div className="bands">
-                <span className="safe">0 – 34 {m.bands.safe}</span>
-                <span className="warn">35 – 69 {m.bands.suspicious}</span>
-                <span className="danger">70 – 100 {m.bands.dangerous}</span>
+                <span className="safe">{fill(m.bandRange, { from: 0, to: 34 })} {m.bands.safe}</span>
+                <span className="warn">{fill(m.bandRange, { from: 35, to: 69 })} {m.bands.suspicious}</span>
+                <span className="danger">{fill(m.bandRange, { from: 70, to: 100 })} {m.bands.dangerous}</span>
               </div>
               <p className="small mt-4">{m.bandsUnknown}</p>
             </div>
@@ -207,7 +207,7 @@ export default async function Methodology({ params }: { params: Promise<{ locale
                   <div className="res">
                     <span>{m.fusionExample.result}</span>
                     <b>
-                      {example.score} / 100 · {m.bands[example.verdict as keyof typeof m.bands]}
+                      {example.score} / 100, {m.bands[example.verdict as keyof typeof m.bands]}
                     </b>
                   </div>
                 </div>

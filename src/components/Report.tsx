@@ -194,7 +194,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
         <div className="vtext">
           <h2 className={clsx("v mb-0 text-[12px]", V.v)}>
             {res ? (likely ? r.likelyDangerous : r.verdicts[verdict]) : "…"}
-            {res && <span className="text-ink-faint">· {V.decision}</span>}
+            {res && <span className="ml-1 text-ink-faint">({V.decision})</span>}
           </h2>
           {res && <p>{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
           {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
@@ -224,7 +224,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
               )}
               {done && res && (
                 <span className="block">
-                  {[checkedAt && fill(s.checkedAt, { date: checkedAt }), r.confidence[res.confidence], fill(s.duration, { s: ((state.report?.durationMs ?? 0) / 1000).toFixed(0) }), s.stored].filter(Boolean).join(" · ")}
+                  {[checkedAt && fill(s.checkedAt, { date: checkedAt }), r.confidence[res.confidence], fill(s.duration, { s: ((state.report?.durationMs ?? 0) / 1000).toFixed(0) }), s.stored].filter(Boolean).join(", ")}
                 </span>
               )}
             </p>
@@ -245,7 +245,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
               <span className="line-clamp-2 block">{state.message.excerpt}</span>
               {done && res && (
                 <span className="block">
-                  {[checkedAt && fill(s.checkedAt, { date: checkedAt }), r.confidence[res.confidence], fill(s.duration, { s: ((state.report?.durationMs ?? 0) / 1000).toFixed(0) }), s.stored].filter(Boolean).join(" · ")}
+                  {[checkedAt && fill(s.checkedAt, { date: checkedAt }), r.confidence[res.confidence], fill(s.duration, { s: ((state.report?.durationMs ?? 0) / 1000).toFixed(0) }), s.stored].filter(Boolean).join(", ")}
                 </span>
               )}
             </p>
@@ -325,7 +325,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
                   </span>
                   <span className={clsx("row-meta", VERDICT[l.verdict].text)}>
                     {l.verdict === "dangerous" && l.restsOnWebRisk ? r.likelyDangerous : r.verdicts[l.verdict]}
-                    {l.verdict !== "unknown" && ` · ${l.score}/100`}
+                    {l.verdict !== "unknown" && `, ${l.score}/100`}
                   </span>
                 </div>
               ))}

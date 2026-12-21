@@ -18,7 +18,7 @@ export function LangSwitch({ to, href, className = "" }: { to: Locale; href: str
       }}
       className={`focus-ring uppercase ${className}`}
       // The name starts with the visible "DE"/"EN" so voice control users can say what they see.
-      aria-label={to === "de" ? "DE – Deutsch" : "EN – English"}
+      aria-label={to === "de" ? "DE, Deutsch" : "EN, English"}
     >
       {to}
     </Link>

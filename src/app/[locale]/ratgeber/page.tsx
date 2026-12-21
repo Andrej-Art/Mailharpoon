@@ -61,7 +61,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
                     <span className="row-desc">{g.content[locale].description}</span>
                   </span>
                   <span className="row-meta">
-                    {g.minutes} {t.guides.minutes} · {t.guides.updated} {date(g.updated)}
+                    {g.minutes} {t.guides.minutes}, {t.guides.updated} {date(g.updated)}
                   </span>
                 </Link>
               ))}

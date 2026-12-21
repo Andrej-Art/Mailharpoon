@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <HeroStage />
           <div className="wrap hero-center">
             <p className="crumb">
-              {t.os.tagline} &nbsp;·&nbsp; <span className="tag accent">{t.beta.label}</span>&nbsp; {s.free}
+              {t.os.tagline},&nbsp; <span className="tag accent">{t.beta.label}</span>&nbsp; {s.free}
             </p>
             <h1>
               {t.hero.title1}
@@ -103,7 +103,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {(["safe", "warn", "danger"] as const).map((k, i) => (
             <div key={k} className="cell">
               <span className={`v ${k}`}>
-                {s.strip[k][0]} <small>· {["allow", "ask", "deny"][i]}</small>
+                {s.strip[k][0]} <small>({["allow", "ask", "deny"][i]})</small>
               </span>
               <p>{s.strip[k][1]}</p>
             </div>

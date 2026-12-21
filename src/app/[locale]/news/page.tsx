@@ -67,7 +67,7 @@ export default async function News({ params }: { params: Promise<{ locale: strin
     <li key={e.name}>
       <div>
         <b>{defang(e.name)}</b>
-        <span>{[e.brand, ...trendEvidence(n, e)].filter(Boolean).join(" · ")}</span>
+        <span>{[e.brand, ...trendEvidence(n, e)].filter(Boolean).join(", ")}</span>
       </div>
     </li>
   );

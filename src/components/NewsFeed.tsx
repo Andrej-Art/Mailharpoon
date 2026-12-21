@@ -38,7 +38,7 @@ function Row({ item, n, featured }: { item: NewsCard; n: Dict["news"]; featured?
         <h3>{item.headline}</h3>
         {item.summary && <p>{item.summary}</p>}
         <span className="row-meta whitespace-normal">
-          {[item.source, item.topic ? n.topics[item.topic] : null, item.foreign].filter(Boolean).join(" · ")} ↗
+          {[item.source, item.topic ? n.topics[item.topic] : null, item.foreign].filter(Boolean).join(", ")} ↗
         </span>
       </div>
     </a>

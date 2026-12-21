@@ -48,7 +48,7 @@ export interface McpPage {
 
 const de: McpPage = {
   meta: {
-    title: "Phishing-Prüfung für KI-Agenten (MCP) | Mailharpoon",
+    title: "Phishing-Prüfung für KI-Agenten (MCP)",
     description:
       "Mailharpoon als MCP-Server: KI-Agenten prüfen Links und Nachrichten auf Phishing, bevor sie eine Seite öffnen oder Daten eingeben. Mit Entscheidung allow, ask oder deny und Begründung.",
   },
@@ -161,7 +161,7 @@ const de: McpPage = {
 
 const en: McpPage = {
   meta: {
-    title: "Phishing checks for AI agents (MCP) | Mailharpoon",
+    title: "Phishing checks for AI agents (MCP)",
     description:
       "Mailharpoon as an MCP server: AI agents check links and messages for phishing before they open a page or enter data, and get allow, ask or deny with the reasons.",
   },

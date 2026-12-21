@@ -97,7 +97,7 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
         </div>
         <p className="fine">{t.footer.disclaimer}</p>
         <p className="fine">
-          {t.footer.rights} · {t.footer.made}
+          {t.footer.rights}. {t.footer.made}
         </p>
       </div>
     </footer>

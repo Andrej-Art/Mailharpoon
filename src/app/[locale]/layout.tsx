@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = getDict(locale);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t.meta.title, template: "%s | Mailharpoon" },
+    title: { default: t.meta.title, template: "%s, Mailharpoon" },
     description: t.meta.description,
     applicationName: SITE_NAME,
     authors: [{ name: "Andrej Artuschenko", url: REPO_URL }],
