@@ -10,9 +10,10 @@
 //  - words in every language (Unicode letters), lower case, so German pages read as well as English.
 // Output: space-separated tokens. Training and the scanner both use this one implementation
 // (training runs it over the dataset's HTML), so the two cannot drift apart.
-import * as cheerio from "cheerio";
+import type * as cheerio from "cheerio";
 import type { AnyNode, Element } from "domhandler";
 import { parse } from "tldts";
+import { loadHtml } from "@/lib/text/html";
 
 /** Upper bound of tokens per page; phishing pages are short, long real pages lose only their tail. */
 export const PAGE_TEXT_MAX_TOKENS = 2000;
@@ -58,7 +59,7 @@ const BLOCKS = "title,h1,h2,h3,h4,p,a,li,label,button,form,input,select,textarea
 
 /** Tokens of an HTML document, for the page text model. */
 export function pageTextTokens(html: string, finalUrl: string, $?: cheerio.CheerioAPI): string {
-  const doc = $ ?? cheerio.load(html);
+  const doc = $ ?? loadHtml(html);
   const site = registrable(finalUrl);
   const out: string[] = [];
   const push = (...t: string[]) => {

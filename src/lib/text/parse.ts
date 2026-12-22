@@ -1,8 +1,9 @@
 // Turns a pasted message (raw email source, plain email body, SMS or chat text)
 // into structured data: sender, auth results, readable body and every link it contains.
-import * as cheerio from "cheerio";
+import type * as cheerio from "cheerio";
 import { parse as parseDomain } from "tldts";
 import { unwrapUrl } from "@/lib/analyzers/unwrap";
+import { loadHtml, PageTooComplex } from "./html";
 
 export interface Address {
   name: string;
@@ -18,6 +19,8 @@ export interface LinkRef {
 
 export interface ParsedMessage {
   kind: "email" | "text";
+  /** The HTML part could not be parsed; the message is never "safe" then. */
+  incomplete?: boolean;
   hasHeaders: boolean;
   subject: string | null;
   from: Address | null;
@@ -156,8 +159,15 @@ export function extractUrls(raw: string): string[] {
   return [...out];
 }
 
-function htmlToText(html: string): { text: string; links: LinkRef[] } {
-  const $ = cheerio.load(html);
+function htmlToText(html: string): { text: string; links: LinkRef[]; incomplete?: boolean } {
+  let $: cheerio.CheerioAPI;
+  try {
+    $ = loadHtml(html);
+  } catch (e) {
+    if (!(e instanceof PageTooComplex)) throw e;
+    // Not parsed: the addresses and the source as text are still checked, but the check counts as incomplete.
+    return { text: html, links: extractUrls(html).map((url) => ({ url })), incomplete: true };
+  }
   const links: LinkRef[] = [];
   $("a[href]").each((_, el) => {
     const href = ($(el).attr("href") ?? "").trim();
@@ -205,14 +215,15 @@ export function parseMessage(raw: string): ParsedMessage {
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, 20_000),
       links: unwrapLinks([...linkMap.values()]).slice(0, MAX_LINKS),
+      ...(fromHtml?.incomplete ? { incomplete: true } : {}),
     };
   }
 
   // Pasted HTML without headers
   if (/<a\s[^>]*href=/i.test(input)) {
-    const { text, links } = htmlToText(input);
+    const { text, links, incomplete } = htmlToText(input);
     const extra = extractUrls(text).filter((u) => !links.some((l) => l.url === u)).map((url) => ({ url }));
-    return emptyText(text, [...links, ...extra]);
+    return { ...emptyText(text, [...links, ...extra]), ...(incomplete ? { incomplete } : {}) };
   }
 
   // A plain email body often starts with "Von: ..." / "From: ..." lines copied from a mail client.

@@ -12,7 +12,7 @@ import { analyzePageModel } from "./analyzers/page-model";
 import { analyzeRender, type RenderData } from "./analyzers/render";
 import { isUserContentHost, popularRank } from "./analyzers/reputation";
 import { analyzeReputation } from "./analyzers/reputation";
-import { signal, type LayerResult } from "./analyzers/types";
+import { LAYER_FAILED, signal, type Layer, type LayerResult } from "./analyzers/types";
 import { unwrapUrl } from "./analyzers/unwrap";
 import { analyzeVisual } from "./analyzers/visual";
 import { parseTarget, type ParsedTarget } from "./analyzers/url";
@@ -82,6 +82,28 @@ export const intelTimedOut = (): LayerResult => ({
   ...(webRiskInUse() ? { data: { sources: [{ name: WEB_RISK_SOURCE, status: "error" }] } } : {}),
 });
 
+/**
+ * A layer that throws counts as "error" (not checked) and the others go on. Its evidence is missing, so the result is
+ * at most "unknown", never "safe" (LAYER_FAILED in withEvidence). The threat lists carry the same data as when they
+ * run out of time.
+ */
+const failed = (layer: Layer): LayerResult => ({ ...(layer === "intel" ? intelTimedOut() : timedOut(layer)), note: LAYER_FAILED });
+const guarded = (layer: Layer, p: () => Promise<LayerResult>): Promise<LayerResult> =>
+  Promise.resolve()
+    .then(p)
+    .catch((e) => {
+      console.error(`layer ${layer} failed`, e);
+      return failed(layer);
+    });
+function guardedNow(layer: Layer, f: () => LayerResult): LayerResult {
+  try {
+    return f();
+  } catch (e) {
+    console.error(`layer ${layer} failed`, e);
+    return failed(layer);
+  }
+}
+
 export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string }, emit: (e: ScanEvent) => void): Promise<Report> {
   const started = Date.now();
   // Check the real destination, not the security gateway that rewrote the link.
@@ -106,31 +128,33 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     return l;
   };
 
-  push(analyzeLexical(t));
-  push(analyzeBrand(t));
+  push(guardedNow("lexical", () => analyzeLexical(t)));
+  push(guardedNow("brand", () => analyzeBrand(t)));
 
-  const pageP = timeout(analyzePage(t), 14_000, timedOut("page")).then(push);
+  const pageP = guarded("page", () => timeout(analyzePage(t), 14_000, timedOut("page"))).then(push);
   // The browser run starts once the plain fetch is in, so it only reports what the fetch missed.
   const renderP =
     opts.render === false
       ? Promise.resolve(undefined)
-      : pageP.then((p) => timeout(analyzeRender(t, p as LayerResult<PageData>), 24_000, timedOut("render"))).then((r) => (r.status === "skipped" ? undefined : push(r)));
+      : pageP
+          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>), 24_000, timedOut("render"))))
+          .then((r) => (r.status === "skipped" ? undefined : push(r)));
   const [, , , page, render] = await Promise.all([
-    timeout(analyzeReputation(t), 9_000, timedOut("reputation")).then(push),
-    timeout(analyzeNetwork(t), 9_000, timedOut("network")).then(push),
+    guarded("reputation", () => timeout(analyzeReputation(t), 9_000, timedOut("reputation"))).then(push),
+    guarded("network", () => timeout(analyzeNetwork(t), 9_000, timedOut("network"))).then(push),
     // Intel also checks the final URL after redirects, so it waits for the page fetch.
     pageP.then((p) => {
       if (opts.intel === false) return push({ layer: "intel", status: "skipped", ms: 0, signals: [], note: "disabled" });
       const final = (p.data as PageData | undefined)?.finalUrl;
-      return timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, intelTimedOut()).then(push);
+      return guarded("intel", () => timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, intelTimedOut())).then(push);
     }),
     pageP,
     renderP,
   ]);
   const rendered = render?.status === "ok" ? (render.data as RenderData) : undefined;
   // The page model reads what the visitor sees: the rendered DOM when the browser ran, else the fetched HTML.
-  const pageModel = analyzePageModel(page as LayerResult<PageData>, render as LayerResult<RenderData> | undefined);
-  if (pageModel.status === "ok") push(pageModel);
+  const pageModel = guardedNow("pagemodel", () => analyzePageModel(page as LayerResult<PageData>, render as LayerResult<RenderData> | undefined));
+  if (pageModel.status !== "skipped") push(pageModel);
 
   // Where the visitor actually lands matters more than the link they clicked (shorteners,
   // open redirects, cloaking). Re-run the offline layers on the destination.
@@ -167,7 +191,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     };
     // The rendered DOM shows what the visitor sees, including forms built by scripts.
     const pageData = rendered ? { ...rendered.page, hops: (page.data as PageData | undefined)?.hops ?? [] } : (page.data as PageData | undefined);
-    const ai = push(await timeout(analyzeAi(t, pageData, facts, opts.locale, rendered?.screenshot), 22_000, timedOut("ai")));
+    const ai = push(await guarded("ai", () => timeout(analyzeAi(t, pageData, facts, opts.locale, rendered?.screenshot), 22_000, timedOut("ai"))));
     const landed = rendered?.finalUrl ?? (page.data as PageData | undefined)?.finalUrl;
     if (ai.status === "ok" && ai.data && landed && (rendered || (page.data as PageData | undefined)?.fetched)) {
       try {

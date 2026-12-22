@@ -1,15 +1,15 @@
 // Live page inspection: fetch the page (SSRF-safe) and look for credential harvesting,
 // brand impersonation, exfiltration and evasion techniques used by current phishing kits.
-import * as cheerio from "cheerio";
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
+import { loadHtml, PageTooComplex } from "@/lib/text/html";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { challengeFlags, metaReserved, paywallFlag, type ChallengeFlags } from "./page-flags";
 import { pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
 import { pageTextLogit, pageTextWanted } from "./page-text-model";
 import { isUserContentHost, popularRank } from "./reputation";
-import { signal, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
 export interface FormInfo {
@@ -109,7 +109,15 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
     };
   }
 
-  s.push(...inspectHtml(res.body, res.finalUrl, t, base));
+  try {
+    s.push(...inspectHtml(res.body, res.finalUrl, t, base));
+  } catch (e) {
+    // Not read: no statement about the content, so the check cannot call the page safe on it. Where the link led to
+    // stays known, so the other layers still check the destination.
+    if (!(e instanceof PageTooComplex)) console.error("layer page failed", e);
+    base.content = false;
+    return { layer: "page", status: "error", ms: Date.now() - start, signals: s, data: base, note: e instanceof PageTooComplex ? e.message : LAYER_FAILED };
+  }
   // Only an HTML document is a page that was read; JSON, plain text or a script is not.
   if (!isHtmlType(res.contentType)) base.content = false;
   return { layer: "page", status: "ok", ms: Date.now() - start, signals: s, data: base };
@@ -149,6 +157,40 @@ export const emptyPageData = (finalUrl: string, finalDomain: string): PageData =
   textLogit: null,
 });
 
+const HIDDEN_TEXT_TAGS = new Set(["script", "style", "noscript", "svg"]);
+/** The parts of a parsed node that textWithout reads. */
+interface DomNode {
+  type: string;
+  data?: string;
+  name?: string;
+  children?: DomNode[];
+}
+
+/**
+ * The text of the nodes' descendants, in document order, leaving out the elements named in `skip` and everything in
+ * them: what cheerio's clone().find(skip).remove().end().text() returns, but without copying the tree and without
+ * recursion, so a deeply nested page cannot exhaust the call stack.
+ */
+export function textWithout(roots: readonly DomNode[], skip: ReadonlySet<string>): string {
+  const out: string[] = [];
+  const stack: DomNode[] = [];
+  for (let r = roots.length - 1; r >= 0; r--) {
+    const kids = roots[r].children ?? [];
+    for (let i = kids.length - 1; i >= 0; i--) stack.push(kids[i]);
+  }
+  while (stack.length) {
+    const node = stack.pop()!;
+    if (node.type === "text") {
+      out.push(node.data ?? "");
+      continue;
+    }
+    if (node.type === "comment" || !node.children) continue;
+    if (node.name !== undefined && skip.has(node.name.toLowerCase())) continue;
+    for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i]);
+  }
+  return out.join("");
+}
+
 /**
  * Inspect one HTML document. Used for the fetched source and again for the DOM after the
  * browser ran the page's scripts. Fills `base` and returns the evidence it found.
@@ -156,7 +198,7 @@ export const emptyPageData = (finalUrl: string, finalDomain: string): PageData =
 export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, base: PageData): Signal[] {
   const s: Signal[] = [];
   const P = "page" as const;
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
   } catch {}
@@ -218,7 +260,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   if (hasPassword && t.scheme === "http" && !finalUrl.startsWith("https")) s.push(signal(P, "password_over_http", 2.0));
 
   // Brand impersonation on the page itself
-  const visibleText = $("body").clone().find("script,style,noscript,svg").remove().end().text().replace(/\s+/g, " ").trim();
+  const visibleText = textWithout($("body").toArray(), HIDDEN_TEXT_TAGS).replace(/\s+/g, " ").trim();
   base.textSample = visibleText.slice(0, 2500);
   // Without a browser, styles cannot tell what is visible. So only text and a form with a field a
   // visitor can fill in count; images, links and frames do not (a tracking pixel or a hidden link

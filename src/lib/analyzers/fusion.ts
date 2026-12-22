@@ -5,7 +5,7 @@ import { sigmoid } from "./domain-model";
 import { forwardsElsewhere } from "./forwarding";
 import type { PageData } from "./page";
 import type { RenderData } from "./render";
-import type { LayerResult, Signal } from "./types";
+import { LAYER_FAILED, type LayerResult, type Signal } from "./types";
 
 /** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
 export type Verdict = "safe" | "suspicious" | "dangerous" | "unknown";
@@ -231,11 +231,14 @@ export function clearedByReputation(layers: LayerResult[], url?: string): boolea
  * fuse() stays as it is, because the evaluation measures its verdict.
  */
 export function withEvidence(result: Fused, layers: LayerResult[], url?: string): Fused {
-  if (result.verdict !== "safe" || clearedByReputation(layers, url)) return result;
+  if (result.verdict !== "safe") return result;
+  // A layer that threw may have held the evidence against the site, whatever the others say.
+  const failed = layers.some((l) => l.note === LAYER_FAILED);
+  if (!failed && clearedByReputation(layers, url)) return result;
   // Google Web Risk is set up but could not be asked (a failed lookup, or the daily budget): the
   // page is not "safe" on its content alone, only when its reputation clears it.
   if (webRiskUnchecked(layers)) return { ...result, verdict: "unknown", confidence: "low", listsUnchecked: true };
-  if (pageRead(layers)) return result;
+  if (!failed && pageRead(layers) && !layers.some((l) => l.layer === "render" && l.note === "page_too_complex")) return result;
   return { ...result, verdict: "unknown", confidence: "low" };
 }
 

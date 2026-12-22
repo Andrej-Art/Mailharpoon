@@ -8,6 +8,7 @@ import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
 import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
+import { PageTooComplex } from "@/lib/text/html";
 import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
@@ -250,6 +251,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     }
     return { layer: "render", status: "ok", ms: Date.now() - start, signals: renderSignals(t, fetched, data, found), data };
   } catch (e) {
+    // The browser showed a page that could not be read (withEvidence: never "safe" on the fetched page alone).
+    if (e instanceof PageTooComplex) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: e.message };
     // Server log only; the report just says the check was unavailable.
     console.error(`render failed at ${stage}`, e);
     return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "failed" };
