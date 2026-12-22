@@ -124,7 +124,7 @@ describe("long input", () => {
     expect(within(2000, () => pageFeatures(`<a href="x${" ".repeat(N)}x">a</a>`, `https://a${".".repeat(N)}b.example/`))).toBe(true);
   });
 
-  it("page inspection stays under two seconds at 1.5 million characters", () => {
+  it("page inspection takes a small multiple of the parser at 1.5 million characters", () => {
     const pages = [
       `<script>${fill("devtools ")}</script>`,
       `<script>${fill("navigator.clipboard.writeText(")}</script>`,
@@ -140,8 +140,16 @@ describe("long input", () => {
       fill("<a href=x>y</a>"),
       fill(`${"A".repeat(2999)} `),
     ];
+    // Measured against parsing the same page on the same machine, so a slow or busy one does not matter. The multiple is
+    // 2 to 8; with one search per element or per start it was 27 to 180, and grew with the page.
     for (const html of pages) {
-      expect(within(2000, () => inspectHtml(html, t.href, t, emptyPageData(t.href, t.registrable))), html.slice(0, 30)).toBe(true);
+      let start = performance.now();
+      cheerio.load(html);
+      const parse = performance.now() - start;
+      start = performance.now();
+      inspectHtml(html, t.href, t, emptyPageData(t.href, t.registrable));
+      const all = performance.now() - start;
+      expect(all / Math.max(parse, 50), `${html.slice(0, 30)}: ${Math.round(all)} ms, parser ${Math.round(parse)} ms`).toBeLessThan(20);
     }
   }, 60_000);
 
