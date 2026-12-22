@@ -139,11 +139,15 @@ export class PagePool {
     return job;
   }
 
-  /** The worker has started and has the page: from now on the time for reading counts. */
+  /**
+   * Hands the page to a worker that has started: from now on the time for reading counts. Not before: a worker that
+   * ends on its first page could otherwise do so before its message that it is ready has arrived here.
+   */
   private begin(slot: Slot) {
     const job = slot.job;
     if (!job) return;
     clearTimeout(job.timer);
+    slot.worker.postMessage({ id: job.id, ...job.request });
     const left = job.by - Date.now();
     // A page that had less than the full time says nothing about the page.
     job.timer = setTimeout(() => void this.end(slot, "time limit", left < this.o.timeoutMs ? PAGE_BUSY : NOT_EVALUABLE), Math.max(0, Math.min(this.o.timeoutMs, left)));
@@ -183,7 +187,6 @@ export class PagePool {
       slot.idle = null;
       slot.job = job;
       slot.worker.ref();
-      slot.worker.postMessage({ id: job.id, ...job.request });
       if (slot.ready) this.begin(slot);
     }
   }
