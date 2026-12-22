@@ -39,7 +39,9 @@ const HARDENING = [
   // Google Chrome connects to its search engine ahead of a search (PreconnectToSearch, Prewarm), asks it for every new profile
   // which search functions there are (Aim...) and asks its autofill service about forms on a page.
   // The check needs neither, and nothing about a checked page should go there.
-  "--disable-features=AutofillServerCommunication,PreconnectToSearch,Prewarm,AimEnabled,AimServerRequestOnStartupEnabled,AimServerRequestOnIdentityChangeEnabled",
+  // It also tries https first and shows a warning of its own instead of a page that only answers over http (Https...).
+  // The check has to see the address it was given.
+  "--disable-features=AutofillServerCommunication,PreconnectToSearch,Prewarm,AimEnabled,AimServerRequestOnStartupEnabled,AimServerRequestOnIdentityChangeEnabled,HttpsUpgrades,HttpsFirstBalancedMode,HttpsFirstBalancedModeAutoEnable,HttpsFirstModeIncognito,HttpsFirstModeV2ForEngagedSites",
   // Kits hide from automated browsers via navigator.webdriver; the scan should see what a person sees.
   "--disable-blink-features=AutomationControlled",
 ];

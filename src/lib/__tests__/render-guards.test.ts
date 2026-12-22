@@ -547,7 +547,7 @@ describe.skipIf(!probe)("browser-wide user agent", () => {
     try {
       const args = (await lease.newPage()).browser().process()!.spawnargs.filter((x) => x.startsWith("--disable-features="));
       expect(args).toHaveLength(1); // Chrome takes only the last one
-      expect(args[0].split("=")[1].split(",")).toEqual(expect.arrayContaining(["AutofillServerCommunication", "PreconnectToSearch", "Prewarm", "AimEnabled", "Prerender2", "OptimizationHints"]));
+      expect(args[0].split("=")[1].split(",")).toEqual(expect.arrayContaining(["AutofillServerCommunication", "PreconnectToSearch", "Prewarm", "AimEnabled", "HttpsUpgrades", "Prerender2", "OptimizationHints"]));
     } finally {
       await lease.release();
       await configureBrowser({});
