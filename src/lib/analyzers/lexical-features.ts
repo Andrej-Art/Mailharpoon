@@ -3,6 +3,9 @@
 import { parse } from "tldts";
 import brands from "@/lib/data/brands.json";
 import lexicon from "@/lib/data/lexicon.json";
+import { anyOf, stripEdges } from "@/lib/text/linear";
+
+const isDot = anyOf(".");
 
 export const BRANDS = brands as Record<string, string[]>;
 export const KEYWORDS = lexicon.suspicious_keywords.filter((k) => k.length >= 4 && /^[\x00-\x7f]*$/.test(k));
@@ -51,7 +54,7 @@ const isDigit = (c: string) => c >= "0" && c <= "9";
 const isAlpha = (c: string) => /\p{L}/u.test(c);
 
 export function splitHost(host: string): { sld: string; suffix: string } {
-  const p = parse(host.toLowerCase().replace(/^\.+|\.+$/g, ""), { allowPrivateDomains: true });
+  const p = parse(stripEdges(host.toLowerCase(), isDot, isDot), { allowPrivateDomains: true });
   return { sld: p.domainWithoutSuffix ?? "", suffix: p.publicSuffix ?? "" };
 }
 

@@ -1,5 +1,9 @@
 import { domainToUnicode } from "node:url";
 import { parse } from "tldts";
+import { anyOf, either, isSpace, stripEdges } from "@/lib/text/linear";
+
+const QUOTE_OR_OPEN = either(anyOf("\"'<"), isSpace);
+const QUOTE_OR_CLOSE = either(anyOf("\"'>"), isSpace);
 
 export interface ParsedTarget {
   input: string;
@@ -25,7 +29,7 @@ export class InvalidUrlError extends Error {}
 const MAX_URL_LENGTH = 4096;
 
 export function parseTarget(raw: string): ParsedTarget {
-  let input = raw.trim().replace(/^["'<\s]+|["'>\s]+$/g, "");
+  let input = stripEdges(raw.trim(), QUOTE_OR_OPEN, QUOTE_OR_CLOSE);
   if (!input || input.length > MAX_URL_LENGTH) throw new InvalidUrlError("empty_or_too_long");
   // Defanged indicators from threat reports: hxxp://evil[.]com
   input = input.replace(/^hxxp/i, "http").replace(/\[\.\]/g, ".").replace(/\(\.\)/g, ".");

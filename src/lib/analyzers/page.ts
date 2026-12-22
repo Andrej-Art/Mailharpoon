@@ -3,11 +3,12 @@
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { loadHtml, PageTooComplex } from "@/lib/text/html";
+import { before, onOneLine, withoutHosts } from "@/lib/text/linear";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { challengeFlags, metaReserved, type ChallengeFlags } from "./page-flags";
-import { pageFeatures } from "./page-features";
+import { autofill, b64Index, pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
-import { pageTextLogit, pageTextWanted } from "./page-text-model";
+import { pageTextLogit, pageTextMix, pageTextWanted } from "./page-text-model";
 import { isUserContentHost, popularRank } from "./reputation";
 import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -48,6 +49,8 @@ export interface PageData {
   serverHeader: string | null;
   /** Input of the page model (page-features.ts), computed from the same document. */
   modelFeatures: number[] | null;
+  /** The page was read, but its input for the page model could not be computed: the page model counts as failed. */
+  modelInputFailed?: boolean;
   /** Log-odds of the page text model (page-text-model.ts) for the same document; null without a model. */
   textLogit: number | null;
   /** The page text model's tokens, kept only for training crawls (MH_KEEP_PAGE_TEXT=1). */
@@ -61,6 +64,21 @@ export interface PageData {
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? null;
 
 const TELEGRAM_BOT = /api\.telegram\.org\/bot|\b\d{8,10}:AA[\w-]{33}\b/;
+
+// Script techniques of phishing kits, each a test on the page's scripts (right_click_block also on the whole page).
+const RIGHT_CLICK = /oncontextmenu\s*=\s*(?:["']\s*)?return\s+false|event\.button\s*==\s*2/i;
+const TECHNIQUES: [string, (s: string) => boolean, number][] = [
+  ["telegram_exfil", (x) => /api\.telegram\.org\/bot|tg_bot_token|chat_id\s*[:=]/i.test(x), 2.6],
+  ["discord_webhook", (x) => /discord(app)?\.com\/api\/webhooks/i.test(x), 2.2],
+  ["obfuscated_js", (x) => /eval\s*\(\s*(atob|unescape|function\s*\(p,a,c,k,e)|String\.fromCharCode\((\s*\d+\s*,){20}|_0x[a-f0-9]{4,}\[/i.test(x), 0.9],
+  ["doc_write_b64", (x) => /document\.write\s*\(\s*(atob|unescape|decodeURIComponent)/i.test(x), 1.2],
+  ["right_click_block", (x) => RIGHT_CLICK.test(x), 0.5],
+  ["devtools_block", (x) => /debugger;|keyCode\s*==\s*123/i.test(x) || onOneLine(x, /devtools/gi, /open|detect/i), 0.7],
+  ["anti_bot_cloak", (x) => /navigator\.webdriver|headless|botd|ipinfo\.io|ip-api\.com|ipapi\.co/i.test(x), 0.6],
+  ["aitm_proxy", (x) => /evilginx|modlishka/i.test(x) || onOneLine(x, /\/common\/oauth2\/v2\.0\/authorize/gi, /proxy/i), 2.0],
+  ["clipboard_hijack", (x) => before(x, /navigator\.clipboard\.writeText\(/gi, ")", /powershell|cmd|mshta/i), 3.0], // "ClickFix"
+  ["email_autofill", autofill, 0.6],
+];
 
 /** A redirect target among the 100,000 most visited sites (and not user content there) is no cloaking trick. */
 function popularTarget(href: string, base: string): boolean {
@@ -161,6 +179,7 @@ interface DomNode {
   type: string;
   data?: string;
   name?: string;
+  attribs?: Record<string, string>;
   children?: DomNode[];
 }
 
@@ -189,6 +208,58 @@ export function textWithout(roots: readonly DomNode[], skip: ReadonlySet<string>
   return out.join("");
 }
 
+interface FormFields {
+  form: DomNode;
+  hasPassword: boolean;
+  hasEmail: boolean;
+  hasCard: boolean;
+}
+const FIELD_TAGS = new Set(["input", "textarea", "select"]);
+
+/**
+ * Every form in document order with what its inputs ask for, and the fields that lie in a form, read in one pass over
+ * the tree (cheerio's find compares all start nodes with each other). A form inside another one, which broken markup
+ * can produce, counts for the outer form too.
+ */
+export function formFields(roots: readonly DomNode[]): { forms: FormFields[]; inForm: Set<unknown> } {
+  const forms: (FormFields & { outer: number })[] = [];
+  const inForm = new Set<unknown>();
+  const stack: [DomNode, number][] = [];
+  for (let r = roots.length - 1; r >= 0; r--) stack.push([roots[r], -1]);
+  while (stack.length) {
+    const [node, outer] = stack.pop()!;
+    // The content of a <template> is a document of its own: a form around the template does not reach into it.
+    let at = node.type === "root" ? -1 : outer;
+    if (node.name === "form") {
+      at = forms.length;
+      forms.push({ form: node, hasPassword: false, hasEmail: false, hasCard: false, outer });
+    }
+    if (outer >= 0 && node.name !== undefined && FIELD_TAGS.has(node.name)) {
+      inForm.add(node);
+      if (node.name === "input") {
+        const f = forms[outer];
+        const x = node.attribs ?? {};
+        const a = `${x.type ?? ""} ${x.name ?? ""} ${x.autocomplete ?? ""} ${x.placeholder ?? ""}`.toLowerCase();
+        f.hasPassword ||= a.startsWith("password") || /passw|passwort|kennwort|pin\b/.test(a);
+        f.hasEmail ||= /email|e-mail|user|login|account/.test(a);
+        f.hasCard ||= /cc-number|card|cvv|cvc|kreditkarte|iban|expir/.test(a);
+      }
+    }
+    const kids = node.children ?? [];
+    for (let i = kids.length - 1; i >= 0; i--) stack.push([kids[i], at]);
+  }
+  // Inner forms come after their outer form, so one pass backwards hands everything up.
+  for (let i = forms.length - 1; i >= 0; i--) {
+    const f = forms[i];
+    if (f.outer < 0) continue;
+    const o = forms[f.outer];
+    o.hasPassword ||= f.hasPassword;
+    o.hasEmail ||= f.hasEmail;
+    o.hasCard ||= f.hasCard;
+  }
+  return { forms, inForm };
+}
+
 /**
  * Inspect one HTML document. Used for the fetched source and again for the DOM after the
  * browser ran the page's scripts. Fills `base` and returns the evidence it found.
@@ -199,7 +270,10 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   const $ = loadHtml(html);
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
-  } catch {}
+  } catch (e) {
+    console.error("page features failed", e);
+    base.modelInputFailed = true;
+  }
   base.challenge = challengeFlags(html);
   base.metaReserved = metaReserved(html);
   if (pageTextWanted() || process.env.MH_KEEP_PAGE_TEXT === "1") {
@@ -207,7 +281,10 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
       const tokens = pageTextTokens(html, finalUrl, $);
       base.textLogit = pageTextLogit(tokens);
       if (process.env.MH_KEEP_PAGE_TEXT === "1") base.textTokens = tokens;
-    } catch {}
+    } catch (e) {
+      console.error("page text failed", e);
+      if (pageTextMix() > 0) base.modelInputFailed = true;
+    }
   }
   const pageHost = reg(finalUrl);
   const isExternal = (href: string | undefined) => {
@@ -225,27 +302,25 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   base.language = $("html").attr("lang") ?? null;
 
   // Forms & credential harvesting
-  $("form").each((_, el) => {
-    const f = $(el);
-    const action = (f.attr("action") ?? "").trim();
+  const { forms, inForm } = formFields($.root().toArray() as DomNode[]);
+  for (const { form, hasPassword, hasEmail, hasCard } of forms) {
+    const action = (form.attribs?.action ?? "").trim();
     let actionDomain: string | null = null;
     try {
       actionDomain = action && !/^(javascript|mailto|data):/i.test(action) ? reg(new URL(action, finalUrl).href) : pageHost;
     } catch {}
-    const inputs = f.find("input");
-    const attrs = inputs.toArray().map((i) => `${$(i).attr("type") ?? ""} ${$(i).attr("name") ?? ""} ${$(i).attr("autocomplete") ?? ""} ${$(i).attr("placeholder") ?? ""}`.toLowerCase());
     base.forms.push({
       action: action.slice(0, 200),
       actionDomain,
-      method: (f.attr("method") ?? "get").toLowerCase(),
-      hasPassword: attrs.some((a) => a.startsWith("password") || /passw|passwort|kennwort|pin\b/.test(a)),
-      hasEmail: attrs.some((a) => /email|e-mail|user|login|account/.test(a)),
-      hasCard: attrs.some((a) => /cc-number|card|cvv|cvc|kreditkarte|iban|expir/.test(a)),
+      method: (form.attribs?.method ?? "get").toLowerCase(),
+      hasPassword,
+      hasEmail,
+      hasCard,
       external: Boolean(actionDomain && actionDomain !== pageHost),
     });
-  });
+  }
   // Password fields outside of <form> (common in JS-driven kits)
-  const loosePassword = $('input[type="password"]').filter((_, el) => $(el).closest("form").length === 0).length > 0;
+  const loosePassword = $('input[type="password"]').toArray().some((el) => !inForm.has(el));
 
   const hasPassword = loosePassword || base.forms.some((f) => f.hasPassword);
   const hasCard = base.forms.some((f) => f.hasCard);
@@ -276,7 +351,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
     }
     return false;
   };
-  const fields = $("form").find(FILLABLE_FIELDS).toArray().slice(0, MAX_FIELDS);
+  const fields = $(FILLABLE_FIELDS).toArray().filter((el) => inForm.has(el)).slice(0, MAX_FIELDS);
   const fillable = fields.some((field) => !hiddenByMarkup(field, $(field).closest("form")[0]));
   base.content = visibleText.length >= 20 || fillable;
   // "Sign in with Google / Apple / Microsoft" buttons are legitimate federated login, not impersonation.
@@ -284,10 +359,12 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   const RECAPTCHA = /\b(google\s+)?re-?captcha\b|\bgoogle(['’]s)?\s+(privacy\s+policy|terms(\s+of\s+(service|use))?|datenschutzerkl\w+|nutzungsbedingungen)/gi;
   const OAUTH = /\b(sign\s*in|log\s*in|login|continue|sign\s*up|register|anmelden|einloggen|fortfahren|weiter|registrieren)\s+(with|via|using|mit|über)\s+(google|apple|facebook|microsoft|github|gitlab|twitter|x|discord|linkedin|amazon|paypal|steam|yahoo)\b/gi;
   // The page's own address in its text ("Redirecting to https://mermaid-js.github.io/") names the platform, not a brand.
-  const ownHosts = new RegExp(`\\b(?:[a-z0-9-]+\\.)*(?:${[t.registrable, base.finalDomain].map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi");
-  const brandText = `${base.title} ${base.description} ${$("img[alt]").map((_, i) => $(i).attr("alt")).get().join(" ")} ${visibleText.slice(0, 4000)}`.replace(OAUTH, " ").replace(RECAPTCHA, " ").replace(ownHosts, " ");
+  const ownNames = [t.registrable, base.finalDomain];
+  // toArray, not cheerio's map: that one copies its result for every element.
+  const altText = $("img[alt]").toArray().map((i) => $(i).attr("alt") ?? "").join(" ");
+  const brandText = withoutHosts(`${base.title} ${base.description} ${altText} ${visibleText.slice(0, 4000)}`.replace(OAUTH, " ").replace(RECAPTCHA, " "), ownNames);
   base.pageBrands = brandsIn(brandText).filter((b) => !ownsBrand(base.finalDomain, b) && !ownsBrand(t.registrable, b));
-  const titleBrands = brandsIn(base.title.replace(ownHosts, " ")).filter((b) => base.pageBrands.includes(b));
+  const titleBrands = brandsIn(withoutHosts(base.title, ownNames)).filter((b) => base.pageBrands.includes(b));
   // Without a login or card form, the platform operator's name in the title is the platform talking (its error page, its footer).
   const operator = hostOperator(t);
   const claimedInTitle = titleBrands.filter((b) => b !== operator);
@@ -334,30 +411,18 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   if (base.hiddenIframes) s.push(signal(P, "hidden_iframe", 0.6, { count: base.hiddenIframes }));
 
   // Script-level techniques used by phishing kits
-  const scripts = $("script").map((_, el) => $(el).html() ?? "").get().join("\n");
+  const scripts = $("script").toArray().map((el) => $(el).html() ?? "").join("\n");
   base.scriptsInline = $("script:not([src])").length;
-  const techniques: [string, RegExp, number][] = [
-    ["telegram_exfil", /api\.telegram\.org\/bot|tg_bot_token|chat_id\s*[:=]/i, 2.6],
-    ["discord_webhook", /discord(app)?\.com\/api\/webhooks/i, 2.2],
-    ["obfuscated_js", /eval\s*\(\s*(atob|unescape|function\s*\(p,a,c,k,e)|String\.fromCharCode\((\s*\d+\s*,){20}|_0x[a-f0-9]{4,}\[/i, 0.9],
-    ["doc_write_b64", /document\.write\s*\(\s*(atob|unescape|decodeURIComponent)/i, 1.2],
-    ["right_click_block", /oncontextmenu\s*=\s*["']?\s*return\s+false|event\.button\s*==\s*2/i, 0.5],
-    ["devtools_block", /debugger;|devtools.*(open|detect)|keyCode\s*==\s*123/i, 0.7],
-    ["anti_bot_cloak", /navigator\.webdriver|headless|botd|ipinfo\.io|ip-api\.com|ipapi\.co/i, 0.6],
-    ["aitm_proxy", /evilginx|modlishka|\/common\/oauth2\/v2\.0\/authorize.*proxy/i, 2.0],
-    ["clipboard_hijack", /navigator\.clipboard\.writeText\([^)]*(powershell|cmd|mshta)/i, 3.0], // "ClickFix"
-    ["email_autofill", /[#?&](email|e|u|login)=[^&]*@|location\.hash.*atob/i, 0.6],
-  ];
-  for (const [id, re, w] of techniques) {
-    if (re.test(scripts) || (id === "right_click_block" && re.test(html))) {
+  for (const [id, test, w] of TECHNIQUES) {
+    if (test(scripts) || (id === "right_click_block" && test(html))) {
       base.techniques.push(id);
       // A bot address or bot token in the page is close to proof: genuine sites never send form data to a Telegram bot from the browser.
       const sure = id === "telegram_exfil" && TELEGRAM_BOT.test(scripts);
       s.push(signal(P, `tech_${id}`, sure ? 3.6 : w));
     }
   }
-  const b64Blob = html.match(/[A-Za-z0-9+/=]{3000,}/);
-  if (b64Blob && !/data:image|data:font|woff/i.test(html.slice(Math.max(0, b64Blob.index! - 40), b64Blob.index))) {
+  const b64At = b64Index(html);
+  if (b64At >= 0 && !/data:image|data:font|woff/i.test(html.slice(Math.max(0, b64At - 40), b64At))) {
     base.techniques.push("large_base64_blob");
     s.push(signal(P, "tech_large_base64_blob", 0.6));
   }
