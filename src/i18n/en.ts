@@ -112,8 +112,8 @@ export const en = {
     button: "Check",
     scanning: "Checking",
     try: "Try an example",
-    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
-    protectionNotice: "Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.",
+    // The notice Google asks for before a user relies on the protection (Web Risk "User warnings"): both kinds of error, in our own words; Google's text is only suggested.
+    limits: "No check is perfect: some dangerous pages go unrecognised, some harmless ones get flagged by mistake.",
     privacy: "Checked links are not stored. If a link is dangerous, we anonymously count only its domain for the list of current warnings. The destination is opened exclusively on our server, never on your device.",
     examples: ["Fake PayPal", "Lookalike domain", "Wikipedia"],
     tabs: { url: "Check a link", message: "Check a message", qr: "Screenshot / QR code" },

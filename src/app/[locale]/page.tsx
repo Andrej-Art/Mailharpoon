@@ -10,7 +10,6 @@ import { fill, getDict, isLocale } from "@/i18n";
 import { abs, JsonLd, REPO_URL, SITE_NAME } from "@/lib/seo";
 import { cachedTrends, trendEvidence } from "@/lib/trends/cached";
 import { defang } from "@/lib/trends/store";
-import { webRiskInUse } from "@/lib/webrisk-advisory";
 
 // Matches the trends cache, so the list in the threat box stays current.
 export const revalidate = 600;
@@ -71,12 +70,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <em>{t.hero.title2}</em>
             </h1>
             <Scanner t={t} locale={locale} />
+            {/* Google's Web Risk terms: whoever promises protection says first that it is not perfect. One sentence of our own, always. */}
             <p className="privacy">
               <i aria-hidden />
-              {t.hero.privacy}
+              {t.hero.privacy} {t.hero.limits}
             </p>
-            {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
-            {webRiskInUse() && <p className="privacy text-[12px] text-ink-faint">{t.hero.protectionNotice}</p>}
           </div>
           {/* Shown only while a permitted source or Mailharpoon's own checks fill it; an empty box would read like an error. */}
           {trends?.domains.length ? (
