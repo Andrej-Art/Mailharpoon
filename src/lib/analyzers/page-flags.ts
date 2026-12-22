@@ -29,8 +29,12 @@ export function metaReserved(html: string): boolean {
   return false;
 }
 
-const CHALLENGE_SCRIPT =
-  /<(?:script|iframe)\b[^>]{0,1000}\bsrc[ \t]*=[ \t]*["']?[^"'\s>]{0,300}(?:google\.com\/recaptcha|recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|\/cdn-cgi\/challenge-platform|arkoselabs\.com|funcaptcha\.com)/i;
+// Script and frame tags are cut out in one pass (each start reads at most 1000 characters, matches do not overlap),
+// then the source of each tag is read on its own.
+const SCRIPT_TAG = /<(?:script|iframe)\b[^>]{0,1000}/gi;
+const CHALLENGE_SRC =
+  /^[^"'\s>]{0,300}(?:google\.com\/recaptcha|recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|\/cdn-cgi\/challenge-platform|arkoselabs\.com|funcaptcha\.com)/i;
+const challengeScript = (h: string) => (h.match(SCRIPT_TAG) ?? []).some((tag) => CHALLENGE_SRC.test(attr(tag, "src")));
 const CF_CHALLENGE_OBJECT = /window\._cf_chl_opt\b/;
 const CAPTCHA_WIDGET = /\bclass[ \t]*=[ \t]*["']?[^"'>]{0,200}\b(?:g-recaptcha|h-captcha|cf-turnstile)\b/i;
 
@@ -43,5 +47,5 @@ export interface ChallengeFlags {
 
 export function challengeFlags(html: string): ChallengeFlags {
   const h = html.slice(0, SCAN);
-  return { script: CHALLENGE_SCRIPT.test(h) || CF_CHALLENGE_OBJECT.test(h), visibleCaptcha: CAPTCHA_WIDGET.test(h) };
+  return { script: challengeScript(h) || CF_CHALLENGE_OBJECT.test(h), visibleCaptcha: CAPTCHA_WIDGET.test(h) };
 }
