@@ -2,7 +2,7 @@
 // inspect what a visitor actually sees. Phishing kits often build the login form in
 // JavaScript or show scanners a harmless page (CrawlPhish, IEEE S&P 2021), which the plain
 // HTML fetch in page.ts cannot see. All browser traffic passes the vetted egress proxy.
-import type { HTTPRequest } from "puppeteer-core";
+import type { CDPSession, HTTPRequest } from "puppeteer-core";
 import { parse } from "tldts";
 import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
@@ -55,6 +55,17 @@ export interface RenderData {
   };
 }
 
+/** The first main document of a visit as the server sent it, before any script ran: what a plain fetch gets. */
+export interface FirstDocument {
+  url: string;
+  status: number;
+  headers: Record<string, string>;
+  /** Every station of the server's redirects, the document itself last. */
+  hops: { url: string; status: number; location?: string }[];
+  /** Its text, or null when it could not be received. */
+  body: string | null;
+}
+
 /**
  * Options for batch runs that collect features; all off by default, so the live scan is unchanged.
  */
@@ -77,6 +88,12 @@ export interface RenderOptions {
   countFrame?: (host: string) => boolean;
   /** Also inspect the HTML of the last main document as the server sent it (serverPage). Kept in memory only. */
   keepServerHtml?: boolean;
+  /**
+   * For a visit without a plain fetch before it: makes the page layer from the first document of this visit (null when none
+   * came), and the check goes on as if that layer had been passed in as `fetched`. The browser gets a first document only once it
+   * is complete, so one whose end does not come in time counts as not loaded.
+   */
+  plainFrom?: (first: FirstDocument | null) => Promise<LayerResult<PageData>>;
   /** Report reservations against text and data mining (reserved). */
   checkReservations?: boolean;
   /** false: no screenshot. */
@@ -107,22 +124,24 @@ const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 interface Way {
   on: HTTPRequest | null;
   last: string;
+  /** The page layer: the one passed in, or the one of plainFrom. */
+  fetched?: LayerResult<PageData>;
 }
 
 export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>, opts: RenderOptions = {}): Promise<LayerResult<RenderData>> {
-  const way: Way = { on: null, last: t.href };
+  const way: Way = { on: null, last: t.href, fetched };
   const { limitMs } = opts;
-  if (!limitMs) return look(t, fetched, opts, way);
+  if (!limitMs) return look(t, opts, way);
   // Ended here and not by the caller, because only here it is known which page is missing. The browser is still released
   // by the check itself.
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<LayerResult<RenderData>>((resolve) => {
-    timer = setTimeout(() => resolve({ layer: "render", status: "error", ms: limitMs, signals: [], note: TIMEOUT, ...unseen(t, fetched?.data?.finalUrl, way.last) }), limitMs);
+    timer = setTimeout(() => resolve({ layer: "render", status: "error", ms: limitMs, signals: [], note: TIMEOUT, ...unseen(t, way.fetched?.data?.finalUrl, way.last) }), limitMs);
   });
-  return Promise.race([look(t, fetched, opts, way), late]).finally(() => clearTimeout(timer));
+  return Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer));
 }
 
-async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
+async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
   const start = Date.now();
   if (!renderEnabled()) return { layer: "render", status: "skipped", ms: 0, signals: [], note: "unavailable" };
 
@@ -155,6 +174,7 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9,de;q=0.8" });
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
+    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token) : null;
     if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
     let truncated = false;
 
@@ -260,6 +280,9 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
       }
     }
 
+    if (opts.plainFrom) way.fetched = await opts.plainFrom(first?.() ?? null);
+    const { fetched } = way;
+
     let finalUrl = page.url();
     // A plain http target the proxy refused shows the proxy's 403, not the page.
     // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
@@ -349,6 +372,37 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
     await lease?.release();
     await proxy.close();
   }
+}
+
+/**
+ * Records the first main document of a page. Its text is taken before the browser reads it: a script that sends the visitor on
+ * at once would otherwise leave nothing to take.
+ */
+async function firstDocument(cdp: CDPSession, refusal: string): Promise<() => FirstDocument | null> {
+  const mainFrame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id;
+  const hops: FirstDocument["hops"] = [];
+  let doc: FirstDocument | null = null;
+  cdp.on("Fetch.requestPaused", (e) => {
+    void (async () => {
+      const status = e.responseStatusCode;
+      if (e.frameId !== mainFrame || doc || status === undefined) return;
+      const headers: Record<string, string> = {};
+      for (const { name, value } of e.responseHeaders ?? []) {
+        const k = name.toLowerCase();
+        headers[k] = k in headers ? `${headers[k]}, ${value}` : value;
+      }
+      if (headers[BLOCKED_HEADER] === refusal) return; // the proxy's answer, not the website's
+      const location = headers["location"];
+      const onward = status >= 300 && status < 400 && Boolean(location);
+      hops.push({ url: e.request.url, status, ...(onward ? { location } : {}) });
+      if (onward) return;
+      doc = { url: e.request.url, status, headers, hops, body: null };
+      const x = await cdp.send("Fetch.getResponseBody", { requestId: e.requestId });
+      doc.body = Buffer.from(x.body, x.base64Encoded ? "base64" : "utf8").toString("utf8").slice(0, MAX_HTML);
+    })().catch(() => {}).finally(() => cdp.send("Fetch.continueRequest", { requestId: e.requestId }).catch(() => {}));
+  });
+  await cdp.send("Fetch.enable", { patterns: [{ urlPattern: "*", resourceType: "Document", requestStage: "Response" }] });
+  return () => doc;
 }
 
 /**
