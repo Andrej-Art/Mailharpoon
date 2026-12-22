@@ -1,55 +1,26 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef } from "react";
 
 /**
- * The collage behind the hero: full-bleed plate with scanlines, a pink spot and pings on the bait,
- * the vignette that keeps the field readable, and a slow sweep. On a fine pointer the plate follows
- * the cursor a little; with reduced motion it stands still.
+ * The collage behind the hero, in layers: the plate without the bait, the sea with the boat and the
+ * harpooner rocking on the swell, three screens that flicker like old tubes, and the hook with the
+ * letter swinging from its rope, with the pink spot and the pings on the bait. The plate itself
+ * stands still; with reduced motion everything does.
  */
 export function HeroStage() {
-  const fit = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = fit.current;
-    const hero = el?.closest<HTMLElement>(".hero");
-    if (!el || !hero) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (reduce || !fine) return;
-    let raf = 0;
-    let px = 0;
-    let py = 0;
-    const move = (e: PointerEvent) => {
-      const r = hero.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      py = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      if (!raf)
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          el.style.setProperty("--px", px.toFixed(3));
-          el.style.setProperty("--py", py.toFixed(3));
-        });
-    };
-    const leave = () => {
-      el.style.setProperty("--px", "0");
-      el.style.setProperty("--py", "0");
-    };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", leave);
-    return () => {
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", leave);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
   return (
     <div className="stage" aria-hidden>
-      <div className="stage-fit" ref={fit}>
-        <Image src="/collage/stage.png" alt="" width={2016} height={1134} priority sizes="100vw" />
-        <i className="spot" />
-        <i className="ping" />
-        <i className="ping p2" />
+      <div className="stage-fit">
+        <Image className="layer-base" src="/collage/stage-base.png" alt="" width={2016} height={1134} priority sizes="100vw" />
+        <Image className="layer-sea" src="/collage/stage-sea.png" alt="" width={2016} height={734} priority sizes="100vw" />
+        <Image className="layer-screen layer-screen-1" src="/collage/stage-screen-1.png" alt="" width={390} height={170} sizes="20vw" />
+        <Image className="layer-screen layer-screen-2" src="/collage/stage-screen-2.png" alt="" width={190} height={250} sizes="10vw" />
+        <Image className="layer-screen layer-screen-3" src="/collage/stage-screen-3.png" alt="" width={176} height={420} sizes="10vw" />
+        <div className="layer-hook">
+          <Image src="/collage/stage-hook.png" alt="" width={460} height={820} priority sizes="25vw" />
+          <i className="spot" />
+          <i className="ping" />
+          <i className="ping p2" />
+        </div>
       </div>
       <div className="vignette" />
       <div className="sweep" />
