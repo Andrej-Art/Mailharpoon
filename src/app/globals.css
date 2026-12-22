@@ -247,13 +247,14 @@
   .layer-base { left: 0; top: 0; width: 100%; height: 100%; }
   /* Only the boat with the harpooner rocks; the sea around it stands still. */
   .layer-boat { left: 2.976%; top: 39.683%; width: 37.202%; height: 42.328%; transform-origin: 50% 88%; animation: rock 5.6s ease-in-out infinite alternate; }
-  /* A slow line wanders down every screen, like the refresh of an old tube. The layer is a copy of the plate; the line is drawn over it. */
+  /* A slow line wanders down every screen, like the refresh of an old tube. The layer is a copy of the plate; the line is drawn over it,
+     and the layer is clipped to the glass so the line never crosses the plastic frame. */
   .layer-screen { position: absolute; overflow: hidden; }
   .layer-screen > img { left: 0; top: 0; width: 100%; height: 100%; }
-  .layer-screen-1 { left: 9.921%; top: 0; width: 18.849%; height: 14.109%; }
-  .layer-screen-2 { left: 2.48%; top: 23.81%; width: 7.688%; height: 31.746%; }
-  .layer-screen-3 { left: 89.286%; top: 0; width: 10.714%; height: 29.101%; }
-  .layer-screen-4 { left: 91.766%; top: 29.982%; width: 8.234%; height: 33.51%; }
+  .layer-screen-1 { left: 9.921%; top: 0; width: 18.849%; height: 14.109%; clip-path: polygon(9% 0%, 91% 0%, 87% 84%, 12% 84%); }
+  .layer-screen-2 { left: 2.48%; top: 23.81%; width: 7.688%; height: 31.746%; clip-path: polygon(9% 4%, 63% 7%, 60% 96%, 7% 96%); }
+  .layer-screen-3 { left: 89.286%; top: 0; width: 10.714%; height: 29.101%; clip-path: polygon(36% 9%, 100% 7%, 100% 80%, 40% 81%); }
+  .layer-screen-4 { left: 91.766%; top: 29.982%; width: 8.234%; height: 33.51%; clip-path: polygon(40% 14%, 100% 12%, 100% 100%, 47% 100%); }
   .scan { position: absolute; left: 0; right: 0; top: -12%; height: 12%; background: linear-gradient(180deg, rgb(205 220 255 / 0) 0%, rgb(205 220 255 / 0.22) 38%, rgb(255 255 255 / 0.75) 50%, rgb(205 220 255 / 0.22) 62%, rgb(205 220 255 / 0) 100%); mix-blend-mode: screen; animation: scan 9s linear infinite; }
   .layer-screen-1 .scan { animation-duration: 8.5s; }
   .layer-screen-2 .scan { animation-duration: 11s; animation-delay: -4s; }
