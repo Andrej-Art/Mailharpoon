@@ -53,13 +53,13 @@ Eine Bezeichnung je Sache. In Klammern der Name im Code, wo es einen gibt.
 | Plattform-Modell | platform model | Modell für Seitennamen auf Hosting-Plattformen (Schicht `lexical`) |
 | Seitenmodell | page model | Modell auf Merkmalen der geladenen Seite (Schicht `pagemodel`) |
 | Seitentext-Modell | page text model | Modell auf dem Text der geladenen Seite, derzeit ausgeschaltet |
-| Wortlautmodell | wording model | Modell für den Wortlaut deutscher Nachrichten (Schicht `wording`) |
+| Wortlautmodell | wording model | Modell für den Wortlaut deutscher Nachrichten (Schicht `wording`), seit 22.12.2026 abgeschaltet |
 | KI-Schicht | AI layer | Optionale zweite Einschätzung durch ein KI-Modell (Schicht `ai`) |
 | visuelle Markenprüfung | visual brand check | Abgleich der auf dem Bildschirm gezeigten Marke mit der Domain (Schicht `visual`) |
 | Prüfung „fast“ / „deep“ | `fast` / `deep` check | Nur die Adresse, ohne Anfrage / die volle Prüfung mit Seitenabruf |
 | Unbedenklich | No risk found | Urteil (`safe`): Bewertung im unteren Bereich, keine nennenswerten Hinweise auf Phishing |
 | Verdächtig | Suspicious | Urteil (`suspicious`): Bewertung im mittleren Bereich |
-| Gefährlich | Dangerous | Urteil (`dangerous`): Bewertung im oberen Bereich oder Treffer auf einer Warnliste. Zwei Grenzen: Das Wortlautmodell allein hebt eine Nachricht höchstens auf „Verdächtig“; eine Seite auf einer Hosting-Plattform, die nach einer Marke benannt ist, deren Besitz nicht bestätigt ist, bleibt „Verdächtig“, solange sie keine Daten abfragt und kein harter Beleg vorliegt (`fusion.ts`) |
+| Gefährlich | Dangerous | Urteil (`dangerous`): Bewertung im oberen Bereich oder Treffer auf einer Warnliste. Eine Grenze: Eine Seite auf einer Hosting-Plattform, die nach einer Marke benannt ist, deren Besitz nicht bestätigt ist, bleibt „Verdächtig“, solange sie keine Daten abfragt und kein harter Beleg vorliegt (`fusion.ts`) |
 | Keine Aussage möglich | No verdict possible | Urteil (`unknown`): zu wenig geprüft, um den Link unbedenklich zu nennen. Heißt nie „sicher“ |
 | `allow` / `ask` / `deny` | `allow` / `ask` / `deny` | Entscheidung für KI-Agenten: öffnen, erst die Person fragen, nicht öffnen |
 | Link-Wächter | link guard | Hook für Claude Code, der vor dem Öffnen eines Links fragt |

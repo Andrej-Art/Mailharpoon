@@ -13,7 +13,7 @@
 ## What it does
 
 - **Checks a link** across several layers (threat lists, domain reputation, own models, brand impersonation, the live page in an isolated browser, the destination after redirects, network and TLS) and fuses the evidence into one risk score from 0 to 100 with the reasons.
-- **Checks a message**: email (ideally the full source), SMS or chat, pasted as text or as a screenshot. Scam patterns in German and English, sender authentication, and up to three links through the full link check.
+- **Checks a message**: email (ideally the full source), SMS or chat, pasted as text or as a screenshot. Scam patterns in German and English by fixed rules, sender authentication, and up to three links through the full link check.
 - **Answers AI agents** through an MCP server with `allow`, `ask` or `deny` and the reasons.
 - **Guards Claude Code**: a hook asks Mailharpoon before the agent opens a link.
 - **Shows current warnings**: a news page with consumer warnings and a list of phishing domains currently in circulation.
@@ -22,9 +22,9 @@
 
 - **Every verdict comes with its evidence.** A link result lists all checks that ran, about 40, each as OK, flagged, positive, not applicable or not checked, with the finding in words.
 - **"Not checked" is never "safe".** A check that could not run is shown as not checked. An agent gets `ask`, not `allow`, when the evidence is incomplete.
-- **Own models, no outside service needed.** The domain, platform, page and German wording models run in TypeScript inside the app. The `fast` agent check reads only the address and sends no request at all.
+- **Own models, no outside service needed.** The domain, platform and page models run in TypeScript inside the app. The `fast` agent check reads only the address and sends no request at all.
 - **AI is optional and capped.** An AI model can add a second opinion with limited weight. You choose it per task: Claude, your own model behind an OpenAI-compatible API (for example hosted in the EU), or your own classifier ([docs/ai-providers.md](docs/ai-providers.md)). Without it, every check still runs.
-- **German messages.** Rules and a dedicated wording model for current German scam types.
+- **German messages.** Fixed rules for current German scam types. The message check looks at links, the sender and known patterns; it has no wording model in use.
 - **Privacy.** Screenshots and QR codes are read in the browser; only the extracted text or link is sent for the check. Checked links and messages are not stored. Of a link rated dangerous, only its domain and the imitated brand are counted for the warnings list, without storing the address of the person who checked it. Details and what leaves the server: [Privacy](#privacy).
 - **Open source (code, MIT) and self-hostable.** The models have their own terms; see [Models](#models) and [License and attribution](#license-and-attribution).
 
@@ -103,8 +103,8 @@ Samples are small, often 100 to 200 links per set and measuring day. At that siz
 ## Limits
 
 - **False alarms exist.** The address alone often cannot tell a legitimate page on a hosting platform from a phishing page; in the weekly test the page model settles most of these cases. False alarms on home pages of little-known domains are part of the weekly test (paused for now) and are not zero.
-- **Not measured:** false alarms on harmless SMS, newsletters and shop mail. The German wording model can therefore only raise a message to "suspicious" on its own; "dangerous" always needs further evidence.
-- The wording model judges German texts of at least six words only.
+- **Not measured:** false alarms on harmless SMS, newsletters and shop mail.
+- **Message text is checked by fixed rules.** A scam worded differently from the known patterns, without a suspicious link, can go undetected. The language model for the wording of German messages has been switched off since 22 December 2026. We expect that without it fewer German scam messages are noticed. We have not measured how many fewer on the current version.
 - Text recognition is tested on rendered screenshots. Photos of a screen will do worse.
 - The link guard does not see every way a shell can reach the network. It protects an agent that is being tricked into opening a link, not one that follows hostile instructions and has a shell.
 
@@ -116,7 +116,7 @@ Samples are small, often 100 to 200 links per set and measuring day. At that siz
 | Platform model | Site names on hosting platforms | yes | [`ml/platform-model-card.json`](ml/platform-model-card.json) |
 | Page model | Gradient-boosted trees on 63 features of the loaded page; can raise a page to "suspicious" at most | yes | [`ml/page-model-card.json`](ml/page-model-card.json) |
 | Page text model | Text of the loaded page | no, switched off | [`ml/page-text-model-card.json`](ml/page-text-model-card.json) |
-| Wording model (German) | Word and character patterns of German messages; can only raise the score | yes | [`ml/message-model-card.json`](ml/message-model-card.json) |
+| Wording model (German) | Word and character patterns of German messages; switched off since 22 December 2026 | no, switched off | [`ml/message-model-card.json`](ml/message-model-card.json) |
 
 Training is in Python (`ml/`), inference in TypeScript (`src/lib/model/`). Parity tests check that the TypeScript code reproduces reference outputs generated by the Python side.
 
