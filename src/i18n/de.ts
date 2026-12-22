@@ -451,6 +451,7 @@ export const de: Dict = {
     why: "Begründung",
     noEvidence: "Es wurden keine auffälligen Merkmale festgestellt.",
     noVerdict: "Die Prüfung hatte zu wenige Signale für ein Urteil. Das heißt nicht, dass der Link sicher ist.",
+    notEvaluable: "Die Seite wurde geladen, ließ sich aber nicht auswerten: Sie ist zu umfangreich oder zu verschachtelt aufgebaut. Ihr Inhalt ist ungeprüft.",
     raises: "erhöht das Risiko",
     lowers: "senkt das Risiko",
     log: "Prüfprotokoll",

@@ -5,7 +5,7 @@ import lexicon from "@/lib/data/lexicon.json";
 import { kbBrandAt } from "./brand-kb";
 import { BRANDS } from "./lexical-features";
 import { PLATFORM_OWNERS, platformOwner } from "./platform";
-import { isUserContentHost } from "./reputation";
+import { isUserContentHost } from "./popular";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 

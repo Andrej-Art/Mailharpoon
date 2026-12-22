@@ -24,7 +24,11 @@ const nextConfig: NextConfig = {
   // Headless Chromium for the rendered page check. The package locates its compressed
   // binary by relative path, so it must stay outside the bundle and be traced explicitly.
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
-  outputFileTracingIncludes: { "/api/scan": ["./node_modules/@sparticuz/chromium/bin/**"] },
+  // The page worker (src/lib/page-worker) is started from a file of its own, built before next build.
+  outputFileTracingIncludes: {
+    "/api/scan": ["./node_modules/@sparticuz/chromium/bin/**", "./dist-worker/page-worker.cjs"],
+    "/api/mcp": ["./dist-worker/page-worker.cjs"],
+  },
   async headers() {
     return [
       // OCR engine and models: large, rarely changing, cached for a week.

@@ -18,6 +18,22 @@ vi.mock("@/lib/net/safe-fetch", async (orig) => ({
     ok: true, finalUrl: finalUrl ?? url, status: 200, hops: [], headers: {}, body, truncated: false, contentType: "text/html",
   }),
 }));
+// These tests replace parts of the page inspection, which a worker would not see: it runs in this thread here.
+vi.mock("@/lib/page-worker/client", async (orig) => {
+  const real = await orig<typeof import("@/lib/page-worker/client")>();
+  const { inspectHtml: read } = await import("@/lib/analyzers/page-inspect");
+  const { PageTooComplex: TooComplex } = await import("@/lib/text/html");
+  return {
+    ...real,
+    inspectPage: async (...args: Parameters<typeof real.inspectPage>) => {
+      try {
+        return read(...args);
+      } catch (e) {
+        throw e instanceof TooComplex ? new real.PageNotEvaluable("page_too_complex", "test") : e;
+      }
+    },
+  };
+});
 vi.mock("@/lib/analyzers/network", () => ({ analyzeNetwork: () => layer("network") }));
 vi.mock("@/lib/analyzers/reputation", async (orig) => ({
   ...(await orig<typeof import("@/lib/analyzers/reputation")>()),

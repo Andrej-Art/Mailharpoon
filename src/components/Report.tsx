@@ -18,7 +18,7 @@ import { fill, type Dict, type Locale } from "@/i18n";
 import { signalText } from "@/lib/signal-text";
 import { CheckReport } from "./CheckReport";
 import { WEB_RISK_SOURCE, webRiskAdvisory } from "@/lib/webrisk-advisory";
-import { whyNote } from "./report-why";
+import { saysNotEvaluable, whyNote } from "./report-why";
 import type { ScanState } from "./Scanner";
 
 /** The lead for a verdict that rests on Web Risk, by Google's threat type (phishing when unknown). */
@@ -197,6 +197,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
             {res && <span className="ml-1 text-ink-faint">({V.decision})</span>}
           </h2>
           {res && <p>{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
+          {res && done && !isMsg && saysNotEvaluable([...byLayer.values()]) && <p>{r.notEvaluable}</p>}
           {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
           {advisory && (
             <div className="mt-4 border border-hairline bg-surface-2 px-4 py-3 text-[14px]">
