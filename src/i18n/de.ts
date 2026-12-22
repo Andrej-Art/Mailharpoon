@@ -724,7 +724,7 @@ export const de: Dict = {
     loopTitle: "So verbessern wir die Erkennung",
     loopLead: "Phishing verändert sich ständig. Darum endet unsere Arbeit nicht mit dem Training, sondern beginnt immer wieder von vorn. Der wöchentliche Test wird gerade umgestellt und pausiert so lange.",
     loop: [
-      ["Messen", "Ein automatischer Test zieht {phishing} frische Phishing-Links und {legitimate} zufällige, wenig bekannte echte Websites, dazu 174 echte Seiten auf Hosting-Plattformen. Sperrlisten und KI sind dabei aus, gemessen wird nur die eigene Analyse."],
+      ["Messen", "Ein automatischer Test (derzeit pausiert) zieht {phishing} frische Phishing-Links und {legitimate} zufällige, wenig bekannte echte Websites, dazu 174 echte Seiten auf Hosting-Plattformen. Sperrlisten und KI sind dabei aus, gemessen wird nur die eigene Analyse."],
       ["Auswerten", "Jeder übersehene Link und jeder Fehlalarm wird einzeln untersucht: Welches Signal fehlte, welches hat überreagiert? Freigegebene Ergebnisse zeigen wir zusammengefasst auf dieser Seite. Die einzelnen Links bleiben aus Datenschutzgründen in einem privaten Archiv."],
       ["Nachschärfen", "Daraus entstehen neue Trainingsdaten, neue Marken für die Wissensbasis und fein justierte Gewichte. Trainiert wird nur mit Links, die vor der nächsten Messung liegen. So misst jeder Test an frischem Phishing, das die Modelle beim Lernen nie gesehen haben."],
       ["Absichern", "Jede Änderung durchläuft über 400 automatische Tests. Einige davon stellen sicher, dass beide Modelle in Mailharpoon genau so rechnen wie im Training."],

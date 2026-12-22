@@ -723,7 +723,7 @@ export const en = {
     loopTitle: "How we improve detection",
     loopLead: "Phishing changes constantly. That is why our work does not end with training but starts over again and again. The weekly test is being reworked and is paused until then.",
     loop: [
-      ["Measure", "An automated test draws {phishing} fresh phishing links and {legitimate} random, little-known real websites, plus 174 real pages on hosting platforms. Blocklists and AI are off, so only our own analysis is measured."],
+      ["Measure", "An automated test (currently paused) draws {phishing} fresh phishing links and {legitimate} random, little-known real websites, plus 174 real pages on hosting platforms. Blocklists and AI are off, so only our own analysis is measured."],
       ["Review", "Every missed link and every false alarm is examined individually: which signal was missing, which one overreacted? We show released results in aggregate on this page. The individual links stay in a private archive for privacy reasons."],
       ["Refine", "This produces new training data, new brands for the knowledge base and fine-tuned weights. Training only uses links older than the next test, so every test measures on fresh phishing the models have never seen."],
       ["Safeguard", "Every change passes more than 400 automated tests. Some of them make sure both models compute exactly the same inside Mailharpoon as they did in training."],
