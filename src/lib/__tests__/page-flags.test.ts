@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { challengeFlags, headersReserved, metaReserved } from "@/lib/analyzers/page-flags";
+import { challengeFlags, headersReserved, metaReserved, paywallFlag } from "@/lib/analyzers/page-flags";
 
 describe("page flags for feature collection", () => {
   it("reservations in the headers, whatever the type of the answer", () => {
@@ -27,10 +27,19 @@ describe("page flags for feature collection", () => {
     expect(challengeFlags("<p>Bitte lösen Sie das Captcha.</p>")).toEqual({ script: false, visibleCaptcha: false });
   });
 
+  it("paywall by structure, not by a word", () => {
+    expect(paywallFlag('<script type="application/ld+json">{"isAccessibleForFree": false}</script>')).toBe(true);
+    expect(paywallFlag('<script type="application/ld+json">{"isAccessibleForFree":"False"}</script>')).toBe(true);
+    expect(paywallFlag('<script src="https://cdn.tinypass.com/api/tinypass.min.js"></script>')).toBe(true);
+    expect(paywallFlag('<script type="application/ld+json">{"isAccessibleForFree": true}</script>')).toBe(false);
+    expect(paywallFlag("<p>Kein Paywall-Artikel, frei lesbar.</p>")).toBe(false);
+  });
+
   it("stays linear on long input", () => {
     const t = Date.now();
     challengeFlags("<script ".repeat(30_000));
     metaReserved("<meta ".repeat(40_000));
+    paywallFlag("<script ".repeat(30_000));
     expect(Date.now() - t).toBeLessThan(1000);
   });
 });

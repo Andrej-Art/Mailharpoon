@@ -254,6 +254,22 @@ browser("new windows are blocked at the proxy", () => {
   }, 90_000);
 });
 
+browser("facts about the main document", () => {
+  it("content type, challenge header and paywall are reported only when asked", async () => {
+    const [a, b, c] = [host("doc"), host("doc"), host("doc")];
+    page(a, { headers: { "cf-mitigated": "challenge" }, body: html(TEXT) });
+    page(b, { body: html(`${TEXT}<script type="application/ld+json">{"isAccessibleForFree": false}</script>`) });
+    page(c, { type: "text/plain", body: "plain text answer with enough words in it" });
+    const [ra, rb, rc] = await Promise.all([a, b, c].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { reportDocument: true })));
+    expect(ra.data?.document).toEqual({ contentType: "text/html; charset=utf-8", challengeHeader: true });
+    expect(rb.data?.document?.challengeHeader).toBe(false);
+    expect(rb.data?.page.paywall).toBe(true);
+    expect(rc.data?.document?.contentType ?? (rc.note as string)).toMatch(/text\/plain|not_loaded/);
+    const plain = await analyzeRender(parseTarget(`http://${a}/`));
+    expect(plain.data?.document).toBeUndefined();
+  }, 90_000);
+});
+
 browser("hardening for feature collection", () => {
   it("no new window opens", async () => {
     const [a, b] = [host("opener"), host("popup")];

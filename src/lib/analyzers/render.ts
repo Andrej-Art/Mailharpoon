@@ -35,6 +35,13 @@ export interface RenderData {
   reserved?: boolean;
   /** With maxBytes: the byte budget ran out, so later requests of the page were refused. */
   truncated?: boolean;
+  /** With reportDocument: facts about the last main document as the server sent it. */
+  document?: {
+    /** Its Content-Type header. */
+    contentType: string;
+    /** The header "cf-mitigated: challenge" (a challenge in front of the site). */
+    challengeHeader: boolean;
+  };
 }
 
 /**
@@ -67,6 +74,8 @@ export interface RenderOptions {
   noNewWindows?: boolean;
   /** At most this many bytes per page over the network; further requests are refused (truncated is set). */
   maxBytes?: number;
+  /** Report the content type and the challenge header of the main document (document). */
+  reportDocument?: boolean;
 }
 
 const MAX_REQUESTS = 250;
@@ -226,6 +235,9 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     };
     if (opts.allowNavigation) data.navigationRefused = navigationRefused;
     if (opts.maxBytes) data.truncated = truncated || proxy.bytes() > opts.maxBytes;
+    if (opts.reportDocument) {
+      data.document = { contentType: main.doc?.type ?? "", challengeHeader: /^[ \t]*challenge\b/i.test(main.headers["cf-mitigated"] ?? "") };
+    }
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
     if (opts.keepServerHtml) {
       const serverHtml = main.html ? await within(2000, main.html, "") : "";
