@@ -112,8 +112,8 @@ export const de: Dict = {
     button: "Prüfen",
     scanning: "Prüfung läuft",
     try: "Beispiel testen",
-    // Google's suggested user protection notice (Web Risk "User warnings"), shown while Web Risk is used.
-    protectionNotice: "Google bemüht sich, möglichst genaue und aktuelle Informationen über unsichere Webseiten bereitzustellen. Google kann jedoch nicht garantieren, dass diese Informationen vollständig und fehlerfrei sind: Manche riskanten Seiten werden möglicherweise nicht erkannt, und manche sicheren Seiten werden möglicherweise irrtümlich als riskant eingestuft.",
+    // The notice Google asks for before a user relies on the protection (Web Risk "User warnings"): both kinds of error, in our own words; Google's text is only suggested.
+    limits: "Keine Prüfung ist vollkommen: Manche gefährlichen Seiten werden nicht erkannt, manche harmlosen zu Unrecht markiert.",
     privacy: "Geprüfte Links werden nicht gespeichert. Ist ein Link gefährlich, zählen wir anonym nur seine Domain für die Liste aktueller Warnungen. Die Zielseite wird ausschließlich auf unserem Server geöffnet, niemals auf Ihrem Gerät.",
     examples: ["Gefälschtes PayPal", "Doppelgänger-Domain", "Wikipedia"],
     tabs: { url: "Link prüfen", message: "Nachricht prüfen", qr: "Screenshot / QR-Code" },

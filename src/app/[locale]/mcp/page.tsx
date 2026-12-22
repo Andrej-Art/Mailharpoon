@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { Band, Plate } from "@/components/Plate";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
-import { webRiskInUse } from "@/lib/webrisk-advisory";
 import { getDict, isLocale, locales } from "@/i18n";
 import { ogLocale, REPO_URL, SITE_URL } from "@/lib/seo";
 
@@ -72,7 +71,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
       <main>
         <Band image="/collage/banner-agenten.png" crumb={p.label} title={s.titles.mcp} lead={p.lead}>
           {/* Google's terms: whoever promises protection with Web Risk says first that it is not perfect. */}
-          {webRiskInUse() && <p className="small max-w-[54ch]">{t.hero.protectionNotice}</p>}
+          <p className="small max-w-[54ch]">{t.hero.limits}</p>
           <p className="flex flex-wrap items-center gap-3">
             <Link href={`/${locale}/kontakt?topic=mcp_access`} className="btn">
               {p.cta} →

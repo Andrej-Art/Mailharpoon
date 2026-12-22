@@ -120,10 +120,13 @@ describe("Web Risk warnings", () => {
     expect(sightings({ ...message, links: [link] } as unknown as Report)).toHaveLength(1);
   });
 
-  it("shows Google's protection notice word for word while Web Risk is used", () => {
-    expect(getDict("en").hero.protectionNotice).toBe(
-      "Google works to provide the most accurate and up-to-date information about unsafe web resources. However, Google cannot guarantee that its information is comprehensive and error-free: some risky sites may not be identified, and some safe sites may be identified in error.",
-    );
+  it("names both kinds of error in the notice under the field, in our own words", () => {
+    // Google's "User warnings": the notice must be visible before the protection is relied on and
+    // must say that risky pages can be missed and safe pages flagged; Google's wording is only suggested.
+    expect(getDict("de").hero.limits).toMatch(/nicht erkannt/);
+    expect(getDict("de").hero.limits).toMatch(/zu Unrecht/);
+    expect(getDict("en").hero.limits).toMatch(/unrecognised/);
+    expect(getDict("en").hero.limits).toMatch(/by mistake/);
     expect(webRiskInUse({})).toBe(false);
     expect(webRiskInUse({ GOOGLE_WEB_RISK_KEY: " " })).toBe(false);
     expect(webRiskInUse({ GOOGLE_WEB_RISK_KEY: "k" })).toBe(true);
