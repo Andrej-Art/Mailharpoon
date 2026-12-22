@@ -99,7 +99,7 @@ work in both themes. The older names (`void`, `panel`, `fg`, `muted`, `dim`, `ha
 
 ## Typography
 
-Three families, self-hosted through `next/font/google` (SIL Open Font License, notices in
+Three families, self-hosted from `src/app/fonts/` through `next/font/local` (SIL Open Font License, notices in
 `NOTICE.md` and `public/licenses/`):
 
 | Role | Family | Use |

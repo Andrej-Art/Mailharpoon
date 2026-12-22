@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Antonio, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, locales } from "@/i18n";
 import { ogImage, ogLocale, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -7,13 +6,10 @@ import { Notice } from "@/components/os/Notice";
 import { Analytics } from "@/components/Analytics";
 import { statsNoticeSentence } from "@/lib/analytics";
 import "../globals.css";
+import { fontVariables } from "../fonts/fonts";
 
 // The family type of iSecNewton: Antonio for headlines, buttons and big numbers, IBM Plex Sans for
-// running text, IBM Plex Mono for labels, crumbs, numbers and code. Self-hosted through next/font.
-const antonio = Antonio({ subsets: ["latin", "latin-ext"], weight: ["200", "300", "400", "500"], variable: "--font-antonio", display: "swap" });
-const plexSans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
-
+// running text, IBM Plex Mono for labels, crumbs, numbers and code. From our own files (src/app/fonts).
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -55,7 +51,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html suppressHydrationWarning lang={locale} className={`${antonio.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html suppressHydrationWarning lang={locale} className={fontVariables}>
       <head>
         {/* Apply a stored light/dark choice before first paint so the page never flashes. */}
         <script
