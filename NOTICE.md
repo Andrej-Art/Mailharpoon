@@ -120,8 +120,9 @@ All other dependencies are installed through npm under their own licenses (`pack
 
 ## Fonts
 
-The website serves these fonts to the browser (loaded through `next/font/google` and served from
-Mailharpoon's own origin):
+The website serves these fonts to the browser from Mailharpoon's own origin. The files are in
+`src/app/fonts/` and are not changed. Antonio is as Google Fonts serves it, IBM Plex is from IBM's
+packages `@ibm/plex-sans` 2.0.0 and `@ibm/plex-mono` 2.5.0 (both taken on 22 December 2026):
 
 - **Antonio**: Copyright 2011 The Antonio Project Authors
   (https://github.com/vernnobile/AntonioFont). License: SIL Open Font License, Version 1.1
