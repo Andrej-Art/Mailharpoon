@@ -73,6 +73,8 @@ export interface RenderOptions {
   navigationCheckMs?: number;
   /** Requests to these hosts (e.g. a fixed list of advertising and analytics hosts) are not made. */
   blockHost?: (host: string, navigation: boolean) => boolean;
+  /** Which frames are asked for password fields, by their host; without it all are. Nothing else is read from frames. */
+  countFrame?: (host: string) => boolean;
   /** Also inspect the HTML of the last main document as the server sent it (serverPage). Kept in memory only. */
   keepServerHtml?: boolean;
   /** Report reservations against text and data mining (reserved). */
@@ -282,7 +284,7 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
     let passwordFields = 0;
     let silentFrames = 0;
     // Empty frames can hold an evaluation for 30 s, so only loaded frames count, all asked at once within one budget.
-    const frames = page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10);
+    const frames = page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url()) && (f === page.mainFrame() || !opts.countFrame || opts.countFrame(hostOf(f.url())))).slice(0, 10);
     const inFrame = (els: Element[]) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length;
     for (const found of await Promise.all(frames.map((f) => within<number | null>(FRAMES_MS, f.$$eval('input[type="password"]', inFrame).catch(() => 0), null)))) {
       if (found === null) silentFrames++;
