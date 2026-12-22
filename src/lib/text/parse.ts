@@ -3,7 +3,11 @@
 import type * as cheerio from "cheerio";
 import { parse as parseDomain } from "tldts";
 import { unwrapUrl } from "@/lib/analyzers/unwrap";
+import { angleAddress, anyOf, before, either, isSpace, stripEdges } from "./linear";
 import { loadHtml, PageTooComplex } from "./html";
+
+const QUOTE_OR_SPACE = either(anyOf("\"'"), isSpace);
+const TRAILING_PUNCT = anyOf(".,;:!?…");
 
 export interface Address {
   name: string;
@@ -58,10 +62,10 @@ function decodeQuotedPrintable(s: string): string {
 export function parseAddress(raw: string | undefined): Address | null {
   if (!raw) return null;
   const v = decodeEncodedWords(raw).trim();
-  const m = v.match(/^(.*?)<\s*([^>\s]+@[^>\s]+)\s*>/) ?? v.match(/^()([^\s<>]+@[^\s<>]+)/);
+  const m = angleAddress(v) ?? v.match(/^()([^\s<>]+@[^\s<>]+)/)?.slice(1);
   if (!m) return null;
-  const address = m[2].toLowerCase().replace(/^mailto:/, "");
-  return { name: m[1].replace(/^["'\s]+|["'\s]+$/g, ""), address, domain: address.split("@")[1] ?? "" };
+  const address = m[1].toLowerCase().replace(/^mailto:/, "");
+  return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
 }
 
 /** Split "Header: value" lines (with folded continuations) from the body. */
@@ -142,7 +146,7 @@ export function extractUrls(raw: string): string[] {
   const text = raw.slice(0, MAX_SCAN_CHARS).replace(/\[\.\]|\(\.\)|\{\.\}/g, ".").replace(/\bhxxp/gi, "http");
   const out = new Set<string>();
   for (const m of text.matchAll(URL_RE)) {
-    let u = m[0].replace(/[.,;:!?…]+$/, "");
+    let u = stripEdges(m[0], null, TRAILING_PUNCT);
     if (!/^https?:\/\//i.test(u)) u = `http://${u}`;
     try {
       const host = new URL(u).hostname;
@@ -220,7 +224,7 @@ export function parseMessage(raw: string): ParsedMessage {
   }
 
   // Pasted HTML without headers
-  if (/<a\s[^>]*href=/i.test(input)) {
+  if (before(input, /<a\s/gi, ">", /href=/i)) {
     const { text, links, incomplete } = htmlToText(input);
     const extra = extractUrls(text).filter((u) => !links.some((l) => l.url === u)).map((url) => ({ url }));
     return { ...emptyText(text, [...links, ...extra]), ...(incomplete ? { incomplete } : {}) };

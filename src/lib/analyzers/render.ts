@@ -11,7 +11,7 @@ import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "
 import { PageTooComplex } from "@/lib/text/html";
 import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
-import { signal, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 
 export interface RenderData {
@@ -98,6 +98,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
   });
   let lease: Lease | null = null;
   let stage = "launch";
+  let onScreen = false;
   try {
     lease = await acquireBrowser(proxy.url);
     stage = "context";
@@ -194,6 +195,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
     if (!/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "not_loaded" };
 
+    // From here on the page is on screen: a failure means the visible page was not read.
+    onScreen = true;
     const html = (await within(2000, page.content(), "")).slice(0, MAX_HTML);
     let passwordFields = 0;
     // Empty frames can hold an evaluation for 30 s, so only loaded frames count and each gets a short budget.
@@ -241,9 +244,10 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
   } catch (e) {
     // The browser showed a page that could not be read (withEvidence: never "safe" on the fetched page alone).
     if (e instanceof PageTooComplex) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: e.message };
-    // Server log only; the report just says the check was unavailable.
-    console.error(`render failed at ${stage}`, e);
-    return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "failed" };
+    // Server log only; the report just says the check was unavailable. Without a page on screen the fetched page still
+    // counts; once it was there, what the visitor sees was not read, and the check is never "safe" (LAYER_FAILED).
+    console.error(`render failed at ${stage}${onScreen ? ", page on screen" : ""}`, e);
+    return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: onScreen ? LAYER_FAILED : "failed" };
   } finally {
     await lease?.release();
     await proxy.close();

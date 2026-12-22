@@ -3,6 +3,7 @@ long input, and the page fixtures give exactly the values in src/lib/model/page-
 Twin of src/lib/__tests__/page-features-scan.test.ts (same pieces, same seed). Run: python3 ml/test_page_scanners.py"""
 
 import json
+import re
 import time
 import unittest
 from pathlib import Path
@@ -66,6 +67,20 @@ class Scanners(unittest.TestCase):
             self.assertEqual(pf.b64_index(s), m.start() if m else -1)
 
 
+class AntiAnalysis(unittest.TestCase):
+    def test_same_matches_as_with_two_runs_of_spaces(self):
+        ws = pf.WS
+        old = re.compile("oncontextmenu" + ws + "*=" + ws + "*[\"']?" + ws + "*return" + ws + r"+false|event\.button" + ws + "*==" + ws + "*2|debugger;|keyCode"
+                         + ws + "*==" + ws + "*123", pf.F)
+        parts = ["oncontextmenu", "=", " ", "\t", '"', "'", "return", " false", "return false", "event.button==2", "keyCode", "== 123", "x"]
+        r, found = rng(19), 0
+        for _ in range(8000):
+            s = "oncontextmenu" * (r() < 0.5) + "".join(parts[int(r() * len(parts))] for _ in range(int(r() * 8)))
+            self.assertEqual(bool(pf.TECH_ANTI.search(s)), bool(old.search(s)), s)
+            found += bool(old.search(s))
+        self.assertGreater(found, 300)
+
+
 class Fixtures(unittest.TestCase):
     def test_page_parity_values_unchanged(self):
         root = Path(__file__).resolve().parent
@@ -84,7 +99,8 @@ class LongInput(unittest.TestCase):
 
         pages = [fill("<script/src="), fill("<a "), fill('<a "'), fill("<!--"), fill("<style>"), fill("<svg>"), fill("<title>"),
                  fill("<"), "<script>" + fill("location.hash ") + "</script>", "<script>" + fill("#e=x ") + "</script>",
-                 fill("A" * 2999 + " ")]
+                 fill("A" * 2999 + " "), "<script>" + fill("oncontextmenu=" + " " * 2000) + "</script>",
+                 '<a href="x' + " " * n + 'x">y</a>', '<a href="//a' + "." * n + 'b">y</a>']
         for html in pages:
             t = time.monotonic()
             pf.page_features(html, "https://example.com/")

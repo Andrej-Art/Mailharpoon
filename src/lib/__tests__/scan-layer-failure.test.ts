@@ -6,6 +6,7 @@ import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
 let body = "";
 let finalUrl: string | null = null;
 let throws: Layer | null = null;
+let inputThrows: "features" | "text" | null = null;
 let add: Partial<Record<Layer, Signal[]>> = {};
 const layer = async (name: Layer): Promise<LayerResult> => {
   if (throws === name) throw new RangeError("Maximum call stack size exceeded");
@@ -50,7 +51,29 @@ vi.mock("@/lib/analyzers/page-flags", async (orig) => {
   };
 });
 
+vi.mock("@/lib/analyzers/page-features", async (orig) => {
+  const real = await orig<typeof import("@/lib/analyzers/page-features")>();
+  return {
+    ...real,
+    pageFeatures: (h: string, u: string) => {
+      if (inputThrows === "features") throw new Error("unexpected");
+      return real.pageFeatures(h, u);
+    },
+  };
+});
+let textCounts = false;
+vi.mock("@/lib/analyzers/page-text-model", async (orig) => ({
+  ...(await orig<typeof import("@/lib/analyzers/page-text-model")>()),
+  pageTextWanted: () => textCounts || inputThrows === "text",
+  pageTextMix: () => (textCounts ? 0.3 : 0),
+  pageTextLogit: () => {
+    if (inputThrows === "text") throw new Error("unexpected");
+    return null;
+  },
+}));
+
 const { runScan } = await import("@/lib/scan");
+const { agentVerdict } = await import("@/lib/mcp/agent-verdict");
 const { runMessageScan } = await import("@/lib/scan-message");
 const { inspectHtml, emptyPageData, textWithout } = await import("@/lib/analyzers/page");
 const { loadHtml, MAX_NESTING, PageTooComplex } = await import("@/lib/text/html");
@@ -66,6 +89,8 @@ afterEach(() => {
   body = "";
   finalUrl = null;
   throws = null;
+  inputThrows = null;
+  textCounts = false;
   add = {};
   intelTargets.length = 0;
   vi.unstubAllEnvs();
@@ -122,6 +147,45 @@ describe("runScan: a layer that throws", () => {
     throws = "page";
     await scan();
     expect(intelTargets).toEqual([["https://elsewhere.example/"]]);
+  });
+});
+
+describe("a page that was read without input for the page model", () => {
+  const agent = (r: Awaited<ReturnType<typeof scan>>) =>
+    agentVerdict({ result: r.result, layers: r.layers, depth: "deep", locale: "en", checkedUrl: "https://small-shop.example/", domain: "small-shop.example" });
+
+  it("control: complete", async () => {
+    body = SHOP;
+    const r = await scan();
+    expect(find(r, "pagemodel")?.status).toBe("ok");
+    expect(agent(r)).toMatchObject({ decision: "allow", complete: true });
+  });
+
+  it("features: the page model counts as failed, never safe, never allow", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    body = SHOP;
+    inputThrows = "features";
+    const r = await scan();
+    expect(find(r, "page")?.status).toBe("ok");
+    expect(find(r, "pagemodel")).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(r.result.verdict).toBe("unknown");
+    expect(agent(r)).toMatchObject({ decision: "ask", complete: false });
+  });
+
+  it("text: only when the text counts in the model", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    body = SHOP;
+    inputThrows = "text";
+    expect((await scan()).result.verdict).toBe("safe");
+    textCounts = true;
+    const r = await scan();
+    expect(find(r, "pagemodel")).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(r.result.verdict).toBe("unknown");
+  });
+
+  it("a page that is too complex leaves the answer incomplete", async () => {
+    body = "<div>".repeat(5_000);
+    expect(agent(await scan())).toMatchObject({ decision: "ask", complete: false });
   });
 });
 

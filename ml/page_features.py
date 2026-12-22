@@ -131,7 +131,8 @@ SITE_WORDS = re.compile(
 
 TECH_EXFIL = re.compile(r"api\.telegram\.org/bot|tg_bot_token|chat_id" + WS + r"*[:=]|discord(app)?\.com/api/webhooks", F)
 TECH_OBF = re.compile(r"eval" + WS + r"*\(" + WS + r"*(atob|unescape|function" + WS + r"*\(p,a,c,k,e)|String\.fromCharCode\((" + WS + r"*\d+" + WS + r"*,){20}|_0x[a-f0-9]{4,}\[|document\.write" + WS + r"*\(" + WS + r"*(atob|unescape|decodeURIComponent)", F)
-TECH_ANTI = re.compile(r"oncontextmenu" + WS + r"*=" + WS + r"*[\"']?" + WS + r"*return" + WS + r"+false|event\.button" + WS + r"*==" + WS + r"*2|debugger;|keyCode" + WS + r"*==" + WS + r"*123", F)
+# "=", then an optional quote, then "return": one run of spaces either side of the quote (mirrored in TypeScript).
+TECH_ANTI = re.compile(r"oncontextmenu" + WS + r"*=" + WS + r"*(?:[\"']" + WS + r"*)?return" + WS + r"+false|event\.button" + WS + r"*==" + WS + r"*2|debugger;|keyCode" + WS + r"*==" + WS + r"*123", F)
 TECH_BOT = re.compile(r"navigator\.webdriver|headless|botd|ipinfo\.io|ip-api\.com|ipapi\.co|api\.ipify", F)
 TECH_AUTOFILL = re.compile(r"[#?&](email|e|u|login)=[^&]*@|location\.hash.*atob", F)
 JS_REDIRECT = re.compile(r"location\.(href|replace)|window\.location" + WS + "*=", F)

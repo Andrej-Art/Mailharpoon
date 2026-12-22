@@ -4,6 +4,7 @@
 // they match exactly like their Python counterparts (re.ASCII). Lengths count code points.
 import { parse } from "tldts";
 import { BRANDS } from "./lexical-features";
+import { anyOf, stripEdges } from "@/lib/text/linear";
 
 export const PAGE_FEATURE_NAMES = [
   "html_len_log",
@@ -104,7 +105,9 @@ const TECH_EXFIL = re(`api\\.telegram\\.org/bot|tg_bot_token|chat_id${WS}*[:=]|d
 const TECH_OBF = re(
   `eval${WS}*\\(${WS}*(atob|unescape|function${WS}*\\(p,a,c,k,e)|String\\.fromCharCode\\((${WS}*\\d+${WS}*,){20}|_0x[a-f0-9]{4,}\\[|document\\.write${WS}*\\(${WS}*(atob|unescape|decodeURIComponent)`,
 );
-const TECH_ANTI = re(`oncontextmenu${WS}*=${WS}*["']?${WS}*return${WS}+false|event\\.button${WS}*==${WS}*2|debugger;|keyCode${WS}*==${WS}*123`);
+// "=", then an optional quote, then "return", with spaces between: one run of spaces either side of the quote, so a
+// long run of spaces is not split in every possible way.
+const TECH_ANTI = re(`oncontextmenu${WS}*=${WS}*(?:["']${WS}*)?return${WS}+false|event\\.button${WS}*==${WS}*2|debugger;|keyCode${WS}*==${WS}*123`);
 const TECH_BOT = /navigator\.webdriver|headless|botd|ipinfo\.io|ip-api\.com|ipapi\.co|api\.ipify/i;
 const TECH_AUTOFILL = /[#?&](email|e|u|login)=[^&]*@|location\.hash.*atob/i;
 const JS_REDIRECT = re(`location\\.(href|replace)|window\\.location${WS}*=`);
@@ -274,7 +277,7 @@ function blank(s: string, spans: Span[]): string {
 }
 
 /** RE_B64: the index of the first run of at least 3000 base64 characters, or -1. */
-function b64Index(s: string): number {
+export function b64Index(s: string): number {
   let run = 0;
   for (let i = 0; i < s.length; i++) {
     const c = s.charCodeAt(i);
@@ -289,7 +292,7 @@ const AUTOFILL_KEY = /[#?&](?:email|e|u|login)=/gi;
 const LOCATION_HASH = /location\.hash/gi;
 const LINE_END = /[\n\r\u2028\u2029]/g; // where "." of a regular expression stops
 /** TECH_AUTOFILL.test(s): a key followed by "@" before the next "&", or "location.hash" and later "atob" on one line. */
-function autofill(s: string): boolean {
+export function autofill(s: string): boolean {
   let at = -2;
   let amp = -2;
   for (const m of s.matchAll(AUTOFILL_KEY)) {
@@ -339,10 +342,12 @@ function cpSlice(s: string, n: number): string {
   return s;
 }
 
-const trim = (s: string) => s.replace(/^[ \t\n\r\f]+|[ \t\n\r\f]+$/g, "");
+const WS_CHAR = anyOf(" \t\n\r\f");
+const isDot = anyOf(".");
+const trim = (s: string) => stripEdges(s, WS_CHAR, WS_CHAR);
 
 export function registrableOf(host: string): string {
-  let h = host.toLowerCase().replace(/^\.+|\.+$/g, "");
+  let h = stripEdges(host.toLowerCase(), isDot, isDot);
   if (h.includes("@")) h = h.slice(h.lastIndexOf("@") + 1);
   h = h.split(":")[0];
   const p = parse(h, { allowPrivateDomains: true });
@@ -350,7 +355,7 @@ export function registrableOf(host: string): string {
 }
 
 function sldOf(host: string): string {
-  const p = parse(host.toLowerCase().replace(/^\.+|\.+$/g, ""), { allowPrivateDomains: true });
+  const p = parse(stripEdges(host.toLowerCase(), isDot, isDot), { allowPrivateDomains: true });
   return p.domain && p.publicSuffix ? (p.domainWithoutSuffix ?? "") : "";
 }
 

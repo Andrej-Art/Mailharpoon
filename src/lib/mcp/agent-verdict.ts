@@ -10,7 +10,7 @@ import type { AiVerdict } from "@/lib/analyzers/ai";
 import { clearedByReputation, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import type { Layer, LayerResult } from "@/lib/analyzers/types";
+import { LAYER_FAILED, type Layer, type LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
 import { listsChecked, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
@@ -209,6 +209,8 @@ export function agentVerdict(input: {
     const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
     extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
   }
+  // A layer failed, or the page could not be evaluated (and the browser did not read it either): not complete.
+  if (layers.some((l) => l.note === LAYER_FAILED || (l.note === "page_too_complex" && (l.layer === "render" || !loaded)))) complete = false;
   // A threat list that is set up but could not be asked (a failed lookup, or the daily Web Risk
   // budget) leaves the check incomplete: "not checked" is never "safe" (analyzers/intel.ts).
   // withEvidence (fusion.ts) has already made such a verdict "unknown"; a fast check or a caller

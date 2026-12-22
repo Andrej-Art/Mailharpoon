@@ -11,7 +11,7 @@ import type { PageData } from "./page";
 import { PAGE_FEATURE_NAMES } from "./page-features";
 import { pageTextMix } from "./page-text-model";
 import type { RenderData } from "./render";
-import { signal, type LayerResult } from "./types";
+import { LAYER_FAILED, signal, type LayerResult } from "./types";
 
 type PageTreeModel = Pick<TreeModel, "baseline" | "trees"> & { version: number; features: string[] };
 const M = model as unknown as PageTreeModel;
@@ -53,7 +53,11 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   const renderedPage = render?.status === "ok" && render.data?.page.modelFeatures ? render.data.page : null;
   const fetchedPage = page?.status === "ok" && page.data?.fetched && page.data.modelFeatures ? page.data : null;
   const doc = renderedPage ?? fetchedPage;
-  if (!doc?.modelFeatures) return { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
+  if (!doc?.modelFeatures || doc.modelInputFailed) {
+    // A page that was read but gave the model nothing is a missing check, not a page without a model.
+    const failed = (render?.status === "ok" && render.data?.page.modelInputFailed) || (page?.status === "ok" && page.data?.modelInputFailed);
+    return failed ? { layer: P, status: "error", ms: 0, signals: [], note: LAYER_FAILED } : { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
+  }
   const features = predictPage(doc.modelFeatures);
   const text = doc.textLogit ?? null;
   const m = text === null ? 0 : pageTextMix();
