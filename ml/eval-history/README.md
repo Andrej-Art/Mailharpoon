@@ -16,5 +16,5 @@ verdict (`unknown`).
 ## Breaks in the series
 
 - **From Mailharpoon#104 on:** the browser check waits for the page a visitor ends on; if that page
-  does not come, it ends as `not_loaded` and the page counts as not read. Detection, false alarms and
-  the browser counts are not comparable with runs before it.
+  does not come, it ends as `not_loaded` and the page counts as not read. Detection and
+  false alarms are not comparable with runs before it, and no run before it counted `not_loaded`.

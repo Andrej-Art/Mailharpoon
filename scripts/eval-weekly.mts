@@ -232,7 +232,7 @@ const intervals = metrics.map((m) => {
 const notes = [
   `single run, new population (${POPULATION}), not comparable with earlier runs`,
   "Phishing domains may overlap with training data; not checked.",
-  "Break in the series from Mailharpoon#104 on: the browser check waits for the page a visitor ends on and otherwise ends as not_loaded. Detection, false alarms and the browser counts are not comparable with runs before it.",
+  "Break in the series from Mailharpoon#104 on: the browser check waits for the page a visitor ends on and otherwise ends as not_loaded. Detection and false alarms are not comparable with runs before it, and no run before it counted not_loaded.",
 ];
 // How the browser checks ended: read, read only at the second try, with frames that did not answer, or not at all.
 const browser = { phish: countOutcomes(outcomes.phish), legit: countOutcomes(outcomes.legit), platform: countOutcomes(outcomes.platform) };
