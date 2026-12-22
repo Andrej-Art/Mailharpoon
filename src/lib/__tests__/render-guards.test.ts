@@ -499,6 +499,19 @@ browser("hardening for feature collection", () => {
   }, 90_000);
 });
 
+describe.skipIf(!probe)("a website without encryption", () => {
+  // A public name: for names like *.example the browser never tries https first. Only the local proxy answers here.
+  it("is loaded as its address says, directly and after a redirect", async () => {
+    page("www.example.com", { body: html(TEXT) });
+    const direct = await analyzeRender(parseTarget("http://www.example.com/a"));
+    expect([direct.status, direct.note, direct.data?.finalUrl, direct.data?.page.content]).toEqual(["ok", undefined, "http://www.example.com/a", true]);
+    const a = host("to-http");
+    page(a, { status: 302, headers: { location: "http://www.example.com/b" } });
+    const after = await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => true, noNewWindows: true });
+    expect([after.status, after.note, after.data?.finalUrl]).toEqual(["ok", undefined, "http://www.example.com/b"]);
+  }, 90_000);
+});
+
 describe.skipIf(!probe)("the browser on its own", () => {
   it("asks for nothing the page did not ask for, also with a sign-in form on it", async () => {
     const a = host("quiet");
