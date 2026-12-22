@@ -33,13 +33,16 @@ export interface RenderData {
   reread?: boolean;
   /** With keepServerHtml: the same inspection on the HTML the server sent for the last main document, before any script ran. */
   serverPage?: PageData;
-  /** With keepServerHtml: why that HTML could not be read (types.ts, notEvaluated); the rest of the check stands. */
+  /** With keepServerHtml: why that HTML could not be read (types.ts, notEvaluated, or "not_received"); the rest of the check stands. */
   serverPageNote?: string;
   /** Frames that did not say in time whether they show a password field. */
   silentFrames?: number;
   /** With allowNavigation: a navigation of the main window was refused, so the page shown is where it stopped. */
   navigationRefused?: boolean;
-  /** With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. */
+  /**
+   * With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. Also true
+   * when the server's HTML was to be read and could not be: what cannot be checked counts as reserved.
+   */
   reserved?: boolean;
   /** With maxBytes: the byte budget ran out, so later requests of the page were refused. */
   truncated?: boolean;
@@ -183,7 +186,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     });
     // The main document as it last arrived: after a timeout of goto, its status and type still tell
     // whether the page that is on screen came with a 2xx HTML answer.
-    const main: { doc: { status: number; type: string } | null; headers: Record<string, string>; html: Promise<string> | null } = {
+    const main: { doc: { status: number; type: string } | null; headers: Record<string, string>; html: Promise<string | null> | null } = {
       doc: null, headers: {}, html: null,
     };
     page.on("response", (r) => {
@@ -191,7 +194,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
         main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
         main.headers = r.headers();
         // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
-        if (opts.keepServerHtml && (r.status() < 300 || r.status() >= 400)) main.html = r.text().then((x) => x.slice(0, MAX_HTML), () => "");
+        if (opts.keepServerHtml && (r.status() < 300 || r.status() >= 400)) main.html = r.text().then((x) => x.slice(0, MAX_HTML), () => null);
       }
     });
     // It ends with its page on screen, with a failure, or without a page (a download, 204). A page may change its own
@@ -297,7 +300,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     }
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
     if (opts.keepServerHtml) {
-      const serverHtml = main.html ? await within(2000, main.html, "") : "";
+      const serverHtml = main.html ? await within(2000, main.html, null) : null;
+      if (serverHtml === null) data.serverPageNote = "not_received";
       if (serverHtml) {
         const served: PageData = { ...emptyPageData(finalUrl, finalDomain), fetched: true, status: main.doc?.status ?? null };
         try {
@@ -309,6 +313,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
           data.serverPageNote = e.note;
         }
       }
+      if (opts.checkReservations && data.serverPageNote) data.reserved = true;
     }
     return { layer: "render", status: "ok", ms: Date.now() - start, signals: renderSignals(t, fetched, data, found), data };
   } catch (e) {

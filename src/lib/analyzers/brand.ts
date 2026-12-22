@@ -76,7 +76,7 @@ export function ownsBrand(registrable: string, brand: string): boolean {
   return (BRANDS[brand]?.includes(registrable) ?? false) || platformOwner(registrable) === brand || kbBrandAt(brand, registrable);
 }
 
-/** Are both domains official sites of one brand (paypal.com and paypal.de)? */
+/** Are both domains official sites of one brand (amazon.com and amazon.de)? */
 export function sameOwner(a: string, b: string): boolean {
   const brands = new Set([...Object.keys(BRANDS), OFFICIAL.get(a), platformOwner(a)].filter((x): x is string => Boolean(x)));
   return [...brands].some((brand) => ownsBrand(a, brand) && ownsBrand(b, brand));

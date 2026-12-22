@@ -278,6 +278,17 @@ browser("blocked hosts, server HTML and reservations", () => {
     expect(r.data?.serverPage).toBeUndefined();
   }, 90_000);
 
+  it("a reservation that cannot be checked counts as set", async () => {
+    const [a, b] = [host("deep"), host("plain")];
+    // The script removes the tag, so only the server's HTML has it.
+    page(a, { body: `<meta name="robots" content="noai">${"<b>".repeat(3000)}<script>document.head.innerHTML = ""; document.body.innerHTML = "${TEXT}";</script>` });
+    page(b, { body: html(TEXT) });
+    const [ra, rb] = await Promise.all([a, b].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { keepServerHtml: true, checkReservations: true })));
+    expect(ra).toMatchObject({ status: "ok", data: { reserved: true, serverPageNote: "page_too_complex" } });
+    expect(rb).toMatchObject({ status: "ok", data: { reserved: false } });
+    expect(rb.data?.serverPageNote).toBeUndefined();
+  }, 90_000);
+
   it("reservations in a header or a meta tag", async () => {
     const [a, b, c] = [host("res"), host("res"), host("res")];
     page(a, { headers: { "x-robots-tag": "noai" }, body: html(TEXT) });
