@@ -33,6 +33,11 @@ export const severityOf = (w: number): Severity =>
 
 /** Note of a layer that threw: its evidence is missing, so the check is never "safe" (withEvidence). */
 export const LAYER_FAILED = "layer_failed";
+/** Notes of a page that was there but not read: nested too deeply, its reading was stopped, or no worker was free (src/lib/page-worker). */
+export const PAGE_TOO_COMPLEX = "page_too_complex";
+export const NOT_EVALUABLE = "not_evaluable";
+export const PAGE_BUSY = "page_busy";
+export const notEvaluated = (note: string | undefined) => note === PAGE_TOO_COMPLEX || note === NOT_EVALUABLE || note === PAGE_BUSY;
 
 export const signal = (layer: Layer, id: string, weight: number, params?: Signal["params"]): Signal => ({
   layer,

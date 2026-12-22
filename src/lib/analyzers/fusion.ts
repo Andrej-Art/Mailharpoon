@@ -5,7 +5,7 @@ import { sigmoid } from "./domain-model";
 import { forwardsElsewhere } from "./forwarding";
 import type { PageData } from "./page";
 import type { RenderData } from "./render";
-import { LAYER_FAILED, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, notEvaluated, type LayerResult, type Signal } from "./types";
 
 /** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
 export type Verdict = "safe" | "suspicious" | "dangerous" | "unknown";
@@ -209,6 +209,15 @@ export function pageRead(layers: LayerResult[]): boolean {
 }
 
 /**
+ * The page was there, but no statement about it is possible: what the browser showed, or the fetched page without one.
+ * The answer is the layer's note (types.ts), or undefined.
+ */
+export function pageNotEvaluated(layers: LayerResult[]): string | undefined {
+  const note = (name: string) => [layers.find((l) => l.layer === name)?.note].find(notEvaluated);
+  return note("render") ?? (pageRead(layers) ? undefined : note("page"));
+}
+
+/**
  * A link that carries the address of another site and may only forward to it: in a parameter, the
  * fragment or the path, with or without a scheme, encoded or in Base64 (forwarding.ts).
  */
@@ -232,13 +241,14 @@ export function clearedByReputation(layers: LayerResult[], url?: string): boolea
  */
 export function withEvidence(result: Fused, layers: LayerResult[], url?: string): Fused {
   if (result.verdict !== "safe") return result;
-  // A layer that threw may have held the evidence against the site, whatever the others say.
-  const failed = layers.some((l) => l.note === LAYER_FAILED);
+  // A layer that threw may have held the evidence against the site, whatever the others say. The same holds for a page
+  // that was there but could not be evaluated, unless the browser read it.
+  const failed = layers.some((l) => l.note === LAYER_FAILED) || pageNotEvaluated(layers) !== undefined;
   if (!failed && clearedByReputation(layers, url)) return result;
   // Google Web Risk is set up but could not be asked (a failed lookup, or the daily budget): the
   // page is not "safe" on its content alone, only when its reputation clears it.
   if (webRiskUnchecked(layers)) return { ...result, verdict: "unknown", confidence: "low", listsUnchecked: true };
-  if (!failed && pageRead(layers) && !layers.some((l) => l.layer === "render" && l.note === "page_too_complex")) return result;
+  if (!failed && pageRead(layers)) return result;
   return { ...result, verdict: "unknown", confidence: "low" };
 }
 

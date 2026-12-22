@@ -8,6 +8,7 @@ let finalUrl: string | null = null;
 let throws: Layer | null = null;
 let inputThrows: "features" | "text" | null = null;
 let add: Partial<Record<Layer, Signal[]>> = {};
+const readings: unknown[] = [];
 const layer = async (name: Layer): Promise<LayerResult> => {
   if (throws === name) throw new RangeError("Maximum call stack size exceeded");
   return { layer: name, status: "ok", ms: 1, signals: add[name] ?? [] };
@@ -18,6 +19,23 @@ vi.mock("@/lib/net/safe-fetch", async (orig) => ({
     ok: true, finalUrl: finalUrl ?? url, status: 200, hops: [], headers: {}, body, truncated: false, contentType: "text/html",
   }),
 }));
+// These tests replace parts of the page inspection, which a worker would not see: it runs in this thread here.
+vi.mock("@/lib/page-worker/client", async (orig) => {
+  const real = await orig<typeof import("@/lib/page-worker/client")>();
+  const { inspectHtml: read } = await import("@/lib/analyzers/page-inspect");
+  const { PageTooComplex: TooComplex } = await import("@/lib/text/html");
+  return {
+    ...real,
+    inspectPage: async (...[html, url, target, base, reading]: Parameters<typeof real.inspectPage>) => {
+      readings.push(reading);
+      try {
+        return read(html, url, target, base);
+      } catch (e) {
+        throw e instanceof TooComplex ? new real.PageNotEvaluable("page_too_complex", "test") : e;
+      }
+    },
+  };
+});
 vi.mock("@/lib/analyzers/network", () => ({ analyzeNetwork: () => layer("network") }));
 vi.mock("@/lib/analyzers/reputation", async (orig) => ({
   ...(await orig<typeof import("@/lib/analyzers/reputation")>()),
@@ -93,8 +111,23 @@ afterEach(() => {
   textCounts = false;
   add = {};
   intelTargets.length = 0;
+  readings.length = 0;
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
+});
+
+describe("runScan: reading the page", () => {
+  it("says who asked, also for the links of a message, and answers before the layer runs out of time", async () => {
+    body = SHOP;
+    const start = Date.now();
+    await runScan("https://small-shop.example/", { locale: "en", ai: false, render: false, caller: "a" }, () => {});
+    await runMessageScan("Look: https://small-shop.example/", { locale: "en", ai: false, caller: "b" }, () => {});
+    await scan();
+    expect(readings.map((r) => (r as { caller?: string }).caller)).toEqual(["a", "b", undefined]);
+    const by = (readings[0] as { by: number }).by - start;
+    expect(by).toBeGreaterThan(13_000);
+    expect(by).toBeLessThan(14_000);
+  });
 });
 
 describe("runScan: a layer that throws", () => {

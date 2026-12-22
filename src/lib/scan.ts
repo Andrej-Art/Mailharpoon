@@ -72,6 +72,12 @@ export type ScanEvent =
 const timeout = <T,>(p: Promise<T>, ms: number, fallback: T) =>
   Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
 
+// Limits of the two layers that read a page, and the time by which reading has to answer, so that a page that was there
+// but not read is reported as that and not as a timeout.
+const PAGE_MS = 14_000;
+const RENDER_MS = 24_000;
+const reading = (caller: string | undefined, ms: number) => ({ caller, by: Date.now() + ms });
+
 const timedOut = (layer: LayerResult["layer"]): LayerResult => ({ layer, status: "error", ms: 0, signals: [], note: "timeout" });
 /**
  * The threat lists ran out of time. When Google Web Risk is set up it was not asked either: it counts
@@ -131,13 +137,13 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
   push(guardedNow("lexical", () => analyzeLexical(t)));
   push(guardedNow("brand", () => analyzeBrand(t)));
 
-  const pageP = guarded("page", () => timeout(analyzePage(t), 14_000, timedOut("page"))).then(push);
+  const pageP = guarded("page", () => timeout(analyzePage(t, reading(opts.caller, PAGE_MS - 500)), PAGE_MS, timedOut("page"))).then(push);
   // The browser run starts once the plain fetch is in, so it only reports what the fetch missed.
   const renderP =
     opts.render === false
       ? Promise.resolve(undefined)
       : pageP
-          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>), 24_000, timedOut("render"))))
+          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000) }), RENDER_MS, timedOut("render"))))
           .then((r) => (r.status === "skipped" ? undefined : push(r)));
   const [, , , page, render] = await Promise.all([
     guarded("reputation", () => timeout(analyzeReputation(t), 9_000, timedOut("reputation"))).then(push),

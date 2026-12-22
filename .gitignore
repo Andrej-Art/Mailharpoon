@@ -34,6 +34,9 @@ venv/
 # production
 /build
 
+# worker built from src/lib/page-worker (scripts/build-page-worker.mjs)
+/dist-worker/
+
 # misc
 .DS_Store
 *.pem
