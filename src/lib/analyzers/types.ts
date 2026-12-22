@@ -26,6 +26,8 @@ export interface LayerResult<T = unknown> {
   signals: Signal[];
   data?: T;
   note?: string;
+  /** With NOT_LOADED: the domain of the page that did not load, when it is another website than the one checked. */
+  unseenDomain?: string;
 }
 
 export const severityOf = (w: number): Severity =>

@@ -17,9 +17,10 @@
 // and no CrUX list are read, the robots.txt rule still holds for the ordinary websites, and the result goes to
 // <out dir>/result.json and <out dir>/rows.json only (with the host each scan ended on, for the read step after the
 // run); nothing is written to ml/eval-history or data/, and the quality floor does not fail the run.
+import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
-import { countOutcomes, evalRow, renderOutcome, type EvalRow, type RenderOutcome } from "../src/lib/eval-record";
+import { countOutcomes, evalRow, renderOutcome, unknownShare, type EvalRow, type RenderOutcome } from "../src/lib/eval-record";
 import { metricsOf, wilson } from "../src/lib/eval-stats";
 import { robotsChecker, UNREACHABLE, type RobotsVerdict, type Unreachable } from "../src/lib/net/robots";
 import { popularRank } from "../src/lib/analyzers/reputation";
@@ -231,10 +232,21 @@ const intervals = metrics.map((m) => {
 const notes = [
   `single run, new population (${POPULATION}), not comparable with earlier runs`,
   "Phishing domains may overlap with training data; not checked.",
+  "Break in the series from Mailharpoon#104 on: the browser check waits for the page a visitor ends on and otherwise ends as not_loaded. Detection, false alarms and the browser counts are not comparable with runs before it.",
 ];
 // How the browser checks ended: read, read only at the second try, with frames that did not answer, or not at all.
 const browser = { phish: countOutcomes(outcomes.phish), legit: countOutcomes(outcomes.legit), platform: countOutcomes(outcomes.platform) };
-const result = { date, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, intervals, notes, candidate, platform: platformResult, robots: robotsCounts, browser };
+// Links without a verdict: they count as not flagged in the rates above, so their share stands next to them.
+const unknown = { phish: unknownShare(p), legit: unknownShare(n), platform: unknownShare(pf) };
+// The state of this repository that was measured, not the one of a repository that calls the script.
+const commit = (() => {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: import.meta.dirname, encoding: "utf8" }).trim();
+  } catch {
+    return null;
+  }
+})();
+const result = { date, commit, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, intervals, notes, candidate, platform: platformResult, robots: robotsCounts, browser, unknown };
 if (LIST_MODE) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/result.json`, JSON.stringify(result, null, 2) + "\n");
@@ -261,6 +273,8 @@ const table = [
   ...metrics.map((m, i) => `| ${m.threshold} | ${ci(m.recall, p.length)} | ${ci(m.fpr, n.length)} | ${ci(candidate[i].recall, p.length)} | ${ci(candidate[i].fpr, n.length)} |`),
   "",
   `Legitimate pages on hosting platforms (${pf.length}): ${Math.round(platformResult.suspicious * 100)}% at least suspicious, ${Math.round(platformResult.dangerous * 100)}% dangerous.`,
+  "",
+  `Without a verdict: ${(["phish", "legit", "platform"] as const).map((k) => `${k} ${unknown[k].unknown} of ${unknown[k].n}, ${ci(unknown[k].rate, unknown[k].n)}`).join("; ")}.`,
   "",
   ...(robotsWarning ? [`**Warning:** ${robotsWarning}`, ""] : []),
   LIST_MODE

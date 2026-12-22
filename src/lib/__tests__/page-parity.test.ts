@@ -6,7 +6,7 @@ import { pageFeatures, PAGE_FEATURE_NAMES } from "@/lib/analyzers/page-features"
 import { analyzePageModel, PAGE_MODEL_MAX, predictPage } from "@/lib/analyzers/page-model";
 import { emptyPageData, inspectHtml, type PageData } from "@/lib/analyzers/page";
 import { fuse } from "@/lib/analyzers/fusion";
-import { signal, type LayerResult } from "@/lib/analyzers/types";
+import { signal, type LayerResult, type Signal } from "@/lib/analyzers/types";
 import { parseTarget } from "@/lib/analyzers/url";
 
 // Python (ml/page_features.py, ml/train_page.py) wrote features and probabilities for the pages in
@@ -43,6 +43,22 @@ describe("page model layer", () => {
     inspectHtml(html("club.html"), club.href, club, data);
     const r = analyzePageModel({ layer: "page", status: "ok", ms: 0, signals: [], data });
     expect(r.signals[0].id).toBe("ml_page_ordinary");
+  });
+
+  it("only raises the score when the page the visitor ends on was not read", () => {
+    const club = parseTarget("https://www.tv-musterstadt.de/");
+    const data = emptyPageData(club.href, club.registrable);
+    inspectHtml(html("club.html"), club.href, club, data);
+    const ordinary: LayerResult<PageData> = { layer: "page", status: "ok", ms: 0, signals: [], data };
+    const ended = (note: string) => ({ layer: "render" as const, status: "error" as const, ms: 0, signals: [], note });
+    const other = [signal("lexical", "ml_domain", 0.5)];
+    const score = (signals: Signal[]) => fuse([{ layer: "lexical", status: "ok", ms: 0, signals: other }, { layer: "pagemodel", status: "ok", ms: 0, signals }]).score;
+    for (const note of ["not_loaded", "layer_failed", "page_too_complex", "not_evaluable", "page_busy"]) {
+      expect(score(analyzePageModel(ordinary, ended(note)).signals), note).toBe(score([]));
+      expect(analyzePageModel(layer("fake-login.html"), ended(note)).signals[0].id, note).toBe("ml_page");
+    }
+    // Without a browser the fetched page is all there is.
+    expect(score(analyzePageModel(ordinary, ended("failed")).signals)).toBeLessThan(score([]));
   });
 
   it("stays out when no page was loaded", () => {

@@ -7,7 +7,7 @@ import { parse } from "tldts";
 import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
-import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
+import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand, sameOwner } from "./brand";
 import { emptyPageData, GATE_RE, isHtmlType, type PageData } from "./page-inspect";
 import { inspectPage, PageNotEvaluable, type ReadOptions } from "@/lib/page-worker/client";
 import { headersReserved } from "./page-flags";
@@ -135,7 +135,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     let navigationRefused = false;
     let lastNavigation = t.href;
     // The navigation of the main window that is under way: its page is the one the visitor ends on.
-    const way: { on: HTTPRequest | null } = { on: null };
+    const way: { on: HTTPRequest | null; last: string } = { on: null, last: t.href };
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       requests++;
@@ -161,7 +161,10 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
         return r.continue();
       };
       const mainNavigation = r.isNavigationRequest() && r.frame() === page.mainFrame();
-      if (mainNavigation) way.on = r;
+      if (mainNavigation) {
+        way.on = r;
+        way.last = r.url();
+      }
       // With the navigation question, every later navigation of the main window and every navigation of a frame is
       // asked first; anything but true refuses it.
       const asked = Boolean(opts.allowNavigation) && r.isNavigationRequest() && (!mainNavigation || navigations++ > 0);
@@ -236,7 +239,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
     if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
     // Also when the page on screen is one the visitor is just leaving for another that does not come.
-    if (way.on || !/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: NOT_LOADED };
+    if (way.on || !/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: NOT_LOADED, ...unseen(t, fetched?.data?.finalUrl, way.last) };
 
     // From here on the page is on screen: a failure means the visible page was not read.
     onScreen = true;
@@ -318,6 +321,21 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
   } finally {
     await lease?.release();
     await proxy.close();
+  }
+}
+
+/**
+ * The domain of a page that did not load, when the website that was checked says nothing about it: neither the domain
+ * of the link nor the one the fetch ended on, nor another official site of the same brand; or a host with pages of users.
+ */
+export function unseen(t: ParsedTarget, fetchedUrl: string | undefined, next: string): { unseenDomain?: string } {
+  try {
+    const to = parseTarget(next);
+    const own = [t.registrable, fetchedUrl ? reg(fetchedUrl) : ""].filter(Boolean);
+    const known = !isUserContentHost(to) && own.some((d) => d === to.registrable || sameOwner(d, to.registrable));
+    return known || to.href === t.href ? {} : { unseenDomain: to.registrable };
+  } catch {
+    return { unseenDomain: "unknown" };
   }
 }
 

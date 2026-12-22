@@ -3,6 +3,7 @@
 // repository, so only the origin and a masked path are ever kept.
 import { fuse, type Fused } from "./analyzers/fusion";
 import type { RenderData } from "./analyzers/render";
+import { wilson } from "./eval-stats";
 import { NOT_LOADED, type LayerResult } from "./analyzers/types";
 
 const EMAIL = /[^\s/@?#&=]+@[^\s/@?#&=]+\.[a-z]{2,}/gi;
@@ -50,6 +51,8 @@ export interface EvalRow {
   set: "phish" | "legit" | "platform";
   url: string;
   score: number;
+  /** The verdict as shown: "unknown" when too little was checked for "safe" (withEvidence), whatever the score. */
+  verdict: Fused["verdict"];
   /** Score under the candidate rule that is being tested alongside the live one. */
   candidate: number;
   /** Layers that ran successfully, the others were skipped or failed. */
@@ -63,12 +66,21 @@ export function evalRow(set: EvalRow["set"], url: string, layers: LayerResult[],
     set,
     url: stripUrl(url),
     score: live.score,
+    verdict: live.verdict,
     candidate: fuse(layers, { candidate: true }).score,
     ok: layers.filter((l) => l.status === "ok").map((l) => l.layer),
     signals: layers.flatMap((l) => l.signals).map(({ id, layer, weight, override, params }) => ({
       id, layer, weight, ...(override ? { override } : {}), ...(typeof params?.p === "number" ? { p: params.p } : {}),
     })),
   };
+}
+
+/** Share of the scans of a set without a verdict, with its 95 % Wilson interval. */
+export function unknownShare(rows: readonly Pick<EvalRow, "verdict">[]): { n: number; unknown: number; rate: number; low: number; high: number } {
+  const unknown = rows.filter((r) => r.verdict === "unknown").length;
+  const w = wilson(unknown, rows.length);
+  const round = (x: number) => Math.round(x * 1000) / 1000;
+  return { n: rows.length, unknown, rate: round(w.rate), low: round(w.low), high: round(w.high) };
 }
 
 /** How the browser check of one scan ended, without the page or its picture. */

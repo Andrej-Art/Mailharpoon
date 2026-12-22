@@ -227,10 +227,12 @@ export const carriesAddress = (url: string | undefined): boolean => forwardsElse
 
 /**
  * A reputation that clears the site without its page. Not for a link that carries another address
- * in a parameter while the page was not read: on a well-known domain that may be an open redirect.
+ * in a parameter while the page was not read: on a well-known domain that may be an open redirect. And not for
+ * another website the visitor is sent to and whose page did not load.
  */
 export function clearedByReputation(layers: LayerResult[], url?: string): boolean {
   if (!vouchedFor(layers.flatMap((l) => l.signals))) return false;
+  if (layers.some((l) => l.unseenDomain !== undefined)) return false;
   return pageRead(layers) || !carriesAddress(url);
 }
 

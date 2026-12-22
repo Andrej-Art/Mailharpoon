@@ -1,7 +1,7 @@
 import http from "node:http";
 import net from "node:net";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { analyzeRender } from "@/lib/analyzers/render";
+import { analyzeRender, unseen } from "@/lib/analyzers/render";
 import { configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
@@ -198,6 +198,17 @@ browser("navigation guard", () => {
   }, 90_000);
 });
 
+it("which page that did not load belongs to the website that was checked", () => {
+  const of = (link: string, next: string, fetched?: string) => unseen(parseTarget(link), fetched, next).unseenDomain;
+  expect(of("https://paypal.com/", "https://www.paypal.com/signin")).toBeUndefined();
+  expect(of("https://amazon.com/", "https://www.amazon.de/")).toBeUndefined();
+  expect(of("https://short.example/a", "https://shop.example/b", "https://shop.example/")).toBeUndefined();
+  expect(of("https://paypal.com/", "https://shop.example/")).toBe("shop.example");
+  expect(of("https://paypal.com/", "https://amazon.de/")).toBe("amazon.de");
+  expect(of("https://google.com/", "https://sites.google.com/view/x")).toBe("google.com");
+  expect(of("https://paypal.com/", "http://[bad")).toBe("unknown");
+});
+
 browser("a page that sends the visitor on", () => {
   const onward = (to: string, more = "") => html(`${TEXT}<script>location.href = "http://${to}/";${more}</script>`);
   const read = (h: string) => analyzeRender(parseTarget(`http://${h}/`));
@@ -217,9 +228,18 @@ browser("a page that sends the visitor on", () => {
       const [a, b] = [host("first"), host("second")];
       page(a, { body: onward(b, more) });
       page(b, { wait: 30_000, body: html(TEXT) });
-      expect(await read(a), more).toMatchObject({ status: "error", note: "not_loaded" });
+      expect(await read(a), more).toMatchObject({ status: "error", note: "not_loaded", unseenDomain: b });
     }
   }, 120_000);
+
+  it("names no other website when the next page is on the same domain", async () => {
+    const a = host("first");
+    page(a, { body: onward(`www.${a}`) });
+    page(`www.${a}`, { wait: 30_000, body: html(TEXT) });
+    const r = await read(a);
+    expect(r.note).toBe("not_loaded");
+    expect(r.unseenDomain).toBeUndefined();
+  }, 60_000);
 
   it("stays on the page when the next one is no page", async () => {
     const [a, b, c, d] = [host("first"), host("empty"), host("first"), host("file")];

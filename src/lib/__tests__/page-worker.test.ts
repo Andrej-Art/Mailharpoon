@@ -326,6 +326,9 @@ describe("a page that could not be evaluated", () => {
     expect(verdict([readPage, layer("render", { status: "error", note: "failed" })]).verdict).toBe("safe");
     expect(verdict([readPage, missed]).verdict).toBe("unknown");
     expect(verdict([popular, readPage, missed]).verdict).toBe("safe");
+    const elsewhere = [popular, readPage, { ...missed, unseenDomain: "elsewhere.example" }];
+    expect(verdict(elsewhere).verdict).toBe("unknown");
+    expect(agent(elsewhere, "de")).toMatchObject({ decision: "ask", complete: false });
     const a = agent([readPage, missed], "en");
     expect(a).toMatchObject({ decision: "ask", complete: false });
     expect(a.reasons.find((r) => r.id === "page_not_loaded")?.text).toContain("not loaded in the browser");
