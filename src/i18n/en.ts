@@ -179,8 +179,8 @@ export const en = {
   },
   stats: {
     label: "MEASUREMENTS",
-    title: "Tested again every week",
-    lead: "Every week we test Mailharpoon against the newest scam pages, ones that have only just appeared, and against harmless websites. We use the results to keep improving the detection. Warning lists and AI are switched off for the test, only Mailharpoon's own analysis counts. In everyday use, both work on top and make the protection even stronger.",
+    title: "Tested on new scam pages",
+    lead: "We test Mailharpoon against scam pages that have only just appeared and against harmless websites. We use the results to improve the detection. The weekly test is being reworked and is paused until then. Warning lists and AI are switched off for the test, only Mailharpoon's own analysis counts. In everyday use, both work on top and make the protection even stronger.",
     phish: {
       kicker: "Test 1: Catch scams",
       title: "New scam pages",
@@ -597,7 +597,7 @@ export const en = {
   },
   methodology: {
     title: "How Mailharpoon decides",
-    description: "Eight layers of checks, in-house models for web addresses and a weekly test against brand-new phishing: this is how the Mailharpoon link checker rates a link.",
+    description: "Eight layers of checks, in-house models for web addresses and tests against brand-new phishing: this is how the Mailharpoon link checker rates a link.",
     label: "METHODOLOGY",
     lead: "Mailharpoon never relies on a single signal. Eight independent layers of checks, two in-house models for web addresses and one for the page content assess every link. Here we show how it works and how well it works.",
     log: {
@@ -675,7 +675,7 @@ export const en = {
     fusionLabel: "SCORING",
     fusionTitle: "How the result is calculated",
     fusion:
-      "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing every week. Unlike a black box, every verdict can be traced back to its reasons.",
+      "Every signal carries a weight that speaks for or against the link. The total per layer is capped, so no single check decides alone. At the end, the overall sum is converted into a risk score between 0 and 100. The weights are grounded in the research literature and checked against fresh phishing. Unlike a black box, every verdict can be traced back to its reasons.",
     bands: { safe: "Safe", suspicious: "Suspicious", dangerous: "Dangerous" },
     bandRange: "{from} to {to}",
     bandsUnknown: "No verdict possible: if a link lands in the “Safe” band although we could not read the content of its page (the page did not answer, reported an error, was empty or was not an ordinary web page) and the site’s reputation does not clear it either, we show “No verdict possible” instead of “Safe”. If a link forwards to another address, the reputation does not count for it. Evidence for “Suspicious” or “Dangerous” stands as found.",
@@ -721,11 +721,11 @@ export const en = {
     modelLine: "{trees} decision trees, {features} features, {n} domains",
     loopLabel: "IMPROVEMENT",
     loopTitle: "How we improve detection",
-    loopLead: "Phishing changes constantly. That is why our work does not end with training but starts over every week.",
+    loopLead: "Phishing changes constantly. That is why our work does not end with training but starts over again and again. The weekly test is being reworked and is paused until then.",
     loop: [
-      ["Measure", "Every Monday, an automated test draws {phishing} fresh phishing links and {legitimate} random, little-known real websites, plus 174 real pages on hosting platforms. Blocklists and AI are off, so only our own analysis is measured."],
-      ["Review", "Every missed link and every false alarm is examined individually: which signal was missing, which one overreacted? The aggregate results of every week are public. The individual links stay in a private archive for privacy reasons."],
-      ["Refine", "This produces new training data, new brands for the knowledge base and fine-tuned weights. Training only uses links older than the next test, so every week measures on fresh phishing the models have never seen."],
+      ["Measure", "An automated test (currently paused) draws {phishing} fresh phishing links and {legitimate} random, little-known real websites, plus 174 real pages on hosting platforms. Blocklists and AI are off, so only our own analysis is measured."],
+      ["Review", "Every missed link and every false alarm is examined individually: which signal was missing, which one overreacted? We show released results in aggregate on this page. The individual links stay in a private archive for privacy reasons."],
+      ["Refine", "This produces new training data, new brands for the knowledge base and fine-tuned weights. Training only uses links older than the next test, so every test measures on fresh phishing the models have never seen."],
       ["Safeguard", "Every change passes more than 400 automated tests. Some of them make sure both models compute exactly the same inside Mailharpoon as they did in training."],
     ],
     historyTitle: "Weekly test history",

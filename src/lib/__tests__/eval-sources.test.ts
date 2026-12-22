@@ -22,6 +22,9 @@ describe("paused evaluations", () => {
     expect(triggers.match(/^ {2}\w+:/gm)).toEqual(["  workflow_dispatch:"]);
     expect(workflow.slice(workflow.indexOf(`\n  ${first}:\n`), workflow.indexOf(`\n  ${job}:\n`))).toMatch(/\n {10}exit 1\n/);
     expect(workflow).toContain(`\n  ${job}:\n    needs: ${first}\n`);
+    // Neither may the job run without its first one, nor a failure of that one be ignored.
+    expect(workflow).not.toMatch(/^ {4}if:/m);
+    expect(workflow.slice(workflow.indexOf(`\n  ${first}:\n`), workflow.indexOf(`\n  ${job}:\n`))).not.toMatch(/continue-on-error|\bif:/);
     expect(workflow.match(/^ {2}[\w-]+:$/gm)?.filter((j) => j !== "  workflow_dispatch:")).toEqual([`  ${first}:`, `  ${job}:`]);
   });
 });
