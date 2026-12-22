@@ -1,7 +1,13 @@
 import http from "node:http";
 import net from "node:net";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { startEgressProxy, type EgressProxy } from "@/lib/net/egress-proxy";
+
+// One invented name stands for this machine, which the real function would refuse as not public.
+vi.mock("@/lib/net/safe-fetch", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/lib/net/safe-fetch")>();
+  return { ...original, resolvePublic: async (h: string) => (h === "here.example" ? { address: "127.0.0.1", family: 4 as const, all: ["127.0.0.1"] } : original.resolvePublic(h)) };
+});
 
 let proxy: EgressProxy;
 let port: number;
@@ -69,5 +75,24 @@ describe("egress proxy for the headless browser", () => {
     } finally {
       await gated.close();
     }
+  });
+
+  it("gives no answer of its own when a website does not answer, and leaves the website's errors alone", async () => {
+    const ask = () => new Promise<number | string | undefined>((resolve) => {
+      http.get({ host: "127.0.0.1", port, path: "http://here.example:8443/", headers: { host: "here.example" } }, (res) => {
+        res.resume();
+        resolve(res.statusCode);
+      }).on("error", (e: NodeJS.ErrnoException) => resolve(e.code));
+    });
+    const site = http.createServer((_req, res) => void res.writeHead(502).end());
+    const silent = net.createServer((s) => void s.once("data", () => s.destroy()));
+    await new Promise<void>((r) => site.listen(8443, "127.0.0.1", r));
+    expect(await ask()).toBe(502);
+    site.closeAllConnections();
+    await new Promise((r) => site.close(r));
+    expect(await ask()).toBe("ECONNRESET"); // nobody there
+    await new Promise<void>((r) => silent.listen(8443, "127.0.0.1", r));
+    expect(await ask()).toBe("ECONNRESET"); // takes the connection and closes it
+    await new Promise((r) => silent.close(r));
   });
 });

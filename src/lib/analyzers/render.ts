@@ -109,7 +109,7 @@ export interface RenderOptions {
   noNewWindows?: boolean;
   /** At most this many bytes per page over the network; further requests are refused (truncated is set). */
   maxBytes?: number;
-  /** Report the content type and the challenge header of the main document (document). */
+  /** Report the content type and the challenge header of the main document (document), or without a page what the website answered (answered). */
   reportDocument?: boolean;
 }
 
@@ -124,21 +124,24 @@ const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 interface Way {
   on: HTTPRequest | null;
   last: string;
+  /** HTTP status of the last answer of a website for the main window, redirects included; never one of the proxy. */
+  status: number | null;
   /** The page layer: the one passed in, or the one of plainFrom. */
   fetched?: LayerResult<PageData>;
 }
 
 export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>, opts: RenderOptions = {}): Promise<LayerResult<RenderData>> {
-  const way: Way = { on: null, last: t.href, fetched };
+  const way: Way = { on: null, last: t.href, status: null, fetched };
   const { limitMs } = opts;
-  if (!limitMs) return look(t, opts, way);
+  const told = (r: LayerResult<RenderData>) => (opts.reportDocument && r.status === "error" ? { ...r, answered: way.status } : r);
+  if (!limitMs) return told(await look(t, opts, way));
   // Ended here and not by the caller, because only here it is known which page is missing. The browser is still released
   // by the check itself.
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<LayerResult<RenderData>>((resolve) => {
     timer = setTimeout(() => resolve({ layer: "render", status: "error", ms: limitMs, signals: [], note: TIMEOUT, ...unseen(t, way.fetched?.data?.finalUrl, way.last) }), limitMs);
   });
-  return Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer));
+  return told(await Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer)));
 }
 
 async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
@@ -174,7 +177,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9,de;q=0.8" });
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
-    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token) : null;
+    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token, (status) => void (way.status = status)) : null;
     if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
     let truncated = false;
 
@@ -234,6 +237,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     };
     page.on("response", (r) => {
       if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) {
+        if (r.headers()[BLOCKED_HEADER] !== proxy.token) way.status = r.status();
         main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
         main.headers = r.headers();
         // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
@@ -376,9 +380,9 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
 
 /**
  * Records the first main document of a page. Its text is taken before the browser reads it: a script that sends the visitor on
- * at once would otherwise leave nothing to take.
+ * at once would otherwise leave nothing to take. The status is told at once, because the browser learns of the answer only after the text.
  */
-async function firstDocument(cdp: CDPSession, refusal: string): Promise<() => FirstDocument | null> {
+async function firstDocument(cdp: CDPSession, refusal: string, answered: (status: number) => void): Promise<() => FirstDocument | null> {
   const mainFrame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id;
   const hops: FirstDocument["hops"] = [];
   let doc: FirstDocument | null = null;
@@ -392,6 +396,7 @@ async function firstDocument(cdp: CDPSession, refusal: string): Promise<() => Fi
         headers[k] = k in headers ? `${headers[k]}, ${value}` : value;
       }
       if (headers[BLOCKED_HEADER] === refusal) return; // the proxy's answer, not the website's
+      answered(status);
       const location = headers["location"];
       const onward = status >= 300 && status < 400 && Boolean(location);
       hops.push({ url: e.request.url, status, ...(onward ? { location } : {}) });

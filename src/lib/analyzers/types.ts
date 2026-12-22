@@ -28,6 +28,8 @@ export interface LayerResult<T = unknown> {
   note?: string;
   /** With missedPage: the domain of the page that did not load, when it is another website than the one checked. */
   unseenDomain?: string;
+  /** Browser check with reportDocument, when it ended without a page: the HTTP status of the last answer on the way, null when none came. */
+  answered?: number | null;
 }
 
 export const severityOf = (w: number): Severity =>

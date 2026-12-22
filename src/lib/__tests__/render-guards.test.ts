@@ -17,7 +17,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  * render-browser.test.ts (CHROME_PATH; RENDER_BROWSER_TESTS=require turns that into a failure).
  */
 
-type Fixture = { /** Milliseconds before the answer. */ wait?: number; /** The end of the answer never comes. */ endless?: boolean; status?: number; type?: string; body?: string; headers?: Record<string, string> };
+type Fixture = { /** Milliseconds before the answer. */ wait?: number; /** The end of the answer never comes. */ endless?: boolean; /** The website does not answer; what the real proxy says then. */ silent?: boolean; status?: number; type?: string; body?: string; headers?: Record<string, string> };
 const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>(), connects: [] as string[] }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
@@ -40,6 +40,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
         if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
+        if (f.silent) return void res.destroy();
         if (f.wait) await new Promise((r) => setTimeout(r, f.wait));
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
         bytes += Buffer.byteLength(f.body ?? "");
@@ -476,6 +477,31 @@ browser("facts about the main document", () => {
     expect(rc.data?.document?.contentType ?? (rc.note as string)).toMatch(/text\/plain|not_loaded/);
     const plain = await analyzeRender(parseTarget(`http://${a}/`));
     expect(plain.data?.document).toBeUndefined();
+  }, 90_000);
+});
+
+browser("a visit that ends without a page", () => {
+  it("tells whether the website answered, only when asked, and never takes the proxy's answer for the website's", async () => {
+    const [silent, empty, onward, file] = [host("silent"), host("empty"), host("onward"), host("file")];
+    page(silent, { silent: true });
+    page(empty, { status: 204 });
+    page(onward, { status: 302, headers: { location: `http://${silent}/` } });
+    page(file, { type: "application/zip", headers: { "content-disposition": "attachment; filename=a.zip" }, body: "PK" });
+    const look = (h: string, reportDocument: boolean) => analyzeRender(parseTarget(`http://${h}/`), undefined, { reportDocument });
+    const asked = await Promise.all([silent, empty, onward, file].map((h) => look(h, true)));
+    expect(asked.map((r) => [r.note, r.answered])).toEqual([["not_loaded", null], ["not_loaded", 204], ["not_loaded", 302], ["not_loaded", 200]]);
+    expect(await look(silent, false)).not.toHaveProperty("answered");
+  }, 90_000);
+
+  it("ended by its own time limit as well", async () => {
+    const [mute, late] = [host("mute"), host("late")];
+    page(mute, { wait: 6000 });
+    page(late, { endless: true, body: "<html>" });
+    const asked = await Promise.all([mute, late].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { reportDocument: true, limitMs: 3000 })));
+    expect(asked.map((r) => [r.note, r.answered])).toEqual([["timeout", null], ["timeout", 200]]);
+    // Also while the first document is still being taken.
+    const taken = await analyzeRender(parseTarget(`http://${late}/`), undefined, { reportDocument: true, limitMs: 3000, plainFrom: async () => ({ layer: "page", status: "error", ms: 0, signals: [] }) });
+    expect([taken.note, taken.answered]).toEqual(["timeout", 200]);
   }, 90_000);
 });
 
