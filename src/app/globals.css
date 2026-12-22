@@ -66,9 +66,9 @@
   --text-lg: 1.1875rem;
   --text-lg--line-height: 1.55;
 
-  --font-sans: var(--font-plex-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), Menlo, Consolas, monospace;
-  --font-display: var(--font-antonio), "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plex-sans), "Plex Sans Other", "Plex Sans Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), "Plex Mono Other", "Plex Mono Fallback", Menlo, Consolas, monospace;
+  --font-display: var(--font-antonio), var(--font-antonio-ext), "Antonio Fallback", "Oswald", "Arial Narrow", sans-serif;
 
   --animate-blink: blink 1.1s steps(1) infinite;
   --animate-rise: rise 0.3s ease-out both;
