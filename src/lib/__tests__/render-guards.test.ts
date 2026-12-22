@@ -4,7 +4,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { emptyPageData, type PageData } from "@/lib/analyzers/page-inspect";
 import { analyzeRender, unseen, type FirstDocument } from "@/lib/analyzers/render";
 import type { LayerResult } from "@/lib/analyzers/types";
-import { configureBrowser, openBrowsers } from "@/lib/render/browser";
+import { acquireBrowser, configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
 /**
@@ -526,6 +526,19 @@ describe.skipIf(!probe)("browser-wide user agent", () => {
     await scan();
     await new Promise((r) => setTimeout(r, 500));
     expect(openBrowsers()).toBe(1); // the one in use, no orphan
+  }, 90_000);
+
+  it("features switched off in several places all reach the browser, in one option", async () => {
+    await configureBrowser({ noSpeculation: true });
+    const lease = await acquireBrowser("http://127.0.0.1:9");
+    try {
+      const args = (await lease.newPage()).browser().process()!.spawnargs.filter((x) => x.startsWith("--disable-features="));
+      expect(args).toHaveLength(1); // Chrome takes only the last one
+      expect(args[0].split("=")[1].split(",")).toEqual(expect.arrayContaining(["AutofillServerCommunication", "PreconnectToSearch", "Prewarm", "AimEnabled", "Prerender2", "OptimizationHints"]));
+    } finally {
+      await lease.release();
+      await configureBrowser({});
+    }
   }, 90_000);
 
   it("every request carries it, subresources too", async () => {
