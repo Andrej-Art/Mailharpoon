@@ -19,8 +19,7 @@
 // run); nothing is written to ml/eval-history or data/, and the quality floor does not fail the run.
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "tldts";
-import { evalRow, renderOutcomes, type EvalRow } from "../src/lib/eval-record";
-import type { LayerResult } from "../src/lib/analyzers/types";
+import { countOutcomes, evalRow, renderOutcome, type EvalRow, type RenderOutcome } from "../src/lib/eval-record";
 import { metricsOf, wilson } from "../src/lib/eval-stats";
 import { robotsChecker, UNREACHABLE, type RobotsVerdict, type Unreachable } from "../src/lib/net/robots";
 import { popularRank } from "../src/lib/analyzers/reputation";
@@ -188,7 +187,7 @@ const robotsWarning =
 robotsCounts.platform.opened = platformAllowed.length;
 
 const rows: EvalRow[] = [];
-const scans: Record<EvalRow["set"], LayerResult[][]> = { phish: [], legit: [], platform: [] };
+const outcomes: Record<EvalRow["set"], RenderOutcome[]> = { phish: [], legit: [], platform: [] };
 // With a ready list: the host each scan ended on, per row, for the data repository's read step after the run.
 const landed: (string | null)[] = [];
 for (const [set, urls] of [["phish", phish], ["legit", legitAllowed], ["platform", platformAllowed]] as const) {
@@ -198,7 +197,7 @@ for (const [set, urls] of [["phish", phish], ["legit", legitAllowed], ["platform
         const r = await runScan(url, { locale: "en", ai: false, intel: false }, () => {});
         rows.push(evalRow(set, url, r.layers, r.result));
         landed.push(landedHost(r.layers));
-        scans[set].push(r.layers);
+        outcomes[set].push(renderOutcome(r.layers));
       } catch {
         /* unparseable feed entry */
       }
@@ -233,8 +232,8 @@ const notes = [
   `single run, new population (${POPULATION}), not comparable with earlier runs`,
   "Phishing domains may overlap with training data; not checked.",
 ];
-// How often the browser read a page only at the second try, or not at all.
-const browser = { phish: renderOutcomes(scans.phish), legit: renderOutcomes(scans.legit), platform: renderOutcomes(scans.platform) };
+// How the browser checks ended: read, read only at the second try, with frames that did not answer, or not at all.
+const browser = { phish: countOutcomes(outcomes.phish), legit: countOutcomes(outcomes.legit), platform: countOutcomes(outcomes.platform) };
 const result = { date, population: POPULATION, sources: SOURCES, sample: { phishing: p.length, legitimate: n.length }, metrics, intervals, notes, candidate, platform: platformResult, robots: robotsCounts, browser };
 if (LIST_MODE) {
   mkdirSync(outDir, { recursive: true });

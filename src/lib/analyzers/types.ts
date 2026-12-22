@@ -33,6 +33,8 @@ export const severityOf = (w: number): Severity =>
 
 /** Note of a layer that threw: its evidence is missing, so the check is never "safe" (withEvidence). */
 export const LAYER_FAILED = "layer_failed";
+/** Note of the browser check when the page the visitor ends on did not load: the fetched page does not stand in for it (pageRead). */
+export const NOT_LOADED = "not_loaded";
 /** Notes of a page that was there but not read: nested too deeply, its reading was stopped, or no worker was free (src/lib/page-worker). */
 export const PAGE_TOO_COMPLEX = "page_too_complex";
 export const NOT_EVALUABLE = "not_evaluable";

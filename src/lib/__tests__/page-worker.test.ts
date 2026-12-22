@@ -320,6 +320,17 @@ describe("a page that could not be evaluated", () => {
     }
   });
 
+  it("a page that did not load in the browser is not read; a reputation still clears", () => {
+    const missed = layer("render", { status: "error", note: "not_loaded" });
+    expect(verdict([readPage]).verdict).toBe("safe");
+    expect(verdict([readPage, layer("render", { status: "error", note: "failed" })]).verdict).toBe("safe");
+    expect(verdict([readPage, missed]).verdict).toBe("unknown");
+    expect(verdict([popular, readPage, missed]).verdict).toBe("safe");
+    const a = agent([readPage, missed], "en");
+    expect(a).toMatchObject({ decision: "ask", complete: false });
+    expect(a.reasons.find((r) => r.id === "page_not_loaded")?.text).toContain("not loaded in the browser");
+  });
+
   it("counts as read when the browser read it", () => {
     const layers = [popular, layer("page", { status: "error", note: "not_evaluable" }), read];
     expect(verdict(layers).verdict).toBe("safe");
