@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-22T11:00:05.146Z",
+ "updated": "2026-12-22T20:38:28.566Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -10878,6 +10878,416 @@
    "headline_en": "ClickDimensions takes platform offline following hacker attack",
    "summary_en": "The marketing platform ClickDimensions has been taken offline after hackers gained access to customer application secrets. The company is currently investigating the extent of the unauthorized activity.",
    "at": "2026-12-22T11:00:05.140Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/d-you-bsi-sorgt-sich-um-sicherheit-der-digitalen-brieftasche-2612-216680.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "BSI äußert Sicherheitsbedenken zur digitalen Brieftasche",
+   "summary_de": "Das Bundesamt für Sicherheit in der Informationstechnik sieht noch Optimierungsbedarf bei der Sicherheit der geplanten digitalen Brieftasche.",
+   "headline_en": "BSI expresses security concerns over digital wallet",
+   "summary_en": "The Federal Office for Information Security identifies a need for further security improvements regarding the planned digital wallet.",
+   "at": "2026-12-22T19:30:33.308Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Polizei ermittelt gegen Teenager wegen KI-gestützten Darknet-Marktplatzes",
+   "summary_de": "Die deutsche Polizei untersucht einen Jugendlichen, der einen Darknet-Marktplatz für den Drogenhandel mit Hilfe von KI-Agenten betrieben haben soll. Dies zeigt die wachsende Gefahr durch KI-gestützte kriminelle Aktivitäten.",
+   "headline_en": "Police investigate teen behind AI-powered darknet drug marketplace",
+   "summary_en": "German authorities are investigating a teenager suspected of operating a darknet drug marketplace built with AI agents. This highlights the growing risk of AI-powered criminal activities.",
+   "at": "2026-12-22T19:32:34.195Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/ftc-sues-roblox-arguing-it-failed-to-protect-children": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Roblox verklagt wegen mangelnden Schutzes von Kindern",
+   "summary_de": "Die US-Handelsbehörde FTC verklagt Roblox, weil die Chat-Funktionen der Plattform Kinder nicht ausreichend vor Kontakt mit gefährlichen Personen schützen. Eltern sollten die Sicherheitseinstellungen ihrer Kinder genau prüfen.",
+   "headline_en": "Roblox sued for failing to protect children from predators",
+   "summary_en": "The US FTC is suing Roblox because its chat features allegedly fail to protect children from predators. Parents should review and tighten the privacy settings for their children's accounts.",
+   "at": "2026-12-22T19:34:27.663Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Passwort-Hashes beim World Wide Web Consortium gestohlen",
+   "summary_de": "Hacker haben über eine Sicherheitslücke im HTML-Validator Zugriff auf das Netzwerk des W3C erlangt und Passwort-Hashes gestohlen. Die Organisation hat alle Kontopasswörter zurückgesetzt.",
+   "headline_en": "Password Hashes Stolen from World Wide Web Consortium",
+   "summary_en": "Hackers accessed the W3C network through a flaw in its HTML validator and stole hashed account passwords. The organization has since reset all account passwords.",
+   "at": "2026-12-22T19:36:25.080Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/uk-labor-party-data-breach": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei der britischen Labour Party",
+   "summary_de": "Die britische Labour Party bestätigt, dass persönliche Daten von Mitgliedern und Unterstützern bei einem Cyberangriff abgegriffen wurden. Seien Sie vorsichtig bei verdächtigen Anfragen unter Verwendung dieser Daten.",
+   "headline_en": "Data Leak at the UK Labour Party",
+   "summary_en": "The UK Labour Party confirmed that personal data of members and supporters was accessed during a cyber incident. Be cautious of suspicious requests using this information.",
+   "at": "2026-12-22T19:38:07.789Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Kit „Demon Cookies“ umgeht Multi-Faktor-Authentifizierung",
+   "summary_de": "Ein neues Phishing-Kit namens Demon Cookies kann Microsoft 365 Konten trotz MFA übernehmen. Die Angreifer nutzen gefälschte Adobe Sign Anfragen, um Zugangsdaten abzugreifen.",
+   "headline_en": "New \"Demon Cookies\" Phishing Kit Bypasses Multi-Factor Authentication",
+   "summary_en": "A new phishing kit called Demon Cookies can take over Microsoft 365 accounts even with MFA enabled. Attackers use fake Adobe Sign requests to steal user credentials.",
+   "at": "2026-12-22T19:40:04.032Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Afterbuy-nach-Cyberangriff-Neustart-im-Weihnachtsgeschaeft-11569823.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenabfluss bei E-Commerce-Plattform Afterbuy nach Cyberangriff",
+   "summary_de": "Ein Cyberangriff auf die Plattform Afterbuy führte zu einem Datenabfluss bei zahlreichen Kunden. Achten Sie auf verdächtige Nachrichten und sichern Sie Ihre Konten durch Passwortänderungen.",
+   "headline_en": "Data leak at e-commerce platform Afterbuy following cyberattack",
+   "summary_en": "A cyberattack on the Afterbuy platform resulted in a data leak affecting numerous customers. Be alert for suspicious messages and consider changing your account passwords.",
+   "at": "2026-12-22T19:41:50.074Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/bundesregierung-jahrelanger-streit-um-facebook-fanseiten-beigelegt-2612-216674.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Bundesregierung klärt Nutzung von Facebook-Fanseiten",
+   "summary_de": "Der neue Bundesdatenschutzbeauftragte hat die Nutzung von Facebook durch die Bundesregierung entschärft. Dies betrifft primär die Verwaltung staatlicher Daten und keine privaten Nutzer.",
+   "headline_en": "German Government settles dispute over Facebook fan pages",
+   "summary_en": "The new Federal Commissioner for Data Protection has eased rules for the government's use of Facebook. This primarily affects state administration and does not impact private users.",
+   "at": "2026-12-22T19:43:43.065Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Bösartige KI-Tools zum Diebstahl von Windows-Zugangsdaten entfernt",
+   "summary_de": "Vercel hat über 9.000 schädliche KI-Anwendungen entfernt, die darauf ausgelegt waren, Browserdaten und Passwörter zu stehlen. Nutzer sollten vorsichtig sein, wenn sie neue KI-Tools aus unzuverlässigen Quellen installieren.",
+   "headline_en": "Malicious AI tools stealing Windows credentials removed from Vercel",
+   "summary_en": "Vercel removed over 9,000 malicious AI skills designed to steal browser data and login credentials. Users should be cautious when installing new AI tools from unverified sources.",
+   "at": "2026-12-22T19:45:41.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Digitale-Brieftasche-BSI-gibt-gruenes-Licht-fuer-d-you-allerdings-mit-Auflagen-11569793.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "BSI gibt Auflagen für digitale Brieftasche d-you",
+   "summary_de": "Das Bundesamt für Sicherheit in der Information hat die Einführung der digitalen Brieftasche d-you unter bestimmten Bedingungen genehmigt. Die Freigabe gilt jedoch nicht für alle geplanten Einsatzszenarien.",
+   "headline_en": "BSI approves digital wallet d-you with conditions",
+   "summary_en": "Germany's IT security agency has approved the launch of the d-you digital wallet under specific conditions. The approval does not apply to all planned usage scenarios.",
+   "at": "2026-12-22T19:47:34.668Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "UK-Premierminister fordert schnellere Cyberabwehr gegen KI-Risiken",
+   "summary_de": "Der britische Premierminister fordert schnellere Maßnahmen gegen Cyberbedrohungen durch Künstliche Intelligenz. Diese Nachricht betrifft primär die nationale Sicherheitsstrategie.",
+   "headline_en": "UK PM calls for faster cyber defense against AI risks",
+   "summary_en": "The UK Prime Minister is urging faster action against cyber threats driven by AI. This news primarily concerns national security policy.",
+   "at": "2026-12-22T19:49:21.746Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Vorratsdatenspeicherung-Datenschuetzer-kritisieren-Bundestagsbeschluss-scharf-11569667.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenschützer kritisieren Vorratsdatenspeicherung",
+   "summary_de": "Die Datenschutzkonferenz kritisiert einen Bundestagsbeschluss zur Vorratsdatenspeicherung von IP-Adressen als unverhältnismäßig. Die Entscheidung betrifft primär politische und rechtliche Rahmenbedingungen.",
+   "headline_en": "Data protection experts criticize data retention",
+   "summary_en": "The Data Protection Conference criticizes a parliamentary decision on IP address retention as disproportionate. This matter primarily concerns legal and political frameworks.",
+   "at": "2026-12-22T19:51:11.497Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim US-Postdienst USPS bestätigt",
+   "summary_de": "Der US-Postdienst USPS bestätigte einen Cyberangriff. Eine Hackergruppe behauptet, Kundendaten sowie Mitarbeiter- und Finanzinformationen gestohlen zu haben.",
+   "headline_en": "USPS confirms data breach after cyberattack",
+   "summary_en": "The US Postal Service confirmed a cyberattack. A hacking group claims to have stolen customer data as well as employee and financial information.",
+   "at": "2026-12-22T19:53:00.775Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Server des US-Postdienstes USPS",
+   "summary_de": "Der US-Postdienst USPS hat einen Cyberangriff auf seine Server festgestellt und Maßnahmen zur Eindämmung sowie Behebung der Sicherheitslücke eingeleitet.",
+   "headline_en": "Cyberattack on US Postal Service (USPS) Servers",
+   "summary_en": "The USPS discovered a cyberattack on its servers and has taken steps to investigate, contain, and remediate the suspicious activity.",
+   "at": "2026-12-22T19:54:43.883Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117830606120199107": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der ING warnt vor Kontosperrung",
+   "summary_de": "Betrüger versenden E-Mails, die eine angebliche Änderung der Authentifizierung bei der ING fordern. Klicken Sie nicht auf Links in solchen Nachrichten, da diese zum Diebstahl Ihrer Zugangsdaten dienen.",
+   "headline_en": "Phishing email in the name of ING warns of account lockout",
+   "summary_en": "Scammers are sending emails claiming a change in ING's authentication method to pressure users into clicking links. Do not click on links in such emails to avoid identity theft.",
+   "at": "2026-12-22T19:57:18.049Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Angriff auf PyMilvus-Softwarebibliothek gefährdet Entwicklerdaten",
+   "summary_de": "Die Python-Bibliothek PyMilvus wurde durch einen bösartigen Code in der Pipeline kompromittiert. Dieser versucht, Zugangsdaten von Entwicklern zu stehlen.",
+   "headline_en": "PyMilvus Software Library Attack Targets Developer Credentials",
+   "summary_en": "The PyMilvus Python library was compromised via its release pipeline to include a credential stealer. It targets the login data of developers using the tool.",
+   "at": "2026-12-22T19:58:59.249Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163483.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei britischer Steuerbehörde durch veraltete Software",
+   "summary_de": "Hacker nutzten eine seit Jahren bekannte Sicherheitslücke in einer Oracle-Software aus, um über 8 Millionen Datensätze der britischen Steuerbehörde HMRC zu stehlen.",
+   "headline_en": "Data leak at UK tax authority due to unpatched software",
+   "summary_en": "Hackers exploited a long-known Oracle software vulnerability to steal over 8 million data records from the British tax authority HMRC.",
+   "at": "2026-12-22T20:00:34.805Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sicherheitsvorfall-beim-bewertungsdienst-caseking-kundendaten-bei-dienstleister-yotpo-entwendet-2612-216662.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Caseking durch Dienstleister Yotpo",
+   "summary_de": "Kundendaten des Online-Händlers Caseking wurden bei dem Bewertungsdienst Yotpo entwendet. Caseking hat die Zusammenarbeit beendet und die Löschung der betroffenen Daten veranlasst.",
+   "headline_en": "Data leak at Caseking via service provider Yotpo",
+   "summary_en": "Customer data from the online retailer Caseking was stolen from the review service Yotpo. Caseking has ended the partnership and requested the deletion of the affected data.",
+   "at": "2026-12-22T20:02:01.644Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/russia-pharmacies-cyberattack-outage": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff legt russische Apothekenketten lahm",
+   "summary_de": "Ein mutmaßlicher Cyberangriff hat den Betrieb von vier großen russischen Apothekenketten unterbrochen. Kunden können derzeit weder vor Ort noch online Medikamente bestellen.",
+   "headline_en": "Cyberattack disrupts major Russian pharmacy chains",
+   "summary_en": "A suspected cyberattack has forced four major Russian pharmacy chains to suspend their operations. Customers are currently unable to purchase medications in stores or online.",
+   "at": "2026-12-22T20:03:33.093Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/falsche-polizei-mail-8287-euro-ausweiskopie/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrüger schicken gefälschte Polizei-E-Mails mit Zahlungsaufforderung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails im Namen der Polizei, um Geld und Ausweiskopien zu erpressen. Achten Sie auf Drohungen und kurze Fristen in solchen Nachrichten.",
+   "headline_en": "Fake police emails demand money and ID copies",
+   "summary_en": "Scammers are sending fake emails pretending to be the police to extort money and identity documents. Be wary of messages containing threats and short deadlines.",
+   "at": "2026-12-22T20:05:04.562Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/epstein-akten-ki-papierschnipsel-rekonstruktion/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI zur Rekonstruktion von Epstein-Akten",
+   "summary_de": "Künstliche Intelligenz wird genutzt, um geschredderte Dokumente aus den Epstein-Akten zusammenzusetzen. Es bleibt jedoch unklar, wie zuverlässig diese rekonstruierten Daten als Beweise sind.",
+   "headline_en": "AI used to reconstruct Epstein files",
+   "summary_en": "Artificial intelligence is being used to piece together shredded documents from the Epstein files. However, the reliability of these reconstructed results as evidence remains uncertain.",
+   "at": "2026-12-22T20:06:28.453Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/coinbase-customers-stolen-id-details-could-fuel-identity-fraud": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Coinbase-Kunden gefährdet Identität",
+   "summary_de": "Ein Hack beim Identitätsanbieter AU10TIX hat sensible Ausweisdaten von Coinbase-Nutzern offengelegt. Diese Daten könnten für Identitätsdiebstahl missbraucht werden.",
+   "headline_en": "Data breach of Coinbase customers risks identity fraud",
+   "summary_en": "A breach at identity provider AU10TIX exposed sensitive ID data of Coinbase customers. These details could be used by criminals to commit identity fraud.",
+   "at": "2026-12-22T20:07:57.758Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/interviews/knightloader-sharehoster-usenet-torrents-337373.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Interview mit KnightLoader über Download-Manager",
+   "summary_de": "Ein Interview mit dem Entwickler von KnightLoader beschreibt die Funktionen seines Download-Managers für Sharehoster und Torrents. Der Inhalt ist für Privatpersonen nicht relevant.",
+   "headline_en": "Interview with KnightLoader about Download Manager",
+   "summary_en": "An interview with the KnightLoader developer describes the features of his download manager for sharehosts and torrents. This information is not relevant for private individuals.",
+   "at": "2026-12-22T20:09:22.712Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/sachsen-anhalt-landtag-waffenlieferungen-ukraine/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Behauptung über Waffenlieferungen in Sachsen-Anhalt",
+   "summary_de": "Ein Sharepic verbreitet die falsche Information, dass der Landtag von Sachsen-Anhalt Waffenlieferungen an die Ukraine gestoppt habe. Es handelt sich hierbei um eine Falschmeldung.",
+   "headline_en": "False claim about arms deliveries in Saxony-Anhalt",
+   "summary_en": "A shared image falsely claims that the state parliament of Saxony-Anhalt voted to stop arms deliveries to Ukraine. This is a piece of misinformation.",
+   "at": "2026-12-22T20:10:52.411Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/mehr-schaden-als-nutzen-microsoft-ceo-warnt-vor-folgen-des-ki-fortschritts-1779736": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft-Chef warnt vor KI-gestützten Cyberangriffen",
+   "summary_de": "Microsoft-Chef Satya Nadella warnt davor, dass KI Cyberkriminellen neue Möglichkeiten bietet. Er schlägt Maßnahmen vor, um die Verteidigung gegen solche technologisch gestützten Angriffe zu stärken.",
+   "headline_en": "Microsoft CEO warns of AI-powered cyberattacks",
+   "summary_en": "Microsoft CEO Satya Nadella warns that AI is empowering cybercriminals. He suggests measures to strengthen defenses against these technologically advanced threats.",
+   "at": "2026-12-22T20:12:28.583Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/chronologischer-feed-algorithmen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Algorithmen beeinflussen Feeds trotz chronologischer Sortierung",
+   "summary_de": "Auch bei einer chronologischen Sortierung können Algorithmen durch geteilte Beiträge von anderen Nutzern weiterhin beeinflussen, was Sie in Ihrem Feed sehen.",
+   "headline_en": "Algorithms still influence feeds despite chronological sorting",
+   "summary_en": "Even with chronological sorting, algorithms can still influence your feed through posts shared by other users.",
+   "at": "2026-12-22T20:13:57.993Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/yazio-breach-exposes-deeply-personal-data-of-millions-of-users": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei der Kalorien-App Yazio gefährdet Millionen Nutzer",
+   "summary_de": "Ein Sicherheitsvorfall bei der App Yazio könnte persönliche Daten wie Gewicht, Größe und Ernährungsziele von Millionen Nutzern offengelegt haben. Achten Sie auf verdächtige Nachrichten, die versuchen, diese Informationen für Betrug zu nutzen.",
+   "headline_en": "Data breach at calorie-tracking app Yazio exposes millions of users",
+   "summary_en": "A security breach at the Yazio app may have exposed personal data such as weight, height, and dietary goals of millions of users. Be cautious of suspicious messages using this information.",
+   "at": "2026-12-22T20:15:38.554Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/grossbritannien-mehr-cyberangriffe-denn-je-aber-weniger-ransomware-2612-216656.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Anstieg der Cyberangriffe auf persönliche Daten in UK und Deutschland",
+   "summary_de": "In Großbritannien und Deutschland wurden Rekordzahlen an Angriffen auf persönliche Daten gemeldet. Achten Sie auf ungewöhnliche Anfragen nach Ihren Daten und nutzen Sie sichere Passwörter.",
+   "headline_en": "Rise in Cyberattacks on Personal Data in UK and Germany",
+   "summary_en": "Record numbers of attacks on personal data were reported in the UK and Germany. Be cautious of unusual requests for your information and use strong passwords.",
+   "at": "2026-12-22T20:17:03.075Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/lawrow-musk-selfie-ki-bild/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Selfie von Elon Musk und Sergej Lawrow",
+   "summary_de": "Ein als Selfie geteiltes Bild von Elon Musk und Sergej Lawrow ist eine KI-Generierung. Obwohl die Personen sich tatsächlich trafen, ist die spezifische Aufnahme nicht echt.",
+   "headline_en": "AI-generated selfie of Elon Musk and Sergey Lavrov",
+   "summary_en": "A shared selfie of Elon Musk and Sergey Lavrov is an AI-generated image. Although the two individuals did meet, the specific photo is not authentic.",
+   "at": "2026-12-22T20:18:42.069Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/szene/dark-commerce/darknet-drogenmarkt-teenager-ki-prime-market-337350.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Teenager baut Darknet-Drogenmarkt mit KI",
+   "summary_de": "Ein Teenager nutzte künstliche Intelligenz, um eine Plattform für den illegalen Drogenhandel aufzubauen. Das BKA ermittelt nun wegen eines Betrugs in Höhe von fast 600.000 Euro.",
+   "headline_en": "Teenager builds Darknet drug market using AI",
+   "summary_en": "A teenager used artificial intelligence to build a platform for illegal drug sales. The BKA is now investigating a fraud involving nearly 600,000 euros.",
+   "at": "2026-12-22T20:20:21.660Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/gehoerschutz-fuer-hunde/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Abo-Falle und minderwertige Produkte bei Gehörschutz für Hunde",
+   "summary_de": "Der Shop stillohr.de nutzt emotionale KI-Videos, um minderwertige Produkte zu verkaufen. Kunden werden zudem in ein verstecktes Abonnement gelockt, das nicht transparent kommuniziert wird.",
+   "headline_en": "Subscription trap and poor quality products for dog ear protection",
+   "summary_en": "The shop stillohr.de uses emotional AI videos to sell low-quality products. Customers are also lured into a hidden subscription that is not transparently disclosed.",
+   "at": "2026-12-22T20:22:08.274Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Administrator des Darknet-Marktplatzes Archetyp zu neun Jahren Haft verurteilt",
+   "summary_de": "Der Gründer des großen Darknet-Marktplatzes Archetyp wurde in Deutschland zu neun Jahren Gefängnis verurteilt. Dies betrifft primär die Bekämpfung von illegalen Märkten und keine direkten Betrugsmaschen gegen Privatpersonen.",
+   "headline_en": "Archetyp Dark Web Marketplace Admin Sentenced to Nine Years in Prison",
+   "summary_en": "The founder of the Archetyp dark web marketplace was sentenced to nine years in prison in Germany. This news primarily concerns the crackdown on illegal markets rather than direct scams.",
+   "at": "2026-12-22T20:23:50.283Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic und OpenAI bringen neue KI-Modelle für Cybersicherheit heraus",
+   "summary_de": "Die Unternehmen Anthropic und OpenAI haben neue KI-Modelle veröffentlicht, die verstärkt auf Cybersicherheit spezialisiert sind. Diese Entwicklung betrifft primär IT-Spezialisten und Unternehmen.",
+   "headline_en": "Anthropic and OpenAI launch new AI models with enhanced cyber capabilities",
+   "summary_en": "Anthropic and OpenAI have released new AI models with advanced cybersecurity capabilities. This development primarily affects IT professionals and corporate environments.",
+   "at": "2026-12-22T20:25:25.153Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spezialisiertes KI-Modell für Sicherheitsanalysen veröffentlicht",
+   "summary_de": "Das Unternehmen Tophant Technology hat ein KI-Modell für Sicherheitsprüfungen und Penetrationstests vorgestellt. Dieses Tool dient primär Fachleuten zur Identifizierung von Schwachstellen in Software.",
+   "headline_en": "Specialized AI Model for Security Analysis Released",
+   "summary_en": "Tophant Technology has released a domain-specific AI model designed for red-teaming and penetration testing. The tool is intended for security professionals to validate software vulnerabilities.",
+   "at": "2026-12-22T20:27:08.839Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/OpenAI-GPT-6-2-Cyber-findet-und-schliesst-Luecken-auch-ohne-Quellcode-11569329.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "OpenAI entwickelt KI zur automatischen Behebung von Sicherheitslücken",
+   "summary_de": "OpenAI arbeitet an einem Modell namens GPT-6.2 Cyber, das Sicherheitslücken eigenständig finden und schließen soll. Dies betrifft primär die IT-Sicherheit und Softwareentwicklung.",
+   "headline_en": "OpenAI develops AI to automatically fix security vulnerabilities",
+   "summary_en": "OpenAI is developing a model called GPT-6.2 Cyber to autonomously identify and patch security flaws. This primarily concerns IT security and software development.",
+   "at": "2026-12-22T20:28:44.625Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/fisa-section-702-der-serverstandort-allein-schuetzt-eure-daten-nicht/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Serverstandort allein bietet keinen Schutz vor Datenzugriff",
+   "summary_de": "Der Standort eines Cloud-Servers schützt Ihre Daten nicht vor dem Anbieter. Nutzen Sie eine Ende-zu-Ende-Verschlüsselung, damit nur Sie Zugriff auf Ihre Dateien haben.",
+   "headline_en": "Server location alone does not protect your data",
+   "summary_en": "A server's location does not prevent a provider from accessing your files. Use end-to-end encryption to ensure that only you hold the keys to your data.",
+   "at": "2026-12-22T20:30:31.569Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Ivanti stellt Cloud-Dienste nach KI-gestütztem Cyberangriff ein",
+   "summary_de": "Ivanti hat seine ITSM-Cloud-Umgebungen aufgrund eines KI-gesteuerten Cyberangriffs vorübergehend abgeschaltet. Der Vorfall betraf primär ein Rechenzentrum in der Region Washington.",
+   "headline_en": "Ivanti shuts down cloud services following AI-powered cyberattack",
+   "summary_en": "Ivanti has suspended its ITSM cloud environments in response to an AI-driven cyberattack. The incident primarily affected a data center region in Washington.",
+   "at": "2026-12-22T20:32:06.947Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Govee-Schwachstellen-erlaubten-Uebernahme-von-14-8-Millionen-Nutzerkonten-11569273.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke bei Govee gefährdet Millionen von Smart-Home-Konten",
+   "summary_de": "Ein hartkodierter Schlüssel in der Software von Govee ermöglichte den Zugriff auf bis zu 14,8 Millionen Nutzerkonten. Sie sollten Ihre Passwörter ändern und die Geräte aktualisieren.",
+   "headline_en": "Security Flaw at Govee Endangers Millions of Smart Home Accounts",
+   "summary_en": "A hardcoded key in Govee software allowed unauthorized access to up to 14.8 million user accounts. You should change your passwords and update your devices.",
+   "at": "2026-12-22T20:33:42.597Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/opus-5-6-und-sonnet-5-6-sind-da-fuer-wen-sich-die-neuen-claude-modelle-lohnen-1779694": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Neue Claude-Modelle von Anthropic veröffentlicht",
+   "summary_de": "Anthropic hat die neuen KI-Modelle Opus 5.6 und Sonnet 5.6 veröffentlicht. Diese Modelle sind leistungsstark, aber laut Tests auch langsamer in der Verarbeitung.",
+   "headline_en": "Anthropic releases new Claude models",
+   "summary_en": "Anthropic has launched the new Opus 5.6 and Sonnet 5.6 AI models. These versions are highly capable but have been noted for being slower and more detailed in their outputs.",
+   "at": "2026-12-22T20:35:13.129Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/authentifizierung-luecke-in-nextcloud-server-erlaubt-umgehung-der-2fa-2612-216646.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Nextcloud ermöglicht Umgehung der Zwei-Faktor-Authentifizierung",
+   "summary_de": "Eine Schwachstelle in Nextcloud Server erlaubt es, die Zwei-Faktor-Authentifizierung durch ein NUL-Byte zu umgehen. Betroffene Serverinstanzen sollten umgehend aktualisiert werden.",
+   "headline_en": "Security Flaw in Nextcloud Allows Bypass of Two-Factor Authentication",
+   "summary_en": "A vulnerability in Nextcloud Server allows the two-factor authentication to be bypassed using a NULL byte. Affected server instances should be updated immediately.",
+   "at": "2026-12-22T20:36:48.264Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/fortnite-skins-vorsicht-falle/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Vorsicht vor Fake-Gewinnspielen für Fortnite-Skins",
+   "summary_de": "Betrüger werben auf Social Media mit kostenlosen Fortnite-Skins, um Zugriff auf Spielkonten zu erlangen. Geben Sie niemals Ihre Zugangsdaten an dubiose Partnerseiten weiter.",
+   "headline_en": "Beware of fake giveaways for Fortnite skins",
+   "summary_en": "Scammers are advertising free Fortnite skins on social media to steal game accounts. Never share your login credentials with unofficial partners or suspicious websites.",
+   "at": "2026-12-22T20:38:28.560Z",
    "model": "gemma4:12b"
   }
  }
