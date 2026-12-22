@@ -7,7 +7,8 @@ Design notes:
 - No HTML parser. Tags, attributes, scripts and visible text are read with a small set of regular
   expressions that behave the same in Python (re.ASCII) and JavaScript (no u flag): only ASCII
   classes, no \\s (Unicode in JavaScript), explicit [ \\t\\n\\r\\f] instead. Parsers in the two
-  languages differ on broken markup; the regexes do not.
+  languages differ on broken markup; the regexes do not. Tags, blocks, comments and base64 runs are found by
+  small linear scanners that return exactly the matches of those expressions (test_page_scanners.py).
 - Lengths are counted in code points (Python len, the TypeScript twin skips low surrogates).
 - Domains: the registrable domain with private PSL entries (tldextract here, tldts there).
 - The model sees only the page and its final address, never the domain name's own features (the
@@ -16,6 +17,7 @@ Design notes:
 
 from __future__ import annotations
 
+import bisect
 import json
 import math
 import re
@@ -98,6 +100,8 @@ FEATURE_NAMES = [
 ]
 
 # --- regular expressions (mirrored literally in TypeScript) ---------------------------------------
+# The tag, block, comment and base64 expressions and TECH_AUTOFILL are the reference for the linear scanners below,
+# which page_features runs; they return the same matches.
 RE_COMMENT = re.compile(r"<!--[\s\S]*?-->", F)
 RE_SCRIPT = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script" + WS + "*>", F)
 RE_STYLE = re.compile(r"<style\b[^>]*>[\s\S]*?</style" + WS + "*>", F)
@@ -131,6 +135,178 @@ TECH_ANTI = re.compile(r"oncontextmenu" + WS + r"*=" + WS + r"*[\"']?" + WS + r"
 TECH_BOT = re.compile(r"navigator\.webdriver|headless|botd|ipinfo\.io|ip-api\.com|ipapi\.co|api\.ipify", F)
 TECH_AUTOFILL = re.compile(r"[#?&](email|e|u|login)=[^&]*@|location\.hash.*atob", F)
 JS_REDIRECT = re.compile(r"location\.(href|replace)|window\.location" + WS + "*=", F)
+
+
+# --- linear scanners ------------------------------------------------------------------------------
+# Each one returns exactly the matches of the regular expression named in its docstring (global scan, left to
+# right, no overlap), but stops where the expression could no longer match anywhere further on. A plain regular
+# expression searches to the end of the input again from every start that fails (a tag without its end, a comment
+# without "-->"), which grows with the square of the input. Mirrored in src/lib/analyzers/page-features.ts; the
+# expressions above stay the reference, and a test compares both on random input.
+
+_B64 = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=")
+
+
+def comment_spans(s: str) -> list[tuple[int, int]]:
+    """RE_COMMENT."""
+    out, pos = [], 0
+    while True:
+        i = s.find("<!--", pos)
+        if i < 0:
+            break
+        j = s.find("-->", i + 4)
+        if j < 0:
+            break  # no later comment can end either
+        out.append((i, j + 3))
+        pos = j + 3
+    return out
+
+
+def block_spans(s: str, names: tuple[str, ...], limit: int | None = None) -> list[tuple[int, int, str, str]]:
+    """<NAME\\b[^>]*>BODY</NAME WS*> for each name (RE_SCRIPT, RE_STYLE, RE_DROP, RE_TITLE): (start, end, attrs, body)."""
+    out: list[tuple[int, int, str, str]] = []
+    # A start that fails for a name has no ">" after it or no end tag after that; no later start of that name can match.
+    alive = list(names)
+    pos = 0
+    start = re.compile(r"<(" + "|".join(alive) + r")\b", F)
+    while alive and (limit is None or len(out) < limit):
+        m = start.search(s, pos)
+        if not m:
+            break
+        i, name = m.start(), m.group(1).lower()
+        pos = i + 1
+        gt = s.find(">", m.end())
+        close = re.compile(r"</" + name + WS + "*>", F).search(s, gt + 1) if gt >= 0 else None
+        if close is None:
+            alive.remove(name)
+            if alive:
+                start = re.compile(r"<(" + "|".join(alive) + r")\b", F)
+            continue
+        out.append((i, close.end(), s[m.end():gt], s[gt + 1:close.start()]))
+        pos = close.end()
+    return out
+
+
+def any_tag_spans(s: str) -> list[tuple[int, int]]:
+    """RE_ANY_TAG."""
+    out, pos = [], 0
+    while True:
+        i = s.find("<", pos)
+        if i < 0:
+            break
+        j = s.find(">", i + 1)
+        if j < 0:
+            break  # no later "<" has a ">" after it either
+        out.append((i, j + 1))
+        pos = j + 1
+    return out
+
+
+_TAG_START = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9-]*)", F)
+_TAG_STOP = re.compile(r"[>\"']")
+
+
+def tags_of(s: str) -> list[tuple[bool, str, str]]:
+    """RE_TAG: (closing, name, attributes) of each tag."""
+    out: list[tuple[bool, str, str]] = []
+    # The attribute part runs from stop to stop (">" or a quote); ends[q] is where it ends when it reaches the stop at q
+    # outside a quote (the index after its ">"), -1 if it never does. The same whatever tag it belongs to, so each stop
+    # is walked once.
+    stops = [m.start() for m in _TAG_STOP.finditer(s)]
+    ends: dict[int, int] = {}
+
+    def walk(p: int) -> int:
+        path = []
+        while True:
+            k = bisect.bisect_left(stops, p)
+            if k == len(stops):
+                r = -1
+                break
+            q = stops[k]
+            if q in ends:
+                r = ends[q]
+                break
+            path.append(q)
+            if s[q] == ">":
+                r = q + 1
+                break
+            qq = s.find(s[q], q + 1)
+            if qq < 0:
+                r = -1
+                break
+            p = qq + 1
+        for x in path:
+            ends[x] = r
+        return r
+
+    pos = 0
+    while True:
+        m = _TAG_START.search(s, pos)
+        if not m:
+            break
+        end = walk(m.end())
+        if end < 0:
+            pos = m.start() + 1
+            continue
+        out.append((m.group(1) == "/", m.group(2), s[m.end():end - 1]))
+        pos = end
+    return out
+
+
+def blank(s: str, spans) -> str:
+    """Replaces each span (start, end, ...) with one space."""
+    parts, pos = [], 0
+    for m in spans:
+        parts.append(s[pos:m[0]])
+        parts.append(" ")
+        pos = m[1]
+    parts.append(s[pos:])
+    return "".join(parts)
+
+
+def b64_index(s: str) -> int:
+    """RE_B64: the index of the first run of at least 3000 base64 characters, or -1."""
+    run = 0
+    for i, c in enumerate(s):
+        if c in _B64:
+            run += 1
+            if run >= 3000:
+                return i - 2999
+        else:
+            run = 0
+    return -1
+
+
+_AUTOFILL_KEY = re.compile(r"[#?&](?:email|e|u|login)=", F)
+_LOCATION_HASH = re.compile(r"location\.hash", F)
+_ATOB = re.compile(r"atob", F)
+
+
+def autofill(s: str) -> bool:
+    """TECH_AUTOFILL.search(s): a key followed by "@" before the next "&", or "location.hash" and later "atob" on one
+    line ("." stops at a newline)."""
+    at = amp = -2
+    for m in _AUTOFILL_KEY.finditer(s):
+        j = m.end()
+        if at != -1 and at < j:
+            at = s.find("@", j)
+        if at < 0:
+            break  # no "@" further on
+        if amp != -1 and amp < j:
+            amp = s.find("&", j)
+        if amp < 0 or at < amp:
+            return True
+    pos = 0
+    while True:
+        m = _LOCATION_HASH.search(s, pos)
+        if not m:
+            return False
+        line_end = s.find("\n", m.end())
+        if _ATOB.search(s, m.end(), line_end if line_end >= 0 else len(s)):
+            return True
+        if line_end < 0:
+            return False
+        pos = line_end + 1
 
 
 def cp_len(s: str) -> int:
@@ -205,16 +381,19 @@ def page_features(html: str, final_url: str) -> list[float]:
             return 0
         return 0 if registrable(host) == page_dom else 1
 
-    no_comments = RE_COMMENT.sub(" ", html)
-    scripts = [(attrs_of(m.group(1)), m.group(2)) for m in RE_SCRIPT.finditer(no_comments)]
+    no_comments = blank(html, comment_spans(html))
+    script_blocks = block_spans(no_comments, ("script",))
+    scripts = [(attrs_of(b[2]), b[3]) for b in script_blocks]
     code = "\n".join(c for a, c in scripts if "src" not in a)
-    markup = RE_STYLE.sub(" ", RE_SCRIPT.sub(" ", no_comments))
-    tm = RE_TITLE.search(markup)
-    title = trim(RE_SPACES.sub(" ", tm.group(1))) if tm else ""
-    text = trim(RE_SPACES.sub(" ", RE_ANY_TAG.sub(" ", RE_DROP.sub(" ", markup))))
+    no_scripts = blank(no_comments, script_blocks)
+    markup = blank(no_scripts, block_spans(no_scripts, ("style",)))
+    tm = block_spans(markup, ("title",), 1)
+    title = trim(RE_SPACES.sub(" ", tm[0][3])) if tm else ""
+    no_drop = blank(markup, block_spans(markup, ("noscript", "svg", "template", "head")))
+    text = trim(RE_SPACES.sub(" ", blank(no_drop, any_tag_spans(no_drop))))
     text_l = text.lower()
 
-    tags = [(m.group(1) == "/", m.group(2).lower(), m.group(3)) for m in RE_TAG.finditer(markup)]
+    tags = [(closing, name.lower(), raw) for closing, name, raw in tags_of(markup)]
 
     forms = inputs = hidden_inputs = password = email = card = otp = phone = 0
     form_ext = form_php = form_blank = form_mailto = submits = 0
@@ -345,8 +524,8 @@ def page_features(html: str, final_url: str) -> list[float]:
     title_brands = [b for b in brands_in(title) if not owned(b)]
     text_brands = [b for b in brands_in(text[:4000]) if not owned(b)]
 
-    b64 = RE_B64.search(html)
-    b64_blob = 1 if b64 and not re.search(r"data:image|data:font|woff", html[max(0, b64.start() - 40):b64.start()], F) else 0
+    b64 = b64_index(html)
+    b64_blob = 1 if b64 >= 0 and not re.search(r"data:image|data:font|woff", html[max(0, b64 - 40):b64], F) else 0
     js_redirect = 1 if JS_REDIRECT.search(code) else 0
 
     html_len = cp_len(html)
@@ -411,7 +590,7 @@ def page_features(html: str, final_url: str) -> list[float]:
         1 if TECH_OBF.search(code) else 0,
         1 if (TECH_ANTI.search(code) or TECH_ANTI.search(markup)) else 0,
         1 if TECH_BOT.search(code) else 0,
-        1 if TECH_AUTOFILL.search(code) else 0,
+        1 if autofill(code) else 0,
         b64_blob,
         js_redirect,
         1 if (js_redirect and text_len < 80) else 0,
