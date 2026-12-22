@@ -53,7 +53,7 @@ describe("page model layer", () => {
     const ended = (note: string) => ({ layer: "render" as const, status: "error" as const, ms: 0, signals: [], note });
     const other = [signal("lexical", "ml_domain", 0.5)];
     const score = (signals: Signal[]) => fuse([{ layer: "lexical", status: "ok", ms: 0, signals: other }, { layer: "pagemodel", status: "ok", ms: 0, signals }]).score;
-    for (const note of ["not_loaded", "layer_failed", "page_too_complex", "not_evaluable", "page_busy"]) {
+    for (const note of ["not_loaded", "timeout", "layer_failed", "page_too_complex", "not_evaluable", "page_busy"]) {
       expect(score(analyzePageModel(ordinary, ended(note)).signals), note).toBe(score([]));
       expect(analyzePageModel(layer("fake-login.html"), ended(note)).signals[0].id, note).toBe("ml_page");
     }

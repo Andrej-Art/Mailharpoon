@@ -26,7 +26,7 @@ export interface LayerResult<T = unknown> {
   signals: Signal[];
   data?: T;
   note?: string;
-  /** With NOT_LOADED: the domain of the page that did not load, when it is another website than the one checked. */
+  /** With missedPage: the domain of the page that did not load, when it is another website than the one checked. */
   unseenDomain?: string;
 }
 
@@ -37,6 +37,10 @@ export const severityOf = (w: number): Severity =>
 export const LAYER_FAILED = "layer_failed";
 /** Note of the browser check when the page the visitor ends on did not load: the fetched page does not stand in for it (pageRead). */
 export const NOT_LOADED = "not_loaded";
+/** Note of a layer that took longer than its limit. */
+export const TIMEOUT = "timeout";
+/** Whether the browser check ended without the page the visitor ends on. */
+export const missedPage = (render: Pick<LayerResult, "note"> | undefined) => render?.note === NOT_LOADED || render?.note === TIMEOUT;
 /** Notes of a page that was there but not read: nested too deeply, its reading was stopped, or no worker was free (src/lib/page-worker). */
 export const PAGE_TOO_COMPLEX = "page_too_complex";
 export const NOT_EVALUABLE = "not_evaluable";

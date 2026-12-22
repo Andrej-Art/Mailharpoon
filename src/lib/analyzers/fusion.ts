@@ -5,7 +5,7 @@ import { sigmoid } from "./domain-model";
 import { forwardsElsewhere } from "./forwarding";
 import type { PageData } from "./page";
 import type { RenderData } from "./render";
-import { LAYER_FAILED, NOT_LOADED, notEvaluated, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, missedPage, notEvaluated, type LayerResult, type Signal } from "./types";
 
 /** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
 export type Verdict = "safe" | "suspicious" | "dangerous" | "unknown";
@@ -204,7 +204,7 @@ const success = (status: number | null | undefined) => typeof status === "number
 export function pageRead(layers: LayerResult[]): boolean {
   const page = layers.find((l) => l.layer === "page");
   const fetched = page?.status === "ok" ? (page.data as PageData | undefined) : undefined;
-  const missed = layers.some((l) => l.layer === "render" && l.note === NOT_LOADED);
+  const missed = missedPage(layers.find((l) => l.layer === "render"));
   if (!missed && fetched?.fetched && success(fetched.status) && fetched.content) return true;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
   return Boolean(render && success(render.status) && render.page?.content);

@@ -143,7 +143,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     opts.render === false
       ? Promise.resolve(undefined)
       : pageP
-          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000) }), RENDER_MS, timedOut("render"))))
+          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000), limitMs: RENDER_MS - 500 }), RENDER_MS, timedOut("render"))))
           .then((r) => (r.status === "skipped" ? undefined : push(r)));
   const [, , , page, render] = await Promise.all([
     guarded("reputation", () => timeout(analyzeReputation(t), 9_000, timedOut("reputation"))).then(push),

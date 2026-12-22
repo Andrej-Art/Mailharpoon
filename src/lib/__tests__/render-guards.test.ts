@@ -232,6 +232,39 @@ browser("a page that sends the visitor on", () => {
     }
   }, 120_000);
 
+  it("ends at its limit and says which page is missing", async () => {
+    const [a, b, c] = [host("first"), host("second"), host("slow")];
+    page(a, { body: onward(b) });
+    page(b, { wait: 30_000, body: html(TEXT) });
+    page(c, { wait: 30_000, body: html(TEXT) });
+    const ended = async (h: string) => {
+      const start = Date.now();
+      const r = await analyzeRender(parseTarget(`http://${h}/`), undefined, { limitMs: 5000 });
+      expect(Date.now() - start).toBeLessThan(7000);
+      return r;
+    };
+    expect(await ended(a)).toMatchObject({ status: "error", note: "timeout", unseenDomain: b });
+    const own = await ended(c);
+    expect(own).toMatchObject({ status: "error", note: "timeout" });
+    expect(own.unseenDomain).toBeUndefined();
+    // The checks that ran out of time still give their browser back.
+    page(c, { body: html(TEXT) });
+    expect(await ended(c)).toMatchObject({ status: "ok" });
+    await vi.waitFor(() => expect(openBrowsers()).toBeLessThanOrEqual(1), { timeout: 40_000, interval: 500 });
+  }, 90_000);
+
+  it("asks all frames at once", async () => {
+    const a = host("frames");
+    // Four frames that are busy for a while after they loaded, and one with a password field behind them.
+    const busy = Array.from({ length: 4 }, () => host("frame"));
+    const login = host("login");
+    for (const n of busy) page(n, { body: html(`${TEXT}<script>onload = () => setTimeout(() => { const s = Date.now(); while (Date.now() - s < 8000); }, 200);</script>`) });
+    page(login, { body: html('<input type="password">') });
+    page(a, { body: html(TEXT + [...busy, login].map((n) => `<iframe src="http://${n}/"></iframe>`).join("")) });
+    const r = await read(a);
+    expect(r).toMatchObject({ status: "ok", data: { passwordFields: 1, silentFrames: 4 } });
+  }, 60_000);
+
   it("names no other website when the next page is on the same domain", async () => {
     const a = host("first");
     page(a, { body: onward(`www.${a}`) });

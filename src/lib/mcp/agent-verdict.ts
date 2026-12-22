@@ -10,7 +10,7 @@ import type { AiVerdict } from "@/lib/analyzers/ai";
 import { clearedByReputation, pageNotEvaluated, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import { LAYER_FAILED, NOT_LOADED, PAGE_BUSY, type Layer, type LayerResult } from "@/lib/analyzers/types";
+import { LAYER_FAILED, missedPage, PAGE_BUSY, TIMEOUT, type Layer, type LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
 import { listsChecked, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
@@ -90,6 +90,7 @@ const TEXT = {
     pageBusy: "Die Seite wurde noch nicht ausgewertet: Die Prüfung ist gerade ausgelastet. Ihr Inhalt ist daher ungeprüft; bitte gleich noch einmal prüfen.",
     noContent: "Antwort ohne Inhalt",
     notInBrowser: "im Browser nicht geladen",
+    browserTooSlow: "im Browser nicht rechtzeitig fertig",
     conflict: "Die Seite verlangt {what}, was für die angegebene Aufgabe nicht nötig erscheint.",
     intentAsk: "Keine Phishing-Merkmale ({score}/100), aber die Seite verlangt {what}, was die Aufgabe nicht braucht: erst die Person fragen.",
     req: { password: "ein Passwort", payment_card: "Kartendaten", bank_details: "Bankdaten", one_time_code: "einen Bestätigungscode", crypto_wallet: "Zugriff auf eine Krypto-Wallet", personal_data: "persönliche Daten" },
@@ -115,6 +116,7 @@ const TEXT = {
     pageBusy: "The page was not evaluated yet: the check is busy right now. Its content is therefore unchecked; please check it again in a moment.",
     noContent: "answer without content",
     notInBrowser: "not loaded in the browser",
+    browserTooSlow: "not finished in the browser in time",
     conflict: "The page asks for {what}, which the stated task does not seem to need.",
     intentAsk: "No signs of phishing ({score}/100), but the page asks for {what}, which the task does not need: ask the person first.",
     req: { password: "a password", payment_card: "card details", bank_details: "bank details", one_time_code: "a one-time code", crypto_wallet: "access to a crypto wallet", personal_data: "personal data" },
@@ -174,6 +176,7 @@ export function agentVerdict(input: {
   const pageData = page?.data as PageData | undefined;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
   const loaded = pageRead(layers);
+  const browser = layers.find((l) => l.layer === "render");
   const finalUrl = render?.finalUrl ?? pageData?.finalUrl ?? null;
 
   const skipped = new Set<string>();
@@ -210,13 +213,13 @@ export function agentVerdict(input: {
     complete = false;
     if (decision === "allow") decision = "ask";
     // An answer that showed nothing names its status, or that it was empty.
-    const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? (pageData.content && layers.some((l) => l.layer === "render" && l.note === NOT_LOADED) ? T.notInBrowser : T.noContent) : `HTTP ${pageData.status}`) : null;
+    const answered = pageData?.fetched && pageData.status !== null ? (pageData.status >= 200 && pageData.status < 300 ? (pageData.content && missedPage(browser) ? (browser?.note === TIMEOUT ? T.browserTooSlow : T.notInBrowser) : T.noContent) : `HTTP ${pageData.status}`) : null;
     // An error code takes the same check as the placeholders of the signal texts.
     const code = (c: string | undefined) => (c ? (slotValue("code", c) ?? withheld(dict, T.notLoaded, "error")) : undefined);
     extra.push({ id: "page_not_loaded", text: fillIn(T.notLoaded, { error: code(pageData?.error) ?? answered ?? code(page?.note) ?? "?" }), weight: 0 });
   }
-  // A layer failed, or the page could not be evaluated: not complete.
-  if (layers.some((l) => l.note === LAYER_FAILED)) complete = false;
+  // A layer failed, the browser did not get the page, or the page could not be evaluated: not complete.
+  if (layers.some((l) => l.note === LAYER_FAILED) || missedPage(browser)) complete = false;
   const unread = pageNotEvaluated(layers);
   if (unread !== undefined) {
     complete = false;
