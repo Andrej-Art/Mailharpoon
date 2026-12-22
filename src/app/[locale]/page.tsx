@@ -112,12 +112,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* ---------- How to check a link ---------- */}
         <section id="how" className="block">
-          <span className="bgword" aria-hidden>
-            {t.os.windows.how}
-          </span>
+          <div className="wrap">
+            <p className="word">{t.os.windows.how}</p>
+          </div>
           <div className="wrap two">
             <div>
-              <p className="crumb">{t.os.windows.how}</p>
               <h2>{t.how.title}</h2>
               <div className="steps">
                 {t.how.steps.map(([title, body], i) => (
@@ -152,19 +151,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <p className="cursor mb-0">{demo.scanning.replace(/\s*…$/, "")} </p>
                 </div>
               </div>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" lid="/collage/eye-screens-closed.png" width={1344} height={756} className="mt-[18px]" />
             </div>
           </div>
         </section>
 
         {/* ---------- How we spot a fake ---------- */}
         <section id="checks" className="block">
-          <span className="bgword" aria-hidden>
-            {t.os.windows.layers}
-          </span>
+          <div className="wrap">
+            <p className="word">{t.os.windows.layers}</p>
+          </div>
           <div className="wrap two">
             <div>
-              <p className="crumb">{t.os.windows.layers}</p>
               <h2>{t.layers.title}</h2>
               <p className="lead">{t.layers.lead}</p>
               <div className="table">
@@ -210,12 +208,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* ---------- For AI agents ---------- */}
         <section id="agents" className="block">
-          <span className="bgword" aria-hidden>
-            {t.nav.mcp}
-          </span>
+          <div className="wrap">
+            <p className="word">{t.nav.mcp}</p>
+          </div>
           <div className="wrap two">
             <div>
-              <p className="crumb">{t.nav.mcp}</p>
               <h2>{s.agentsTitle}</h2>
               <p className="lead">{p.lead}</p>
               <div className="mock">
@@ -248,11 +245,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* ---------- Brand: the card, the mark and the motto ---------- */}
         <section id="brand" className="block">
-          <span className="bgword" aria-hidden>
-            {s.brand.word}
-          </span>
           <div className="wrap">
-            <p className="crumb">{s.brand.crumb}</p>
+            <p className="word">{s.brand.word}</p>
             <h2>{s.brand.title}</h2>
             <p className="lead">{s.brand.lead}</p>
             <div className="brandset">

@@ -196,7 +196,7 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
               <Term label={p.setupOther}>{SETUP.other}</Term>
               <p className="crumb mt-6">{p.setupLocal}</p>
               <Term label={p.setupLocal}>{SETUP.local}</Term>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" lid="/collage/eye-screens-closed.png" width={1344} height={756} className="mt-[18px]" />
             </div>
           </div>
         </section>
