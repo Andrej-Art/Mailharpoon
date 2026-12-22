@@ -177,7 +177,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9,de;q=0.8" });
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
-    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token) : null;
+    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token, (status) => void (way.status = status)) : null;
     if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
     let truncated = false;
 
@@ -380,9 +380,9 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
 
 /**
  * Records the first main document of a page. Its text is taken before the browser reads it: a script that sends the visitor on
- * at once would otherwise leave nothing to take.
+ * at once would otherwise leave nothing to take. The status is told at once, because the browser learns of the answer only after the text.
  */
-async function firstDocument(cdp: CDPSession, refusal: string): Promise<() => FirstDocument | null> {
+async function firstDocument(cdp: CDPSession, refusal: string, answered: (status: number) => void): Promise<() => FirstDocument | null> {
   const mainFrame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id;
   const hops: FirstDocument["hops"] = [];
   let doc: FirstDocument | null = null;
@@ -396,6 +396,7 @@ async function firstDocument(cdp: CDPSession, refusal: string): Promise<() => Fi
         headers[k] = k in headers ? `${headers[k]}, ${value}` : value;
       }
       if (headers[BLOCKED_HEADER] === refusal) return; // the proxy's answer, not the website's
+      answered(status);
       const location = headers["location"];
       const onward = status >= 300 && status < 400 && Boolean(location);
       hops.push({ url: e.request.url, status, ...(onward ? { location } : {}) });

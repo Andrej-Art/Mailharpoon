@@ -499,6 +499,9 @@ browser("a visit that ends without a page", () => {
     page(late, { endless: true, body: "<html>" });
     const asked = await Promise.all([mute, late].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { reportDocument: true, limitMs: 3000 })));
     expect(asked.map((r) => [r.note, r.answered])).toEqual([["timeout", null], ["timeout", 200]]);
+    // Also while the first document is still being taken.
+    const taken = await analyzeRender(parseTarget(`http://${late}/`), undefined, { reportDocument: true, limitMs: 3000, plainFrom: async () => ({ layer: "page", status: "error", ms: 0, signals: [] }) });
+    expect([taken.note, taken.answered]).toEqual(["timeout", 200]);
   }, 90_000);
 });
 
