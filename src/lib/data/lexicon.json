@@ -304,7 +304,15 @@
   "edgeone.dev",
   "lovable.app",
   "base44.app",
-  "cprapid.com"
+  "cprapid.com",
+  "wixstudio.com",
+  "wixstudio.io",
+  "framer.ai",
+  "framer.media",
+  "framer.wiki",
+  "framer.photos",
+  "wasmer.app",
+  "surge.sh"
  ],
  "brand_affix_stoplist": [
   "ing",
@@ -360,6 +368,15 @@
   "mybluehost.me",
   "lovable.app",
   "base44.app",
-  "cprapid.com"
+  "cprapid.com",
+  "wixstudio.com",
+  "wixstudio.io",
+  "framer.ai",
+  "framer.media",
+  "framer.wiki",
+  "framer.photos",
+  "wasmer.app",
+  "surge.sh",
+  "my.canva.site"
  ]
 }
