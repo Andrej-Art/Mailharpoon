@@ -40,7 +40,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
         if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
-        if (f.silent) return void res.writeHead(502, { "x-egress-blocked": "tester" }).end();
+        if (f.silent) return void res.destroy();
         if (f.wait) await new Promise((r) => setTimeout(r, f.wait));
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
         bytes += Buffer.byteLength(f.body ?? "");

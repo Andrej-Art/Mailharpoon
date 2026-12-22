@@ -1,7 +1,7 @@
 import http from "node:http";
 import net from "node:net";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { BLOCKED_HEADER, startEgressProxy, type EgressProxy } from "@/lib/net/egress-proxy";
+import { startEgressProxy, type EgressProxy } from "@/lib/net/egress-proxy";
 
 // One invented name stands for this machine, which the real function would refuse as not public.
 vi.mock("@/lib/net/safe-fetch", async (importOriginal) => {
@@ -77,18 +77,22 @@ describe("egress proxy for the headless browser", () => {
     }
   });
 
-  it("marks its own answer when a website does not answer, and leaves the website's own errors alone", async () => {
-    const ask = () => new Promise<[number | undefined, unknown]>((resolve, reject) => {
+  it("gives no answer of its own when a website does not answer, and leaves the website's errors alone", async () => {
+    const ask = () => new Promise<number | string | undefined>((resolve) => {
       http.get({ host: "127.0.0.1", port, path: "http://here.example:8443/", headers: { host: "here.example" } }, (res) => {
         res.resume();
-        resolve([res.statusCode, res.headers[BLOCKED_HEADER]]);
-      }).on("error", reject);
+        resolve(res.statusCode);
+      }).on("error", (e: NodeJS.ErrnoException) => resolve(e.code));
     });
     const site = http.createServer((_req, res) => void res.writeHead(502).end());
+    const silent = net.createServer((s) => void s.once("data", () => s.destroy()));
     await new Promise<void>((r) => site.listen(8443, "127.0.0.1", r));
-    expect(await ask()).toEqual([502, undefined]);
+    expect(await ask()).toBe(502);
     site.closeAllConnections();
     await new Promise((r) => site.close(r));
-    expect(await ask()).toEqual([502, proxy.token]);
+    expect(await ask()).toBe("ECONNRESET"); // nobody there
+    await new Promise<void>((r) => silent.listen(8443, "127.0.0.1", r));
+    expect(await ask()).toBe("ECONNRESET"); // takes the connection and closes it
+    await new Promise((r) => silent.close(r));
   });
 });
