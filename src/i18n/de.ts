@@ -33,6 +33,12 @@ export const de: Dict = {
       markAlt: "Zeichen: die Harpune durch den Brief",
       note: "Weiß auf Pink für Aufkleber und Social, Pink auf Dunkel und Navy auf Hell für die Seite. Die Figur ist eine Linienzeichnung, KI-erzeugt nach dem alten Maskottchen und im Impressum gekennzeichnet.",
     },
+    // The row under the hero: three facts a first visitor can check, each with its source on the site.
+    facts: [
+      { k: "Über 40 Prüfungen je Link", p: "Warnlisten, Domain-Alter, Zertifikate, Markenabgleich und die Seite selbst, geöffnet in einem abgeschotteten Browser auf unserem Server.", link: "Wie wir prüfen", href: "/de/methodology" },
+      { k: "Rund 3 Sekunden", p: "bis zur ersten Einschätzung. Der ausführliche Bericht mit allen Gründen ist nach etwa 20 Sekunden fertig.", link: "So läuft eine Prüfung ab", href: "#how" },
+      { k: "Auch für KI-Agenten", p: "Dieselbe Prüfung über MCP und als Plugin für Claude Code: Der Agent fragt, bevor er klickt, und bekommt die Gründe in Ihrer Sprache.", link: "Für KI-Agenten", href: "/de/mcp" },
+    ],
     strip: {
       safe: ["sicher", "Keine Anzeichen für Phishing gefunden. Sie können den Link öffnen."],
       warn: ["verdächtig", "Unklar oder folgenreich. Sie entscheiden, mit den Gründen vor Augen."],

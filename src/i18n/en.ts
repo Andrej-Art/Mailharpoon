@@ -32,6 +32,12 @@ export const en = {
       markAlt: "Mark: the harpoon through the letter",
       note: "White on pink for stickers and social media, pink on dark and navy on light for the site. The figure is a line drawing, AI-generated after the former mascot and credited in the imprint.",
     },
+    // The row under the hero: three facts a first visitor can check, each with its source on the site.
+    facts: [
+      { k: "Over 40 checks per link", p: "Threat lists, domain age, certificates, brand matching and the page itself, opened in an isolated browser on our server.", link: "How we check", href: "/en/methodology" },
+      { k: "About 3 seconds", p: "to the first verdict. The full report with every reason is ready after about 20 seconds.", link: "How a check works", href: "#how" },
+      { k: "For AI agents too", p: "The same check over MCP and as a plugin for Claude Code: the agent asks before it clicks and gets the reasons in your language.", link: "For AI agents", href: "/en/mcp" },
+    ],
     strip: {
       safe: ["safe", "No signs of phishing found. You can open the link."],
       warn: ["suspicious", "Unclear or consequential. You decide, with the reasons in view."],
