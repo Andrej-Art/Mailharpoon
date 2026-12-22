@@ -263,7 +263,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                 <span className="font-mono text-[12px] text-ink-faint tabular-nums">
                   {text.length.toLocaleString(locale)} {t.hero.chars}
                 </span>
-                <SubmitButton busy={busy} disabled={!text.trim()} t={t} className="!border-t-0 !border-l" />
+                <SubmitButton busy={busy} disabled={!text.trim()} t={t} className="min-h-[52px] !border-t-0 !border-l" />
               </div>
             </>
           )}
