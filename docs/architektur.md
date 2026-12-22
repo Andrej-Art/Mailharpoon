@@ -34,7 +34,7 @@ sondern auf einer Vorschau-Bereitstellung (Abschnitt 3).
                  Fusion src/lib/analyzers/fusion.ts  ─►  Wert 0–100, Urteil, Gründe
 
  Offline: ml/ (Python) ─► Export nach src/lib/model/*.json ─► Inferenz in TypeScript
- GitHub Actions: CI, Wochentest, News, Feed-Archiv, Jobs des privaten Daten-Repositorys
+ GitHub Actions: CI, News
 ```
 
 ## 2. Die Teile
