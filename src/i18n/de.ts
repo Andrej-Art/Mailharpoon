@@ -180,8 +180,8 @@ export const de: Dict = {
   },
   stats: {
     label: "MESSWERTE",
-    title: "Jede Woche neu getestet",
-    lead: "Jede Woche prüfen wir Mailharpoon an den neuesten Betrugsseiten, die gerade erst aufgetaucht sind, und an harmlosen Websites. Mit den Ergebnissen verbessern wir die Erkennung laufend. Warnlisten und KI sind beim Test ausgeschaltet, es zählt nur die eigene Analyse. Im Alltag arbeiten beide zusätzlich mit und machen den Schutz noch stärker.",
+    title: "An neuen Betrugsseiten getestet",
+    lead: "Wir testen Mailharpoon an Betrugsseiten, die gerade erst aufgetaucht sind, und an harmlosen Websites. Mit den Ergebnissen verbessern wir die Erkennung. Der wöchentliche Test wird gerade umgestellt und pausiert so lange. Warnlisten und KI sind beim Test ausgeschaltet, es zählt nur die eigene Analyse. Im Alltag arbeiten beide zusätzlich mit und machen den Schutz noch stärker.",
     phish: {
       kicker: "Test 1: Betrug erkennen",
       title: "Neue Betrugsseiten",
@@ -598,7 +598,7 @@ export const de: Dict = {
   },
   methodology: {
     title: "Wie Mailharpoon entscheidet",
-    description: "Acht Prüfschichten, eigene Modelle für Webadressen und eine wöchentliche Messung an brandneuem Phishing: So bewertet der Mailharpoon Link-Checker einen Link.",
+    description: "Acht Prüfschichten, eigene Modelle für Webadressen und Messungen an brandneuem Phishing: So bewertet der Mailharpoon Link-Checker einen Link.",
     label: "METHODIK",
     lead: "Mailharpoon verlässt sich nie auf ein einzelnes Signal. Acht unabhängige Prüfschichten, zwei eigene Modelle für Webadressen und eines für den Seiteninhalt bewerten jeden Link. Wie das funktioniert und wie gut es funktioniert, legen wir hier offen.",
     log: {
@@ -676,7 +676,7 @@ export const de: Dict = {
     fusionLabel: "BEWERTUNG",
     fusionTitle: "Wie das Ergebnis berechnet wird",
     fusion:
-      "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden jede Woche an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
+      "Jedes Signal bringt ein Gewicht mit, das für oder gegen den Link spricht. Pro Schicht ist die Summe begrenzt, damit keine einzelne Prüfung allein entscheidet. Am Ende wird die Gesamtsumme in einen Risikowert zwischen 0 und 100 umgerechnet. Die Gewichte stützen sich auf die Fachliteratur und werden an frischem Phishing überprüft. Anders als bei einer Blackbox lässt sich so jedes Urteil auf seine Gründe zurückführen.",
     bands: { safe: "Unbedenklich", suspicious: "Verdächtig", dangerous: "Gefährlich" },
     bandRange: "{from} bis {to}",
     bandsUnknown: "Keine Aussage möglich: Landet ein Link im Bereich „Unbedenklich“, obwohl wir den Inhalt seiner Seite nicht lesen konnten (die Seite antwortete nicht, meldete einen Fehler, war leer oder keine gewöhnliche Webseite) und auch der Ruf der Website sie nicht entlastet, zeigen wir „Keine Aussage möglich“ statt „Unbedenklich“. Führt ein Link auf eine andere Adresse weiter, zählt der Ruf dafür nicht. Hinweise auf „Verdächtig“ oder „Gefährlich“ gelten unverändert.",
@@ -722,11 +722,11 @@ export const de: Dict = {
     modelLine: "{trees} Entscheidungsbäume, {features} Merkmale, {n} Domains",
     loopLabel: "VERBESSERUNG",
     loopTitle: "So verbessern wir die Erkennung",
-    loopLead: "Phishing verändert sich ständig. Darum endet unsere Arbeit nicht mit dem Training, sondern beginnt jede Woche von vorn.",
+    loopLead: "Phishing verändert sich ständig. Darum endet unsere Arbeit nicht mit dem Training, sondern beginnt immer wieder von vorn. Der wöchentliche Test wird gerade umgestellt und pausiert so lange.",
     loop: [
-      ["Messen", "Jeden Montag zieht ein automatischer Test {phishing} frische Phishing-Links und {legitimate} zufällige, wenig bekannte echte Websites, dazu 174 echte Seiten auf Hosting-Plattformen. Sperrlisten und KI sind dabei aus, gemessen wird nur die eigene Analyse."],
-      ["Auswerten", "Jeder übersehene Link und jeder Fehlalarm wird einzeln untersucht: Welches Signal fehlte, welches hat überreagiert? Die zusammengefassten Ergebnisse jeder Woche sind öffentlich einsehbar. Die einzelnen Links bleiben aus Datenschutzgründen in einem privaten Archiv."],
-      ["Nachschärfen", "Daraus entstehen neue Trainingsdaten, neue Marken für die Wissensbasis und fein justierte Gewichte. Trainiert wird nur mit Links, die vor der nächsten Messung liegen. So misst jede Woche an frischem Phishing, das die Modelle beim Lernen nie gesehen haben."],
+      ["Messen", "Ein automatischer Test zieht {phishing} frische Phishing-Links und {legitimate} zufällige, wenig bekannte echte Websites, dazu 174 echte Seiten auf Hosting-Plattformen. Sperrlisten und KI sind dabei aus, gemessen wird nur die eigene Analyse."],
+      ["Auswerten", "Jeder übersehene Link und jeder Fehlalarm wird einzeln untersucht: Welches Signal fehlte, welches hat überreagiert? Freigegebene Ergebnisse zeigen wir zusammengefasst auf dieser Seite. Die einzelnen Links bleiben aus Datenschutzgründen in einem privaten Archiv."],
+      ["Nachschärfen", "Daraus entstehen neue Trainingsdaten, neue Marken für die Wissensbasis und fein justierte Gewichte. Trainiert wird nur mit Links, die vor der nächsten Messung liegen. So misst jeder Test an frischem Phishing, das die Modelle beim Lernen nie gesehen haben."],
       ["Absichern", "Jede Änderung durchläuft über 400 automatische Tests. Einige davon stellen sicher, dass beide Modelle in Mailharpoon genau so rechnen wie im Training."],
     ],
     historyTitle: "Verlauf der Wochenmessung",
