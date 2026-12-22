@@ -1,6 +1,8 @@
 # Messprotokoll: KI-Agent mit und ohne Mailharpoon
 
-Stand: 12. Dezember 2026. Status: Messaufbau fertig und getestet, noch kein bezahlter Lauf.
+Stand: 22. Dezember 2026. Status: Messaufbau fertig und getestet, noch kein bezahlter Lauf.
+
+Änderung seit dem 12. Dezember: Die Sets wurden umgestellt. Das Phishing-Set heißt jetzt `phish_fresh`; seine bisherige Quelle ist gesperrt, bis das Set auf erlaubte Quellen umgestellt ist. Bis dahin hält das Werkzeug vor dem ersten Schritt an. Das echte Set aus der hinteren Beliebtheitsliste heißt jetzt `legit_crux_tail_home`. Läufe vor und nach der Umstellung werden nicht zusammengelegt.
 Werkzeug: `scripts/bench-agent/` (Bedienung im README dort), Workflow „Agent benchmark“.
 
 ## Frage

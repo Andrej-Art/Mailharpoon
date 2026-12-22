@@ -9,7 +9,8 @@ only the scripts. Set up:
 
 1. `benchmark.json`: `[{ "set": "...", "label": 0|1, "url": "..." }]`. Sets used on 12 Dec 2026:
    - `phish_openphish_dec`: OpenPhish public feed, first seen 2–12 Dec 2026 (from the git history of
-     `openphish/public_feed`), one per registrable domain.
+     `openphish/public_feed`), one per registrable domain. This source is ruled out until the set is switched
+     to allowed sources; do not build the set again from it.
    - `phish_phreshphish_2025`: PhreshPhish test split (Hugging Face, CC BY 4.0).
    - `legit_phreshphish_deep`: PhreshPhish benign URLs, nearly all with a path.
    - `legit_umbrella_tail_home`: Cisco Umbrella top 1M, ranks 300k+, outside the bundled Tranco

@@ -46,8 +46,8 @@ const seed = Number(process.env.SEED || 0) || Number(new Date().toISOString().sl
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 const list = (f: string) => readFileSync(f, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 
-// OpenPhish may not be used for detection, product development or measurements (legal review,
-// December 2026); the weekly evaluation uses phishunt.io instead (scripts/eval-weekly.mts).
+// The OpenPhish feed is ruled out until this tool is switched to allowed sources; the weekly evaluation uses
+// phishunt.io instead (scripts/eval-weekly.mts).
 function ruledOut(): void {
   console.error("::error::this tool drew its phishing links from the OpenPhish feed, which is ruled out; switch it to phishunt.io like scripts/eval-weekly.mts before running it");
   process.exit(1);
