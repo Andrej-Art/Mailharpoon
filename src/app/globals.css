@@ -326,8 +326,8 @@
 
   /* ---------- Sections ---------- */
   .bgword { position: absolute; right: -10px; top: 10px; font-family: var(--font-display); font-weight: 200; font-size: clamp(100px, 13vw, 220px); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--color-hairline); pointer-events: none; user-select: none; text-transform: uppercase; white-space: nowrap; z-index: 0; }
-  section.block > .wrap, .block > .wrap { position: relative; z-index: 1; }
-  .block { position: relative; padding: 88px 0 64px; border-bottom: 1px solid var(--color-hairline); overflow: hidden; }
+  section.block > .wrap { position: relative; z-index: 1; }
+  section.block { position: relative; padding: 88px 0 64px; border-bottom: 1px solid var(--color-hairline); overflow: hidden; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .two.wide-left { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .steps { display: flex; flex-direction: column; gap: 22px; }
@@ -586,7 +586,7 @@
     .row .row-meta { grid-column: 2; text-align: left; white-space: normal; }
     .guides .row { grid-template-columns: 32px minmax(0, 1fr); }
     .strip .cell { padding: 16px; }
-    .block { padding: 56px 0 40px; }
+    section.block { padding: 56px 0 40px; }
     .verdict .score b { font-size: 72px; }
     .foot-cols { grid-template-columns: 1fr; }
   }
