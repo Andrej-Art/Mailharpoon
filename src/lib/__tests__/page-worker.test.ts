@@ -1,25 +1,26 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { setFlagsFromString } from "node:v8";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { withEvidence, fuse } from "@/lib/analyzers/fusion";
 import { emptyPageData, inspectHtml } from "@/lib/analyzers/page-inspect";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { parseTarget } from "@/lib/analyzers/url";
 import { agentVerdict } from "@/lib/mcp/agent-verdict";
-import { closePageWorkers, inspectPage, PageNotEvaluable, PagePool, WORKER_FILE, type PoolOptions } from "@/lib/page-worker/client";
+import { closePageWorkers, inspectPage, LIMITS, PageNotEvaluable, PagePool, WORKER_FILE, type PoolOptions } from "@/lib/page-worker/client";
 import { checkReply, inspectedFields } from "@/lib/page-worker/reply";
-import { saysNotEvaluable } from "@/components/report-why";
+import { notEvaluableText } from "@/components/report-why";
 import { buildPageWorker } from "../../../scripts/build-page-worker.mjs";
 
 const t = parseTarget("https://small-shop.example/");
 const dir = mkdtempSync(path.join(tmpdir(), "page-worker-"));
 const pools: PagePool[] = [];
-/** A pool on a worker written for the test; `js` answers one message `m`. */
-function pool(name: string, js: string, opts: Partial<PoolOptions> = {}): PagePool {
+/** A pool on a worker written for the test; `js` answers one message `m`, `start` runs before it is ready. */
+function pool(name: string, js: string, opts: Partial<PoolOptions> = {}, start = ""): PagePool {
   const file = path.join(dir, `${name}.cjs`);
-  writeFileSync(file, `const { parentPort } = require("node:worker_threads"); const env = process.env; parentPort.on("message", (m) => { ${js} });`);
-  const p = new PagePool({ file, size: 2, timeoutMs: 3000, memoryMb: 256, idleMs: 30_000, env: {}, ...opts });
+  writeFileSync(file, `const { parentPort } = require("node:worker_threads"); const env = process.env; parentPort.on("message", (m) => { ${js} }); ${start}; parentPort.postMessage("ready");`);
+  const p = new PagePool({ file, ...LIMITS, env: {}, ...opts });
   pools.push(p);
   return p;
 }
@@ -55,13 +56,82 @@ describe("page worker: limits", () => {
     expect(await note(p.read("x", t.href, t))).toBe("not_evaluable");
   });
 
-  it("runs two at most, and waiting counts", async () => {
+  it("runs two at most, and waiting does not count as reading", async () => {
     const p = pool("wait", LOOP_OR_OK, { timeoutMs: 700 });
-    const start = Date.now();
-    const all = ["loop", "loop", "ok", "ok"].map((h) => note(p.read(h, t.href, t)));
+    const all = ["loop", "loop", "loop", "loop", "ok", "ok"].map((h) => note(p.read(h, t.href, t)));
     expect(p.alive).toBe(2);
-    expect(await Promise.all(all)).toEqual(["not_evaluable", "not_evaluable", "not_evaluable", "not_evaluable"]);
+    expect(await Promise.all(all)).toEqual([...Array(4).fill("not_evaluable"), "read", "read"]);
+  });
+
+  it("waits only so long, and never past the time the answer is needed", async () => {
+    const p = pool("wait-limit", LOOP_OR_OK, { waitMs: 400, timeoutMs: 2000 });
+    const loops = ["loop", "loop"].map((h) => note(p.read(h, t.href, t)));
+    await vi.waitFor(() => expect(p.alive).toBe(2));
+    const start = Date.now();
+    expect(await note(p.read("ok", t.href, t))).toBe("page_busy");
     expect(Date.now() - start).toBeLessThan(1500);
+    expect(await Promise.all(loops)).toEqual(["not_evaluable", "not_evaluable"]);
+
+    const q = pool("by", LOOP_OR_OK);
+    const from = Date.now();
+    // Cut off before its three seconds are over: that says nothing about the page.
+    expect(await Promise.all(["loop", "loop", "ok"].map((h) => note(q.read(h, t.href, t, { by: from + 1000 }))))).toEqual(["page_busy", "page_busy", "page_busy"]);
+    expect(Date.now() - from).toBeLessThan(2000);
+    expect(await note(q.read("ok", t.href, t, { by: Date.now() - 1 }))).toBe("page_busy");
+  });
+
+  it("the start of a worker counts as waiting", async () => {
+    const slow = "const s = Date.now(); while (Date.now() - s < 900);";
+    expect(await note(pool("slow-start", OK, { timeoutMs: 300 }, slow).read("x", t.href, t))).toBe("read");
+    expect(await note(pool("no-start", OK, { waitMs: 300 }, slow).read("x", t.href, t))).toBe("page_busy");
+  });
+
+  it("takes turns between origins: one that sends endless loops does not hold up another", async () => {
+    const p = pool("turns", LOOP_OR_OK, { timeoutMs: 600 });
+    let sending = true;
+    const loops: string[] = [];
+    const again = async () => {
+      while (sending) loops.push(await note(p.read("loop", t.href, t, { caller: "a" })));
+    };
+    const senders = Array.from({ length: 6 }, () => again());
+    for (let i = 0; i < 6; i++) {
+      const start = Date.now();
+      expect(await note(p.read("ok", t.href, t, { caller: "b" }))).toBe("read");
+      expect(Date.now() - start).toBeLessThan(2000); // the page being read at most, not the queue before it
+    }
+    sending = false;
+    await Promise.all(senders);
+    expect(new Set(loops)).toEqual(new Set(["not_evaluable"]));
+  }, 30_000);
+
+  it("an origin has one worker while others wait, and both when nobody does", async () => {
+    const order = pool("order", `setTimeout(() => { ${OK} }, 150);`);
+    const done: string[] = [];
+    const read = (caller: string | undefined, name: string) => note(order.read(name, t.href, t, { caller })).then(() => done.push(name));
+    await Promise.all([read("a", "a1"), read("a", "a2"), read("a", "a3"), read("a", "a4"), read("b", "b1"), read("b", "b2"), read(undefined, "s1")]);
+    expect(done.slice(0, 2).sort()).toEqual(["a1", "a2"]);
+    expect(done.slice(2, 4)).toContain("b1");
+    for (const [first, then] of [["b1", "a4"], ["s1", "a4"], ["a3", "a4"], ["b1", "b2"]]) expect(done.indexOf(first), `${first} before ${then}`).toBeLessThan(done.indexOf(then));
+  });
+
+  it("limits how many pages of one origin wait, not those of the scripts", async () => {
+    const p = pool("many", LOOP_OR_OK, { timeoutMs: 500, maxWaiting: 2 });
+    const all = ["loop", "loop", "ok", "ok", "ok"].map((h) => note(p.read(h, t.href, t, { caller: "a" })));
+    expect(await all[4]).toBe("page_busy");
+    expect(await Promise.all(all.slice(2, 4))).toEqual(["read", "read"]);
+    expect(await Promise.all(Array.from({ length: 20 }, () => note(p.read("ok", t.href, t))))).toEqual(Array(20).fill("read"));
+  });
+
+  it("replaces a worker that holds much memory between two pages, and only then", async () => {
+    const id = "const { threadId } = require('node:worker_threads');";
+    const js = (mb: number) => `${id} globalThis.kept = [globalThis.kept, Buffer.alloc(${mb}e6, 1)]; parentPort.postMessage({ id: m.id, signals: [], data: { ...${JSON.stringify(empty)}, title: String(threadId) } });`;
+    const ids = async (p: PagePool) => {
+      const seen = new Set<string>();
+      for (let i = 0; i < 4; i++) seen.add((await p.read("x", t.href, t)).data.title!);
+      return seen.size;
+    };
+    expect(await ids(pool("light", js(1)))).toBe(1);
+    expect(await ids(pool("heavy", js(200)))).toBe(4);
   });
 
   it("crash, end and a file that is not there: all the same, and the process goes on", async () => {
@@ -69,10 +139,11 @@ describe("page worker: limits", () => {
     const cases = [
       pool("crash", `throw new Error("x");`),
       pool("exit", `process.exit(0);`),
-      new PagePool({ file: path.join(dir, "missing.cjs"), size: 2, timeoutMs: 3000, memoryMb: 256, idleMs: 30_000, env: {} }),
+      new PagePool({ file: path.join(dir, "missing.cjs"), ...LIMITS, env: {} }),
     ];
-    for (const p of cases) expect(await note(p.read("x", t.href, t))).toBe("not_evaluable");
     pools.push(cases[2]);
+    // Without a worker no page was read, so nothing is said about the page.
+    for (const [i, expected] of ["not_evaluable", "not_evaluable", "page_busy"].entries()) expect(await note(cases[i].read("x", t.href, t))).toBe(expected);
   });
 
   it("too much memory ends it well before the time limit, whatever NODE_OPTIONS say", async () => {
@@ -101,7 +172,7 @@ describe("page worker: limits", () => {
     const q = pool("close", LOOP_OR_OK);
     const waiting = note(q.read("loop", t.href, t));
     await q.close();
-    expect(await waiting).toBe("not_evaluable");
+    expect(["not_evaluable", "page_busy"]).toContain(await waiting);
     expect(q.alive).toBe(0);
   });
 
@@ -166,6 +237,19 @@ describe("page worker: reading pages", () => {
     expect(data).toEqual(emptyPageData(t.href, t.registrable));
   });
 
+  it("reads large ordinary pages again and again, whatever NODE_OPTIONS say", async () => {
+    let page = '<!doctype html><html lang="de"><head><title>Laden</title></head><body>';
+    for (let i = 0; page.length < 1_400_000; i++) {
+      page += `<div class="card c${i % 9}"><h3 id="h${i}">Artikel ${i}</h3><p>Die Seite zeigt einen Artikel mit Bild und Text über den Laden <a href="/artikel/${i}">mehr</a> <img src="https://cdn.shop.example/${i}.jpg" alt="Bild ${i}"></p><script>var a${i}=${i};</script></div>`;
+    }
+    // With this option V8 collects late, in workers too, and memory piles up from page to page.
+    await closePageWorkers();
+    setFlagsFromString("--max-old-space-size=8192");
+    const notes: string[] = [];
+    for (let i = 0; i < Number(process.env.PAGES ?? 25); i++) notes.push(await note(read(page)));
+    expect(notes.filter((n) => n !== "read")).toEqual([]);
+  }, 240_000);
+
   it("long pages of every shape end in time and never block this thread", async () => {
     const N = 1_500_000;
     const fill = (unit: string) => unit.repeat(Math.ceil(N / unit.length)).slice(0, N);
@@ -199,6 +283,16 @@ describe("page worker: the file", () => {
     const config = readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
     expect(config.split(WORKER_FILE.replaceAll(path.sep, "/")).length - 1).toBe(2);
   });
+
+  it("comes with the license texts of the packages in it", async () => {
+    const { inputs } = await buildPageWorker(path.join(dir, "built.cjs"));
+    const texts = readFileSync(path.join(dir, "built.licenses.txt"), "utf8");
+    const packages = new Set(inputs.map((f: string) => /node_modules\/((?:@[^/]+\/)?[^/]+)\/(?!.*node_modules)/.exec(f)?.[1]).filter(Boolean));
+    expect(packages.size).toBeGreaterThan(10);
+    for (const name of packages) expect(texts, String(name)).toMatch(new RegExp(`^${name} \\d[\\d.]* \\(.+\\)\\n\\n[^]*?Copyright`, "m"));
+    const config = readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+    expect(config.split("dist-worker/page-worker.licenses.txt").length - 1).toBe(2);
+  });
 });
 
 describe("a page that could not be evaluated", () => {
@@ -209,17 +303,19 @@ describe("a page that could not be evaluated", () => {
   const verdict = (layers: LayerResult[]) => withEvidence(fuse(layers), layers, t.href);
   const agent = (layers: LayerResult[], locale: "de" | "en") => agentVerdict({ result: verdict(layers), layers, depth: "deep", locale, checkedUrl: t.href, domain: t.registrable });
 
-  it.each(["not_evaluable", "page_too_complex"])("%s is never safe and never allow, not even for a popular site", (n) => {
+  const texts = { notEvaluable: "too large", pageBusy: "busy" };
+  it.each(["not_evaluable", "page_too_complex", "page_busy"])("%s is never safe and never allow, not even for a popular site", (n) => {
     for (const layers of [
       [popular, layer("page", { status: "error", note: n })],
       [popular, readPage, layer("render", { status: "error", note: n })],
     ]) {
       expect(verdict(layers).verdict).toBe("unknown");
-      expect(saysNotEvaluable(layers)).toBe(true);
+      expect(notEvaluableText(layers, texts)).toBe(n === "page_busy" ? "busy" : "too large");
       for (const locale of ["de", "en"] as const) {
         const a = agent(layers, locale);
         expect(a).toMatchObject({ decision: "ask", complete: false });
-        expect(a.reasons.map((r) => r.id)).toContain("page_not_evaluable");
+        const reasons = a.reasons.map((r) => r.id);
+        expect(reasons.filter((r) => /^page_/.test(r))).toEqual([n === "page_busy" ? "page_busy" : "page_not_evaluable"]);
       }
     }
   });
@@ -227,6 +323,6 @@ describe("a page that could not be evaluated", () => {
   it("counts as read when the browser read it", () => {
     const layers = [popular, layer("page", { status: "error", note: "not_evaluable" }), read];
     expect(verdict(layers).verdict).toBe("safe");
-    expect(saysNotEvaluable(layers)).toBe(false);
+    expect(notEvaluableText(layers, texts)).toBeNull();
   });
 });

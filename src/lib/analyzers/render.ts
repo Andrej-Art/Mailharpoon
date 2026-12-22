@@ -8,7 +8,7 @@ import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
 import { emptyPageData, GATE_RE, isHtmlType, type PageData } from "./page-inspect";
-import { inspectPage, PageNotEvaluable } from "@/lib/page-worker/client";
+import { inspectPage, PageNotEvaluable, type ReadOptions } from "@/lib/page-worker/client";
 import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
 import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
@@ -51,6 +51,8 @@ export interface RenderData {
  * Options for batch runs that collect features; all off by default, so the live scan is unchanged.
  */
 export interface RenderOptions {
+  /** Who asked, and when the answer is needed (page-worker/client.ts). */
+  reading?: ReadOptions;
   /**
    * Asked before every navigation of the main window after the first (server redirect, script, meta refresh, form). It
    * can only refuse: false, an error or no answer within navigationCheckMs stops the navigation before the target is
@@ -233,7 +235,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
 
     const finalDomain = reg(finalUrl) || t.registrable;
     const rendered: PageData = { ...emptyPageData(finalUrl, finalDomain) };
-    const found = await inspectPage(html, finalUrl, t, rendered);
+    const found = await inspectPage(html, finalUrl, t, rendered, opts.reading);
     // Content in the browser: visible text, or a visible element of at least 32 x 32 pixels on
     // screen. The browser wraps JSON or plain text in a page of its own; only an HTML document counts.
     const docType = nav?.headers()["content-type"] ?? main.doc?.type;
@@ -261,7 +263,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       const serverHtml = main.html ? await within(2000, main.html, "") : "";
       if (serverHtml) {
         const served: PageData = { ...emptyPageData(finalUrl, finalDomain), fetched: true, status: main.doc?.status ?? null };
-        await inspectPage(serverHtml, finalUrl, t, served);
+        await inspectPage(serverHtml, finalUrl, t, served, opts.reading);
         if (opts.checkReservations && served.metaReserved) data.reserved = true;
         data.serverPage = served;
       }

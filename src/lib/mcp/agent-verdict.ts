@@ -10,7 +10,7 @@ import type { AiVerdict } from "@/lib/analyzers/ai";
 import { clearedByReputation, pageNotEvaluated, pageRead, webRiskUnchecked, type Fused } from "@/lib/analyzers/fusion";
 import type { PageData } from "@/lib/analyzers/page";
 import type { RenderData } from "@/lib/analyzers/render";
-import { LAYER_FAILED, type Layer, type LayerResult } from "@/lib/analyzers/types";
+import { LAYER_FAILED, PAGE_BUSY, type Layer, type LayerResult } from "@/lib/analyzers/types";
 import { clipText, signalText, slotValue, withheld } from "@/lib/signal-text";
 import { listsChecked, webRiskAdvisory, type WebRiskAdvisory } from "@/lib/webrisk-advisory";
 
@@ -87,6 +87,7 @@ const TEXT = {
     addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
     notLoaded: "Die Seite ließ sich nicht laden ({error}), ihr Inhalt ist daher ungeprüft.",
     notEvaluable: "Die Seite ließ sich nicht auswerten: Sie ist zu umfangreich oder zu verschachtelt aufgebaut. Ihr Inhalt ist daher ungeprüft.",
+    pageBusy: "Die Seite wurde noch nicht ausgewertet: Die Prüfung ist gerade ausgelastet. Ihr Inhalt ist daher ungeprüft; bitte gleich noch einmal prüfen.",
     noContent: "Antwort ohne Inhalt",
     conflict: "Die Seite verlangt {what}, was für die angegebene Aufgabe nicht nötig erscheint.",
     intentAsk: "Keine Phishing-Merkmale ({score}/100), aber die Seite verlangt {what}, was die Aufgabe nicht braucht: erst die Person fragen.",
@@ -110,6 +111,7 @@ const TEXT = {
     addressOnly: "Only the address was checked, not the content of the page.",
     notLoaded: "The page could not be loaded ({error}), so its content is unchecked.",
     notEvaluable: "The page could not be evaluated: it is too large or too deeply nested. Its content is therefore unchecked.",
+    pageBusy: "The page was not evaluated yet: the check is busy right now. Its content is therefore unchecked; please check it again in a moment.",
     noContent: "answer without content",
     conflict: "The page asks for {what}, which the stated task does not seem to need.",
     intentAsk: "No signs of phishing ({score}/100), but the page asks for {what}, which the task does not need: ask the person first.",
@@ -213,12 +215,13 @@ export function agentVerdict(input: {
   }
   // A layer failed, or the page could not be evaluated: not complete.
   if (layers.some((l) => l.note === LAYER_FAILED)) complete = false;
-  if (pageNotEvaluated(layers)) {
+  const unread = pageNotEvaluated(layers);
+  if (unread !== undefined) {
     complete = false;
     if (decision === "allow") decision = "ask";
     const at = extra.findIndex((r) => r.id === "page_not_loaded");
     if (at >= 0) extra.splice(at, 1); // it was loaded, but not evaluated
-    extra.push({ id: "page_not_evaluable", text: T.notEvaluable, weight: 0 });
+    extra.push(unread === PAGE_BUSY ? { id: "page_busy", text: T.pageBusy, weight: 0 } : { id: "page_not_evaluable", text: T.notEvaluable, weight: 0 });
   }
   // A threat list that is set up but could not be asked (a failed lookup, or the daily Web Risk
   // budget) leaves the check incomplete: "not checked" is never "safe" (analyzers/intel.ts).

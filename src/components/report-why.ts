@@ -1,5 +1,5 @@
 import type { Verdict } from "@/lib/analyzers/fusion";
-import { notEvaluated } from "@/lib/analyzers/types";
+import { notEvaluated, PAGE_BUSY } from "@/lib/analyzers/types";
 
 /**
  * The sentence above or instead of the reasons. Without a verdict it always says so, also next to
@@ -11,8 +11,9 @@ export function whyNote(verdict: Verdict | undefined, signalCount: number, done:
   return done ? r.noEvidence : "…";
 }
 
-/** Whether to say that the page was there but could not be evaluated: what the browser showed, or the fetched page without one. */
-export function saysNotEvaluable(layers: readonly { layer: string; status: string; note?: string }[]): boolean {
+/** What to say when the page was there but could not be evaluated: what the browser showed, or the fetched page without one. */
+export function notEvaluableText(layers: readonly { layer: string; status: string; note?: string }[], r: { notEvaluable: string; pageBusy: string }): string | null {
   const of = (name: string) => layers.find((l) => l.layer === name);
-  return notEvaluated(of("render")?.note) || (notEvaluated(of("page")?.note) && of("render")?.status !== "ok");
+  const note = [of("render")?.note, of("render")?.status === "ok" ? undefined : of("page")?.note].find(notEvaluated);
+  return note === undefined ? null : note === PAGE_BUSY ? r.pageBusy : r.notEvaluable;
 }

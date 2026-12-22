@@ -15,6 +15,7 @@ export interface PageRequest {
 // The lists are read and the code is compiled before the first page.
 const first = parseTarget("https://mailharpoon.example/");
 inspectHtml('<a href="https://a.example/">a</a><form><input></form>', first.href, first, emptyPageData(first.href, first.registrable));
+parentPort!.postMessage("ready");
 
 parentPort!.on("message", ({ id, html, finalUrl, target }: PageRequest) => {
   try {

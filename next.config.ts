@@ -26,8 +26,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   // The page worker (src/lib/page-worker) is started from a file of its own, built before next build.
   outputFileTracingIncludes: {
-    "/api/scan": ["./node_modules/@sparticuz/chromium/bin/**", "./dist-worker/page-worker.cjs"],
-    "/api/mcp": ["./dist-worker/page-worker.cjs"],
+    "/api/scan": ["./node_modules/@sparticuz/chromium/bin/**", "./dist-worker/page-worker.cjs", "./dist-worker/page-worker.licenses.txt"],
+    "/api/mcp": ["./dist-worker/page-worker.cjs", "./dist-worker/page-worker.licenses.txt"],
   },
   async headers() {
     return [

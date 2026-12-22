@@ -1,13 +1,13 @@
 // Live page inspection: fetch the page (SSRF-safe) and read it in a worker (page-inspect.ts has the rules).
 import { safeFetch } from "@/lib/net/safe-fetch";
-import { inspectPage, PageNotEvaluable, warmPageWorker } from "@/lib/page-worker/client";
+import { inspectPage, PageNotEvaluable, warmPageWorker, type ReadOptions } from "@/lib/page-worker/client";
 import { emptyPageData, isHtmlType, reg, type PageData } from "./page-inspect";
 import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
 export * from "./page-inspect";
 
-export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData>> {
+export async function analyzePage(t: ParsedTarget, reading?: ReadOptions): Promise<LayerResult<PageData>> {
   const start = Date.now();
   const s: Signal[] = [];
   const P = "page" as const;
@@ -41,7 +41,7 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   }
 
   try {
-    s.push(...(await inspectPage(res.body, res.finalUrl, t, base)));
+    s.push(...(await inspectPage(res.body, res.finalUrl, t, base, reading)));
   } catch (e) {
     // Not read: no statement about the content, so the check cannot call the page safe on it. Where the link led to
     // stays known, so the other layers still check the destination.

@@ -451,6 +451,7 @@ export const en = {
     noEvidence: "No notable characteristics were found.",
     noVerdict: "The check had too few signals for a verdict. This does not mean the link is safe.",
     notEvaluable: "The page was loaded but could not be evaluated: it is too large or too deeply nested. Its content is unchecked.",
+    pageBusy: "The page was loaded but not evaluated yet: the check is busy right now. Please check the link again in a moment.",
     raises: "increases risk",
     lowers: "reduces risk",
     log: "Scan log",

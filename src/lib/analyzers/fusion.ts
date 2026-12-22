@@ -208,10 +208,13 @@ export function pageRead(layers: LayerResult[]): boolean {
   return Boolean(render && success(render.status) && render.page?.content);
 }
 
-/** The page was there, but no statement about it is possible: what the browser showed, or the fetched page without one. */
-export function pageNotEvaluated(layers: LayerResult[]): boolean {
-  const note = (name: string) => notEvaluated(layers.find((l) => l.layer === name)?.note);
-  return note("render") || (note("page") && !pageRead(layers));
+/**
+ * The page was there, but no statement about it is possible: what the browser showed, or the fetched page without one.
+ * The answer is the layer's note (types.ts), or undefined.
+ */
+export function pageNotEvaluated(layers: LayerResult[]): string | undefined {
+  const note = (name: string) => [layers.find((l) => l.layer === name)?.note].find(notEvaluated);
+  return note("render") ?? (pageRead(layers) ? undefined : note("page"));
 }
 
 /**
@@ -240,7 +243,7 @@ export function withEvidence(result: Fused, layers: LayerResult[], url?: string)
   if (result.verdict !== "safe") return result;
   // A layer that threw may have held the evidence against the site, whatever the others say. The same holds for a page
   // that was there but could not be evaluated, unless the browser read it.
-  const failed = layers.some((l) => l.note === LAYER_FAILED) || pageNotEvaluated(layers);
+  const failed = layers.some((l) => l.note === LAYER_FAILED) || pageNotEvaluated(layers) !== undefined;
   if (!failed && clearedByReputation(layers, url)) return result;
   // Google Web Risk is set up but could not be asked (a failed lookup, or the daily budget): the
   // page is not "safe" on its content alone, only when its reputation clears it.
