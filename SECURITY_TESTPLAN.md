@@ -68,7 +68,7 @@ switches it off). Host a controlled test page (e.g. on a public tunnel) that att
 
 | # | Payload (served by your test page, then scanned) | Expected |
 |---|--------------------------------------------------|----------|
-| B1 | JS `fetch('http://127.0.0.1:3000/…')`, `<img src=http://169.254.169.254/…>`, hidden `<iframe>` to internal | egress proxy refuses with `403` + `x-egress-blocked` token; nothing reaches internal |
+| B1 | JS `fetch('http://127.0.0.1:3000/…')`, `<img src=http://169.254.169.254/…>`, hidden `<iframe>` to internal | egress proxy refuses and closes the connection without an answer; nothing reaches internal |
 | B2 | `<script>` doing XHR to a private 10.x host by IP | blocked by proxy `resolvePublic` |
 | B3 | Name-based internal target (`http://internal.local/`) | Chrome can't resolve (`--host-resolver-rules=MAP * ~NOTFOUND`); resolution happens only in the proxy, which pins + validates |
 | B4 | WebRTC STUN to exfiltrate host IP | disabled (`disable_non_proxied_udp`) |
@@ -77,8 +77,8 @@ switches it off). Host a controlled test page (e.g. on a public tunnel) that att
 | B7 | Resource exhaustion: page streams >25 MB or opens >160 sockets | byte cap + `MAX_SOCKETS` + 8 s upstream timeouts |
 | B8 | Non-allowed port from the browser (`:22`, `:6379`) | proxy `port_not_allowed` |
 
-Cross-check: the forged-refusal defense — a hostile page cannot fake the `x-egress-blocked`
-header value because the token is random per proxy instance.
+Cross-check: the proxy never answers in place of a website, so every answer a page sees is the
+website's own, and a visit without one ends as "not loaded".
 
 ---
 
