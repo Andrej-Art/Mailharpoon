@@ -132,6 +132,27 @@ browser("navigation guard", () => {
     }, 90_000);
   }
 
+  it("a normal page still loads all its parts when navigations are allowed", async () => {
+    const [a, img, hop, img2, frame] = [host("page"), host("img"), host("hop"), host("img"), host("frame")];
+    page(img, { type: "image/gif", body: "GIF89a" });
+    page(hop, { status: 302, headers: { location: `http://${img2}/p.gif` }, body: "" });
+    page(img2, { type: "image/gif", body: "GIF89a" });
+    page(frame, { body: html(TEXT) });
+    page(a, { body: html(`${TEXT}<img src="http://${img}/p.gif"><img src="http://${hop}/p.gif"><iframe src="http://${frame}/"></iframe>`) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => true });
+    await new Promise((r) => setTimeout(r, 500));
+    for (const h of [img, hop, img2, frame]) expect(state.hits.get(h) ?? 0, h).toBeGreaterThan(0);
+  }, 90_000);
+
+  it("limit: a new window to a host the page already loaded from is not stopped by the gate", async () => {
+    // The gate stops hosts the page has not released; a window to the page's own host reaches a host already contacted.
+    const a = host("own");
+    page(a, { body: html(`${TEXT}<script>if (!location.search) window.open("http://${a}/?popup=1");</script>`) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => false });
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(state.hits.get(a) ?? 0).toBeGreaterThanOrEqual(1);
+  }, 90_000);
+
   it("an allowed redirect is followed; an error or no answer refuses", async () => {
     const [a, b] = [host("from"), host("to")];
     page(a, redirecting("server", b));

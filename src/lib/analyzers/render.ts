@@ -86,7 +86,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       return "";
     }
   };
-  const proxy = await startEgressProxy(opts.allowNavigation ? { allowHost: (h) => released.has(h) } : {});
+  const proxyGated = Boolean(opts.allowNavigation);
+  const proxy = await startEgressProxy(proxyGated ? { allowHost: (h) => released.has(h) } : {});
   let lease: Lease | null = null;
   let stage = "launch";
   try {
@@ -139,31 +140,30 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
           ok = false;
         }
       }
-      // With the navigation question: no prefetch of pages the visitor did not open. Chromium reports <link rel=prefetch>
+      // Gated (see the proxy above): no prefetch of pages the visitor did not open. Chromium reports <link rel=prefetch>
       // as "other" (like the favicon), so such requests go only to a host already released.
-      if (ok && opts.allowNavigation && ["prefetch", "other"].includes(r.resourceType()) && !released.has(hostOf(r.url()))) ok = false;
-      const release = () => {
-        if (opts.allowNavigation) released.add(hostOf(r.url()));
+      if (ok && proxyGated && ["prefetch", "other"].includes(r.resourceType()) && !released.has(hostOf(r.url()))) ok = false;
+      // Every request that is let through releases its host at the proxy; nothing else reaches the network.
+      const pass = () => {
+        if (proxyGated) released.add(hostOf(r.url()));
+        return r.continue();
       };
       const mainNavigation = r.isNavigationRequest() && r.frame() === page.mainFrame();
-      // Every later navigation of the main window, and every navigation of a frame, is asked first.
-      const asked = r.isNavigationRequest() && (!mainNavigation || navigations++ > 0);
-      if (ok && opts.allowNavigation && r.isNavigationRequest() && !asked) release();
-      if (ok && asked && opts.allowNavigation) {
-        // Every later navigation of the main window waits for the answer; anything but true refuses it.
+      // With the navigation question, every later navigation of the main window and every navigation of a frame is
+      // asked first; anything but true refuses it.
+      const asked = Boolean(opts.allowNavigation) && r.isNavigationRequest() && (!mainNavigation || navigations++ > 0);
+      if (ok && asked) {
         const next = r.url();
         const from = lastNavigation;
         const ask = Promise.resolve().then(() => opts.allowNavigation!(next, from)).then((v) => v === true, () => false);
         void within(opts.navigationCheckMs ?? 10_000, ask, false).then((allowed) => {
           if (allowed && mainNavigation) lastNavigation = next;
           if (!allowed && mainNavigation) navigationRefused = true;
-          if (allowed) release();
-          return allowed ? r.continue() : r.abort("blockedbyclient");
+          return allowed ? pass() : r.abort("blockedbyclient");
         }).catch(() => {});
         return;
       }
-      if (ok && !r.isNavigationRequest()) release(); // a subresource of a page that was already allowed
-      (ok ? r.continue() : r.abort()).catch(() => {});
+      (ok ? pass() : r.abort()).catch(() => {});
     });
     // The main document as it last arrived: after a timeout of goto, its status and type still tell
     // whether the page that is on screen came with a 2xx HTML answer.
