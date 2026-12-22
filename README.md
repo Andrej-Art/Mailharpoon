@@ -50,9 +50,10 @@ Agents that open links or read mail can ask Mailharpoon first. Two tools (`src/l
 - **`check_url`** `{ url, depth: "fast" | "deep", intent?, language: "de" | "en" }`. `fast` reads only the address, in milliseconds and without any request. `deep` runs the full check of the website and takes seconds.
 - **`check_message`** `{ text, language }` checks an email, SMS or chat message, including up to three links in it.
 
-Both return `decision` (`allow`, `ask` or `deny`), a score from 0 to 100, a one-sentence `summary`, `reasons`, `checks_skipped` and `complete`. Three rules shape the decision:
+Both return `decision` (`allow`, `ask` or `deny`), a score from 0 to 100, a one-sentence `summary`, `reasons`, `checks_skipped` and `complete`. Four rules shape the answer:
 
 - **"Not checked" is never "safe".** `fast` answers `allow` only for sites whose reputation clears them; otherwise `ask` with `needs_deep_check: true`.
+- **A platform address is not a finding.** When a `fast` check of a page on a hosting platform rests on the platform alone, the answer stays `ask`, but says so (reason `platform_address_only`) and sets `needs_deep_check: true` and `complete: false`, so the agent checks with `deep` instead of giving up.
 - **The agent may pass its task as `intent`** ("track a parcel"). If the page asks for a password, card details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask`. The intent can raise the risk, never lower it.
 - **Fixed answer texts.** Answer texts are fixed templates. They are filled only with checked values: numbers, domain names, brands from a fixed list and, with the AI layer, a brand name named by the model.
 

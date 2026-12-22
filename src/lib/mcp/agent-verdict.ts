@@ -80,6 +80,8 @@ const TEXT = {
     ask: "Verdächtig ({score}/100): nur nach Rückfrage bei der Person fortfahren.",
     allow: "Keine Hinweise auf Phishing gefunden ({score}/100).",
     fastUnknown: "Nur die Adresse wurde geprüft ({score}/100). Bevor Daten eingegeben werden, die Seite mit depth \"deep\" prüfen.",
+    platformFast: "Seite auf einer Hosting-Plattform, auf der jeder veröffentlichen kann ({score}/100). Nur die Adresse wurde geprüft. Nicht öffnen, bevor sie mit depth \"deep\" geprüft ist oder die Person zugestimmt hat.",
+    platformAddressOnly: "Der Score beruht nur darauf, dass die Seite auf einer Hosting-Plattform liegt. Mit depth \"deep\" prüfen. Geht das nicht, erst die Person fragen.",
     incomplete: "Die Seite konnte nicht geprüft werden ({score}/100). Später erneut versuchen oder die Person fragen.",
     listsUnchecked: "Keine Hinweise gefunden, aber nicht jede Warnliste konnte abgefragt werden ({score}/100). Vor einer Dateneingabe die Person fragen.",
     addressOnly: "Nur die Adresse wurde geprüft, nicht der Inhalt der Seite.",
@@ -100,6 +102,8 @@ const TEXT = {
     ask: "Suspicious ({score}/100): continue only after checking with the person.",
     allow: "No signs of phishing found ({score}/100).",
     fastUnknown: "Only the address was checked ({score}/100). Check the page with depth \"deep\" before entering any data.",
+    platformFast: "Page on a hosting platform where anyone can publish ({score}/100). Only the address was checked. Do not open it before it has been checked with depth \"deep\" or the person has agreed.",
+    platformAddressOnly: "The score rests only on the page being on a hosting platform. Check it with depth \"deep\". If that is not possible, ask the person first.",
     incomplete: "The page could not be checked ({score}/100). Try again later or ask the person.",
     listsUnchecked: "No warning signs found, but not every threat list could be asked ({score}/100). Ask the person before entering data.",
     addressOnly: "Only the address was checked, not the content of the page.",
@@ -126,6 +130,19 @@ export function pageRequests(layers: LayerResult[]): DataRequest[] {
   const ai = layers.find((l) => l.layer === "ai" && l.status === "ok")?.data as AiVerdict | undefined;
   for (const r of ai?.requests ?? []) if (r in NEEDS) out.add(r as DataRequest);
   return [...out];
+}
+
+// Signals that only say "this page is on a hosting platform" (fusion.ts PLATFORM_BASE).
+const PLATFORM_ONLY = new Set(["free_hosting", "user_content_platform"]);
+
+/**
+ * A platform address whose fast check rests on the platform alone: free_hosting is there and
+ * no other signal of any layer points to phishing, however weakly. Read from every signal of the layers, not from
+ * the shortened topSignals.
+ */
+export function onlyPlatformCounted(layers: LayerResult[]): boolean {
+  const all = layers.flatMap((l) => l.signals);
+  return all.some((s) => s.id === "free_hosting") && !all.some((s) => s.weight > 0 && !PLATFORM_ONLY.has(s.id));
 }
 
 /** Requests that the intent does not cover. Empty without an intent. */
@@ -168,6 +185,14 @@ export function agentVerdict(input: {
   let complete = true;
   let needsDeep = false;
   const extra: Reason[] = [];
+  // The decision, score, verdict and confidence stay; the answer says that only the platform
+  // counted and that a full check helps, instead of sounding like a finding.
+  const platformFast = depth === "fast" && result.verdict === "suspicious" && onlyPlatformCounted(layers);
+  if (platformFast) {
+    needsDeep = true;
+    complete = false;
+    extra.push({ id: "platform_address_only", text: T.platformAddressOnly, weight: 0 });
+  }
 
   if ((decision === "allow" || result.verdict === "unknown") && depth === "fast" && !vouched) {
     decision = "ask";
@@ -212,7 +237,9 @@ export function agentVerdict(input: {
         : T.deny
       : decision === "allow"
         ? T.allow
-        : needsDeep
+        : platformFast
+          ? T.platformFast
+          : needsDeep
           ? T.fastUnknown
           : listsUnchecked
             ? T.listsUnchecked
