@@ -10,7 +10,7 @@ Design notes:
   languages differ on broken markup; the regexes do not. Tags, blocks, comments and base64 runs are found by
   small linear scanners that return exactly the matches of those expressions (test_page_scanners.py).
 - Lengths are counted in code points (Python len, the TypeScript twin skips low surrogates).
-- Domains: the registrable domain with private PSL entries (tldextract here, tldts there).
+- Domains: the registrable domain with private PSL entries (features.host_parts here, tldts there; one Public Suffix List).
 - The model sees only the page and its final address, never the domain name's own features (the
   domain model judges those) and never the network layers.
 """
@@ -23,12 +23,11 @@ import math
 import re
 from pathlib import Path
 
-import tldextract
+from features import host_parts
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "lib" / "data"
 BRANDS: dict[str, list[str]] = json.loads((DATA_DIR / "brands.json").read_text(encoding="utf-8"))
 
-_extract = tldextract.TLDExtract(include_psl_private_domains=True, suffix_list_urls=())
 
 F = re.I | re.A
 WS = "[ \\t\\n\\r\\f]"
@@ -324,12 +323,12 @@ def registrable(host: str) -> str:
     if "@" in host:
         host = host.rsplit("@", 1)[1]
     host = host.split(":", 1)[0]
-    ext = _extract(host)
+    ext = host_parts(host)
     return f"{ext.domain}.{ext.suffix}" if ext.domain and ext.suffix else host
 
 
 def sld_of(host: str) -> str:
-    ext = _extract(host.lower().strip("."))
+    ext = host_parts(host)
     return ext.domain if ext.suffix else ""
 
 

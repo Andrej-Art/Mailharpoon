@@ -2,14 +2,13 @@
 import lexicon from "@/lib/data/lexicon.json";
 import { isBrandName } from "./brand";
 import { predictDomain } from "./domain-model";
+import { platformOf, siteOf } from "./lexical-features";
 import { platformOwner, predictPlatformLabel } from "./platform";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
 const SHORTENERS = new Set(lexicon.shorteners);
 const PATH_KEYWORDS = lexicon.suspicious_keywords.filter((k) => k.length >= 4);
-// The model's list is frozen (it is a trained feature); heuristics may use a longer list.
-const FREE_HOSTING = [...lexicon.free_hosting_suffixes, ...lexicon.free_hosting_extra];
 // Below this the platform model stays silent.
 const PLATFORM_MIN_P = 0.8;
 
@@ -40,7 +39,7 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
   const isShortener = SHORTENERS.has(t.registrable) || SHORTENERS.has(t.hostname);
   if (isShortener) s.push(signal(L, "shortener", 0.6, { domain: t.registrable }));
 
-  const platformHost = FREE_HOSTING.find((f) => t.suffix === f || t.suffix.endsWith("." + f) || t.hostname.endsWith("." + f));
+  const platformHost = platformOf(t);
   const onPlatform = Boolean(platformHost);
   // A brand's own page on a platform (microsoft.github.io) carries none of the platform risk.
   const owner = onPlatform ? platformOwner(t.registrable) : null;
@@ -75,7 +74,7 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
     // An exact brand name ("facebook") is left to the brand check, which knows the verified accounts.
     // Hosts outside the public suffix list (xu2724.craftum.io) put the page label in the subdomain. The
     // model reads only the label (no suffix features), so it is scored under a stand-in platform suffix.
-    const label = t.isPrivateSuffix ? t.sld : (subdomainLabels.at(-1) ?? "");
+    const label = siteOf(t).label ?? "";
     const pred = label && !isBrandName(label) ? predictPlatformLabel(t.isPrivateSuffix ? t.registrable : `${label}.pages.dev`) : null;
     modelProbability = pred?.probability ?? null;
     // How ordinary the page name looks is kept on the platform signal; the fusion uses it to tell a plain hobby page from a suspicious one.
