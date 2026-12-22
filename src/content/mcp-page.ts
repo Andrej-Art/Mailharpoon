@@ -91,7 +91,7 @@ const de: McpPage = {
     },
     {
       name: "check_message",
-      what: "Prüft eine E-Mail (am besten mit Kopfzeilen), SMS oder Chatnachricht: Betrugsmuster auf Deutsch und Englisch, Absenderprüfung und bis zu drei Links mit der vollen Linkprüfung. Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern werden vor jeder KI-Analyse entfernt.",
+      what: "Prüft eine E-Mail (am besten mit Kopfzeilen), SMS oder Chatnachricht: Betrugsmuster auf Deutsch und Englisch nach festen Regeln, Absenderprüfung und bis zu drei Links mit der vollen Linkprüfung. Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern werden vor jeder KI-Analyse entfernt.",
       params: "text, language (de | en)",
     },
   ],
@@ -144,7 +144,7 @@ const de: McpPage = {
       link: "docs",
     },
   ],
-  optionsNote: "Das Wortlautmodell für deutsche Nachrichten steht unter CC BY-NC 4.0 und darf nur nichtkommerziell genutzt werden. Alles andere im Repository steht unter der MIT-Lizenz.",
+  optionsNote: "Das abgeschaltete Wortlautmodell für deutsche Nachrichten steht unter CC BY-NC 4.0 und darf nur nichtkommerziell genutzt werden. Alles andere im Repository steht unter der MIT-Lizenz.",
   accessTitle: "Zugang und Limits",
   access: [
     "Für den Dauerbetrieb vergeben wir persönliche Schlüssel mit einem Monatskontingent. Das freie Kontingent steht oben.",
@@ -204,7 +204,7 @@ const en: McpPage = {
     },
     {
       name: "check_message",
-      what: "Checks an e-mail (ideally with headers), SMS or chat message: scam patterns in German and English, sender authentication and up to three links with the full link check. Phone numbers, e-mail addresses, IBANs and card numbers are removed before any AI analysis.",
+      what: "Checks an e-mail (ideally with headers), SMS or chat message: scam patterns in German and English by fixed rules, sender authentication and up to three links with the full link check. Phone numbers, e-mail addresses, IBANs and card numbers are removed before any AI analysis.",
       params: "text, language (de | en)",
     },
   ],
@@ -257,7 +257,7 @@ const en: McpPage = {
       link: "docs",
     },
   ],
-  optionsNote: "The wording model for German messages is licensed CC BY-NC 4.0 and may only be used non-commercially. Everything else in the repository is under the MIT license.",
+  optionsNote: "The wording model for German messages, which is switched off, is licensed CC BY-NC 4.0 and may only be used non-commercially. Everything else in the repository is under the MIT license.",
   accessTitle: "Access and limits",
   access: [
     "For continuous use we issue personal keys with a monthly quota. The free quota is listed above.",

@@ -3,6 +3,7 @@
 // Every step mirrors the Python side (textprep.normalize, scikit-learn's TfidfVectorizer with
 // sublinear tf and l2 norm, char_wb n-grams); message-parity.json and the parity test keep the two
 // identical. The model judges wording only and is meant as one capped signal among others.
+// Switched off since 2026-12-22: no check calls analyzeWording. Kept for the parity tests.
 // Model file: CC BY-NC 4.0, sources and attribution in ml/message-model-card.json.
 import model from "@/lib/model/message-model.json";
 import type { ParsedMessage } from "@/lib/text/parse";

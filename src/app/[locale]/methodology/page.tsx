@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import card from "../../../../ml/model-card.json";
-import wordingCard from "../../../../ml/message-model-card.json";
 import kb from "@/lib/data/brand-kb.json";
 import { evalHistory, latestEval } from "@/lib/eval";
 import { PRIOR, fuse } from "@/lib/analyzers/fusion";
@@ -77,7 +76,6 @@ export default async function Methodology({ params }: { params: Promise<{ locale
   const candidate = run?.candidate;
   const kbCount = num.format(Math.floor(kb.orgs.length / 1000) * 1000);
   const train = num.format(card.train_size);
-  const wordingMeasured = showsRun(wordingCard.created);
   // Every stored weekly run cleared for publication.
   const history = evalHistory().filter((r) => showsRun(r.date));
   // The first run measured on another population of real websites (robots.txt): a break in the series.
@@ -259,53 +257,29 @@ verdict = dangerous  if p ≥ .70
           </div>
         </section>
 
-        {/* ---------- Wording model for German messages ---------- */}
+        {/* ---------- What the message check covers ---------- */}
         <section className="block">
           <div className="wrap two">
             <div>
-              <p className="crumb">{m.wordingLabel}</p>
-              <h2>{m.wordingTitle}</h2>
-              {m.wording.map((p) => (
+              <p className="crumb">{m.messagesLabel}</p>
+              <h2>{m.messagesTitle}</h2>
+              {m.messages.map((p) => (
                 <p key={p} className="text-ink-muted">
                   {p}
                 </p>
               ))}
-              <div className="table">
-                {m.wordingFacts.map((f, i) => (
-                  <div key={f} className="row">
-                    <span className="num">{pad(i + 1)}</span>
-                    <span className="row-name normal-case tracking-normal font-light">{f}</span>
-                    <span className="row-meta" />
-                  </div>
-                ))}
-              </div>
             </div>
             <div className="panel">
               <div className="head">
-                <span>{m.wordingLabel}</span>
-                <span>{wordingMeasured ? date(wordingCard.created) : ""}</span>
+                <span>{m.messagesLabel}</span>
               </div>
               <div className="body">
-                {!wordingMeasured && <p className="small mb-0">{t.beta.measurementPending}</p>}
-                {wordingMeasured &&
-                  (() => {
-                    const g = wordingCard.evaluation_in_mailharpoon.german_test_time_split;
-                    return [
-                      [m.wordingBars.suspicious, g.with_wording_layer.at_least_suspicious, g.today.at_least_suspicious],
-                      [m.wordingBars.dangerous, g.with_wording_layer.dangerous, g.today.dangerous],
-                      [m.wordingBars.falseAlarms, g.with_wording_layer.false_suspicious, g.today.false_suspicious],
-                    ].map(([label, value, before]) => (
-                      <div key={label as string} className="mb-6 last:mb-0">
-                        <p className="flex items-baseline gap-3">
-                          <span className="font-display text-4xl font-light whitespace-nowrap text-ink tabular">{pct(value as number)}</span>
-                          <span className="text-[14px] text-ink">{label}</span>
-                        </p>
-                        <GrowBar value={value as number} />
-                        <p className="small mt-2 mb-0">{fill(m.wordingBars.before, { pct: pct(before as number) })}</p>
-                      </div>
-                    ));
-                  })()}
-                {wordingMeasured && <p className="mt-5 mb-0 border-t border-hairline pt-4 font-mono text-[12px] text-ink-faint">{m.wordingBars.note}</p>}
+                {m.messageChecks.map(([name, text]) => (
+                  <div key={name} className="mb-5 last:mb-0">
+                    <p className="mb-1 text-ink">{name}</p>
+                    <p className="small mb-0">{text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

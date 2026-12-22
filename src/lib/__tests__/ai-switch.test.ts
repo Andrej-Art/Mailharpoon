@@ -23,7 +23,7 @@ const ALLOWED = [
   /^news\.ai(Label|Note)$/,
   /^methodology\.changelog\./,
   /^methodology\.layers\.(ai|visual)\./,
-  /^methodology\.(resultsLead|loop\.0\.1|wording\.\d+|wordingBars\.note)$/,
+  /^methodology\.(resultsLead|loop\.0\.1)$/,
   /^stats\.lead$/,
   // Family look: the company's tagline, AI agents as users of the MCP server, the label of the AI
   // check, and the brand note that names the AI as the origin of the drawing.

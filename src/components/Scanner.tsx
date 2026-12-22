@@ -289,7 +289,11 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
           ))}
         </div>
       )}
-      {mode === "message" && <p className="small mt-3 mb-0">{t.hero.messagePrivacy}</p>}
+      {mode === "message" && (
+        <p className="small mt-3 mb-0">
+          {t.hero.messageScope} {t.hero.messagePrivacy}
+        </p>
+      )}
       {mode === "qr" && <p className="small mt-3 mb-0">{t.hero.qrPrivacy}</p>}
 
       {state.phase !== "idle" && slot && createPortal(<Report state={state} t={t} locale={locale} onReset={reset} />, slot)}

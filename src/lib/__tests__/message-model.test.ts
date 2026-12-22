@@ -3,6 +3,7 @@ import parity from "@/lib/model/message-parity.json";
 import { fuse } from "@/lib/analyzers/fusion";
 import { analyzeWording, detectLanguage, normalizeMessage, scoreNormalized } from "@/lib/analyzers/message-model";
 import { signal } from "@/lib/analyzers/types";
+import { runMessageScan } from "@/lib/scan-message";
 import { parseMessage } from "@/lib/text/parse";
 
 const rows = parity as { text: string; normalized: string; language: string; p: number }[];
@@ -44,5 +45,13 @@ describe("wording layer", () => {
       { layer: "message", status: "ok", ms: 0, signals: [signal("message", "msg_credentials", 1.6), signal("message", "msg_account_locked", 1.4)] },
     ]);
     expect(withEvidence.verdict).toBe("dangerous");
+  });
+});
+
+describe("message check", () => {
+  it("runs without the wording model", async () => {
+    const report = await runMessageScan(PHISHING_DE, { locale: "de", ai: false, links: false }, () => {});
+    expect(report.layers.map((l) => l.layer)).toEqual(["message"]);
+    expect(report.result.topSignals.some((s) => s.id === "msg_wording")).toBe(false);
   });
 });

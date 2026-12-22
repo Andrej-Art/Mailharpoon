@@ -148,7 +148,7 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
     {
       title: "Check an email, SMS or chat message for phishing",
       description:
-        "Checks a received email (ideally the full source with headers), SMS or chat message for phishing and scams: scam patterns in German and English, sender authentication, and up to three links in the message with the full URL check. Phone numbers, email addresses, IBANs and card numbers are redacted before any AI analysis. Returns decision allow/ask/deny with the evidence.",
+        "Checks a received email (ideally the full source with headers), SMS or chat message for phishing and scams: scam patterns in German and English by fixed rules, sender authentication, and up to three links in the message with the full URL check. Phone numbers, email addresses, IBANs and card numbers are redacted before any AI analysis. Returns decision allow/ask/deny with the evidence.",
       inputSchema: z.object({
         text: z.string().min(1).max(100_000).describe("The message text or the raw email source"),
         language: z.enum(["de", "en"]).default("en"),

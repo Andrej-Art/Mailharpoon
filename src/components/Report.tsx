@@ -27,7 +27,7 @@ const webRiskLead = (texts: Record<string, string>, type: string | undefined) =>
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const OPTIONAL_LAYERS: Layer[] = ["render", "pagemodel", "redirect", "visual"];
-const MESSAGE_LAYERS: Layer[] = ["message", "wording", "sender", "links", "ai"];
+const MESSAGE_LAYERS: Layer[] = ["message", "sender", "links", "ai"];
 
 // Verdict colours are reserved for verdicts (DESIGN.md): colour, dot and word always together.
 const VERDICT = {
