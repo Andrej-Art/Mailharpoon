@@ -95,6 +95,8 @@ export const en = {
     trendsAll: "See all warnings",
     updated: "Updated {time}",
   },
+  // Shown wherever someone starts, reads or looks up a message check.
+  messageNote: "The language model for the wording of German messages has been switched off. The message check now looks at links and sender and applies fixed rules, plus an AI check. We expect that without this model fewer German scam messages are noticed. We have not measured how many fewer on the current version.",
   hero: {
     label: "LINK_CHECKER",
     title1: "Check first.",
@@ -746,6 +748,7 @@ export const en = {
     changelogLead: "Every change to the detection and every weekly test, with its date, so each measurement can be matched to the right version.",
     changelog: [
       ["2026-12-22", "Eighteen more endings of hosting platforms are recognised, those of Lovable, Framer and GitBook among them. On these, the name chosen for the page counts, not the name of the platform. flowcode.com counts as a link shortener. The effect on detection has not been measured."],
+      ["2026-12-22", "The language model for the wording of German messages has been switched off. The message check now looks at links and sender and applies fixed rules. We expect that without this model fewer German scam messages are noticed. We have not measured how many fewer on the current version."],
       ["2026-12-20", "Two threat lists were dropped. Links that only they listed are no longer marked “Dangerous” directly but judged by the detector alone. The effect on detection has not been measured."],
       ["2026-12-04", "New model for the content of the loaded page: 300 decision trees read 63 features of the page code, such as password and card fields, form targets, a brand in the title on a foreign domain, the share of external resources and the amount of text. On its own it raises a page to “Suspicious” at most, but it can clear an ordinary page. Trained on the Phishing Website Dataset from Zenodo (CC BY 4.0) and on pages Mailharpoon opened itself."],
       ["2026-12-04", "Screenshots of messages are now read by your browser itself (Tesseract text recognition) instead of an AI service; the image no longer leaves your device. The summaries under “News” are written by an open language model (Gemma) that we run ourselves."],
@@ -766,21 +769,16 @@ export const en = {
       ["2026-11-04", "Website builders such as Wix or Shopify no longer count as an impersonated brand in the brand check."],
       ["2026-11-04", "The AI second opinion is protected against instructions hidden in pages. Such instructions now count as a warning sign themselves."],
     ] as [string, string][],
-    wordingLabel: "WORDING",
-    wordingTitle: "Our own model for German messages",
-    wording: [
-      "For messages, a second model of our own reads the wording. It learned from real German scams how scammers write: mails caught by the honeypot project Phishing Pot, the examples published by the Phishing-Radar of Verbraucherzentrale NRW and scam SMS that recipients reported for a study. Real answers of German public authorities (FragDenStaat), freely licensed everyday sentences (Tatoeba, Common Voice), synthetic service mails and private messages served as harmless counterexamples.",
-      "The model may only raise a score, never lower it, and it judges German text only. On its own it takes a message to “Suspicious” at most. “Dangerous” always needs further evidence, from the rules, the sender check, the links or the AI. The report names the words that weighed most.",
-      "We process the raw mails only on an isolated server without internet access; none of them is stored in this project. The Verbraucherzentrale is not involved; we use its public posts under the text and data mining exception.",
+    messagesLabel: "MESSAGES",
+    messagesTitle: "How we check messages",
+    messages: [
+      "For an email, SMS or chat message, Mailharpoon checks the text by fixed rules, plus the sender and the links. Every finding appears in the report.",
     ],
-    wordingFacts: ["Word groups and character sequences, weighted by logistic regression", "About 1 MB, runs in about a millisecond inside Mailharpoon", "Tested on real phishing mails, scam SMS and authority mail it never saw while learning", "Model file under CC BY-NC 4.0, sources in the model card"],
-    wordingBars: {
-      suspicious: "of real German phishing mails flagged at least as suspicious",
-      dangerous: "rated dangerous",
-      falseAlarms: "of harmless German texts wrongly flagged as suspicious",
-      before: "Without the model: {pct}",
-      note: "Measured on 389 real German phishing mails from after the training period and 807 harmless German texts, with rules and sender check, without AI and without fetching links. On 116 real scam SMS: 61 % instead of 21 % at least suspicious. On 568 real authority mails: 5 % false alarms, as without the model. With AI: 99 % instead of 97 % at least suspicious, 88 % instead of 65 % dangerous, no false alarms.",
-    },
+    messageChecks: [
+      ["Text", "Fixed rules for known scam patterns in German and English, such as time pressure, threats or requests for login details"],
+      ["Sender", "For emails: does the address match the brand it names, and what do the authentication results in the source say?"],
+      ["Links", "Up to three links go through the link check, without the browser run"],
+    ] as [string, string][],
     limitsLabel: "LIMITS",
     limitsTitle: "Limits of the check",
     limitsLead: "No checking tool catches everything. We name the hard cases and show how Mailharpoon deals with them.",
@@ -789,8 +787,8 @@ export const en = {
       ["Hacked, well-known websites", "When phishing sits on a website that has been around for years, its age and reputation speak in its favour. Page analysis and the brand check then carry the rating."],
       ["Brand names on hosting platforms", "Anyone can set up a page on platforms such as github.io. If a page demonstrably belongs to the brand, like microsoft.github.io, it counts as official. If the owner cannot be confirmed, the verdict is “Suspicious” at most, as long as the page asks for no data."],
       ["Pages on hosting platforms", "On github.io, vercel.app and similar platforms, a page has no age or reputation of its own domain. Mailharpoon relies on the page name and content there. Real project pages therefore see more false alarms than own domains."],
-      ["Wording of business mail", "Real newsletters, invoices or refunds sometimes sound like phishing. Real test data for newsletters and shop mails is missing. That is why on its own the model is enough for “Suspicious” at most."],
-      ["Short and harmless SMS", "The wording model judges only texts of six words or more. Real harmless German SMS are not freely available, so how often the model fires on them is not measured."],
+      ["Messages without known patterns", "Fixed rules check the text of a message. A scam that is worded differently from the known patterns and contains no suspicious link can go undetected."],
+      ["Harmless SMS and business mail", "Real newsletters, invoices or refunds sometimes sound like phishing. How often the message check is wrong about real SMS, newsletters and shop mail has not been measured."],
       ["Targeted German phishing on .de domains", "Scam pages under a .de address or with German text mostly look like ordinary German sites to the domain model; often they are hacked websites. The domain model hardly catches them. Here the content check, the brand check, the blocklists and the AI decide."],
       ["Unknown brands", "The brand check knows {kb} organisations. For a brand it does not know, this signal stays neutral instead of guessing."],
       ["An assessment, not a guarantee", "Even “Safe” is no substitute for healthy doubt. Whenever a page asks for a password, PIN or code, a second look is always worth it."],

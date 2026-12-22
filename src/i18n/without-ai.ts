@@ -9,6 +9,10 @@ import type { Dict } from "./en";
 
 type Swap = [from: string, to: string];
 
+/** The note about the message check names the AI check only while an AI provider is set for messages. */
+const MESSAGE_AI: Record<"de" | "en", string> = { de: ", dazu kommt eine KI-Prüfung", en: ", plus an AI check" };
+export const withoutMessageAi = (d: Dict, locale: "de" | "en"): Dict => ({ ...d, messageNote: d.messageNote.replace(MESSAGE_AI[locale], "") });
+
 const SWAPS: Record<"de" | "en", Swap[]> = {
   de: [
     [" Vor einer KI-Analyse werden Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern automatisch entfernt.", ""],
@@ -16,7 +20,6 @@ const SWAPS: Record<"de" | "en", Swap[]> = {
     ["sieht sich Mailharpoon jeden Link von acht Seiten an.", "sieht sich Mailharpoon jeden Link von sechs Seiten an."],
     ["Im Alltag arbeiten beide zusätzlich mit und machen den Schutz noch stärker.", "Im Alltag ergänzen die Warnlisten die Prüfung."],
     ["Sperrlisten und KI waren dabei abgeschaltet. Im echten Einsatz arbeiten beide zusätzlich mit.", "Warnlisten und KI waren dabei abgeschaltet. Im echten Einsatz ergänzen die Warnlisten die Prüfung."],
-    ["aus den Regeln, der Absenderprüfung, den Links oder der KI.", "aus den Regeln, der Absenderprüfung oder den Links."],
     ["der Markenabgleich, die Warnlisten und die KI.", "der Markenabgleich und die Warnlisten."],
     ["So kann sich keine Seite selbst für echt erklären.", "So kann sich keine Seite selbst für echt erklären. In dieser Installation ist der visuelle Markenabgleich derzeit ausgeschaltet, denn er baut auf der KI-Zweitmeinung auf."],
     ["Anweisungen, die in einer Seite versteckt sind, laufen deshalb ins Leere.", "Anweisungen, die in einer Seite versteckt sind, laufen deshalb ins Leere. In dieser Installation ist die KI-Zweitmeinung derzeit ausgeschaltet."],
@@ -27,7 +30,6 @@ const SWAPS: Record<"de" | "en", Swap[]> = {
     ["looks at every link from eight angles.", "looks at every link from six angles."],
     ["In everyday use, both work on top and make the protection even stronger.", "In everyday use, the warning lists add to the check."],
     ["Blocklists and AI were switched off for it. In real use, both work on top.", "Warning lists and AI were switched off for it. In real use, the warning lists add to the check."],
-    ["from the rules, the sender check, the links or the AI.", "from the rules, the sender check or the links."],
     ["the brand check, the blocklists and the AI decide.", "the brand check and the warning lists decide."],
     ["That way no page can declare itself genuine.", "That way no page can declare itself genuine. In this installation the visual brand check is currently switched off, as it builds on the AI second opinion."],
     ["Instructions hidden in a page therefore go nowhere.", "Instructions hidden in a page therefore go nowhere. In this installation the AI second opinion is currently switched off."],
@@ -64,7 +66,7 @@ function swapAll<T>(value: T, swaps: Swap[], used: number[]): T {
 export function withoutAi(d: Dict, locale: "de" | "en"): Dict {
   const swaps = SWAPS[locale];
   const used = swaps.map(() => 0);
-  const out = swapAll(d, swaps, used);
+  const out = swapAll(withoutMessageAi(d, locale), swaps, used);
   used.forEach((n, i) => {
     if (n !== 1) throw new Error(`without-ai: "${swaps[i][0]}" found ${n} times`);
   });

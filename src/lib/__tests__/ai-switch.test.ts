@@ -23,7 +23,8 @@ const ALLOWED = [
   /^news\.ai(Label|Note)$/,
   /^methodology\.changelog\./,
   /^methodology\.layers\.(ai|visual)\./,
-  /^methodology\.(resultsLead|loop\.0\.1|wording\.\d+|wordingBars\.note)$/,
+  /^methodology\.(resultsLead|loop\.0\.1)$/,
+  /^messageNote$/, // names the wording model that is switched off
   /^stats\.lead$/,
   // Family look: the company's tagline, AI agents as users of the MCP server, the label of the AI
   // check, and the brand note that names the AI as the origin of the drawing.
@@ -67,6 +68,20 @@ describe("AI switch", () => {
   it("on for messages only: the texts stay as they are", () => {
     stub({ ...OFF, AI_MESSAGE: "local", LOCAL_LLM_URL: "http://127.0.0.1:11434", LOCAL_LLM_MODEL: "gemma" });
     expect(getDict("en")).toBe(en);
+  });
+
+  it("the note about the message check names the AI check only with a provider for messages", () => {
+    const note = () => [getDict("de").messageNote, getDict("en").messageNote];
+    const named = [/KI-Prüfung/, /AI check/];
+    stub({ ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "" });
+    note().forEach((text, i) => expect(text).toMatch(named[i]));
+    for (const env of [OFF, { ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "off" }]) {
+      stub(env);
+      note().forEach((text, i) => expect(text).not.toMatch(named[i]));
+      expect(note()[0]).toContain("prüft jetzt Links und Absender und wendet feste Regeln an. Wir rechnen");
+      expect(note()[1]).toContain("looks at links and sender and applies fixed rules. We expect");
+    }
+    expect({ ...getDict("de"), messageNote: "" }).toEqual({ ...de, messageNote: "" });
   });
 
   for (const locale of ["de", "en"] as const) {

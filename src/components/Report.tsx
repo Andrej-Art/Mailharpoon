@@ -27,7 +27,7 @@ const webRiskLead = (texts: Record<string, string>, type: string | undefined) =>
 const LAYER_ORDER: Layer[] = ["intel", "reputation", "lexical", "brand", "page", "render", "pagemodel", "redirect", "network", "ai", "visual"];
 // Shown only when they ran: not every link redirects, and the browser and brand check depend on the setup.
 const OPTIONAL_LAYERS: Layer[] = ["render", "pagemodel", "redirect", "visual"];
-const MESSAGE_LAYERS: Layer[] = ["message", "wording", "sender", "links", "ai"];
+const MESSAGE_LAYERS: Layer[] = ["message", "sender", "links", "ai"];
 
 // Verdict colours are reserved for verdicts (DESIGN.md): colour, dot and word always together.
 const VERDICT = {
@@ -199,6 +199,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
           </h2>
           {res && <p>{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
           {notEvaluable && <p>{notEvaluable}</p>}
+          {isMsg && res && <p className="small">{t.messageNote}</p>}
           {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
           {advisory && (
             <div className="mt-4 border border-hairline bg-surface-2 px-4 py-3 text-[14px]">
