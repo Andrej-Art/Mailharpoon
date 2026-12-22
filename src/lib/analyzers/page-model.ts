@@ -53,11 +53,11 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   const renderedPage = render?.status === "ok" && render.data?.page.modelFeatures ? render.data.page : null;
   const fetchedPage = page?.status === "ok" && page.data?.fetched && page.data.modelFeatures ? page.data : null;
   const doc = renderedPage ?? fetchedPage;
-  if (!doc?.modelFeatures || doc.modelInputFailed) {
-    // A page that was read but gave the model nothing is a missing check, not a page without a model.
-    const failed = (render?.status === "ok" && render.data?.page.modelInputFailed) || (page?.status === "ok" && page.data?.modelInputFailed);
-    return failed ? { layer: P, status: "error", ms: 0, signals: [], note: LAYER_FAILED } : { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
-  }
+  // A page that was read but gave the model nothing is a missing check, not a page without a model. What the browser
+  // showed counts first: if that failed, the fetched page does not stand in for it.
+  const read = render?.status === "ok" ? render.data?.page : page?.status === "ok" ? page.data : null;
+  if (read?.modelInputFailed || doc?.modelInputFailed) return { layer: P, status: "error", ms: 0, signals: [], note: LAYER_FAILED };
+  if (!doc?.modelFeatures) return { layer: P, status: "skipped", ms: 0, signals: [], note: "no_page" };
   const features = predictPage(doc.modelFeatures);
   const text = doc.textLogit ?? null;
   const m = text === null ? 0 : pageTextMix();

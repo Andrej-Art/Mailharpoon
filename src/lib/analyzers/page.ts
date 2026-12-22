@@ -3,7 +3,7 @@
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { loadHtml, PageTooComplex } from "@/lib/text/html";
-import { before, onOneLine } from "@/lib/text/linear";
+import { before, onOneLine, withoutHosts } from "@/lib/text/linear";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { challengeFlags, metaReserved, type ChallengeFlags } from "./page-flags";
 import { autofill, b64Index, pageFeatures } from "./page-features";
@@ -79,8 +79,6 @@ const TECHNIQUES: [string, (s: string) => boolean, number][] = [
   ["clipboard_hijack", (x) => before(x, /navigator\.clipboard\.writeText\(/gi, ")", /powershell|cmd|mshta/i), 3.0], // "ClickFix"
   ["email_autofill", autofill, 0.6],
 ];
-// Alt texts of images count for brands only up to this length, like the visible text (the first 4,000 characters).
-const MAX_ALT_TEXT = 4000;
 
 /** A redirect target among the 100,000 most visited sites (and not user content there) is no cloaking trick. */
 function popularTarget(href: string, base: string): boolean {
@@ -361,20 +359,12 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   const RECAPTCHA = /\b(google\s+)?re-?captcha\b|\bgoogle(['’]s)?\s+(privacy\s+policy|terms(\s+of\s+(service|use))?|datenschutzerkl\w+|nutzungsbedingungen)/gi;
   const OAUTH = /\b(sign\s*in|log\s*in|login|continue|sign\s*up|register|anmelden|einloggen|fortfahren|weiter|registrieren)\s+(with|via|using|mit|über)\s+(google|apple|facebook|microsoft|github|gitlab|twitter|x|discord|linkedin|amazon|paypal|steam|yahoo)\b/gi;
   // The page's own address in its text ("Redirecting to https://mermaid-js.github.io/") names the platform, not a brand.
-  const ownHosts = new RegExp(`\\b(?:[a-z0-9-]+\\.)*(?:${[t.registrable, base.finalDomain].map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi");
-  // toArray, not cheerio's map: that one copies its result for every element. Reading stops at the limit.
-  const alts: string[] = [];
-  let altLength = 0;
-  for (const img of $("img[alt]").toArray()) {
-    if (altLength > MAX_ALT_TEXT) break;
-    const alt = $(img).attr("alt") ?? "";
-    alts.push(alt);
-    altLength += alt.length + 1;
-  }
-  const altText = alts.join(" ").slice(0, MAX_ALT_TEXT);
-  const brandText = `${base.title} ${base.description} ${altText} ${visibleText.slice(0, 4000)}`.replace(OAUTH, " ").replace(RECAPTCHA, " ").replace(ownHosts, " ");
+  const ownNames = [t.registrable, base.finalDomain];
+  // toArray, not cheerio's map: that one copies its result for every element.
+  const altText = $("img[alt]").toArray().map((i) => $(i).attr("alt") ?? "").join(" ");
+  const brandText = withoutHosts(`${base.title} ${base.description} ${altText} ${visibleText.slice(0, 4000)}`.replace(OAUTH, " ").replace(RECAPTCHA, " "), ownNames);
   base.pageBrands = brandsIn(brandText).filter((b) => !ownsBrand(base.finalDomain, b) && !ownsBrand(t.registrable, b));
-  const titleBrands = brandsIn(base.title.replace(ownHosts, " ")).filter((b) => base.pageBrands.includes(b));
+  const titleBrands = brandsIn(withoutHosts(base.title, ownNames)).filter((b) => base.pageBrands.includes(b));
   // Without a login or card form, the platform operator's name in the title is the platform talking (its error page, its footer).
   const operator = hostOperator(t);
   const claimedInTitle = titleBrands.filter((b) => b !== operator);

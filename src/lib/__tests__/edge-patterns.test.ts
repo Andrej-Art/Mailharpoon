@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import { describe, expect, it } from "vitest";
-import { angleAddress, anyOf, before, either, isSpace, onOneLine, stripEdges } from "@/lib/text/linear";
+import { angleAddress, anyOf, before, either, isSpace, onOneLine, stripEdges, withoutHosts } from "@/lib/text/linear";
 import { parseMessage } from "@/lib/text/parse";
 import { emptyPageData, FILLABLE_FIELDS, formFields, inspectHtml } from "@/lib/analyzers/page";
 import { pageFeatures } from "@/lib/analyzers/page-features";
@@ -92,6 +92,33 @@ describe("script techniques in linear time", () => {
   });
 });
 
+describe("own host names in the text of a page", () => {
+  it("are removed as the expression removed them", () => {
+    const r = rng(37);
+    const parts = ["shop.example", "SHOP.example", "a.b.example", "www", "paypal", ".", ".", "-", "_", " ", "x", "ü", "/", "1", "example", "shop"];
+    const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join(" ");
+    let changed = 0;
+    for (let n = 0; n < 20_000; n++) {
+      const s = Array.from({ length: Math.floor(r() * 12) }, () => parts[Math.floor(r() * parts.length)]).join("");
+      const want = s.replace(/\b(?:[a-z0-9-]+\.)*(?:shop\.example|b\.example)\b/gi, " ");
+      expect(words(withoutHosts(s, ["shop.example", "b.example"])), s).toBe(words(want));
+      if (want !== s) changed++;
+    }
+    expect(changed).toBeGreaterThan(3_000);
+    expect(withoutHosts("PayPal at a.shop.example", [""])).toBe("PayPal at a.shop.example");
+  });
+
+  it("a brand in an alt text counts after any number of other pictures", () => {
+    const t = parseTarget("https://small-shop.example/");
+    for (const filler of ['<img alt="a nice picture">'.repeat(191), `<img alt="${"nice picture ".repeat(200)}">`.repeat(300)]) {
+      const page = emptyPageData(t.href, t.registrable);
+      const ids = inspectHtml(`${filler}<img alt="PayPal"><form><input type="password"></form>`, t.href, t, page).map((x) => x.id);
+      expect(page.pageBrands).toContain("paypal");
+      expect(ids).toContain("brand_login_mismatch");
+    }
+  });
+});
+
 describe("senders and links of a message", () => {
   it("give what the expressions gave", () => {
     const r = rng(23);
@@ -132,6 +159,8 @@ describe("long input", () => {
       `<script>${fill("location.hash ")}</script>`,
       `<script>${fill("oncontextmenu=    ")}</script>`,
       fill('<img alt="a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a">'),
+      `<img alt="${fill("a.")}">`,
+      `<img alt="${fill("small-shop.example.")}">`,
       fill('<input type="password">'),
       `<form>${fill('<input type="password">')}`,
       fill("<form><input></form>"),

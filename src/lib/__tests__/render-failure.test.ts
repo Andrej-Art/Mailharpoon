@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // A browser that fails at a chosen step; no Chrome needed.
-let failAt: "launch" | "content" | "none" = "none";
+let failAt: "launch" | "content" | "content once" | "content never answers" | "none" = "none";
+let reads = 0;
 let html = "<html><body>Welcome to this page, there is plenty of text here.</body></html>";
 vi.mock("@/lib/net/egress-proxy", async (orig) => ({
   ...(await orig<typeof import("@/lib/net/egress-proxy")>()),
@@ -19,7 +20,9 @@ const page = () => {
     evaluate: async () => false,
     screenshot: async () => "",
     content: async () => {
-      if (failAt === "content") throw new Error("Execution context was destroyed");
+      reads++;
+      if (failAt === "content never answers") return new Promise<string>(() => {});
+      if (failAt === "content" || (failAt === "content once" && reads === 1)) throw new Error("Execution context was destroyed");
       return html;
     },
   };
@@ -34,11 +37,13 @@ vi.mock("@/lib/render/browser", async (orig) => ({
   },
 }));
 const { analyzeRender } = await import("@/lib/analyzers/render");
+const { renderOutcomes } = await import("@/lib/eval-record");
 const { parseTarget } = await import("@/lib/analyzers/url");
 const run = () => analyzeRender(parseTarget("https://small-shop.example/"));
 
 beforeEach(() => {
   failAt = "none";
+  reads = 0;
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -54,6 +59,18 @@ describe("browser check that fails", () => {
     failAt = "content";
     expect(await run()).toMatchObject({ status: "error", note: "layer_failed" });
   });
+  it("a page that was just navigating is read at the second try", async () => {
+    failAt = "content once";
+    const r = await run();
+    expect(r).toMatchObject({ status: "ok", data: { reread: true } });
+    expect(renderOutcomes([[r], []])).toEqual({ ok: 1, reread: 1, missing: 1 });
+  });
+  it("a page that never answers is not an empty page", async () => {
+    failAt = "content never answers";
+    const r = await run();
+    expect(r).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(renderOutcomes([[r]])).toEqual({ ok: 0, reread: 0, missing: 0, layer_failed: 1 });
+  }, 15_000);
   it("too deeply nested: its own note", async () => {
     html = "<div>".repeat(5_000);
     expect(await run()).toMatchObject({ status: "error", note: "page_too_complex" });

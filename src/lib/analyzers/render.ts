@@ -28,6 +28,8 @@ export interface RenderData {
   requests: number;
   blockedRequests: number;
   page: PageData;
+  /** The page did not give its content at the first try (it was navigating, or busy) and was read again. */
+  reread?: boolean;
   /** With keepServerHtml: the same inspection on the HTML the server sent for the last main document, before any script ran. */
   serverPage?: PageData;
   /** With allowNavigation: a navigation of the main window was refused, so the page shown is where it stopped. */
@@ -189,7 +191,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       await page.waitForNetworkIdle({ idleTime: 500, timeout: left(1500) }).catch(() => {});
     }
 
-    const finalUrl = page.url();
+    let finalUrl = page.url();
     // A plain http target the proxy refused shows the proxy's 403, not the page.
     // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
     if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
@@ -197,7 +199,18 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
 
     // From here on the page is on screen: a failure means the visible page was not read.
     onScreen = true;
-    const html = (await within(2000, page.content(), "")).slice(0, MAX_HTML);
+    // A page may be on its way to the next one just now, so a first failure is tried again. A page that does not answer
+    // twice was not read; empty text instead would pass for an empty page.
+    const read = () => within<string | null>(2000, page.content().catch(() => null), null);
+    let source = await read();
+    const reread = source === null;
+    if (source === null) {
+      await sleep(500);
+      source = await read();
+      finalUrl = page.url();
+    }
+    if (source === null || !/^https?:/i.test(finalUrl)) throw new Error("page content not available");
+    const html = source.slice(0, MAX_HTML);
     let passwordFields = 0;
     // Empty frames can hold an evaluation for 30 s, so only loaded frames count and each gets a short budget.
     for (const frame of page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10)) {
@@ -228,6 +241,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       blockedRequests: proxy.blocked(),
       page: rendered,
     };
+    if (reread) data.reread = true;
     if (opts.allowNavigation) data.navigationRefused = navigationRefused;
     if (opts.maxBytes) data.truncated = truncated || proxy.bytes() > opts.maxBytes;
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);

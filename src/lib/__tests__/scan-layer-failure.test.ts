@@ -172,6 +172,22 @@ describe("a page that was read without input for the page model", () => {
     expect(agent(r)).toMatchObject({ decision: "ask", complete: false });
   });
 
+  it("what the browser showed counts first: the fetched page does not stand in for it", async () => {
+    const { analyzePageModel } = await vi.importActual<typeof import("@/lib/analyzers/page-model")>("@/lib/analyzers/page-model");
+    const t = parseTarget("https://small-shop.example/");
+    const data = (failed: boolean) => {
+      const d = emptyPageData(t.href, t.registrable);
+      inspectHtml(SHOP, t.href, t, d);
+      return failed ? { ...d, modelFeatures: null, modelInputFailed: true } : d;
+    };
+    const page = (failed: boolean) => ({ layer: "page", status: "ok", ms: 0, signals: [], data: { ...data(failed), fetched: true } }) as never;
+    const render = (failed: boolean) => ({ layer: "render", status: "ok", ms: 0, signals: [], data: { page: data(failed) } }) as never;
+    expect(analyzePageModel(page(false), render(true))).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(analyzePageModel(page(true), render(false))).toMatchObject({ status: "ok", data: { source: "rendered" } });
+    expect(analyzePageModel(page(true))).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(analyzePageModel(page(false))).toMatchObject({ status: "ok", data: { source: "fetched" } });
+  });
+
   it("text: only when the text counts in the model", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     body = SHOP;

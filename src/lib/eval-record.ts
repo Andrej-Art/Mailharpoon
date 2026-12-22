@@ -2,6 +2,7 @@
 // victim's e-mail address, name or a tracking token, and the results are committed to a public
 // repository, so only the origin and a masked path are ever kept.
 import { fuse, type Fused } from "./analyzers/fusion";
+import type { RenderData } from "./analyzers/render";
 import type { LayerResult } from "./analyzers/types";
 
 const EMAIL = /[^\s/@?#&=]+@[^\s/@?#&=]+\.[a-z]{2,}/gi;
@@ -68,4 +69,18 @@ export function evalRow(set: EvalRow["set"], url: string, layers: LayerResult[],
       id, layer, weight, ...(override ? { override } : {}), ...(typeof params?.p === "number" ? { p: params.p } : {}),
     })),
   };
+}
+
+/** How the browser check ended over a set of scans, by count: ok, read only at the second try, and each error note. */
+export function renderOutcomes(scans: readonly LayerResult[][]): Record<string, number> {
+  const out: Record<string, number> = { ok: 0, reread: 0, missing: 0 };
+  for (const layers of scans) {
+    const r = layers.find((l) => l.layer === "render");
+    if (!r) out.missing++;
+    else if (r.status === "ok") {
+      out.ok++;
+      if ((r.data as RenderData | undefined)?.reread) out.reread++;
+    } else out[r.note ?? "error"] = (out[r.note ?? "error"] ?? 0) + 1;
+  }
+  return out;
 }

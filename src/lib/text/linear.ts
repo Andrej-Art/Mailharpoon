@@ -79,3 +79,34 @@ export function angleAddress(s: string): [string, string] | null {
   }
   return null;
 }
+
+/**
+ * s with each of the domains, and every host name that ends with one, replaced by a space:
+ * s.replace(/\b(?:[a-z0-9-]+\.)*(?:domains)\b/gi, " "), up to separators left between two names in one run.
+ */
+export function withoutHosts(s: string, domains: readonly string[]): string {
+  const names = domains.filter(Boolean).map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!names.length) return s;
+  const label = /[a-z0-9-]/i;
+  const word = /\w/;
+  // From the end: the last domain in a run takes in everything before it that belongs to the same host name.
+  const found = [...s.matchAll(new RegExp(`\\b(?:${names.join("|")})\\b`, "gi"))].map((m) => [m.index, m.index + m[0].length]);
+  const kept: string[] = [];
+  let next = s.length; // where the text already handled begins
+  for (let k = found.length - 1; k >= 0; k--) {
+    const [at, end] = found[k];
+    if (end > next) continue;
+    // The labels before the domain, each at least one character and ended by a dot.
+    let start = at;
+    while (start >= 2 && s[start - 1] === "." && label.test(s[start - 2])) {
+      start -= 2;
+      while (start > 0 && label.test(s[start - 1])) start--;
+    }
+    // The name starts at a word boundary ("_a.example" keeps its first label).
+    while (start > 0 && start < at && word.test(s[start]) === word.test(s[start - 1])) start++;
+    kept.push(s.slice(end, next));
+    next = start;
+  }
+  kept.push(s.slice(0, next));
+  return kept.reverse().join(" ");
+}
