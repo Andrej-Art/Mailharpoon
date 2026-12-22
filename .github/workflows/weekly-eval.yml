@@ -5,8 +5,7 @@ name: Weekly evaluation
 # Measures zero-day detection on fresh phishing (phishunt.io) against legitimate websites (CrUX). The per-link rows and the aggregate go
 # to the private data repository only (eval-rows/). main is protected and takes no direct pushes.
 # Until this workflow is replaced (#17 and #19), no figures from it go to ml/eval-history/.
-# Resumed on 2026-12-20: registry queries follow the registries' terms since #68, and batch runs set
-# MH_RDAP=off below, so the weekly run makes no registration query at all.
+# Registry queries: batch runs set MH_RDAP=off below, so a run would make no registration query at all.
 on:
   workflow_dispatch:
 
