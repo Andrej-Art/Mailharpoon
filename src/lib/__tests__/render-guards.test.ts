@@ -4,7 +4,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { emptyPageData, type PageData } from "@/lib/analyzers/page-inspect";
 import { analyzeRender, unseen, type FirstDocument } from "@/lib/analyzers/render";
 import type { LayerResult } from "@/lib/analyzers/types";
-import { configureBrowser, openBrowsers } from "@/lib/render/browser";
+import { acquireBrowser, configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
 /**
@@ -18,7 +18,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  */
 
 type Fixture = { /** Milliseconds before the answer. */ wait?: number; /** The end of the answer never comes. */ endless?: boolean; status?: number; type?: string; body?: string; headers?: Record<string, string> };
-const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>() }));
+const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>(), connects: [] as string[] }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/net/egress-proxy")>();
@@ -46,6 +46,11 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         if (opts.maxBytes && bytes > opts.maxBytes) return void res.destroy(); // as the real proxy cuts the upstream
         if (f.endless) return void res.write(f.body ?? "");
         res.end(f.body ?? "");
+      });
+      // No page here is encrypted, so whoever asks for such a connection is the browser itself.
+      server.on("connect", (req: http.IncomingMessage, client: net.Socket) => {
+        state.connects.push(req.url ?? "");
+        client.destroy();
       });
       server.on("connection", (s) => {
         sockets.add(s);
@@ -494,6 +499,16 @@ browser("hardening for feature collection", () => {
   }, 90_000);
 });
 
+describe.skipIf(!probe)("the browser on its own", () => {
+  it("asks for nothing the page did not ask for, also with a sign-in form on it", async () => {
+    const a = host("quiet");
+    page(a, { body: html(`${TEXT}<form action="/go" method="post"><input type="email" name="email"><input type="password" name="password"><input name="address"><button>Sign in</button></form>`) });
+    const r = await analyzeRender(parseTarget(`http://${a}/`));
+    expect(r.data?.passwordFields).toBe(1);
+    expect(state.connects).toEqual([]); // of every visit in this file
+  }, 90_000);
+});
+
 // Last, on its own: it restarts the shared browser with a start option, then puts it back.
 describe.skipIf(!probe)("browser-wide user agent", () => {
   it("changes in a row leave no browser behind", async () => {
@@ -511,6 +526,19 @@ describe.skipIf(!probe)("browser-wide user agent", () => {
     await scan();
     await new Promise((r) => setTimeout(r, 500));
     expect(openBrowsers()).toBe(1); // the one in use, no orphan
+  }, 90_000);
+
+  it("features switched off in several places all reach the browser, in one option", async () => {
+    await configureBrowser({ noSpeculation: true });
+    const lease = await acquireBrowser("http://127.0.0.1:9");
+    try {
+      const args = (await lease.newPage()).browser().process()!.spawnargs.filter((x) => x.startsWith("--disable-features="));
+      expect(args).toHaveLength(1); // Chrome takes only the last one
+      expect(args[0].split("=")[1].split(",")).toEqual(expect.arrayContaining(["AutofillServerCommunication", "PreconnectToSearch", "Prewarm", "AimEnabled", "Prerender2", "OptimizationHints"]));
+    } finally {
+      await lease.release();
+      await configureBrowser({});
+    }
   }, 90_000);
 
   it("every request carries it, subresources too", async () => {

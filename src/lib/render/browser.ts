@@ -36,6 +36,10 @@ const HARDENING = [
   "--no-default-browser-check",
   "--no-first-run",
   "--mute-audio",
+  // Google Chrome connects to its search engine ahead of a search (PreconnectToSearch, Prewarm), asks it for every new profile
+  // which search functions there are (Aim...) and asks its autofill service about forms on a page.
+  // The check needs neither, and nothing about a checked page should go there.
+  "--disable-features=AutofillServerCommunication,PreconnectToSearch,Prewarm,AimEnabled,AimServerRequestOnStartupEnabled,AimServerRequestOnIdentityChangeEnabled",
   // Kits hide from automated browsers via navigator.webdriver; the scan should see what a person sees.
   "--disable-blink-features=AutomationControlled",
 ];
