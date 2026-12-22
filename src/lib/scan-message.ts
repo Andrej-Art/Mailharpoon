@@ -8,7 +8,7 @@ import { signal, type LayerResult, type Signal } from "./analyzers/types";
 import { listsChecked, webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
 import { parseMessage } from "./text/parse";
-import { redact } from "./text/redact";
+import { redactForModel } from "./text/redact";
 
 const MAX_SCANNED_LINKS = 3;
 
@@ -110,7 +110,7 @@ export async function runMessageScan(
       preliminary_score: pre.score,
       signals: pre.topSignals.map((x) => x.id),
     };
-    const ai = await analyzeMessageAi(redact(`${m.subject ? `Subject: ${m.subject}\n` : ""}${m.body}`), facts, opts.locale);
+    const ai = await analyzeMessageAi(redactForModel(`${m.subject ? `Subject: ${m.subject}\n` : ""}${m.body}`), facts, opts.locale);
     // The "no call to action" heuristic is a crude stand-in for reading the text. Once the
     // model has read it, its judgement replaces the heuristic.
     if (ai.status === "ok") content.signals = content.signals.filter((x) => x.id !== "msg_no_call_to_action");
