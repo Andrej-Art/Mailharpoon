@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { redact, redactRules } from "@/lib/text/redact";
+import { redact, redactForModel, redactRules } from "@/lib/text/redact";
 
 // The rules as first written. The redaction must agree with them on any text; short inputs only, as they are slow.
 const RULES: [RegExp, string][] = [
@@ -53,6 +53,29 @@ describe("redaction", () => {
       if (want !== text) found++;
     }
     expect(found).toBeGreaterThan(300);
+  });
+
+  it("a long text is cut without leaving part of a number", () => {
+    expect(redactForModel("Ruf 030 1234567 an")).toBe("Ruf [TELEFON] an");
+    const iban = "DE12 3456 7890 1234 5678 90";
+    for (let at = 7_960; at <= 8_000; at++) {
+      // Many addresses before it: redacted, the text is shorter than what the model reads.
+      const text = "someone.with.a.long.name@mail.example.org ".repeat(300).slice(0, at - 1) + " " + iban + " end";
+      const out = redactForModel(text);
+      expect(out.length).toBeLessThan(6_000);
+      expect(out, String(at)).not.toMatch(/DE12|\d{4}/);
+    }
+    expect(redactForModel("word ".repeat(4_000)).length).toBeGreaterThan(6_000);
+  });
+
+  it("long runs of digits take a few milliseconds", () => {
+    for (const digits of [60, 1_500, 20_000]) {
+      for (const start of ["0", "00", "+1 ", "030 "]) {
+        const t = performance.now();
+        redact(`${start}${"0".repeat(digits)}x`);
+        expect(performance.now() - t, `${start} ${digits}`).toBeLessThan(50);
+      }
+    }
   });
 
   it("stays under a second on 100,000 characters", () => {

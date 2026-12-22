@@ -23,3 +23,13 @@ export function redact(text: string): string {
   for (const [re, label] of RULES) out = typeof label === "string" ? out.replace(re, label) : out.replace(re, label);
   return out;
 }
+
+// The model reads the first 6,000 characters (ai.ts). More is redacted, so no number is cut before it is recognised.
+const MAX_FOR_MODEL = 8_000;
+const CUT_EDGE = 200;
+
+/** The redacted start of a message for the AI layer. The end of a cut text is left out: a number may be cut there. */
+export function redactForModel(text: string): string {
+  if (text.length <= MAX_FOR_MODEL) return redact(text);
+  return redact(text.slice(0, MAX_FOR_MODEL)).slice(0, -CUT_EDGE);
+}
