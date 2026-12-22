@@ -18,7 +18,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  */
 
 type Fixture = { /** Milliseconds before the answer. */ wait?: number; /** The end of the answer never comes. */ endless?: boolean; status?: number; type?: string; body?: string; headers?: Record<string, string> };
-const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>() }));
+const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>(), connects: [] as string[] }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/net/egress-proxy")>();
@@ -46,6 +46,11 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         if (opts.maxBytes && bytes > opts.maxBytes) return void res.destroy(); // as the real proxy cuts the upstream
         if (f.endless) return void res.write(f.body ?? "");
         res.end(f.body ?? "");
+      });
+      // No page here is encrypted, so whoever asks for such a connection is the browser itself.
+      server.on("connect", (req: http.IncomingMessage, client: net.Socket) => {
+        state.connects.push(req.url ?? "");
+        client.destroy();
       });
       server.on("connection", (s) => {
         sockets.add(s);
@@ -491,6 +496,16 @@ browser("hardening for feature collection", () => {
     const r = await analyzeRender(parseTarget(`http://${a}/`), undefined, { maxBytes: 100_000 });
     expect(state.hits.get(late) ?? 0).toBe(0);
     expect(r.data?.truncated).toBe(true);
+  }, 90_000);
+});
+
+describe.skipIf(!probe)("the browser on its own", () => {
+  it("asks for nothing the page did not ask for, also with a sign-in form on it", async () => {
+    const a = host("quiet");
+    page(a, { body: html(`${TEXT}<form action="/go" method="post"><input type="email" name="email"><input type="password" name="password"><input name="address"><button>Sign in</button></form>`) });
+    const r = await analyzeRender(parseTarget(`http://${a}/`));
+    expect(r.data?.passwordFields).toBe(1);
+    expect(state.connects).toEqual([]); // of every visit in this file
   }, 90_000);
 });
 
