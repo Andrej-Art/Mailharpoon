@@ -1,7 +1,8 @@
 # Weekly evaluation results
 
 `scripts/eval-weekly.mts` writes one summary per run here (`YYYY-MM-DD.json`) plus a copy as
-`latest.json`, which the site reads. Each summary names its sources, sample sizes, 95 % intervals
+`latest.json`, which the site reads. Until the weekly evaluation is replaced, no figures from it are added
+here. Each summary names its sources, sample sizes, 95 % intervals
 and notes on comparability.
 
 Runs before 20 December 2026 drew their links from OpenPhish and Tranco. Their summaries were
