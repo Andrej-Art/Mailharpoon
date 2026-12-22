@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { cruxOrigins } from "@/lib/eval-sources";
+import { cruxOrigins, landedHost, parseLinkList } from "@/lib/eval-sources";
 
 const CSV = [
   "origin,rank",
@@ -31,7 +31,8 @@ describe("weekly evaluation sources", () => {
     // Only the guard that stops the run may name them.
     expect(script.replace(/const RULED_OUT[\s\S]*?;\n/, "")).not.toMatch(/openphish\.com|tranco-list\.eu|raw\.githubusercontent\.com\/openphish/i);
     expect(workflow).not.toMatch(/openphish\.com|openphish\/|tranco-list\.eu|top-1m/i);
-    expect(script).toContain('const POPULATION = "free-sources-v1"');
+    // The default run keeps its population label; a ready list from the data repository names its own.
+    expect(script).toContain('const POPULATION = LIST_MODE ? "data-repository-list-v1" : "free-sources-v1"');
     expect(workflow).toMatch(/MH_RDAP: "off"\n\s*MH_CT: "off"/);
     // Security review of #75: file name checked, sizes capped.
     expect(workflow).toContain('[[ "$LIST" =~ ^[0-9]{6}\\.csv\\.gz$ ]]');
@@ -51,5 +52,20 @@ describe("weekly evaluation sources", () => {
     const files = [...readdirSync(".github/workflows").map((f) => `.github/workflows/${f}`), ...code("scripts"), ...code("src")];
     const offenders = files.filter((f) => /openphish\/public_feed|openphish\.com\/feed|urlhaus(-api)?\.abuse\.ch/i.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
+  });
+
+  it("reads a ready link list and stops on any broken line, without echoing it", () => {
+    const ok = ['{"set":"phish","url":"https://kit.example/login"}', '{"set":"legit","url":"http://shop.example/"}', ""].join("\n");
+    expect(parseLinkList(ok)).toEqual([{ set: "phish", url: "https://kit.example/login" }, { set: "legit", url: "http://shop.example/" }]);
+    expect(() => parseLinkList("")).toThrow("empty");
+    expect(() => parseLinkList('{"set":"phish","url":"javascript:alert(1)"}')).toThrow("line 1");
+    expect(() => parseLinkList('{"set":"maybe","url":"https://a.example/"}')).toThrow("line 1");
+    expect(() => parseLinkList('{"set":"phish","url":"https://a.example/"}\nnot json max@example.org')).toThrow(/^link list, line 2: not JSON$/);
+  });
+
+  it("names the host a scan ended on, the browser's first", () => {
+    expect(landedHost([{ layer: "page", data: { finalUrl: "https://a.example/x" } }, { layer: "render", data: { finalUrl: "https://WWW.B.example/y" } }])).toBe("www.b.example");
+    expect(landedHost([{ layer: "page", data: { finalUrl: "https://a.example/x" } }])).toBe("a.example");
+    expect(landedHost([{ layer: "url" }])).toBeNull();
   });
 });
