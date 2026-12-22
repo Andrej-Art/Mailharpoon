@@ -148,7 +148,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       lead: STATS
         ? "Mailharpoon braucht keine Anmeldung, setzt keine Werbung und keine Tracking-Cookies ein, zählt Besuche nur ohne Cookies und ohne Wiedererkennung (Abschnitt 2) und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum."
         : "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 20. Dezember 2026",
+      updated: "Stand: 22. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
@@ -205,7 +205,18 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           ],
         },
         {
-          h: "9. Cookies und lokaler Speicher",
+          h: "9. Öffnen gemeldeter Adressen zum Training der Erkennung",
+          p: [
+            "Um Phishing besser zu erkennen, sammeln wir Adressen, die öffentliche Warnlisten als Phishing melden. Zu den Domains fragen wir technische Angaben ab. Dabei übermitteln wir die Domain oder ihre IP-Adresse an öffentliche Register (RDAP), Zertifikatsprotokolle (crt.sh), Namensdienste und einen Dienst zur Zuordnung von Netzbetreibern (ipwho.is) und bauen eine verschlüsselte Verbindung zum Server auf. Einen Teil der Adressen öffnen wir einmal automatisch in einem Browser: ohne Anmeldung, ohne Formulare auszufüllen und ohne Links auf der Seite zu folgen. Der Browser lädt dabei wie üblich eingebundene Dateien anderer Anbieter, etwa Schriften und Skripte; bekannte Tracker blockieren wir. Mit Ihrer Nutzung von Mailharpoon hat das nichts zu tun: Links und Nachrichten, die Sie prüfen, fließen nicht ein.",
+            "Die Seite wird nur kurz im Arbeitsspeicher verarbeitet und dann verworfen. Gespeichert werden abgeleitete Angaben, nicht der Inhalt, der Titel oder ein Bild der Seite: die gemeldete Adresse in unklickbarer Form und ohne Suchparameter, die Domain und die Domains, auf die die Seite verweist (Ziel einer Weiterleitung oder eines Formulars), Datum, Sprache, Antwortstatus, erkannte Markennamen aus einer festen Liste und Zahlenwerte zum Aufbau der Seite. Solche Seiten können Daten von Opfern enthalten, etwa einen Namen; wir speichern sie nicht. Ältere Einträge aus der Zeit vor dem 22. Dezember 2026 können noch Seitentitel enthalten; wir nutzen sie nicht zum Training. Eine Adresse oder Domain kann aber selbst einen Namen enthalten. Außerdem speichern wir Angaben aus den Warnlisten, etwa Quelle und Datum der Meldung, das Land des Servers und die nachgeahmte Marke, sowie technische Angaben zum Server und zur Domain aus den Abfragen, etwa IP-Adressen, Nameserver, Zertifikat und Netzbetreiber, und Werte, die wir daraus ableiten, etwa zum Alter einer Domain.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, Menschen vor Phishing zu schützen und dafür eine Erkennung zu entwickeln, die später auch kostenpflichtig angeboten werden kann. Eine einzelne Benachrichtigung der Betroffenen wäre nur mit unverhältnismäßigem Aufwand möglich (Art. 14 Abs. 5 lit. b DSGVO); darum informieren wir hier. Der Abruf läuft auf Servern von GitHub; dabei können Daten in den USA verarbeitet werden. Die Angaben speichern wir so lange, wie wir sie für Training und Prüfung der Erkennung brauchen, höchstens 24 Monate; ob wir sie noch brauchen, prüfen wir mindestens einmal im Jahr. Das gilt für die gesammelten Adresslisten und für die daraus abgeleiteten Angaben.",
+            "So erkennen Sie unseren Abruf: Er sendet die Kennung „mailharpoon-collector/1.0“ mit dem Hinweis auf https://github.com/Andrej-Art/Mailharpoon und unsere Kontaktseite https://mailharpoon.vercel.app/en/kontakt.",
+            "Eine gemeldete Adresse öffnen wir auch dann, wenn die robots.txt das verbietet, weil Betrüger uns sonst aussperren könnten. Gehört sie zu einer bekannten Website aus dem öffentlichen Chrome UX Report von Google, die offenbar missbraucht wurde, oder leitet sie auf eine solche Website weiter, halten wir uns bei dieser Website an die robots.txt und an maschinenlesbare Vorbehalte gegen Text und Data Mining. Seiten, die Nutzer auf Plattformen wie sites.google.com oder github.io veröffentlichen, zählen dabei nicht als bekannte Website.",
+            `Sie können der Verarbeitung nach Art. 21 DSGVO widersprechen. Wenn Sie uns an ${OPERATOR.email} schreiben, rufen wir Ihre Website für diese Sammlung und unsere Messungen nicht mehr auf, auch nicht über eine Weiterleitung, und speichern nichts von ihren Seiten. Die von einer Warnliste gemeldete Adresse kann in unserer gesammelten Liste stehen bleiben oder neu hinzukommen. Ab Ihrem Widerspruch schlagen wir zu Ihrer Website nichts mehr nach und nutzen sie nicht für neues Training. Lässt jemand selbst eine Adresse Ihrer Website von Mailharpoon prüfen, rufen wir sie auf diesen Wunsch weiterhin ab. Ihre weiteren Rechte stehen im Abschnitt „Ihre Rechte“.`,
+          ],
+        },
+        {
+          h: "10. Cookies und lokaler Speicher",
           p: [STATS ? "Mailharpoon setzt keine Tracking-Cookies ein; die Besuchsstatistik (Abschnitt 2) kommt ohne Cookies aus. Gespeichert wird nur, was Sie selbst einstellen:" : "Mailharpoon setzt kein Tracking ein. Gespeichert wird nur, was Sie selbst einstellen:"],
           list: [
             "Cookie „mh-lang“: die Sprache, die Sie über den Sprachknopf gewählt haben. Es wird erst beim Umschalten gesetzt und ist ein Jahr gültig.",
@@ -215,14 +226,14 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           after: ["Diese Einträge sind für die von Ihnen gewünschte Funktion unbedingt erforderlich und brauchen deshalb keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG). Sie verlassen Ihr Gerät nicht, nur das Sprach-Cookie wird beim Seitenaufruf mitgesendet, damit die Seite in Ihrer Sprache öffnet. Sie können alle Einträge jederzeit in Ihrem Browser löschen."],
         },
         {
-          h: "10. Aktuelles und externe Links",
+          h: "11. Aktuelles und externe Links",
           p: [
             "Die Meldungen unter „Aktuelles“ lädt unser Server aus den öffentlichen Feeds der genannten Quellen. Zusammengefasst werden sie von einem offenen Sprachmodell (Gemma), das auf einem Server von GitHub läuft, ohne Anfrage an einen KI-Dienst. Daten von Besuchern sind daran nicht beteiligt.",
             "Links zu anderen Websites, zu GitHub oder zu Feed-Readern wie Feedly und Inoreader werden erst aufgerufen, wenn Sie sie anklicken. Dann gilt die Datenschutzerklärung des jeweiligen Anbieters.",
           ],
         },
         {
-          h: "11. Kontaktformular und E-Mail",
+          h: "12. Kontaktformular und E-Mail",
           p: [
             "Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie erledigt ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
             "Meldungen zu Sicherheitsproblemen behandeln wir besonders: Zugangsdaten, die eine Meldung enthält, löschen wir sofort nach dem Lesen und tauschen den betroffenen Schlüssel aus. Den Rest der Meldung löschen wir 30 Tage, nachdem das Problem behoben ist. Bitte senden Sie keine Passwörter, Schlüssel oder Daten anderer Personen.",
@@ -231,7 +242,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           ],
         },
         {
-          h: "12. Ihre Rechte",
+          h: "13. Ihre Rechte",
           p: [
             "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Da wir geprüfte Inhalte nicht speichern und außer Zugangsschlüsseln für die Schnittstelle keine Konten führen, liegen zu Ihrer Person bei uns in der Regel keine Daten vor.",
             "Widerspruchsrecht: Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
@@ -239,7 +250,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           ],
         },
         {
-          h: "13. Automatisierte Bewertungen",
+          h: "14. Automatisierte Bewertungen",
           p: ["Mailharpoon bewertet Links und Nachrichten automatisch. Diese Bewertung betrifft den geprüften Inhalt, nicht Sie als Person, und hat für Sie keine rechtliche Wirkung. Eine automatisierte Entscheidung im Sinne von Art. 22 DSGVO findet nicht statt."],
         },
       ],
@@ -249,7 +260,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     lead: STATS
       ? "Mailharpoon needs no sign-up, uses no ads and no tracking cookies, counts visits only without cookies and without recognising anyone (section 2), and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why."
       : "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 20 December 2026",
+    updated: "Last updated: 22 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
@@ -303,7 +314,18 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         ],
       },
       {
-        h: "9. Cookies and local storage",
+        h: "9. Opening reported addresses to train the detection",
+        p: [
+          "To get better at recognising phishing, we collect addresses that public warning lists report as phishing. For the domains we look up technical details. In doing so we send the domain or its IP address to public registries (RDAP), certificate logs (crt.sh), name servers and a service that identifies network operators (ipwho.is), and we open an encrypted connection to the server. We open some of the addresses once, automatically, in a browser: without signing in, without filling in forms and without following links on the page. As usual, the browser also loads embedded files from other providers, such as fonts and scripts; we block known trackers. This has nothing to do with your use of Mailharpoon: links and messages you check are not included.",
+          "The page is processed only briefly in memory and then discarded. We store derived information, not the content, the title or an image of the page: the reported address in a non-clickable form and without query parameters, the domain and the domains the page points to (the target of a redirect or a form), date, language, response status, recognised brand names from a fixed list and numbers describing how the page is built. Such pages may contain data of victims, for example a name; we do not store it. Older entries from before 22 December 2026 may still contain page titles; we do not use them for training. An address or domain may, however, itself contain a name. We also store details from the warning lists, such as the source and date of the report, the country of the server and the imitated brand, as well as technical details of the server and the domain from the lookups, such as IP addresses, name servers, certificate and network operator, and values we derive from them, such as the age of a domain.",
+          "The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest is to protect people from phishing and to develop a detection for that purpose, which may later also be offered as a paid service. Informing each person concerned would require disproportionate effort (Art. 14(5)(b) GDPR), which is why we inform you here. The pages are fetched from GitHub's servers, so data may be processed in the USA. We keep this information for as long as we need it to train and test the detection, at most 24 months; we review at least once a year whether we still need it. This applies to the collected address lists and to the information derived from them.",
+          "How to recognise our requests: they send the identifier “mailharpoon-collector/1.0”, with a pointer to https://github.com/Andrej-Art/Mailharpoon and our contact page https://mailharpoon.vercel.app/en/kontakt.",
+          "We open a reported address even if robots.txt disallows it, because fraudsters could otherwise lock us out. If it belongs to a well-known website from Google's public Chrome UX Report that has apparently been abused, or redirects to such a website, we follow that website's robots.txt and machine-readable reservations against text and data mining. Pages that users publish on platforms such as sites.google.com or github.io do not count as a well-known website here.",
+          `You may object to the processing under Art. 21 GDPR. If you write to ${OPERATOR.email}, we will no longer access your website for this collection and our measurements, not even through a redirect, and we store nothing from its pages. An address reported by a warning list may stay in, or be newly added to, our collected list. From your objection on, we look up nothing more about your website and do not use it for new training. If someone asks Mailharpoon to check an address of your website, we still access it at their request. Your other rights are described in the section “Your rights”.`,
+        ],
+      },
+      {
+        h: "10. Cookies and local storage",
         p: [STATS ? "Mailharpoon uses no tracking cookies; the visitor statistics (section 2) work without cookies. Only what you set yourself is stored:" : "Mailharpoon uses no tracking. Only what you set yourself is stored:"],
         list: [
           "Cookie “mh-lang”: the language you picked with the language switch. It is only set when you switch and is valid for one year.",
@@ -313,14 +335,14 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         after: ["These entries are strictly necessary for the function you asked for and therefore need no consent (§ 25(2) no. 2 TDDDG). They stay on your device; only the language cookie is sent with page requests so the site opens in your language. You can delete all of them in your browser at any time."],
       },
       {
-        h: "10. News and external links",
+        h: "11. News and external links",
         p: [
           "Our server loads the items under “News” from the public feeds of the named sources. They are summarised by an open language model (Gemma) that runs on a GitHub server, without a request to an AI service. No visitor data is involved.",
           "Links to other websites, to GitHub or to feed readers such as Feedly and Inoreader are only opened when you click them. The privacy policy of that provider then applies.",
         ],
       },
       {
-        h: "11. Contact form and e-mail",
+        h: "12. Contact form and e-mail",
         p: [
           "If you write to us, we use your details only to answer your request and delete them once it is settled. The legal basis is Art. 6(1)(f) GDPR.",
           "We handle reports of security problems separately: credentials contained in a report are deleted right after reading, and the affected key is replaced. The rest of the report is deleted 30 days after the problem is fixed. Please do not send passwords, keys or other people’s data.",
@@ -329,14 +351,14 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         ],
       },
       {
-        h: "12. Your rights",
+        h: "13. Your rights",
         p: [
           "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). As we do not store checked content and keep no accounts apart from access keys for the interface, we usually hold no data about you.",
           "Right to object: where we process data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation (Art. 21 GDPR).",
           `You can also lodge a complaint with a data protection authority, for example the one responsible for us: ${a.name}, ${a.url}`,
         ],
       },
-      { h: "13. Automated ratings", p: ["Mailharpoon rates links and messages automatically. The rating concerns the checked content, not you as a person, and has no legal effect on you. No automated decision within the meaning of Art. 22 GDPR takes place."] },
+      { h: "14. Automated ratings", p: ["Mailharpoon rates links and messages automatically. The rating concerns the checked content, not you as a person, and has no legal effect on you. No automated decision within the meaning of Art. 22 GDPR takes place."] },
     ],
   };
 }
