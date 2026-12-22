@@ -34,7 +34,7 @@ output; the server-side refusal fallback is on, and a row records when it answer
 ## Running
 
 ```bash
-npx tsx scripts/bench-agent/build-set.mts --tranco top-1m.csv --size 50 --out set.json
+npx tsx scripts/bench-agent/build-set.mts --crux crux-de.csv --size 50 --out set.json
 npx tsx scripts/bench-agent/run.mts --set set.json --estimate
 npx tsx scripts/bench-agent/run.mts --set set.json --rows rows.jsonl --summary summary.json --max-usd 40
 ```
