@@ -1,7 +1,7 @@
 # Agent benchmark: an AI agent with and without Mailharpoon
 
-**Ruled out until switched to allowed sources:** the source of the phishing links is ruled out, so the
-workflow (`.github/workflows/agent-eval.yml`) and `build-set.mts` stop before they do anything.
+**Ruled out until switched to allowed sources:** the source of the phishing links is ruled out, so `build-set.mts`
+stops before it does anything, and no workflow runs the benchmark.
 
 Does an agent that is about to open a link decide better when it can ask Mailharpoon first? The
 protocol (question, hypotheses, metrics, costs) is in
@@ -48,12 +48,5 @@ storing anything if an answer has no `lists_checked`, lists Google Web Risk ther
 summary is made. In process the benchmark never asks Web Risk; against a deployed endpoint, that service must run
 without it (`lists_checked` names every list set up, so a service with Web Risk always stops the run).
 
-In GitHub Actions: workflow "Agent benchmark" (`.github/workflows/agent-eval.yml`), started by hand,
-in two jobs: `measure` runs the agent and opens the links with only the benchmark's own key
-`ANTHROPIC_API_KEY_BENCH` (environment `benchmark`) and hands on its files encrypted with a public age
-key; `store` decrypts them, checks them with `check-store.mjs` and pushes them to the private data
-repository with `DATA_REPO_SSH_KEY` and `AGENT_BENCH_AGE_KEY` (environment `privat`). The set, the
-per-link rows (live phishing links) and the aggregate stay in the private data repository; figures to
-publish reach `ml/eval-history/agent/` by a reviewed pull request.
-The age key pair is post-quantum hybrid (`age1pq1…`), so both jobs build age 1.3.1 from source with
-`go install`, pinned to its module hash in the Go checksum database; the Ubuntu package is too old.
+The set, the per-link rows (live phishing links) and the aggregate stay in the private data repository; figures to publish
+reach `ml/eval-history/agent/` by a reviewed pull request.
