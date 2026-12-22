@@ -3,7 +3,7 @@
 import { parentPort } from "node:worker_threads";
 import { emptyPageData, inspectHtml, reg } from "@/lib/analyzers/page-inspect";
 import { PageTooComplex } from "@/lib/text/html";
-import type { ParsedTarget } from "@/lib/analyzers/url";
+import { parseTarget, type ParsedTarget } from "@/lib/analyzers/url";
 
 export interface PageRequest {
   id: number;
@@ -11,6 +11,10 @@ export interface PageRequest {
   finalUrl: string;
   target: ParsedTarget;
 }
+
+// The lists are read and the code is compiled before the first page.
+const first = parseTarget("https://mailharpoon.example/");
+inspectHtml('<a href="https://a.example/">a</a><form><input></form>', first.href, first, emptyPageData(first.href, first.registrable));
 
 parentPort!.on("message", ({ id, html, finalUrl, target }: PageRequest) => {
   try {

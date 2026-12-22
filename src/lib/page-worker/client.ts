@@ -65,6 +65,13 @@ export class PagePool {
     });
   }
 
+  /** Starts a worker ahead of the first page, so its start does not count against the time of that page. */
+  warm(): void {
+    if (this.slots.length) return;
+    const slot = this.start();
+    if (slot) this.rest(slot);
+  }
+
   async close(): Promise<void> {
     for (const j of this.queue.splice(0)) this.fail(j, new PageNotEvaluable(NOT_EVALUABLE, "closed"));
     await Promise.all([...this.slots].map((s) => this.end(s, "closed")));
@@ -155,14 +162,15 @@ export class PagePool {
   }
 
   /**
-   * resourceLimits alone is not enough: --max-old-space-size in NODE_OPTIONS overrides it, and it does not count
-   * buffers. The heap can be asked for while the worker is busy.
+   * A net under resourceLimits: --max-old-space-size in NODE_OPTIONS overrides those, and they do not count buffers.
+   * The heap can be asked for while the worker is busy. The answer includes memory that is no longer used but not yet
+   * collected, so the limit here is twice the one V8 keeps.
    */
   private async weigh(slot: Slot) {
     const ask = (slot.worker as { getHeapStatistics?: () => Promise<{ used_heap_size: number; external_memory: number }> }).getHeapStatistics;
     if (!slot.job || !ask) return;
     const h = await ask.call(slot.worker).catch(() => null);
-    if (h && !slot.ending && h.used_heap_size + h.external_memory > this.o.memoryMb * 1024 * 1024) void this.end(slot, "too much memory");
+    if (h && !slot.ending && h.used_heap_size + h.external_memory > 2 * this.o.memoryMb * 1024 * 1024) void this.end(slot, "too much memory");
   }
 
   private answer(slot: Slot, raw: unknown) {
@@ -183,11 +191,15 @@ export class PagePool {
 
   private done(slot: Slot) {
     slot.job = null;
+    this.rest(slot);
+    this.next();
+  }
+
+  private rest(slot: Slot) {
     // A waiting worker does not keep the process running, and ends when it is not needed.
     slot.worker.unref();
     slot.idle = setTimeout(() => void this.end(slot, "idle"), this.o.idleMs);
     slot.idle.unref();
-    this.next();
   }
 }
 
@@ -212,6 +224,9 @@ const shared = () =>
     file: workerFile(), size: 2, timeoutMs: 3000, memoryMb: 256, idleMs: 30_000,
     env: Object.fromEntries(ENV.flatMap((k) => (process.env[k] === undefined ? [] : [[k, process.env[k]!]]))),
   }));
+
+/** To call when a page is about to be fetched. */
+export const warmPageWorker = () => shared().warm();
 
 /**
  * inspectHtml in a worker: fills `base` and returns the evidence. Throws PageNotEvaluable when the page cannot be read

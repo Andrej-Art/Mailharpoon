@@ -1,6 +1,6 @@
 // Live page inspection: fetch the page (SSRF-safe) and read it in a worker (page-inspect.ts has the rules).
 import { safeFetch } from "@/lib/net/safe-fetch";
-import { inspectPage, PageNotEvaluable } from "@/lib/page-worker/client";
+import { inspectPage, PageNotEvaluable, warmPageWorker } from "@/lib/page-worker/client";
 import { emptyPageData, isHtmlType, reg, type PageData } from "./page-inspect";
 import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -12,6 +12,7 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   const s: Signal[] = [];
   const P = "page" as const;
 
+  warmPageWorker();
   const res = await safeFetch(t.href);
   const finalDomain = reg(res.finalUrl) ?? t.registrable;
   const base: PageData = {

@@ -85,6 +85,15 @@ describe("page worker: limits", () => {
     }
   }, 30_000);
 
+  it("is started ahead once, and used for the first page", async () => {
+    const p = pool("warm", LOOP_OR_OK, { idleMs: 5_000 });
+    p.warm();
+    p.warm();
+    expect(p.alive).toBe(1);
+    expect(await note(p.read("ok", t.href, t))).toBe("read");
+    expect(p.alive).toBe(1);
+  });
+
   it("leaves no worker behind", async () => {
     const p = pool("idle", LOOP_OR_OK, { idleMs: 50, timeoutMs: 500 });
     await Promise.all(["ok", "loop", "ok"].map((h) => note(p.read(h, t.href, t))));

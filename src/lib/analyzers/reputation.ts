@@ -5,7 +5,7 @@ import { platformOwner } from "./platform";
 import lexicon from "@/lib/data/lexicon.json";
 import { getJson } from "@/lib/net/safe-fetch";
 import { registration } from "@/lib/rdap";
-import { isUserContentHost, popularRank, popularRankOfHost } from "./popular";
+import { isUserContentHost, popularRankOfHost } from "./popular";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
