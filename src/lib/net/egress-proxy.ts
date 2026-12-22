@@ -85,7 +85,8 @@ export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { m
       );
       upstream.on("socket", trackUpstream);
       upstream.on("timeout", () => upstream.destroy());
-      upstream.on("error", () => res.headersSent ? res.destroy() : res.writeHead(502).end());
+      // Marked as ours: a website that does not answer must not pass for one that answers with an error.
+      upstream.on("error", () => res.headersSent ? res.destroy() : res.writeHead(502, { [BLOCKED_HEADER]: token }).end());
       req.pipe(upstream);
     } catch {
       res.writeHead(403, { [BLOCKED_HEADER]: token }).end();

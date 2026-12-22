@@ -109,7 +109,7 @@ export interface RenderOptions {
   noNewWindows?: boolean;
   /** At most this many bytes per page over the network; further requests are refused (truncated is set). */
   maxBytes?: number;
-  /** Report the content type and the challenge header of the main document (document). */
+  /** Report the content type and the challenge header of the main document (document), or without a page what the website answered (answered). */
   reportDocument?: boolean;
 }
 
@@ -124,21 +124,24 @@ const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 interface Way {
   on: HTTPRequest | null;
   last: string;
+  /** HTTP status of the last answer of a website for the main window, redirects included; never one of the proxy. */
+  status: number | null;
   /** The page layer: the one passed in, or the one of plainFrom. */
   fetched?: LayerResult<PageData>;
 }
 
 export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>, opts: RenderOptions = {}): Promise<LayerResult<RenderData>> {
-  const way: Way = { on: null, last: t.href, fetched };
+  const way: Way = { on: null, last: t.href, status: null, fetched };
   const { limitMs } = opts;
-  if (!limitMs) return look(t, opts, way);
+  const told = (r: LayerResult<RenderData>) => (opts.reportDocument && r.status === "error" ? { ...r, answered: way.status } : r);
+  if (!limitMs) return told(await look(t, opts, way));
   // Ended here and not by the caller, because only here it is known which page is missing. The browser is still released
   // by the check itself.
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<LayerResult<RenderData>>((resolve) => {
     timer = setTimeout(() => resolve({ layer: "render", status: "error", ms: limitMs, signals: [], note: TIMEOUT, ...unseen(t, way.fetched?.data?.finalUrl, way.last) }), limitMs);
   });
-  return Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer));
+  return told(await Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer)));
 }
 
 async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
@@ -234,6 +237,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     };
     page.on("response", (r) => {
       if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) {
+        if (r.headers()[BLOCKED_HEADER] !== proxy.token) way.status = r.status();
         main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
         main.headers = r.headers();
         // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
