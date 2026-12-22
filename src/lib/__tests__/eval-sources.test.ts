@@ -16,7 +16,7 @@ const CSV = [
 ].join("\n");
 
 describe("paused evaluations", () => {
-  it.each([["weekly-eval.yml", "moved", "evaluate"], ["page-text-eval.yml", "paused", "live"]])("%s starts by hand only and ends before its job", (file, first, job) => {
+  it.each([["page-text-eval.yml", "paused", "live"]])("%s starts by hand only and ends before its job", (file, first, job) => {
     const workflow = readFileSync(`.github/workflows/${file}`, "utf8");
     const triggers = workflow.slice(workflow.indexOf("\non:\n"), workflow.indexOf("\npermissions:"));
     expect(triggers.match(/^ {2}\w+:/gm)).toEqual(["  workflow_dispatch:"]);
@@ -26,6 +26,12 @@ describe("paused evaluations", () => {
     expect(workflow).not.toMatch(/^ {4}if:/m);
     expect(workflow.slice(workflow.indexOf(`\n  ${first}:\n`), workflow.indexOf(`\n  ${job}:\n`))).not.toMatch(/continue-on-error|\bif:/);
     expect(workflow.match(/^ {2}[\w-]+:$/gm)?.filter((j) => j !== "  workflow_dispatch:")).toEqual([`  ${first}:`, `  ${job}:`]);
+  });
+});
+
+describe("workflows of this repository", () => {
+  it("work with this repository alone: jobs on private data run in the data repository", () => {
+    for (const f of readdirSync(".github/workflows")) expect(readFileSync(`.github/workflows/${f}`, "utf8"), f).not.toMatch(/mailharpoon-data|DATA_REPO|environment: privat/);
   });
 });
 
@@ -41,16 +47,11 @@ describe("weekly evaluation sources", () => {
 
   it("the weekly script asks neither OpenPhish nor the Tranco list", () => {
     const script = readFileSync("scripts/eval-weekly.mts", "utf8");
-    const workflow = readFileSync(".github/workflows/weekly-eval.yml", "utf8");
     // Only the guard that stops the run may name them.
     expect(script.replace(/const RULED_OUT[\s\S]*?;\n/, "")).not.toMatch(/openphish\.com|tranco-list\.eu|raw\.githubusercontent\.com\/openphish/i);
-    expect(workflow).not.toMatch(/openphish\.com|openphish\/|tranco-list\.eu|top-1m/i);
     // The default run keeps its population label; a ready list from the data repository names its own.
     expect(script).toContain('const POPULATION = LIST_MODE ? "data-repository-list-v1" : "free-sources-v1"');
-    expect(workflow).toMatch(/MH_RDAP: "off"\n\s*MH_CT: "off"/);
-    // Security review of #75: file name checked, sizes capped.
-    expect(workflow).toContain('[[ "$LIST" =~ ^[0-9]{6}\\.csv\\.gz$ ]]');
-    expect(workflow).toMatch(/gunzip \| head -c 200000001/);
+    // Security review of #75: sizes capped.
     expect(script).toContain("FEED_MAX_BYTES = 20_000_000");
     // Code review of #75: a run by hand is refused without both switches off.
     expect(script).toMatch(/process\.env\.MH_RDAP !== "off" \|\| process\.env\.MH_CT !== "off"/);

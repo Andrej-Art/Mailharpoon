@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { popularRank } from "@/lib/analyzers/reputation";
 import popular from "@/lib/data/crux-popular.json";
@@ -45,8 +45,8 @@ describe("CrUX popularity list (replaces the Tranco top 100k)", () => {
   it("the Tranco list is gone from the repository and the live service", () => {
     expect(existsSync("src/lib/data/tranco-top100k.json")).toBe(false);
     expect(readFileSync("src/lib/analyzers/reputation.ts", "utf8")).not.toMatch(/tranco-top100k/);
-    for (const wf of ["agent-eval.yml", "page-text-eval.yml", "weekly-eval.yml"]) {
-      expect(readFileSync(`.github/workflows/${wf}`, "utf8")).not.toMatch(/tranco-list\.eu|top-1m/);
+    for (const wf of readdirSync(".github/workflows")) {
+      expect(readFileSync(`.github/workflows/${wf}`, "utf8"), wf).not.toMatch(/tranco-list\.eu|top-1m/);
     }
   });
 });

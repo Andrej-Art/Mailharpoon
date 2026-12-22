@@ -1,4 +1,4 @@
-// Weekly zero-day evaluation, run by .github/workflows/weekly-eval.yml.
+// Weekly zero-day evaluation. No workflow of this repository runs it; it moves to the data repository.
 // Fresh phishing URLs from phishunt.io (CC0) vs. random legitimate websites from the Chrome UX Report
 // (CrUX, top origins visited from Germany, CC BY 4.0, see NOTICE.md) outside the bundled popularity
 // list, with every threat list switched off, so it measures what the detector itself can do.
