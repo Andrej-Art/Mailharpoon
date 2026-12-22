@@ -26,6 +26,10 @@ the repository.
   and checksum in the file). Used to recognise well-known websites. The list is provided without
   warranty of any kind; being on it says that many people visit a site, not that it is safe.
 
+- **Public Suffix List** (https://publicsuffix.org/list/), Mozilla Public License 2.0
+  (https://mozilla.org/MPL/2.0/). `src/lib/data/public-suffixes.dat` holds the rules as the npm package `tldts` ships them,
+  written by `scripts/export-psl.mjs`. The training code reads this file so that it splits addresses like the service.
+
 ## Data in the weekly evaluation
 
 The weekly evaluation (`scripts/eval-weekly.mts`) downloads these lists on each run; they are not

@@ -37,7 +37,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
-from features import FEATURE_NAMES, domain_features, split_host
+from features import FEATURE_NAMES, domain_features, site_of
 from train import export_trees, host_of, make_ctx
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,17 +46,23 @@ SEED = 42
 # Features of the label only. Everything derived from the platform suffix is left out, because the
 # legitimate names are placed on a stand-in platform and would otherwise teach the suffix.
 LABEL_FEATURES = [f for f in FEATURE_NAMES if f not in ("is_free_hosting", "suffix_levels", "tld_len", "tld_risk")]
-EMPTY = {"tldRisk": {}, "tldPrior": 0.0, "ngramLlr": {}, "ngramUnseen": 0.0}
-
-
-def is_platform(host: str) -> bool:
-    return domain_features(host, EMPTY)["is_free_hosting"] == 1
 
 
 def platform_host(host: str) -> str | None:
-    """`a.b.label.pages.dev` -> `label.pages.dev`; None when the host is not on a platform."""
-    sld, suffix = split_host(host)
-    return f"{sld}.{suffix}" if sld and suffix and is_platform(f"{sld}.{suffix}") else None
+    """`a.b.label.pages.dev` -> `label.pages.dev`; None when the host is no page on a platform (features.site_of)."""
+    site, label = site_of(host)
+    return site if label else None
+
+
+def label_of(host: str) -> str:
+    """The name the page owner chose, for a host as platform_host() returns it."""
+    return site_of(host)[1] or ""
+
+
+def as_judged(host: str) -> str:
+    """The same page name on pages.dev: the service judges the name alone, whatever the platform (lexical.ts). On name.weebly.com
+    a plain look at the registrable domain would see "weebly" instead of the name."""
+    return f"{label_of(host)}.pages.dev"
 
 
 def as_label(name: str) -> str | None:
@@ -100,7 +106,7 @@ def load(args) -> tuple[pd.DataFrame, pd.DataFrame]:
                 rows.append((p, 0, "github-homepage", ""))
 
     df = pd.DataFrame(rows, columns=["host", "y", "source", "day"])
-    df["label"] = df.host.map(lambda h: split_host(h)[0])
+    df["label"] = df.host.map(label_of)
     # One row per label; a label seen on both sides is dropped.
     first = df.sort_values("day").groupby("label").agg(host=("host", "first"), y_min=("y", "min"), y_max=("y", "max"), source=("source", "first"), day=("day", "first"))
     df = first[first.y_min == first.y_max].rename(columns={"y_min": "y"}).drop(columns="y_max").reset_index()
@@ -113,7 +119,7 @@ def load(args) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def featurize(hosts, ctx) -> pd.DataFrame:
-    return pd.DataFrame([domain_features(h, ctx) for h in hosts])[LABEL_FEATURES]
+    return pd.DataFrame([domain_features(as_judged(h), ctx) for h in hosts])[LABEL_FEATURES]
 
 
 def main():
@@ -134,9 +140,9 @@ def main():
     for idx in np.array_split(np.random.RandomState(SEED).permutation(len(train)), 5):
         mask = np.zeros(len(train), dtype=bool)
         mask[idx] = True
-        parts.append(featurize(train.host.values[mask], make_ctx(train[~mask].assign(domain=train.host[~mask]))).set_index(train.index[mask]))
+        parts.append(featurize(train.host.values[mask], make_ctx(train[~mask].assign(domain=train.host[~mask].map(as_judged)))).set_index(train.index[mask]))
     X = pd.concat(parts).loc[train.index]
-    ctx = make_ctx(train.assign(domain=train.host))
+    ctx = make_ctx(train.assign(domain=train.host.map(as_judged)))
 
     w = np.where(train.y == 1, 0.5 / train.y.mean(), 0.5 / (1 - train.y.mean()))
     model = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.08, max_leaf_nodes=31, min_samples_leaf=40,

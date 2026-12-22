@@ -14,6 +14,7 @@ import json
 import math
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 import tldextract
 
@@ -26,7 +27,13 @@ FREE_HOSTING = LEXICON["free_hosting_suffixes"]
 BRAND_NAMES = [b for b in BRANDS if len(b) >= 4]
 VOWELS = set("aeiou")
 
-_extract = tldextract.TLDExtract(include_psl_private_domains=True, suffix_list_urls=())
+# Every platform the service knows (src/lib/analyzers/lexical-features.ts). The feature is_free_hosting keeps the shorter list.
+PLATFORMS = FREE_HOSTING + LEXICON["free_hosting_extra"]
+
+# The Public Suffix List of the service (tldts), exported by scripts/export-psl.mjs, never the older one inside tldextract:
+# with two lists, name.eu.cc was one website in the service and part of "eu.cc" in training.
+_extract = tldextract.TLDExtract(include_psl_private_domains=True, cache_dir=None, fallback_to_snapshot=False,
+                                 suffix_list_urls=((DATA_DIR / "public-suffixes.dat").as_uri(),))
 
 FEATURE_NAMES = [
     "sld_len",
@@ -53,10 +60,43 @@ FEATURE_NAMES = [
 NGRAM_N = 3
 
 
+class HostParts(NamedTuple):
+    subdomain: str
+    domain: str
+    suffix: str
+    is_private: bool
+
+
+def host_parts(host: str) -> HostParts:
+    """A host split by the Public Suffix List, private endings included, exactly as tldts does it for the service. An ending
+    that is on no list counts as one label (the list's default rule); tldextract alone would leave it empty."""
+    host = host.lower().strip(".")
+    ext = _extract(host)
+    if ext.suffix or ext.ipv4 or ext.ipv6 or not host:
+        return HostParts(ext.subdomain, ext.domain, ext.suffix, ext.is_private)
+    *rest, last = host.split(".")
+    return HostParts(".".join(rest[:-1]), rest[-1] if rest else "", last, False)
+
+
 def split_host(host: str) -> tuple[str, str]:
     """Return (sld, suffix) using the private-domain-aware PSL."""
-    ext = _extract(host.lower().strip("."))
-    return ext.domain, ext.suffix
+    p = host_parts(host)
+    return p.domain, p.suffix
+
+
+def site_of(host: str) -> tuple[str, str | None]:
+    """The website a host belongs to, and the label its owner chose when that is a page on a hosting platform (else None).
+    Twin of siteOf() in lexical-features.ts: `a.name.pages.dev` -> (`name.pages.dev`, `name`), `www.name.weebly.com` ->
+    (`name.weebly.com`, `name`), `shop.example.com` -> (`example.com`, None). A platform's own pages have no label."""
+    ext = host_parts(host)
+    registrable = f"{ext.domain}.{ext.suffix}" if ext.domain and ext.suffix else ""
+    name = ".".join(x for x in (ext.subdomain, ext.domain, ext.suffix) if x)
+    if not registrable or not any(ext.suffix == p or ext.suffix.endswith("." + p) or name.endswith("." + p) for p in PLATFORMS):
+        return registrable, None
+    if ext.is_private:
+        return registrable, ext.domain
+    labels = [x for x in ext.subdomain.split(".") if x and x != "www"]
+    return (f"{labels[-1]}.{registrable}", labels[-1]) if labels else (registrable, None)
 
 
 def shannon_entropy(s: str) -> float:

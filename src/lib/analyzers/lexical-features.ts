@@ -10,6 +10,8 @@ const isDot = anyOf(".");
 export const BRANDS = brands as Record<string, string[]>;
 export const KEYWORDS = lexicon.suspicious_keywords.filter((k) => k.length >= 4 && /^[\x00-\x7f]*$/.test(k));
 const FREE_HOSTING = lexicon.free_hosting_suffixes;
+// Every platform. The model's list above is frozen (is_free_hosting is a trained feature); this one may grow.
+export const PLATFORMS = [...lexicon.free_hosting_suffixes, ...lexicon.free_hosting_extra];
 export const BRAND_NAMES = Object.keys(BRANDS).filter((b) => b.length >= 4);
 const VOWELS = new Set("aeiou");
 const NGRAM_N = 3;
@@ -56,6 +58,37 @@ const isAlpha = (c: string) => /\p{L}/u.test(c);
 export function splitHost(host: string): { sld: string; suffix: string } {
   const p = parse(stripEdges(host.toLowerCase(), isDot, isDot), { allowPrivateDomains: true });
   return { sld: p.domainWithoutSuffix ?? "", suffix: p.publicSuffix ?? "" };
+}
+
+/** The parts of a host that decide which website it is (ParsedTarget has them). */
+export interface HostParts {
+  hostname: string;
+  registrable: string;
+  sld: string;
+  suffix: string;
+  subdomain: string;
+  isPrivateSuffix: boolean;
+}
+
+export function hostParts(host: string): HostParts {
+  const hostname = stripEdges(host.toLowerCase(), isDot, isDot);
+  const p = parse(hostname, { allowPrivateDomains: true });
+  return { hostname, registrable: p.domain ?? "", sld: p.domainWithoutSuffix ?? "", suffix: p.publicSuffix ?? "", subdomain: p.subdomain ?? "", isPrivateSuffix: Boolean(p.isPrivate) };
+}
+
+/** The hosting platform a host is on, or null. */
+export const platformOf = (h: HostParts): string | null =>
+  PLATFORMS.find((f) => h.suffix === f || h.suffix.endsWith("." + f) || h.hostname.endsWith("." + f)) ?? null;
+
+/**
+ * The website a host belongs to, and the label its owner chose when that is a page on a hosting platform (else null).
+ * Twin of site_of() in ml/features.py: training counts and judges a website by the same key.
+ */
+export function siteOf(h: HostParts): { site: string; label: string | null } {
+  if (!platformOf(h)) return { site: h.registrable, label: null };
+  if (h.isPrivateSuffix) return { site: h.registrable, label: h.sld || null };
+  const label = h.subdomain.split(".").filter((l) => l && l !== "www").at(-1);
+  return label ? { site: `${label}.${h.registrable}`, label } : { site: h.registrable, label: null };
 }
 
 export function shannonEntropy(s: string): number {

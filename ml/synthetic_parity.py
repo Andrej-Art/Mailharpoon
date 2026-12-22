@@ -7,8 +7,7 @@ src/lib/model/*.json with this Python reference. The fixtures hold invented name
     them digits (src/lib/__tests__/synthetic-parity.test.ts checks this for every fixture);
   * around it keywords, brand names, digits, hyphens and punycode, so the features vary;
   * domain fixtures under common suffixes, some of them on hosting platforms (feature is_free_hosting);
-    reserved TLDs (.example, .test) are not in the Public Suffix List and split differently in Python
-    and TypeScript;
+    reserved TLDs (.example, .test) are left out;
   * a few unremarkable names reserved for documentation (example.com and the like) for the low end
     of the model; none of the names is ever fetched.
 
