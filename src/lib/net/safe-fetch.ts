@@ -121,7 +121,17 @@ export interface FetchResult {
 const MAX_BYTES = 1_500_000;
 const MAX_HOPS = 6;
 
-export async function safeFetch(startUrl: string, { timeoutMs = 9000 } = {}): Promise<FetchResult> {
+export interface SafeFetchOptions {
+  timeoutMs?: number;
+  /**
+   * Asked before each redirect is followed, with the next address and the current one. When it answers false, the
+   * fetch stops there without contacting the next host and fails with "redirect_refused"; the redirect is in `hops`.
+   * Without it every redirect is followed (up to MAX_HOPS), as before.
+   */
+  allowRedirect?: (next: string, from: string) => boolean | Promise<boolean>;
+}
+
+export async function safeFetch(startUrl: string, { timeoutMs = 9000, allowRedirect }: SafeFetchOptions = {}): Promise<FetchResult> {
   const deadline = AbortSignal.timeout(timeoutMs);
   const hops: Hop[] = [];
   let url = startUrl;
@@ -163,7 +173,14 @@ export async function safeFetch(startUrl: string, { timeoutMs = 9000 } = {}): Pr
 
       if (res.statusCode >= 300 && res.statusCode < 400 && location) {
         await res.body.dump();
-        url = new URL(location, url).href;
+        let next: string;
+        try {
+          next = new URL(location, url).href;
+        } catch {
+          return fail(url, hops, "bad_redirect_url");
+        }
+        if (allowRedirect && !(await allowRedirect(next, url))) return fail(url, hops, "redirect_refused");
+        url = next;
         continue;
       }
 
