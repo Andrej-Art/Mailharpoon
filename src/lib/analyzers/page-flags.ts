@@ -63,6 +63,16 @@ export interface ChallengeFlags {
   visibleCaptcha: boolean;
 }
 
+// Paywall markers that do not depend on wording: structured data saying the content is not free, and the scripts of
+// the common metering services. HTTP 402 is up to the caller, who knows the status.
+const NOT_FREE = /"isAccessibleForFree"[ \t]*:[ \t]*"?false\b/i;
+const SCRIPT_START = /<script\b/gi;
+const METERING_SRC = /\bsrc[ \t]*=[ \t]*["']?[^"'\s>]{0,300}(?:tinypass\.com|cdn\.piano\.io)/gi;
+export function paywallFlag(html: string): boolean {
+  const h = html.slice(0, SCAN);
+  return NOT_FREE.test(h) || tagWithSource(h, SCRIPT_START, METERING_SRC);
+}
+
 export function challengeFlags(html: string): ChallengeFlags {
   const h = html.slice(0, SCAN);
   return { script: tagWithSource(h, SCRIPT_OR_FRAME, CHALLENGE_SRC) || CF_CHALLENGE_OBJECT.test(h), visibleCaptcha: CAPTCHA_WIDGET.test(h) };

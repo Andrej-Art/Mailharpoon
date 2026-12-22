@@ -5,7 +5,7 @@ import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { loadHtml, PageTooComplex } from "@/lib/text/html";
 import { before, onOneLine, withoutHosts } from "@/lib/text/linear";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
-import { challengeFlags, metaReserved, type ChallengeFlags } from "./page-flags";
+import { challengeFlags, metaReserved, paywallFlag, type ChallengeFlags } from "./page-flags";
 import { autofill, b64Index, pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
 import { pageTextLogit, pageTextMix, pageTextWanted } from "./page-text-model";
@@ -59,6 +59,8 @@ export interface PageData {
   challenge?: ChallengeFlags;
   /** noai, noimageai or tdm-reservation in the document's meta tags (page-flags.ts); not scored. */
   metaReserved?: boolean;
+  /** Paywall markers in the document (page-flags.ts); not scored. */
+  paywall?: boolean;
 }
 
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? null;
@@ -276,6 +278,7 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   }
   base.challenge = challengeFlags(html);
   base.metaReserved = metaReserved(html);
+  base.paywall = paywallFlag(html);
   if (pageTextWanted() || process.env.MH_KEEP_PAGE_TEXT === "1") {
     try {
       const tokens = pageTextTokens(html, finalUrl, $);
