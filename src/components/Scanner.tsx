@@ -290,9 +290,10 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
         </div>
       )}
       {mode === "message" && (
-        <p className="small mt-3 mb-0">
-          {t.hero.messageScope} {t.hero.messagePrivacy}
-        </p>
+        <>
+          <p className="small mt-3 mb-0">{t.hero.messagePrivacy}</p>
+          {state.phase === "idle" && <p className="small mt-3 mb-0">{t.messageNote}</p>}
+        </>
       )}
       {mode === "qr" && <p className="small mt-3 mb-0">{t.hero.qrPrivacy}</p>}
 

@@ -95,6 +95,8 @@ export const en = {
     trendsAll: "See all warnings",
     updated: "Updated {time}",
   },
+  // Shown wherever someone starts, reads or looks up a message check.
+  messageNote: "The language model for the wording of German messages has been switched off. The message check now looks at links, sender and fixed rules, plus an AI check. We expect that without this model fewer German scam messages are noticed. We have not measured how many fewer on the current version.",
   hero: {
     label: "LINK_CHECKER",
     title1: "Check first.",
@@ -120,7 +122,6 @@ export const en = {
     qrPrivacy: "QR codes and the text of screenshots are read on your device. The image never leaves it; only the recognised text is checked.",
     messagePlaceholder: "Paste the email, text message or chat message here. For the most accurate email check, paste the full source (\"Show original\" in Gmail, \"View source\" in Outlook). You can also paste a screenshot with Ctrl+V.",
     messageExamples: ["Parcel fee SMS", "\"Hi Mum\" message", "Harmless message"],
-    messageScope: "We check links, the sender and typical scam patterns by fixed rules. An inconspicuously worded message can still be a scam.",
     messagePrivacy: "Messages are not stored. Before any AI analysis, phone numbers, email addresses, IBANs and card numbers are removed automatically.",
     chars: "characters",
     clear: "Clear input",
@@ -746,7 +747,7 @@ export const en = {
     changelogCandidate: "Test variant: {falseAlarms} and {falseFlagged} false alarms, {caught} rated “Dangerous”.",
     changelogLead: "Every change to the detection and every weekly test, with its date, so each measurement can be matched to the right version.",
     changelog: [
-      ["2026-12-22", "The model for the wording of German messages is switched off. The message check looks at links, the sender and the text by fixed rules. The effect on detection has not been measured."],
+      ["2026-12-22", "The language model for the wording of German messages has been switched off. The message check now looks at links, sender and fixed rules. We expect that without this model fewer German scam messages are noticed. We have not measured how many fewer on the current version."],
       ["2026-12-20", "Two threat lists were dropped. Links that only they listed are no longer marked “Dangerous” directly but judged by the detector alone. The effect on detection has not been measured."],
       ["2026-12-04", "New model for the content of the loaded page: 300 decision trees read 63 features of the page code, such as password and card fields, form targets, a brand in the title on a foreign domain, the share of external resources and the amount of text. On its own it raises a page to “Suspicious” at most, but it can clear an ordinary page. Trained on the Phishing Website Dataset from Zenodo (CC BY 4.0) and on pages Mailharpoon opened itself."],
       ["2026-12-04", "Screenshots of messages are now read by your browser itself (Tesseract text recognition) instead of an AI service; the image no longer leaves your device. The summaries under “News” are written by an open language model (Gemma) that we run ourselves."],
@@ -771,7 +772,6 @@ export const en = {
     messagesTitle: "How we check messages",
     messages: [
       "For an email, SMS or chat message, Mailharpoon checks the text by fixed rules, plus the sender and the links. Every finding appears in the report.",
-      "A model of our own for the wording of German messages has been switched off since 22 December 2026. The effect on detection has not been measured. Earlier measurements with this model do not apply to the current version.",
     ],
     messageChecks: [
       ["Text", "Fixed rules for known scam patterns in German and English, such as time pressure, threats or requests for login details"],

@@ -263,7 +263,7 @@ verdict = dangerous  if p ≥ .70
             <div>
               <p className="crumb">{m.messagesLabel}</p>
               <h2>{m.messagesTitle}</h2>
-              {m.messages.map((p) => (
+              {[...m.messages, t.messageNote].map((p) => (
                 <p key={p} className="text-ink-muted">
                   {p}
                 </p>

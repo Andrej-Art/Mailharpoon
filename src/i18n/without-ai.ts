@@ -11,6 +11,7 @@ type Swap = [from: string, to: string];
 
 const SWAPS: Record<"de" | "en", Swap[]> = {
   de: [
+    [" und feste Regeln, dazu kommt eine KI-Prüfung.", " und feste Regeln."],
     [" Vor einer KI-Analyse werden Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern automatisch entfernt.", ""],
     ["untersucht sie unter acht Gesichtspunkten.", "untersucht sie unter sechs Gesichtspunkten."],
     ["sieht sich Mailharpoon jeden Link von acht Seiten an.", "sieht sich Mailharpoon jeden Link von sechs Seiten an."],
@@ -21,6 +22,7 @@ const SWAPS: Record<"de" | "en", Swap[]> = {
     ["Anweisungen, die in einer Seite versteckt sind, laufen deshalb ins Leere.", "Anweisungen, die in einer Seite versteckt sind, laufen deshalb ins Leere. In dieser Installation ist die KI-Zweitmeinung derzeit ausgeschaltet."],
   ],
   en: [
+    [" and fixed rules, plus an AI check.", " and fixed rules."],
     [" Before any AI analysis, phone numbers, email addresses, IBANs and card numbers are removed automatically.", ""],
     ["examines it from eight different angles.", "examines it from six different angles."],
     ["looks at every link from eight angles.", "looks at every link from six angles."],

@@ -96,6 +96,7 @@ export const de: Dict = {
     trendsAll: "Alle Warnungen ansehen",
     updated: "Stand {time} Uhr",
   },
+  messageNote: "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links, Absender und feste Regeln, dazu kommt eine KI-Prüfung. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen.",
   hero: {
     label: "LINK_CHECKER",
     title1: "Erst prüfen.",
@@ -121,7 +122,6 @@ export const de: Dict = {
     qrPrivacy: "QR-Codes und der Text von Screenshots werden direkt auf Ihrem Gerät gelesen. Das Bild verlässt Ihr Gerät nicht; geprüft wird nur der erkannte Text.",
     messagePlaceholder: "Fügen Sie hier die E-Mail, SMS oder Chatnachricht ein. Für die genaueste Prüfung einer E-Mail fügen Sie den vollständigen Quelltext ein (in Gmail „Original anzeigen“, in Outlook „Quelle anzeigen“). Einen Screenshot können Sie einfach mit Strg+V einfügen.",
     messageExamples: ["Paketgebühr-SMS", "„Hallo Mama“-Nachricht", "Harmlose Nachricht"],
-    messageScope: "Geprüft werden Links, Absender und typische Betrugsmuster nach festen Regeln. Auch eine unauffällig formulierte Nachricht kann Betrug sein.",
     messagePrivacy: "Nachrichten werden nicht gespeichert. Vor einer KI-Analyse werden Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern automatisch entfernt.",
     chars: "Zeichen",
     clear: "Eingabe löschen",
@@ -747,7 +747,7 @@ export const de: Dict = {
     changelogCandidate: "Testvariante: {falseAlarms} und {falseFlagged} Fehlalarme, {caught} als „Gefährlich“ erkannt.",
     changelogLead: "Jede Änderung an der Erkennung und jede Wochenmessung, mit Datum. So lässt sich jede Messung der richtigen Version zuordnen.",
     changelog: [
-      ["2026-12-22", "Das Modell für die Wortwahl deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft Links, Absender und Text nach festen Regeln. Die Wirkung auf die Erkennung ist nicht gemessen."],
+      ["2026-12-22", "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links, Absender und feste Regeln. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen."],
       ["2026-12-20", "Zwei Warnlisten sind weggefallen. Links, die nur dort standen, werden nicht mehr direkt als „Gefährlich“ markiert, sondern allein vom Detektor beurteilt. Die Wirkung auf die Erkennung ist nicht gemessen."],
       ["2026-12-04", "Neues Modell für den Inhalt der geladenen Seite: 300 Entscheidungsbäume lesen 63 Merkmale des Seitencodes, etwa Passwort- und Kartenfelder, Formularziele, eine Marke im Titel auf fremder Domain, den Anteil fremder Ressourcen und die Textmenge. Allein bringt es eine Seite höchstens auf „Verdächtig“, eine gewöhnliche Seite kann es aber entlasten. Trainiert am Phishing Website Dataset von Zenodo (CC BY 4.0) und an Seiten, die Mailharpoon selbst geöffnet hat."],
       ["2026-12-04", "Screenshots von Nachrichten liest jetzt Ihr Browser selbst (Texterkennung Tesseract) statt eines KI-Dienstes, das Bild verlässt Ihr Gerät nicht mehr. Die Zusammenfassungen unter „Aktuelles“ schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben."],
@@ -772,7 +772,6 @@ export const de: Dict = {
     messagesTitle: "So prüfen wir Nachrichten",
     messages: [
       "Bei einer E-Mail, SMS oder Chatnachricht prüft Mailharpoon den Text nach festen Regeln, dazu den Absender und die Links. Jeder Fund steht im Bericht.",
-      "Ein eigenes Modell für die Wortwahl deutscher Nachrichten ist seit dem 22. Dezember 2026 abgeschaltet. Wie sich das auf die Erkennung auswirkt, ist nicht gemessen. Frühere Messwerte mit diesem Modell gelten für den heutigen Stand nicht.",
     ],
     messageChecks: [
       ["Text", "Feste Regeln für bekannte Betrugsmuster auf Deutsch und Englisch, etwa Zeitdruck, Drohungen oder die Frage nach Zugangsdaten"],

@@ -1,6 +1,7 @@
 {
  "name": "Mailharpoon German message classifier",
  "created": "2026-11-30",
+ "status": "Model switched off since 2026-12-22; measurements from 2026-11-30, earlier version, no statement about the current service.",
  "format": 1,
  "file": "message-model.json",
  "size_bytes": 1057370,

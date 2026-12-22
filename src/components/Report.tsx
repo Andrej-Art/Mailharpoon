@@ -199,6 +199,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
           </h2>
           {res && <p>{likely ? webRiskLead(r.webRiskLead[isMsg ? "message" : "url"], advisory?.type) : !isMsg && res.listsUnchecked ? r.listsUncheckedLead : lead[verdict]}</p>}
           {notEvaluable && <p>{notEvaluable}</p>}
+          {isMsg && res && <p className="small">{t.messageNote}</p>}
           {/* Google's terms for warnings that rest on Web Risk: a way to learn more and the attribution, only here. */}
           {advisory && (
             <div className="mt-4 border border-hairline bg-surface-2 px-4 py-3 text-[14px]">

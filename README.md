@@ -104,7 +104,7 @@ Samples are small, often 100 to 200 links per set and measuring day. At that siz
 
 - **False alarms exist.** The address alone often cannot tell a legitimate page on a hosting platform from a phishing page; in the weekly test the page model settles most of these cases. False alarms on home pages of little-known domains are part of the weekly test (paused for now) and are not zero.
 - **Not measured:** false alarms on harmless SMS, newsletters and shop mail.
-- **Message text is checked by fixed rules.** A scam worded differently from the known patterns, without a suspicious link, can go undetected. The German wording model has been switched off since 22 December 2026; the effect on detection has not been measured.
+- **Message text is checked by fixed rules.** A scam worded differently from the known patterns, without a suspicious link, can go undetected. The language model for the wording of German messages has been switched off since 22 December 2026. We expect that without it fewer German scam messages are noticed. We have not measured how many fewer on the current version.
 - Text recognition is tested on rendered screenshots. Photos of a screen will do worse.
 - The link guard does not see every way a shell can reach the network. It protects an agent that is being tricked into opening a link, not one that follows hostile instructions and has a shell.
 
