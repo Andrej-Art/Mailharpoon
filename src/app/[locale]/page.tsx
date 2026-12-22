@@ -98,14 +98,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ) : null}
         </section>
 
-        {/* ---------- The three decisions ---------- */}
-        <div className="strip">
-          {(["safe", "warn", "danger"] as const).map((k, i) => (
-            <div key={k} className="cell">
-              <span className={`v ${k}`}>
-                {s.strip[k][0]} <small>({["allow", "ask", "deny"][i]})</small>
-              </span>
-              <p>{s.strip[k][1]}</p>
+        {/* ---------- Three facts a first visitor can check ---------- */}
+        <div className="strip facts">
+          {s.facts.map((f) => (
+            <div key={f.k} className="cell">
+              <span className="k">{f.k}</span>
+              <p>{f.p}</p>
+              <Link href={f.href}>{f.link} →</Link>
             </div>
           ))}
         </div>
