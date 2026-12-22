@@ -28,12 +28,13 @@ function connect(target: string): Promise<string> {
   });
 }
 
-function get(url: string): Promise<number> {
-  return new Promise((resolve, reject) => {
-    http.get({ host: "127.0.0.1", port, path: url, headers: { host: new URL(url).host } }, (res) => {
+/** The status of an answer, or how the connection ended without one. */
+function get(url: string, at = port): Promise<number | string | undefined> {
+  return new Promise((resolve) => {
+    http.get({ host: "127.0.0.1", port: at, path: url, headers: { host: new URL(url).host } }, (res) => {
       res.resume();
-      resolve(res.statusCode ?? 0);
-    }).on("error", reject);
+      resolve(res.statusCode);
+    }).on("error", (e: NodeJS.ErrnoException) => resolve(e.code));
   });
 }
 
@@ -46,9 +47,9 @@ describe("egress proxy for the headless browser", () => {
   });
 
   it("refuses plain HTTP to internal hosts and odd ports", async () => {
-    expect(await get("http://127.0.0.1/")).toBe(403);
-    expect(await get("http://169.254.169.254/latest/meta-data/")).toBe(403);
-    expect(await get("http://168.63.129.16/machine/")).toBe(403);
+    expect(await get("http://127.0.0.1/")).toBe("ECONNRESET");
+    expect(await get("http://169.254.169.254/latest/meta-data/")).toBe("ECONNRESET");
+    expect(await get("http://168.63.129.16/machine/")).toBe("ECONNRESET");
     expect(await connect("example.com:22")).toMatch(/403/);
   });
 
@@ -63,13 +64,7 @@ describe("egress proxy for the headless browser", () => {
         sock.on("error", reject);
       });
       expect(line).toMatch(/403/);
-      const status = await new Promise<number>((resolve, reject) => {
-        http.get({ host: "127.0.0.1", port: gport, path: "http://frame.example/", headers: { host: "frame.example" } }, (res) => {
-          res.resume();
-          resolve(res.statusCode ?? 0);
-        }).on("error", reject);
-      });
-      expect(status).toBe(403);
+      expect(await get("http://frame.example/", gport)).toBe("ECONNRESET");
       expect(asked).toEqual(["popup.example", "frame.example"]); // lower case, without the trailing dot
       expect(gated.blocked()).toBe(0); // refused before resolving: no address was looked at
     } finally {
@@ -78,12 +73,7 @@ describe("egress proxy for the headless browser", () => {
   });
 
   it("gives no answer of its own when a website does not answer, and leaves the website's errors alone", async () => {
-    const ask = () => new Promise<number | string | undefined>((resolve) => {
-      http.get({ host: "127.0.0.1", port, path: "http://here.example:8443/", headers: { host: "here.example" } }, (res) => {
-        res.resume();
-        resolve(res.statusCode);
-      }).on("error", (e: NodeJS.ErrnoException) => resolve(e.code));
-    });
+    const ask = () => get("http://here.example:8443/");
     const site = http.createServer((_req, res) => void res.writeHead(502).end());
     const silent = net.createServer((s) => void s.once("data", () => s.destroy()));
     await new Promise<void>((r) => site.listen(8443, "127.0.0.1", r));

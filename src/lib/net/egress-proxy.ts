@@ -3,13 +3,9 @@
 // where names become addresses: each host is resolved here, every address must be public,
 // and the connection goes to exactly the vetted address. That closes SSRF and DNS rebinding
 // for the browser the same way safe-fetch.ts does for plain requests.
-import { randomBytes } from "node:crypto";
 import http from "node:http";
 import net from "node:net";
 import { BlockedTargetError, resolvePublic } from "./safe-fetch";
-
-/** Marks a response the proxy refused, so the browser check can tell it from a real page. */
-export const BLOCKED_HEADER = "x-egress-blocked";
 
 const ALLOWED_PORTS = new Set([80, 443, 8080, 8443]);
 const MAX_SOCKETS = 160; // client and upstream sides together
@@ -18,8 +14,6 @@ export interface EgressProxy {
   url: string;
   /** Requests refused because they pointed at a private or reserved address. */
   blocked: () => number;
-  /** Value of BLOCKED_HEADER on refusals; random, so a site cannot fake a refusal. */
-  token: string;
   bytes: () => number;
   close: () => Promise<void>;
 }
@@ -28,12 +22,13 @@ export interface EgressProxy {
  * allowHost: when given, only hosts it accepts are contacted (asked before any name is resolved); everything else is
  * refused like a blocked address. The browser check uses it so that only hosts its own request checks released are
  * reached, not those of new windows, frames or prefetches that pass by them.
+ * The proxy never answers in place of a website: whatever it refuses or cannot reach ends as a closed connection, so every
+ * answer the browser gets for a page is the website's.
  */
 export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { maxBytes?: number; allowHost?: (host: string) => boolean } = {}): Promise<EgressProxy> {
   const sockets = new Set<net.Socket>();
   let blocked = 0;
   let bytes = 0;
-  const token = randomBytes(12).toString("hex");
 
   const track = (s: net.Socket) => {
     sockets.add(s);
@@ -68,7 +63,7 @@ export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { m
       u = new URL(req.url ?? "");
       if (u.protocol !== "http:") throw new Error("scheme");
     } catch {
-      res.writeHead(400).end();
+      res.destroy();
       return;
     }
     const port = Number(u.port || 80);
@@ -89,7 +84,7 @@ export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { m
       upstream.on("error", () => res.destroy());
       req.pipe(upstream);
     } catch {
-      res.writeHead(403, { [BLOCKED_HEADER]: token }).end();
+      res.destroy();
     }
   });
 
@@ -110,7 +105,7 @@ export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { m
       upstream.on("close", () => client.destroy());
       client.on("close", () => upstream.destroy());
     } catch {
-      client.end(`HTTP/1.1 403 Forbidden\r\n${BLOCKED_HEADER}: ${token}\r\n\r\n`);
+      client.end("HTTP/1.1 403 Forbidden\r\n\r\n"); // for the browser only, a page never sees it
     }
   });
   server.on("connection", track);
@@ -121,7 +116,6 @@ export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { m
   return {
     url: `http://127.0.0.1:${port}`,
     blocked: () => blocked,
-    token,
     bytes: () => bytes,
     close: () =>
       new Promise((resolve) => {

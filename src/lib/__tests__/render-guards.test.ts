@@ -35,7 +35,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         } catch {
           // not a proxy request
         }
-        if (opts.allowHost && !opts.allowHost(host)) return void res.writeHead(403, { "x-egress-blocked": "tester" }).end();
+        if (opts.allowHost && !opts.allowHost(host)) return void res.destroy();
         state.hits.set(host, (state.hits.get(host) ?? 0) + 1);
         state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
@@ -63,7 +63,6 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
       return {
         url: `http://127.0.0.1:${port}`,
         blocked: () => 0,
-        token: "tester",
         bytes: () => bytes,
         close: () =>
           new Promise<void>((resolve) => {
@@ -380,12 +379,12 @@ browser("blocked hosts, server HTML and reservations", () => {
     seen.length = 0;
     await analyzeRender(t, undefined, { plainFrom, allowNavigation: () => false });
     expect(seen).toEqual([null]);
-    // Nor is the answer of the proxy that refuses a host a document.
+    // Nor is there a document from a host the proxy refuses; whatever a website answers itself is one.
     seen.length = 0;
     await analyzeRender(t, undefined, { plainFrom, noNewWindows: true, blockHost: () => true });
-    page(a, { status: 403, headers: { "x-egress-blocked": "tester" } });
+    page(a, { status: 403 });
     await analyzeRender(t, undefined, { plainFrom });
-    expect(seen).toEqual([null, null]);
+    expect(seen).toEqual([null, expect.objectContaining({ status: 403 })]);
     page(a, { status: 302, headers: { location: `http://${b}/` } });
     // A document whose end never comes is not loaded.
     seen.length = 0;
