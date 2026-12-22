@@ -43,12 +43,42 @@ const HARDENING = [
 // Lambda defaults that would make the scan browser less like a person's browser.
 const DROP = new Set(["--disable-web-security", "--allow-running-insecure-content"]);
 
+/**
+ * Batch runs that collect features (never the live service) can set, once and before the first page:
+ * - userAgent: the user agent of the whole browser, as a start option, so every request carries it, also those of
+ *   workers and subresources (security review of the feature crawl);
+ * - noSpeculation: no speculative loading of pages the visitor did not open (prefetch, prerender).
+ * Changing them closes a shared browser that is running, so the next page starts one with the new options.
+ */
+export interface BrowserConfig {
+  userAgent?: string;
+  noSpeculation?: boolean;
+}
+let config: BrowserConfig = {};
+export function configureBrowser(next: BrowserConfig): void {
+  if (next.userAgent !== undefined && !/^[\x20-\x7e]{1,256}$/.test(next.userAgent)) throw new Error("user agent: printable ASCII, at most 256 characters");
+  config = { ...next };
+  void restartBrowser();
+}
+/** The user agent set with configureBrowser, if any; pages use it instead of their default. */
+export const configuredUserAgent = (): string | undefined => config.userAgent;
+/** Closes the shared local browser; the next page starts a fresh one (batch runs restart it every few pages). */
+export async function restartBrowser(): Promise<void> {
+  const p = browserP;
+  browserP = null;
+  await p?.then((b) => b.close()).catch(() => {});
+}
+const configArgs = () => [
+  ...(config.userAgent ? [`--user-agent=${config.userAgent}`] : []),
+  ...(config.noSpeculation ? ["--disable-features=Prerender2,SpeculationRulesPrefetchFuture,NoStatePrefetch", "--dns-prefetch-disable"] : []),
+];
+
 let browserP: Promise<Browser> | null = null;
 let active = 0;
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
 async function launch(proxy: string): Promise<Browser> {
-  const args = [`--proxy-server=${proxy}`, ...HARDENING];
+  const args = [`--proxy-server=${proxy}`, ...HARDENING, ...configArgs()];
   if (serverless()) {
     const chromium = (await import("@sparticuz/chromium")).default;
     chromium.setGraphicsMode = false;

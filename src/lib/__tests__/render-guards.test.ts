@@ -2,6 +2,7 @@ import http from "node:http";
 import net from "node:net";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { analyzeRender } from "@/lib/analyzers/render";
+import { configureBrowser } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
 /**
@@ -15,7 +16,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  */
 
 type Fixture = { status?: number; type?: string; body?: string; headers?: Record<string, string> };
-const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>() }));
+const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>() }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/net/egress-proxy")>();
@@ -31,6 +32,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
           // not a proxy request
         }
         state.hits.set(host, (state.hits.get(host) ?? 0) + 1);
+        state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
         if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
@@ -162,5 +164,42 @@ browser("blocked hosts, server HTML and reservations", () => {
     page(c, { body: html(TEXT) });
     const got = await Promise.all([a, b, c].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { checkReservations: true })));
     expect(got.map((r) => r.data?.reserved)).toEqual([true, true, false]);
+  }, 90_000);
+});
+
+browser("hardening for feature collection", () => {
+  it("no new window opens", async () => {
+    const [a, b] = [host("opener"), host("popup")];
+    page(a, { body: html(`${TEXT}<script>window.open("http://${b}/");</script>`) });
+    page(b, { body: html(TEXT) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { noNewWindows: true });
+    expect(state.hits.get(b) ?? 0).toBe(0);
+  }, 90_000);
+
+  it("the byte budget refuses later requests", async () => {
+    const [a, big, late] = [host("page"), host("big"), host("late")];
+    page(big, { type: "application/javascript", body: `/*${"x".repeat(300_000)}*/` });
+    page(late, { type: "image/gif", body: "GIF89a" });
+    page(a, { body: html(`${TEXT}<script src="http://${big}/a.js"></script><script>setTimeout(() => { const i = new Image(); i.src = "http://${late}/p.gif"; document.body.appendChild(i); }, 300);</script>`) });
+    const r = await analyzeRender(parseTarget(`http://${a}/`), undefined, { maxBytes: 100_000 });
+    expect(state.hits.get(late) ?? 0).toBe(0);
+    expect(r.data?.truncated).toBe(true);
+  }, 90_000);
+});
+
+// Last, on its own: it restarts the shared browser with a start option, then puts it back.
+describe.skipIf(!probe)("browser-wide user agent", () => {
+  it("every request carries it, subresources too", async () => {
+    const ua = "Mozilla/5.0 (compatible; test-collector/1.0)";
+    configureBrowser({ userAgent: ua });
+    try {
+      const [a, sub] = [host("ua"), host("uasub")];
+      page(sub, { type: "image/gif", body: "GIF89a" });
+      page(a, { body: html(`${TEXT}<img src="http://${sub}/p.gif" width="1" height="1">`) });
+      await analyzeRender(parseTarget(`http://${a}/`));
+      expect(state.agents.get(sub)).toContain("test-collector/1.0");
+    } finally {
+      configureBrowser({});
+    }
   }, 90_000);
 });
