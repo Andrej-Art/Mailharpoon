@@ -3,7 +3,8 @@
 // repository, so only the origin and a masked path are ever kept.
 import { fuse, type Fused } from "./analyzers/fusion";
 import type { RenderData } from "./analyzers/render";
-import type { LayerResult } from "./analyzers/types";
+import { wilson } from "./eval-stats";
+import { NOT_LOADED, type LayerResult } from "./analyzers/types";
 
 const EMAIL = /[^\s/@?#&=]+@[^\s/@?#&=]+\.[a-z]{2,}/gi;
 // Long opaque path segments are usually per-victim tokens, sometimes an encoded address.
@@ -50,6 +51,8 @@ export interface EvalRow {
   set: "phish" | "legit" | "platform";
   url: string;
   score: number;
+  /** The verdict as shown: "unknown" when too little was checked for "safe" (withEvidence), whatever the score. */
+  verdict: Fused["verdict"];
   /** Score under the candidate rule that is being tested alongside the live one. */
   candidate: number;
   /** Layers that ran successfully, the others were skipped or failed. */
@@ -63,6 +66,7 @@ export function evalRow(set: EvalRow["set"], url: string, layers: LayerResult[],
     set,
     url: stripUrl(url),
     score: live.score,
+    verdict: live.verdict,
     candidate: fuse(layers, { candidate: true }).score,
     ok: layers.filter((l) => l.status === "ok").map((l) => l.layer),
     signals: layers.flatMap((l) => l.signals).map(({ id, layer, weight, override, params }) => ({
@@ -71,16 +75,37 @@ export function evalRow(set: EvalRow["set"], url: string, layers: LayerResult[],
   };
 }
 
-/** How the browser check ended over a set of scans, by count: ok, read only at the second try, and each error note. */
-export function renderOutcomes(scans: readonly LayerResult[][]): Record<string, number> {
-  const out: Record<string, number> = { ok: 0, reread: 0, missing: 0 };
-  for (const layers of scans) {
-    const r = layers.find((l) => l.layer === "render");
-    if (!r) out.missing++;
-    else if (r.status === "ok") {
-      out.ok++;
-      if ((r.data as RenderData | undefined)?.reread) out.reread++;
-    } else out[r.note ?? "error"] = (out[r.note ?? "error"] ?? 0) + 1;
+/** Share of the scans of a set without a verdict, with its 95 % Wilson interval. */
+export function unknownShare(rows: readonly Pick<EvalRow, "verdict">[]): { n: number; unknown: number; rate: number; low: number; high: number } {
+  const unknown = rows.filter((r) => r.verdict === "unknown").length;
+  const w = wilson(unknown, rows.length);
+  const round = (x: number) => Math.round(x * 1000) / 1000;
+  return { n: rows.length, unknown, rate: round(w.rate), low: round(w.low), high: round(w.high) };
+}
+
+/** How the browser check of one scan ended, without the page or its picture. */
+export interface RenderOutcome {
+  /** "ok", "missing" (no browser check), or the note of the error ("timeout" when it took longer than its limit). */
+  end: string;
+  /** Read only at the second try. */
+  reread: boolean;
+  /** Has frames that did not answer in time. */
+  silentFrames: boolean;
+}
+
+export function renderOutcome(layers: readonly LayerResult[]): RenderOutcome {
+  const r = layers.find((l) => l.layer === "render");
+  const data = r?.status === "ok" ? (r.data as RenderData | undefined) : undefined;
+  return { end: !r ? "missing" : r.status === "ok" ? "ok" : (r.note ?? "error"), reread: Boolean(data?.reread), silentFrames: Boolean(data?.silentFrames) };
+}
+
+/** Over a set of scans, by count: each way to end, and scans read at the second try or with silent frames. */
+export function countOutcomes(outcomes: readonly RenderOutcome[]): Record<string, number> {
+  const out: Record<string, number> = { ok: 0, reread: 0, silent_frames: 0, missing: 0, timeout: 0, [NOT_LOADED]: 0 };
+  for (const o of outcomes) {
+    out[o.end] = (out[o.end] ?? 0) + 1;
+    if (o.reread) out.reread++;
+    if (o.silentFrames) out.silent_frames++;
   }
   return out;
 }

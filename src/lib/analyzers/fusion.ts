@@ -5,7 +5,7 @@ import { sigmoid } from "./domain-model";
 import { forwardsElsewhere } from "./forwarding";
 import type { PageData } from "./page";
 import type { RenderData } from "./render";
-import { LAYER_FAILED, notEvaluated, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, NOT_LOADED, notEvaluated, type LayerResult, type Signal } from "./types";
 
 /** "unknown": too little was checked to call the link safe (see withEvidence). fuse() never returns it. */
 export type Verdict = "safe" | "suspicious" | "dangerous" | "unknown";
@@ -199,11 +199,13 @@ const success = (status: number | null | undefined) => typeof status === "number
  * Whether the content of the page was read: fetched with a 2xx status and a document that shows
  * something, or loaded in the browser with a 2xx main document that shows something. An error page
  * (403, 404, 500), an empty answer or a file that is no page is not read: kits show such answers to scanners.
+ * Nor does the fetched page count when the browser ran and did not get the page the visitor ends on.
  */
 export function pageRead(layers: LayerResult[]): boolean {
   const page = layers.find((l) => l.layer === "page");
   const fetched = page?.status === "ok" ? (page.data as PageData | undefined) : undefined;
-  if (fetched?.fetched && success(fetched.status) && fetched.content) return true;
+  const missed = layers.some((l) => l.layer === "render" && l.note === NOT_LOADED);
+  if (!missed && fetched?.fetched && success(fetched.status) && fetched.content) return true;
   const render = layers.find((l) => l.layer === "render" && l.status === "ok")?.data as RenderData | undefined;
   return Boolean(render && success(render.status) && render.page?.content);
 }
@@ -225,10 +227,12 @@ export const carriesAddress = (url: string | undefined): boolean => forwardsElse
 
 /**
  * A reputation that clears the site without its page. Not for a link that carries another address
- * in a parameter while the page was not read: on a well-known domain that may be an open redirect.
+ * in a parameter while the page was not read: on a well-known domain that may be an open redirect. And not for
+ * another website the visitor is sent to and whose page did not load.
  */
 export function clearedByReputation(layers: LayerResult[], url?: string): boolean {
   if (!vouchedFor(layers.flatMap((l) => l.signals))) return false;
+  if (layers.some((l) => l.unseenDomain !== undefined)) return false;
   return pageRead(layers) || !carriesAddress(url);
 }
 

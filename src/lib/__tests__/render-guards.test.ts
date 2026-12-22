@@ -1,7 +1,7 @@
 import http from "node:http";
 import net from "node:net";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { analyzeRender } from "@/lib/analyzers/render";
+import { analyzeRender, unseen } from "@/lib/analyzers/render";
 import { configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
@@ -15,7 +15,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  * render-browser.test.ts (CHROME_PATH; RENDER_BROWSER_TESTS=require turns that into a failure).
  */
 
-type Fixture = { status?: number; type?: string; body?: string; headers?: Record<string, string> };
+type Fixture = { /** Milliseconds before the answer. */ wait?: number; status?: number; type?: string; body?: string; headers?: Record<string, string> };
 const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>() }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
@@ -26,7 +26,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
     startEgressProxy: async (opts: { allowHost?: (host: string) => boolean; maxBytes?: number } = {}) => {
       const sockets = new Set<net.Socket>();
       let bytes = 0;
-      const server = http.createServer((req, res) => {
+      const server = http.createServer(async (req, res) => {
         let host = "";
         try {
           host = new URL(req.url ?? "").hostname;
@@ -38,6 +38,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
         if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
+        if (f.wait) await new Promise((r) => setTimeout(r, f.wait));
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
         bytes += Buffer.byteLength(f.body ?? "");
         if (opts.maxBytes && bytes > opts.maxBytes) return void res.destroy(); // as the real proxy cuts the upstream
@@ -197,6 +198,59 @@ browser("navigation guard", () => {
   }, 90_000);
 });
 
+it("which page that did not load belongs to the website that was checked", () => {
+  const of = (link: string, next: string, fetched?: string) => unseen(parseTarget(link), fetched, next).unseenDomain;
+  expect(of("https://paypal.com/", "https://www.paypal.com/signin")).toBeUndefined();
+  expect(of("https://amazon.com/", "https://www.amazon.de/")).toBeUndefined();
+  expect(of("https://short.example/a", "https://shop.example/b", "https://shop.example/")).toBeUndefined();
+  expect(of("https://paypal.com/", "https://shop.example/")).toBe("shop.example");
+  expect(of("https://paypal.com/", "https://amazon.de/")).toBe("amazon.de");
+  expect(of("https://google.com/", "https://sites.google.com/view/x")).toBe("google.com");
+  expect(of("https://paypal.com/", "http://[bad")).toBe("unknown");
+});
+
+browser("a page that sends the visitor on", () => {
+  const onward = (to: string, more = "") => html(`${TEXT}<script>location.href = "http://${to}/";${more}</script>`);
+  const read = (h: string) => analyzeRender(parseTarget(`http://${h}/`));
+
+  it("waits for the page that comes, also when it answers late", async () => {
+    const [a, b] = [host("first"), host("second")];
+    page(a, { body: onward(b) });
+    page(b, { wait: 3500, body: html("<p>This is the second page, where the visitor ends up.</p>") });
+    const r = await read(a);
+    expect(r).toMatchObject({ status: "ok", data: { finalUrl: `http://${b}/`, page: { content: true } } });
+    expect(r.data?.page.textSample).toContain("second page");
+  }, 90_000);
+
+  it("says so when the next page does not come", async () => {
+    // The second also changes its own address meanwhile.
+    for (const more of ["", 'history.pushState({}, "", "/x");']) {
+      const [a, b] = [host("first"), host("second")];
+      page(a, { body: onward(b, more) });
+      page(b, { wait: 30_000, body: html(TEXT) });
+      expect(await read(a), more).toMatchObject({ status: "error", note: "not_loaded", unseenDomain: b });
+    }
+  }, 120_000);
+
+  it("names no other website when the next page is on the same domain", async () => {
+    const a = host("first");
+    page(a, { body: onward(`www.${a}`) });
+    page(`www.${a}`, { wait: 30_000, body: html(TEXT) });
+    const r = await read(a);
+    expect(r.note).toBe("not_loaded");
+    expect(r.unseenDomain).toBeUndefined();
+  }, 60_000);
+
+  it("stays on the page when the next one is no page", async () => {
+    const [a, b, c, d] = [host("first"), host("empty"), host("first"), host("file")];
+    page(a, { body: onward(b) });
+    page(b, { status: 204 });
+    page(c, { body: onward(d) });
+    page(d, { type: "application/octet-stream", headers: { "content-disposition": "attachment" }, body: "x" });
+    for (const h of [a, c]) expect(await read(h)).toMatchObject({ status: "ok", data: { finalUrl: `http://${h}/` } });
+  }, 90_000);
+});
+
 browser("blocked hosts, server HTML and reservations", () => {
   it("a blocked host is not contacted", async () => {
     const [a, tracker] = [host("site"), host("tracker")];
@@ -214,6 +268,25 @@ browser("blocked hosts, server HTML and reservations", () => {
     expect(r.data?.serverPage?.forms.some((f) => f.hasPassword)).toBe(false);
     expect(r.data?.serverPage?.modelFeatures?.length).toBeGreaterThan(0);
     expect(r.data?.screenshot).toBeNull();
+  }, 90_000);
+
+  it("server HTML that cannot be read leaves the rest of the check", async () => {
+    const a = host("deep");
+    page(a, { body: `${"<b>".repeat(3000)}<script>document.body.innerHTML = "${TEXT}";</script>` });
+    const r = await analyzeRender(parseTarget(`http://${a}/`), undefined, { keepServerHtml: true });
+    expect(r).toMatchObject({ status: "ok", data: { serverPageNote: "page_too_complex", page: { content: true } } });
+    expect(r.data?.serverPage).toBeUndefined();
+  }, 90_000);
+
+  it("a reservation that cannot be checked counts as set", async () => {
+    const [a, b] = [host("deep"), host("plain")];
+    // The script removes the tag, so only the server's HTML has it.
+    page(a, { body: `<meta name="robots" content="noai">${"<b>".repeat(3000)}<script>document.head.innerHTML = ""; document.body.innerHTML = "${TEXT}";</script>` });
+    page(b, { body: html(TEXT) });
+    const [ra, rb] = await Promise.all([a, b].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { keepServerHtml: true, checkReservations: true })));
+    expect(ra).toMatchObject({ status: "ok", data: { reserved: true, serverPageNote: "page_too_complex" } });
+    expect(rb).toMatchObject({ status: "ok", data: { reserved: false } });
+    expect(rb.data?.serverPageNote).toBeUndefined();
   }, 90_000);
 
   it("reservations in a header or a meta tag", async () => {

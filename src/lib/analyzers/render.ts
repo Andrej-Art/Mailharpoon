@@ -2,16 +2,17 @@
 // inspect what a visitor actually sees. Phishing kits often build the login form in
 // JavaScript or show scanners a harmless page (CrawlPhish, IEEE S&P 2021), which the plain
 // HTML fetch in page.ts cannot see. All browser traffic passes the vetted egress proxy.
+import type { HTTPRequest } from "puppeteer-core";
 import { parse } from "tldts";
 import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
-import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
+import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand, sameOwner } from "./brand";
 import { emptyPageData, GATE_RE, isHtmlType, type PageData } from "./page-inspect";
 import { inspectPage, PageNotEvaluable, type ReadOptions } from "@/lib/page-worker/client";
 import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
-import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, NOT_LOADED, signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 
 export interface RenderData {
@@ -32,9 +33,16 @@ export interface RenderData {
   reread?: boolean;
   /** With keepServerHtml: the same inspection on the HTML the server sent for the last main document, before any script ran. */
   serverPage?: PageData;
+  /** With keepServerHtml: why that HTML could not be read (types.ts, notEvaluated, or "not_received"); the rest of the check stands. */
+  serverPageNote?: string;
+  /** Frames that did not say in time whether they show a password field. */
+  silentFrames?: number;
   /** With allowNavigation: a navigation of the main window was refused, so the page shown is where it stopped. */
   navigationRefused?: boolean;
-  /** With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. */
+  /**
+   * With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. Also true
+   * when the server's HTML was to be read and could not be: what cannot be checked counts as reserved.
+   */
   reserved?: boolean;
   /** With maxBytes: the byte budget ran out, so later requests of the page were refused. */
   truncated?: boolean;
@@ -129,6 +137,8 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     let navigations = 0;
     let navigationRefused = false;
     let lastNavigation = t.href;
+    // The navigation of the main window that is under way: its page is the one the visitor ends on.
+    const way: { on: HTTPRequest | null; last: string } = { on: null, last: t.href };
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       requests++;
@@ -154,6 +164,10 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
         return r.continue();
       };
       const mainNavigation = r.isNavigationRequest() && r.frame() === page.mainFrame();
+      if (mainNavigation) {
+        way.on = r;
+        way.last = r.url();
+      }
       // With the navigation question, every later navigation of the main window and every navigation of a frame is
       // asked first; anything but true refuses it.
       const asked = Boolean(opts.allowNavigation) && r.isNavigationRequest() && (!mainNavigation || navigations++ > 0);
@@ -172,7 +186,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     });
     // The main document as it last arrived: after a timeout of goto, its status and type still tell
     // whether the page that is on screen came with a 2xx HTML answer.
-    const main: { doc: { status: number; type: string } | null; headers: Record<string, string>; html: Promise<string> | null } = {
+    const main: { doc: { status: number; type: string } | null; headers: Record<string, string>; html: Promise<string | null> | null } = {
       doc: null, headers: {}, html: null,
     };
     page.on("response", (r) => {
@@ -180,8 +194,18 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
         main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
         main.headers = r.headers();
         // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
-        if (opts.keepServerHtml && (r.status() < 300 || r.status() >= 400)) main.html = r.text().then((x) => x.slice(0, MAX_HTML), () => "");
+        if (opts.keepServerHtml && (r.status() < 300 || r.status() >= 400)) main.html = r.text().then((x) => x.slice(0, MAX_HTML), () => null);
       }
+    });
+    // It ends with its page on screen, with a failure, or without a page (a download, 204). A page may change its own
+    // address meanwhile, which is a "framenavigated" as well; the page under way has not answered then.
+    const arrived = (r: HTTPRequest) => {
+      if (r === way.on) way.on = null;
+    };
+    page.on("requestfailed", arrived);
+    page.on("requestfinished", arrived);
+    page.on("framenavigated", (f) => {
+      if (f === page.mainFrame() && way.on?.response()) way.on = null;
     });
     page.on("dialog", (d) => d.dismiss().catch(() => {}));
     page.on("popup", (p) => p?.close().catch(() => {}));
@@ -202,11 +226,23 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       await page.waitForNetworkIdle({ idleTime: 500, timeout: left(1500) }).catch(() => {});
     }
 
+    // Still on the way, to the first page or from one that sends the visitor on: wait for the page that comes, within
+    // the same budget.
+    if (way.on && left(9999) > 0) {
+      const until = Date.now() + left(5000);
+      while (way.on && Date.now() < until) await sleep(100);
+      if (!way.on) {
+        await page.waitForFunction(() => document.readyState === "complete", { timeout: Math.max(left(3000), 500) }).catch(() => {});
+        await page.waitForNetworkIdle({ idleTime: 500, timeout: Math.max(left(1500), 500) }).catch(() => {});
+      }
+    }
+
     let finalUrl = page.url();
     // A plain http target the proxy refused shows the proxy's 403, not the page.
     // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
     if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
-    if (!/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "not_loaded" };
+    // Also when the page on screen is one the visitor is just leaving for another that does not come.
+    if (way.on || !/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: NOT_LOADED, ...unseen(t, fetched?.data?.finalUrl, way.last) };
 
     // From here on the page is on screen: a failure means the visible page was not read.
     onScreen = true;
@@ -223,10 +259,13 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     if (source === null || !/^https?:/i.test(finalUrl)) throw new Error("page content not available");
     const html = source.slice(0, MAX_HTML);
     let passwordFields = 0;
+    let silentFrames = 0;
     // Empty frames can hold an evaluation for 30 s, so only loaded frames count and each gets a short budget.
     for (const frame of page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10)) {
       try {
-        passwordFields += await within(800, frame.$$eval('input[type="password"]', (els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length), 0);
+        const found = await within<number | null>(800, frame.$$eval('input[type="password"]', (els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length), null);
+        if (found === null) silentFrames++;
+        else passwordFields += found;
       } catch {}
     }
     const shot = opts.screenshot === false
@@ -253,6 +292,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       page: rendered,
     };
     if (reread) data.reread = true;
+    if (silentFrames) data.silentFrames = silentFrames;
     if (opts.allowNavigation) data.navigationRefused = navigationRefused;
     if (opts.maxBytes) data.truncated = truncated || proxy.bytes() > opts.maxBytes;
     if (opts.reportDocument) {
@@ -260,13 +300,20 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     }
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
     if (opts.keepServerHtml) {
-      const serverHtml = main.html ? await within(2000, main.html, "") : "";
+      const serverHtml = main.html ? await within(2000, main.html, null) : null;
+      if (serverHtml === null) data.serverPageNote = "not_received";
       if (serverHtml) {
         const served: PageData = { ...emptyPageData(finalUrl, finalDomain), fetched: true, status: main.doc?.status ?? null };
-        await inspectPage(serverHtml, finalUrl, t, served, opts.reading);
-        if (opts.checkReservations && served.metaReserved) data.reserved = true;
-        data.serverPage = served;
+        try {
+          await inspectPage(serverHtml, finalUrl, t, served, opts.reading);
+          if (opts.checkReservations && served.metaReserved) data.reserved = true;
+          data.serverPage = served;
+        } catch (e) {
+          if (!(e instanceof PageNotEvaluable)) throw e;
+          data.serverPageNote = e.note;
+        }
       }
+      if (opts.checkReservations && data.serverPageNote) data.reserved = true;
     }
     return { layer: "render", status: "ok", ms: Date.now() - start, signals: renderSignals(t, fetched, data, found), data };
   } catch (e) {
@@ -279,6 +326,21 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
   } finally {
     await lease?.release();
     await proxy.close();
+  }
+}
+
+/**
+ * The domain of a page that did not load, when the website that was checked says nothing about it: neither the domain
+ * of the link nor the one the fetch ended on, nor another official site of the same brand; or a host with pages of users.
+ */
+export function unseen(t: ParsedTarget, fetchedUrl: string | undefined, next: string): { unseenDomain?: string } {
+  try {
+    const to = parseTarget(next);
+    const own = [t.registrable, fetchedUrl ? reg(fetchedUrl) : ""].filter(Boolean);
+    const known = !isUserContentHost(to) && own.some((d) => d === to.registrable || sameOwner(d, to.registrable));
+    return known || to.href === t.href ? {} : { unseenDomain: to.registrable };
+  } catch {
+    return { unseenDomain: "unknown" };
   }
 }
 

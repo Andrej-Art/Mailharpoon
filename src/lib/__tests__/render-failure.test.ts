@@ -37,7 +37,7 @@ vi.mock("@/lib/render/browser", async (orig) => ({
   },
 }));
 const { analyzeRender } = await import("@/lib/analyzers/render");
-const { renderOutcomes } = await import("@/lib/eval-record");
+const { countOutcomes, renderOutcome } = await import("@/lib/eval-record");
 const { parseTarget } = await import("@/lib/analyzers/url");
 const run = () => analyzeRender(parseTarget("https://small-shop.example/"));
 
@@ -45,6 +45,15 @@ beforeEach(() => {
   failAt = "none";
   reads = 0;
   vi.spyOn(console, "error").mockImplementation(() => {});
+});
+
+describe("how browser checks ended, for the weekly evaluation", () => {
+  it("counts every end and keeps neither the page nor its picture", () => {
+    const of = (more: object) => renderOutcome([{ layer: "render", status: "error", ms: 1, signals: [], ...more } as never]);
+    const ends = [of({ note: "timeout" }), of({ note: "not_loaded" }), of({ status: "ok", data: { silentFrames: 2, screenshot: "data:x" } }), of({ status: "ok", data: {} })];
+    expect(countOutcomes(ends)).toEqual({ ok: 2, reread: 0, silent_frames: 1, missing: 0, timeout: 1, not_loaded: 1 });
+    expect(JSON.stringify(ends)).not.toContain("data:x");
+  });
 });
 
 describe("browser check that fails", () => {
@@ -63,13 +72,13 @@ describe("browser check that fails", () => {
     failAt = "content once";
     const r = await run();
     expect(r).toMatchObject({ status: "ok", data: { reread: true } });
-    expect(renderOutcomes([[r], []])).toEqual({ ok: 1, reread: 1, missing: 1 });
+    expect(countOutcomes([[r], []].map(renderOutcome))).toMatchObject({ ok: 1, reread: 1, missing: 1, timeout: 0 });
   });
   it("a page that never answers is not an empty page", async () => {
     failAt = "content never answers";
     const r = await run();
     expect(r).toMatchObject({ status: "error", note: "layer_failed" });
-    expect(renderOutcomes([[r]])).toEqual({ ok: 0, reread: 0, missing: 0, layer_failed: 1 });
+    expect(countOutcomes([renderOutcome([r])])).toMatchObject({ ok: 0, reread: 0, missing: 0, layer_failed: 1 });
   }, 15_000);
   it("too deeply nested: its own note", async () => {
     html = "<div>".repeat(5_000);

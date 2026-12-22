@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { AiVerdict } from "@/lib/analyzers/ai";
-import { confirmed, fuse } from "@/lib/analyzers/fusion";
+import { confirmed, fuse, withEvidence } from "@/lib/analyzers/fusion";
 import { analyzeBrand, forwardsToOwnName } from "@/lib/analyzers/brand";
 import { analyzeLexical } from "@/lib/analyzers/lexical";
 import { INJECTION_RE } from "@/lib/analyzers/page";
 import { parseTarget } from "@/lib/analyzers/url";
 import { signal, type LayerResult, type Signal } from "@/lib/analyzers/types";
 import { analyzeVisual } from "@/lib/analyzers/visual";
-import { evalRow, stripUrl } from "@/lib/eval-record";
+import { evalRow, stripUrl, unknownShare } from "@/lib/eval-record";
 import { wilson } from "@/lib/eval-stats";
 
 const layer = (signals: Signal[]): LayerResult[] => [{ layer: "page", status: "ok", ms: 0, signals }];
@@ -32,6 +32,14 @@ describe("stored evaluation links", () => {
     expect(row.url).toBe("https://shop.top/");
     expect(row.signals[0]).toEqual({ id: "domain_age", layer: "page", weight: 2.6 });
     expect(row.candidate).toBeLessThanOrEqual(row.score);
+  });
+
+  it("stores the verdict as shown, and the share without one with its interval", () => {
+    const layers = layer([]);
+    const row = evalRow("legit", "https://shop.top/", layers, withEvidence(fuse(layers), layers, "https://shop.top/"));
+    expect(row.verdict).toBe("unknown");
+    expect(unknownShare([row, ...Array.from({ length: 9 }, () => ({ verdict: "safe" as const }))])).toEqual({ n: 10, unknown: 1, rate: 0.1, low: 0.018, high: 0.404 });
+    expect(unknownShare([])).toMatchObject({ n: 0, rate: 0 });
   });
 });
 
