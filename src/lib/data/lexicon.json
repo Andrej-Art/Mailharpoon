@@ -177,7 +177,8 @@
   "2u.pw",
   "urlz.fr",
   "bit.do",
-  "cutt.us"
+  "cutt.us",
+  "flowcode.com"
  ],
  "high_value_path_tokens": [
   "wp-content",
@@ -296,7 +297,21 @@
   "issuu.com",
   "canva.com",
   "sway.cloud.microsoft",
-  "sway.office.com"
+  "sway.office.com",
+  "bolt.host",
+  "iceiy.com",
+  "hstn.me",
+  "edgeone.dev",
+  "lovable.app",
+  "base44.app",
+  "wixstudio.com",
+  "wixstudio.io",
+  "framer.ai",
+  "framer.media",
+  "framer.wiki",
+  "framer.photos",
+  "wasmer.app",
+  "surge.sh"
  ],
  "brand_affix_stoplist": [
   "ing",
@@ -343,6 +358,23 @@
   "strikingly.com",
   "tumblr.com",
   "ddns.net",
-  "no-ip.org"
+  "no-ip.org",
+  "bolt.host",
+  "gitbook.io",
+  "iceiy.com",
+  "hstn.me",
+  "edgeone.dev",
+  "mybluehost.me",
+  "lovable.app",
+  "base44.app",
+  "wixstudio.com",
+  "wixstudio.io",
+  "framer.ai",
+  "framer.media",
+  "framer.wiki",
+  "framer.photos",
+  "wasmer.app",
+  "surge.sh",
+  "my.canva.site"
  ]
 }

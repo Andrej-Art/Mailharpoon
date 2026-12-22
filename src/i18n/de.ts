@@ -96,7 +96,7 @@ export const de: Dict = {
     trendsAll: "Alle Warnungen ansehen",
     updated: "Stand {time} Uhr",
   },
-  messageNote: "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links, Absender und feste Regeln, dazu kommt eine KI-Prüfung. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen.",
+  messageNote: "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links und Absender und wendet feste Regeln an, dazu kommt eine KI-Prüfung. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen.",
   hero: {
     label: "LINK_CHECKER",
     title1: "Erst prüfen.",
@@ -747,7 +747,8 @@ export const de: Dict = {
     changelogCandidate: "Testvariante: {falseAlarms} und {falseFlagged} Fehlalarme, {caught} als „Gefährlich“ erkannt.",
     changelogLead: "Jede Änderung an der Erkennung und jede Wochenmessung, mit Datum. So lässt sich jede Messung der richtigen Version zuordnen.",
     changelog: [
-      ["2026-12-22", "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links, Absender und feste Regeln. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen."],
+      ["2026-12-22", "Siebzehn weitere Endungen von Hosting-Plattformen werden erkannt, darunter von Lovable, Framer und GitBook. Dort zählt jetzt der selbst gewählte Name der Seite, nicht der Name der Plattform. flowcode.com gilt als Kurzlink-Dienst. In der schnellen Prüfung heißt es bei Seiten auf diesen Plattformen jetzt öfter „Verdächtig“ statt „Gefährlich“, weil nicht mehr die Plattform als Ganzes bewertet wird. Die Wirkung auf die vollständige Prüfung ist nicht gemessen."],
+      ["2026-12-22", "Das Sprachmodell für den Wortlaut deutscher Nachrichten ist abgeschaltet. Der Nachrichten-Check prüft jetzt Links und Absender und wendet feste Regeln an. Wir rechnen damit, dass ohne dieses Modell weniger deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen Stand nicht gemessen."],
       ["2026-12-20", "Zwei Warnlisten sind weggefallen. Links, die nur dort standen, werden nicht mehr direkt als „Gefährlich“ markiert, sondern allein vom Detektor beurteilt. Die Wirkung auf die Erkennung ist nicht gemessen."],
       ["2026-12-04", "Neues Modell für den Inhalt der geladenen Seite: 300 Entscheidungsbäume lesen 63 Merkmale des Seitencodes, etwa Passwort- und Kartenfelder, Formularziele, eine Marke im Titel auf fremder Domain, den Anteil fremder Ressourcen und die Textmenge. Allein bringt es eine Seite höchstens auf „Verdächtig“, eine gewöhnliche Seite kann es aber entlasten. Trainiert am Phishing Website Dataset von Zenodo (CC BY 4.0) und an Seiten, die Mailharpoon selbst geöffnet hat."],
       ["2026-12-04", "Screenshots von Nachrichten liest jetzt Ihr Browser selbst (Texterkennung Tesseract) statt eines KI-Dienstes, das Bild verlässt Ihr Gerät nicht mehr. Die Zusammenfassungen unter „Aktuelles“ schreibt ein offenes Sprachmodell (Gemma), das wir selbst betreiben."],

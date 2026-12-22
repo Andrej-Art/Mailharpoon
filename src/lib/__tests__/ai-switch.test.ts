@@ -70,6 +70,20 @@ describe("AI switch", () => {
     expect(getDict("en")).toBe(en);
   });
 
+  it("the note about the message check names the AI check only with a provider for messages", () => {
+    const note = () => [getDict("de").messageNote, getDict("en").messageNote];
+    const named = [/KI-Prüfung/, /AI check/];
+    stub({ ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "" });
+    note().forEach((text, i) => expect(text).toMatch(named[i]));
+    for (const env of [OFF, { ANTHROPIC_API_KEY: "test-key", AI_PAGE: "", AI_MESSAGE: "off" }]) {
+      stub(env);
+      note().forEach((text, i) => expect(text).not.toMatch(named[i]));
+      expect(note()[0]).toContain("prüft jetzt Links und Absender und wendet feste Regeln an. Wir rechnen");
+      expect(note()[1]).toContain("looks at links and sender and applies fixed rules. We expect");
+    }
+    expect({ ...getDict("de"), messageNote: "" }).toEqual({ ...de, messageNote: "" });
+  });
+
   for (const locale of ["de", "en"] as const) {
     it(`off: the texts do not present the AI layer as running (${locale})`, () => {
       stub(OFF);
