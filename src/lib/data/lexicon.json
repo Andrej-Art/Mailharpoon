@@ -301,7 +301,10 @@
   "bolt.host",
   "iceiy.com",
   "hstn.me",
-  "edgeone.dev"
+  "edgeone.dev",
+  "lovable.app",
+  "base44.app",
+  "cprapid.com"
  ],
  "brand_affix_stoplist": [
   "ing",
@@ -354,6 +357,9 @@
   "iceiy.com",
   "hstn.me",
   "edgeone.dev",
-  "mybluehost.me"
+  "mybluehost.me",
+  "lovable.app",
+  "base44.app",
+  "cprapid.com"
  ]
 }
