@@ -12,7 +12,7 @@ import { analyzePageModel } from "./analyzers/page-model";
 import { analyzeRender, type RenderData } from "./analyzers/render";
 import { isUserContentHost, popularRank } from "./analyzers/reputation";
 import { analyzeReputation } from "./analyzers/reputation";
-import { signal, type Layer, type LayerResult } from "./analyzers/types";
+import { LAYER_FAILED, signal, type Layer, type LayerResult } from "./analyzers/types";
 import { unwrapUrl } from "./analyzers/unwrap";
 import { analyzeVisual } from "./analyzers/visual";
 import { parseTarget, type ParsedTarget } from "./analyzers/url";
@@ -83,10 +83,11 @@ export const intelTimedOut = (): LayerResult => ({
 });
 
 /**
- * A layer that fails counts as "error" (not checked) and the others go on: one layer that throws on a page must not
- * end the whole scan, and a check that did not happen is never "safe" (withEvidence).
+ * A layer that throws counts as "error" (not checked) and the others go on. Its evidence is missing, so the result is
+ * at most "unknown", never "safe" (LAYER_FAILED in withEvidence). The threat lists carry the same data as when they
+ * run out of time.
  */
-const failed = (layer: Layer): LayerResult => ({ layer, status: "error", ms: 0, signals: [], note: "failed" });
+const failed = (layer: Layer): LayerResult => ({ ...(layer === "intel" ? intelTimedOut() : timedOut(layer)), note: LAYER_FAILED });
 const guarded = (layer: Layer, p: () => Promise<LayerResult>): Promise<LayerResult> =>
   Promise.resolve()
     .then(p)
@@ -153,7 +154,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
   const rendered = render?.status === "ok" ? (render.data as RenderData) : undefined;
   // The page model reads what the visitor sees: the rendered DOM when the browser ran, else the fetched HTML.
   const pageModel = guardedNow("pagemodel", () => analyzePageModel(page as LayerResult<PageData>, render as LayerResult<RenderData> | undefined));
-  if (pageModel.status === "ok") push(pageModel);
+  if (pageModel.status !== "skipped") push(pageModel);
 
   // Where the visitor actually lands matters more than the link they clicked (shorteners,
   // open redirects, cloaking). Re-run the offline layers on the destination.

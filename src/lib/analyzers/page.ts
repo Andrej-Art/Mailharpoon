@@ -1,15 +1,15 @@
 // Live page inspection: fetch the page (SSRF-safe) and look for credential harvesting,
 // brand impersonation, exfiltration and evasion techniques used by current phishing kits.
-import * as cheerio from "cheerio";
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
+import { loadHtml, PageTooComplex } from "@/lib/text/html";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
 import { challengeFlags, metaReserved, type ChallengeFlags } from "./page-flags";
-import { nestingDepth, pageFeatures } from "./page-features";
+import { pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
 import { pageTextLogit, pageTextWanted } from "./page-text-model";
 import { isUserContentHost, popularRank } from "./reputation";
-import { signal, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
 
 export interface FormInfo {
@@ -110,10 +110,11 @@ export async function analyzePage(t: ParsedTarget): Promise<LayerResult<PageData
   try {
     s.push(...inspectHtml(res.body, res.finalUrl, t, base));
   } catch (e) {
-    if (!(e instanceof PageTooComplex)) throw e;
-    // Not read: no statement about the content, so the check cannot call the page safe on it.
+    // Not read: no statement about the content, so the check cannot call the page safe on it. Where the link led to
+    // stays known, so the other layers still check the destination.
+    if (!(e instanceof PageTooComplex)) console.error("layer page failed", e);
     base.content = false;
-    return { layer: "page", status: "error", ms: Date.now() - start, signals: s, data: base, note: "page_too_complex" };
+    return { layer: "page", status: "error", ms: Date.now() - start, signals: s, data: base, note: e instanceof PageTooComplex ? e.message : LAYER_FAILED };
   }
   // Only an HTML document is a page that was read; JSON, plain text or a script is not.
   if (!isHtmlType(res.contentType)) base.content = false;
@@ -189,25 +190,13 @@ export function textWithout(roots: readonly DomNode[], skip: ReadonlySet<string>
 }
 
 /**
- * Deepest nesting a page may have to be read (nestingDepth). Real pages stay far below; the HTML parser's work grows
- * with the square of the depth, so a deeper page is not read and gives no verdict either way.
- */
-export const MAX_NESTING = 4000;
-export class PageTooComplex extends Error {
-  constructor() {
-    super("page_too_complex");
-  }
-}
-
-/**
  * Inspect one HTML document. Used for the fetched source and again for the DOM after the
  * browser ran the page's scripts. Fills `base` and returns the evidence it found.
  */
 export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, base: PageData): Signal[] {
-  if (nestingDepth(html, MAX_NESTING) > MAX_NESTING) throw new PageTooComplex();
   const s: Signal[] = [];
   const P = "page" as const;
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
   } catch {}

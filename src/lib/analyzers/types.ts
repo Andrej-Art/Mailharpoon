@@ -31,6 +31,9 @@ export interface LayerResult<T = unknown> {
 export const severityOf = (w: number): Severity =>
   w >= 3 ? "critical" : w >= 1.8 ? "high" : w >= 0.8 ? "medium" : w > 0 ? "low" : "info";
 
+/** Note of a layer that threw: its evidence is missing, so the check is never "safe" (withEvidence). */
+export const LAYER_FAILED = "layer_failed";
+
 export const signal = (layer: Layer, id: string, weight: number, params?: Signal["params"]): Signal => ({
   layer,
   id,
