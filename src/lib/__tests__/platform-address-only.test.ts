@@ -1,4 +1,4 @@
-// hq#103, option B: a fast check of a platform address that rests on the platform alone tells the agent so and asks
+// A fast check of a platform address that rests on the platform alone tells the agent so and asks
 // for a full check, without changing decision, score, verdict or confidence. Counter-cases keep today's answer.
 import { describe, expect, it } from "vitest";
 import { fuse, type Fused } from "@/lib/analyzers/fusion";

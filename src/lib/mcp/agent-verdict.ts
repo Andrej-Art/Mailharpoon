@@ -136,7 +136,7 @@ export function pageRequests(layers: LayerResult[]): DataRequest[] {
 const PLATFORM_ONLY = new Set(["free_hosting", "user_content_platform"]);
 
 /**
- * A platform address whose fast check rests on the platform alone (hq#103, option B): free_hosting is there and
+ * A platform address whose fast check rests on the platform alone: free_hosting is there and
  * no other signal of any layer points to phishing, however weakly. Read from every signal of the layers, not from
  * the shortened topSignals.
  */
@@ -185,7 +185,7 @@ export function agentVerdict(input: {
   let complete = true;
   let needsDeep = false;
   const extra: Reason[] = [];
-  // Option B of hq#103: the decision, score, verdict and confidence stay; the answer says that only the platform
+  // The decision, score, verdict and confidence stay; the answer says that only the platform
   // counted and that a full check helps, instead of sounding like a finding.
   const platformFast = depth === "fast" && result.verdict === "suspicious" && onlyPlatformCounted(layers);
   if (platformFast) {
