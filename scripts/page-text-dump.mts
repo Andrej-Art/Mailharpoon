@@ -26,7 +26,7 @@ for await (const line of createInterface({ input: createReadStream(input), crlfD
     site = parse(h, { allowPrivateDomains: true }).domain ?? h;
   } catch {}
   const domain = site ? createHash("sha256").update(site).digest("hex").slice(0, 16) : "";
-  if (!out.write(JSON.stringify({ ...rest, domain, tokens }) + "\n")) await new Promise((r) => out.once("drain", r));
+  if (!out.write(JSON.stringify({ ...rest, domain, tokens }) + "\n")) await new Promise<void>((r) => out.once("drain", () => r()));
   if (++n % 2000 === 0) console.error(n);
 }
 out.end();
