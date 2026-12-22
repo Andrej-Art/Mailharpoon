@@ -187,6 +187,26 @@ browser("navigation guard", () => {
     }
   }, 90_000);
 
+  it("asks at every station of a server redirect, in the main window and in a frame", async () => {
+    // Each chain has four stations; the third is refused, so neither it nor the fourth is contacted.
+    const chain = () => Array.from({ length: 4 }, () => host("station"));
+    const [inMain, inFrame, inImage] = [chain(), chain(), chain()];
+    for (const c of [inMain, inFrame, inImage]) c.forEach((h, i) => page(h, i < 3 ? { status: 302, headers: { location: `http://${c[i + 1]}/` }, body: "" } : { body: html(TEXT) }));
+    const parent = host("parent");
+    page(parent, { body: html(`${TEXT}<iframe src="http://${inFrame[0]}/"></iframe><img src="http://${inImage[0]}/">`) });
+    const asked: string[] = [];
+    const refused = new Set([inMain[2], inFrame[2]]);
+    const opts = {
+      allowNavigation: (next: string, _from: string, main: boolean) => (asked.push(`${main ? "main" : "frame"} ${new URL(next).hostname}`), !refused.has(new URL(next).hostname)),
+      blockHost: (h: string, navigation: boolean) => !navigation && h === inImage[2],
+    };
+    const r = await analyzeRender(parseTarget(`http://${inMain[0]}/`), undefined, opts);
+    expect(r.data?.navigationRefused === true || r.note === "navigation_refused").toBe(true);
+    expect(await analyzeRender(parseTarget(`http://${parent}/`), undefined, opts)).toMatchObject({ status: "ok", data: { navigationRefused: false } });
+    expect(asked).toEqual([`main ${inMain[1]}`, `main ${inMain[2]}`, `frame ${inFrame[0]}`, `frame ${inFrame[1]}`, `frame ${inFrame[2]}`]);
+    for (const c of [inMain, inFrame, inImage]) expect(c.map((h) => state.hits.get(h) ?? 0)).toEqual([1, 1, 0, 0]);
+  }, 90_000);
+
   it("without options a redirect is followed as before", async () => {
     const [a, b] = [host("from"), host("to")];
     page(a, redirecting("server", b));
