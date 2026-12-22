@@ -4,7 +4,7 @@
 import { fuse, type Fused } from "./analyzers/fusion";
 import type { RenderData } from "./analyzers/render";
 import { wilson } from "./eval-stats";
-import { NOT_LOADED, type LayerResult } from "./analyzers/types";
+import { NOT_LOADED, TIMEOUT, type LayerResult } from "./analyzers/types";
 
 const EMAIL = /[^\s/@?#&=]+@[^\s/@?#&=]+\.[a-z]{2,}/gi;
 // Long opaque path segments are usually per-victim tokens, sometimes an encoded address.
@@ -101,7 +101,7 @@ export function renderOutcome(layers: readonly LayerResult[]): RenderOutcome {
 
 /** Over a set of scans, by count: each way to end, and scans read at the second try or with silent frames. */
 export function countOutcomes(outcomes: readonly RenderOutcome[]): Record<string, number> {
-  const out: Record<string, number> = { ok: 0, reread: 0, silent_frames: 0, missing: 0, timeout: 0, [NOT_LOADED]: 0 };
+  const out: Record<string, number> = { ok: 0, reread: 0, silent_frames: 0, missing: 0, [TIMEOUT]: 0, [NOT_LOADED]: 0 };
   for (const o of outcomes) {
     out[o.end] = (out[o.end] ?? 0) + 1;
     if (o.reread) out.reread++;

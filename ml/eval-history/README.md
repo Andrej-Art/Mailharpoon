@@ -15,6 +15,7 @@ verdict (`unknown`).
 
 ## Breaks in the series
 
-- **From Mailharpoon#104 on:** the browser check waits for the page a visitor ends on; if that page
-  does not come, it ends as `not_loaded` and the page counts as not read. Detection and
+- **From Mailharpoon#104 and #105 on:** the browser check waits for the page a visitor ends on; if that page
+  does not come, it ends as `not_loaded` and the page counts as not read. The same
+  holds when the check runs out of time. Detection and
   false alarms are not comparable with runs before it, and no run before it counted `not_loaded`.

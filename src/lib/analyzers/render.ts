@@ -12,7 +12,7 @@ import { emptyPageData, GATE_RE, isHtmlType, type PageData } from "./page-inspec
 import { inspectPage, PageNotEvaluable, type ReadOptions } from "@/lib/page-worker/client";
 import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
-import { LAYER_FAILED, NOT_LOADED, signal, type LayerResult, type Signal } from "./types";
+import { LAYER_FAILED, NOT_LOADED, signal, TIMEOUT, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
 
 export interface RenderData {
@@ -59,6 +59,8 @@ export interface RenderData {
  * Options for batch runs that collect features; all off by default, so the live scan is unchanged.
  */
 export interface RenderOptions {
+  /** Ends the check after this time with the note TIMEOUT. */
+  limitMs?: number;
   /** Who asked, and when the answer is needed (page-worker/client.ts). */
   reading?: ReadOptions;
   /**
@@ -93,11 +95,31 @@ export interface RenderOptions {
 
 const MAX_REQUESTS = 250;
 const MAX_HTML = 1_500_000;
+const FRAMES_MS = 2000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const within = <T,>(ms: number, p: Promise<T>, fallback: T) => Promise.race([p, sleep(ms).then(() => fallback)]);
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 
+/** The navigation of the main window that is under way, and the address of the last one. */
+interface Way {
+  on: HTTPRequest | null;
+  last: string;
+}
+
 export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>, opts: RenderOptions = {}): Promise<LayerResult<RenderData>> {
+  const way: Way = { on: null, last: t.href };
+  const { limitMs } = opts;
+  if (!limitMs) return look(t, fetched, opts, way);
+  // Ended here and not by the caller, because only here it is known which page is missing. The browser is still released
+  // by the check itself.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<LayerResult<RenderData>>((resolve) => {
+    timer = setTimeout(() => resolve({ layer: "render", status: "error", ms: limitMs, signals: [], note: TIMEOUT, ...unseen(t, fetched?.data?.finalUrl, way.last) }), limitMs);
+  });
+  return Promise.race([look(t, fetched, opts, way), late]).finally(() => clearTimeout(timer));
+}
+
+async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
   const start = Date.now();
   if (!renderEnabled()) return { layer: "render", status: "skipped", ms: 0, signals: [], note: "unavailable" };
 
@@ -137,8 +159,6 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     let navigations = 0;
     let navigationRefused = false;
     let lastNavigation = t.href;
-    // The navigation of the main window that is under way: its page is the one the visitor ends on.
-    const way: { on: HTTPRequest | null; last: string } = { on: null, last: t.href };
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       requests++;
@@ -260,13 +280,12 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const html = source.slice(0, MAX_HTML);
     let passwordFields = 0;
     let silentFrames = 0;
-    // Empty frames can hold an evaluation for 30 s, so only loaded frames count and each gets a short budget.
-    for (const frame of page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10)) {
-      try {
-        const found = await within<number | null>(800, frame.$$eval('input[type="password"]', (els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length), null);
-        if (found === null) silentFrames++;
-        else passwordFields += found;
-      } catch {}
+    // Empty frames can hold an evaluation for 30 s, so only loaded frames count, all asked at once within one budget.
+    const frames = page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10);
+    const inFrame = (els: Element[]) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length;
+    for (const found of await Promise.all(frames.map((f) => within<number | null>(FRAMES_MS, f.$$eval('input[type="password"]', inFrame).catch(() => 0), null)))) {
+      if (found === null) silentFrames++;
+      else passwordFields += found;
     }
     const shot = opts.screenshot === false
       ? null
@@ -330,7 +349,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
 }
 
 /**
- * The domain of a page that did not load, when the website that was checked says nothing about it: neither the domain
+ * The domain of a page that did not load or was not read in time, when the website that was checked says nothing about it: neither the domain
  * of the link nor the one the fetch ended on, nor another official site of the same brand; or a host with pages of users.
  */
 export function unseen(t: ParsedTarget, fetchedUrl: string | undefined, next: string): { unseenDomain?: string } {

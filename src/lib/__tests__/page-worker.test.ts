@@ -320,18 +320,24 @@ describe("a page that could not be evaluated", () => {
     }
   });
 
-  it("a page that did not load in the browser is not read; a reputation still clears", () => {
-    const missed = layer("render", { status: "error", note: "not_loaded" });
+  it.each([
+    ["not_loaded", "not loaded in the browser", "im Browser nicht geladen"],
+    ["timeout", "not finished in the browser in time", "im Browser nicht rechtzeitig fertig"],
+  ])("a browser check that ended as %s did not read the page; a reputation still clears its own website", (n, en, de) => {
+    const missed = layer("render", { status: "error", note: n });
     expect(verdict([readPage]).verdict).toBe("safe");
     expect(verdict([readPage, layer("render", { status: "error", note: "failed" })]).verdict).toBe("safe");
     expect(verdict([readPage, missed]).verdict).toBe("unknown");
     expect(verdict([popular, readPage, missed]).verdict).toBe("safe");
+    expect(agent([popular, readPage, missed], "en")).toMatchObject({ decision: "allow", complete: false });
     const elsewhere = [popular, readPage, { ...missed, unseenDomain: "elsewhere.example" }];
     expect(verdict(elsewhere).verdict).toBe("unknown");
     expect(agent(elsewhere, "de")).toMatchObject({ decision: "ask", complete: false });
-    const a = agent([readPage, missed], "en");
-    expect(a).toMatchObject({ decision: "ask", complete: false });
-    expect(a.reasons.find((r) => r.id === "page_not_loaded")?.text).toContain("not loaded in the browser");
+    for (const [locale, text] of [["en", en], ["de", de]] as const) {
+      const a = agent([readPage, missed], locale);
+      expect(a).toMatchObject({ decision: "ask", complete: false });
+      expect(a.reasons.find((r) => r.id === "page_not_loaded")?.text).toContain(text);
+    }
   });
 
   it("counts as read when the browser read it", () => {

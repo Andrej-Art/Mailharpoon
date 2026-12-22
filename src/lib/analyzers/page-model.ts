@@ -11,7 +11,7 @@ import type { PageData } from "./page";
 import { PAGE_FEATURE_NAMES } from "./page-features";
 import { pageTextMix } from "./page-text-model";
 import type { RenderData } from "./render";
-import { LAYER_FAILED, NOT_LOADED, notEvaluated, signal, type LayerResult } from "./types";
+import { LAYER_FAILED, missedPage, notEvaluated, signal, type LayerResult } from "./types";
 
 type PageTreeModel = Pick<TreeModel, "baseline" | "trees"> & { version: number; features: string[] };
 const M = model as unknown as PageTreeModel;
@@ -65,7 +65,7 @@ export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerRes
   const probability = sigmoid(logit);
   // The page the visitor ends on did not load or was not read: an ordinary page before it says nothing in its favour,
   // so the model may only raise the score.
-  const unseen = render !== undefined && (render.note === NOT_LOADED || render.note === LAYER_FAILED || notEvaluated(render.note));
+  const unseen = render !== undefined && (missedPage(render) || render.note === LAYER_FAILED || notEvaluated(render.note));
   const w = pageModelWeight(logit);
   const p = Math.round(probability * 100);
   return {
