@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-22T02:52:54.300Z",
+ "updated": "2026-12-22T11:00:05.146Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -10628,6 +10628,256 @@
    "headline_en": "US indicts members of ShinyHunters cybercrime group",
    "summary_en": "The US has indicted two members of the ShinyHunters cybercrime group. The group is known for stealing data and operating illegal forums.",
    "at": "2026-12-22T02:52:54.294Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Apple behebt Sicherheitslücke in iOS",
+   "summary_de": "Apple hat eine Sicherheitslücke in iOS geschlossen, die bereits für gezielte Angriffe ausgenutzt wurde. Sie sollten Ihr Gerät umgehend auf die neueste Version aktualisieren.",
+   "headline_en": "Apple patches security flaw in iOS",
+   "summary_en": "Apple has patched a high-severity zero-day flaw in iOS that was used in targeted attacks. You should update your device to the latest version to stay protected.",
+   "at": "2026-12-22T10:31:00.192Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/ezb-aufseherin-warnt-bankkunden-muessen-mit-ausfaellen-rechnen-1779682": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Warnung vor Cyberangriffen auf Banken",
+   "summary_de": "Die Zahl der Cyberangriffe auf Banken hat sich verdoppelt. Experten raten dazu, für den Fall von Systemausfällen einen kleinen Vorrat an Bargeld bereitzuhalten.",
+   "headline_en": "Warning of Cyberattacks on Banks",
+   "summary_en": "The number of cyberattacks on banks has doubled within a year. Experts advise keeping some cash on hand in case of potential system outages.",
+   "at": "2026-12-22T10:32:14.111Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/russian-energy-hacker-jailed-8-years": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Russischer Hacker wegen Angriffen auf Energieanlagen verurteilt",
+   "summary_de": "Ein russischer Hacker wurde zu über acht Jahren Gefängnis verurteilt, weil er Angriffe auf Öl- und Gasanlagen an Käufer anbot. Dieser Fall betrifft primär staatliche Infrastrukturen und keine privaten Nutzer.",
+   "headline_en": "Russian hacker sentenced for targeting energy facilities",
+   "summary_en": "A Russian hacker received a prison sentence of over eight years for offering cyberattacks on oil and gas facilities. This incident primarily affects national infrastructure rather than private individuals.",
+   "at": "2026-12-22T10:33:33.217Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/hintergrund/KI-im-Endpoint-Management-Die-Gegenseite-hat-die-Tools-sie-ist-flexibel-11568630.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI im Endpoint-Management für Unternehmen",
+   "summary_de": "Der Chef von Tanium erläutert, wie KI die Angriffe auf Unternehmen beschleunigt. Der Fokus liegt hierbei auf der IT-Sicherheit von Firmen und nicht auf Privatpersonen.",
+   "headline_en": "AI in Endpoint Management for Companies",
+   "summary_en": "Tanium's CEO explains how AI is accelerating cyberattacks on businesses. This topic focuses on corporate IT security rather than private individuals.",
+   "at": "2026-12-22T10:34:44.151Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/datenleck-radar-eure-warnmails/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Mimikama erweitert Datenleck-Radar durch Nutzerbeiträge",
+   "summary_de": "Die Plattform Mimikama nutzt Nutzerwarnungen, um die Datenbank für Datenlecks zu erweitern. Dies hilft dabei, Sicherheitslücken bei bekannten Marken schneller zu identifizieren.",
+   "headline_en": "Mimikama expands data leak radar with user reports",
+   "summary_en": "The Mimikama platform uses user reports to expand its database of data leaks. This helps identify security gaps at well-known brands more quickly.",
+   "at": "2026-12-22T10:35:55.491Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "US-Anklage gegen Mitglieder der ShinyHunters-Hackergruppe",
+   "summary_de": "Die US-Justiz hat zwei Personen wegen der Leitung des BreachForums und Beteiligung an Erpressungsaktivitäten angeklagt. Da es sich um eine strafrechtliche Verfolgung von Hackergruppen handelt, ist dies primär eine Nachricht für IT-Sicherheitsexperten.",
+   "headline_en": "US Charges Members of ShinyHunters Hacker Group",
+   "summary_en": "The US Department of Justice has charged two individuals for operating the BreachForums and participating in extortion activities. This news primarily concerns cybercrime investigations and IT security.",
+   "at": "2026-12-22T10:37:19.639Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-faktenchecks/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Mimikama veröffentlicht Statistik zu Faktenchecks",
+   "summary_de": "Die Plattform Mimikama hat eine Auswertung ihrer Faktenchecks veröffentlicht. Mehr als die Hälfte der geprüften Behauptungen stellte sich als falsch oder irreführend heraus.",
+   "headline_en": "Mimikama publishes statistics on fact-checks",
+   "summary_en": "The platform Mimikama released an evaluation of its fact-checks. More than half of the examined claims turned out to be false or misleading.",
+   "at": "2026-12-22T10:38:32.253Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in OpenWrt-Routern ermöglicht unbefugten Zugriff",
+   "summary_de": "Eine Sicherheitslücke in der Web-Oberfläche von OpenWrt-Routern erlaubt Angreifern den Zugriff auf Root-Berechtigungen. Nutzer sollten auf die neueste Version 25.12.7 aktualisieren, um das Risiko zu minimieren.",
+   "headline_en": "Security Flaw in OpenWrt Routers Allows Unauthorized Root Access",
+   "summary_en": "A vulnerability in the OpenWrt web interface allows attackers to execute commands with root privileges. Users should update to version 25.12.7 to secure their router's management interface.",
+   "at": "2026-12-22T10:39:54.877Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/inside-malwarebytes/2026/12/how-we-learned-to-ship-android-updates-every-two-weeks": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Malwarebytes optimiert Android-Update-Zyklen",
+   "summary_de": "Malwarebytes beschreibt die technischen Herausforderungen bei der Einführung von zweiwöchigen Update-Zyklen für Android-Apps. Dieser Bericht richtet sich primär an Software-Entwickler.",
+   "headline_en": "Malwarebytes optimizes Android update cycles",
+   "summary_en": "Malwarebytes describes the technical challenges of implementing bi-weekly update cycles for Android apps. This report is primarily intended for software developers.",
+   "at": "2026-12-22T10:41:01.604Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/limitierungen-fuer-entwickler-anthropic-zieht-die-leiter-hinter-sich-hoch-2612-216621.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic schränkt Forschung zu KI-Modellen ein",
+   "summary_de": "Der Anbieter Anthropic plant, die Forschung zu bestimmten Themen seiner Sprachmodelle einzuschränken. Diese Entwicklung betrifft primär Entwickler und die akademische Forschung.",
+   "headline_en": "Anthropic to limit research on AI models",
+   "summary_en": "Anthropic plans to restrict research on specific topics related to its language models. This change primarily affects developers and academic researchers.",
+   "at": "2026-12-22T10:42:13.411Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple veröffentlicht Sicherheitsupdates für iOS und macOS",
+   "summary_de": "Apple hat Sicherheitsupdates für iOS und macOS veröffentlicht, um einen bekannten Exploit zu schließen. Sie sollten Ihr Gerät zeitnah aktualisieren, um Sicherheitslücken zu schließen.",
+   "headline_en": "Apple releases security updates for iOS and macOS",
+   "summary_en": "Apple has released security updates for iOS and macOS to fix a known exploit. You should update your devices promptly to close these security vulnerabilities.",
+   "at": "2026-12-22T10:43:18.585Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Sicherheitsupdates-Angreifer-koennen-2FA-bei-Nextcloud-Server-umgehen-11569054.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Nextcloud ermöglicht Umgehung der Zwei-Faktor-Authentifizierung",
+   "summary_de": "Ein Fehler in Nextcloud erlaubt es Angreifern unter bestimmten Bedingungen, die Zwei-Faktor-Authentifizierung zu umgehen. Nutzer sollten ihre Server umgehend auf den neuesten Stand aktualisieren.",
+   "headline_en": "Security Flaw in Nextcloud Allows Bypass of Two-Factor Authentication",
+   "summary_en": "A vulnerability in Nextcloud allows attackers to bypass two-factor authentication under certain conditions. Users should update their servers to the latest version immediately.",
+   "at": "2026-12-22T10:44:30.267Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Claude-Opus-5-6-schlaegt-Fable-5-2-in-Benchmarks-zum-halben-Tokenpreis-11569014.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic veröffentlicht neue Claude-Modelle",
+   "summary_de": "Anthropic hat neue Versionen der Claude-Modelle veröffentlicht, die laut Tests eine höhere Leistung bei gleichbleibenden Kosten bieten. Dies betrifft primär die Nutzung von KI-Schnittstellen.",
+   "headline_en": "Anthropic releases new Claude models",
+   "summary_en": "Anthropic has released new versions of its Claude models, which show improved performance at the same price point. This primarily affects the use of AI APIs.",
+   "at": "2026-12-22T10:45:39.304Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Samba-Passworthashes-durch-kritische-Luecke-abgreifbar-11569004.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Samba ermöglicht Abgreifen von Passworthashes",
+   "summary_de": "Eine kritische Sicherheitslücke im Netzwerkserver Samba erlaubt das Abgreifen von Passworthashes. Betroffene Systeme sollten zeitnah mit den neuesten Updates geschützt werden.",
+   "headline_en": "Security Flaw in Samba Allows Theft of Password Hashes",
+   "summary_en": "A critical vulnerability in the Samba network server allows attackers to steal password hashes. Affected systems should be updated immediately to stay secure.",
+   "at": "2026-12-22T10:46:48.626Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Ivanti nimmt Cloud-Dienst nach Cyberangriff offline",
+   "summary_de": "Ivanti hat seine IT-Service-Management-Cloud aufgrund eines Cyberangriffs deaktiviert. Diese Maßnahme betrifft primär IT-Administratoren und Unternehmen.",
+   "headline_en": "Ivanti takes cloud service offline after cyberattack",
+   "summary_en": "Ivanti has taken its IT service management cloud offline to contain a cyberattack. This action primarily affects IT administrators and corporate environments.",
+   "at": "2026-12-22T10:47:56.978Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/apple-warnt-aktiv-ausgenutzte-ios-luecke-gefaehrdet-iphones-2612-216633.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Apple warnt vor aktiv ausgenutzter Sicherheitslücke in iOS",
+   "summary_de": "Eine Sicherheitslücke in iOS wird bereits aktiv ausgenutzt. Sie sollten Ihr Gerät umgehend auf die neuesten Updates von Apple aktualisieren, um sich vor Angriffen zu schützen.",
+   "headline_en": "Apple warns of actively exploited iOS security vulnerability",
+   "summary_en": "A security vulnerability in iOS is currently being actively exploited. You should update your device to the latest version immediately to protect yourself from potential attacks.",
+   "at": "2026-12-22T10:49:06.269Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Anklage gegen Hacker-Gruppe ShinyHunters wegen Datenlecks",
+   "summary_de": "Die US-Justiz hat Mitglieder der Gruppe ShinyHunters angeklagt, die Daten von über 60 Unternehmen gestohlen haben. Dies kann zu einem erhöhten Risiko für Phishing-Angriffe auf Privatpersonen führen.",
+   "headline_en": "U.S. Indicts ShinyHunters Hackers Over Data Breaches",
+   "summary_en": "The U.S. Department of Justice has charged members of the ShinyHunters group for hacking over 60 companies. These leaks increase the risk of phishing attacks targeting private individuals.",
+   "at": "2026-12-22T10:50:28.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/meta-ki-agenten-machen-jetzt-untereinander-termine-aus-2612-216632.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Meta führt KI-Agenten für Terminbuchungen ein",
+   "summary_de": "Metas KI-Agent Muse kann Termine mit den Agenten von Bekannten koordinieren. Nutzer können dabei selbst festlegen, welche Informationen die KI mit anderen teilen darf.",
+   "headline_en": "Meta introduces AI agents for appointment scheduling",
+   "summary_en": "Meta's AI agent Muse can coordinate appointments with friends' agents. Users can specify which information the AI is allowed to share with others.",
+   "at": "2026-12-22T10:51:37.657Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/us-kongress-erschwert-chiplieferungen-nach-china-und-trifft-damit-auch-europa-1779666": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "USA verschärfen Exportbeschränkungen für KI-Chips nach China",
+   "summary_de": "Der US-Kongress verschärft die Regeln für den Export von KI-Chips nach China. Diese politischen Maßnahmen betreffen primär Unternehmen und die globale Technologiebranche.",
+   "headline_en": "US Congress tightens export restrictions on AI chips to China",
+   "summary_en": "The US Congress is tightening rules on exporting AI chips to China. These measures primarily affect companies and the global technology industry.",
+   "at": "2026-12-22T10:52:47.954Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Schutz-vor-Cyberangriffen-Unnoetige-Systeme-aus-Signal-Iduna-machts-vor-11568962.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Signal Iduna schaltet Systeme wegen KI-Angriffen ab",
+   "summary_de": "Der Versicherungskonzern Signal Iduna schaltet bestimmte Dienste zeitweise ab, um die Angriffsfläche für KI-gestützte Cyberangriffe zu verringern.",
+   "headline_en": "Signal Iduna shuts down systems to counter AI attacks",
+   "summary_en": "The insurance group Signal Iduna is temporarily disabling certain services to reduce the attack surface for AI-driven cyberattacks.",
+   "at": "2026-12-22T10:53:55.377Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-ki-governance-im-unternehmen-aufbauen-und-risiken-bewerten-2612-216424.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Governance im Unternehmen",
+   "summary_de": "Der Artikel beschreibt einen Workshop zum Aufbau von KI-Governance und zur Risikobewertung in Unternehmen. Diese Informationen sind primär für IT-Experten und Firmen relevant.",
+   "headline_en": "AI Governance in Companies",
+   "summary_en": "The article describes a workshop on establishing AI governance and risk assessment in companies. This information is primarily relevant for IT professionals and businesses.",
+   "at": "2026-12-22T10:54:59.977Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Shinyhunters-soll-Mord-an-Sicherheitsforscher-beauftragt-haben-11568896.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hacker-Gruppe soll Mord an Sicherheitsforscher geplant haben",
+   "summary_de": "Die Hackergruppe Shinyhunters soll aus dem Gefängnis heraus zwei Morde in Auftrag gegeben haben. Eines der Ziele war ein ehemaliger Mitarbeiter von Google.",
+   "headline_en": "Hacker group allegedly ordered murder of security researcher",
+   "summary_en": "The hacking group Shinyhunters allegedly ordered two murders from prison. One of the targets was a former employee of Google.",
+   "at": "2026-12-22T10:56:09.674Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple behebt Sicherheitslücke in iOS und iPadOS",
+   "summary_de": "Apple hat eine Sicherheitslücke geschlossen, die es Angreifern ermöglichte, Schadcode auf iPhones und iPads auszuführen. Sie sollten Ihr Gerät umgehend auf die neueste Version von iOS oder iPadOS aktualisieren.",
+   "headline_en": "Apple Patches Security Flaw in iOS and iPadOS",
+   "summary_en": "Apple has patched a vulnerability that could allow attackers to execute arbitrary code on iPhones and iPads. Users should update their devices to the latest version of iOS or iPadOS immediately.",
+   "at": "2026-12-22T10:57:25.511Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Microsoft meldet KI-gestützte Angriffe auf Ivanti-Anwendungen",
+   "summary_de": "Microsoft hat eine Kampagne namens Storm-3429 aufgedeckt, bei der KI genutzt wurde, um Zugangsdaten von Ivanti-Diensten zu missbrauchen. Dieser Vorfall betrifft primär technische Integrationen und Unternehmensanwendungen.",
+   "headline_en": "Microsoft reports AI-assisted attacks on Ivanti applications",
+   "summary_en": "Microsoft disclosed a campaign called Storm-3429 that uses AI to abuse credentials for Ivanti service principals. The attack primarily targets application integrations and enterprise tenants.",
+   "at": "2026-12-22T10:58:45.785Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "ClickDimensions nimmt Plattform wegen Hackerangriffs offline",
+   "summary_de": "Die Marketing-Plattform ClickDimensions wurde vorübergehend abgeschaltet, da Hacker Zugriff auf Anwendungsschlüssel von Kunden erhalten haben. Der Anbieter untersucht derzeit das Ausmaß der unbefugten Aktivitäten.",
+   "headline_en": "ClickDimensions takes platform offline following hacker attack",
+   "summary_en": "The marketing platform ClickDimensions has been taken offline after hackers gained access to customer application secrets. The company is currently investigating the extent of the unauthorized activity.",
+   "at": "2026-12-22T11:00:05.140Z",
    "model": "gemma4:12b"
   }
  }
