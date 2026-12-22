@@ -35,7 +35,12 @@ export async function runMessageScan(
   const layers: LayerResult[] = [];
   const push = (l: LayerResult) => {
     layers.push(l);
-    emit({ type: "layer", layer: l, preliminary: fuse(layers) });
+    emit({ type: "layer", layer: l, preliminary: result() });
+  };
+  // A message whose HTML could not be read is never "safe"; evidence against it stands.
+  const result = () => {
+    const f = fuse(layers);
+    return m.incomplete && f.verdict === "safe" ? { ...f, verdict: "unknown" as const, confidence: "low" as const } : f;
   };
 
   const content = analyzeMessageContent(m);
@@ -119,7 +124,7 @@ export async function runMessageScan(
     scannedAt: new Date().toISOString(),
     message: meta,
     links,
-    result: fuse(layers),
+    result: result(),
     layers,
     durationMs: Date.now() - started,
     version: "0.1.0-beta",
