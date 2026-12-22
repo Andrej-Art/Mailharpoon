@@ -4,6 +4,9 @@
 import { fetchFeed, type FeedItem } from "./feeds";
 import { NEWS_SOURCES } from "./sources";
 import { loadSummaries, type Summary } from "./summarize";
+import { anyOf, either, isSpace, stripEdges } from "@/lib/text/linear";
+
+const SPACE_OR_COLON = either(isSpace, anyOf(":"));
 
 export interface NewsItem extends FeedItem {
   sourceName: string;
@@ -54,7 +57,7 @@ export function pickCandidates(items: FeedItem[], now = Date.now()): FeedItem[] 
 
 /** Mastodon posts have no title: the text up to the first link or sentence end stands in for one. */
 export function shortTitle(text: string, max = 120): string {
-  const t = text.split(/\s*https?:\/\//)[0].replace(/#(\p{L}+)/gu, "$1").replace(/[\s:]+$/, "").trim();
+  const t = stripEdges(text.split(/\s*https?:\/\//)[0].replace(/#(\p{L}+)/gu, "$1"), null, SPACE_OR_COLON).trim();
   const first = t.match(/^.+?[.!?](?=\s|$)/u)?.[0] ?? t;
   return first.length <= max ? first : `${first.slice(0, max).replace(/\s+\S*$/, "")} …`;
 }

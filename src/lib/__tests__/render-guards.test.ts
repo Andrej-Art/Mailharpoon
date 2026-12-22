@@ -98,6 +98,19 @@ const redirecting = (how: "server" | "script" | "meta" | "form", to: string): Fi
       ? { body: html(`${TEXT}<script>location.href = "http://${to}/";</script>`) }
       : { body: html(TEXT, `<meta http-equiv="refresh" content="0;url=http://${to}/">`) };
 
+browser("a page that keeps the browser busy", () => {
+  it("counts as not read, and other pages go on", async () => {
+    const [a, b] = [host("busy"), host("fine")];
+    page(a, { body: html(`${TEXT}<script>addEventListener("load", () => setTimeout(() => { document.body.innerHTML += '<form><input type=password></form>'; for (;;); }, 50));</script>`) });
+    page(b, { body: html(TEXT) });
+    const start = Date.now();
+    const [busy, fine] = await Promise.all([a, b].map((h) => analyzeRender(parseTarget(`http://${h}/`))));
+    expect(busy).toMatchObject({ status: "error", note: "layer_failed" });
+    expect(fine.status).toBe("ok");
+    expect(Date.now() - start).toBeLessThan(24_000); // the time a scan gives the browser check
+  }, 40_000);
+});
+
 browser("navigation guard", () => {
   for (const how of ["server", "script", "meta", "form"] as const) {
     it(`a refused ${how} redirect never reaches its target`, async () => {
