@@ -74,7 +74,7 @@ Environment variables, or the options of the plugin (`api_key`, `url`, `language
 | `MAILHARPOON_API_KEY` | none | Personal key (`mh_live_…`), sent as a bearer token |
 | `MAILHARPOON_URL` | `https://mailharpoon.vercel.app` | Base address. Must be https unless it is on this machine (`localhost`, `127.0.0.1`), because the key travels with every request |
 | `MAILHARPOON_LANGUAGE` | `en` | `de` or `en`: language of the reasons |
-| `MAILHARPOON_DEPTH` | `deep` | `fast` reads only the address and never loads the page |
+| `MAILHARPOON_DEPTH` | `deep` | `fast` reads only the address and never loads the page; on hosting platforms it mostly answers `ask`. Keep `deep`, or set `MAILHARPOON_STRICT=1` for agents that run unattended |
 | `MAILHARPOON_ON_ERROR` | `ask` | `ask`, `deny` or `allow` when no check was possible. `allow` lets the call through and warns the person |
 | `MAILHARPOON_STRICT` | off | `1` turns `ask` into `deny` |
 | `MAILHARPOON_SKIP_HOSTS` | none | Comma-separated hosts that are not checked, subdomains included. An entry needs a dot, so a whole ending like `com` cannot be skipped. Endings where anyone can publish (`github.io`, `vercel.app` and similar) and endings of a whole country (`co.uk`) are ignored; list the site itself (`me.github.io`). The built-in list of such endings is a selection, not complete. Large hosts such as `google.com`, `microsoft.com` or `sharepoint.com` also host forms and shared files that are often used for phishing: listing them exempts those too |
