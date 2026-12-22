@@ -66,12 +66,15 @@ export interface RenderOptions {
   /**
    * Asked before every navigation of the main window after the first (server redirect, script, meta refresh, form). It
    * can only refuse: false, an error or no answer within navigationCheckMs stops the navigation before the target is
-   * contacted.
+   * contacted. Frames are asked for too, the first navigation included; every station of a server redirect is a
+   * navigation of its own. `main` is true for the main window.
    */
-  allowNavigation?: (next: string, from: string) => boolean | Promise<boolean>;
+  allowNavigation?: (next: string, from: string, main: boolean) => boolean | Promise<boolean>;
   navigationCheckMs?: number;
   /** Requests to these hosts (e.g. a fixed list of advertising and analytics hosts) are not made. */
-  blockHost?: (host: string) => boolean;
+  blockHost?: (host: string, navigation: boolean) => boolean;
+  /** Which frames are asked for password fields, by their host; without it all are. Nothing else is read from frames. */
+  countFrame?: (host: string) => boolean;
   /** Also inspect the HTML of the last main document as the server sent it (serverPage). Kept in memory only. */
   keepServerHtml?: boolean;
   /** Report reservations against text and data mining (reserved). */
@@ -170,7 +173,7 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
       if (ok && opts.blockHost) {
         try {
           const u = new URL(r.url());
-          if (/^https?:$/.test(u.protocol) && opts.blockHost(u.hostname.toLowerCase().replace(/\.$/, ""))) ok = false;
+          if (/^https?:$/.test(u.protocol) && opts.blockHost(u.hostname.toLowerCase().replace(/\.$/, ""), r.isNavigationRequest())) ok = false;
         } catch {
           ok = false;
         }
@@ -194,7 +197,7 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
       if (ok && asked) {
         const next = r.url();
         const from = lastNavigation;
-        const ask = Promise.resolve().then(() => opts.allowNavigation!(next, from)).then((v) => v === true, () => false);
+        const ask = Promise.resolve().then(() => opts.allowNavigation!(next, from, mainNavigation)).then((v) => v === true, () => false);
         void within(opts.navigationCheckMs ?? 10_000, ask, false).then((allowed) => {
           if (allowed && mainNavigation) lastNavigation = next;
           if (!allowed && mainNavigation) navigationRefused = true;
@@ -281,7 +284,7 @@ async function look(t: ParsedTarget, fetched: LayerResult<PageData> | undefined,
     let passwordFields = 0;
     let silentFrames = 0;
     // Empty frames can hold an evaluation for 30 s, so only loaded frames count, all asked at once within one budget.
-    const frames = page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url())).slice(0, 10);
+    const frames = page.frames().filter((f) => !f.detached && /^https?:/i.test(f.url()) && (f === page.mainFrame() || !opts.countFrame || opts.countFrame(hostOf(f.url())))).slice(0, 10);
     const inFrame = (els: Element[]) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length;
     for (const found of await Promise.all(frames.map((f) => within<number | null>(FRAMES_MS, f.$$eval('input[type="password"]', inFrame).catch(() => 0), null)))) {
       if (found === null) silentFrames++;

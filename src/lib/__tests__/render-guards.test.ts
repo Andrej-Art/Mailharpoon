@@ -187,6 +187,49 @@ browser("navigation guard", () => {
     }
   }, 90_000);
 
+  it("asks at every station of a server redirect, in the main window and in a frame", async () => {
+    // Each chain has four stations; the third is refused, so neither it nor the fourth is contacted.
+    const chain = () => Array.from({ length: 4 }, () => host("station"));
+    const [inMain, inFrame, inImage] = [chain(), chain(), chain()];
+    for (const c of [inMain, inFrame, inImage]) c.forEach((h, i) => page(h, i < 3 ? { status: 302, headers: { location: `http://${c[i + 1]}/` }, body: "" } : { body: html(TEXT) }));
+    const parent = host("parent");
+    page(parent, { body: html(`${TEXT}<iframe src="http://${inFrame[0]}/"></iframe><img src="http://${inImage[0]}/">`) });
+    const asked: string[] = [];
+    const refused = new Set([inMain[2], inFrame[2]]);
+    const opts = {
+      allowNavigation: (next: string, _from: string, main: boolean) => (asked.push(`${main ? "main" : "frame"} ${new URL(next).hostname}`), !refused.has(new URL(next).hostname)),
+      blockHost: (h: string, navigation: boolean) => !navigation && h === inImage[2],
+    };
+    const r = await analyzeRender(parseTarget(`http://${inMain[0]}/`), undefined, opts);
+    expect(r.data?.navigationRefused === true || r.note === "navigation_refused").toBe(true);
+    expect(await analyzeRender(parseTarget(`http://${parent}/`), undefined, opts)).toMatchObject({ status: "ok", data: { navigationRefused: false } });
+    expect(asked).toEqual([`main ${inMain[1]}`, `main ${inMain[2]}`, `frame ${inFrame[0]}`, `frame ${inFrame[1]}`, `frame ${inFrame[2]}`]);
+    for (const c of [inMain, inFrame, inImage]) expect(c.map((h) => state.hits.get(h) ?? 0)).toEqual([1, 1, 0, 0]);
+  }, 90_000);
+
+  it("a frame of another website changes nothing that is measured, and may redirect while the main window may not", async () => {
+    const [a, frame, target, moved] = [host("page"), host("frame"), host("target"), host("moved")];
+    page(target, { body: html('<title>frame</title><form><input type="password"></form><a href="/x">frame text</a>') });
+    page(frame, redirecting("server", target));
+    page(a, { body: html(`${TEXT}<iframe src="http://${frame}/"></iframe>`) });
+    page(moved, redirecting("script", target));
+    const mainOnly = { allowNavigation: (_n: string, _f: string, main: boolean) => !main, countFrame: () => false, keepServerHtml: true };
+    const read = async (h: string, opts: Parameters<typeof analyzeRender>[2]) => analyzeRender(parseTarget(`http://${h}/`), undefined, opts);
+    const [strict, open] = [await read(a, mainOnly), await read(a, { ...mainOnly, allowNavigation: () => true })];
+    expect(state.hits.get(target)).toBe(2); // the frame's redirect was followed both times
+    for (const r of [strict, open]) expect(r).toMatchObject({ status: "ok", data: { passwordFields: 0, navigationRefused: false } });
+    expect(strict.data!.page.modelFeatures?.length).toBeGreaterThan(0);
+    expect(strict.data!.page).toEqual(open.data!.page);
+    expect(strict.data!.serverPage).toEqual(open.data!.serverPage);
+    expect(strict.signals).toEqual(open.signals);
+    expect(strict.data!.page.textSample).not.toContain("frame text");
+    // Without countFrame the field in the frame counts, as in the live check.
+    expect((await read(a, {})).data?.passwordFields).toBe(1);
+    const refused = await read(moved, mainOnly);
+    expect(refused.data?.navigationRefused === true || refused.note === "navigation_refused").toBe(true);
+    expect(state.hits.get(target)).toBe(3);
+  }, 90_000);
+
   it("without options a redirect is followed as before", async () => {
     const [a, b] = [host("from"), host("to")];
     page(a, redirecting("server", b));
