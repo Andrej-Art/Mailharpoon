@@ -60,7 +60,10 @@ export interface RenderOptions {
   waitOutGate?: boolean;
   /** Service workers neither run nor answer requests, so a page cannot fetch behind the request checks. */
   bypassServiceWorker?: boolean;
-  /** No new window or tab opens (window.open, target=_blank); only the main window loads. */
+  /**
+   * New windows and tabs reach no host: the egress proxy contacts only hosts whose requests the checks of the main
+   * window let through (as with allowNavigation), so a window opened by any means stays without network.
+   */
   noNewWindows?: boolean;
   /** At most this many bytes per page over the network; further requests are refused (truncated is set). */
   maxBytes?: number;
@@ -86,8 +89,12 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       return "";
     }
   };
-  const proxyGated = Boolean(opts.allowNavigation);
-  const proxy = await startEgressProxy(proxyGated ? { allowHost: (h) => released.has(h) } : {});
+  const proxyGated = Boolean(opts.allowNavigation || opts.noNewWindows);
+  const proxy = await startEgressProxy({
+    ...(proxyGated ? { allowHost: (h: string) => released.has(h) } : {}),
+    // The byte budget is counted at the proxy, over everything the page loads (frames included).
+    ...(opts.maxBytes ? { maxBytes: opts.maxBytes } : {}),
+  });
   let lease: Lease | null = null;
   let stage = "launch";
   try {
@@ -101,24 +108,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
     if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
-    if (opts.noNewWindows) {
-      // Before any script of the page: window.open does nothing, and links and forms stay in the main window.
-      await page.evaluateOnNewDocument(() => {
-        window.open = () => null;
-        document.addEventListener("click", (e) => {
-          const a = (e.target as Element | null)?.closest?.("a[target],form[target]");
-          if (a) a.removeAttribute("target");
-        }, true);
-      });
-    }
-    let bytes = 0;
     let truncated = false;
-    if (opts.maxBytes) {
-      await cdp.send("Network.enable").catch(() => {});
-      cdp.on("Network.dataReceived", (e: { encodedDataLength?: number; dataLength?: number }) => {
-        bytes += e.encodedDataLength || e.dataLength || 0;
-      });
-    }
 
     let requests = 0;
     let navigations = 0;
@@ -128,7 +118,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     page.on("request", (r) => {
       requests++;
       let ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
-      if (ok && opts.maxBytes && bytes > opts.maxBytes) {
+      if (ok && opts.maxBytes && proxy.bytes() > opts.maxBytes) {
         ok = false;
         truncated = true;
       }
@@ -235,7 +225,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       page: rendered,
     };
     if (opts.allowNavigation) data.navigationRefused = navigationRefused;
-    if (opts.maxBytes) data.truncated = truncated;
+    if (opts.maxBytes) data.truncated = truncated || proxy.bytes() > opts.maxBytes;
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
     if (opts.keepServerHtml) {
       const serverHtml = main.html ? await within(2000, main.html, "") : "";

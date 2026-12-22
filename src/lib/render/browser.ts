@@ -55,10 +55,15 @@ export interface BrowserConfig {
   noSpeculation?: boolean;
 }
 let config: BrowserConfig = {};
-export function configureBrowser(next: BrowserConfig): void {
+// One change at a time: a second call waits until the browser of the first is closed, so none is left running.
+let configuring: Promise<void> = Promise.resolve();
+export function configureBrowser(next: BrowserConfig): Promise<void> {
   if (next.userAgent !== undefined && !/^[\x20-\x7e]{1,256}$/.test(next.userAgent)) throw new Error("user agent: printable ASCII, at most 256 characters");
-  config = { ...next };
-  void restartBrowser();
+  configuring = configuring.then(async () => {
+    config = { ...next };
+    await restartBrowser();
+  });
+  return configuring;
 }
 /** The user agent set with configureBrowser, if any; pages use it instead of their default. */
 export const configuredUserAgent = (): string | undefined => config.userAgent;
@@ -68,6 +73,9 @@ export async function restartBrowser(): Promise<void> {
   browserP = null;
   await p?.then((b) => b.close()).catch(() => {});
 }
+/** Browsers this process has started and not yet seen close (for tests: none may be left behind). */
+let open = 0;
+export const openBrowsers = () => open;
 const configArgs = () => [
   ...(config.userAgent ? [`--user-agent=${config.userAgent}`] : []),
   ...(config.noSpeculation ? ["--disable-features=Prerender2,SpeculationRulesPrefetchFuture,NoStatePrefetch", "--dns-prefetch-disable"] : []),
@@ -78,6 +86,13 @@ let active = 0;
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
 async function launch(proxy: string): Promise<Browser> {
+  const b = await start(proxy);
+  open++;
+  b.once("disconnected", () => open--);
+  return b;
+}
+
+async function start(proxy: string): Promise<Browser> {
   const args = [`--proxy-server=${proxy}`, ...HARDENING, ...configArgs()];
   if (serverless()) {
     const chromium = (await import("@sparticuz/chromium")).default;
@@ -110,8 +125,10 @@ export async function acquireBrowser(proxy: string): Promise<Lease> {
   active++;
   if (!browserP) {
     // The shared browser's own default points at a closed port, so nothing leaves unproxied.
-    browserP = launch(CLOSED_PROXY);
-    browserP.then((b) => b.on("disconnected", () => (browserP = null))).catch(() => (browserP = null));
+    const p = launch(CLOSED_PROXY);
+    browserP = p;
+    // Only this browser's own end clears the slot: an older browser closing late must not drop a newer one.
+    p.then((b) => b.on("disconnected", () => browserP === p && (browserP = null))).catch(() => browserP === p && (browserP = null));
   }
   try {
     const browser = await browserP;

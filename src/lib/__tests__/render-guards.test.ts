@@ -2,7 +2,7 @@ import http from "node:http";
 import net from "node:net";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { analyzeRender } from "@/lib/analyzers/render";
-import { configureBrowser } from "@/lib/render/browser";
+import { configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
 /**
@@ -23,8 +23,9 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
   return {
     ...original,
     // Answers like the real proxy, including its allowHost gate (asked before anything is contacted).
-    startEgressProxy: async (opts: { allowHost?: (host: string) => boolean } = {}) => {
+    startEgressProxy: async (opts: { allowHost?: (host: string) => boolean; maxBytes?: number } = {}) => {
       const sockets = new Set<net.Socket>();
+      let bytes = 0;
       const server = http.createServer((req, res) => {
         let host = "";
         try {
@@ -38,6 +39,8 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         const f = state.fixtures.get(host);
         if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
+        bytes += Buffer.byteLength(f.body ?? "");
+        if (opts.maxBytes && bytes > opts.maxBytes) return void res.destroy(); // as the real proxy cuts the upstream
         res.end(f.body ?? "");
       });
       server.on("connection", (s) => {
@@ -51,7 +54,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         url: `http://127.0.0.1:${port}`,
         blocked: () => 0,
         token: "tester",
-        bytes: () => 0,
+        bytes: () => bytes,
         close: () =>
           new Promise<void>((resolve) => {
             for (const s of sockets) s.destroy();
@@ -210,6 +213,47 @@ browser("blocked hosts, server HTML and reservations", () => {
   }, 90_000);
 });
 
+// Ways a page opens a new window, as a page script could try them. With noNewWindows none reaches a new host.
+const windows: [string, (to: string) => string][] = [
+  ["window.open", (to) => `<script>window.open("http://${to}/");</script>`],
+  ["requestSubmit with a target", (to) => `<form id="f" target="_blank" action="http://${to}/"></form><script>document.getElementById("f").requestSubmit();</script>`],
+  ["a button with formtarget", (to) => `<form action="http://${to}/"><button id="b" formtarget="_blank">go</button></form><script>document.getElementById("b").click();</script>`],
+  ["a link clicked without being in the document", (to) => `<script>const a = document.createElement("a"); a.href = "http://${to}/"; a.target = "_blank"; a.click();</script>`],
+  ["base target", (to) => `<base target="_blank"><a id="l" href="http://${to}/">x</a><script>document.getElementById("l").click();</script>`],
+  ["a link in a shadow root", (to) => `<div id="h"></div><script>const r = document.getElementById("h").attachShadow({ mode: "closed" }); r.innerHTML = '<a href="http://${to}/" target="_blank">x</a>'; r.querySelector("a").click();</script>`],
+  ["a click whose propagation is stopped", (to) => `<a id="l" href="http://${to}/" target="_blank" onclick="event.stopImmediatePropagation()">x</a><script>document.getElementById("l").click();</script>`],
+  ["a ctrl-click", (to) => `<a id="l" href="http://${to}/">x</a><script>document.getElementById("l").dispatchEvent(new MouseEvent("click", { bubbles: true, ctrlKey: true }));</script>`],
+  ["a POST into a named window", (to) => `<form id="f" method="post" target="named" action="http://${to}/"></form><script>document.getElementById("f").submit();</script>`],
+  ["area target", (to) => `<map name="m"><area id="ar" shape="rect" coords="0,0,10,10" href="http://${to}/" target="_blank"></map><img usemap="#m" width="10" height="10"><script>document.getElementById("ar").click();</script>`],
+  ["link rel=prefetch", (to) => `<link rel="prefetch" href="http://${to}/">`],
+  ["link rel=prerender", (to) => `<link rel="prerender" href="http://${to}/">`],
+];
+
+browser("new windows are blocked at the proxy", () => {
+  for (const [name, body] of windows) {
+    it(`does not reach a new host: ${name}`, async () => {
+      const [a, b] = [host("opener"), host("target")];
+      page(a, { body: html(`${TEXT}${body(b)}`) });
+      page(b, { body: html(TEXT) });
+      await analyzeRender(parseTarget(`http://${a}/`), undefined, { noNewWindows: true });
+      await new Promise((r) => setTimeout(r, 1500));
+      expect(state.hits.get(b) ?? 0).toBe(0);
+    }, 90_000);
+  }
+
+  it("a normal page still loads its image, redirected image and frame", async () => {
+    const [a, img, hop, img2, frame] = [host("page"), host("img"), host("hop"), host("img"), host("frame")];
+    page(img, { type: "image/gif", body: "GIF89a" });
+    page(hop, { status: 302, headers: { location: `http://${img2}/p.gif` }, body: "" });
+    page(img2, { type: "image/gif", body: "GIF89a" });
+    page(frame, { body: html(TEXT) });
+    page(a, { body: html(`${TEXT}<img src="http://${img}/p.gif"><img src="http://${hop}/p.gif"><iframe src="http://${frame}/"></iframe>`) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { noNewWindows: true });
+    await new Promise((r) => setTimeout(r, 500));
+    for (const h of [img, hop, img2, frame]) expect(state.hits.get(h) ?? 0, h).toBeGreaterThan(0);
+  }, 90_000);
+});
+
 browser("hardening for feature collection", () => {
   it("no new window opens", async () => {
     const [a, b] = [host("opener"), host("popup")];
@@ -232,9 +276,26 @@ browser("hardening for feature collection", () => {
 
 // Last, on its own: it restarts the shared browser with a start option, then puts it back.
 describe.skipIf(!probe)("browser-wide user agent", () => {
+  it("changes in a row leave no browser behind", async () => {
+    const scan = async () => {
+      const a = host("cfg");
+      page(a, { body: html(TEXT) });
+      await analyzeRender(parseTarget(`http://${a}/`));
+    };
+    const changes = [configureBrowser({ noSpeculation: true })];
+    await scan();
+    changes.push(configureBrowser({ noSpeculation: false }), configureBrowser({ noSpeculation: true }));
+    await scan();
+    changes.push(configureBrowser({}));
+    await Promise.all(changes);
+    await scan();
+    await new Promise((r) => setTimeout(r, 500));
+    expect(openBrowsers()).toBe(1); // the one in use, no orphan
+  }, 90_000);
+
   it("every request carries it, subresources too", async () => {
     const ua = "Mozilla/5.0 (compatible; test-collector/1.0)";
-    configureBrowser({ userAgent: ua });
+    await configureBrowser({ userAgent: ua });
     try {
       const [a, sub] = [host("ua"), host("uasub")];
       page(sub, { type: "image/gif", body: "GIF89a" });
@@ -242,7 +303,7 @@ describe.skipIf(!probe)("browser-wide user agent", () => {
       await analyzeRender(parseTarget(`http://${a}/`));
       expect(state.agents.get(sub)).toContain("test-collector/1.0");
     } finally {
-      configureBrowser({});
+      await configureBrowser({});
     }
   }, 90_000);
 });
