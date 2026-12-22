@@ -8,6 +8,7 @@ import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
 import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
+import { headersReserved } from "./page-flags";
 import { isUserContentHost, popularRankOfHost } from "./reputation";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget, type ParsedTarget } from "./url";
@@ -26,6 +27,35 @@ export interface RenderData {
   requests: number;
   blockedRequests: number;
   page: PageData;
+  /** With keepServerHtml: the same inspection on the HTML the server sent for the last main document, before any script ran. */
+  serverPage?: PageData;
+  /** With allowNavigation: a navigation of the main window was refused, so the page shown is where it stopped. */
+  navigationRefused?: boolean;
+  /** With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. */
+  reserved?: boolean;
+}
+
+/**
+ * Options for batch runs that collect features; all off by default, so the live scan is unchanged.
+ */
+export interface RenderOptions {
+  /**
+   * Asked before every navigation of the main window after the first (server redirect, script, meta refresh, form). It
+   * can only refuse: false, an error or no answer within navigationCheckMs stops the navigation before the target is
+   * contacted.
+   */
+  allowNavigation?: (next: string, from: string) => boolean | Promise<boolean>;
+  navigationCheckMs?: number;
+  /** Requests to these hosts (e.g. a fixed list of advertising and analytics hosts) are not made. */
+  blockHost?: (host: string) => boolean;
+  /** Also inspect the HTML of the last main document as the server sent it (serverPage). Kept in memory only. */
+  keepServerHtml?: boolean;
+  /** Report reservations against text and data mining (reserved). */
+  checkReservations?: boolean;
+  /** false: no screenshot. */
+  screenshot?: boolean;
+  /** false: do not wait out a "verifying your browser" screen (no reload either way). */
+  waitOutGate?: boolean;
 }
 
 const MAX_REQUESTS = 250;
@@ -34,11 +64,22 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const within = <T,>(ms: number, p: Promise<T>, fallback: T) => Promise.race([p, sleep(ms).then(() => fallback)]);
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 
-export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>): Promise<LayerResult<RenderData>> {
+export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageData>, opts: RenderOptions = {}): Promise<LayerResult<RenderData>> {
   const start = Date.now();
   if (!renderEnabled()) return { layer: "render", status: "skipped", ms: 0, signals: [], note: "unavailable" };
 
-  const proxy = await startEgressProxy();
+  // With the navigation question, the proxy reaches only hosts that the request checks below released, so new windows,
+  // frames and prefetches cannot pass by the question.
+  const released = new Set<string>();
+  const hostOf = (u: string) => {
+    try {
+      return new URL(u).hostname.toLowerCase().replace(/\.$/, "");
+    } catch {
+      return "";
+    }
+  };
+  const proxyGated = Boolean(opts.allowNavigation);
+  const proxy = await startEgressProxy(proxyGated ? { allowHost: (h) => released.has(h) } : {});
   let lease: Lease | null = null;
   let stage = "launch";
   try {
@@ -53,17 +94,58 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
 
     let requests = 0;
+    let navigations = 0;
+    let navigationRefused = false;
+    let lastNavigation = t.href;
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       requests++;
-      const ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
-      (ok ? r.continue() : r.abort()).catch(() => {});
+      let ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
+      if (ok && opts.blockHost) {
+        try {
+          const u = new URL(r.url());
+          if (/^https?:$/.test(u.protocol) && opts.blockHost(u.hostname.toLowerCase().replace(/\.$/, ""))) ok = false;
+        } catch {
+          ok = false;
+        }
+      }
+      // Gated (see the proxy above): no prefetch of pages the visitor did not open. Chromium reports <link rel=prefetch>
+      // as "other" (like the favicon), so such requests go only to a host already released.
+      if (ok && proxyGated && ["prefetch", "other"].includes(r.resourceType()) && !released.has(hostOf(r.url()))) ok = false;
+      // Every request that is let through releases its host at the proxy; nothing else reaches the network.
+      const pass = () => {
+        if (proxyGated) released.add(hostOf(r.url()));
+        return r.continue();
+      };
+      const mainNavigation = r.isNavigationRequest() && r.frame() === page.mainFrame();
+      // With the navigation question, every later navigation of the main window and every navigation of a frame is
+      // asked first; anything but true refuses it.
+      const asked = Boolean(opts.allowNavigation) && r.isNavigationRequest() && (!mainNavigation || navigations++ > 0);
+      if (ok && asked) {
+        const next = r.url();
+        const from = lastNavigation;
+        const ask = Promise.resolve().then(() => opts.allowNavigation!(next, from)).then((v) => v === true, () => false);
+        void within(opts.navigationCheckMs ?? 10_000, ask, false).then((allowed) => {
+          if (allowed && mainNavigation) lastNavigation = next;
+          if (!allowed && mainNavigation) navigationRefused = true;
+          return allowed ? pass() : r.abort("blockedbyclient");
+        }).catch(() => {});
+        return;
+      }
+      (ok ? pass() : r.abort()).catch(() => {});
     });
     // The main document as it last arrived: after a timeout of goto, its status and type still tell
     // whether the page that is on screen came with a 2xx HTML answer.
-    const main: { doc: { status: number; type: string } | null } = { doc: null };
+    const main: { doc: { status: number; type: string } | null; headers: Record<string, string>; html: Promise<string> | null } = {
+      doc: null, headers: {}, html: null,
+    };
     page.on("response", (r) => {
-      if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
+      if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) {
+        main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
+        main.headers = r.headers();
+        // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
+        if (opts.keepServerHtml && (r.status() < 300 || r.status() >= 400)) main.html = r.text().then((x) => x.slice(0, MAX_HTML), () => "");
+      }
     });
     page.on("dialog", (d) => d.dismiss().catch(() => {}));
     page.on("popup", (p) => p?.close().catch(() => {}));
@@ -79,13 +161,15 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     await page.waitForNetworkIdle({ idleTime: 500, timeout: left(1500) }).catch(() => {});
     // Kits put a fake "verifying your browser" screen in front of the login. Wait it out once.
     const gated = await within(1000, page.evaluate(() => document.body?.innerText.slice(0, 2000) ?? "").then((x) => GATE_RE.test(x)), false).catch(() => false);
-    if (gated && left(9999) > 3000) {
+    if (gated && opts.waitOutGate !== false && left(9999) > 3000) {
       await sleep(left(5500) - 1000);
       await page.waitForNetworkIdle({ idleTime: 500, timeout: left(1500) }).catch(() => {});
     }
 
     const finalUrl = page.url();
     // A plain http target the proxy refused shows the proxy's 403, not the page.
+    // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
+    if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
     if (!/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "not_loaded" };
 
     const html = (await within(2000, page.content(), "")).slice(0, MAX_HTML);
@@ -96,7 +180,9 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
         passwordFields += await within(800, frame.$$eval('input[type="password"]', (els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length), 0);
       } catch {}
     }
-    const shot = await within(2500, page.screenshot({ type: "jpeg", quality: 55, encoding: "base64", optimizeForSpeed: true, captureBeyondViewport: false }), null).catch(() => null);
+    const shot = opts.screenshot === false
+      ? null
+      : await within(2500, page.screenshot({ type: "jpeg", quality: 55, encoding: "base64", optimizeForSpeed: true, captureBeyondViewport: false }), null).catch(() => null);
 
     const finalDomain = reg(finalUrl) || t.registrable;
     const rendered: PageData = { ...emptyPageData(finalUrl, finalDomain) };
@@ -117,6 +203,17 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       blockedRequests: proxy.blocked(),
       page: rendered,
     };
+    if (opts.allowNavigation) data.navigationRefused = navigationRefused;
+    if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
+    if (opts.keepServerHtml) {
+      const serverHtml = main.html ? await within(2000, main.html, "") : "";
+      if (serverHtml) {
+        const served: PageData = { ...emptyPageData(finalUrl, finalDomain), fetched: true, status: main.doc?.status ?? null };
+        inspectHtml(serverHtml, finalUrl, t, served);
+        if (opts.checkReservations && served.metaReserved) data.reserved = true;
+        data.serverPage = served;
+      }
+    }
     return { layer: "render", status: "ok", ms: Date.now() - start, signals: renderSignals(t, fetched, data, found), data };
   } catch (e) {
     // Server log only; the report just says the check was unavailable.

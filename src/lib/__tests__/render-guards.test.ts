@@ -1,0 +1,209 @@
+import http from "node:http";
+import net from "node:net";
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { analyzeRender } from "@/lib/analyzers/render";
+import { parseTarget } from "@/lib/analyzers/url";
+
+/**
+ * The options of the browser check for feature collection (render.ts, RenderOptions), with a real Chromium: the
+ * question before every navigation of the main window, hosts that are not contacted, the server's HTML next to the
+ * rendered one, and reservations. Without options the check behaves as before.
+ *
+ * Nothing leaves the machine: the egress proxy is replaced by a local one that answers by host name with fixed pages
+ * and records which hosts were asked. Without a usable Chrome or Chromium the cases are skipped with a message, as in
+ * render-browser.test.ts (CHROME_PATH; RENDER_BROWSER_TESTS=require turns that into a failure).
+ */
+
+type Fixture = { status?: number; type?: string; body?: string; headers?: Record<string, string> };
+const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>() }));
+
+vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/lib/net/egress-proxy")>();
+  return {
+    ...original,
+    // Answers like the real proxy, including its allowHost gate (asked before anything is contacted).
+    startEgressProxy: async (opts: { allowHost?: (host: string) => boolean } = {}) => {
+      const sockets = new Set<net.Socket>();
+      const server = http.createServer((req, res) => {
+        let host = "";
+        try {
+          host = new URL(req.url ?? "").hostname;
+        } catch {
+          // not a proxy request
+        }
+        if (opts.allowHost && !opts.allowHost(host)) return void res.writeHead(403, { "x-egress-blocked": "tester" }).end();
+        state.hits.set(host, (state.hits.get(host) ?? 0) + 1);
+        const f = state.fixtures.get(host);
+        if (!f) return void res.writeHead(404, { "content-type": "text/plain" }).end("no fixture");
+        res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
+        res.end(f.body ?? "");
+      });
+      server.on("connection", (s) => {
+        sockets.add(s);
+        s.on("close", () => sockets.delete(s));
+        s.on("error", () => {});
+      });
+      await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+      const { port } = server.address() as net.AddressInfo;
+      return {
+        url: `http://127.0.0.1:${port}`,
+        blocked: () => 0,
+        token: "tester",
+        bytes: () => 0,
+        close: () =>
+          new Promise<void>((resolve) => {
+            for (const s of sockets) s.destroy();
+            server.close(() => resolve());
+          }),
+      };
+    },
+  };
+});
+
+const html = (body: string, head = "") => `<!doctype html><html><head><title>t</title>${head}</head><body>${body}</body></html>`;
+const TEXT = "<p>Welcome to this page, there is plenty of text here.</p>";
+let counter = 0;
+const host = (name: string) => `${name}${++counter}.example`;
+const page = (h: string, f: Fixture) => state.fixtures.set(h, f);
+
+const probe = await (async () => {
+  try {
+    const h = host("probe");
+    page(h, { body: html(TEXT) });
+    return Boolean((await analyzeRender(parseTarget(`http://${h}/`))).data?.page.content);
+  } catch {
+    return false;
+  }
+})();
+if (!probe) {
+  const why = "render-guards: no usable Chrome or Chromium here; the browser cases are NOT run (set CHROME_PATH, or RENDER_BROWSER_TESTS=require to fail instead).";
+  console.warn(why);
+  if (process.env.RENDER_BROWSER_TESTS === "require") describe("render-guards", () => it("has a usable browser", () => expect.fail(why)));
+}
+const browser = probe ? describe.concurrent : describe.skip;
+afterAll(() => state.fixtures.clear());
+
+// A page that sends the visitor on to `to` by the given means.
+const redirecting = (how: "server" | "script" | "meta" | "form", to: string): Fixture =>
+  how === "form"
+    ? { body: html(`${TEXT}<form id="f" method="get" action="http://${to}/"></form><script>document.getElementById("f").submit();</script>`) }
+    : how === "server"
+    ? { status: 302, headers: { location: `http://${to}/` }, body: "" }
+    : how === "script"
+      ? { body: html(`${TEXT}<script>location.href = "http://${to}/";</script>`) }
+      : { body: html(TEXT, `<meta http-equiv="refresh" content="0;url=http://${to}/">`) };
+
+browser("navigation guard", () => {
+  for (const how of ["server", "script", "meta", "form"] as const) {
+    it(`a refused ${how} redirect never reaches its target`, async () => {
+      const [a, b] = [host("from"), host("to")];
+      page(a, redirecting(how, b));
+      page(b, { body: html(TEXT) });
+      const asked: [string, string][] = [];
+      const r = await analyzeRender(parseTarget(`http://${a}/`), undefined, {
+        allowNavigation: (next, from) => (asked.push([next, from]), false),
+      });
+      expect(state.hits.get(b) ?? 0).toBe(0);
+      // Either the page stays where it was (flag) or the browser shows its error page (note).
+      expect(r.data?.navigationRefused === true || r.note === "navigation_refused").toBe(true);
+      expect(asked[0]?.[0].startsWith(`http://${b}/`)).toBe(true); // a GET form adds "?"
+    }, 90_000);
+  }
+
+  // Other ways a page reaches another address: they must not get past the question either.
+  const sideways: [string, (to: string) => string][] = [
+    ["window.open", (to) => `${TEXT}<script>window.open("http://${to}/");</script>`],
+    ["a scripted click on a link with target=_blank", (to) => `${TEXT}<a id="l" href="http://${to}/" target="_blank">x</a><script>document.getElementById("l").click();</script>`],
+    ["a form with target=_blank", (to) => `${TEXT}<form id="f" method="get" target="_blank" action="http://${to}/"></form><script>document.getElementById("f").submit();</script>`],
+    ["a frame", (to) => `${TEXT}<iframe src="http://${to}/" width="100" height="100"></iframe>`],
+    ["link rel=prefetch", (to) => `${TEXT}<link rel="prefetch" href="http://${to}/">`],
+    ["speculation rules", (to) => `${TEXT}<script type="speculationrules">{"prerender":[{"source":"list","urls":["http://${to}/"]}],"prefetch":[{"source":"list","urls":["http://${to}/x"]}]}</script>`],
+  ];
+  for (const [name, body] of sideways) {
+    it(`${name} does not reach another address when every navigation is refused`, async () => {
+      const [a, b] = [host("from"), host("side")];
+      page(a, { body: html(body(b)) });
+      page(b, { body: html(TEXT) });
+      await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => false });
+      await new Promise((r) => setTimeout(r, 1500)); // late popups and prerenders
+      expect(state.hits.get(b) ?? 0).toBe(0);
+    }, 90_000);
+  }
+
+  it("a normal page still loads all its parts when navigations are allowed", async () => {
+    const [a, img, hop, img2, frame] = [host("page"), host("img"), host("hop"), host("img"), host("frame")];
+    page(img, { type: "image/gif", body: "GIF89a" });
+    page(hop, { status: 302, headers: { location: `http://${img2}/p.gif` }, body: "" });
+    page(img2, { type: "image/gif", body: "GIF89a" });
+    page(frame, { body: html(TEXT) });
+    page(a, { body: html(`${TEXT}<img src="http://${img}/p.gif"><img src="http://${hop}/p.gif"><iframe src="http://${frame}/"></iframe>`) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => true });
+    await new Promise((r) => setTimeout(r, 500));
+    for (const h of [img, hop, img2, frame]) expect(state.hits.get(h) ?? 0, h).toBeGreaterThan(0);
+  }, 90_000);
+
+  it("limit: a new window to a host the page already loaded from is not stopped by the gate", async () => {
+    // The gate stops hosts the page has not released; a window to the page's own host reaches a host already contacted.
+    const a = host("own");
+    page(a, { body: html(`${TEXT}<script>if (!location.search) window.open("http://${a}/?popup=1");</script>`) });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => false });
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(state.hits.get(a) ?? 0).toBeGreaterThanOrEqual(1);
+  }, 90_000);
+
+  it("an allowed redirect is followed; an error or no answer refuses", async () => {
+    const [a, b] = [host("from"), host("to")];
+    page(a, redirecting("server", b));
+    page(b, { body: html(TEXT) });
+    const ok = await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => true });
+    expect(ok.data?.finalUrl).toBe(`http://${b}/`);
+    expect(ok.data?.navigationRefused).toBe(false);
+    for (const allowNavigation of [() => { throw new Error("no"); }, () => new Promise<boolean>(() => {})]) {
+      const [c, d] = [host("from"), host("to")];
+      page(c, redirecting("server", d));
+      page(d, { body: html(TEXT) });
+      const r = await analyzeRender(parseTarget(`http://${c}/`), undefined, { allowNavigation, navigationCheckMs: 500 });
+      expect(state.hits.get(d) ?? 0).toBe(0);
+      expect(r.data?.navigationRefused === true || r.note === "navigation_refused").toBe(true);
+    }
+  }, 90_000);
+
+  it("without options a redirect is followed as before", async () => {
+    const [a, b] = [host("from"), host("to")];
+    page(a, redirecting("server", b));
+    page(b, { body: html(TEXT) });
+    const r = await analyzeRender(parseTarget(`http://${a}/`));
+    expect(r.data?.finalUrl).toBe(`http://${b}/`);
+    expect(r.data?.navigationRefused).toBeUndefined();
+    expect(r.data?.serverPage).toBeUndefined();
+  }, 90_000);
+});
+
+browser("blocked hosts, server HTML and reservations", () => {
+  it("a blocked host is not contacted", async () => {
+    const [a, tracker] = [host("site"), host("tracker")];
+    page(a, { body: html(`${TEXT}<img src="http://${tracker}/pixel.gif" width="1" height="1">`) });
+    page(tracker, { type: "image/gif", body: "GIF89a" });
+    await analyzeRender(parseTarget(`http://${a}/`), undefined, { blockHost: (h) => h === tracker });
+    expect(state.hits.get(tracker) ?? 0).toBe(0);
+  }, 90_000);
+
+  it("the server's HTML is inspected next to the rendered page", async () => {
+    const a = host("kit");
+    page(a, { body: html(`${TEXT}<div id="x"></div><script>document.getElementById("x").innerHTML = '<form><input type="password" name="p"></form>';</script>`) });
+    const r = await analyzeRender(parseTarget(`http://${a}/`), undefined, { keepServerHtml: true, screenshot: false });
+    expect(r.data?.page.forms.some((f) => f.hasPassword)).toBe(true);
+    expect(r.data?.serverPage?.forms.some((f) => f.hasPassword)).toBe(false);
+    expect(r.data?.serverPage?.modelFeatures?.length).toBeGreaterThan(0);
+    expect(r.data?.screenshot).toBeNull();
+  }, 90_000);
+
+  it("reservations in a header or a meta tag", async () => {
+    const [a, b, c] = [host("res"), host("res"), host("res")];
+    page(a, { headers: { "x-robots-tag": "noai" }, body: html(TEXT) });
+    page(b, { body: html(TEXT, '<meta name="robots" content="noimageai">') });
+    page(c, { body: html(TEXT) });
+    const got = await Promise.all([a, b, c].map((h) => analyzeRender(parseTarget(`http://${h}/`), undefined, { checkReservations: true })));
+    expect(got.map((r) => r.data?.reserved)).toEqual([true, true, false]);
+  }, 90_000);
+});

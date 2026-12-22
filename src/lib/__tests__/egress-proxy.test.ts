@@ -45,4 +45,29 @@ describe("egress proxy for the headless browser", () => {
     expect(await get("http://168.63.129.16/machine/")).toBe(403);
     expect(await connect("example.com:22")).toMatch(/403/);
   });
+
+  it("with allowHost, refuses every host it does not release, before any name is resolved", async () => {
+    const asked: string[] = [];
+    const gated = await startEgressProxy({ allowHost: (h) => (asked.push(h), false) });
+    const gport = Number(new URL(gated.url).port);
+    try {
+      const line = await new Promise<string>((resolve, reject) => {
+        const sock = net.connect(gport, "127.0.0.1", () => sock.write("CONNECT Popup.Example.:443 HTTP/1.1\r\nHost: x\r\n\r\n"));
+        sock.once("data", (d) => (resolve(d.toString().split("\r\n")[0]), sock.destroy()));
+        sock.on("error", reject);
+      });
+      expect(line).toMatch(/403/);
+      const status = await new Promise<number>((resolve, reject) => {
+        http.get({ host: "127.0.0.1", port: gport, path: "http://frame.example/", headers: { host: "frame.example" } }, (res) => {
+          res.resume();
+          resolve(res.statusCode ?? 0);
+        }).on("error", reject);
+      });
+      expect(status).toBe(403);
+      expect(asked).toEqual(["popup.example", "frame.example"]); // lower case, without the trailing dot
+      expect(gated.blocked()).toBe(0); // refused before resolving: no address was looked at
+    } finally {
+      await gated.close();
+    }
+  });
 });

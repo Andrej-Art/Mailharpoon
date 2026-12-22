@@ -4,6 +4,7 @@ import * as cheerio from "cheerio";
 import { parse } from "tldts";
 import { safeFetch, type Hop } from "@/lib/net/safe-fetch";
 import { brandsIn, forwardsToOwnName, hostOperator, isOfficialDomain, ownsBrand } from "./brand";
+import { challengeFlags, metaReserved, type ChallengeFlags } from "./page-flags";
 import { pageFeatures } from "./page-features";
 import { pageTextTokens } from "./page-text";
 import { pageTextLogit, pageTextWanted } from "./page-text-model";
@@ -51,6 +52,10 @@ export interface PageData {
   textLogit: number | null;
   /** The page text model's tokens, kept only for training crawls (MH_KEEP_PAGE_TEXT=1). */
   textTokens?: string;
+  /** Challenge script and visible captcha in the document (page-flags.ts); for feature collection, not scored. */
+  challenge?: ChallengeFlags;
+  /** noai, noimageai or tdm-reservation in the document's meta tags (page-flags.ts); not scored. */
+  metaReserved?: boolean;
 }
 
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? null;
@@ -153,6 +158,8 @@ export function inspectHtml(html: string, finalUrl: string, t: ParsedTarget, bas
   try {
     base.modelFeatures = pageFeatures(html, finalUrl);
   } catch {}
+  base.challenge = challengeFlags(html);
+  base.metaReserved = metaReserved(html);
   if (pageTextWanted() || process.env.MH_KEEP_PAGE_TEXT === "1") {
     try {
       const tokens = pageTextTokens(html, finalUrl, $);

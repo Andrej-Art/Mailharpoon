@@ -24,7 +24,12 @@ export interface EgressProxy {
   close: () => Promise<void>;
 }
 
-export async function startEgressProxy({ maxBytes = 25_000_000 } = {}): Promise<EgressProxy> {
+/**
+ * allowHost: when given, only hosts it accepts are contacted (asked before any name is resolved); everything else is
+ * refused like a blocked address. The browser check uses it so that only hosts its own request checks released are
+ * reached, not those of new windows, frames or prefetches that pass by them.
+ */
+export async function startEgressProxy({ maxBytes = 25_000_000, allowHost }: { maxBytes?: number; allowHost?: (host: string) => boolean } = {}): Promise<EgressProxy> {
   const sockets = new Set<net.Socket>();
   let blocked = 0;
   let bytes = 0;
@@ -46,6 +51,7 @@ export async function startEgressProxy({ maxBytes = 25_000_000 } = {}): Promise<
 
   async function target(host: string, port: number) {
     if (!ALLOWED_PORTS.has(port)) throw new BlockedTargetError("port_not_allowed");
+    if (allowHost && !allowHost(host.replace(/^\[|\]$/g, "").toLowerCase().replace(/\.$/, ""))) throw new BlockedTargetError("not_released");
     if (sockets.size >= MAX_SOCKETS) throw new BlockedTargetError("too_many_connections");
     try {
       return await resolvePublic(host.replace(/^\[|\]$/g, ""));
