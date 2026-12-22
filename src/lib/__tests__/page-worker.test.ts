@@ -2,6 +2,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setFlagsFromString } from "node:v8";
+import { Worker } from "node:worker_threads";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { withEvidence, fuse } from "@/lib/analyzers/fusion";
 import { emptyPageData, inspectHtml } from "@/lib/analyzers/page-inspect";
@@ -106,12 +107,19 @@ describe("page worker: limits", () => {
 
   it("an origin has one worker while others wait, and both when nobody does", async () => {
     const order = pool("order", `setTimeout(() => { ${OK} }, 150);`);
-    const done: string[] = [];
-    const read = (caller: string | undefined, name: string) => note(order.read(name, t.href, t, { caller })).then(() => done.push(name));
+    // The order in which pages are handed to a worker. The order in which they finish depends on the machine, too.
+    const begun: string[] = [];
+    const hand = Worker.prototype.postMessage;
+    vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (this: Worker, m: { html: string }) {
+      begun.push(m.html);
+      hand.call(this, m);
+    });
+    const read = (caller: string | undefined, name: string) => note(order.read(name, t.href, t, { caller }));
     await Promise.all([read("a", "a1"), read("a", "a2"), read("a", "a3"), read("a", "a4"), read("b", "b1"), read("b", "b2"), read(undefined, "s1")]);
-    expect(done.slice(0, 2).sort()).toEqual(["a1", "a2"]);
-    expect(done.slice(2, 4)).toContain("b1");
-    for (const [first, then] of [["b1", "a4"], ["s1", "a4"], ["a3", "a4"], ["b1", "b2"]]) expect(done.indexOf(first), `${first} before ${then}`).toBeLessThan(done.indexOf(then));
+    expect(begun.slice(0, 2).sort()).toEqual(["a1", "a2"]);
+    expect(begun.slice(2, 4)).toContain("b1");
+    for (const [first, then] of [["b1", "a4"], ["s1", "a4"], ["a3", "a4"], ["b1", "b2"]]) expect(begun.indexOf(first), `${first} before ${then}`).toBeLessThan(begun.indexOf(then));
+    expect(begun).toHaveLength(7);
   });
 
   it("limits how many pages of one origin wait, not those of the scripts", async () => {

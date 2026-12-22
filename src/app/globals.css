@@ -154,9 +154,9 @@
 @keyframes layer-in { from { opacity: 0; margin-top: 16px; } to { margin-top: 0; } }
 @keyframes ping { 0% { transform: scale(0.4); opacity: 0.9; } 70% { transform: scale(6); opacity: 0; } 100% { opacity: 0; } }
 @keyframes sweep { 0% { transform: translateY(0); } 100% { transform: translateY(100vh); } }
-@keyframes swell { from { transform: translate(-0.5%, 0.3%) rotate(-0.7deg); } to { transform: translate(0.5%, -0.3%) rotate(0.7deg); } }
+@keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-@keyframes flicker { 0%, 100% { opacity: 1; filter: none; } 7% { opacity: 0.72; } 9% { opacity: 1; } 31% { opacity: 1; filter: brightness(1.18); } 33% { opacity: 1; filter: none; } 58% { opacity: 0.6; } 59% { opacity: 1; } 61% { opacity: 0.85; } 63% { opacity: 1; } 84% { filter: brightness(1.12); } 86% { filter: none; } }
+@keyframes scan { to { top: 100%; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes fill { from { width: 0; } to { width: 100%; } }
 
@@ -245,13 +245,20 @@
   .stage-fit { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); transform: translate(-50%, -50%); }
   .stage-fit img { position: absolute; display: block; max-width: none; }
   .layer-base { left: 0; top: 0; width: 100%; height: 100%; }
-  /* The sea with the boat and the harpooner rocks on the swell. */
-  .layer-sea { left: 0; top: 35.27%; width: 100%; height: 64.73%; transform-origin: 50% 100%; animation: swell 7s ease-in-out infinite alternate; }
-  /* The screens flicker like old tubes, each on its own rhythm. */
-  .layer-screen { animation: flicker 6s steps(1) infinite; }
-  .layer-screen-1 { left: 9.42%; top: 0; width: 19.35%; height: 14.99%; animation-duration: 5.3s; }
-  .layer-screen-2 { left: 0; top: 0; width: 9.42%; height: 22.05%; animation-duration: 7.1s; animation-delay: -2.2s; }
-  .layer-screen-3 { left: 91.27%; top: 15.87%; width: 8.73%; height: 37.04%; animation-duration: 6.4s; animation-delay: -4.1s; }
+  /* Only the boat with the harpooner rocks; the sea around it stands still. */
+  .layer-boat { left: 2.976%; top: 39.683%; width: 37.202%; height: 42.328%; transform-origin: 50% 88%; animation: rock 5.6s ease-in-out infinite alternate; }
+  /* A slow line wanders down every screen, like the refresh of an old tube. The layer is a copy of the plate; the line is drawn over it. */
+  .layer-screen { position: absolute; overflow: hidden; }
+  .layer-screen > img { left: 0; top: 0; width: 100%; height: 100%; }
+  .layer-screen-1 { left: 9.921%; top: 0; width: 18.849%; height: 14.109%; }
+  .layer-screen-2 { left: 2.48%; top: 23.81%; width: 7.688%; height: 31.746%; }
+  .layer-screen-3 { left: 89.286%; top: 0; width: 10.714%; height: 29.101%; }
+  .layer-screen-4 { left: 91.766%; top: 29.982%; width: 8.234%; height: 33.51%; }
+  .scan { position: absolute; left: 0; right: 0; top: -12%; height: 12%; background: linear-gradient(180deg, rgb(205 220 255 / 0) 0%, rgb(205 220 255 / 0.22) 38%, rgb(255 255 255 / 0.75) 50%, rgb(205 220 255 / 0.22) 62%, rgb(205 220 255 / 0) 100%); mix-blend-mode: screen; animation: scan 9s linear infinite; }
+  .layer-screen-1 .scan { animation-duration: 8.5s; }
+  .layer-screen-2 .scan { animation-duration: 11s; animation-delay: -4s; }
+  .layer-screen-3 .scan { animation-duration: 9.5s; animation-delay: -7s; }
+  .layer-screen-4 .scan { animation-duration: 12s; animation-delay: -2s; }
   /* The bait: hook and letter swing from the top of the rope; the spot and the pings swing with it. */
   .layer-hook { position: absolute; left: 67.46%; top: 0; width: 22.82%; height: 72.31%; transform-origin: 53% 0; animation: swing 4.6s ease-in-out infinite alternate; }
   .layer-hook img { left: 0; top: 0; width: 100%; height: 100%; }
@@ -589,7 +596,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-sea, .layer-screen, .layer-hook { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook { animation: none !important; transition: none !important; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
