@@ -1,7 +1,9 @@
 import http from "node:http";
 import net from "node:net";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { analyzeRender, unseen } from "@/lib/analyzers/render";
+import { emptyPageData, type PageData } from "@/lib/analyzers/page-inspect";
+import { analyzeRender, unseen, type FirstDocument } from "@/lib/analyzers/render";
+import type { LayerResult } from "@/lib/analyzers/types";
 import { configureBrowser, openBrowsers } from "@/lib/render/browser";
 import { parseTarget } from "@/lib/analyzers/url";
 
@@ -15,7 +17,7 @@ import { parseTarget } from "@/lib/analyzers/url";
  * render-browser.test.ts (CHROME_PATH; RENDER_BROWSER_TESTS=require turns that into a failure).
  */
 
-type Fixture = { /** Milliseconds before the answer. */ wait?: number; status?: number; type?: string; body?: string; headers?: Record<string, string> };
+type Fixture = { /** Milliseconds before the answer. */ wait?: number; /** The end of the answer never comes. */ endless?: boolean; status?: number; type?: string; body?: string; headers?: Record<string, string> };
 const state = vi.hoisted(() => ({ fixtures: new Map<string, Fixture>(), hits: new Map<string, number>(), agents: new Map<string, string>() }));
 
 vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
@@ -42,6 +44,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         res.writeHead(f.status ?? 200, { "content-type": f.type ?? "text/html; charset=utf-8", ...(f.headers ?? {}) });
         bytes += Buffer.byteLength(f.body ?? "");
         if (opts.maxBytes && bytes > opts.maxBytes) return void res.destroy(); // as the real proxy cuts the upstream
+        if (f.endless) return void res.write(f.body ?? "");
         res.end(f.body ?? "");
       });
       server.on("connection", (s) => {
@@ -344,6 +347,45 @@ browser("blocked hosts, server HTML and reservations", () => {
     expect(r.data?.serverPage?.forms.some((f) => f.hasPassword)).toBe(false);
     expect(r.data?.serverPage?.modelFeatures?.length).toBeGreaterThan(0);
     expect(r.data?.screenshot).toBeNull();
+  }, 90_000);
+
+  it("the first document of a visit stands in for a plain fetch", async () => {
+    const [a, b, c] = [host("first"), host("second"), host("third")];
+    page(a, { status: 302, headers: { location: `http://${b}/` } });
+    page(b, { body: html(`${TEXT}<script>location.href = "http://${c}/"</script>`) });
+    page(c, { body: html('<input type="password">') });
+    const seen: (FirstDocument | null)[] = [];
+    // The page layer that a plain fetch would give: the evidence it holds is not counted again, and the scripts' part is told apart.
+    const plainFrom = async (d: FirstDocument | null): Promise<LayerResult<PageData>> => {
+      seen.push(d);
+      const finalDomain = d ? new URL(d.url).hostname : a;
+      return { layer: "page", status: d ? "ok" : "error", ms: 0, signals: [], data: { ...emptyPageData(d?.url ?? `http://${a}/`, finalDomain), fetched: d !== null } };
+    };
+    const t = parseTarget(`http://${a}/`);
+    const r = await analyzeRender(t, undefined, { plainFrom });
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ url: `http://${b}/`, status: 200, body: expect.stringContaining("plenty of text"), hops: [{ url: `http://${a}/`, status: 302, location: `http://${b}/` }, { url: `http://${b}/`, status: 200 }] });
+    expect(r.signals.map((x) => x.id)).toEqual(expect.arrayContaining(["js_built_login", "js_redirect"]));
+    expect(r.signals).toEqual((await analyzeRender(t, await plainFrom(seen[0]))).signals);
+    // A redirect by the server alone is not one of the scripts; without plainFrom nothing changes.
+    page(b, { body: html(TEXT) });
+    expect((await analyzeRender(t, undefined, { plainFrom })).signals.map((x) => x.id)).not.toContain("js_redirect");
+    expect((await analyzeRender(t, undefined, {})).signals.map((x) => x.id)).toContain("js_redirect");
+    seen.length = 0;
+    await analyzeRender(t, undefined, { plainFrom, allowNavigation: () => false });
+    expect(seen).toEqual([null]);
+    // Nor is the answer of the proxy that refuses a host a document.
+    seen.length = 0;
+    await analyzeRender(t, undefined, { plainFrom, noNewWindows: true, blockHost: () => true });
+    page(a, { status: 403, headers: { "x-egress-blocked": "tester" } });
+    await analyzeRender(t, undefined, { plainFrom });
+    expect(seen).toEqual([null, null]);
+    page(a, { status: 302, headers: { location: `http://${b}/` } });
+    // A document whose end never comes is not loaded.
+    seen.length = 0;
+    page(b, { body: html(TEXT), endless: true });
+    const endless = await analyzeRender(t, undefined, { plainFrom });
+    expect([seen[0]?.body, endless.status, endless.note]).toEqual([null, "error", "not_loaded"]);
   }, 90_000);
 
   it("server HTML that cannot be read leaves the rest of the check", async () => {
