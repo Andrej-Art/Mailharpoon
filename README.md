@@ -92,7 +92,7 @@ Full description of today's design, with file references: [docs/architektur.md](
 
 ## How well it works
 
-We publish how we measure. Weekly results go into the repository with their date and sample size; if a weekly run did not happen, there is no file for that week.
+We publish how we measure. Results cleared for publication go into the repository with their date and sample size. The weekly test is paused while it is reworked, so there are no new weekly results for now.
 
 - **Weekly live test** (`scripts/eval-weekly.mts`; paused while it moves to another repository). The AI layer and all threat lists are off, so it measures what the detector itself can do. Sets: fresh phishing links from third-party feeds (one per registrable domain), random legitimate domains outside the bundled popularity list (not necessarily outside the training data), and legitimate pages on hosting platforms. The ordinary websites respect `robots.txt`: legitimate domains are drawn until 100 are allowed, and each result counts what was drawn, excluded and opened. Since then the false alarm rate is measured on websites whose `robots.txt` lets us in (`population: "robots-allowed-v1"`), which is not directly comparable with earlier runs. Figures from the runs so far are no longer published; a new measurement with freely usable sources will follow, with date, sample size and 95 % interval.
 - **Model tests** on held-out data that the model never saw in training, split by registrable domain or by time. Results: the model cards under [`ml/`](ml/).
@@ -102,7 +102,7 @@ Samples are small, often 100 to 200 links per set and measuring day. At that siz
 
 ## Limits
 
-- **False alarms exist.** The address alone often cannot tell a legitimate page on a hosting platform from a phishing page; in the weekly test the page model settles most of these cases. False alarms on home pages of little-known domains are measured every week and are not zero.
+- **False alarms exist.** The address alone often cannot tell a legitimate page on a hosting platform from a phishing page; in the weekly test the page model settles most of these cases. False alarms on home pages of little-known domains are part of the weekly test (paused for now) and are not zero.
 - **Not measured:** false alarms on harmless SMS, newsletters and shop mail. The German wording model can therefore only raise a message to "suspicious" on its own; "dangerous" always needs further evidence.
 - The wording model judges German texts of at least six words only.
 - Text recognition is tested on rendered screenshots. Photos of a screen will do worse.
