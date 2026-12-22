@@ -312,6 +312,36 @@ function autofill(s: string): boolean {
   }
 }
 
+// Elements that hold no children, and elements whose end tag may be left out (the parser closes them on its own).
+const VOID_OR_IMPLIED = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr", "keygen",
+  "p", "li", "dt", "dd", "option", "optgroup", "tr", "td", "th", "thead", "tbody", "tfoot", "colgroup", "caption", "rb",
+  "rt", "rtc", "rp", "html", "head", "body",
+]);
+
+/**
+ * How deeply the markup nests (comments, scripts and styles left out), in time linear in the input: open tags minus
+ * end tags, without void elements and elements whose end tag may be left out. An estimate for a limit before the page
+ * is parsed (the HTML parser's work grows with the square of the depth); it stops counting above `stopAt`.
+ */
+export function nestingDepth(html: string, stopAt = Infinity): number {
+  const noComments = blank(html, commentSpans(html));
+  const noScripts = blank(noComments, blockSpans(noComments, ["script"]));
+  const markup = blank(noScripts, blockSpans(noScripts, ["style"]));
+  let depth = 0;
+  let max = 0;
+  for (const [closing, name, raw] of tags(markup)) {
+    const n = name.toLowerCase();
+    if (VOID_OR_IMPLIED.has(n)) continue;
+    if (closing) depth = Math.max(0, depth - 1);
+    else if (!raw.trimEnd().endsWith("/")) {
+      depth++;
+      if (depth > max && (max = depth) > stopAt) break;
+    }
+  }
+  return max;
+}
+
 /** The scanners and their reference expressions, for the test that compares them. */
 export const scanners = { commentSpans, blockSpans, anyTagSpans, tags, b64Index, autofill };
 export const referenceExpressions = { RE_COMMENT, RE_SCRIPT, RE_STYLE, RE_DROP, RE_TAG, RE_ANY_TAG, RE_TITLE, RE_B64, TECH_AUTOFILL };
