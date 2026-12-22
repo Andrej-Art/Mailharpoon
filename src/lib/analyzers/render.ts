@@ -5,7 +5,7 @@
 import { parse } from "tldts";
 import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
-import { acquireBrowser, renderEnabled, type Lease } from "@/lib/render/browser";
+import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand } from "./brand";
 import { emptyPageData, GATE_RE, inspectHtml, isHtmlType, type PageData } from "./page";
 import { headersReserved } from "./page-flags";
@@ -33,6 +33,8 @@ export interface RenderData {
   navigationRefused?: boolean;
   /** With checkReservations: noai, noimageai or tdm-reservation in the main document's headers or meta tags. */
   reserved?: boolean;
+  /** With maxBytes: the byte budget ran out, so later requests of the page were refused. */
+  truncated?: boolean;
 }
 
 /**
@@ -56,6 +58,15 @@ export interface RenderOptions {
   screenshot?: boolean;
   /** false: do not wait out a "verifying your browser" screen (no reload either way). */
   waitOutGate?: boolean;
+  /** Service workers neither run nor answer requests, so a page cannot fetch behind the request checks. */
+  bypassServiceWorker?: boolean;
+  /**
+   * New windows and tabs reach no host: the egress proxy contacts only hosts whose requests the checks of the main
+   * window let through (as with allowNavigation), so a window opened by any means stays without network.
+   */
+  noNewWindows?: boolean;
+  /** At most this many bytes per page over the network; further requests are refused (truncated is set). */
+  maxBytes?: number;
 }
 
 const MAX_REQUESTS = 250;
@@ -78,8 +89,12 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       return "";
     }
   };
-  const proxyGated = Boolean(opts.allowNavigation);
-  const proxy = await startEgressProxy(proxyGated ? { allowHost: (h) => released.has(h) } : {});
+  const proxyGated = Boolean(opts.allowNavigation || opts.noNewWindows);
+  const proxy = await startEgressProxy({
+    ...(proxyGated ? { allowHost: (h: string) => released.has(h) } : {}),
+    // The byte budget is counted at the proxy, over everything the page loads (frames included).
+    ...(opts.maxBytes ? { maxBytes: opts.maxBytes } : {}),
+  });
   let lease: Lease | null = null;
   let stage = "launch";
   try {
@@ -87,11 +102,13 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     stage = "context";
     const page = await lease.newPage();
     stage = "page";
-    await page.setUserAgent({ userAgent: BROWSER_UA });
+    await page.setUserAgent({ userAgent: configuredUserAgent() ?? BROWSER_UA });
     await page.setViewport({ width: 1280, height: 800 });
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9,de;q=0.8" });
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
+    if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
+    let truncated = false;
 
     let requests = 0;
     let navigations = 0;
@@ -101,6 +118,10 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
     page.on("request", (r) => {
       requests++;
       let ok = /^(https?|data|blob):/i.test(r.url()) && r.resourceType() !== "media" && requests <= MAX_REQUESTS;
+      if (ok && opts.maxBytes && proxy.bytes() > opts.maxBytes) {
+        ok = false;
+        truncated = true;
+      }
       if (ok && opts.blockHost) {
         try {
           const u = new URL(r.url());
@@ -204,6 +225,7 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
       page: rendered,
     };
     if (opts.allowNavigation) data.navigationRefused = navigationRefused;
+    if (opts.maxBytes) data.truncated = truncated || proxy.bytes() > opts.maxBytes;
     if (opts.checkReservations) data.reserved = headersReserved(main.headers) || Boolean(rendered.metaReserved);
     if (opts.keepServerHtml) {
       const serverHtml = main.html ? await within(2000, main.html, "") : "";
