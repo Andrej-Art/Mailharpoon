@@ -29,12 +29,30 @@ export function metaReserved(html: string): boolean {
   return false;
 }
 
-// Script and frame tags are cut out in one pass (each start reads at most 1000 characters, matches do not overlap),
-// then the source of each tag is read on its own.
-const SCRIPT_TAG = /<(?:script|iframe)\b[^>]{0,1000}/gi;
+/**
+ * Whether start + `\b[^>]{0,1000}` + src reaches a match, in time linear in the input: a source match (src, a global
+ * expression, tried at every position) counts when the last tag start before it ends at most 1000 characters earlier
+ * with no ">" in between. Same result as the one expression; without the split a long stretch without ">" is read
+ * again from every tag start in it.
+ */
+function tagWithSource(h: string, start: RegExp, src: RegExp): boolean {
+  const ends = [...h.matchAll(start)].map((m) => m.index + m[0].length);
+  let k = 0;
+  let last = -1;
+  let gt = -2; // the first ">" at or after last, -1 if none
+  src.lastIndex = 0;
+  for (let m = src.exec(h); m; src.lastIndex = m.index + 1, m = src.exec(h)) {
+    while (k < ends.length && ends[k] <= m.index) last = ends[k++];
+    if (last < 0 || m.index - last > 1000) continue;
+    if (gt !== -1 && gt < last) gt = h.indexOf(">", last);
+    if (gt === -1 || gt >= m.index) return true;
+  }
+  return false;
+}
+
+const SCRIPT_OR_FRAME = /<(?:script|iframe)\b/gi;
 const CHALLENGE_SRC =
-  /^[^"'\s>]{0,300}(?:google\.com\/recaptcha|recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|\/cdn-cgi\/challenge-platform|arkoselabs\.com|funcaptcha\.com)/i;
-const challengeScript = (h: string) => (h.match(SCRIPT_TAG) ?? []).some((tag) => CHALLENGE_SRC.test(attr(tag, "src")));
+  /\bsrc[ \t]*=[ \t]*["']?[^"'\s>]{0,300}(?:google\.com\/recaptcha|recaptcha\.net|hcaptcha\.com|challenges\.cloudflare\.com|\/cdn-cgi\/challenge-platform|arkoselabs\.com|funcaptcha\.com)/gi;
 const CF_CHALLENGE_OBJECT = /window\._cf_chl_opt\b/;
 const CAPTCHA_WIDGET = /\bclass[ \t]*=[ \t]*["']?[^"'>]{0,200}\b(?:g-recaptcha|h-captcha|cf-turnstile)\b/i;
 
@@ -47,5 +65,5 @@ export interface ChallengeFlags {
 
 export function challengeFlags(html: string): ChallengeFlags {
   const h = html.slice(0, SCAN);
-  return { script: challengeScript(h) || CF_CHALLENGE_OBJECT.test(h), visibleCaptcha: CAPTCHA_WIDGET.test(h) };
+  return { script: tagWithSource(h, SCRIPT_OR_FRAME, CHALLENGE_SRC) || CF_CHALLENGE_OBJECT.test(h), visibleCaptcha: CAPTCHA_WIDGET.test(h) };
 }
