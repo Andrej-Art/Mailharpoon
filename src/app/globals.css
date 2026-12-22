@@ -157,6 +157,7 @@
 @keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes scan { to { top: 100%; } }
+@keyframes eyelid { 0%, 91% { clip-path: inset(0 0 100% 0); } 94%, 95.5% { clip-path: inset(0 0 0 0); } 99%, 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes fill { from { width: 0; } to { width: 100%; } }
 
@@ -309,7 +310,10 @@
   .plate { margin: 0; }
   .plate-img { position: relative; overflow: hidden; border: 1px solid var(--color-hairline); background: var(--color-surface); }
   .plate-img img { width: 100%; height: 100%; object-fit: cover; }
-  .plate-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); mix-blend-mode: multiply; }
+  /* The blinking eye: the closed-eye plate, cropped to the eye, revealed top-down and hidden bottom-up. The box is the eye in the 1344 x 756 plate (x 545-805, y 285-475). */
+  .plate-img .lid { position: absolute; left: 40.55%; top: 37.7%; width: 19.35%; height: 25.13%; overflow: hidden; z-index: 1; clip-path: inset(0 0 100% 0); animation: eyelid 4.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .plate-img .lid img { position: absolute; left: -209.62%; top: -150%; width: 516.92%; height: auto; max-width: none; object-fit: unset; }
+  .plate-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); mix-blend-mode: multiply; }
 
   /* ---------- Decision strip ---------- */
   .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-hairline); }
@@ -331,9 +335,10 @@
   .strip.stacked .cell:last-child { border-bottom: 0; }
 
   /* ---------- Sections ---------- */
-  .bgword { position: absolute; right: -10px; top: 10px; font-family: var(--font-display); font-weight: 200; font-size: clamp(100px, 13vw, 220px); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--color-hairline); pointer-events: none; user-select: none; text-transform: uppercase; white-space: nowrap; z-index: 0; }
+  /* The section word: thin, uppercase, left with the text, readable as a faint fill with a stroke. */
+  .word { font-family: var(--font-display); font-weight: 200; font-size: clamp(52px, 6.5vw, 104px); line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; margin: 0 0 22px; color: color-mix(in srgb, var(--color-ink) 14%, transparent); -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 42%, transparent); user-select: none; }
   section.block > .wrap { position: relative; z-index: 1; }
-  section.block { position: relative; padding: 88px 0 64px; border-bottom: 1px solid var(--color-hairline); overflow: hidden; }
+  section.block { position: relative; padding: 72px 0 64px; border-bottom: 1px solid var(--color-hairline); overflow: hidden; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .two.wide-left { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .steps { display: flex; flex-direction: column; gap: 22px; }
@@ -550,7 +555,7 @@
     .strip { grid-template-columns: 1fr; }
     .strip .cell { border-right: 0; border-bottom: 1px solid var(--color-hairline); }
     .foot-cols { grid-template-columns: 1fr 1fr; }
-    .bgword { font-size: 90px; }
+    .word { font-size: 44px; margin-bottom: 14px; }
     .band { min-height: 0; }
     .band-img img { object-position: 70% 50%; }
     .band-text { padding-top: 56px; padding-bottom: 84px; }
@@ -602,7 +607,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .plate-img .lid { animation: none !important; transition: none !important; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

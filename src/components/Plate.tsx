@@ -1,11 +1,20 @@
 import Image from "next/image";
 
-/** An engraving plate: the halftone collage with scanlines and a hairline. No caption under it. */
-export function Plate({ src, width, height, ratio = "16 / 9", className = "" }: { src: string; width: number; height: number; ratio?: string; className?: string }) {
+/**
+ * An engraving plate: the halftone collage with scanlines and a hairline. No caption under it.
+ * `lid` is a second rendering of the same plate with the eye closed; it sits over the eye and is
+ * revealed top-down for a moment every few seconds, so the eye blinks (see .plate-img .lid).
+ */
+export function Plate({ src, width, height, ratio = "16 / 9", className = "", lid }: { src: string; width: number; height: number; ratio?: string; className?: string; lid?: string }) {
   return (
     <figure className={`plate ${className}`}>
       <div className="plate-img" style={{ aspectRatio: ratio }}>
         <Image src={src} alt="" width={width} height={height} sizes="(max-width: 960px) 100vw, 560px" />
+        {lid && (
+          <span className="lid" aria-hidden>
+            <Image src={lid} alt="" width={width} height={height} sizes="(max-width: 960px) 100vw, 560px" />
+          </span>
+        )}
       </div>
     </figure>
   );

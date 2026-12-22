@@ -34,7 +34,7 @@ export default async function EmergencyPage({ params }: { params: Promise<{ loca
               <RescuePlan t={t.help}>
                 <p className="crumb">{t.help.plan.ask}</p>
               </RescuePlan>
-              <Plate src="/collage/eye-screens.png" width={1344} height={756} className="mt-[18px]" />
+              <Plate src="/collage/eye-screens.png" lid="/collage/eye-screens-closed.png" width={1344} height={756} className="mt-[18px]" />
             </div>
             <div>
               <p className="crumb">{s.stepLabel}</p>
