@@ -15,6 +15,17 @@ const CSV = [
   "",
 ].join("\n");
 
+describe("paused evaluations", () => {
+  it.each([["weekly-eval.yml", "moved", "evaluate"], ["page-text-eval.yml", "paused", "live"]])("%s starts by hand only and ends before its job", (file, first, job) => {
+    const workflow = readFileSync(`.github/workflows/${file}`, "utf8");
+    const triggers = workflow.slice(workflow.indexOf("\non:\n"), workflow.indexOf("\npermissions:"));
+    expect(triggers.match(/^ {2}\w+:/gm)).toEqual(["  workflow_dispatch:"]);
+    expect(workflow.slice(workflow.indexOf(`\n  ${first}:\n`), workflow.indexOf(`\n  ${job}:\n`))).toMatch(/\n {10}exit 1\n/);
+    expect(workflow).toContain(`\n  ${job}:\n    needs: ${first}\n`);
+    expect(workflow.match(/^ {2}[\w-]+:$/gm)?.filter((j) => j !== "  workflow_dispatch:")).toEqual([`  ${first}:`, `  ${job}:`]);
+  });
+});
+
 describe("weekly evaluation sources", () => {
   it("takes one origin per registrable domain from the far CrUX bucket, without the bundled list", () => {
     expect(cruxOrigins(CSV, "1000000", (d) => d === "bundled.de")).toEqual(["https://shop.example-one.de", "https://example-two.de", "http://example-three.de"]);
