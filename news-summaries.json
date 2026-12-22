@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-21T22:20:11.803Z",
+ "updated": "2026-12-22T02:52:54.300Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -10558,6 +10558,76 @@
    "headline_en": "Data leak at billing center for doctors and pharmacies",
    "summary_en": "A cyberattack on the Dr. Güldener Group resulted in the theft of patient billing data. Be cautious of suspicious calls or messages attempting to use this information for fraud.",
    "at": "2026-12-21T22:20:11.798Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/22/sicherheits-news-sammelbeitrag-zum-22-12-2026/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sammelbericht zu Cybersicherheitsvorfällen",
+   "summary_de": "Der Blogbeitrag fasst verschiedene Cybersicherheitsvorfälle vom 21. Dezember 2026 zusammen. Die Informationen richten sich primär an IT-Interessierte und Fachleute.",
+   "headline_en": "Summary of Cybersecurity Incidents",
+   "summary_en": "The blog post summarizes various cybersecurity incidents from December 21, 2026. The information is primarily intended for IT enthusiasts and professionals.",
+   "at": "2026-12-22T02:47:19.443Z",
+   "model": "gemma4:12b"
+  },
+  "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Anklage gegen Mitglieder der Hackergruppe ShinyHunters",
+   "summary_de": "Zwei Mitglieder der Hackergruppe ShinyHunters wurden wegen Datendiebstahls angeklagt. Der mutmaßliche Anführer der Gruppe steht zudem wegen versuchter Mordanschläge vor Gericht.",
+   "headline_en": "Indictment against members of the ShinyHunters hacking group",
+   "summary_en": "Two members of the ShinyHunters hacking group have been indicted for data theft. The group's alleged leader also faces charges for plotting murder-for-hire attacks.",
+   "at": "2026-12-22T02:48:17.578Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/22/kernschmelze-im-bankenbereich-zentralbanken-empfehlen-bargeld-vorraete-eaysbank-gehackt/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Mögliche Sicherheitsvorfälle bei easybank und BAWAG",
+   "summary_de": "Es gab Spekulationen über einen Hackerangriff auf die easybank, wobei es sich vermutlich um ein technisches Problem handelte. Das Online-Banking war zeitweise nicht erreichbar.",
+   "headline_en": "Possible security incidents at easybank and BAWAG",
+   "summary_en": "There were speculations about a hack at easybank, though it was likely a technical issue. Online banking services were temporarily unavailable.",
+   "at": "2026-12-22T02:49:13.650Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei der Kalorien-App Yazio betrifft 26 Millionen Nutzer",
+   "summary_de": "Bei der App Yazio wurden persönliche Daten von über 26 Millionen Nutzern gestohlen. Achten Sie auf verdächtige Anfragen und nutzen Sie sichere Passwörter zum Schutz Ihres Kontos.",
+   "headline_en": "Data breach at calorie-tracking app Yazio affects 26 million users",
+   "summary_en": "A data breach at the Yazio app exposed personal information of over 26 million users. Be alert for suspicious requests and use strong passwords to protect your account.",
+   "at": "2026-12-22T02:50:06.660Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/21/samba-schwachstelle-cve-2026-125632/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Samba ermöglicht Passwort-Diebstahl",
+   "summary_de": "Eine kritische Sicherheitslücke in Samba erlaubt es Angreifern, Administrator-Passwörter abzugreifen. Da dies primär IT-Infrastrukturen betrifft, ist für Privatpersonen kaum ein Risiko gegeben.",
+   "headline_en": "Samba vulnerability allows for password theft",
+   "summary_en": "A critical vulnerability in Samba allows attackers to retrieve administrator password hashes. This primarily affects IT infrastructures and poses little risk to private individuals.",
+   "at": "2026-12-22T02:51:04.896Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/21/angriffe-auf-ivanti-it-service-management-20-21-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Ivanti ITSM gefährdet Zugangsdaten",
+   "summary_de": "Ivanti hat seinen Cloud-Dienst vorübergehend abgeschaltet, da eine Datenbank mit Kunden-Zugangsdaten kompromittiert wurde. Nutzer sollten ihre Passwörter für verknüpfte Dienste umgehend ändern.",
+   "headline_en": "Data leak at Ivanti ITSM compromises login credentials",
+   "summary_en": "Ivanti temporarily shut down its cloud service after a database containing customer login credentials was compromised. Users should change their passwords for any linked services immediately.",
+   "at": "2026-12-22T02:52:01.495Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "USA erhebt Anklage gegen Mitglieder der ShinyHunters-Hackergruppe",
+   "summary_de": "Die USA haben zwei Mitglieder der Cyberkriminalitätsgruppe ShinyHunters angeklagt. Die Gruppe ist bekannt für das Stehlen von Daten und den Betrieb von illegalen Foren.",
+   "headline_en": "US indicts members of ShinyHunters cybercrime group",
+   "summary_en": "The US has indicted two members of the ShinyHunters cybercrime group. The group is known for stealing data and operating illegal forums.",
+   "at": "2026-12-22T02:52:54.294Z",
    "model": "gemma4:12b"
   }
  }
