@@ -4,7 +4,7 @@
 // HTML fetch in page.ts cannot see. All browser traffic passes the vetted egress proxy.
 import type { CDPSession, HTTPRequest } from "puppeteer-core";
 import { parse } from "tldts";
-import { BLOCKED_HEADER, startEgressProxy } from "@/lib/net/egress-proxy";
+import { startEgressProxy } from "@/lib/net/egress-proxy";
 import { BROWSER_UA } from "@/lib/net/safe-fetch";
 import { acquireBrowser, configuredUserAgent, renderEnabled, type Lease } from "@/lib/render/browser";
 import { analyzeBrand, forwardsToOwnName, isOfficialDomain, ownsBrand, sameOwner } from "./brand";
@@ -124,7 +124,7 @@ const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 interface Way {
   on: HTTPRequest | null;
   last: string;
-  /** HTTP status of the last answer of a website for the main window, redirects included; never one of the proxy. */
+  /** HTTP status of the last answer of a website for the main window, redirects included. */
   status: number | null;
   /** The page layer: the one passed in, or the one of plainFrom. */
   fetched?: LayerResult<PageData>;
@@ -177,7 +177,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9,de;q=0.8" });
     const cdp = await page.createCDPSession();
     await cdp.send("Page.setDownloadBehavior", { behavior: "deny" }).catch(() => {});
-    const first = opts.plainFrom ? await firstDocument(cdp, proxy.token, (status) => void (way.status = status)) : null;
+    const first = opts.plainFrom ? await firstDocument(cdp, (status) => void (way.status = status)) : null;
     if (opts.bypassServiceWorker) await page.setBypassServiceWorker(true);
     let truncated = false;
 
@@ -237,7 +237,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     };
     page.on("response", (r) => {
       if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) {
-        if (r.headers()[BLOCKED_HEADER] !== proxy.token) way.status = r.status();
+        way.status = r.status();
         main.doc = { status: r.status(), type: r.headers()["content-type"] ?? "" };
         main.headers = r.headers();
         // The server's HTML of the last main document (not of a redirect), for the plain feature set; memory only.
@@ -288,11 +288,10 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     const { fetched } = way;
 
     let finalUrl = page.url();
-    // A plain http target the proxy refused shows the proxy's 403, not the page.
     // A refused navigation leaves the browser's error page: the layer ends with its own note, so a caller can tell.
     if (navigationRefused && !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "navigation_refused" };
     // Also when the page on screen is one the visitor is just leaving for another that does not come.
-    if (way.on || !/^https?:/i.test(finalUrl) || nav?.headers()[BLOCKED_HEADER] === proxy.token) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: NOT_LOADED, ...unseen(t, fetched?.data?.finalUrl, way.last) };
+    if (way.on || !/^https?:/i.test(finalUrl)) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: NOT_LOADED, ...unseen(t, fetched?.data?.finalUrl, way.last) };
 
     // From here on the page is on screen: a failure means the visible page was not read.
     onScreen = true;
@@ -382,7 +381,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
  * Records the first main document of a page. Its text is taken before the browser reads it: a script that sends the visitor on
  * at once would otherwise leave nothing to take. The status is told at once, because the browser learns of the answer only after the text.
  */
-async function firstDocument(cdp: CDPSession, refusal: string, answered: (status: number) => void): Promise<() => FirstDocument | null> {
+async function firstDocument(cdp: CDPSession, answered: (status: number) => void): Promise<() => FirstDocument | null> {
   const mainFrame = (await cdp.send("Page.getFrameTree")).frameTree.frame.id;
   const hops: FirstDocument["hops"] = [];
   let doc: FirstDocument | null = null;
@@ -395,7 +394,6 @@ async function firstDocument(cdp: CDPSession, refusal: string, answered: (status
         const k = name.toLowerCase();
         headers[k] = k in headers ? `${headers[k]}, ${value}` : value;
       }
-      if (headers[BLOCKED_HEADER] === refusal) return; // the proxy's answer, not the website's
       answered(status);
       const location = headers["location"];
       const onward = status >= 300 && status < 400 && Boolean(location);
