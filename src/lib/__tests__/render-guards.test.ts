@@ -22,7 +22,8 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/net/egress-proxy")>();
   return {
     ...original,
-    startEgressProxy: async () => {
+    // Answers like the real proxy, including its allowHost gate (asked before anything is contacted).
+    startEgressProxy: async (opts: { allowHost?: (host: string) => boolean } = {}) => {
       const sockets = new Set<net.Socket>();
       const server = http.createServer((req, res) => {
         let host = "";
@@ -31,6 +32,7 @@ vi.mock("@/lib/net/egress-proxy", async (importOriginal) => {
         } catch {
           // not a proxy request
         }
+        if (opts.allowHost && !opts.allowHost(host)) return void res.writeHead(403, { "x-egress-blocked": "tester" }).end();
         state.hits.set(host, (state.hits.get(host) ?? 0) + 1);
         state.agents.set(host, String(req.headers["user-agent"] ?? ""));
         const f = state.fixtures.get(host);
@@ -107,6 +109,26 @@ browser("navigation guard", () => {
       // Either the page stays where it was (flag) or the browser shows its error page (note).
       expect(r.data?.navigationRefused === true || r.note === "navigation_refused").toBe(true);
       expect(asked[0]?.[0].startsWith(`http://${b}/`)).toBe(true); // a GET form adds "?"
+    }, 90_000);
+  }
+
+  // Other ways a page reaches another address: they must not get past the question either.
+  const sideways: [string, (to: string) => string][] = [
+    ["window.open", (to) => `${TEXT}<script>window.open("http://${to}/");</script>`],
+    ["a scripted click on a link with target=_blank", (to) => `${TEXT}<a id="l" href="http://${to}/" target="_blank">x</a><script>document.getElementById("l").click();</script>`],
+    ["a form with target=_blank", (to) => `${TEXT}<form id="f" method="get" target="_blank" action="http://${to}/"></form><script>document.getElementById("f").submit();</script>`],
+    ["a frame", (to) => `${TEXT}<iframe src="http://${to}/" width="100" height="100"></iframe>`],
+    ["link rel=prefetch", (to) => `${TEXT}<link rel="prefetch" href="http://${to}/">`],
+    ["speculation rules", (to) => `${TEXT}<script type="speculationrules">{"prerender":[{"source":"list","urls":["http://${to}/"]}],"prefetch":[{"source":"list","urls":["http://${to}/x"]}]}</script>`],
+  ];
+  for (const [name, body] of sideways) {
+    it(`${name} does not reach another address when every navigation is refused`, async () => {
+      const [a, b] = [host("from"), host("side")];
+      page(a, { body: html(body(b)) });
+      page(b, { body: html(TEXT) });
+      await analyzeRender(parseTarget(`http://${a}/`), undefined, { allowNavigation: () => false });
+      await new Promise((r) => setTimeout(r, 1500)); // late popups and prerenders
+      expect(state.hits.get(b) ?? 0).toBe(0);
     }, 90_000);
   }
 
