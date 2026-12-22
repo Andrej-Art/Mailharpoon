@@ -154,6 +154,9 @@
 @keyframes layer-in { from { opacity: 0; margin-top: 16px; } to { margin-top: 0; } }
 @keyframes ping { 0% { transform: scale(0.4); opacity: 0.9; } 70% { transform: scale(6); opacity: 0; } 100% { opacity: 0; } }
 @keyframes sweep { 0% { transform: translateY(0); } 100% { transform: translateY(100vh); } }
+@keyframes swell { from { transform: translate(-0.5%, 0.3%) rotate(-0.7deg); } to { transform: translate(0.5%, -0.3%) rotate(0.7deg); } }
+@keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@keyframes flicker { 0%, 100% { opacity: 1; filter: none; } 7% { opacity: 0.72; } 9% { opacity: 1; } 31% { opacity: 1; filter: brightness(1.18); } 33% { opacity: 1; filter: none; } 58% { opacity: 0.6; } 59% { opacity: 1; } 61% { opacity: 0.85; } 63% { opacity: 1; } 84% { filter: brightness(1.12); } 86% { filter: none; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes fill { from { width: 0; } to { width: 100%; } }
 
@@ -237,12 +240,23 @@
 
   /* ---------- Hero: the input is the centre; the collage fills the stage around it ---------- */
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--color-hairline); min-height: max(760px, min(88vh, 920px)); isolation: isolate; display: flex; align-items: center; }
-  .stage { position: absolute; inset: 0; z-index: 0; animation: crt-on 1s cubic-bezier(.2,.8,.2,1) both; }
-  .stage-fit { position: absolute; left: 50%; top: 50%; width: max(100%, calc(min(88vh, 920px) * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(calc(-50% + var(--px, 0) * 10px), calc(-50% + var(--py, 0) * 6px)) scale(1.01); transition: transform 0.6s ease-out; }
-  .stage-fit img { width: 100%; height: 100%; object-fit: cover; }
-  .stage-fit::after, .scanlines::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.16) 2px 3px); mix-blend-mode: multiply; }
-  .spot { position: absolute; left: 79%; top: 50%; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.42), rgb(var(--accent-rgb) / 0) 62%); mix-blend-mode: screen; animation: pulse 4s ease-in-out infinite; }
-  .ping { position: absolute; left: 79%; top: 52%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--color-accent); border-radius: 50%; opacity: 0; animation: ping 4s ease-out infinite; }
+  /* The stage is a 16:9 box that covers the hero like object-fit: cover, so the layers inside it line up with the plate. */
+  .stage { position: absolute; inset: 0; z-index: 0; container-type: size; animation: crt-on 1s cubic-bezier(.2,.8,.2,1) both; }
+  .stage-fit { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); transform: translate(-50%, -50%); }
+  .stage-fit img { position: absolute; display: block; max-width: none; }
+  .layer-base { left: 0; top: 0; width: 100%; height: 100%; }
+  /* The sea with the boat and the harpooner rocks on the swell. */
+  .layer-sea { left: 0; top: 35.27%; width: 100%; height: 64.73%; transform-origin: 50% 100%; animation: swell 7s ease-in-out infinite alternate; }
+  /* The screens flicker like old tubes, each on its own rhythm. */
+  .layer-screen { animation: flicker 6s steps(1) infinite; }
+  .layer-screen-1 { left: 9.42%; top: 0; width: 19.35%; height: 14.99%; animation-duration: 5.3s; }
+  .layer-screen-2 { left: 0; top: 0; width: 9.42%; height: 22.05%; animation-duration: 7.1s; animation-delay: -2.2s; }
+  .layer-screen-3 { left: 91.27%; top: 15.87%; width: 8.73%; height: 37.04%; animation-duration: 6.4s; animation-delay: -4.1s; }
+  /* The bait: hook and letter swing from the top of the rope; the spot and the pings swing with it. */
+  .layer-hook { position: absolute; left: 67.46%; top: 0; width: 22.82%; height: 72.31%; transform-origin: 53% 0; animation: swing 4.6s ease-in-out infinite alternate; }
+  .layer-hook img { left: 0; top: 0; width: 100%; height: 100%; }
+  .spot { position: absolute; left: 44%; top: 70%; width: 110%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.42), rgb(var(--accent-rgb) / 0) 62%); mix-blend-mode: screen; animation: pulse 4s ease-in-out infinite; }
+  .ping { position: absolute; left: 44%; top: 72%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--color-accent); border-radius: 50%; opacity: 0; animation: ping 4s ease-out infinite; }
   .ping.p2 { animation-delay: 1.3s; }
   .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 44% 58% at 50% 48%, rgb(var(--canvas-rgb) / 0.94) 0%, rgb(var(--canvas-rgb) / 0.84) 40%, rgb(var(--canvas-rgb) / 0.4) 72%, rgb(var(--canvas-rgb) / 0) 100%), linear-gradient(180deg, rgb(var(--canvas-rgb) / 0.55) 0%, rgb(var(--canvas-rgb) / 0) 22%, rgb(var(--canvas-rgb) / 0) 80%, rgb(var(--canvas-rgb) / 0.75) 100%); }
   .sweep { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.5), transparent); opacity: 0.35; animation: sweep 9s linear infinite; }
@@ -512,8 +526,7 @@
 
   @media (max-width: 960px) {
     .hero { min-height: 0; }
-    .stage-fit { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none !important; }
-    .stage-fit img { object-position: 76% 50%; }
+    .stage-fit { transform: translate(-76%, -50%); }
     .spot, .ping { display: none; }
     .vignette { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(var(--canvas-rgb) / 0.92) 0%, rgb(var(--canvas-rgb) / 0.8) 50%, rgb(var(--canvas-rgb) / 0.45) 100%); }
     .hero-center { padding-top: 40px; padding-bottom: 96px; }
@@ -576,8 +589,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides { animation: none !important; transition: none !important; }
-  .stage-fit { transform: translate(-50%, -50%) !important; transition: none; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-sea, .layer-screen, .layer-hook { animation: none !important; transition: none !important; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
