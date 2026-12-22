@@ -5,6 +5,7 @@ name: Page text model (live check)
 # model alone with the page model mixed with the page text model. Links are opened only here, by
 # Mailharpoon's own pipeline, as in the weekly evaluation. The log and the job summary carry
 # aggregate figures only; no link, row or page content is stored or uploaded.
+# Paused: a start ends in the job "paused".
 on:
   workflow_dispatch:
     inputs:
@@ -14,9 +15,6 @@ on:
       seed:
         description: "sample seed (empty: from the date)"
         default: ""
-  push:
-    branches: ["claude/**"]
-    paths: ["src/lib/model/page-text-model.json"]
 
 permissions:
   contents: read
@@ -26,7 +24,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The page text check is paused: every start ends here, and the job below never begins.
+  paused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Paused
+        run: |
+          echo "::error::the page text check is paused"
+          exit 1
+
   live:
+    needs: paused
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

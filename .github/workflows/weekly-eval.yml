@@ -1,21 +1,32 @@
 name: Weekly evaluation
 
-# Measures zero-day detection on fresh phishing (phishunt.io) against legitimate websites (CrUX) every
-# Monday. The per-link rows and the aggregate go
+# Paused: the evaluation moves to the data repository. No schedule, and a start by hand ends in the job "moved".
+#
+# Measures zero-day detection on fresh phishing (phishunt.io) against legitimate websites (CrUX). The per-link rows and the aggregate go
 # to the private data repository only (eval-rows/). main is protected and takes no direct pushes.
 # Until this workflow is replaced (#17 and #19), no figures from it go to ml/eval-history/.
 # Resumed on 2026-12-20: registry queries follow the registries' terms since #68, and batch runs set
 # MH_RDAP=off below, so the weekly run makes no registration query at all.
 on:
-  schedule:
-    - cron: "0 5 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # The weekly evaluation moves to the data repository. Until then every start ends here, and the job below never begins.
+  moved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Moves to the data repository
+        run: |
+          echo "::error::the weekly evaluation moves to the data repository and does not run here any more"
+          exit 1
+
   evaluate:
+    needs: moved
     runs-on: ubuntu-latest
     # The keys for the private data repository live in this environment, which admits only main.
     environment: privat
