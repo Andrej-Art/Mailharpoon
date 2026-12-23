@@ -2,7 +2,7 @@
 // in the message goes through the full URL pipeline in parallel, then the AI layer.
 import { analyzeMessageAi } from "./analyzers/ai";
 import { fastLayers } from "./analyzers/fast";
-import { fuse } from "./analyzers/fusion";
+import { fuse, type Fused } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
 import { parseTarget } from "./analyzers/url";
@@ -14,6 +14,20 @@ import { redactForModel, seenInFull } from "./text/redact";
 const MAX_SCANNED_LINKS = 3;
 
 export class EmptyMessageError extends Error {}
+
+const RANK = { unknown: 0, safe: 0, suspicious: 1, dangerous: 2 } as const;
+
+/**
+ * A model that reads the text does not speak for the links. As far as the verdict without the model rests on a suspicious
+ * or dangerous link, it is the least the message gets. The model can still raise it.
+ */
+function keepLinkVerdict(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused {
+  if (!layers.some((l) => l.layer === "ai")) return f;
+  const least = Math.min(RANK[fuse(layers.filter((l) => l.layer !== "ai")).verdict], Math.max(0, ...links.map((l) => RANK[l.verdict])));
+  if (RANK[f.verdict] >= least) return f;
+  const probability = least === 2 ? 0.7 : 0.35;
+  return { ...f, probability, score: Math.round(probability * 100), verdict: least === 2 ? "dangerous" : "suspicious" };
+}
 
 /**
  * Rates every address (no request is sent) and picks the links to check in depth: the most suspicious one of each website,
@@ -59,13 +73,14 @@ export async function runMessageScan(
   emit({ type: "message", message: meta });
 
   const layers: LayerResult[] = [];
+  const links: LinkSummary[] = [];
   const push = (l: LayerResult) => {
     layers.push(l);
     emit({ type: "layer", layer: l, preliminary: result() });
   };
   // A message that was not read in full is never "safe"; evidence against it stands.
   const result = () => {
-    const f = fuse(layers);
+    const f = keepLinkVerdict(fuse(layers), layers, links);
     return m.incomplete && f.verdict === "safe" ? { ...f, verdict: "unknown" as const, confidence: "low" as const } : f;
   };
 
@@ -74,7 +89,6 @@ export async function runMessageScan(
   const sender = analyzeSender(m, content.data?.claimedBrands ?? []);
   if (sender) push(sender);
 
-  const links: LinkSummary[] = [];
   if (opts.links !== false && m.links.length) {
     const started = Date.now();
     const { chosen: targets, unchecked } = chooseLinks(m.links);
