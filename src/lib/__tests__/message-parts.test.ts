@@ -38,6 +38,9 @@ describe("the parts of an email", () => {
     ["an HTML file", raw('Content-Type: application/octet-stream\nContent-Disposition: attachment; filename="a.html"\nContent-Transfer-Encoding: base64', Buffer.from(html))],
     ["a calendar entry", raw("Content-Type: text/calendar", "BEGIN:VCALENDAR\nSUMMARY:Your mail\n box is full.")],
     ["an HTML part after one that is not closed", `${raw("Content-Type: text/html", `<p>${QUIET}</p><!-- `)}${raw("Content-Type: text/html", html)}`],
+    ["a part with an unusual header name", raw("X.Y: 1\nContent-Type: text/plain\nContent-Transfer-Encoding: base64", Buffer.from(FULL))],
+    ["a space before the colon", raw("Content-Type : text/html\nContent-Transfer-Encoding : base64", Buffer.from(html))],
+    ["base64 in two blocks", raw("Content-Type: text/plain\nContent-Transfer-Encoding: base64", `${Buffer.from("Hello.\n").toString("base64")}\n${Buffer.from(FULL).toString("base64")}`)],
     ["XHTML", raw("Content-Type: application/xhtml+xml", html)],
     ["the subject of a forwarded email", raw("Content-Type: message/rfc822", `Subject: ${FULL}\nContent-Type: text/plain\n\n${QUIET}`)],
     ["a plain text attachment", raw("Content-Type: text/plain\nContent-Disposition: attachment; filename=a.txt", FULL)],
@@ -54,6 +57,11 @@ describe("the parts of an email", () => {
     ["an unknown character set", raw("Content-Type: text/plain; charset=x-none\nContent-Transfer-Encoding: base64", Buffer.from("x"))],
     ["an unknown encoding", raw("Content-Type: text/plain\nContent-Transfer-Encoding: x-none", "x")],
     ["two types for one part", raw("Content-Type: text/plain\nContent-Type: image/png", "x")],
+    ["a line that is no header", raw("Content-Type: text/plain\nno header", QUIET)],
+    ["base64 with other characters", raw("Content-Type: text/plain\nContent-Transfer-Encoding: base64", "SGVs*bG8=")],
+    ["an SVG", raw("Content-Type: image/svg+xml", "<svg/>")],
+    ["a picture named like a document", raw('Content-Type: image/png; name="a.html"', "x")],
+    ["a picture whose file is an SVG", raw('Content-Type: image/png\nContent-Disposition: attachment; filename="a.svg"', "x")],
     ["parts without a delimiter", raw("Content-Type: multipart/mixed", "x")],
   ])("%s makes the message incomplete", (_, second) => {
     expect(parseMessage(multipart("mixed", quiet, second)).incomplete).toBe(true);

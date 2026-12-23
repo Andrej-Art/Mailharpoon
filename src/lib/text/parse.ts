@@ -56,12 +56,19 @@ function decodeBytes(bytes: Buffer, charset: string): string | null {
   }
 }
 
+/** Base64 as mail programs read it: block by block, since padding can also stand between two blocks. */
+function fromBase64(s: string): { bytes: Buffer; clean: boolean } {
+  const data = s.replace(/\s+/g, "");
+  const known = data.replace(/[^A-Za-z0-9+/=]+/g, "");
+  return { bytes: Buffer.concat((known.match(/[^=]+/g) ?? []).map((block) => Buffer.from(block, "base64"))), clean: known === data };
+}
+
 const HEX = /=([0-9A-F]{2})/gi;
 const quotedPrintable = (s: string) => Buffer.from(s.replace(HEX, (_m, h) => String.fromCharCode(parseInt(h, 16))), "latin1");
 
 function decodeEncodedWords(s: string): string {
   return s.replace(/=\?([^?]+)\?([bqBQ])\?([^?]*)\?=/g, (_, charset: string, enc: string, data: string) => {
-    const bytes = enc.toUpperCase() === "B" ? Buffer.from(data, "base64") : quotedPrintable(data.replace(/_/g, " "));
+    const bytes = enc.toUpperCase() === "B" ? fromBase64(data).bytes : quotedPrintable(data.replace(/_/g, " "));
     return decodeBytes(bytes, charset.split("*")[0]) ?? data;
   });
 }
@@ -75,12 +82,17 @@ export function parseAddress(raw: string | undefined): Address | null {
   return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
 }
 
-/** "Header: value" lines, also those that go on in the next line, by lower-case name. Null when a line is no header. */
-function readHeaders(block: string): Map<string, string[]> | null {
+/**
+ * "Header: value" lines, also those that go on in the next line, by lower-case name. Null when a line is no header; with
+ * `skipped`, such a line is passed over and counted there.
+ */
+function readHeaders(block: string, skipped?: { lines: number }): Map<string, string[]> | null {
   const headers = new Map<string, string[]>();
   for (const line of block.replace(/\n[ \t]+/g, " ").split("\n")) {
-    const m = line.match(/^([A-Za-z][\w-]*):\s?(.*)$/);
-    if (!m) return null;
+    const m = line.match(skipped ? /^([^\s:]+)[ \t]*:\s?(.*)$/ : /^([A-Za-z][\w-]*):\s?(.*)$/);
+    if (!m && skipped) skipped.lines++;
+    if (!m && !skipped) return null;
+    if (!m) continue;
     const name = m[1].toLowerCase();
     const known = headers.get(name);
     if (known) known.push(m[2]);
@@ -120,8 +132,6 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   if (moreTypes.length || moreEncodings.length) out.incomplete = true;
   // Without a (valid) type a part is plain text.
   const type = ctype.match(/^\s*([\w.+-]+\/[\w.+-]+)/)?.[1].toLowerCase() ?? "text/plain";
-  if (type.startsWith("image/")) return;
-
   if (type.startsWith("multipart/")) {
     const boundary = (ctype.match(/boundary="([^"]+)"/i) ?? ctype.match(/boundary=([^\s;"]+)/i))?.[1].trim();
     const pieces = boundary && depth < MAX_DEPTH ? splitParts(body, boundary) : null;
@@ -137,6 +147,8 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
 
   // A file without a real type is what its name says, if that is HTML.
   const name = `${ctype} ${headers.get("content-disposition")?.[0] ?? ""}`.match(/name\*?\s*=\s*"?([^";]+)/i)?.[1].trim() ?? "";
+  // A picture that is one: an SVG is a document, and a name such as "a.html" says something else.
+  if (type.startsWith("image/") && !type.startsWith("image/svg") && !/\.(?:x?html?|svgz?)$/i.test(name)) return;
   const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && /\.x?html?$/i.test(name));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
@@ -160,8 +172,10 @@ function readPiece(piece: string, out: Parts, depth: number): void {
   }
   // An empty line at once: no headers.
   const end = /^[ \t]*\n/.test(text) ? 0 : text.search(/\n[ \t]*\n/);
-  const headers = end > 0 ? readHeaders(text.slice(0, end)) : new Map<string, string[]>();
-  if (end < 0 || !headers) {
+  const skipped = { lines: 0 };
+  const headers = end > 0 ? readHeaders(text.slice(0, end), skipped)! : new Map<string, string[]>();
+  if (headers.size && skipped.lines) out.incomplete = true;
+  if (end < 0 || (end > 0 && !headers.size)) {
     out.texts.push(text); // not divided as it should be: read as it is
     return;
   }
@@ -194,12 +208,13 @@ function splitParts(body: string, boundary: string): { parts: string[]; around: 
 
 function decodeBody(body: string, encoding: string, charset = "utf-8"): { text: string; incomplete: boolean } {
   let bytes: Buffer;
-  if (encoding === "base64") bytes = Buffer.from(body.replace(/\s+/g, ""), "base64");
+  let clean = true;
+  if (encoding === "base64") ({ bytes, clean } = fromBase64(body));
   else if (encoding === "quoted-printable") bytes = quotedPrintable(body.replace(/=[ \t]*\n/g, ""));
   // The message was pasted as text, so these are characters already.
   else return { text: body, incomplete: !["", "7bit", "8bit", "binary"].includes(encoding) };
   const text = decodeBytes(bytes, charset);
-  return text === null ? { text: bytes.toString("utf8"), incomplete: true } : { text, incomplete: false };
+  return text === null ? { text: bytes.toString("utf8"), incomplete: true } : { text, incomplete: !clean };
 }
 
 const lettersOnly = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
