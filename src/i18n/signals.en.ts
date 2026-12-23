@@ -98,6 +98,7 @@ export const signalsEN: Record<string, string> = {
   msg_verify_account: "You are asked to confirm your account or personal details.",
   msg_credentials: "The message asks for passwords, PINs or security codes.",
   msg_send_code: "You are asked to forward a verification code. This is how attackers take over accounts such as WhatsApp.",
+  msg_ask_code: "You are asked to pass on a code. Only do so if you know what it is for and have checked with the person another way.",
   msg_urgency: "The message creates time pressure.",
   msg_threat_authority: "The message threatens police action, court proceedings or arrest.",
   msg_prize: "The message promises a prize or winnings.",

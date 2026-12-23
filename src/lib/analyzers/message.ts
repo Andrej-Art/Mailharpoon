@@ -2,6 +2,7 @@
 // Patterns follow the scam types reported by consumer-protection agencies
 // (parcel fees, bank/TAN, "hi mum", fake support, prizes, advance fee, CEO fraud).
 import { parse as parseDomain } from "tldts";
+import { codeRequest } from "./code-request";
 import { analyzeBrand, brandsIn, isOfficialDomain, ownsBrand } from "./brand";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
@@ -75,6 +76,13 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
       rules.push(id);
       s.push(signal("message", id, w));
     }
+  }
+
+  const code = codeRequest(text);
+  if (code && !rules.includes("msg_send_code")) {
+    const [id, weight] = code === "phone" ? (["msg_send_code", 2.2] as const) : (["msg_ask_code", 1.2] as const);
+    rules.push(id);
+    s.push(signal("message", id, weight));
   }
 
   // Link text that shows one address while pointing to another (HTML mails).

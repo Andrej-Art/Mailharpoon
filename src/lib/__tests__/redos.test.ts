@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { codeRequest } from "@/lib/analyzers/code-request";
 import { extractUrls, parseMessage } from "@/lib/text/parse";
 
 // Regression guard for the URL_RE ReDoS: both nested quantifiers in the bare-domain
@@ -35,6 +36,15 @@ describe("URL_RE ReDoS guard", () => {
     parseMessage("a.".repeat(50000));
     const ms = performance.now() - t0;
     expect(ms).toBeLessThan(BUDGET_MS);
+  });
+});
+
+describe("codeRequest", () => {
+  it.each(["send me code ", "code ", "-", "a-", "code-", "your phone sent ", "up to 100 euro a day job whatsapp ", "100 bis ", "1.000", "daily ", "send me it ", "a@", "\n"])("stays fast on 20 KB of %j", (part) => {
+    const text = `${part.repeat(20_000 / part.length)} code job whatsapp`;
+    const t0 = performance.now();
+    codeRequest(text);
+    expect(performance.now() - t0).toBeLessThan(500);
   });
 });
 

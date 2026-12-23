@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fuse } from "@/lib/analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "@/lib/analyzers/message";
 import { extractUrls, parseMessage } from "@/lib/text/parse";
 import { redact } from "@/lib/text/redact";
@@ -51,6 +52,45 @@ describe("content analysis", () => {
     ["You have won a prize! Claim now.", "msg_prize"],
   ])("detects %s", (text, id) => {
     expect(ids(text)).toContain(id);
+  });
+
+  describe("requests to pass on a code", () => {
+    const CODE_IDS = ["msg_send_code", "msg_ask_code"];
+    const found = (text: string) => ids(text).filter((x) => CODE_IDS.includes(x));
+    const verdict = (text: string) => fuse([analyzeMessageContent(parseMessage(text))]).verdict;
+
+    it.each([
+      ["Please send me the code that was sent to your phone.", "msg_send_code"],
+      ["A code went to your number by mistake. Can you forward it to me?", "msg_send_code"],
+      ["Kannst du mir bitte den Code schicken, den du per SMS bekommen hast?", "msg_send_code"],
+      ["Sie haben eine TAN per SMS erhalten. Bitte teilen Sie uns die TAN mit.", "msg_send_code"],
+      ["Please send me the 6-digit code.", "msg_ask_code"],
+      ["We sent you a verification code. Reply with the code.", "msg_ask_code"],
+      ["Schick mir bitte den 6-stelligen Code.", "msg_ask_code"],
+    ])("%s", (text, id) => {
+      expect(found(text)).toEqual([id]);
+      // Such a request is a call to action, also without a link or a phone number.
+      expect(ids(text)).not.toContain("msg_no_call_to_action");
+      expect(verdict(text)).toBe(id === "msg_send_code" ? "dangerous" : "suspicious");
+    });
+
+    it("counts once when the word order and the combination both match", () => {
+      const text = "Den Code, den du per SMS bekommen hast, bitte an mich weiterleiten.";
+      const signals = analyzeMessageContent(parseMessage(text)).signals.filter((s) => CODE_IDS.includes(s.id));
+      expect(signals.map((s) => [s.id, s.weight])).toEqual([["msg_send_code", 2.2]]);
+    });
+
+    it.each([
+      "We sent a code to your phone. Enter it on the website to sign in.",
+      "Wir haben einen Code auf Ihr Handy geschickt. Geben Sie uns Bescheid, falls Sie das nicht waren.",
+      "Our staff will never ask you to tell us the code we sent to your phone.",
+      "Leiten Sie den Code, den Sie per SMS erhalten haben, nicht an uns weiter.",
+      "Your parcel PIN was sent to your phone. Give it to the driver when he arrives.",
+      "Schick mir bitte den Code für die Haustür, ich stehe unten.",
+      "Can you send me the discount code for the shop?",
+    ])("not in: %s", (text) => {
+      expect(found(text)).toEqual([]);
+    });
   });
 
   it("treats a call-back request without a phone number as harmless", () => {

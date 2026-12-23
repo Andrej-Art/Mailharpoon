@@ -98,6 +98,7 @@ export const signalsDE: Record<string, string> = {
   msg_verify_account: "Sie werden aufgefordert, Ihr Konto oder Ihre Daten zu bestätigen.",
   msg_credentials: "Die Nachricht verlangt Passwörter, PINs, TANs oder Sicherheitscodes.",
   msg_send_code: "Sie sollen einen Bestätigungscode weiterleiten. Damit übernehmen Betrüger Konten, etwa bei WhatsApp.",
+  msg_ask_code: "Sie sollen einen Code weitergeben. Tun Sie das nur, wenn Sie wissen, wofür er ist, und auf anderem Weg nachgefragt haben.",
   msg_urgency: "Die Nachricht baut Zeitdruck auf.",
   msg_threat_authority: "Die Nachricht droht mit Polizei, Gericht oder Haftbefehl.",
   msg_prize: "Die Nachricht verspricht einen Gewinn oder Preis.",
