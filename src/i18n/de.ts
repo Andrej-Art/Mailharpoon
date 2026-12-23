@@ -19,7 +19,6 @@ export const de: Dict = {
     byName: "iSecNewton",
     otherLanguage: "English",
     endorse: "Mailharpoon ist ein Projekt von iSecNewton",
-    endorseSub: "Sicherheit für den KI-Alltag aus Egelsbach, Hessen",
     cols: { check: "Prüfen", know: "Wissen", agents: "Für Agenten", legal: "Rechtliches" },
     links: { checkLink: "Link prüfen", checkMessage: "Nachricht prüfen", warnings: "Aktuelle Warnungen", methodology: "Methodik und Messwerte", mcp: "MCP-Server", plugin: "Claude-Code-Plugin", source: "Quellcode auf GitHub", licenses: "Lizenzen" },
     free: "kostenlos, ohne Anmeldung",

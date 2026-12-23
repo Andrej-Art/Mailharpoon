@@ -18,7 +18,6 @@ export const en = {
     byName: "iSecNewton",
     otherLanguage: "Deutsch",
     endorse: "Mailharpoon is a project by iSecNewton",
-    endorseSub: "Security for everyday AI from Egelsbach, Hesse",
     cols: { check: "Check", know: "Learn", agents: "For agents", legal: "Legal" },
     links: { checkLink: "Check a link", checkMessage: "Check a message", warnings: "Current warnings", methodology: "Methodology and measurements", mcp: "MCP server", plugin: "Claude Code plugin", source: "Source code on GitHub", licenses: "Licences" },
     free: "free, no sign-up",

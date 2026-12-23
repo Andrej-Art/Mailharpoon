@@ -73,10 +73,7 @@ export function SiteFooter({ t, locale }: { t: Dict; locale: Locale }) {
         <div className="endorse">
           {/* The iSecNewton badge, not the Mailharpoon card: the sentence is about the company. */}
           <Image src="/collage/badge.png" alt="" width={192} height={192} />
-          <div>
-            {s.endorse}
-            <small>{s.endorseSub}</small>
-          </div>
+          <div>{s.endorse}</div>
         </div>
         <div className="foot-cols">
           {cols.map(([title, links]) => (
