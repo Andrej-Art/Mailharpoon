@@ -57,7 +57,7 @@ export default async function EmergencyPage({ params }: { params: Promise<{ loca
             </div>
           </div>
         </section>
-        <CheckCta t={{ ...t.cta, label: s.ctaLabel }} locale={locale} />
+        <CheckCta t={t.cta} locale={locale} />
       </main>
       <SiteFooter t={t} locale={locale} />
     </>

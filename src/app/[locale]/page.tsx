@@ -110,13 +110,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section id="report-slot" className="block scroll-mt-16 empty:hidden" />
 
         {/* ---------- How to check a link ---------- */}
-        <section id="how" className="block">
+        <section id="how" className="block scroll-mt-16">
           <div className="wrap">
-            <p className="word">{t.os.windows.how}</p>
+            <h2 className="section-title">
+              {t.os.windows.how} <em>{t.how.title}</em>
+            </h2>
           </div>
           <div className="wrap two">
             <div>
-              <h2>{t.how.title}</h2>
               <div className="steps">
                 {t.how.steps.map(([title, body], i) => (
                   <div key={title} className="step">
@@ -156,13 +157,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         {/* ---------- How we spot a fake ---------- */}
-        <section id="checks" className="block">
+        <section id="checks" className="block scroll-mt-16">
           <div className="wrap">
-            <p className="word">{t.os.windows.layers}</p>
+            <h2 className="section-title">
+              {t.os.windows.layers} <em>{t.layers.title}</em>
+            </h2>
           </div>
           <div className="wrap two">
             <div>
-              <h2>{t.layers.title}</h2>
               <p className="lead">{t.layers.lead}</p>
               <div className="table">
                 {checks.map((k, i) => (
@@ -206,13 +208,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         {/* ---------- For AI agents ---------- */}
-        <section id="agents" className="block">
+        <section id="agents" className="block scroll-mt-16">
           <div className="wrap">
-            <p className="word">{t.nav.mcp}</p>
+            <h2 className="section-title">
+              {t.nav.mcp} <em>{s.agentsTitle}</em>
+            </h2>
           </div>
           <div className="wrap two">
             <div>
-              <h2>{s.agentsTitle}</h2>
               <p className="lead">{p.lead}</p>
               <div className="mock">
                 <div className="mbar" aria-hidden>
