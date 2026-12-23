@@ -1,0 +1,183 @@
+import { describe, expect, it, vi } from "vitest";
+import { analyzeMessageContent } from "@/lib/analyzers/message";
+import { chooseLinks, runMessageScan } from "@/lib/scan-message";
+import { parseMessage } from "@/lib/text/parse";
+
+/** An email is read in all its parts, and of many links the most suspicious ones are checked. */
+const head = "From: Shop <service@shop.example>\nTo: a@example.com\nSubject: Your account\nMIME-Version: 1.0\n";
+const part = (type: string, body: string, encoding = "7bit") => `--b1\nContent-Type: ${type}; charset=utf-8\nContent-Transfer-Encoding: ${encoding}\n\n${body}\n`;
+const multipart = (kind: string, ...parts: string[]) => `${head}Content-Type: multipart/${kind}; boundary="b1"\n\n${parts.join("")}--b1--`;
+const rules = (raw: string) => analyzeMessageContent(parseMessage(raw)).data!.rules;
+const QUIET = "See you at the garden club on Monday.";
+const FULL = "Your mailbox is full.";
+
+describe("the parts of an email", () => {
+  it.each([
+    ["the plain text", multipart("alternative", part("text/plain", FULL), part("text/html", `<p>${QUIET}</p>`))],
+    ["the HTML", multipart("alternative", part("text/plain", QUIET), part("text/html", `<p>${FULL}</p>`))],
+    ["the HTML in base64", multipart("alternative", part("text/plain", QUIET), part("text/html", Buffer.from(`<p>${FULL}</p>`).toString("base64"), "base64"))],
+    ["a second text part", multipart("mixed", part("text/plain", QUIET), part("text/plain", FULL))],
+    ["a second HTML part", multipart("mixed", part("text/html", `<p>${QUIET}</p>`), part("text/html", `<p>${FULL}</p>`))],
+    ["a forwarded email", multipart("mixed", part("text/plain", QUIET), part("message/rfc822", `Subject: Fwd\nContent-Type: text/plain\n\n${FULL}`))],
+    ["a nested part whose header goes on in the next line", multipart("mixed", `--b1\nContent-Type: multipart/alternative;\n boundary="b2"\n\n--b2\nContent-Type: text/plain\nContent-Transfer-Encoding: base64\n\n${Buffer.from(FULL).toString("base64")}\n--b2--\n`)],
+  ])("reads %s", (_, raw) => {
+    expect(rules(raw)).toEqual(["msg_storage_full"]);
+  });
+
+  const raw = (headers: string, body: string | Buffer) => `--b1\n${headers}${headers ? "\n" : ""}\n${typeof body === "string" ? body : body.toString("base64")}\n`;
+  const quiet = part("text/plain", QUIET);
+  const html = `<p>${FULL}</p>`;
+  const utf16 = (s: string) => Buffer.from(s, "utf16le");
+
+  it.each([
+    ["a part without headers", raw("", FULL)],
+    ["a part without a type", raw("Content-Disposition: inline", FULL)],
+    ["another character set", raw("Content-Type: text/plain; charset=utf-16le\nContent-Transfer-Encoding: base64", utf16(FULL))],
+    ["another character set in HTML", raw("Content-Type: text/html; charset=UTF-16LE\nContent-Transfer-Encoding: base64", utf16(html))],
+    ["other kinds of text", raw("Content-Type: text/enriched", FULL)],
+    ["an HTML file", raw('Content-Type: application/octet-stream\nContent-Disposition: attachment; filename="a.html"\nContent-Transfer-Encoding: base64', Buffer.from(html))],
+    ["a calendar entry", raw("Content-Type: text/calendar", "BEGIN:VCALENDAR\nSUMMARY:Your mail\n box is full.")],
+    ["an HTML part after one that is not closed", `${raw("Content-Type: text/html", `<p>${QUIET}</p><!-- `)}${raw("Content-Type: text/html", html)}`],
+    ["a part with an unusual header name", raw("X.Y: 1\nContent-Type: text/plain\nContent-Transfer-Encoding: base64", Buffer.from(FULL))],
+    ["a space before the colon", raw("Content-Type : text/html\nContent-Transfer-Encoding : base64", Buffer.from(html))],
+    ["base64 in two blocks", raw("Content-Type: text/plain\nContent-Transfer-Encoding: base64", `${Buffer.from("Hello.\n").toString("base64")}\n${Buffer.from(FULL).toString("base64")}`)],
+    ["XHTML", raw("Content-Type: application/xhtml+xml", html)],
+    ["the subject of a forwarded email", raw("Content-Type: message/rfc822", `Subject: ${FULL}\nContent-Type: text/plain\n\n${QUIET}`)],
+    ["a plain text attachment", raw("Content-Type: text/plain\nContent-Disposition: attachment; filename=a.txt", FULL)],
+  ])("reads %s", (_, second) => {
+    const m = multipart("mixed", quiet, second);
+    expect(rules(m)).toEqual(["msg_storage_full"]);
+    expect(parseMessage(m)).not.toHaveProperty("incomplete");
+  });
+
+  it.each([
+    ["a PDF", raw("Content-Type: application/pdf\nContent-Transfer-Encoding: base64", Buffer.from("x"))],
+    ["a file without a real type", raw('Content-Type: application/octet-stream; name="a.bin"', "x")],
+    ["an unknown kind", raw("Content-Type: font/woff", "x")],
+    ["an unknown character set", raw("Content-Type: text/plain; charset=x-none\nContent-Transfer-Encoding: base64", Buffer.from("x"))],
+    ["an unknown encoding", raw("Content-Type: text/plain\nContent-Transfer-Encoding: x-none", "x")],
+    ["two types for one part", raw("Content-Type: text/plain\nContent-Type: image/png", "x")],
+    ["a line that is no header", raw("Content-Type: text/plain\nno header", QUIET)],
+    ["base64 with other characters", raw("Content-Type: text/plain\nContent-Transfer-Encoding: base64", "SGVs*bG8=")],
+    ["an SVG", raw("Content-Type: image/svg+xml", "<svg/>")],
+    ["a picture named like a document", raw('Content-Type: image/png; name="a.html"', "x")],
+    ["a picture whose file is an SVG", raw('Content-Type: image/png\nContent-Disposition: attachment; filename="a.svg"', "x")],
+    ["parts without a delimiter", raw("Content-Type: multipart/mixed", "x")],
+  ])("%s makes the message incomplete", (_, second) => {
+    expect(parseMessage(multipart("mixed", quiet, second)).incomplete).toBe(true);
+  });
+
+  it("passes over pictures", () => {
+    expect(parseMessage(multipart("related", quiet, raw("Content-Type: image/png\nContent-Transfer-Encoding: base64", Buffer.from("x"))))).not.toHaveProperty("incomplete");
+  });
+
+  it("reads what stands around the parts, and a boundary that starts like another", () => {
+    const inner = `Content-Type: multipart/alternative; boundary="b1-2"\n\n--b1-2\nContent-Type: text/plain\n\n${FULL}\n--b1-2--`;
+    expect(rules(multipart("mixed", quiet, `--b1\n${inner}\n`))).toEqual(["msg_storage_full"]);
+    expect(rules(`${multipart("mixed", quiet)}\n${FULL}`)).toEqual(["msg_storage_full"]);
+    expect(parseMessage(multipart("mixed", quiet).replace("--b1\n", "This is a multi-part message in MIME format.\n--b1\n")).body).toBe(QUIET);
+  });
+
+  it("does not follow parts inside parts without end", () => {
+    let deep = `Content-Type: text/plain\n\n${FULL}`;
+    for (let i = 0; i < 40; i++) deep = `Content-Type: message/rfc822\n\n${deep}`;
+    expect(parseMessage(multipart("mixed", quiet, `--b1\n${deep}\n`)).incomplete).toBe(true);
+  });
+
+  it.each([["br", "a<br>".repeat(1000)], ["p", "<p>a</p>".repeat(1000)], ["table rows", `<table>${"<tr><td>a</td></tr>".repeat(500)}</table>`]])("reads HTML with many elements: %s", (_, body) => {
+    expect(parseMessage(`${head}Content-Type: text/html\n\n${body}`)).not.toHaveProperty("incomplete");
+  });
+
+  it("reads large HTML", () => {
+    const t0 = performance.now();
+    const m = parseMessage(`${head}Content-Type: text/html\n\n<table>${"<tr><td>a</td><td>b</td></tr>".repeat(3000)}</table>${"<div>c</div>".repeat(1000)}`);
+    expect(performance.now() - t0).toBeLessThan(1000);
+    expect(m).not.toHaveProperty("incomplete");
+    expect(m.body.startsWith("a\nb\na\nb")).toBe(true);
+  });
+
+  it("keeps paragraphs, lines and cells apart", () => {
+    expect(parseMessage(`${head}Content-Type: text/html\n\n<p>One</p><p>Two<br>Three</p><table><tr><td>Four</td><td>Five</td></tr></table>`).body.split(/\s+/)).toEqual(["One", "Two", "Three", "Four", "Five"]);
+  });
+
+  it("counts a rule once when both forms say the same", () => {
+    const m = parseMessage(multipart("alternative", part("text/plain", FULL), part("text/html", `<p>${FULL}</p>`)));
+    expect(analyzeMessageContent(m).signals.map((s) => s.id)).toEqual(["msg_storage_full"]);
+    expect(m).not.toHaveProperty("incomplete");
+  });
+
+  it("knows what the HTML adds", () => {
+    const both = (html: string) => parseMessage(multipart("alternative", part("text/plain", `${QUIET}\nBring a chair!`), part("text/html", html)));
+    expect(both("<p>See you at the <b>garden club</b> on Monday.</p><p>Bring a chair!</p>").beyond).toBe("");
+    expect(both(`<p>${QUIET}</p><p>${FULL}</p>`).beyond).toBe(FULL);
+  });
+
+  it("the same long text in both forms is not too long", () => {
+    const long = `${QUIET} `.repeat(400);
+    const twice = (html: string) => parseMessage(multipart("alternative", part("text/plain", long), part("text/html", `<p>${html}</p>`)));
+    expect(twice(long)).not.toHaveProperty("incomplete");
+    expect(twice(long.repeat(2)).incomplete).toBe(true);
+  });
+
+  it("does not combine words of one form with words of the other", () => {
+    expect(rules(multipart("alternative", part("text/plain", "Your mailbox"), part("text/html", "<p>is full.</p>")))).toEqual([]);
+  });
+
+  it("collects the links of both forms", () => {
+    const m = parseMessage(multipart("alternative", part("text/plain", "https://shop.example/a"), part("text/html", '<a href="https://shop.example/b">b</a> https://shop.example/c')));
+    expect(m.links.map((l) => l.url).sort()).toEqual(["https://shop.example/a", "https://shop.example/b", "https://shop.example/c"]);
+  });
+});
+
+describe("many links", () => {
+  const url = (u: string) => ({ url: u });
+  const known = Array.from({ length: 40 }, (_, i) => url(`https://www.google.com/page${i}`));
+  const site = (i: number) => url(`https://${["", "roses", "tulips", "daisies"][i]}.example/`);
+  const odd = (i: number) => url(`http://192.0.2.${i}/login`);
+
+  it("checks one link per website first, the most suspicious ones, wherever they stand", () => {
+    const { chosen, unchecked } = chooseLinks([...known, site(1), site(2), site(3), odd(1)]);
+    expect(chosen).toHaveLength(3);
+    expect(chosen[0]).toEqual(odd(1));
+    expect(chosen.some((l) => l.url.includes("google"))).toBe(false);
+    expect(unchecked).toBe(false);
+    // Three links of one website do not hide the others.
+    const same = ["a", "b", "c"].map((p) => url(`http://192.0.2.7/login/${p}`));
+    expect(chooseLinks([...same, site(1), site(2)]).chosen.map((l) => new URL(l.url).hostname).sort()).toEqual(["192.0.2.7", site(1), site(2)].map((x) => (typeof x === "string" ? x : new URL(x.url).hostname)));
+  });
+
+  it("fills up with further links when there are fewer websites", () => {
+    expect(chooseLinks(known)).toEqual({ chosen: known.slice(0, 3), unchecked: false });
+    expect(chooseLinks(known.slice(0, 2))).toEqual({ chosen: known.slice(0, 2), unchecked: false });
+  });
+
+  it("says when a suspicious link is left out", async () => {
+    expect(chooseLinks([odd(1), odd(2), odd(3), odd(4)]).unchecked).toBe(true);
+    expect(chooseLinks([odd(1), odd(2), odd(3), ...known]).unchecked).toBe(false);
+  });
+
+  it("a message with more than a hundred links is incomplete", () => {
+    const text = (n: number) => Array.from({ length: n }, (_, i) => `https://shop.example/${i}`).join(" ");
+    expect(parseMessage(text(100))).not.toHaveProperty("incomplete");
+    expect(parseMessage(text(101)).incomplete).toBe(true);
+    expect(parseMessage(text(101)).links).toHaveLength(100);
+  });
+
+  it("rates a hundred long addresses in half a second", () => {
+    const many = Array.from({ length: 100 }, (_, i) => url(`https://a${i}.shop${i}.example/login/verify/${"x-".repeat(1000)}`));
+    chooseLinks(many.slice(0, 4)); // loads the models
+    const t0 = performance.now();
+    chooseLinks(many);
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
+
+  it("the scan of such a message is incomplete", async () => {
+    vi.stubGlobal("fetch", async () => {
+      throw new Error("no network in this test");
+    });
+    const scan = async (links: { url: string }[]) => (await runMessageScan(links.map((l) => l.url).join(" "), { locale: "en", ai: false, intel: false }, () => {})).message!.incomplete;
+    expect(await scan([odd(1), odd(2), odd(3), odd(4)])).toBe(true);
+    expect(await scan([odd(1), odd(2)])).toBeUndefined();
+    vi.unstubAllGlobals();
+  }, 30_000);
+});

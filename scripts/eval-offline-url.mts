@@ -7,7 +7,8 @@
 //   out.jsonl: one line per URL with the score, verdict and top signals.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fuse } from "../src/lib/analyzers/fusion";
-import { fastLayers, resolveTarget } from "../src/lib/mcp/check";
+import { fastLayers } from "../src/lib/analyzers/fast";
+import { resolveTarget } from "../src/lib/mcp/check";
 
 const [input, output] = process.argv.slice(2);
 const rows = JSON.parse(readFileSync(input, "utf8")) as { set: string; label: number; url: string }[];
