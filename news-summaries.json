@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-22T20:38:28.566Z",
+ "updated": "2026-12-23T01:40:31.649Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -11288,6 +11288,56 @@
    "headline_en": "Beware of fake giveaways for Fortnite skins",
    "summary_en": "Scammers are advertising free Fortnite skins on social media to steal game accounts. Never share your login credentials with unofficial partners or suspicious websites.",
    "at": "2026-12-22T20:38:28.560Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/23/scanfellow-ds130-dokumentenscanner-unter-windows-teil-3/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Testbericht zum ScanFellow DS130 Dokumentenscanner",
+   "summary_de": "Ein Blog berichtet über einen Test des ScanFellow DS130 Dokumentenscanners unter Windows. Der Artikel dient der Produktvorstellung und technischen Analyse.",
+   "headline_en": "Review of the ScanFellow DS130 Document Scanner",
+   "summary_en": "A blog post reviews the ScanFellow DS130 document scanner on Windows. The article provides a technical overview and testing results of the device.",
+   "at": "2026-12-23T01:33:12.539Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Versicherungsgigant Sompo Japan",
+   "summary_de": "Ein Cyberangriff auf den Versicherer Sompo Japan könnte bis zu 27,6 Millionen Datensätze von Kunden offengelegt haben. Achten Sie auf verdächtige Anrufe oder E-Mails, die Ihre persönlichen Daten nutzen.",
+   "headline_en": "Data Breach at Insurance Giant Sompo Japan",
+   "summary_en": "A cyberattack on Sompo Japan Insurance may have exposed up to 27.6 million customer records. Be alert for suspicious calls or emails using your personal information.",
+   "at": "2026-12-23T01:35:03.986Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Doxxing-fast-aller-Journalisten-Frankreichs-zurueck-bis-1945-11570119.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Doxxing von französischen Journalisten",
+   "summary_de": "Ein Täter hat private Daten wie Adressen und Ausweisfotos von zahlreichen französischen Journalisten veröffentlicht. Da dies primär Journalisten betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Doxxing of French Journalists",
+   "summary_en": "An attacker published private data including addresses and ID photos of numerous French journalists. This primarily affects journalists, posing a low risk to private individuals.",
+   "at": "2026-12-23T01:36:52.294Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei australischem IT-Distributor Dicker Data",
+   "summary_de": "Hacker haben Zugriff auf Microsoft Cloud Partner-Umgebungen bei Dicker Data erlangt. Da dies primär Unternehmen und IT-Partner betrifft, ist für Privatpersonen keine direkte Gefahr gegeben.",
+   "headline_en": "Data breach at Australian IT distributor Dicker Data",
+   "summary_en": "Hackers breached Microsoft Cloud Solution Provider environments at Dicker Data. This incident primarily affects business partners and does not directly target private individuals.",
+   "at": "2026-12-23T01:38:39.269Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Guitar Center: Zahlungskarten von Kunden gestohlen",
+   "summary_de": "Bei einem Cyberangriff auf das E-Commerce-System von Guitar Center wurden Daten von 4,3 Millionen Zahlungskarten entwendet. Viele der betroffenen Karten waren zum Zeitpunkt des Vorfalls bereits abgelaufen.",
+   "headline_en": "Guitar Center Data Breach: Payment Card Info of 4.3 Million Stolen",
+   "summary_en": "A cyberattack on Guitar Center's e-commerce system resulted in the theft of payment card information from 4.3 million customers. Most of the affected cards were already expired.",
+   "at": "2026-12-23T01:40:31.641Z",
    "model": "gemma4:12b"
   }
  }
