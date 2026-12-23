@@ -202,6 +202,12 @@ describe("where links lead", () => {
     expect(links('<form action="https://shop.example/send"><button formaction="https://shop.example/other">b</button></form>')).toEqual([["https://shop.example/send", "https://shop.example/other"], false]);
   });
 
+  it.each(["#", "#x", ""])("an anchor leads to the base if there is one: %j", (href) => {
+    const url = `https://shop.example/login${href}`;
+    expect(links(`<base href="https://shop.example/login"><a href="${href}">a</a>`)).toEqual([[url], false]);
+    expect(links(`<a href="${href}">a</a>`)).toEqual([[], false]);
+  });
+
   it("is incomplete when it is not known where a link leads", () => {
     for (const href of ["a.html", "data:text/html,x", "ftp://shop.example/"]) expect(links(`<a href="${href}">a</a>`), href).toEqual([[], true]);
     for (const href of ["#top", "", "mailto:a@example.com", "tel:+490000", "cid:a"]) expect(links(`<a href="${href}">a</a>`), href).toEqual([[], false]);

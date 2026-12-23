@@ -329,7 +329,8 @@ function htmlToText(html: string): { text: string; links: LinkRef[]; incomplete?
  */
 function linkTarget(value: string, base: string | undefined): string | "" | null {
   const v = value.trim();
-  if (!v || v.startsWith("#")) return "";
+  // With a base, an empty target or an anchor leads there as well.
+  if (!base && (!v || v.startsWith("#"))) return "";
   try {
     const from = base ? new URL(base.trim()) : undefined;
     // Without a base, "//host" is still a website.
