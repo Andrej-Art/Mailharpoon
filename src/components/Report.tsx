@@ -67,6 +67,8 @@ const fmtDate = (iso: string | null | undefined) =>
 export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dict; locale: Locale; onReset: () => void }) {
   const [copied, setCopied] = useState(false);
   const r = t.report;
+  // A sender check as the headers state it. They are part of the pasted text, so it is not a result of ours.
+  const said = (result: string | null | undefined) => (result ? `${result} (${r.saidByHeader})` : null);
   const s = t.site.report;
 
   if (state.phase === "error") {
@@ -374,9 +376,9 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
               <dl>
                 <Row k={r.sender} v={sender?.from?.address ?? state.message?.from?.address ?? null} />
                 <Row k={r.replyTo} v={sender?.replyTo?.address ?? null} />
-                <Row k="SPF" v={sender?.auth.spf ?? null} />
-                <Row k="DKIM" v={sender?.auth.dkim ?? null} />
-                <Row k="DMARC" v={sender?.auth.dmarc ?? null} />
+                <Row k="SPF" v={said(sender?.auth.spf)} />
+                <Row k="DKIM" v={said(sender?.auth.dkim)} />
+                <Row k="DMARC" v={said(sender?.auth.dmarc)} />
               </dl>
             </Panel>
           )}

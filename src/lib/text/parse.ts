@@ -415,12 +415,17 @@ function readableText($: cheerio.CheerioAPI): string {
   return out.join("");
 }
 
+/**
+ * What the headers say about a sender check. Whoever writes the email can write such headers too, so a "pass" here is only
+ * what the text says and confirms nothing (analyzers/message.ts). A failure counts wherever it stands, also behind a "pass",
+ * in another header or in the results of a forwarder (ARC).
+ */
 function authResult(h: Map<string, string[]>, key: "spf" | "dkim" | "dmarc"): string | null {
-  const all = [...(h.get("authentication-results") ?? []), ...(h.get("arc-authentication-results") ?? [])].join(" ");
-  const m = all.match(new RegExp(`\\b${key}=(pass|fail|softfail|neutral|none|temperror|permerror|bestguesspass)`, "i"));
-  if (m) return m[1].toLowerCase();
-  if (key === "spf") return h.get("received-spf")?.[0]?.match(/^\s*(\w+)/)?.[1]?.toLowerCase() ?? null;
-  return null;
+  const all = (name: string) => [...(h.get(name) ?? []).join("\n").matchAll(new RegExp(`\\b${key}\\s*=\\s*(pass|fail|softfail|neutral|none|temperror|permerror|bestguesspass)\\b`, "gi"))].map((m) => m[1].toLowerCase());
+  const own = all("authentication-results");
+  if (key === "spf") own.push(...(h.get("received-spf") ?? []).flatMap((x) => x.match(/^\s*(\w+)/)?.[1].toLowerCase() ?? []));
+  const found = [...own, ...all("arc-authentication-results")];
+  return ["fail", "softfail"].find((x) => found.includes(x)) ?? own[0] ?? null;
 }
 
 /** Replace gateway-wrapped links (Safe Links, Proofpoint ...) by their real destination. */

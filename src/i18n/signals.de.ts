@@ -115,7 +115,6 @@ export const signalsDE: Record<string, string> = {
   msg_wording: "Die Wortwahl ähnelt bekannten Phishing- und Betrugsnachrichten, etwa: {words}. Allein reicht das höchstens für „verdächtig“.",
   sender_dmarc_fail: "Die Absenderprüfung (DMARC) ist fehlgeschlagen. Die E-Mail stammt sehr wahrscheinlich nicht vom angegebenen Absender.",
   sender_auth_fail: "Die technische Absenderprüfung ist fehlgeschlagen (SPF {spf}, DKIM {dkim}).",
-  sender_auth_pass: "Die technische Absenderprüfung (SPF, DKIM, DMARC) war erfolgreich.",
   sender_reply_to_mismatch: "Antworten würden an eine andere Domain gehen ({replyTo}) als die des Absenders.",
   sender_return_path_mismatch: "Die technische Rücksendeadresse gehört zu einer anderen Domain als der Absender.",
   sender_display_spoof: "Der Absendername lautet „{brand}“, die Adresse stammt aber von {domain}.",

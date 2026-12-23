@@ -115,7 +115,6 @@ export const signalsEN: Record<string, string> = {
   msg_wording: "The wording resembles known phishing and scam messages, for example: {words}. On its own this is enough for \"suspicious\" at most.",
   sender_dmarc_fail: "The sender verification (DMARC) failed. The email very likely did not come from the stated sender.",
   sender_auth_fail: "The technical sender verification failed (SPF {spf}, DKIM {dkim}).",
-  sender_auth_pass: "The technical sender verification (SPF, DKIM, DMARC) passed.",
   sender_reply_to_mismatch: "Replies would go to a different domain ({replyTo}) than the sender's.",
   sender_return_path_mismatch: "The technical return address belongs to a different domain than the sender.",
   sender_display_spoof: "The sender name reads \"{brand}\", but the address comes from {domain}.",

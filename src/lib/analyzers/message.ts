@@ -130,11 +130,12 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const domain = reg(m.from.domain);
   const freemail = FREEMAIL.has(m.from.domain);
 
-  // Authentication results are only present when the full source (headers) was pasted.
+  // Authentication results are only present when the full source (headers) was pasted, and then they are part of the text:
+  // a failure counts against the message, a "pass" does not count for it. It would not say that the message is harmless
+  // either, only where it comes from.
   const { spf, dkim, dmarc } = m.auth;
   if (dmarc === "fail") s.push(signal(S, "sender_dmarc_fail", 2.6));
   else if (spf === "fail" || spf === "softfail" || dkim === "fail") s.push(signal(S, "sender_auth_fail", 1.6, { spf: spf ?? "-", dkim: dkim ?? "-" }));
-  else if (dmarc === "pass" || (spf === "pass" && dkim === "pass")) s.push(signal(S, "sender_auth_pass", -1.0));
 
   if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push(signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }));
   if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push(signal(S, "sender_return_path_mismatch", 0.4));
@@ -145,8 +146,8 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (brand && !ownsBrand(domain, brand) && !isOfficialDomain(domain)) {
     s.push(signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }));
   } else if (isOfficialDomain(domain)) {
-    // Only trustworthy when authentication confirms it; display addresses are trivial to forge.
-    s.push(signal(S, "sender_official_domain", dmarc === "pass" || (spf === "pass" && dkim === "pass") ? -1.6 : -0.3, { domain }));
+    // Hardly a sign of trust: the address is trivial to forge.
+    s.push(signal(S, "sender_official_domain", -0.3, { domain }));
   }
   if (freemail && brand) s.push(signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }));
 

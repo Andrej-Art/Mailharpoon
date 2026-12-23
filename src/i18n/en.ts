@@ -462,6 +462,7 @@ export const en = {
     sender: "Sender",
     replyTo: "Reply-To",
     authResults: "Authentication",
+    saidByHeader: "according to the header, not checked",
     linksTitle: "Links in the message",
     linksRated: "Further links rated by their address only: {n}. Check one on its own before you open it.",
     noLinks: "The message contains no links.",
