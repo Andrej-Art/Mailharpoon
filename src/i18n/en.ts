@@ -119,6 +119,7 @@ export const en = {
     messageExamples: ["Parcel fee SMS", "\"Hi Mum\" message", "Harmless message"],
     messagePrivacy: "Messages are not stored. Before any AI analysis, phone numbers, email addresses, IBANs and card numbers are removed automatically.",
     chars: "characters",
+    tooLong: "This message is too long. Only the first {max} characters are checked, so the result cannot be \"safe\".",
     clear: "Clear input",
   },
   how: {

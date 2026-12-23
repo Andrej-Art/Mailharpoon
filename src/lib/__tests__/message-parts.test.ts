@@ -24,10 +24,29 @@ describe("the parts of an email", () => {
     expect(rules(raw)).toEqual(["msg_storage_full"]);
   });
 
+  it("keeps paragraphs, lines and cells apart", () => {
+    expect(parseMessage(`${head}Content-Type: text/html\n\n<p>One</p><p>Two<br>Three</p><table><tr><td>Four</td><td>Five</td></tr></table>`).body.split(/\s+/)).toEqual(["One", "Two", "Three", "Four", "Five"]);
+  });
+
   it("counts a rule once when both forms say the same", () => {
     const m = parseMessage(multipart("alternative", part("text/plain", FULL), part("text/html", `<p>${FULL}</p>`)));
     expect(analyzeMessageContent(m).signals.map((s) => s.id)).toEqual(["msg_storage_full"]);
     expect(m).not.toHaveProperty("incomplete");
+  });
+
+  it("takes the HTML as a text of its own only for what it adds", () => {
+    const both = (html: string) => parseMessage(multipart("alternative", part("text/plain", `${QUIET}\nBring a chair!`), part("text/html", html)));
+    expect(both(`<p>See you at the <b>garden club</b> on Monday.</p><p>Bring a chair!</p>`)).not.toHaveProperty("alternative");
+    const more = both(`<p>${QUIET}</p><p>${FULL}</p>`);
+    expect(more.alternative).toContain(QUIET);
+    expect(more.beyond).toBe(FULL);
+  });
+
+  it("the same long text in both forms is not too long", () => {
+    const long = `${QUIET} `.repeat(400);
+    const twice = (html: string) => parseMessage(multipart("alternative", part("text/plain", long), part("text/html", `<p>${html}</p>`)));
+    expect(twice(long)).not.toHaveProperty("incomplete");
+    expect(twice(long.repeat(2)).incomplete).toBe(true);
   });
 
   it("does not combine words of one form with words of the other", () => {

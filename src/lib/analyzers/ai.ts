@@ -3,6 +3,7 @@
 // model you host (e.g. in the EU), or a task-specific classifier. Off when none is configured.
 // The fetched page is attacker-controlled, so it is passed strictly as quoted data and
 // the model returns a schema-constrained verdict – never free-form instructions.
+import { MODEL_CHARS } from "@/lib/text/redact";
 import { listedBrand } from "@/lib/signal-text";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
@@ -167,9 +168,9 @@ export async function analyzeMessageAi(
     `Reason language: ${lang(locale)}.
 Technical facts: ${JSON.stringify(facts)}
 <message>
-${text.slice(0, 6000)}
+${text.slice(0, MODEL_CHARS)}
 </message>`,
-    { task: "message", locale, text: text.slice(0, 6000) },
+    { task: "message", locale, text: text.slice(0, MODEL_CHARS) },
     3.0,
   );
 }

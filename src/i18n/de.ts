@@ -119,6 +119,7 @@ export const de: Dict = {
     messageExamples: ["Paketgebühr-SMS", "„Hallo Mama“-Nachricht", "Harmlose Nachricht"],
     messagePrivacy: "Nachrichten werden nicht gespeichert. Vor einer KI-Analyse werden Telefonnummern, E-Mail-Adressen, IBANs und Kartennummern automatisch entfernt.",
     chars: "Zeichen",
+    tooLong: "Diese Nachricht ist zu lang. Geprüft werden nur die ersten {max} Zeichen, das Ergebnis kann daher nicht „sicher“ lauten.",
     clear: "Eingabe löschen",
   },
   how: {

@@ -32,8 +32,10 @@ export interface ParsedMessage {
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
-  /** What the message says in its other form: the HTML part of an email whose `body` is the plain text part. */
+  /** The HTML part of an email as text, when it says anything that the plain text part, which is `body`, does not. */
   alternative?: string;
+  /** Only the sentences of `alternative` that `body` does not have. */
+  beyond?: string;
   /** Every link of both forms, at most MAX_COLLECTED. */
   links: LinkRef[];
 }
@@ -133,6 +135,20 @@ function mimeBody(headers: Map<string, string[]>, body: string): { text: string;
   return /text\/html/i.test(ctype) ? { text: "", html: decoded } : { text: decoded, html: null };
 }
 
+const lettersOnly = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/** The sentences of the HTML text that the plain text does not have; spaces and punctuation do not matter. Usually none. */
+function beyond(html: string, plain: string): string {
+  const known = lettersOnly(plain);
+  return html
+    .split(/(?<=[.!?…])\s|\n+/)
+    .filter((x) => {
+      const letters = lettersOnly(x);
+      return letters && !known.includes(letters);
+    })
+    .join("\n");
+}
+
 function splitPart(part: string): { headers: Map<string, string[]>; body: string } | null {
   const p = part.replace(/^\s*\n/, "");
   const end = p.search(/\n\s*\n/);
@@ -190,6 +206,8 @@ function htmlToText(html: string): { text: string; links: LinkRef[]; incomplete?
     if (/^https?:\/\//i.test(href)) links.push({ url: href, text: $(el).text().replace(/\s+/g, " ").trim().slice(0, 200) });
   });
   $("script,style,head").remove();
+  // Paragraphs, cells and lines stand apart on screen, so they do in the text.
+  $("br,p,div,li,tr,td,th,table,h1,h2,h3,h4,h5,h6,blockquote,section,article,header,footer").after("\n");
   return { text: $("body").text().replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim() || $.text().trim(), links };
 }
 
@@ -218,7 +236,9 @@ export function parseMessage(raw: string): ParsedMessage {
     const { text, html } = mimeBody(h, split.body);
     const fromHtml = html ? htmlToText(html) : null;
     const body = (text || fromHtml?.text || split.body).trim();
-    const alternative = text && fromHtml ? fromHtml.text : "";
+    // Usually both say the same. Only what the HTML adds makes it a text of its own.
+    const added = text && fromHtml ? beyond(fromHtml.text.slice(0, MAX_SCAN_CHARS), body) : "";
+    const alternative = text && fromHtml && (added || fromHtml.text.length > MAX_SCAN_CHARS) ? fromHtml.text : "";
     const linkMap = new Map<string, LinkRef>();
     for (const l of fromHtml?.links ?? []) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
     for (const u of [...extractUrls(body), ...extractUrls(alternative)]) if (!linkMap.has(u)) linkMap.set(u, { url: u });
@@ -232,7 +252,7 @@ export function parseMessage(raw: string): ParsedMessage {
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),
-      ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS) } : {}),
+      ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS), beyond: added } : {}),
       links: links.slice(0, MAX_COLLECTED),
       ...(fromHtml?.incomplete || Math.max(body.length, alternative.length) > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
     };
