@@ -119,7 +119,6 @@ export const signalsDE: Record<string, string> = {
   sender_return_path_mismatch: "Die technische Rücksendeadresse gehört zu einer anderen Domain als der Absender.",
   sender_display_spoof: "Der Absendername lautet „{brand}“, die Adresse stammt aber von {domain}.",
   sender_brand_mismatch: "Die Nachricht gibt sich als {brand} aus, wurde aber von {domain} gesendet.",
-  sender_official_domain: "Die Absenderadresse gehört zur offiziellen Domain {domain}.",
   sender_freemail_brand: "Die Nachricht gibt sich als {brand} aus, wurde aber über einen kostenlosen E-Mail-Dienst ({domain}) versendet.",
   link_dangerous: "Ein Link in der Nachricht führt zu einer gefährlichen Seite ({domain}, Risiko {score}).",
   link_suspicious: "Ein Link in der Nachricht führt zu einer verdächtigen Seite ({domain}, Risiko {score}).",

@@ -119,7 +119,6 @@ export const signalsEN: Record<string, string> = {
   sender_return_path_mismatch: "The technical return address belongs to a different domain than the sender.",
   sender_display_spoof: "The sender name reads \"{brand}\", but the address comes from {domain}.",
   sender_brand_mismatch: "The message presents itself as {brand} but was sent from {domain}.",
-  sender_official_domain: "The sender address belongs to the official domain {domain}.",
   sender_freemail_brand: "The message presents itself as {brand} but was sent through a free email service ({domain}).",
   link_dangerous: "A link in the message leads to a dangerous page ({domain}, risk {score}).",
   link_suspicious: "A link in the message leads to a suspicious page ({domain}, risk {score}).",

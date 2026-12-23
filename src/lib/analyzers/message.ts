@@ -168,9 +168,6 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const brand = nameBrands[0] ?? claimedBrands.find((b) => !ownsBrand(domain, b));
   if (brand && !ownsBrand(domain, brand) && !isOfficialDomain(domain)) {
     s.push(signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }));
-  } else if (isOfficialDomain(domain)) {
-    // Hardly a sign of trust: the address is trivial to forge.
-    s.push(signal(S, "sender_official_domain", -0.3, { domain }));
   }
   if (freemail && brand) s.push(signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }));
 
