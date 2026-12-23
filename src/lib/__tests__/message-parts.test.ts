@@ -70,6 +70,9 @@ describe("the parts of an email", () => {
       "image/png; name=a.html",
       'image/png; name="a.html. "',
       "image/png; name=Invoice.pdf",
+      'image/png; name="a\\"b.html"',
+      "image/png; name=a.png .pdf",
+      "image/png; name=a.html .png",
       "image/png; name=a.png\nContent-Disposition: attachment; filename=a.pdf",
       "application/pgp-signature; name=Invoice.pdf",
       "application/pkcs7-signature; name=smime.p7s\nContent-Disposition: attachment; filename=a.zip",
@@ -110,7 +113,7 @@ describe("the parts of an email", () => {
     expect(rules(`${head}Content-Type: text/html\n\n<p>Your\nmailbox is\nfull.</p>`)).toEqual(["msg_storage_full"]);
   });
 
-  it.each(["image/png; name=a.png", 'image/jpeg; name="Our garden.JPG"', "image/gif; name=image001", "image/png; name=a.png.", "application/pgp-signature; name=signature.asc", "application/pkcs7-signature"])("passes over %s", (type) => {
+  it.each(["image/png; name=a.png", 'image/jpeg; name="Our garden.JPG"', "image/gif; name=image001", "image/png; name=our garden.png", 'image/png; name="a\\"b.png"', "image/png; name=a.png.", "application/pgp-signature; name=signature.asc", "application/pkcs7-signature"])("passes over %s", (type) => {
     expect(parseMessage(multipart("mixed", quiet, raw(`Content-Type: ${type}`, "x")))).not.toHaveProperty("incomplete");
   });
 

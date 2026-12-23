@@ -188,8 +188,9 @@ function readOthers(lines: string[], out: Parts): void {
 function fileNames(parameters: string): string[] {
   const names: string[] = [];
   let pieces = "";
-  for (const m of parameters.matchAll(/(?:^|[;\s])(?:file)?name(\*\d+)?(\*)?\s*=\s*(?:"([^"]*)"|([^;\s]*))/gi)) {
-    let value = m[3] ?? m[4] ?? "";
+  for (const m of parameters.matchAll(/(?:^|[;\s])(?:file)?name(\*\d+)?(\*)?\s*=\s*(?:"((?:\\.|[^"\\])*)"|([^;]*))/gi)) {
+    // In quotes, a backslash stands before a character that would end the name.
+    let value = m[3] !== undefined ? m[3].replace(/\\(.)/g, "$1") : (m[4] ?? "").trim();
     if (m[2]) {
       try {
         value = decodeURIComponent(value.replace(/^[^']*'[^']*'/, ""));
@@ -198,7 +199,8 @@ function fileNames(parameters: string): string[] {
       }
     }
     if (m[1]) pieces += value;
-    else names.push(decodeEncodedWords(value));
+    // Without quotes, programs differ in whether a space ends the name.
+    else names.push(...[value, ...(m[3] === undefined ? value.split(/\s+/).filter((x) => x.includes(".")) : [])].map(decodeEncodedWords));
   }
   // Programs that save a file drop dots and spaces at the end of its name.
   return (pieces ? [...names, pieces] : names).map((x) => stripEdges(x, null, either(anyOf("."), isSpace)));
