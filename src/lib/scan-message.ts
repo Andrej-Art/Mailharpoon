@@ -29,6 +29,7 @@ export async function runMessageScan(
     from: m.from,
     excerpt: m.body.slice(0, 280),
     linkCount: m.links.length,
+    ...(m.incomplete ? { incomplete: true } : {}),
   };
   emit({ type: "message", message: meta });
 
@@ -37,7 +38,7 @@ export async function runMessageScan(
     layers.push(l);
     emit({ type: "layer", layer: l, preliminary: result() });
   };
-  // A message whose HTML could not be read is never "safe"; evidence against it stands.
+  // A message that was not read in full is never "safe"; evidence against it stands.
   const result = () => {
     const f = fuse(layers);
     return m.incomplete && f.verdict === "safe" ? { ...f, verdict: "unknown" as const, confidence: "low" as const } : f;

@@ -23,7 +23,7 @@ export interface LinkRef {
 
 export interface ParsedMessage {
   kind: "email" | "text";
-  /** The HTML part could not be parsed; the message is never "safe" then. */
+  /** Not all of the message was read (HTML that could not be parsed, more text than is kept); it is never "safe" then. */
   incomplete?: boolean;
   hasHeaders: boolean;
   subject: string | null;
@@ -36,8 +36,8 @@ export interface ParsedMessage {
 }
 
 const MAX_LINKS = 10;
-// URL extraction only ever needs the part of the message that is kept anyway (body is sliced to
-// 20 KB). Scanning at most this many characters caps regex work regardless of the 100 KB input limit.
+// The part of a message that is kept and read. URL extraction scans no more than that either, which caps the regex work
+// regardless of the 100 KB input limit. A longer message counts as incomplete.
 const MAX_SCAN_CHARS = 20_000;
 
 function decodeEncodedWords(s: string): string {
@@ -217,9 +217,9 @@ export function parseMessage(raw: string): ParsedMessage {
       replyTo: parseAddress(h.get("reply-to")?.[0]),
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
-      body: body.slice(0, 20_000),
+      body: body.slice(0, MAX_SCAN_CHARS),
       links: unwrapLinks([...linkMap.values()]).slice(0, MAX_LINKS),
-      ...(fromHtml?.incomplete ? { incomplete: true } : {}),
+      ...(fromHtml?.incomplete || body.length > MAX_SCAN_CHARS ? { incomplete: true } : {}),
     };
   }
 
@@ -251,7 +251,8 @@ function emptyText(body: string, links: LinkRef[]): ParsedMessage {
     replyTo: null,
     returnPath: null,
     auth: { spf: null, dkim: null, dmarc: null },
-    body: body.slice(0, 20_000),
+    body: body.slice(0, MAX_SCAN_CHARS),
     links: unwrapLinks(links).slice(0, MAX_LINKS),
+    ...(body.length > MAX_SCAN_CHARS ? { incomplete: true } : {}),
   };
 }
