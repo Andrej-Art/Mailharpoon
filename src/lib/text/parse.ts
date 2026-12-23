@@ -1,6 +1,7 @@
 // Turns a pasted message (raw email source, plain email body, SMS or chat text)
 // into structured data: sender, auth results, readable body and every link it contains.
 import type * as cheerio from "cheerio";
+import type { AnyNode } from "domhandler";
 import { parse as parseDomain } from "tldts";
 import { unwrapUrl } from "@/lib/analyzers/unwrap";
 import { angleAddress, anyOf, before, either, isSpace, stripEdges } from "./linear";
@@ -23,7 +24,7 @@ export interface LinkRef {
 
 export interface ParsedMessage {
   kind: "email" | "text";
-  /** Not all of the message was read (HTML that could not be parsed, more text than is kept, more links than MAX_LINKS); it is never "safe" then. */
+  /** Not all of the message was read (HTML that could not be parsed, a part of another kind, more text than is kept, more links than MAX_LINKS); it is never "safe" then. */
   incomplete?: boolean;
   hasHeaders: boolean;
   subject: string | null;
@@ -32,39 +33,37 @@ export interface ParsedMessage {
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
-  /** The HTML part of an email as text, when it says anything that the plain text part, which is `body`, does not. */
+  /** The HTML of an email as text, when `body` is its plain text. */
   alternative?: string;
   /** Only the sentences of `alternative` that `body` does not have. */
   beyond?: string;
-  /** Every link of both forms, at most MAX_COLLECTED. */
+  /** Every link of both forms, at most MAX_LINKS. */
   links: LinkRef[];
 }
 
-/** More links than this make a message incomplete: only a few are checked in depth. */
-const MAX_LINKS = 10;
-/** Links that are collected at all; the caller picks the ones to check. */
-const MAX_COLLECTED = 100;
+/** More links than this make a message incomplete. Up to here every address is rated (scan-message.ts). */
+const MAX_LINKS = 100;
 // The part of a message that is kept and read. URL extraction scans no more than that either, which caps the regex work
 // regardless of the 100 KB input limit. A longer message counts as incomplete.
 const MAX_SCAN_CHARS = 20_000;
 
-function decodeEncodedWords(s: string): string {
-  return s.replace(/=\?([^?]+)\?([bqBQ])\?([^?]*)\?=/g, (_, charset: string, enc: string, data: string) => {
-    try {
-      const bytes =
-        enc.toUpperCase() === "B"
-          ? Buffer.from(data, "base64")
-          : Buffer.from(data.replace(/_/g, " ").replace(/=([0-9A-F]{2})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))), "latin1");
-      return new TextDecoder(charset.toLowerCase().includes("8859") ? "latin1" : "utf-8").decode(bytes);
-    } catch {
-      return data;
-    }
-  });
+/** Bytes in the given character set as text; null when the set is unknown. */
+function decodeBytes(bytes: Buffer, charset: string): string | null {
+  try {
+    return new TextDecoder(charset).decode(bytes).replace(/\0/g, "");
+  } catch {
+    return null;
+  }
 }
 
-function decodeQuotedPrintable(s: string): string {
-  const bytes = Buffer.from(s.replace(/=\r?\n/g, "").replace(/=([0-9A-F]{2})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))), "latin1");
-  return bytes.toString("utf8");
+const HEX = /=([0-9A-F]{2})/gi;
+const quotedPrintable = (s: string) => Buffer.from(s.replace(HEX, (_m, h) => String.fromCharCode(parseInt(h, 16))), "latin1");
+
+function decodeEncodedWords(s: string): string {
+  return s.replace(/=\?([^?]+)\?([bqBQ])\?([^?]*)\?=/g, (_, charset: string, enc: string, data: string) => {
+    const bytes = enc.toUpperCase() === "B" ? Buffer.from(data, "base64") : quotedPrintable(data.replace(/_/g, " "));
+    return decodeBytes(bytes, charset.split("*")[0]) ?? data;
+  });
 }
 
 export function parseAddress(raw: string | undefined): Address | null {
@@ -76,63 +75,131 @@ export function parseAddress(raw: string | undefined): Address | null {
   return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
 }
 
-/** Split "Header: value" lines (with folded continuations) from the body. */
+/** "Header: value" lines, also those that go on in the next line, by lower-case name. Null when a line is no header. */
+function readHeaders(block: string): Map<string, string[]> | null {
+  const headers = new Map<string, string[]>();
+  for (const line of block.replace(/\n[ \t]+/g, " ").split("\n")) {
+    const m = line.match(/^([A-Za-z][\w-]*):\s?(.*)$/);
+    if (!m) return null;
+    const name = m[1].toLowerCase();
+    const known = headers.get(name);
+    if (known) known.push(m[2]);
+    else headers.set(name, [m[2]]);
+  }
+  return headers;
+}
+
+/** Split the headers of an email from the body. */
 function splitHeaders(raw: string): { headers: Map<string, string[]>; body: string } | null {
   const text = raw.replace(/\r\n/g, "\n");
   const end = text.search(/\n\s*\n/);
   if (end < 0) return null;
-  const block = text.slice(0, end);
-  const lines = block.split("\n");
-  if (!/^[A-Za-z][\w-]*:\s/.test(lines[0] ?? "")) return null;
-  const headers = new Map<string, string[]>();
-  let current = "";
-  for (const line of lines) {
-    if (/^\s/.test(line) && current) {
-      const arr = headers.get(current)!;
-      arr[arr.length - 1] += " " + line.trim();
-    } else {
-      const m = line.match(/^([A-Za-z][\w-]*):\s?(.*)$/);
-      if (!m) return null;
-      current = m[1].toLowerCase();
-      headers.set(current, [...(headers.get(current) ?? []), m[2]]);
-    }
-  }
+  const headers = readHeaders(text.slice(0, end));
+  if (!headers) return null;
   const looksLikeMail = headers.has("from") && (headers.has("subject") || headers.has("received") || headers.has("date") || headers.has("to"));
   return looksLikeMail ? { headers, body: text.slice(end).trim() } : null;
 }
 
-/** The readable parts of a (possibly multipart) MIME body: all plain text parts together, and all HTML parts together. */
-function mimeBody(headers: Map<string, string[]>, body: string): { text: string; html: string | null } {
-  const ctype = headers.get("content-type")?.[0] ?? "text/plain";
-  const cte = (headers.get("content-transfer-encoding")?.[0] ?? "").toLowerCase();
-  const decode = (s: string, enc: string) =>
-    enc.includes("base64") ? Buffer.from(s.replace(/\s+/g, ""), "base64").toString("utf8") : enc.includes("quoted-printable") ? decodeQuotedPrintable(s) : s;
+/** What an email says: its plain text and its HTML. `incomplete`: a part could not be read. */
+interface Parts {
+  texts: string[];
+  htmls: string[];
+  incomplete: boolean;
+}
 
-  const boundary = ctype.match(/boundary="?([^";]+)"?/i)?.[1];
-  if (boundary) {
-    const texts: string[] = [];
-    const htmls: string[] = [];
-    for (const part of body.split(`--${boundary}`)) {
-      const sp = splitPart(part);
-      if (!sp) continue;
-      const pt = sp.headers.get("content-type")?.[0] ?? "";
-      const pe = (sp.headers.get("content-transfer-encoding")?.[0] ?? "").toLowerCase();
-      if (/multipart\//i.test(pt)) {
-        const nested = mimeBody(sp.headers, sp.body);
-        texts.push(nested.text);
-        htmls.push(nested.html ?? "");
-      } else if (/message\/rfc822/i.test(pt)) {
-        const forwarded = splitPart(sp.body);
-        const nested = forwarded && mimeBody(forwarded.headers, forwarded.body);
-        texts.push(nested?.text ?? sp.body);
-        htmls.push(nested?.html ?? "");
-      } else if (/text\/plain/i.test(pt)) texts.push(decode(sp.body, pe));
-      else if (/text\/html/i.test(pt)) htmls.push(decode(sp.body, pe));
+const MAX_DEPTH = 10;
+
+/**
+ * Reads one part of an email and the parts inside it into `out`. Every part is read, or it makes the message incomplete;
+ * only pictures are passed over, since almost every signature has one.
+ */
+function readPart(headers: Map<string, string[]>, body: string, out: Parts, depth = 0): void {
+  const [ctype = "", ...moreTypes] = headers.get("content-type") ?? [];
+  const [encoding = "", ...moreEncodings] = (headers.get("content-transfer-encoding") ?? []).map((x) => x.trim().toLowerCase());
+  // Programs differ in which of two headers they follow.
+  if (moreTypes.length || moreEncodings.length) out.incomplete = true;
+  // Without a (valid) type a part is plain text.
+  const type = ctype.match(/^\s*([\w.+-]+\/[\w.+-]+)/)?.[1].toLowerCase() ?? "text/plain";
+  if (type.startsWith("image/")) return;
+
+  if (type.startsWith("multipart/")) {
+    const boundary = (ctype.match(/boundary="([^"]+)"/i) ?? ctype.match(/boundary=([^\s;"]+)/i))?.[1].trim();
+    const pieces = boundary && depth < MAX_DEPTH ? splitParts(body, boundary) : null;
+    if (!pieces) {
+      out.texts.push(body);
+      out.incomplete = true;
+      return;
     }
-    return { text: texts.filter((x) => x.trim()).join("\n\n"), html: htmls.filter((x) => x.trim()).join("\n") || null };
+    for (const piece of pieces.parts) readPiece(piece, out, depth + 1);
+    out.texts.push(...pieces.around);
+    return;
   }
-  const decoded = decode(body, cte);
-  return /text\/html/i.test(ctype) ? { text: "", html: decoded } : { text: decoded, html: null };
+
+  // A file without a real type is what its name says, if that is HTML.
+  const name = `${ctype} ${headers.get("content-disposition")?.[0] ?? ""}`.match(/name\*?\s*=\s*"?([^";]+)/i)?.[1].trim() ?? "";
+  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && /\.x?html?$/i.test(name));
+  if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
+    out.incomplete = true; // PDF, office files, archives and anything unknown
+    return;
+  }
+  const content = decodeBody(body, encoding, ctype.match(/charset\s*=\s*"?([^\s;"]+)/i)?.[1]);
+  if (content.incomplete) out.incomplete = true;
+  // Calendar entries break their lines anywhere.
+  if (type === "text/calendar") content.text = content.text.replace(/\r?\n[ \t]/g, "").replace(/\\n/gi, "\n");
+  if (type === "message/rfc822" || type === "message/global") readPiece(content.text, out, depth + 1);
+  else (isHtml ? out.htmls : out.texts).push(content.text);
+}
+
+/** A part as it stands between two delimiters, or a forwarded email: headers, an empty line, the content. */
+function readPiece(piece: string, out: Parts, depth: number): void {
+  const text = piece.replace(/\r\n/g, "\n");
+  if (depth > MAX_DEPTH) {
+    out.texts.push(text);
+    out.incomplete = true;
+    return;
+  }
+  // An empty line at once: no headers.
+  const end = /^[ \t]*\n/.test(text) ? 0 : text.search(/\n[ \t]*\n/);
+  const headers = end > 0 ? readHeaders(text.slice(0, end)) : new Map<string, string[]>();
+  if (end < 0 || !headers) {
+    out.texts.push(text); // not divided as it should be: read as it is
+    return;
+  }
+  const subject = headers.get("subject")?.join("\n");
+  if (subject) out.texts.push(decodeEncodedWords(subject));
+  readPart(headers, text.slice(end).trim(), out, depth);
+}
+
+// What many programs put before the first part, for readers that do not know parts.
+const MIME_NOTE = /^\s*this is a multi-?part message in mime format\.?\s*$/i;
+
+/** The parts between the delimiter lines, and what stands before the first and after the last one. */
+function splitParts(body: string, boundary: string): { parts: string[]; around: string[] } | null {
+  const parts: string[] = [];
+  const around: string[] = [];
+  let current: string[] = [];
+  let state: "before" | "in" | "after" = "before";
+  const close = () => (state === "in" ? parts : around).push(current.join("\n"));
+  for (const line of body.split("\n")) {
+    const mark = line.trimEnd();
+    if (mark === `--${boundary}` || mark === `--${boundary}--`) {
+      close();
+      current = [];
+      state = mark.length === boundary.length + 2 ? "in" : "after";
+    } else current.push(line);
+  }
+  close();
+  return parts.length ? { parts, around: around.filter((x) => !MIME_NOTE.test(x)) } : null;
+}
+
+function decodeBody(body: string, encoding: string, charset = "utf-8"): { text: string; incomplete: boolean } {
+  let bytes: Buffer;
+  if (encoding === "base64") bytes = Buffer.from(body.replace(/\s+/g, ""), "base64");
+  else if (encoding === "quoted-printable") bytes = quotedPrintable(body.replace(/=[ \t]*\n/g, ""));
+  // The message was pasted as text, so these are characters already.
+  else return { text: body, incomplete: !["", "7bit", "8bit", "binary"].includes(encoding) };
+  const text = decodeBytes(bytes, charset);
+  return text === null ? { text: bytes.toString("utf8"), incomplete: true } : { text, incomplete: false };
 }
 
 const lettersOnly = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -147,19 +214,6 @@ function beyond(html: string, plain: string): string {
       return letters && !known.includes(letters);
     })
     .join("\n");
-}
-
-function splitPart(part: string): { headers: Map<string, string[]>; body: string } | null {
-  const p = part.replace(/^\s*\n/, "");
-  const end = p.search(/\n\s*\n/);
-  if (end < 0) return null;
-  const headers = new Map<string, string[]>();
-  // A header may go on in the next line, which then starts with a space.
-  for (const line of p.slice(0, end).replace(/\n[ \t]+/g, " ").split("\n")) {
-    const m = line.match(/^([A-Za-z][\w-]*):\s?(.*)$/);
-    if (m) headers.set(m[1].toLowerCase(), [m[2]]);
-  }
-  return { headers, body: p.slice(end).trim() };
 }
 
 // Each label is length-bounded ({1,63}, the DNS limit) and the number of labels is bounded
@@ -186,7 +240,7 @@ export function extractUrls(raw: string): string[] {
       if (text[idx - 1] === "@") continue;
       out.add(u);
     } catch {}
-    if (out.size >= MAX_COLLECTED) break;
+    if (out.size > MAX_LINKS) break; // one more than is kept shows that there are more
   }
   return [...out];
 }
@@ -201,14 +255,33 @@ function htmlToText(html: string): { text: string; links: LinkRef[]; incomplete?
     return { text: html, links: extractUrls(html).map((url) => ({ url })), incomplete: true };
   }
   const links: LinkRef[] = [];
-  $("a[href]").each((_, el) => {
-    const href = ($(el).attr("href") ?? "").trim();
+  $("a[href],area[href]").each((_, el) => {
+    const href = ($(el).attr("href") ?? "").trim().replace(/^\/\//, "https://");
     if (/^https?:\/\//i.test(href)) links.push({ url: href, text: $(el).text().replace(/\s+/g, " ").trim().slice(0, 200) });
   });
-  $("script,style,head").remove();
-  // Paragraphs, cells and lines stand apart on screen, so they do in the text.
-  $("br,p,div,li,tr,td,th,table,h1,h2,h3,h4,h5,h6,blockquote,section,article,header,footer").after("\n");
-  return { text: $("body").text().replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim() || $.text().trim(), links };
+  return { text: readableText($).replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim(), links };
+}
+
+const NOT_TEXT = new Set(["script", "style", "head"]);
+const BLOCKS = new Set("br,p,div,li,tr,td,th,table,h1,h2,h3,h4,h5,h6,blockquote,section,article,header,footer,hr,dt,dd,pre".split(","));
+
+/** The text of a document. Paragraphs, cells and lines stand apart on screen, so they do in the text. */
+function readableText($: cheerio.CheerioAPI): string {
+  const out: string[] = [];
+  // A stack of its own: a document may nest deeper than calls can. A string is a break that is due at that place.
+  const stack: (AnyNode | string)[] = [$.root()[0]];
+  for (let node = stack.pop(); node !== undefined; node = stack.pop()) {
+    if (typeof node === "string") out.push(node);
+    else if (node.type === "text") out.push(node.data);
+    else if ("children" in node && !(("name" in node) && NOT_TEXT.has(node.name))) {
+      if ("name" in node && BLOCKS.has(node.name)) {
+        out.push("\n");
+        stack.push("\n");
+      }
+      for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i]);
+    }
+  }
+  return out.join("");
 }
 
 function authResult(h: Map<string, string[]>, key: "spf" | "dkim" | "dmarc"): string | null {
@@ -233,14 +306,16 @@ export function parseMessage(raw: string): ParsedMessage {
 
   if (split) {
     const h = split.headers;
-    const { text, html } = mimeBody(h, split.body);
-    const fromHtml = html ? htmlToText(html) : null;
-    const body = (text || fromHtml?.text || split.body).trim();
-    // Usually both say the same. Only what the HTML adds makes it a text of its own.
-    const added = text && fromHtml ? beyond(fromHtml.text.slice(0, MAX_SCAN_CHARS), body) : "";
-    const alternative = text && fromHtml && (added || fromHtml.text.length > MAX_SCAN_CHARS) ? fromHtml.text : "";
+    const parts: Parts = { texts: [], htmls: [], incomplete: false };
+    readPart(h, split.body, parts);
+    const text = parts.texts.filter((x) => x.trim()).join("\n\n");
+    // Each by itself, so that an unclosed element in one does not swallow the next.
+    const htmls = parts.htmls.filter((x) => x.trim()).map(htmlToText);
+    const htmlText = htmls.map((x) => x.text).filter(Boolean).join("\n\n");
+    const body = (text || htmlText || split.body).trim();
+    const alternative = text ? htmlText : "";
     const linkMap = new Map<string, LinkRef>();
-    for (const l of fromHtml?.links ?? []) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
+    for (const l of htmls.flatMap((x) => x.links)) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
     for (const u of [...extractUrls(body), ...extractUrls(alternative)]) if (!linkMap.has(u)) linkMap.set(u, { url: u });
     const links = unwrapLinks([...linkMap.values()]);
     return {
@@ -252,9 +327,9 @@ export function parseMessage(raw: string): ParsedMessage {
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),
-      ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS), beyond: added } : {}),
-      links: links.slice(0, MAX_COLLECTED),
-      ...(fromHtml?.incomplete || Math.max(body.length, alternative.length) > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
+      ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS), beyond: beyond(alternative.slice(0, MAX_SCAN_CHARS), body) } : {}),
+      links: links.slice(0, MAX_LINKS),
+      ...(parts.incomplete || htmls.some((x) => x.incomplete) || Math.max(body.length, alternative.length) > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
     };
   }
 
@@ -288,7 +363,7 @@ function emptyText(body: string, found: LinkRef[]): ParsedMessage {
     returnPath: null,
     auth: { spf: null, dkim: null, dmarc: null },
     body: body.slice(0, MAX_SCAN_CHARS),
-    links: links.slice(0, MAX_COLLECTED),
+    links: links.slice(0, MAX_LINKS),
     ...(body.length > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
   };
 }

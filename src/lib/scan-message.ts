@@ -15,17 +15,26 @@ const MAX_SCANNED_LINKS = 3;
 
 export class EmptyMessageError extends Error {}
 
-/** The links to check in depth: those whose addresses look most suspicious, else the first ones. Sends no request. */
-export function mostSuspicious(links: LinkRef[], count = MAX_SCANNED_LINKS): LinkRef[] {
-  if (links.length <= count) return links;
-  const score = (l: LinkRef) => {
+/**
+ * Rates every address (no request is sent) and picks the links to check in depth: the most suspicious one of each website,
+ * so that several links of one website do not hide the others; with fewer websites, further links. `unchecked`: a link that
+ * is left out looks suspicious itself, or its address could not be rated.
+ */
+export function chooseLinks(links: LinkRef[], count = MAX_SCANNED_LINKS): { chosen: LinkRef[]; unchecked: boolean } {
+  if (links.length <= count) return { chosen: links, unchecked: false };
+  const rated = links.map((link) => {
     try {
-      return fuse(fastLayers(parseTarget(l.url))).logit;
+      const t = parseTarget(link.url);
+      const { logit, verdict } = fuse(fastLayers(t));
+      return { link, site: t.registrable, score: logit, odd: verdict !== "safe" };
     } catch {
-      return -Infinity; // not an address that can be checked
+      return { link, site: link.url, score: -Infinity, odd: true };
     }
-  };
-  return links.map((l) => ({ l, score: score(l) })).sort((a, b) => b.score - a.score).slice(0, count).map((x) => x.l);
+  }).sort((a, b) => b.score - a.score);
+  const sites = new Set<string>();
+  const first = rated.filter((r) => !sites.has(r.site) && sites.add(r.site));
+  const ordered = [...first, ...rated.filter((r) => !first.includes(r))];
+  return { chosen: ordered.slice(0, count).map((r) => r.link), unchecked: ordered.slice(count).some((r) => r.odd) };
 }
 
 export async function runMessageScan(
@@ -68,7 +77,8 @@ export async function runMessageScan(
   const links: LinkSummary[] = [];
   if (opts.links !== false && m.links.length) {
     const started = Date.now();
-    const targets = mostSuspicious(m.links);
+    const { chosen: targets, unchecked } = chooseLinks(m.links);
+    if (unchecked) meta.incomplete = m.incomplete = true;
     const results = await Promise.all(
       targets.map(async (l) => {
         try {
@@ -94,6 +104,7 @@ export async function runMessageScan(
     );
     opts.signal?.throwIfAborted();
 
+    if (results.includes(null)) meta.incomplete = m.incomplete = true; // a link could not be checked at all
     const sigs: Signal[] = [];
     for (const res of results) {
       if (!res) continue;

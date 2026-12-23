@@ -80,7 +80,7 @@ const MessageOutput = z.object({
   reasons: z.array(ReasonSchema).describe("Strongest evidence first; weight > 0 points to a scam"),
   links: z
     .array(z.object({ url: z.string(), domain: z.string(), score: z.number(), verdict: Verdict }))
-    .describe("The links that were checked, at most the three of the message whose addresses look most suspicious; run check_url on any other"),
+    .describe("The links that were checked, at most three: the most suspicious address of each website. The other addresses were only rated by themselves; run check_url on any other"),
   checks_skipped: z.array(z.string()).describe("Checks that did not run, e.g. ai when the AI analysis is off"),
   complete: z.boolean().optional().describe("false when a check that matters could not run (no verdict, a message not read in full, or a link's threat lists not all asked)"),
   duration_ms: z.number().describe("How long the check took, in milliseconds"),
