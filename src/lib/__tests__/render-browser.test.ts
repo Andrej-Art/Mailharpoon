@@ -131,6 +131,21 @@ browser("what the browser check reads as a page", () => {
     }, 90_000);
   }
 
+  it("ends at once when the caller cancels while the page is being opened", async () => {
+    // The shared browser runs already, so these moments fall between the new context and its first page.
+    for (const ms of [0, 2, 5, 10, 15, 20, 25, 35, 50]) {
+      const host = `case${++counter}.example`;
+      fixtures.set(host, { hang: "before-headers" });
+      const stop = new AbortController();
+      const check = analyzeRender(parseTarget(`http://${host}/`), undefined, { signal: stop.signal });
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      stop.abort();
+      const cancelled = Date.now();
+      expect((await check).note, `${ms} ms`).toBe("aborted");
+      expect(Date.now() - cancelled, `cancelled after ${ms} ms`).toBeLessThan(8000);
+    }
+  }, 90_000);
+
   it("closes its session when the caller cancels, long before the page would have timed out", async () => {
     const host = `case${++counter}.example`;
     fixtures.set(host, { hang: "before-headers" });
