@@ -82,7 +82,7 @@ const MessageOutput = z.object({
     .array(z.object({ url: z.string(), domain: z.string(), score: z.number(), verdict: Verdict }))
     .describe("The links that were checked, at most the first three of the message; run check_url on any other"),
   checks_skipped: z.array(z.string()).describe("Checks that did not run, e.g. ai when the AI analysis is off"),
-  complete: z.boolean().optional().describe("false when a check that matters could not run (no verdict, or a link's threat lists not all asked)"),
+  complete: z.boolean().optional().describe("false when a check that matters could not run (no verdict, a message not read in full, or a link's threat lists not all asked)"),
   duration_ms: z.number().describe("How long the check took, in milliseconds"),
   engine_version: z.string().describe("Version of the checks behind this answer"),
   advisory: Advisory.optional(),

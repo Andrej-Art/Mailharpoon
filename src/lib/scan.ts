@@ -29,6 +29,8 @@ export interface MessageMeta {
   from: { name: string; address: string; domain: string } | null;
   excerpt: string;
   linkCount: number;
+  /** Not all of the message was read. */
+  incomplete?: boolean;
 }
 
 export interface LinkSummary {
