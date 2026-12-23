@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { fuse } from "@/lib/analyzers/fusion";
+import { signal } from "@/lib/analyzers/types";
 import { analyzeMessageContent, analyzeSender } from "@/lib/analyzers/message";
 import { extractUrls, parseMessage } from "@/lib/text/parse";
 import { redact } from "@/lib/text/redact";
@@ -51,6 +53,51 @@ describe("content analysis", () => {
     ["You have won a prize! Claim now.", "msg_prize"],
   ])("detects %s", (text, id) => {
     expect(ids(text)).toContain(id);
+  });
+
+  it.each([
+    ["Please send me the code that was sent to your phone.", "msg_send_code"],
+    ["A code went to your number by mistake. Can you forward it to me?", "msg_send_code"],
+    ["Kannst du mir bitte den Code schicken, den du per SMS bekommen hast?", "msg_send_code"],
+    ["Sie haben eine TAN per SMS erhalten. Bitte teilen Sie uns die TAN mit.", "msg_send_code"],
+    ["Please send me the 6-digit code.", "msg_ask_code"],
+    ["Schick mir bitte den 6-stelligen Code.", "msg_ask_code"],
+    ["Remote job, 300 euros a day. Contact us on WhatsApp.", "msg_job_offer"],
+    ["Nebenjob von zu Hause, 200 bis 500 Euro am Tag. Melden Sie sich per Telegram.", "msg_job_offer"],
+  ])("detects %s", (text, id) => {
+    const found = ids(text);
+    expect(found).toContain(id);
+    expect(found.filter((x) => ["msg_send_code", "msg_ask_code", "msg_job_offer"].includes(x))).toEqual([id]);
+    // Such a request is a call to action, also without a link or a phone number.
+    expect(found).not.toContain("msg_no_call_to_action");
+  });
+
+  it.each([
+    "We sent a code to your phone. Enter it on the website to sign in.",
+    "Wir haben einen Code auf Ihr Handy geschickt. Geben Sie uns Bescheid, falls Sie das nicht waren.",
+    "Our staff will never ask you to tell us the code we sent to your phone.",
+    "Leiten Sie den Code, den Sie per SMS erhalten haben, nicht an uns weiter.",
+    "Schick mir bitte den Code für die Haustür, ich stehe unten.",
+    "Can you send me the discount code for the shop?",
+    "Aushilfe gesucht, 15 Euro die Stunde. Melde dich per WhatsApp bei Lena.",
+    "Teilzeitjob an der Kasse, bis zu 2.400 Euro im Monat, Fragen gern per WhatsApp.",
+    "Remote job, 300 euros a day. Please apply with your CV, questions on WhatsApp.",
+    "Mietwagen, 160 Euro am Tag. Fragen gern per WhatsApp.",
+  ])("does not take for a code request or a messenger job: %s", (text) => {
+    expect(ids(text).filter((x) => ["msg_send_code", "msg_ask_code", "msg_job_offer"].includes(x))).toEqual([]);
+  });
+
+  it("a messenger job alone is suspicious, with a dangerous link it is dangerous", () => {
+    const message = analyzeMessageContent(parseMessage("Remote job, 300 euros a day. Contact us on WhatsApp."));
+    expect(fuse([message]).verdict).toBe("suspicious");
+    const link = { layer: "links" as const, status: "ok" as const, ms: 0, signals: [signal("links", "link_dangerous", 3.2, { domain: "shop.example", score: 90 })] };
+    expect(fuse([message, link]).verdict).toBe("dangerous");
+  });
+
+  it("a request for a code is dangerous only when the code came to the reader's phone", () => {
+    const verdict = (text: string) => fuse([analyzeMessageContent(parseMessage(text))]).verdict;
+    expect(verdict("Please send me the code that was sent to your phone.")).toBe("dangerous");
+    expect(verdict("Please send me the 6-digit code.")).toBe("suspicious");
   });
 
   it("treats a call-back request without a phone number as harmless", () => {

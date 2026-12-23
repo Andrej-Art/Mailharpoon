@@ -2,6 +2,7 @@
 // Patterns follow the scam types reported by consumer-protection agencies
 // (parcel fees, bank/TAN, "hi mum", fake support, prizes, advance fee, CEO fraud).
 import { parse as parseDomain } from "tldts";
+import { codeRequest, messengerJob } from "./message-patterns";
 import { analyzeBrand, brandsIn, isOfficialDomain, ownsBrand } from "./brand";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
@@ -20,7 +21,6 @@ const CONTENT_RULES: Rule[] = [
   ["msg_payment_failed", 1.2, /\b(nicht abgebucht|abbuchung (ist )?fehlgeschlagen|zahlung (ist )?fehlgeschlagen|konnte nicht (abgebucht|eingezogen)|payment (has )?failed|unable to (process|charge) your payment|billing problem)\b/i],
   ["msg_verify_account", 1.4, /\b(verifizier|bestätigen sie (ihre|ihr)|bestätige (deine|dein)|daten (aktualisieren|bestätigen)|identität (bestätigen|verifizieren)|verify (your|account|identity)|confirm your (account|identity|details)|update your (payment|billing|account))/i],
   ["msg_credentials", 1.6, /\b(passwort|kennwort|zugangsdaten|pin\b|tan\b|pushtan|login[- ]?daten|password|passcode|one[- ]time code|security code|verification code)\b.{0,80}\b(eingeben|senden|schicken|mitteilen|bestätigen|enter|send|share|confirm|provide)/is],
-  ["msg_send_code", 2.2, /\b(code|bestätigungscode),?\s.{0,60}\b(an diese nummer|an mich|weiterleiten|zurückschicken|send (it|me)|forward)/is],
   ["msg_urgency", 0.7, /\b(innerhalb von \d+ (stunden|tagen)|within \d+ (hours|days)|(?<!ab )sofort|umgehend|unverzüglich|heute noch|letzte mahnung|final notice|immediately|urgent|dringend|act now|expires? today|läuft heute ab)\b/i],
   ["msg_threat_authority", 1.8, /\b(haftbefehl|verhaftung|polizei|staatsanwalt|gericht|arrest|warrant|lawsuit|klage)\b/i],
   ["msg_prize", 1.6, /\b(gewonnen|gewinner|gewinnspiel|glückwunsch.{0,40}ausgewählt|winner|you('ve| have) won|prize|lottery|lotto|selected to receive)\b/i],
@@ -34,6 +34,9 @@ const CONTENT_RULES: Rule[] = [
   ["msg_storage_full", 1.2, /\b(postfach|mailbox|speicher|storage)\b.{0,60}\b(voll|full|überschritten|exceeded)\b/i],
   ["msg_voicemail_lure", 1.0, /\b(neue sprachnachricht|sprachnachricht erhalten|voicemail|voice message)\b.{0,80}(hier|here|http|link)/is],
 ];
+
+// A code that is to be sent on, by word order alone (see also codeRequest).
+const CODE_FORWARD = /\b(code|bestätigungscode),?\s.{0,60}\b(an diese nummer|an mich|weiterleiten|zurückschicken|send (it|me)|forward)/is;
 
 const PHONE_RE = /(?:\+|00)\d{1,3}[\s/-]?\d{2,5}[\s/-]?\d{3,}|\b0\d{2,5}[\s/-]?\d{3,}(?:[\s/-]?\d{2,})?/;
 
@@ -76,6 +79,16 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
       s.push(signal("message", id, w));
     }
   }
+
+  const add = (id: string, weight: number) => {
+    rules.push(id);
+    s.push(signal("message", id, weight));
+  };
+  const code = codeRequest(text);
+  if (code === "phone") add("msg_send_code", 2.2);
+  else if (code === "code" || CODE_FORWARD.test(text)) add("msg_ask_code", 1.2);
+  // Alone at most "suspicious": there are genuine offers of this kind.
+  if (messengerJob(text)) add("msg_job_offer", 1.2);
 
   // Link text that shows one address while pointing to another (HTML mails).
   for (const l of m.links) {
