@@ -43,6 +43,13 @@ describe("the AI verdict on a message", () => {
     expect(quiet(await scan(raw.slice(HINT.length) + text(100), true))).toEqual(["msg_no_call_to_action"]);
   });
 
+  it("counts what the HTML of an email adds to its plain text", async () => {
+    const mail = (html: string) => `From: Shop <service@shop.example>\nTo: a@example.com\nSubject: News\nContent-Type: multipart/alternative; boundary="b1"\n\n--b1\nContent-Type: text/plain\n\n${HINT}${text(4_000)}\n--b1\nContent-Type: text/html\n\n<p>${html}</p>\n--b1--`;
+    expect(aiWeight(await scan(mail(HINT + text(4_000)), true))).toBeLessThan(0);
+    const other = Array.from({ length: 60 }, (_, i) => `Bed number ${i} gets new soil and a sign with its name.`).join(" ");
+    expect(aiWeight(await scan(mail(other), true))).toBe(0);
+  });
+
   it("raises the score in both cases", async () => {
     Object.assign(answer, { verdict: "phishing", risk: 1 });
     for (const raw of [HINT + text(1000), HINT + text(9_000)]) {

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Fused } from "@/lib/analyzers/fusion";
 import type { LayerResult } from "@/lib/analyzers/types";
+import { MESSAGE_LIMIT } from "@/lib/message-limit";
 import type { LinkSummary, MessageMeta, Report as ReportT, ScanEvent, ScanTarget } from "@/lib/scan";
 import type { Dict, Locale } from "@/i18n";
 import { QrInput } from "./QrInput";
@@ -83,7 +84,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
         const res = await fetch("/api/scan", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(m === "url" ? { mode: "url", url: value, locale } : { mode: "message", text: value, locale }),
+          body: JSON.stringify(m === "url" ? { mode: "url", url: value, locale } : { mode: "message", text: value.slice(0, MESSAGE_LIMIT), ...(value.length > MESSAGE_LIMIT ? { truncated: true } : {}), locale }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
@@ -159,6 +160,7 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
     return () => abortRef.current?.abort();
   }, [scan]);
 
+  const tooLong = text.trim().length > MESSAGE_LIMIT;
   const busy = state.phase === "scanning";
   const examples = mode === "url" ? URL_EXAMPLES : mode === "message" ? MESSAGE_EXAMPLES[locale] : [];
   const exampleLabels = mode === "url" ? t.hero.examples : t.hero.messageExamples;
@@ -253,15 +255,14 @@ export function Scanner({ t, locale }: { t: Dict; locale: Locale }) {
                 onChange={(e) => setText(e.target.value)}
                 placeholder={t.hero.messagePlaceholder}
                 rows={6}
-                maxLength={100_000}
                 onFocus={keepSubmitVisible}
                 onPaste={onPasteImage}
                 spellCheck={false}
                 className="block w-full resize-y leading-relaxed max-sm:h-36"
               />
               <div className="flex items-center justify-between gap-3 border-t border-hairline-strong pl-4">
-                <span className="font-mono text-[12px] text-ink-faint tabular-nums">
-                  {text.length.toLocaleString(locale)} {t.hero.chars}
+                <span role="status" className={clsx("text-[12px]", tooLong ? "py-2 text-ink" : "font-mono text-ink-faint tabular-nums")}>
+                  {tooLong ? t.hero.tooLong.replace("{max}", MESSAGE_LIMIT.toLocaleString(locale)) : `${text.length.toLocaleString(locale)} ${t.hero.chars}`}
                 </span>
                 <SubmitButton busy={busy} disabled={!text.trim()} t={t} className="min-h-[52px] !border-t-0 !border-l" />
               </div>

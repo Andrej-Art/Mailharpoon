@@ -1,12 +1,14 @@
 // Orchestrates a message scan: content and sender analysis run instantly, every link
 // in the message goes through the full URL pipeline in parallel, then the AI layer.
 import { analyzeMessageAi } from "./analyzers/ai";
+import { fastLayers } from "./analyzers/fast";
 import { fuse, type Fused } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
+import { parseTarget } from "./analyzers/url";
 import { listsChecked, webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
-import { parseMessage } from "./text/parse";
+import { parseMessage, type LinkRef } from "./text/parse";
 import { redactForModel, seenInFull } from "./text/redact";
 
 const MAX_SCANNED_LINKS = 3;
@@ -27,14 +29,37 @@ function keepLinkVerdict(f: Fused, layers: LayerResult[], links: LinkSummary[]):
   return { ...f, probability, score: Math.round(probability * 100), verdict: least === 2 ? "dangerous" : "suspicious" };
 }
 
+/**
+ * Rates every address (no request is sent) and picks the links to check in depth: the most suspicious one of each website,
+ * so that several links of one website do not hide the others; with fewer websites, further links. `unchecked`: a link that
+ * is left out looks suspicious itself, or its address could not be rated.
+ */
+export function chooseLinks(links: LinkRef[], count = MAX_SCANNED_LINKS): { chosen: LinkRef[]; unchecked: boolean } {
+  if (links.length <= count) return { chosen: links, unchecked: false };
+  const rated = links.map((link) => {
+    try {
+      const t = parseTarget(link.url);
+      const { logit, verdict } = fuse(fastLayers(t));
+      return { link, site: t.registrable, score: logit, odd: verdict !== "safe" };
+    } catch {
+      return { link, site: link.url, score: -Infinity, odd: true };
+    }
+  }).sort((a, b) => b.score - a.score);
+  const sites = new Set<string>();
+  const first = rated.filter((r) => !sites.has(r.site) && sites.add(r.site));
+  const ordered = [...first, ...rated.filter((r) => !first.includes(r))];
+  return { chosen: ordered.slice(0, count).map((r) => r.link), unchecked: ordered.slice(count).some((r) => r.odd) };
+}
+
 export async function runMessageScan(
   raw: string,
-  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string; signal?: AbortSignal },
+  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string; signal?: AbortSignal; /** The caller sent only the beginning. */ truncated?: boolean },
   emit: (e: ScanEvent) => void,
 ): Promise<Report> {
   opts.signal?.throwIfAborted();
   const started = Date.now();
   const m = parseMessage(raw);
+  if (opts.truncated) m.incomplete = true;
   if (!m.body.trim() && !m.links.length) throw new EmptyMessageError("empty");
 
   const meta: MessageMeta = {
@@ -64,10 +89,10 @@ export async function runMessageScan(
   const sender = analyzeSender(m, content.data?.claimedBrands ?? []);
   if (sender) push(sender);
 
-  // Scan the links (most suspicious-looking first would need a pre-score; the first N are a good proxy).
   if (opts.links !== false && m.links.length) {
     const started = Date.now();
-    const targets = m.links.slice(0, MAX_SCANNED_LINKS);
+    const { chosen: targets, unchecked } = chooseLinks(m.links);
+    if (unchecked) meta.incomplete = m.incomplete = true;
     const results = await Promise.all(
       targets.map(async (l) => {
         try {
@@ -93,6 +118,7 @@ export async function runMessageScan(
     );
     opts.signal?.throwIfAborted();
 
+    if (results.includes(null)) meta.incomplete = m.incomplete = true; // a link could not be checked at all
     const sigs: Signal[] = [];
     for (const res of results) {
       if (!res) continue;
@@ -110,7 +136,10 @@ export async function runMessageScan(
     }
     // One dangerous link decides; several safe links should not add up to a lot of trust.
     const best = sigs.sort((a, b) => b.weight - a.weight);
-    push({ layer: "links", status: "ok", ms: Date.now() - started, signals: best.filter((x, i) => x.weight > 0 || i === 0), data: links });
+    // Of many links the most suspicious ones were picked, so several of them say little more than one: together they count
+    // once. The others stay in the report.
+    if (m.links.length > MAX_SCANNED_LINKS) best.filter((x) => x.id === "link_suspicious").slice(1).forEach((x) => (x.weight = 0));
+    push({ layer: "links", status: "ok", ms: Date.now() - started, signals: best.filter((x, i) => x.weight > 0 || x.id === "link_suspicious" || i === 0), data: links });
   }
 
   if (opts.ai) {
@@ -124,7 +153,7 @@ export async function runMessageScan(
       preliminary_score: pre.score,
       signals: pre.topSignals.map((x) => x.id),
     };
-    const text = `${m.subject ? `Subject: ${m.subject}\n` : ""}${m.body}`;
+    const text = `${m.subject ? `Subject: ${m.subject}\n` : ""}${m.body}${m.beyond ? `\n\n${m.beyond}` : ""}`;
     const whole = !m.incomplete && seenInFull(text);
     const ai = await analyzeMessageAi(redactForModel(text), facts, opts.locale);
     // The "no call to action" heuristic is a crude stand-in for reading the text. Once the
