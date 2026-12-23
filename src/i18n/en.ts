@@ -22,16 +22,6 @@ export const en = {
     cols: { check: "Check", know: "Learn", agents: "For agents", legal: "Legal" },
     links: { checkLink: "Check a link", checkMessage: "Check a message", warnings: "Current warnings", methodology: "Methodology and measurements", mcp: "MCP server", plugin: "Claude Code plugin", source: "Source code on GitHub", licenses: "Licences" },
     free: "free, no sign-up",
-    // The brand block of the start page: the card, the mark and the motto, set on 21 December 2026.
-    brand: {
-      word: "Brand",
-      crumb: "Brand, set on 21 December 2026",
-      title: "Card, mark, motto.",
-      lead: "The card with the harpooner carries the name. The mark, the harpoon through the letter, stands where there is no room for the card: browser icon, MCP directory, plugin. The motto sits under both.",
-      cardAlt: "Mailharpoon card: the harpooner with the pierced letter",
-      markAlt: "Mark: the harpoon through the letter",
-      note: "White on pink for stickers and social media, pink on dark and navy on light for the site. The figure is a line drawing, AI-generated after the former mascot and credited in the imprint.",
-    },
     // The row under the hero: three facts a first visitor can check, each with its source on the site.
     facts: [
       { k: "Over 40 checks per link", p: "Threat lists, domain age, certificates, brand matching and the page itself, opened in an isolated browser on our server.", link: "How we check", href: "/en/methodology" },

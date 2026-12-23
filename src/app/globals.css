@@ -159,7 +159,8 @@
 @keyframes scan { to { top: 100%; } }
 @keyframes reach { 0%, 6% { transform: translate(-67.41%, 60.87%); } 38%, 86% { transform: none; } 100% { transform: translate(-67.41%, 60.87%); } }
 @keyframes letter { 0%, 38% { opacity: 0; } 44%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
-@keyframes eyelid { 0%, 91% { clip-path: inset(0 0 100% 0); } 94%, 95.5% { clip-path: inset(0 0 0 0); } 99%, 100% { clip-path: inset(0 0 100% 0); } }
+/* The eye blinks about every two seconds: one blink, then a double blink, over a 6.4 s cycle. */
+@keyframes eyelid { 0%, 38% { clip-path: inset(0 0 100% 0); } 39.5%, 40.5% { clip-path: inset(0 0 0 0); } 42.5%, 84% { clip-path: inset(0 0 100% 0); } 85.5%, 86.3% { clip-path: inset(0 0 0 0); } 88% { clip-path: inset(0 0 100% 0); } 89.5%, 90.3% { clip-path: inset(0 0 0 0); } 92%, 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes fill { from { width: 0; } to { width: 100%; } }
 
@@ -313,7 +314,7 @@
   .plate-img { position: relative; overflow: hidden; border: 1px solid var(--color-hairline); background: var(--color-surface); }
   .plate-img img { width: 100%; height: 100%; object-fit: cover; }
   /* The blinking eye: the closed-eye plate, cropped to the eye, revealed top-down and hidden bottom-up. The box is the eye in the 1344 x 756 plate (x 545-805, y 285-475). */
-  .plate-img .lid { position: absolute; left: 40.55%; top: 37.7%; width: 19.35%; height: 25.13%; overflow: hidden; z-index: 1; clip-path: inset(0 0 100% 0); animation: eyelid 4.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .plate-img .lid { position: absolute; left: 40.55%; top: 37.7%; width: 19.35%; height: 25.13%; overflow: hidden; z-index: 1; clip-path: inset(0 0 100% 0); animation: eyelid 6.4s cubic-bezier(.4, 0, .2, 1) infinite; }
   .plate-img .lid img { position: absolute; left: -209.62%; top: -150%; width: 516.92%; height: auto; max-width: none; object-fit: unset; }
   /* The magnifier scene on the checks plate: the hand travels in from the bottom left, then the opened letter and the hook under the glass fade in. */
   .plate-img .open, .plate-img .lens, .plate-img .hand { position: absolute; display: block; z-index: 1; }
@@ -408,13 +409,6 @@
   .foot-cols a:hover { color: var(--color-ink); }
   .foot .fine { text-transform: none; letter-spacing: 0.02em; font-size: 11.5px; margin: 0 0 6px; }
 
-  /* ---------- Brand block of the start page: card, mark, motto ---------- */
-  .brandset { display: grid; grid-template-columns: 250px 200px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 10px; }
-  .bs-card img { width: 250px; height: auto; }
-  .bs-mark { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .bs-mark img { width: 160px; height: 160px; object-fit: contain; }
-  .motto { font-family: var(--font-display); font-weight: 200; font-size: 64px; line-height: 0.95; margin: 0 0 12px; }
-  .motto em { font-style: normal; color: var(--color-accent); }
   /* The plugin with its icon, the mark, above the install terminal. */
   .plugin-id { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
   .plugin-id img { width: 48px; height: 48px; object-fit: contain; flex: none; }
@@ -575,7 +569,6 @@
     .tabs8 button span { display: none; }
     .slide { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 18px; }
     .slide-text h3 { font-size: 30px; }
-    .brandset { grid-template-columns: 1fr; justify-items: start; }
     /* Menu on small screens */
     .menu-btn { display: inline-flex; align-items: center; background: transparent; color: var(--color-ink); border: 1px solid var(--color-hairline-strong); font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 11px; cursor: pointer; }
     .top .wrap { gap: 12px; }

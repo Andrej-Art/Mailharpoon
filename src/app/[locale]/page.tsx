@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeroStage } from "@/components/HeroStage";
@@ -239,31 +238,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             <div>
               <Plate src="/collage/chase.png" width={585} height={920} ratio="4 / 5" />
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Brand: the card, the mark and the motto ---------- */}
-        <section id="brand" className="block">
-          <div className="wrap">
-            <p className="word">{s.brand.word}</p>
-            <h2>{s.brand.title}</h2>
-            <p className="lead">{s.brand.lead}</p>
-            <div className="brandset">
-              <div className="bs-card">
-                <Image src="/brand/mailharpoon-card-sticker.png" alt={s.brand.cardAlt} width={250} height={330} sizes="250px" />
-              </div>
-              <div className="bs-mark">
-                <Image src="/brand/mailharpoon-mark.png" alt={s.brand.markAlt} width={160} height={160} />
-              </div>
-              <div className="bs-text">
-                <p className="motto">
-                  {t.hero.title1}
-                  <br />
-                  <em>{t.hero.title2}</em>
-                </p>
-                <p className="small">{s.brand.note}</p>
-              </div>
             </div>
           </div>
         </section>

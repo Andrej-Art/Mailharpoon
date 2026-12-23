@@ -23,16 +23,6 @@ export const de: Dict = {
     cols: { check: "Prüfen", know: "Wissen", agents: "Für Agenten", legal: "Rechtliches" },
     links: { checkLink: "Link prüfen", checkMessage: "Nachricht prüfen", warnings: "Aktuelle Warnungen", methodology: "Methodik und Messwerte", mcp: "MCP-Server", plugin: "Claude-Code-Plugin", source: "Quellcode auf GitHub", licenses: "Lizenzen" },
     free: "kostenlos, ohne Anmeldung",
-    // The brand block of the start page: the card, the mark and the motto, set on 21 December 2026.
-    brand: {
-      word: "Marke",
-      crumb: "Marke, gesetzt am 21. Dezember 2026",
-      title: "Karte, Zeichen, Satz.",
-      lead: "Die Karte mit dem Harpunier trägt den Namen. Das Zeichen, die Harpune durch den Brief, steht dort, wo kein Platz für die Karte ist: Browser-Symbol, MCP-Verzeichnis, Plugin. Der Satz steht unter beidem.",
-      cardAlt: "Mailharpoon-Karte: der Harpunier mit dem aufgespießten Brief",
-      markAlt: "Zeichen: die Harpune durch den Brief",
-      note: "Weiß auf Pink für Aufkleber und Social, Pink auf Dunkel und Navy auf Hell für die Seite. Die Figur ist eine Linienzeichnung, KI-erzeugt nach dem alten Maskottchen und im Impressum gekennzeichnet.",
-    },
     // The row under the hero: three facts a first visitor can check, each with its source on the site.
     facts: [
       { k: "Über 40 Prüfungen je Link", p: "Warnlisten, Domain-Alter, Zertifikate, Markenabgleich und die Seite selbst, geöffnet in einem abgeschotteten Browser auf unserem Server.", link: "Wie wir prüfen", href: "/de/methodology" },
