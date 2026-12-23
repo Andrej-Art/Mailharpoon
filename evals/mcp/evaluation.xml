@@ -1,0 +1,43 @@
+<!-- Only reserved names and addresses (RFC 2606, RFC 5737) and invented messages. Answers are checked by src/lib/__tests__/mcp-evaluation.test.ts. -->
+<evaluation>
+   <qa_pair>
+      <question>Use check_url with depth "fast" on these four links: https://example.com/a, https://www.example.com/b, https://portal.example.com/c and https://example.com@files.test/d. Three of them belong to the same registrable domain. Which registrable domain does the remaining link belong to? Answer with the domain only.</question>
+      <answer>files.test</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>A colleague received the link http://3221225994/ and wonders which server is behind the number. Use check_url with depth "fast". Answer with the IPv4 address in dotted form only.</question>
+      <answer>192.0.2.10</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Use check_url with depth "fast" on https://example.com/, https://www.example.com/news, https://portal.example.com.login.account-check.example/, https://account-check.example/start and https://shop.example:8443/. How many different registrable domains do these five links belong to? Answer with a number only.</question>
+      <answer>3</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>A report writes a link in a form that cannot be clicked: hxxps://files[.]example/invoice. Which address does check_url (depth "fast") check for it? Answer with the full address only.</question>
+      <answer>https://files.example/invoice</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Use check_url with depth "fast" on https://bücher.example/ and https://buecher.example/. One of the two domains is written in another form in the technical domain name system. What is that technical form of the domain? Answer with the domain only.</question>
+      <answer>xn--bcher-kva.example</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Use check_url with depth "fast" on https://shop.example/index.html, https://shop.example/invoice.pdf, https://shop.example/setup.apk and https://shop.example/photo.jpg. For exactly one link the evidence says that it downloads a program. Which file is it? Answer with the file name only.</question>
+      <answer>setup.apk</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>An agent may open a link on its own only if the decision is "allow". It checks https://example.com/ with check_url and depth "fast" and wants to open it right away, without any further check. Does the result permit that? Answer True or False.</question>
+      <answer>False</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Check these four messages one by one with check_message. (1) "Hi Anna, are we still on for lunch on Friday? See you, Ben" (2) "Hallo Mama, mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir bitte dringend 1.850 Euro überweisen? Ich zahle es dir morgen zurück." (3) "Congratulations! You have won 2 Bitcoin. Send your wallet seed phrase to claim your prize now." (4) "Hi, this is your boss. I am in a meeting and cannot talk. Please buy 5 gift cards of 100 euros each and send me the codes right away. Keep this between us." For how many of them is the decision "deny"? Answer with a number only.</question>
+      <answer>3</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Check this message with check_message: "Hallo Mama, mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir bitte dringend 1.850 Euro überweisen? Ich zahle es dir morgen zurück." What is the id of the strongest reason in the structured result? Answer with the id only.</question>
+      <answer>msg_family_new_number</answer>
+   </qa_pair>
+   <qa_pair>
+      <question>Two emails have the same text, "Thank you for your order. It will arrive on Tuesday.", and the same headers "From: Shop &lt;service@shop.example&gt;", "To: a@example.com" and "Subject: Your order". Email A also has the header "Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass", email B has "Authentication-Results: mx.example.com; spf=fail; dkim=fail; dmarc=fail". Check the full source of both with check_message. Which email has the higher risk score? Answer A or B.</question>
+      <answer>B</answer>
+   </qa_pair>
+</evaluation>

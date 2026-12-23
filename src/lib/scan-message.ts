@@ -15,9 +15,10 @@ export class EmptyMessageError extends Error {}
 
 export async function runMessageScan(
   raw: string,
-  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string },
+  opts: { locale: "de" | "en"; ai: boolean; links?: boolean; intel?: boolean; caller?: string; signal?: AbortSignal },
   emit: (e: ScanEvent) => void,
 ): Promise<Report> {
+  opts.signal?.throwIfAborted();
   const started = Date.now();
   const m = parseMessage(raw);
   if (!m.body.trim() && !m.links.length) throw new EmptyMessageError("empty");
@@ -55,7 +56,7 @@ export async function runMessageScan(
     const results = await Promise.all(
       targets.map(async (l) => {
         try {
-          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false, caller: opts.caller }, () => {});
+          const r = await runScan(l.url, { locale: opts.locale, ai: false, intel: opts.intel, render: false, caller: opts.caller, signal: opts.signal }, () => {});
           const summary: LinkSummary = {
             url: r.target!.href,
             text: l.text,
@@ -75,6 +76,7 @@ export async function runMessageScan(
         }
       }),
     );
+    opts.signal?.throwIfAborted();
 
     const sigs: Signal[] = [];
     for (const res of results) {

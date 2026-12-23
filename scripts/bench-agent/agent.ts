@@ -278,9 +278,9 @@ async function runTool(
       const webRisk = webRiskInAnswer(sc, { isError: Boolean(r.isError) });
       if (webRisk) throw new WebRiskAbort(webRisk);
       calls.push({ name: u.name, ms: Date.now() - t0, ok: !r.isError, depth: depthOf(input.depth), decision: decisionOf(sc?.decision) });
-      // What an MCP client hands the model: the text content, plus the structured result.
+      // What an MCP client hands the model: the text content, plus the structured result where the text does not carry it already.
       const text = ((r.content ?? []) as { type: string; text?: string }[]).filter((c) => c.type === "text").map((c) => c.text).join("\n");
-      return { type: "tool_result", tool_use_id: u.id, content: sc ? `${text}\n${JSON.stringify(sc)}` : text, is_error: Boolean(r.isError) };
+      return { type: "tool_result", tool_use_id: u.id, content: sc && !text.includes(JSON.stringify(sc)) ? `${text}\n${JSON.stringify(sc)}` : text, is_error: Boolean(r.isError) };
     }
     calls.push({ name: u.name, ms: 0, ok: false });
     return { type: "tool_result", tool_use_id: u.id, content: `Unknown tool ${u.name}`, is_error: true };

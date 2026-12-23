@@ -57,6 +57,8 @@ Both return `decision` (`allow`, `ask` or `deny`), a score from 0 to 100, a one-
 - **The agent may pass its task as `intent`** ("track a parcel"). If the page asks for a password, card details, a one-time code, a crypto wallet or personal data that the task does not need, the decision becomes `ask`. The intent can raise the risk, never lower it.
 - **Fixed answer texts.** Answer texts are fixed templates. They are filled only with checked values: numbers, domain names, brands from a fixed list and, with the AI layer, a brand name named by the model.
 
+Unknown arguments are refused with a readable error. An answer holds a readable text, the same data as JSON text and as `structuredContent`.
+
 Connect:
 
 - **HTTP:** `https://<host>/api/mcp` (Streamable HTTP, stateless) with `Authorization: Bearer <key>`.
@@ -70,7 +72,10 @@ Running your own HTTP endpoint:
 
 - **Keys:** with Redis configured, `npm run mcp:keys -- create --name "My agent" --deep 2000 --fast 50000` creates a key with a monthly quota (message checks count as deep). Only a hash of the key is stored. `list`, `set`, `disable`, `enable` and `revoke` manage keys (`scripts/mcp-keys.mts`). `MCP_API_KEYS` adds static keys.
 - **Who may call:** without keys the endpoint is open; `MCP_REQUIRE_KEY=1` or a non-empty `MCP_API_KEYS` requires a key. An unknown or disabled key gets 401.
+- **Not from web pages:** a request with an `Origin` header gets 403. Agents and servers do not send one.
 - **Limits:** `MCP_LIMIT_DEEP` (default 20) and `MCP_LIMIT_FAST` (default 300) per caller and 10 minutes; a managed key can have its own. With Redis, limits and quotas hold across all instances; without Redis a per-instance limiter takes over and quotas pause. `MCP_AI=1` lets deep checks use the AI layer.
+
+`npm run mcp:smoke` starts the server over stdio and checks both tools, without network or keys. [`evals/mcp/`](evals/mcp/README.md) holds ten questions for testing how well a language model uses the tools.
 
 ### Link guard for Claude Code
 

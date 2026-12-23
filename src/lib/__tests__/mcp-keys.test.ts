@@ -238,6 +238,28 @@ describe("MCP route access", () => {
     await client.close();
   });
 
+  it("refuses requests that carry an Origin header before it looks at the key, and serves those without one", async () => {
+    const r = fakeRedis();
+    const { key } = await createKey(r.pipeline, { name: "Acme" });
+    const { serve } = await route({ MCP_REQUIRE_KEY: "1" }, r);
+    const asked = vi.spyOn(r, "pipeline");
+    const send = (origin: string | null, method = "POST") =>
+      serve(
+        new Request("https://mailharpoon.test/api/mcp", {
+          method,
+          headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${key}`, ...(origin === null ? {} : { origin }) },
+          ...(method === "POST" ? { body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) } : {}),
+        }),
+      );
+    for (const origin of ["https://other.example", "https://mailharpoon.test", "http://localhost:3000", "null", "not an origin"]) {
+      expect((await send(origin)).status, origin).toBe(403);
+      expect((await send(origin, "GET")).status, `GET ${origin}`).toBe(403);
+    }
+    expect(asked).not.toHaveBeenCalled();
+    expect((await send(null)).status).toBe(200);
+    expect(asked).toHaveBeenCalled();
+  });
+
   it("answers 401 without a key when one is required, and for unknown or disabled keys", async () => {
     const r = fakeRedis();
     const { record, key } = await createKey(r.pipeline, { name: "Acme" });

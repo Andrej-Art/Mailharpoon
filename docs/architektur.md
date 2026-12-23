@@ -139,6 +139,26 @@ deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen S
 - Schlüssel und Kontingente: `src/lib/mcp/keys.ts`, `src/lib/mcp/limits.ts`, Verwaltung mit
   `scripts/mcp-keys.mts`. Mit Redis gelten Grenzen über alle Instanzen, ohne Redis je Instanz
   (README, Abschnitt „MCP server for AI agents“).
+- Eingaben: Unbekannte Argumente werden mit einem lesbaren Werkzeug-Fehler abgelehnt. Antworten:
+  zuerst ein lesbarer Text, dann dieselben Daten als JSON-Text und als `structuredContent`, geprüft
+  gegen das Schema. Nur wenn beide Texte zusammen über 25.000 Zeichen kämen (ein Link mit
+  Tausenden Zeichen), entfällt der JSON-Text; `structuredContent` bleibt vollständig.
+- Aufrufe mit einem `Origin`-Header, also aus einer Webseite im Browser, beantwortet der
+  HTTP-Endpunkt mit 403. Agenten und Server senden keinen, und die eigene Website ruft den
+  Endpunkt nicht auf.
+- Bricht der Aufrufer ab, schließt die Prüfung ihren Browser sofort und beginnt keine weitere
+  Schicht (`signal` in `scan.ts`, `scan-message.ts` und `render.ts`). Einzelne Anfragen, die schon
+  laufen, enden erst mit ihrer eigenen Zeitgrenze. Über HTTP setzt das voraus, dass der Betreiber
+  der Funktion das Ende der Verbindung meldet.
+- Selbsttest: `npm run mcp:smoke` (auch in der CI, ohne Netz und Schlüssel). Fragen für einen Test mit
+  einem Sprachmodell: `evals/mcp/`.
+
+**Bewusste Abweichung bei den Werkzeugnamen.** Der Leitfaden `mcp-builder` von Anthropic empfiehlt ein
+Präfix mit dem Namen des Dienstes, also `mailharpoon_check_url`. Mailharpoon bleibt bei `check_url`
+und `check_message`. Der installierte Link-Wächter ruft `check_url` unter diesem festen Namen auf; eine
+Umbenennung würde ihn bei allen Nutzern unbrauchbar machen, bis sie ihn aktualisieren. Verwechslungen, vor
+denen das Präfix schützen soll, verhindern Clients wie Claude Code schon selbst: Sie stellen den Namen
+des Servers voran (`mcp__mailharpoon__check_url`).
 
 ### 2.7 Link-Wächter für Claude Code
 

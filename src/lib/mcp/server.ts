@@ -52,62 +52,95 @@ const UrlOutput = z.object({
   decision: Decision.describe("allow: no signs of phishing; ask: check with the person first; deny: do not open, do not enter data"),
   score: z.number().describe("Risk 0-100; 35+ suspicious, 70+ dangerous"),
   verdict: Verdict,
-  confidence: Confidence,
+  confidence: Confidence.describe("How much evidence the verdict rests on"),
   summary: z.string().max(300).describe("One sentence to show the person"),
   reasons: z.array(ReasonSchema).describe("Strongest evidence first; weight > 0 points to phishing"),
-  depth: z.enum(["fast", "deep"]),
+  depth: z.enum(["fast", "deep"]).describe("The depth this check ran with"),
   complete: z.boolean().describe("false when a check that matters could not run"),
-  needs_deep_check: z.boolean(),
-  checked_url: z.string(),
+  needs_deep_check: z.boolean().describe("true when only the address was read: check with depth \"deep\" before opening the link"),
+  checked_url: z.string().describe("The address that was checked, after unwrapping"),
   final_url: z.string().nullable().describe("Where the link ends up after redirects (deep only)"),
-  domain: z.string(),
+  domain: z.string().describe("The registrable domain, or the site's own name on a hosting platform"),
   page_requests: z.array(Request).describe("What the page asks the visitor for (deep only)"),
   intent_conflict: z.array(Request).describe("Requests the stated intent does not need"),
-  checks_skipped: z.array(z.string()),
-  duration_ms: z.number(),
-  engine_version: z.string(),
+  checks_skipped: z.array(z.string()).describe("Checks that did not run"),
+  duration_ms: z.number().describe("How long the check took, in milliseconds"),
+  engine_version: z.string().describe("Version of the checks behind this answer"),
   unwrapped_from: z.string().optional().describe("Security gateway the link was unwrapped from"),
   advisory: Advisory.optional(),
   lists_checked: ListsChecked,
 });
 
 const MessageOutput = z.object({
-  decision: Decision,
-  score: z.number(),
+  decision: Decision.describe("allow: no signs of a scam; ask: check with the person first; deny: do not reply, open links or pay"),
+  score: z.number().describe("Risk 0-100; 35+ suspicious, 70+ dangerous"),
   verdict: Verdict,
-  confidence: Confidence,
-  summary: z.string().max(300),
-  reasons: z.array(ReasonSchema),
-  links: z.array(z.object({ url: z.string(), domain: z.string(), score: z.number(), verdict: Verdict })),
-  checks_skipped: z.array(z.string()),
+  confidence: Confidence.describe("How much evidence the verdict rests on"),
+  summary: z.string().max(300).describe("One sentence to show the person"),
+  reasons: z.array(ReasonSchema).describe("Strongest evidence first; weight > 0 points to a scam"),
+  links: z
+    .array(z.object({ url: z.string(), domain: z.string(), score: z.number(), verdict: Verdict }))
+    .describe("The links that were checked, at most the first three of the message; run check_url on any other"),
+  checks_skipped: z.array(z.string()).describe("Checks that did not run, e.g. ai when the AI analysis is off"),
   complete: z.boolean().optional().describe("false when a check that matters could not run (no verdict, or a link's threat lists not all asked)"),
-  duration_ms: z.number(),
-  engine_version: z.string(),
+  duration_ms: z.number().describe("How long the check took, in milliseconds"),
+  engine_version: z.string().describe("Version of the checks behind this answer"),
   advisory: Advisory.optional(),
   lists_checked: ListsChecked,
 });
 
+// What went wrong and what to do next. Internal details stay in the server log.
 const ERRORS = {
-  de: { invalid: "Das ist keine prüfbare http(s)-Adresse.", empty: "Die Nachricht ist leer.", limit: "Zu viele Prüfungen. Bitte in {s} Sekunden erneut versuchen.", quota: "Das Monatskontingent dieses API-Schlüssels ist aufgebraucht. Es wird am {d} zurückgesetzt.", failed: "Die Prüfung ist fehlgeschlagen. Bitte erneut versuchen." },
-  en: { invalid: "This is not an http(s) address that can be checked.", empty: "The message is empty.", limit: "Too many checks. Try again in {s} seconds.", quota: "This API key's monthly quota is used up. It resets on {d}.", failed: "The check failed. Please try again." },
+  de: {
+    invalid: "Das ist keine prüfbare http(s)-Adresse. Erwartet wird ein einzelner Link, zum Beispiel https://example.com/seite. Für den Text einer Nachricht check_message verwenden.",
+    empty: "Die Nachricht ist leer. Bitte den Text der Nachricht oder den vollständigen Quelltext der E-Mail als text übergeben.",
+    limit: "Zu viele Prüfungen. Bitte in {s} Sekunden erneut versuchen.",
+    fastInstead: "Für depth \"fast\" gilt ein eigenes, größeres Kontingent: Links lassen sich damit schon vorsortieren.",
+    quota: "Das Monatskontingent dieses API-Schlüssels ist aufgebraucht. Es wird am {d} zurückgesetzt.",
+    failed: "Die Prüfung ist fehlgeschlagen, es gibt kein Ergebnis. Bitte später erneut versuchen.",
+    failedDeep: "Bis dahin den Link nicht öffnen; depth \"fast\" gibt eine erste Einschätzung nur anhand der Adresse.",
+  },
+  en: {
+    invalid: "This is not an http(s) address that can be checked. Pass a single link, for example https://example.com/page. For the text of a message use check_message.",
+    empty: "The message is empty. Pass the text of the message or the full source of the email as text.",
+    limit: "Too many checks. Try again in {s} seconds.",
+    fastInstead: "depth \"fast\" has its own, larger allowance: use it to triage links in the meantime.",
+    quota: "This API key's monthly quota is used up. It resets on {d}.",
+    failed: "The check failed, so there is no result. Try again later.",
+    failedDeep: "Do not open the link until then; depth \"fast\" gives a first impression from the address alone.",
+  },
 } as const;
+type Errors = Record<keyof (typeof ERRORS)["en"], string>;
 
-/** Readable text for the model next to the structured result. */
-function asText(r: { summary: string; decision: string; reasons: { text: string }[] }): string {
-  return [`decision: ${r.decision}`, r.summary, ...r.reasons.map((x) => `- ${x.text}`)].join("\n");
+/** Longest text content of one answer, a common ceiling for what an agent takes in at once. */
+export const CHARACTER_LIMIT = 25_000;
+
+/**
+ * The tool result: a readable text, the same data as JSON for clients that do not read structuredContent (the MCP
+ * specification asks for it), and the data itself. The schema checks the data and drops fields it does not name.
+ * Only a link of thousands of characters makes the JSON pass the limit; it is then left out as a whole instead of cut,
+ * because structuredContent still carries everything.
+ */
+function answer<S extends typeof UrlOutput | typeof MessageOutput>(schema: S, raw: z.input<S>) {
+  const data = schema.parse(raw);
+  const text = [`decision: ${data.decision}`, data.summary, ...data.reasons.map((x) => `- ${x.text}`)].join("\n");
+  const json = JSON.stringify(data);
+  const blocks = text.length + json.length <= CHARACTER_LIMIT ? [text, json] : [text];
+  return { content: blocks.map((t) => ({ type: "text" as const, text: t })), structuredContent: data };
 }
 
-const fail = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
+const fail = (...text: string[]) => ({ content: [{ type: "text" as const, text: text.join(" ") }], isError: true });
 
 /** The error result when the caller may not run this check now, else null. */
-async function refusal(config: McpServerConfig, kind: CheckKind, E: Record<keyof (typeof ERRORS)["en"], string>) {
+async function refusal(config: McpServerConfig, kind: CheckKind, E: Errors) {
   const r = (await config.limit?.(kind)) ?? { ok: true };
   if (r.ok) return null;
   if (r.reason === "quota") {
     const d = new Date(Date.now() + r.retryAfter * 1000).toISOString().slice(0, 10);
     return fail(E.quota.replace("{d}", d));
   }
-  return fail(E.limit.replace("{s}", String(r.retryAfter)));
+  const limit = E.limit.replace("{s}", String(r.retryAfter));
+  return kind === "deep" ? fail(limit, E.fastInstead) : fail(limit);
 }
 
 export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
@@ -118,8 +151,8 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
     {
       title: "Check a link for phishing",
       description:
-        "Checks a URL for phishing before you open it or enter data on it. Returns decision allow/ask/deny with a 0-100 risk score and the evidence in plain language. depth \"deep\" (default) loads the page in an isolated browser, checks threat lists, domain age, certificates, forms and the destination after redirects (usually 5-40 s); \"fast\" reads only the address (milliseconds) and never answers allow for an unknown site.",
-      inputSchema: z.object({
+        "Checks a URL for phishing before you open it or enter data on it. Returns decision allow/ask/deny with a 0-100 risk score and the evidence in plain language. depth \"deep\" (default) loads the page in an isolated browser, checks threat lists, domain age, certificates, forms and the destination after redirects (usually 5-40 s); \"fast\" reads only the address (milliseconds) and never answers allow for an unknown site. For the text of an email, SMS or chat message use check_message instead: it also judges the wording and the sender, and checks the links in it. Example requests: \"Is https://example.com/track safe to open?\"; \"Check this login page before I enter my password.\"",
+      inputSchema: z.strictObject({
         url: z.string().min(1).max(4096).describe("The link as received, e.g. from an email; rewritten security-gateway links are unwrapped"),
         depth: z.enum(["fast", "deep"]).default("deep"),
         intent: z.string().max(500).optional().describe("What you are trying to do on this page, e.g. \"track a parcel\" or \"log in to the bank\""),
@@ -128,17 +161,18 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
       outputSchema: UrlOutput,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
-    async ({ url, depth, intent, language }) => {
+    async ({ url, depth, intent, language }, ctx) => {
       const E = ERRORS[language];
       const refused = await refusal(config, depth, E);
       if (refused) return refused;
       try {
-        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai, intel: config.intel, caller: config.caller });
-        return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
+        const result = await checkUrl({ url, depth, intent, locale: language, ai: config.ai, intel: config.intel, caller: config.caller, signal: ctx.mcpReq.signal });
+        return answer(UrlOutput, result);
       } catch (e) {
         if (e instanceof InvalidUrlError) return fail(E.invalid);
-        console.error("mcp check_url failed", e);
-        return fail(E.failed);
+        // A cancelled call is no failure; its answer reaches nobody.
+        if (!ctx.mcpReq.signal.aborted) console.error("mcp check_url failed", e);
+        return depth === "deep" ? fail(E.failed, E.failedDeep) : fail(E.failed);
       }
     },
   );
@@ -148,24 +182,24 @@ export function createMailharpoonMcpServer(config: McpServerConfig): McpServer {
     {
       title: "Check an email, SMS or chat message for phishing",
       description:
-        "Checks a received email (ideally the full source with headers), SMS or chat message for phishing and scams: scam patterns in German and English by fixed rules, sender authentication, and up to three links in the message with the full URL check. Phone numbers, email addresses, IBANs and card numbers are redacted before any AI analysis. Returns decision allow/ask/deny with the evidence.",
-      inputSchema: z.object({
+        "Checks a received email (ideally the full source with headers), SMS or chat message for phishing and scams: scam patterns in German and English by fixed rules, sender authentication, and up to three links in the message with the full URL check. Phone numbers, email addresses, IBANs and card numbers are redacted before any AI analysis. Returns decision allow/ask/deny with the evidence. For a single link without a message around it use check_url instead: it also loads the page in a browser and can compare it with your intent. Example requests: \"Is this SMS about a parcel fee a scam?\"; \"Check this email before I reply.\"",
+      inputSchema: z.strictObject({
         text: z.string().min(1).max(100_000).describe("The message text or the raw email source"),
-        language: z.enum(["de", "en"]).default("en"),
+        language: z.enum(["de", "en"]).default("en").describe("Language of summary and reasons"),
       }),
       outputSchema: MessageOutput,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
-    async ({ text, language }) => {
+    async ({ text, language }, ctx) => {
       const E = ERRORS[language];
       const refused = await refusal(config, "message", E);
       if (refused) return refused;
       try {
-        const result = await checkMessage({ text, locale: language, ai: config.ai, caller: config.caller });
-        return { content: [{ type: "text", text: asText(result) }], structuredContent: result };
+        const result = await checkMessage({ text, locale: language, ai: config.ai, caller: config.caller, signal: ctx.mcpReq.signal });
+        return answer(MessageOutput, result);
       } catch (e) {
         if (e instanceof EmptyMessageError) return fail(E.empty);
-        console.error("mcp check_message failed", e);
+        if (!ctx.mcpReq.signal.aborted) console.error("mcp check_message failed", e);
         return fail(E.failed);
       }
     },

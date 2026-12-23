@@ -35,6 +35,9 @@ jobs:
           # fails to start would skip all of them quietly.
           RENDER_BROWSER_TESTS: require
 
+      - name: Self-check of the MCP server
+        run: npm run mcp:smoke
+
       - name: Type check
         run: npx tsc --noEmit
 

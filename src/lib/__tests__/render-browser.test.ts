@@ -131,6 +131,19 @@ browser("what the browser check reads as a page", () => {
     }, 90_000);
   }
 
+  it("closes its session when the caller cancels, long before the page would have timed out", async () => {
+    const host = `case${++counter}.example`;
+    fixtures.set(host, { hang: "before-headers" });
+    const stop = new AbortController();
+    const check = analyzeRender(parseTarget(`http://${host}/`), undefined, { signal: stop.signal });
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    stop.abort();
+    const cancelled = Date.now();
+    const layer = await check;
+    expect({ status: layer.status, note: layer.note }).toEqual({ status: "error", note: "aborted" });
+    expect(Date.now() - cancelled).toBeLessThan(8000);
+  }, 90_000);
+
   it("a 404 page with plenty of text shows content, reports its status and is still not read", async () => {
     const r = await run({ status: 404, body: html("<h1>Not found</h1><p>The requested page was not found on this server today.</p>") });
     expect({ status: r.status, content: r.content, read: r.read }).toEqual({ status: 404, content: true, read: false });

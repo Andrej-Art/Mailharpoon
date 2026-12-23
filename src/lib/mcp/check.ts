@@ -46,7 +46,7 @@ export interface UrlCheck extends AgentVerdict {
 }
 
 /** `intel: false` skips the threat lists (for measurements whose phishing links come from those lists). */
-export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean; intel?: boolean; caller?: string }): Promise<UrlCheck> {
+export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale; intent?: string; ai: boolean; intel?: boolean; caller?: string; signal?: AbortSignal }): Promise<UrlCheck> {
   const started = Date.now();
   let layers: LayerResult[];
   let result: Fused;
@@ -55,7 +55,7 @@ export async function checkUrl(opts: { url: string; depth: Depth; locale: Locale
     layers = fastLayers(target);
     result = withEvidence(fuse(layers), layers, target.href);
   } else {
-    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel, caller: opts.caller }, () => {});
+    const report = await runScan(target.href, { locale: opts.locale, ai: opts.ai, intel: opts.intel, caller: opts.caller, signal: opts.signal }, () => {});
     layers = report.layers;
     result = report.result;
   }
@@ -107,9 +107,9 @@ export function messageDecision(verdict: Fused["verdict"]): Decision {
   return verdict === "dangerous" ? "deny" : verdict === "suspicious" || verdict === "unknown" ? "ask" : "allow";
 }
 
-export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean; caller?: string }): Promise<MessageCheck> {
+export async function checkMessage(opts: { text: string; locale: Locale; ai: boolean; caller?: string; signal?: AbortSignal }): Promise<MessageCheck> {
   const started = Date.now();
-  const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai, caller: opts.caller }, () => {});
+  const report = await runMessageScan(opts.text, { locale: opts.locale, ai: opts.ai, caller: opts.caller, signal: opts.signal }, () => {});
   const r = report.result;
   const advisory = webRiskAdvisory(report.layers);
   // A link whose threat lists could not all be asked leaves the message unconfirmed: "not checked"
