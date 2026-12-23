@@ -162,7 +162,9 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   if (SIGNATURES.has(type) && allNamed(/\.(?:p7s|asc|sig)$/i)) return;
   if (type.startsWith("image/") && !type.startsWith("image/svg") && allNamed(/^[^.]*$|\.(?:png|jpe?g|jfif|gif|webp|bmp|tiff?|ico|heic|heif|avif)$/i)) return;
   const isEmail = type === "message/rfc822" || type === "message/global";
-  const isHtml = !isEmail && (["text/html", "application/xhtml+xml", "image/svg+xml"].includes(type) || named(MARKUP_NAME));
+  // AMP is a form of HTML that some programs show instead of the usual one.
+  const isBody = type === "text/html" || type === "text/x-amp-html";
+  const isHtml = !isEmail && (isBody || ["application/xhtml+xml", "image/svg+xml"].includes(type) || named(MARKUP_NAME));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
     return;
@@ -172,6 +174,8 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   const fits = isEmail
     ? allNamed(/\.eml$/i)
     : (isHtml ? /^(?:text\/|application\/octet-stream$)/ : /^(?:text|message)\//).test(type) &&
+      // The content of an external body lies elsewhere.
+      type !== "message/external-body" &&
       !/^text\/.*(?:xml|script)/.test(type) &&
       names.every((x) => TEXT_NAME.test(x) || (MARKUP_NAME.test(x) && !/\.(?:xhtml?|xht|svg)$/i.test(x)));
   if (!fits) out.incomplete = true;
@@ -181,8 +185,8 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   if (type === "text/calendar") content.text = content.text.replace(/\r?\n[ \t]/g, "").replace(/\\n/gi, "\n");
   if (isEmail) readPiece(content.text, out, depth + 1);
   else if (!isHtml) out.texts.push(content.text);
-  // The text of the email itself is text/html without a name. When in doubt it is a file.
-  else out.htmls.push({ html: content.text, file: type !== "text/html" || names.length > 0 || /attachment/i.test((headers.get("content-disposition") ?? []).join()) });
+  // The text of the email itself is HTML without a name. When in doubt it is a file.
+  else out.htmls.push({ html: content.text, file: !isBody || names.length > 0 || /attachment/i.test((headers.get("content-disposition") ?? []).join()) });
 }
 
 // Text that was not taken apart but names an encoding holds something that was not decoded.
@@ -214,8 +218,8 @@ function fileNames(parameters: string): string[] {
     // Without quotes, programs differ in whether a space ends the name.
     else names.push(...[value, ...(m[3] === undefined ? value.split(/\s+/).filter((x) => x.includes(".")) : [])].map(decodeEncodedWords));
   }
-  // Programs that save a file drop dots and spaces at the end of its name.
-  return (pieces ? [...names, pieces] : names).map((x) => stripEdges(x, null, either(anyOf("."), isSpace)));
+  // Programs that save a file drop control characters, and dots and spaces at the end of its name.
+  return (pieces ? [...names, pieces] : names).map((x) => stripEdges(x.replace(/[\p{Cc}\p{Cf}]/gu, ""), null, either(anyOf("."), isSpace)));
 }
 
 /** A part as it stands between two delimiters, or a forwarded email: headers, an empty line, the content. */
@@ -457,8 +461,8 @@ function withTargets(all: LinkRef[]): { links: LinkRef[]; incomplete?: true } {
   return { links: [...links, ...inner.slice(0, MAX_LINKS).map((url) => ({ url }))], ...(inner.length > MAX_LINKS ? { incomplete: true } : {}) };
 }
 
-const HTML_TAG =
-  /<(?:!doctype|html|head|body|script|noscript|style|title|meta|base|link|div|span|p|br|hr|table|tbody|tr|td|th|a|area|b|i|u|strong|em|font|center|h[1-6]|ul|ol|li|img|picture|video|audio|source|svg|math|form|input|button|select|textarea|details|iframe|frameset|object|embed|template|marquee|section|article|main|header|footer|nav)(?=[\s/>])/i;
+/** A tag of any name: browsers keep unknown ones. No address in angle brackets. */
+const HTML_TAG = /<(?:!doctype|[a-z][\w.-]*)(?=[\s/>])/i;
 
 export function parseMessage(raw: string): ParsedMessage {
   const input = raw.replace(/\u0000/g, "").trim();
