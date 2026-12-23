@@ -68,7 +68,13 @@ describe("the parts of an email", () => {
       'image/png; name=a.png\nContent-Disposition: attachment; filename*0="a.h"; filename*1="tml"',
       'image/png; name="=?utf-8?B?YS5odG1s?="',
       "image/png; name=a.html",
-    ].map((x): [string, string] => [`a picture with another name: ${x.replace("\n", " ")}`, raw(`Content-Type: ${x}`, "x")]),
+      'image/png; name="a.html. "',
+      "image/png; name=Invoice.pdf",
+      "image/png; name=a.png\nContent-Disposition: attachment; filename=a.pdf",
+      "application/pgp-signature; name=Invoice.pdf",
+      "application/pkcs7-signature; name=smime.p7s\nContent-Disposition: attachment; filename=a.zip",
+      "application/pkcs7-signature; name=smime",
+    ].map((x): [string, string] => [`a part whose name does not fit: ${x.replace("\n", " ")}`, raw(`Content-Type: ${x}`, "x")]),
     ["parts without a delimiter", raw("Content-Type: multipart/mixed", "x")],
   ])("%s makes the message incomplete", (_, second) => {
     expect(parseMessage(multipart("mixed", quiet, second)).incomplete).toBe(true);
@@ -102,6 +108,16 @@ describe("the parts of an email", () => {
     const text = (html: string) => parseMessage(`${head}Content-Type: text/html\n\n${html}`).body;
     expect(text('<form><input type="submit" value="Open mailbox"><input type="hidden" value="x"></form><img alt="Our garden" src="cid:a">')).toBe("Open mailbox  Our garden".replace("  ", " "));
     expect(rules(`${head}Content-Type: text/html\n\n<p>Your\nmailbox is\nfull.</p>`)).toEqual(["msg_storage_full"]);
+  });
+
+  it.each(["image/png; name=a.png", 'image/jpeg; name="Our garden.JPG"', "image/gif; name=image001", "image/png; name=a.png.", "application/pgp-signature; name=signature.asc", "application/pkcs7-signature"])("passes over %s", (type) => {
+    expect(parseMessage(multipart("mixed", quiet, raw(`Content-Type: ${type}`, "x")))).not.toHaveProperty("incomplete");
+  });
+
+  it("reads a very long file name quickly", () => {
+    const t0 = performance.now();
+    parseMessage(multipart("mixed", quiet, raw(`Content-Type: image/png; name="${" .".repeat(45_000)}x"`, "x")));
+    expect(performance.now() - t0).toBeLessThan(500);
   });
 
   it("passes over pictures", () => {

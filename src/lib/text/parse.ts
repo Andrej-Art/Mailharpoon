@@ -152,9 +152,11 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   // A file without a real type is what its name says, if that is HTML.
   const names = fileNames(`${ctype}; ${(headers.get("content-disposition") ?? []).join("; ")}`);
   const named = (ending: RegExp) => names.some((x) => ending.test(x));
-  // A picture that is one: an SVG is a document, and a name such as "a.html" says something else.
-  if (SIGNATURES.has(type) && !named(/\.x?html?$/i)) return;
-  if (type.startsWith("image/") && !type.startsWith("image/svg") && !named(/\.(?:x?html?|svgz?)$/i)) return;
+  // A picture or a signature that is one: an SVG is a document, and a name such as "a.html" says something else. A picture
+  // may have a name without an ending.
+  const allNamed = (ending: RegExp) => names.every((x) => ending.test(x));
+  if (SIGNATURES.has(type) && allNamed(/\.(?:p7s|asc|sig)$/i)) return;
+  if (type.startsWith("image/") && !type.startsWith("image/svg") && allNamed(/^[^.]*$|\.(?:png|jpe?g|jfif|gif|webp|bmp|tiff?|ico|heic|heif|avif)$/i)) return;
   const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && named(/\.x?html?$/i));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
@@ -193,9 +195,10 @@ function fileNames(parameters: string): string[] {
       }
     }
     if (m[1]) pieces += value;
-    else names.push(decodeEncodedWords(value).trim());
+    else names.push(decodeEncodedWords(value));
   }
-  return pieces ? [...names, pieces.trim()] : names;
+  // Programs that save a file drop dots and spaces at the end of its name.
+  return (pieces ? [...names, pieces] : names).map((x) => stripEdges(x, null, either(anyOf("."), isSpace)));
 }
 
 /** A part as it stands between two delimiters, or a forwarded email: headers, an empty line, the content. */
