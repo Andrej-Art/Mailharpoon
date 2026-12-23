@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-23T01:40:31.649Z",
+ "updated": "2026-12-23T10:37:43.229Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -11338,6 +11338,166 @@
    "headline_en": "Guitar Center Data Breach: Payment Card Info of 4.3 Million Stolen",
    "summary_en": "A cyberattack on Guitar Center's e-commerce system resulted in the theft of payment card information from 4.3 million customers. Most of the affected cards were already expired.",
    "at": "2026-12-23T01:40:31.641Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke bei Starface-Telefonanlagen",
+   "summary_de": "Betreiber von Starface-Telefonanlagen sollten ihre Systeme umgehend absichern. Es wird eine temporäre Zusatzsoftware empfohlen, um die Instanzen gegen Angriffe zu schützen.",
+   "headline_en": "Security Flaw in Starface Telephone Systems",
+   "summary_en": "Administrators of Starface telephone systems should secure their instances immediately. Temporary additional software is recommended to protect against ongoing attacks.",
+   "at": "2026-12-23T10:26:09.707Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/facebook-nachrichten-loeschung-april-2027/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Facebook informiert über Änderungen bei Nachrichten und Marketplace",
+   "summary_de": "Facebook informiert Nutzer über neue Regeln für Nachrichtenanfragen und Marketplace-Chats. Ab April 2027 können inaktive Unterhaltungen gelöscht werden, weshalb Sie Ihre Chats prüfen sollten.",
+   "headline_en": "Facebook announces changes to messages and Marketplace chats",
+   "summary_en": "Facebook is informing users about new rules for message requests and Marketplace chats. Starting in April 2027, inactive conversations may be deleted, so you should check your settings.",
+   "at": "2026-12-23T10:26:57.010Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-mimikama-club/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama-Club baut eigenes soziales Netzwerk auf",
+   "summary_de": "Der Mimikama-Club hat ein eigenes soziales Netzwerk gestartet, das bereits fast 900 Mitglieder umfasst. Diese Meldung ist für Privatpersonen ohne direkten Betrugsbezug nicht relevant.",
+   "headline_en": "Mimikama-Club builds its own social network",
+   "summary_en": "The Mimikama-Club has launched its own social network which already has nearly 900 members. This news is not relevant for private individuals as it does not involve a scam.",
+   "at": "2026-12-23T10:27:43.519Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Verurteilung wegen Geldwäsche nach Krypto-Raubüberfall",
+   "summary_de": "Ein Mann hat sich der Geldwäsche von Kryptowährungen aus einem großen DeFi-Hack schuldig gemacht. Da es sich um einen spezialisierten Krypto-Raub handelt, betrifft dies primär professionelle Investoren.",
+   "headline_en": "Conviction for Money Laundering After Crypto Heist",
+   "summary_en": "A man pleaded guilty to laundering cryptocurrency stolen in a major DeFi hack. This incident primarily affects professional crypto investors rather than typical private users.",
+   "at": "2026-12-23T10:28:35.496Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenlecks-bei-Kalorienzaehler-App-Yazio-und-Nestle-11570235.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenlecks bei Yazio und Nestlé",
+   "summary_de": "Bei der Diät-App Yazio und dem Lebensmittelkonzern Nestlé wurden Kundendaten gestohlen. Nutzer sollten auf verdächtige Nachrichten oder Anfragen von Unbefugten achten.",
+   "headline_en": "Data leaks at Yazio and Nestlé",
+   "summary_en": "Customer data was leaked from the Yazio diet app and the food company Nestlé. Users should be cautious of suspicious messages or unauthorized requests.",
+   "at": "2026-12-23T10:29:18.463Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "WhatsApp führt neue Verschlüsselung gegen Quantencomputer ein",
+   "summary_de": "WhatsApp führt eine zusätzliche Verschlüsselungsmethode für Einzelchats ein. Diese soll verhindern, dass heute abgefangene Nachrichten in der Zukunft durch leistungsstarke Quantencomputer entschlüsselt werden.",
+   "headline_en": "WhatsApp introduces new encryption to protect against quantum computers",
+   "summary_en": "WhatsApp is rolling out hybrid post-quantum encryption for one-on-one chats. This update aims to prevent today's encrypted messages from being decrypted by future quantum computers.",
+   "at": "2026-12-23T10:30:06.226Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Ivanti-Datenleck ermöglicht Hackern Zugriff auf Microsoft-Umgebungen",
+   "summary_de": "Hacker nutzten gestohlene Zugangsdaten von Ivanti, um eigene App-Schlüssel in Microsoft-Umgebungen zu erstellen. Das Ersetzen der gestohlenen Passwörter allein reicht nicht aus, um den Zugriff zu stoppen.",
+   "headline_en": "Ivanti Breach Allows Hackers to Access Microsoft Tenants via App Secrets",
+   "summary_en": "Hackers used stolen Ivanti credentials to create their own app secrets within Microsoft environments. Simply changing stolen passwords is insufficient as the attackers maintain access via these secrets.",
+   "at": "2026-12-23T10:30:57.454Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Passwort-Folge-73-NemesIIS-Dangerzone-Widerrufe-und-Wiedergeburten-11484083.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Podcast-Folge zu Sicherheitslücken und Zertifikaten",
+   "summary_de": "Die aktuelle Folge des Podcasts „Passwort“ behandelt verschiedene Sicherheitslücken und Zertifikatsprobleme. Der Inhalt richtet sich primär an IT-Fachleute und ist für Privatpersonen nicht relevant.",
+   "headline_en": "Podcast episode on security vulnerabilities and certificates",
+   "summary_en": "The latest episode of the \"Passwort\" podcast covers various security vulnerabilities and certificate issues. The content is aimed at IT professionals and is not relevant for private users.",
+   "at": "2026-12-23T10:31:42.606Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261223_KI_A5-Major-Release.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "BSI veröffentlicht Prüfsystematik für KI-Systeme",
+   "summary_de": "Das BSI hat eine neue Architektur veröffentlicht, um die Vertrauenswürdigkeit von KI-Systemen zu bewerten. Diese richtet sich primär an Anbieter und Betreiber von KI-Anwendungen in Geschäftsprozessen.",
+   "headline_en": "BSI releases testing framework for AI systems",
+   "summary_en": "The BSI has published a new architecture to assess the trustworthiness of AI systems. It is primarily aimed at providers and operators of AI applications in business processes.",
+   "at": "2026-12-23T10:32:28.648Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/cyberangriff-w3c-ueber-oeffentlichen-html-validator-gehackt-2612-216681.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf W3C-HTML-Validator",
+   "summary_de": "Ein Hacker drang über eine Sicherheitslücke in die IT-Systeme des W3C ein und erlangte Zugriff auf Passwort-Hashes. Da dies primär Webentwickler betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Cyberattack on W3C HTML Validator",
+   "summary_en": "An attacker gained access to W3C IT systems and password hashes through a vulnerability in the HTML validator. This primarily affects web developers rather than private individuals.",
+   "at": "2026-12-23T10:33:14.236Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/social-sos-profil-gehackt-oder-kopiert/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Hilfe bei gehackten Social-Media-Profilen",
+   "summary_de": "Social SOS bietet eine kostenlose Anleitung zur Sicherung von Konten und zum Melden von Fake-Profilen auf 20 verschiedenen Plattformen. Die Hilfe führt Nutzer Schritt für Schritt durch den Ernstfall.",
+   "headline_en": "Help for hacked social media profiles",
+   "summary_en": "Social SOS provides a free step-by-step guide to secure accounts and report fake profiles across 20 different platforms. The tool helps users manage the situation in an emergency.",
+   "at": "2026-12-23T10:33:58.194Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Warnung-vor-Angriffen-auf-Luecken-in-ServiceNow-AI-Platform-und-iOS-11570193.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken bei iOS und ServiceNow AI Platform",
+   "summary_de": "Die US-Behörde CISA warnt vor Angriffen auf Sicherheitslücken in iOS und der ServiceNow AI Platform. Nutzer sollten sicherstellen, dass ihre Geräte und Anwendungen aktuell sind.",
+   "headline_en": "Security Vulnerabilities in iOS and ServiceNow AI Platform",
+   "summary_en": "The US agency CISA warns of attacks exploiting vulnerabilities in iOS and the ServiceNow AI Platform. Users should ensure their devices and applications are up to date.",
+   "at": "2026-12-23T10:34:42.160Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/23/sicherheits-news-sammelbeitrag-zum-23-12-2026-toom-digicert-m365-etc/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Kreditkarten-Skimmer auf DigiCert-Webseite entdeckt",
+   "summary_de": "Auf der Webseite von DigiCert wurde ein Kreditkarten-Skimmer gefunden. Nutzer sollten vorsichtig sein und keine sensiblen Daten auf betrügerischen Seiten eingeben.",
+   "headline_en": "Credit card skimmer discovered on DigiCert website",
+   "summary_en": "A credit card skimmer was found on the DigiCert website. Users should be cautious and avoid entering sensitive information on potentially compromised pages.",
+   "at": "2026-12-23T10:35:27.312Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163493.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Google Messages ermöglicht Schadcode-Ausführung",
+   "summary_de": "Eine Schwachstelle in der Google Messages App erlaubt das Ausführen von Schadcode auf Android-Smartphones ohne Nutzerinteraktion. Sie sollten die App auf den neuesten Stand aktualisieren.",
+   "headline_en": "Security Flaw in Google Messages Allows Remote Code Execution",
+   "summary_en": "A vulnerability in the Google Messages app allows malicious code to run on Android smartphones without any user interaction. Please ensure your app is updated to the latest version.",
+   "at": "2026-12-23T10:36:11.183Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/transaktionsmails-sicher-vor-spoofing-schuetzen-337391.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schutz von Transaktionsmails vor Spoofing",
+   "summary_de": "Der Artikel erklärt Entwicklern, wie sie Systemmails wie Passwort-Resets durch SPF, DKIM und DMARC vor Spoofing schützen können. Dies ist eine technische Information für IT-Fachkräfte.",
+   "headline_en": "Protecting Transactional Emails from Spoofing",
+   "summary_en": "The article explains how developers can protect system emails like password resets using SPF, DKIM, and DMARC. This is technical information intended for IT professionals.",
+   "at": "2026-12-23T10:36:56.407Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/23/sicherheitsluecke-in-starface-telefonanlagen-anlagen-moeglicherweise-kompromittiert/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Starface-Telefonanlagen entdeckt",
+   "summary_de": "Eine Sicherheitslücke in der Software von Starface ermöglicht den Zugriff auf Telefonanlagen. Da dies primär Administratoren und Unternehmen betrifft, ist es für Privatpersonen kaum relevant.",
+   "headline_en": "Security vulnerability discovered in Starface telephone systems",
+   "summary_en": "A security flaw in Starface software allows unauthorized access to telephone systems. This primarily affects administrators and businesses, making it less relevant for private individuals.",
+   "at": "2026-12-23T10:37:43.223Z",
    "model": "gemma4:12b"
   }
  }
