@@ -74,6 +74,8 @@ export interface RenderOptions {
   limitMs?: number;
   /** Who asked, and when the answer is needed (page-worker/client.ts). */
   reading?: ReadOptions;
+  /** Closes this check's browser session as soon as the caller no longer wants the result. */
+  signal?: AbortSignal;
   /**
    * Asked before every navigation of the main window after the first (server redirect, script, meta refresh, form). It
    * can only refuse: false, an error or no answer within navigationCheckMs stops the navigation before the target is
@@ -167,8 +169,18 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
   let lease: Lease | null = null;
   let stage = "launch";
   let onScreen = false;
+  // Released once: by an abort, or at the end.
+  const release = async () => {
+    const held = lease;
+    lease = null;
+    await held?.release();
+  };
+  const onAbort = () => void release();
+  opts.signal?.addEventListener("abort", onAbort, { once: true });
   try {
+    opts.signal?.throwIfAborted();
     lease = await acquireBrowser(proxy.url);
+    opts.signal?.throwIfAborted(); // aborted while the browser was starting
     stage = "context";
     const page = await lease.newPage();
     stage = "page";
@@ -365,6 +377,8 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     }
     return { layer: "render", status: "ok", ms: Date.now() - start, signals: renderSignals(t, fetched, data, found), data };
   } catch (e) {
+    // Aborted: nobody reads this result, and the closed browser is no failure worth a log line.
+    if (opts.signal?.aborted) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: "aborted" };
     // The browser showed a page that could not be read (withEvidence: never "safe" on the fetched page alone).
     if (e instanceof PageNotEvaluable) return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: e.note };
     // Server log only; the report just says the check was unavailable. Without a page on screen the fetched page still
@@ -372,7 +386,8 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     console.error(`render failed at ${stage}${onScreen ? ", page on screen" : ""}`, e);
     return { layer: "render", status: "error", ms: Date.now() - start, signals: [], note: onScreen ? LAYER_FAILED : "failed" };
   } finally {
-    await lease?.release();
+    opts.signal?.removeEventListener("abort", onAbort);
+    await release();
     await proxy.close();
   }
 }

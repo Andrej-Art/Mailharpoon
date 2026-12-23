@@ -12,6 +12,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "mcp": "tsx scripts/mcp-stdio.mts",
+    "mcp:smoke": "tsx scripts/mcp-smoke.mts",
     "mcp:keys": "tsx scripts/mcp-keys.mts",
     "webrisk:usage": "tsx scripts/webrisk-usage.mts"
   },

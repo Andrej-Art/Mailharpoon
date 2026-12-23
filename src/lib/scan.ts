@@ -110,7 +110,9 @@ function guardedNow(layer: Layer, f: () => LayerResult): LayerResult {
   }
 }
 
-export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string }, emit: (e: ScanEvent) => void): Promise<Report> {
+/** `signal`: ends the check early. The browser closes at once, no further layer starts, and the promise rejects with the abort reason. */
+export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: boolean; intel?: boolean; render?: boolean; caller?: string; signal?: AbortSignal }, emit: (e: ScanEvent) => void): Promise<Report> {
+  opts.signal?.throwIfAborted();
   const started = Date.now();
   // Check the real destination, not the security gateway that rewrote the link.
   const pasted = parseTarget(raw);
@@ -143,13 +145,14 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     opts.render === false
       ? Promise.resolve(undefined)
       : pageP
-          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000), limitMs: RENDER_MS - 500 }), RENDER_MS, timedOut("render"))))
+          .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000), limitMs: RENDER_MS - 500, signal: opts.signal }), RENDER_MS, timedOut("render"))))
           .then((r) => (r.status === "skipped" ? undefined : push(r)));
   const [, , , page, render] = await Promise.all([
     guarded("reputation", () => timeout(analyzeReputation(t), 9_000, timedOut("reputation"))).then(push),
     guarded("network", () => timeout(analyzeNetwork(t), 9_000, timedOut("network"))).then(push),
     // Intel also checks the final URL after redirects, so it waits for the page fetch.
     pageP.then((p) => {
+      if (opts.signal?.aborted) return timedOut("intel"); // the lists have a budget; the result is thrown away below
       if (opts.intel === false) return push({ layer: "intel", status: "skipped", ms: 0, signals: [], note: "disabled" });
       const final = (p.data as PageData | undefined)?.finalUrl;
       return guarded("intel", () => timeout(analyzeIntel(t, final && final !== t.href ? [final] : [], opts.caller), 6_000, intelTimedOut())).then(push);
@@ -157,6 +160,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
     pageP,
     renderP,
   ]);
+  opts.signal?.throwIfAborted();
   const rendered = render?.status === "ok" ? (render.data as RenderData) : undefined;
   // The page model reads what the visitor sees: the rendered DOM when the browser ran, else the fetched HTML.
   const pageModel = guardedNow("pagemodel", () => analyzePageModel(page as LayerResult<PageData>, render as LayerResult<RenderData> | undefined));

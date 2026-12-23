@@ -8,12 +8,15 @@
 //   - without a key only while neither MCP_REQUIRE_KEY=1 nor MCP_API_KEYS is set.
 // A request that sends an unknown or disabled key is always refused with 401.
 //
+// The MCP specification asks servers to check the Origin header. Agents and servers send none; no web
+// page needs this endpoint, the own website included, so a request that carries one gets 403.
+//
 // Limits per caller and 10 minutes, shared across instances through Redis when it is configured:
 // MCP_LIMIT_DEEP (default 20) and MCP_LIMIT_FAST (default 300) for anonymous callers and static
 // keys; managed keys can set their own. Message checks count as deep checks. Without a key the
 // caller is a shortened hash of the IP address (see the privacy policy, section 8).
 import { createHash, timingSafeEqual } from "node:crypto";
-import { createMcpHandler } from "@modelcontextprotocol/server";
+import { createMcpHandler, originValidationResponse } from "@modelcontextprotocol/server";
 import { aiEnabled } from "@/lib/analyzers/ai";
 import { clientIp, limitKey } from "@/lib/client-ip";
 import { isManagedKey, lookupKey } from "@/lib/mcp/keys";
@@ -66,6 +69,9 @@ const handler = createMcpHandler(({ authInfo }) => {
   });
 });
 
+/** Host names of web pages that may call the endpoint from a visitor's browser. */
+const ALLOWED_ORIGINS: string[] = [];
+
 const unauthorized = () =>
   Response.json(
     { jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unauthorized: send Authorization: Bearer <API key>" } },
@@ -73,6 +79,8 @@ const unauthorized = () =>
   );
 
 async function serve(req: Request): Promise<Response> {
+  const refused = originValidationResponse(req, ALLOWED_ORIGINS);
+  if (refused) return refused;
   const caller = await identify(req);
   if (!caller) return unauthorized();
   return handler.fetch(req, { authInfo: { token: bearer(req) ?? "", clientId: caller.id, scopes: [], extra: { caller } } });

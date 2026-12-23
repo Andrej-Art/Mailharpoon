@@ -6,7 +6,8 @@ import type { PageData } from "@/lib/analyzers/page";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { agentVerdict, intentConflict } from "@/lib/mcp/agent-verdict";
 import { checkUrl } from "@/lib/mcp/check";
-import { createMailharpoonMcpServer, type McpServerConfig } from "@/lib/mcp/server";
+import { CHARACTER_LIMIT, createMailharpoonMcpServer, type McpServerConfig } from "@/lib/mcp/server";
+import { checkUrl as guardCheckUrl } from "../../../integrations/claude-code/scripts/guard.mjs";
 
 const page = (forms: Partial<PageData["forms"][number]>[], fetched = true): LayerResult<Partial<PageData>> => ({
   layer: "page",
@@ -91,6 +92,14 @@ describe("MCP over HTTP", () => {
     expect(url.annotations?.readOnlyHint).toBe(true);
     expect(Object.keys(url.inputSchema.properties ?? {})).toEqual(expect.arrayContaining(["url", "depth", "intent", "language"]));
     expect(url.outputSchema).toBeDefined();
+    // Each description names the other tool, and every field of every answer says what it means.
+    const message = tools.find((t) => t.name === "check_message")!;
+    expect(url.description).toContain("check_message");
+    expect(message.description).toContain("check_url");
+    for (const t of [url, message]) {
+      const fields = { ...t.inputSchema.properties, ...(t.outputSchema as { properties: object }).properties } as Record<string, { description?: string }>;
+      expect(Object.entries(fields).filter(([, f]) => !f.description).map(([name]) => name)).toEqual([]);
+    }
     await client.close();
   });
 
@@ -106,16 +115,68 @@ describe("MCP over HTTP", () => {
     await client.close();
   });
 
+  it("gives the readable text first and the same data as JSON after it", async () => {
+    const client = await connect();
+    for (const call of [
+      { name: "check_url", arguments: { url: "https://example.com/", depth: "fast" } },
+      { name: "check_message", arguments: { text: "Hi Anna, are we still on for lunch on Friday?" } },
+    ]) {
+      const r = await client.callTool(call);
+      const [text, json, ...more] = (r.content as { text: string }[]).map((c) => c.text);
+      expect(text).toMatch(/^decision: (allow|ask|deny)\n/);
+      expect(JSON.parse(json)).toEqual(r.structuredContent);
+      expect(more).toEqual([]);
+    }
+    await client.close();
+  });
+
+  it("leaves the JSON text out as a whole when a very long link would pass the limit", async () => {
+    const client = await connect();
+    const r = await client.callTool({ name: "check_url", arguments: { url: `https://example.com/${"\u4e2d".repeat(4000)}`, depth: "fast" } });
+    expect(r.isError).toBeFalsy();
+    const content = r.content as { text: string }[];
+    expect(content).toHaveLength(1);
+    expect(content[0].text.length).toBeLessThan(CHARACTER_LIMIT);
+    expect((r.structuredContent as { checked_url: string }).checked_url.length).toBeGreaterThan(CHARACTER_LIMIT);
+    await client.close();
+  });
+
+  it("refuses unknown arguments with an error that names them", async () => {
+    const client = await connect();
+    for (const call of [
+      { name: "check_url", arguments: { url: "https://example.com/", depth: "fast", dept: "deep" } },
+      { name: "check_message", arguments: { text: "Hi Anna", dept: "deep" } },
+    ]) {
+      const r = await client.callTool(call);
+      expect(r.isError).toBe(true);
+      expect(JSON.stringify(r.content)).toContain("dept");
+    }
+    await client.close();
+  });
+
+  it("answers the link guard, which sends url, depth and language", async () => {
+    const handler = createMcpHandler(() => createMailharpoonMcpServer({ ai: false }));
+    const cfg = { endpoint: "http://mailharpoon.test/api/mcp", language: "de" };
+    const v = await guardCheckUrl(cfg, "https://example.com/", "fast", (url: RequestInfo | URL, init?: RequestInit) => handler.fetch(new Request(url, { ...init, redirect: "follow" })));
+    expect(v).toMatchObject({ decision: "ask" });
+    expect(v.error).toBeUndefined();
+  });
+
   it("returns tool errors for bad input and for callers over their limit", async () => {
     const client = await connect({ ai: false, limit: () => ({ ok: false, retryAfter: 42 }) });
     const limited = await client.callTool({ name: "check_url", arguments: { url: "https://example.com", depth: "fast" } });
     expect(limited.isError).toBe(true);
     expect(JSON.stringify(limited.content)).toContain("42");
+    // Only a refused deep check points to "fast", which has an allowance of its own.
+    expect(JSON.stringify(limited.content)).not.toContain("triage");
+    const deep = await client.callTool({ name: "check_url", arguments: { url: "https://example.com" } });
+    expect(JSON.stringify(deep.content)).toMatch(/42.*fast.*triage/);
     await client.close();
     const open = await connect();
     const invalid = await open.callTool({ name: "check_url", arguments: { url: "ftp://example.com/file", depth: "fast", language: "de" } });
     expect(invalid.isError).toBe(true);
     expect(JSON.stringify(invalid.content)).toContain("keine prüfbare");
+    expect(JSON.stringify(invalid.content)).toContain("https://example.com/seite");
     await open.close();
   });
 });
