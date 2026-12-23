@@ -196,11 +196,13 @@ async function lookNow(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<
   let lease: Lease | null = null;
   let stage = "launch";
   let onScreen = false;
-  // Released once: by an abort, or at the end.
-  const release = async () => {
+  // Released once, by an abort or at the end; whoever asks again waits for that same release.
+  let closing: Promise<void> | undefined;
+  const release = (): Promise<void> => {
     const held = lease;
     lease = null;
-    await held?.release();
+    if (held) closing = held.release();
+    return closing ?? Promise.resolve();
   };
   const onAbort = () => void release();
   opts.signal?.addEventListener("abort", onAbort, { once: true });
