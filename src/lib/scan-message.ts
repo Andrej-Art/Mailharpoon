@@ -18,17 +18,28 @@ export class EmptyMessageError extends Error {}
 const RANK = { unknown: 0, safe: 0, suspicious: 1, dangerous: 2 } as const;
 
 /**
- * A model that reads the text does not speak for the links. As far as the verdict without the model rests on a suspicious
- * or dangerous link, it is the least the message gets. And the model lowers a verdict by one step at most: "dangerous"
- * does not become "safe". It can still raise it.
+ * The least verdict a message gets. A dangerous link makes it dangerous: neither the sender nor a model that reads
+ * the text vouches for a link. As far as the verdict without the model rests on a suspicious link, the model does not go
+ * below it either, and it lowers a verdict by one step at most: "dangerous" does not become "safe". It can still raise it.
  */
-function limitModel(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused {
-  if (!layers.some((l) => l.layer === "ai")) return f;
-  const without = RANK[fuse(layers.filter((l) => l.layer !== "ai")).verdict];
-  const least = Math.max(without - 1, Math.min(without, Math.max(0, ...links.map((l) => RANK[l.verdict]))));
+function withLeast(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused {
+  const dangerous = links.filter((l) => l.verdict === "dangerous");
+  const worst = Math.max(0, ...links.map((l) => RANK[l.verdict]));
+  const byModel = () => {
+    if (!layers.some((l) => l.layer === "ai")) return 0;
+    const without = RANK[fuse(layers.filter((l) => l.layer !== "ai")).verdict];
+    return Math.max(without - 1, Math.min(without, worst));
+  };
+  const least = dangerous.length ? 2 : byModel();
   if (RANK[f.verdict] >= least) return f;
   const probability = least === 2 ? 0.7 : 0.35;
-  return { ...f, probability, score: Math.round(probability * 100), verdict: least === 2 ? "dangerous" : "suspicious" };
+  return {
+    ...f,
+    probability,
+    score: Math.round(probability * 100),
+    verdict: least === 2 ? "dangerous" : "suspicious",
+    ...(dangerous.length && dangerous.every((l) => l.restsOnWebRisk) ? { restsOnWebRisk: true } : {}),
+  };
 }
 
 /**
@@ -82,7 +93,7 @@ export async function runMessageScan(
   };
   // A message that was not read in full is never "safe"; evidence against it stands.
   const result = () => {
-    const f = limitModel(fuse(layers), layers, links);
+    const f = withLeast(fuse(layers), layers, links);
     return m.incomplete && f.verdict === "safe" ? { ...f, verdict: "unknown" as const, confidence: "low" as const } : f;
   };
 
@@ -152,7 +163,8 @@ export async function runMessageScan(
       kind: m.kind,
       sender: m.from ? { name: m.from.name, domain: m.from.domain } : null,
       reply_to_domain: m.replyTo?.domain ?? null,
-      auth: m.auth,
+      // Only what speaks against the sender: a "pass" in the text confirms nothing.
+      auth_failed: (["spf", "dkim", "dmarc"] as const).filter((k) => /fail$/.test(m.auth[k] ?? "")),
       links: links.map((l) => ({ domain: l.domain, verdict: l.verdict, score: l.score })),
       preliminary_score: pre.score,
       signals: pre.topSignals.map((x) => x.id),

@@ -3,12 +3,16 @@ import { checkMessage } from "@/lib/mcp/check";
 
 /** A model that reads the text does not speak for the links. Provider and link check are stand-ins; no model is called. */
 const answer = vi.hoisted(() => ({ verdict: "legitimate", risk: 0 }));
+const asked = vi.hoisted(() => [] as string[]);
 vi.mock("@/lib/ai/providers", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   providerFor: () => ({
     kind: "local",
     weight: 1,
-    judge: async () => ({ ok: true, model: "stand-in", output: { ...answer, impersonated_brand: null, requests: [], reasons: [], summary: "" } }),
+    judge: async (...input: unknown[]) => {
+      asked.push(JSON.stringify(input));
+      return { ok: true, model: "stand-in", output: { ...answer, impersonated_brand: null, requests: [], reasons: [], summary: "" } };
+    },
   }),
 }));
 vi.mock("@/lib/scan", async (importOriginal) => ({
@@ -52,11 +56,33 @@ describe("a model that finds the text harmless", () => {
     expect((await check(text)).decision).toBe("allow");
   });
 
-  it("does not get a higher verdict than without the model", async () => {
-    for (const link of ["https://dangerous.example/", "https://suspicious.example/"]) {
-      expect((await check(mail(link))).verdict).toBe((await check(mail(link), false)).verdict);
-    }
+  it("does not raise a suspicious link above the verdict without the model", async () => {
+    const link = "https://suspicious.example/";
+    expect((await check(mail(link))).verdict).toBe((await check(mail(link), false)).verdict);
   });
+});
+
+it.each([true, false])("an official sender does not vouch for a dangerous link (model: %s)", async (ai) => {
+  const text = (link: string) => mail(link).replace("Shop <service@shop.example>", "PayPal <service@paypal.com>");
+  const r = await check(text("https://dangerous.example/"), ai);
+  expect(r.decision).toBe("deny");
+  expect(r.score).toBeGreaterThanOrEqual(70);
+  expect((await check(text("https://safe.example/"), ai)).decision).toBe("allow");
+});
+
+it("the model is told which sender checks failed, not that one passed", async () => {
+  asked.length = 0;
+  await check(mail("https://safe.example/"));
+  await check(mail("https://safe.example/").replace("dmarc=pass", "dmarc=fail"));
+  expect(asked).toHaveLength(2);
+  expect(asked[0]).not.toMatch(/\bpass\b/);
+  expect(asked[0]).toMatch(/auth_failed[\\": ]+\[\]/);
+  expect(asked[1]).toMatch(/auth_failed[\\": ]+\[[\\"]+dmarc[\\"]+\]/);
+});
+
+it("a harmless mail sent through a mailing service stays safe", async () => {
+  const r = await check(`Return-Path: <bounce@mailings.example.net>\n${mail("https://safe.example/")}`, false);
+  expect(r.decision).toBe("allow");
 });
 
 it("a model that finds the text dangerous still raises the verdict", async () => {

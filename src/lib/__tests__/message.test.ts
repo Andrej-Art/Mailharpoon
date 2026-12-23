@@ -42,6 +42,60 @@ describe("message parsing", () => {
   });
 });
 
+describe("sender checks in the headers", () => {
+  const auth = (...headers: string[]) => parseMessage(`${headers.join("\n")}\nFrom: Shop <a@shop.example>\nTo: b@example.com\nSubject: News\n\nHello`).auth;
+  const pass = "x; spf=pass; dkim=pass; dmarc=pass";
+  const none = { spf: null, dkim: null, dmarc: null };
+
+  it("reads each check", () => {
+    expect(auth(`Authentication-Results: mx.example.com;\n dkim=pass header.i=@shop.example; spf=pass (mx: allowed) smtp.mailfrom=a@shop.example;\n dmarc=pass (p=REJECT) header.from=shop.example`)).toEqual({ spf: "pass", dkim: "pass", dmarc: "pass" });
+    expect(auth("Received-SPF: softfail (mx.example.com)")).toEqual({ ...none, spf: "softfail" });
+  });
+
+  it("takes the worst result of all headers", () => {
+    expect(auth("Authentication-Results: mx.example.com; spf=pass", "Authentication-Results: mx.example.com; dmarc=fail")).toEqual({ ...none, spf: "pass", dmarc: "fail" });
+    expect(auth(`Authentication-Results: ${pass}`, "Authentication-Results: mx.example.com; dmarc=fail").dmarc).toBe("fail");
+    expect(auth("Authentication-Results: mx.example.com; dkim=pass; dkim=fail").dkim).toBe("fail");
+    expect(auth("Received-SPF: fail (mx.example.com)", `Authentication-Results: ${pass}`).spf).toBe("fail");
+  });
+
+  it("reads a failure from the results of a forwarder, but no pass", () => {
+    expect(auth(`ARC-Authentication-Results: i=1; ${pass}`)).toEqual(none);
+    expect(auth("ARC-Authentication-Results: i=1; dmarc=fail")).toEqual({ ...none, dmarc: "fail" });
+    expect(auth("ARC-Authentication-Results: i=1; spf=softfail")).toEqual({ ...none, spf: "softfail" });
+    for (const headers of [[`Authentication-Results: ${pass}`, "ARC-Authentication-Results: i=1; dmarc=fail"], ["ARC-Authentication-Results: i=1; dmarc=fail", `Authentication-Results: ${pass}`]]) expect(auth(...headers).dmarc).toBe("fail");
+  });
+
+  it("finds a failure without a semicolon before it", () => {
+    expect(auth("Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=shop.example dkim=fail")).toMatchObject({ spf: "pass", dkim: "fail" });
+  });
+});
+
+describe("a pass in the headers is no evidence for the message", () => {
+  const sender = (from: string, ...headers: string[]) =>
+    analyzeSender(parseMessage(`${headers.map((h) => `${h}\n`).join("")}From: ${from}\nTo: b@example.com\nSubject: News\n\nHello`), [])!.signals.map((x) => [x.id, x.weight]);
+  const own = "Authentication-Results: mx.example.com; dmarc=pass";
+
+  it.each([
+    ["no header", []],
+    ["dmarc=pass", [own]],
+    ["with a matching Received line", ["Received: from mail.example.org by mx.example.com; Mon, 1 Jun 2026 10:00:00 +0000", own]],
+    ["only the result of a forwarder", ["ARC-Authentication-Results: i=1; mx.example.com; dmarc=pass"]],
+    ["SPF and DKIM for another domain, no DMARC", ["Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=other.example; dkim=pass header.d=other.example"]],
+  ])("%s", (_, headers) => {
+    expect(sender("Shop <a@shop.example>", ...headers)).toEqual([]);
+    expect(sender("PayPal <service@paypal.com>", ...headers)).toEqual([["sender_official_domain", -0.3]]);
+  });
+
+  it("a failure counts against it", () => {
+    for (const x of ["spf=fail", "spf=softfail", "dkim=fail"]) expect(sender("Shop <a@shop.example>", `Authentication-Results: mx.example.com; ${x}`), x).toEqual([["sender_auth_fail", 1.6]]);
+    expect(sender("Shop <a@shop.example>", "Received-SPF: fail (mx.example.com)")).toEqual([["sender_auth_fail", 1.6]]);
+    for (const x of [[], [own]]) expect(sender("Shop <a@shop.example>", ...x, "ARC-Authentication-Results: i=1; dmarc=fail")).toEqual([["sender_dmarc_fail", 2.6]]);
+    expect(sender("Shop <a@shop.example>", "Authentication-Results: mx.example.com; dmarc=fail")).toEqual([["sender_dmarc_fail", 2.6]]);
+    expect(sender("Shop <a@shop.example>", "Authentication-Results: mx.example.com; spf=pass", "Authentication-Results: mx.example.com; dmarc=fail")).toEqual([["sender_dmarc_fail", 2.6]]);
+  });
+});
+
 describe("content analysis", () => {
   it.each([
     ["Hallo Mama, das ist meine neue Nummer, mein Handy ist kaputt.", "msg_family_new_number"],
