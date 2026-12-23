@@ -89,6 +89,25 @@ describe("the parts of an email", () => {
     expect(parseMessage(multipart("mixed", quiet, raw(`Content-Type: ${type}`, QUIET))).incomplete).toBe(true);
   });
 
+  it("reads AMP as the HTML of the email", () => {
+    const read = (html: string) => parseMessage(multipart("alternative", quiet, raw("Content-Type: text/x-amp-html", html)));
+    const m = read('<p title="x">Your <b>mail</b>box is full.</p><a href="https&#58;//shop.example/a">a</a><p onclick="x()">a</p>');
+    expect(analyzeMessageContent(m).data!.rules).toEqual(["msg_storage_full"]);
+    expect(m.links.map((l) => l.url)).toEqual(["https://shop.example/a"]);
+    expect(m).not.toHaveProperty("incomplete");
+    expect(read("<script>x()</script>").incomplete).toBe(true);
+  });
+
+  it.each(['name="a.ht\u0001ml"', "filename*=utf-8''a.ht%0Aml", "filename*=utf-8''a.html%0D%0A", "filename*=utf-8''a.html%E2%80%8B", "name*=utf-8''a.h%09tml"])("finds the ending of a name with control characters: %s", (name) => {
+    const m = parseMessage(multipart("mixed", quiet, raw(`Content-Type: text/plain; ${name}`, "<script>x()</script>")));
+    expect(m.incomplete).toBe(true);
+    expect(parseMessage(multipart("mixed", quiet, raw(`Content-Type: image/png; ${name}`, "x"))).incomplete).toBe(true);
+  });
+
+  it("a part whose content lies elsewhere makes the message incomplete", () => {
+    expect(parseMessage(multipart("mixed", quiet, raw('Content-Type: message/external-body; access-type=URL; URL="https://shop.example/a"', "Content-Type: text/plain\n\n"))).incomplete).toBe(true);
+  });
+
   it("reads a forwarded email with its usual name", () => {
     const m = multipart("mixed", quiet, raw('Content-Type: message/rfc822; name="Your account.eml"', `Subject: Hello\nContent-Type: text/plain\n\n${FULL}`));
     expect(rules(m)).toEqual(["msg_storage_full"]);
@@ -339,7 +358,7 @@ describe("HTML that does something", () => {
   });
 
   it("reads pasted HTML without a link as HTML as well", () => {
-    for (const html of ["<!doctype html><script>x()</script>", "<html><script>x()</script></html>", "<body onload='x()'>", "<script>x()</script>", "<div><script>x()</script></div>", "<table onclick=x()></table>", `${QUIET}\n<script src=a.js></script>`, "<iframe srcdoc=x>", "<svg/onload=x()>"])
+    for (const html of ["<!doctype html><script>x()</script>", "<html><script>x()</script></html>", "<body onload='x()'>", "<script>x()</script>", "<div><script>x()</script></div>", "<table onclick=x()></table>", `${QUIET}\n<script src=a.js></script>`, "<iframe srcdoc=x>", "<svg/onload=x()>", "<pre onclick=x()>a</pre>", "<x-y onclick=x()>a</x-y>", "<xyz\nonclick=x()>a"])
       expect(parseMessage(html).incomplete, html).toBe(true);
     const m = parseMessage(`<div>Your <b>mail</b>box is full.</div><form action="https://shop.example/a"></form>`);
     expect(analyzeMessageContent(m).data!.rules).toEqual(["msg_storage_full"]);
