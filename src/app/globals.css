@@ -152,7 +152,13 @@
 @keyframes grow { from { width: 0; } to { width: 100%; } }
 @keyframes crt-on { 0% { clip-path: inset(49% 0 49% 0); opacity: 0.6; } 55% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
 @keyframes layer-in { from { opacity: 0; margin-top: 16px; } to { margin-top: 0; } }
-@keyframes ping { 0% { transform: scale(0.4); opacity: 0.9; } 70% { transform: scale(6); opacity: 0; } 100% { opacity: 0; } }
+/* The hit: the pings fire when the harpoon lands at 50 % of the throw cycle. */
+@keyframes ping { 0%, 50% { transform: scale(0.4); opacity: 0; } 50.5% { opacity: 0.9; } 57% { transform: scale(6); opacity: 0; } 100% { transform: scale(6); opacity: 0; } }
+/* The throw, 13.8 s = three swings of the hook, so the harpoon lands while the letter hangs straight. It flies in a high arc over the headline and comes down into the right half of the letter, the part the form does not cover. */
+@keyframes held { 0%, 44% { opacity: 1; } 44.5%, 95% { opacity: 0; } 99%, 100% { opacity: 1; } }
+@keyframes throw { 0%, 44% { opacity: 0; transform: none; } 44.5% { opacity: 1; transform: none; } 47.5% { opacity: 1; transform: translate(-4%, 3%) rotate(-20deg); animation-timing-function: linear; } 48.1% { transform: translate(62.9%, -107.3%) rotate(-8deg); } 48.75% { transform: translate(118.9%, -153.8%) rotate(15deg); } 49.4% { transform: translate(167.7%, -139.6%) rotate(40deg); } 50% { opacity: 1; transform: translate(209.6%, -64.9%) rotate(62deg); } 50.5%, 100% { opacity: 0; transform: translate(209.6%, -64.9%) rotate(62deg); } }
+@keyframes stuck { 0%, 50% { opacity: 0; } 50.5%, 92% { opacity: 1; } 95.5%, 100% { opacity: 0; } }
+@keyframes jolt { 0%, 50% { transform: none; } 50.8% { transform: rotate(3.5deg); } 52% { transform: rotate(-2deg); } 53.2% { transform: rotate(1deg); } 54.5%, 100% { transform: none; } }
 @keyframes sweep { 0% { transform: translateY(0); } 100% { transform: translateY(100vh); } }
 @keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
@@ -251,6 +257,9 @@
   .layer-base { left: 0; top: 0; width: 100%; height: 100%; }
   /* Only the boat with the harpooner rocks; the sea around it stands still. */
   .layer-boat { left: 2.976%; top: 39.683%; width: 37.202%; height: 42.328%; transform-origin: 50% 88%; animation: rock 5.6s ease-in-out infinite alternate; }
+  /* The harpoon: held in the boat (cut from the plate, so at rest nothing changes), thrown across the sky every 13.8 s, then stuck in the letter inside the swinging hook layer. */
+  .layer-held { left: 5.903%; top: 37.831%; width: 27.480%; height: 28.660%; animation: held 13.8s linear infinite; }
+  .layer-throw { left: 6.548%; top: 39.594%; width: 24.901%; height: 25.397%; opacity: 0; transform-origin: 50% 50%; animation: throw 13.8s linear infinite; }
   /* A slow line wanders down every screen, like the refresh of an old tube. The layer is a copy of the plate; the line is drawn over it,
      and the layer is clipped to the glass so the line never crosses the plastic frame. */
   .layer-screen { position: absolute; overflow: hidden; }
@@ -266,10 +275,12 @@
   .layer-screen-4 .scan { animation-duration: 12s; animation-delay: -2s; }
   /* The bait: hook and letter swing from the top of the rope; the spot and the pings swing with it. */
   .layer-hook { position: absolute; left: 67.46%; top: 0; width: 22.82%; height: 72.31%; transform-origin: 53% 0; animation: swing 4.6s ease-in-out infinite alternate; }
+  .hook-body { position: absolute; inset: 0; transform-origin: 53% 0; animation: jolt 13.8s ease-out infinite; }
   .layer-hook img { left: 0; top: 0; width: 100%; height: 100%; }
+  .layer-hook img.stuck { left: -38.3%; top: 32%; width: 109.1%; height: 35.1%; opacity: 0; transform: rotate(62deg); animation: stuck 13.8s linear infinite; }
   .spot { position: absolute; left: 44%; top: 70%; width: 110%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.42), rgb(var(--accent-rgb) / 0) 62%); mix-blend-mode: screen; animation: pulse 4s ease-in-out infinite; }
-  .ping { position: absolute; left: 44%; top: 72%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--color-accent); border-radius: 50%; opacity: 0; animation: ping 4s ease-out infinite; }
-  .ping.p2 { animation-delay: 1.3s; }
+  .ping { position: absolute; left: 69.6%; top: 68.3%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1.5px solid var(--color-accent); border-radius: 50%; opacity: 0; animation: ping 13.8s ease-out infinite; }
+  .ping.p2 { animation-delay: 0.45s; }
   .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 44% 58% at 50% 48%, rgb(var(--canvas-rgb) / 0.94) 0%, rgb(var(--canvas-rgb) / 0.84) 40%, rgb(var(--canvas-rgb) / 0.4) 72%, rgb(var(--canvas-rgb) / 0) 100%), linear-gradient(180deg, rgb(var(--canvas-rgb) / 0.55) 0%, rgb(var(--canvas-rgb) / 0) 22%, rgb(var(--canvas-rgb) / 0) 80%, rgb(var(--canvas-rgb) / 0.75) 100%); }
   .sweep { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.5), transparent); opacity: 0.35; animation: sweep 9s linear infinite; }
   .hero-center { position: relative; z-index: 2; text-align: center; padding-top: 48px; padding-bottom: 72px; width: 100%; }
@@ -608,7 +619,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .plate-img .lid, .plate-img .open, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .layer-held, .layer-throw, .hook-body, .layer-hook img.stuck, .plate-img .lid, .plate-img .open, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
   .plate-img .hand { transform: none !important; }
   .plate-img .lens { opacity: 1 !important; }
   .plate-img .open { opacity: 0 !important; }
