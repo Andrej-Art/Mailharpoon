@@ -4,11 +4,12 @@ import Image from "next/image";
  * The collage behind the hero, in layers: the plate with the boat and the bait painted out, the boat
  * with the harpooner rocking on the still sea, four screens with a slow line wandering down each of
  * them, and the hook with the letter swinging from its rope, with the pink spot and the pings on the
- * bait. The harpoon is its own cut-out and lies between the harpooner and his throwing arm, which is
- * cut out as well, in two pieces with joints at shoulder and elbow. Every 13.8 s he draws back and
- * throws: only the harpoon crosses the sky and sticks in the letter; the letter takes the hit and the
- * pings fire; later the harpoon fades and is back in his hands. The plate itself stands still; with
- * reduced motion everything does, with the harpoon in his hands.
+ * bait. The harpooner is a paper puppet: boat and legs stand, the upper body leans from the hip, the
+ * rear arm has joints at shoulder and elbow, and the harpoon is its own cut-out between body and arm.
+ * Every 13.8 s he leans back, pushes the harpoon along its shaft and follows through; only the harpoon
+ * crosses the sky and sticks in the letter; the letter takes the hit and the pings fire; later the
+ * harpoon fades and is back in his hands. The plate itself stands still; with reduced motion
+ * everything does, with the harpoon in his hands.
  */
 const SCREENS = [
   { n: 1, w: 380, h: 160 },
@@ -23,12 +24,19 @@ export function HeroStage() {
       <div className="stage-fit">
         <Image className="layer-base" src="/collage/stage-sky.png" alt="" width={2016} height={1134} priority sizes="100vw" />
         <div className="layer-boat">
-          <Image className="man" src="/collage/stage-harpooner.png" alt="" width={750} height={480} priority sizes="40vw" />
-          <Image className="layer-held" src="/collage/stage-harpoon-held.png" alt="" width={524} height={304} priority sizes="30vw" />
-          <Image className="layer-swing" src="/collage/stage-harpoon-only.png" alt="" width={524} height={304} sizes="30vw" />
-          <Image className="arm-upper" src="/collage/stage-arm-upper.png" alt="" width={65} height={87} priority sizes="10vw" />
-          <Image className="arm-fore" src="/collage/stage-arm-fore.png" alt="" width={104} height={73} priority sizes="10vw" />
-          <Image className="fist" src="/collage/stage-fist.png" alt="" width={39} height={38} priority sizes="10vw" />
+          <Image className="legs" src="/collage/stage-legs.png" alt="" width={750} height={480} priority sizes="40vw" />
+          <Image className="layer-harpoon" src="/collage/stage-harpoon-only.png" alt="" width={524} height={304} priority sizes="30vw" />
+          <div className="lean">
+            <Image className="arm-upper" src="/collage/stage-rear-upper-edge.png" alt="" width={71} height={79} priority sizes="10vw" />
+            <Image className="arm-fore" src="/collage/stage-rear-fore-edge.png" alt="" width={111} height={80} priority sizes="10vw" />
+            <Image className="torso" src="/collage/stage-torso.png" alt="" width={196} height={198} priority sizes="10vw" />
+          </div>
+          <Image className="layer-harpoon" src="/collage/stage-harpoon-ink.png" alt="" width={524} height={304} priority sizes="30vw" />
+          <div className="lean">
+            <Image className="arm-upper" src="/collage/stage-rear-upper.png" alt="" width={71} height={79} priority sizes="10vw" />
+            <Image className="arm-fore" src="/collage/stage-rear-fore.png" alt="" width={111} height={80} priority sizes="10vw" />
+            <Image className="fist" src="/collage/stage-front-fist.png" alt="" width={35} height={34} priority sizes="10vw" />
+          </div>
         </div>
         <Image className="layer-throw" src="/collage/stage-harpoon-only.png" alt="" width={524} height={304} sizes="30vw" />
         {SCREENS.map(({ n, w, h }) => (
