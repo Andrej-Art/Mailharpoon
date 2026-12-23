@@ -3,6 +3,7 @@ import { z } from "zod";
 import { aiEnabled } from "@/lib/analyzers/ai";
 import { clientIp, limitKey } from "@/lib/client-ip";
 import { InvalidUrlError } from "@/lib/analyzers/url";
+import { MESSAGE_LIMIT } from "@/lib/message-limit";
 import { rateLimit } from "@/lib/rate-limit";
 import { runScan, type ScanEvent } from "@/lib/scan";
 import { EmptyMessageError, runMessageScan } from "@/lib/scan-message";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 const Body = z.discriminatedUnion("mode", [
   z.object({ mode: z.literal("url"), url: z.string().min(1).max(4096), locale: z.enum(["de", "en"]).default("en"), ai: z.boolean().default(true) }),
-  z.object({ mode: z.literal("message"), text: z.string().min(1).max(100_000), locale: z.enum(["de", "en"]).default("en"), ai: z.boolean().default(true) }),
+  z.object({ mode: z.literal("message"), text: z.string().min(1).max(MESSAGE_LIMIT), truncated: z.boolean().optional(), locale: z.enum(["de", "en"]).default("en"), ai: z.boolean().default(true) }),
 ]);
 
 export async function POST(req: Request) {
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
       try {
         const report =
           body.mode === "message"
-            ? await runMessageScan(body.text, { locale: body.locale, ai, caller: limitKey(ip) }, emit)
+            ? await runMessageScan(body.text, { locale: body.locale, ai, caller: limitKey(ip), truncated: body.truncated }, emit)
             : await runScan(body.url, { locale: body.locale, ai, caller: limitKey(ip) }, emit);
         // Counted after the response, for the list of currently circulating phishing domains.
         try {

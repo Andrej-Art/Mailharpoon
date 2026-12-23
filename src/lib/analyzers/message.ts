@@ -64,14 +64,16 @@ export interface MessageData {
 export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData> {
   const start = Date.now();
   const s: Signal[] = [];
-  const text = `${m.subject ?? ""}\n${m.body}`;
+  // An email can say one thing in its plain text and another in its HTML, and programs show only one of them. Both are
+  // read, each for itself; a rule still counts once.
+  const texts = [m.body, m.alternative ?? ""].filter((x, i) => i === 0 || x).map((x) => `${m.subject ?? ""}\n${x}`);
   const rules: string[] = [];
 
-  const hasPhone = PHONE_RE.test(text);
+  const hasPhone = texts.some((text) => PHONE_RE.test(text));
   for (const [id, w, re] of CONTENT_RULES) {
     // A call-back request only matters when the message actually supplies a number to call.
     if ((id === "msg_callback" || id === "msg_tech_support") && !hasPhone) continue;
-    if (re.test(text)) {
+    if (texts.some((text) => re.test(text))) {
       rules.push(id);
       s.push(signal("message", id, w));
     }
@@ -96,8 +98,8 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
     }
   }
 
-  const claimedBrands = brandsIn(text.slice(0, 4000));
-  const hasAsk = m.links.length > 0 || hasPhone || rules.length > 0 || CTA_RE.test(text);
+  const claimedBrands = [...new Set(texts.flatMap((text) => brandsIn(text.slice(0, 4000))))];
+  const hasAsk = m.links.length > 0 || hasPhone || rules.length > 0 || texts.some((text) => CTA_RE.test(text));
   if (!hasAsk && m.body.length > 0) s.push(signal("message", "msg_no_call_to_action", -1.4));
 
   return {

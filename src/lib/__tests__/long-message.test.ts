@@ -29,6 +29,15 @@ describe("a message longer than what is read", () => {
     expect(report.message.incomplete).toBe(true);
   });
 
+  it("a message of which only the beginning was sent is not safe", async () => {
+    const send = async (truncated?: boolean) => {
+      const res = await POST(new Request("https://mailharpoon.test/api/scan", { method: "POST", headers: { "content-type": "application/json", "x-real-ip": "203.0.113.78" }, body: JSON.stringify({ mode: "message", text: text(500), ai: false, truncated }) }));
+      return (await res.text()).split("\n").filter(Boolean).map((l) => JSON.parse(l)).find((e) => e.type === "report").report.result.verdict;
+    };
+    expect(await send()).toBe("safe");
+    expect(await send(true)).toBe("unknown");
+  });
+
   it("keeps the evidence that was found", async () => {
     const r = await checkMessage({ text: `You have won a prize! Buy a gift card to claim it. ${text(20_001)}`, locale: "en", ai: false });
     expect(r).toMatchObject({ decision: "deny", complete: false });
