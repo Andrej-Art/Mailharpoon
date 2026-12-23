@@ -122,7 +122,10 @@ export async function runMessageScan(
     }
     // One dangerous link decides; several safe links should not add up to a lot of trust.
     const best = sigs.sort((a, b) => b.weight - a.weight);
-    push({ layer: "links", status: "ok", ms: Date.now() - started, signals: best.filter((x, i) => x.weight > 0 || i === 0), data: links });
+    // Of many links the most suspicious ones were picked, so several of them say little more than one: together they count
+    // once. The others stay in the report.
+    if (m.links.length > MAX_SCANNED_LINKS) best.filter((x) => x.id === "link_suspicious").slice(1).forEach((x) => (x.weight = 0));
+    push({ layer: "links", status: "ok", ms: Date.now() - started, signals: best.filter((x, i) => x.weight > 0 || x.id === "link_suspicious" || i === 0), data: links });
   }
 
   if (opts.ai) {
