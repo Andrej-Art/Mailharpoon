@@ -4,10 +4,8 @@
 //  - deep: the full pipeline of the web app (threat lists, registration data, page fetch, browser,
 //    page model, destination after redirects, optionally the AI analyst).
 import type { Locale } from "@/i18n";
-import { analyzeBrand } from "@/lib/analyzers/brand";
 import { fuse, withEvidence, type Fused } from "@/lib/analyzers/fusion";
-import { analyzeLexical } from "@/lib/analyzers/lexical";
-import { localReputation } from "@/lib/analyzers/reputation";
+import { fastLayers } from "@/lib/analyzers/fast";
 import type { LayerResult } from "@/lib/analyzers/types";
 import { unwrapUrl } from "@/lib/analyzers/unwrap";
 import { parseTarget, type ParsedTarget } from "@/lib/analyzers/url";
@@ -25,17 +23,6 @@ export function resolveTarget(raw: string): { target: ParsedTarget; wrapper?: st
   const pasted = parseTarget(raw);
   const unwrapped = unwrapUrl(pasted.href);
   return unwrapped.wrapper ? { target: parseTarget(unwrapped.url), wrapper: unwrapped.wrapper } : { target: pasted };
-}
-
-/** The layers a fast check runs: everything Mailharpoon knows without sending a single request. */
-export function fastLayers(t: ParsedTarget): LayerResult[] {
-  const started = Date.now();
-  const local = localReputation(t);
-  return [
-    analyzeLexical(t),
-    analyzeBrand(t),
-    { layer: "reputation", status: "ok", ms: Date.now() - started, signals: local.signals, note: "popularity_only" },
-  ];
 }
 
 export interface UrlCheck extends AgentVerdict {

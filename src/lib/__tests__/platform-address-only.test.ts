@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { fuse, type Fused } from "@/lib/analyzers/fusion";
 import { signal, type LayerResult } from "@/lib/analyzers/types";
 import { agentVerdict, onlyPlatformCounted, type Depth } from "@/lib/mcp/agent-verdict";
-import { fastLayers, resolveTarget } from "@/lib/mcp/check";
+import { fastLayers } from "@/lib/analyzers/fast";
+import { resolveTarget } from "@/lib/mcp/check";
 import { decide, readConfig } from "../../../integrations/claude-code/scripts/guard.mjs";
 
 const PLATFORM_URL = "https://mein-blog.pages.dev/";

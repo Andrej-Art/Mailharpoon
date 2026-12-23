@@ -1,17 +1,32 @@
 // Orchestrates a message scan: content and sender analysis run instantly, every link
 // in the message goes through the full URL pipeline in parallel, then the AI layer.
 import { analyzeMessageAi } from "./analyzers/ai";
+import { fastLayers } from "./analyzers/fast";
 import { fuse } from "./analyzers/fusion";
 import { analyzeMessageContent, analyzeSender } from "./analyzers/message";
 import { signal, type LayerResult, type Signal } from "./analyzers/types";
+import { parseTarget } from "./analyzers/url";
 import { listsChecked, webRiskMatch } from "./webrisk-advisory";
 import { runScan, type LinkSummary, type MessageMeta, type Report, type ScanEvent } from "./scan";
-import { parseMessage } from "./text/parse";
+import { parseMessage, type LinkRef } from "./text/parse";
 import { redactForModel } from "./text/redact";
 
 const MAX_SCANNED_LINKS = 3;
 
 export class EmptyMessageError extends Error {}
+
+/** The links to check in depth: those whose addresses look most suspicious, else the first ones. Sends no request. */
+export function mostSuspicious(links: LinkRef[], count = MAX_SCANNED_LINKS): LinkRef[] {
+  if (links.length <= count) return links;
+  const score = (l: LinkRef) => {
+    try {
+      return fuse(fastLayers(parseTarget(l.url))).logit;
+    } catch {
+      return -Infinity; // not an address that can be checked
+    }
+  };
+  return links.map((l) => ({ l, score: score(l) })).sort((a, b) => b.score - a.score).slice(0, count).map((x) => x.l);
+}
 
 export async function runMessageScan(
   raw: string,
@@ -49,11 +64,10 @@ export async function runMessageScan(
   const sender = analyzeSender(m, content.data?.claimedBrands ?? []);
   if (sender) push(sender);
 
-  // Scan the links (most suspicious-looking first would need a pre-score; the first N are a good proxy).
   const links: LinkSummary[] = [];
   if (opts.links !== false && m.links.length) {
     const started = Date.now();
-    const targets = m.links.slice(0, MAX_SCANNED_LINKS);
+    const targets = mostSuspicious(m.links);
     const results = await Promise.all(
       targets.map(async (l) => {
         try {

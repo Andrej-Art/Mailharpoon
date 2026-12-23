@@ -23,7 +23,7 @@ export interface LinkRef {
 
 export interface ParsedMessage {
   kind: "email" | "text";
-  /** Not all of the message was read (HTML that could not be parsed, more text than is kept); it is never "safe" then. */
+  /** Not all of the message was read (HTML that could not be parsed, more text than is kept, more links than MAX_LINKS); it is never "safe" then. */
   incomplete?: boolean;
   hasHeaders: boolean;
   subject: string | null;
@@ -32,10 +32,16 @@ export interface ParsedMessage {
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
+  /** What the message says in its other form: the HTML part of an email whose `body` is the plain text part. */
+  alternative?: string;
+  /** Every link of both forms, at most MAX_COLLECTED. */
   links: LinkRef[];
 }
 
+/** More links than this make a message incomplete: only a few are checked in depth. */
 const MAX_LINKS = 10;
+/** Links that are collected at all; the caller picks the ones to check. */
+const MAX_COLLECTED = 100;
 // The part of a message that is kept and read. URL extraction scans no more than that either, which caps the regex work
 // regardless of the 100 KB input limit. A longer message counts as incomplete.
 const MAX_SCAN_CHARS = 20_000;
@@ -93,7 +99,7 @@ function splitHeaders(raw: string): { headers: Map<string, string[]>; body: stri
   return looksLikeMail ? { headers, body: text.slice(end).trim() } : null;
 }
 
-/** Pick the readable part of a (possibly multipart) MIME body. */
+/** The readable parts of a (possibly multipart) MIME body: all plain text parts together, and all HTML parts together. */
 function mimeBody(headers: Map<string, string[]>, body: string): { text: string; html: string | null } {
   const ctype = headers.get("content-type")?.[0] ?? "text/plain";
   const cte = (headers.get("content-transfer-encoding")?.[0] ?? "").toLowerCase();
@@ -102,8 +108,8 @@ function mimeBody(headers: Map<string, string[]>, body: string): { text: string;
 
   const boundary = ctype.match(/boundary="?([^";]+)"?/i)?.[1];
   if (boundary) {
-    let text = "";
-    let html: string | null = null;
+    const texts: string[] = [];
+    const htmls: string[] = [];
     for (const part of body.split(`--${boundary}`)) {
       const sp = splitPart(part);
       if (!sp) continue;
@@ -111,12 +117,17 @@ function mimeBody(headers: Map<string, string[]>, body: string): { text: string;
       const pe = (sp.headers.get("content-transfer-encoding")?.[0] ?? "").toLowerCase();
       if (/multipart\//i.test(pt)) {
         const nested = mimeBody(sp.headers, sp.body);
-        text ||= nested.text;
-        html ??= nested.html;
-      } else if (/text\/plain/i.test(pt) && !text) text = decode(sp.body, pe);
-      else if (/text\/html/i.test(pt) && !html) html = decode(sp.body, pe);
+        texts.push(nested.text);
+        htmls.push(nested.html ?? "");
+      } else if (/message\/rfc822/i.test(pt)) {
+        const forwarded = splitPart(sp.body);
+        const nested = forwarded && mimeBody(forwarded.headers, forwarded.body);
+        texts.push(nested?.text ?? sp.body);
+        htmls.push(nested?.html ?? "");
+      } else if (/text\/plain/i.test(pt)) texts.push(decode(sp.body, pe));
+      else if (/text\/html/i.test(pt)) htmls.push(decode(sp.body, pe));
     }
-    return { text, html };
+    return { text: texts.filter((x) => x.trim()).join("\n\n"), html: htmls.filter((x) => x.trim()).join("\n") || null };
   }
   const decoded = decode(body, cte);
   return /text\/html/i.test(ctype) ? { text: "", html: decoded } : { text: decoded, html: null };
@@ -127,7 +138,8 @@ function splitPart(part: string): { headers: Map<string, string[]>; body: string
   const end = p.search(/\n\s*\n/);
   if (end < 0) return null;
   const headers = new Map<string, string[]>();
-  for (const line of p.slice(0, end).split("\n")) {
+  // A header may go on in the next line, which then starts with a space.
+  for (const line of p.slice(0, end).replace(/\n[ \t]+/g, " ").split("\n")) {
     const m = line.match(/^([A-Za-z][\w-]*):\s?(.*)$/);
     if (m) headers.set(m[1].toLowerCase(), [m[2]]);
   }
@@ -158,7 +170,7 @@ export function extractUrls(raw: string): string[] {
       if (text[idx - 1] === "@") continue;
       out.add(u);
     } catch {}
-    if (out.size >= MAX_LINKS) break;
+    if (out.size >= MAX_COLLECTED) break;
   }
   return [...out];
 }
@@ -206,9 +218,11 @@ export function parseMessage(raw: string): ParsedMessage {
     const { text, html } = mimeBody(h, split.body);
     const fromHtml = html ? htmlToText(html) : null;
     const body = (text || fromHtml?.text || split.body).trim();
+    const alternative = text && fromHtml ? fromHtml.text : "";
     const linkMap = new Map<string, LinkRef>();
     for (const l of fromHtml?.links ?? []) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
-    for (const u of extractUrls(body)) if (!linkMap.has(u)) linkMap.set(u, { url: u });
+    for (const u of [...extractUrls(body), ...extractUrls(alternative)]) if (!linkMap.has(u)) linkMap.set(u, { url: u });
+    const links = unwrapLinks([...linkMap.values()]);
     return {
       kind: "email",
       hasHeaders: true,
@@ -218,8 +232,9 @@ export function parseMessage(raw: string): ParsedMessage {
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),
-      links: unwrapLinks([...linkMap.values()]).slice(0, MAX_LINKS),
-      ...(fromHtml?.incomplete || body.length > MAX_SCAN_CHARS ? { incomplete: true } : {}),
+      ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS) } : {}),
+      links: links.slice(0, MAX_COLLECTED),
+      ...(fromHtml?.incomplete || Math.max(body.length, alternative.length) > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
     };
   }
 
@@ -242,7 +257,8 @@ export function parseMessage(raw: string): ParsedMessage {
   return res;
 }
 
-function emptyText(body: string, links: LinkRef[]): ParsedMessage {
+function emptyText(body: string, found: LinkRef[]): ParsedMessage {
+  const links = unwrapLinks(found);
   return {
     kind: "text",
     hasHeaders: false,
@@ -252,7 +268,7 @@ function emptyText(body: string, links: LinkRef[]): ParsedMessage {
     returnPath: null,
     auth: { spf: null, dkim: null, dmarc: null },
     body: body.slice(0, MAX_SCAN_CHARS),
-    links: unwrapLinks(links).slice(0, MAX_LINKS),
-    ...(body.length > MAX_SCAN_CHARS ? { incomplete: true } : {}),
+    links: links.slice(0, MAX_COLLECTED),
+    ...(body.length > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
   };
 }
