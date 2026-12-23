@@ -62,6 +62,13 @@ describe("the parts of an email", () => {
     ["an SVG", raw("Content-Type: image/svg+xml", "<svg/>")],
     ["a picture named like a document", raw('Content-Type: image/png; name="a.html"', "x")],
     ["a picture whose file is an SVG", raw('Content-Type: image/png\nContent-Disposition: attachment; filename="a.svg"', "x")],
+    ...[
+      'image/png; name=a.png\nContent-Disposition: attachment; filename="a.html"',
+      "image/png; name=a.png\nContent-Disposition: attachment; filename*=utf-8''a%2Ehtml",
+      'image/png; name=a.png\nContent-Disposition: attachment; filename*0="a.h"; filename*1="tml"',
+      'image/png; name="=?utf-8?B?YS5odG1s?="',
+      "image/png; name=a.html",
+    ].map((x): [string, string] => [`a picture with another name: ${x.replace("\n", " ")}`, raw(`Content-Type: ${x}`, "x")]),
     ["parts without a delimiter", raw("Content-Type: multipart/mixed", "x")],
   ])("%s makes the message incomplete", (_, second) => {
     expect(parseMessage(multipart("mixed", quiet, second)).incomplete).toBe(true);

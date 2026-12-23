@@ -150,11 +150,12 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   }
 
   // A file without a real type is what its name says, if that is HTML.
-  const name = `${ctype} ${headers.get("content-disposition")?.[0] ?? ""}`.match(/name\*?\s*=\s*"?([^";]+)/i)?.[1].trim() ?? "";
+  const names = fileNames(`${ctype}; ${(headers.get("content-disposition") ?? []).join("; ")}`);
+  const named = (ending: RegExp) => names.some((x) => ending.test(x));
   // A picture that is one: an SVG is a document, and a name such as "a.html" says something else.
-  if (SIGNATURES.has(type) && !/\.x?html?$/i.test(name)) return;
-  if (type.startsWith("image/") && !type.startsWith("image/svg") && !/\.(?:x?html?|svgz?)$/i.test(name)) return;
-  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && /\.x?html?$/i.test(name));
+  if (SIGNATURES.has(type) && !named(/\.x?html?$/i)) return;
+  if (type.startsWith("image/") && !type.startsWith("image/svg") && !named(/\.(?:x?html?|svgz?)$/i)) return;
+  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && named(/\.x?html?$/i));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
     return;
@@ -176,6 +177,25 @@ function readOthers(lines: string[], out: Parts): void {
   if (!text) return;
   out.texts.push(text);
   out.incomplete = true;
+}
+
+/** Every file name that the headers of a part give, decoded: name="…", filename="…", filename*=utf-8''…, and in pieces (name*0=…). */
+function fileNames(parameters: string): string[] {
+  const names: string[] = [];
+  let pieces = "";
+  for (const m of parameters.matchAll(/(?:^|[;\s])(?:file)?name(\*\d+)?(\*)?\s*=\s*(?:"([^"]*)"|([^;\s]*))/gi)) {
+    let value = m[3] ?? m[4] ?? "";
+    if (m[2]) {
+      try {
+        value = decodeURIComponent(value.replace(/^[^']*'[^']*'/, ""));
+      } catch {
+        // kept as it stands
+      }
+    }
+    if (m[1]) pieces += value;
+    else names.push(decodeEncodedWords(value).trim());
+  }
+  return pieces ? [...names, pieces.trim()] : names;
 }
 
 /** A part as it stands between two delimiters, or a forwarded email: headers, an empty line, the content. */
