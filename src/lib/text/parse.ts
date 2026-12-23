@@ -37,7 +37,7 @@ export interface ParsedMessage {
   alternative?: string;
   /** Only the sentences of `alternative` that `body` does not have. */
   beyond?: string;
-  /** Every link of both forms, at most MAX_LINKS. */
+  /** Every link of both forms and the addresses inside them, at most MAX_LINKS each. */
   links: LinkRef[];
 }
 
@@ -82,34 +82,36 @@ export function parseAddress(raw: string | undefined): Address | null {
   return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
 }
 
-/**
- * "Header: value" lines, also those that go on in the next line, by lower-case name. Null when a line is no header; with
- * `skipped`, such a line is passed over and counted there.
- */
-function readHeaders(block: string, skipped?: { lines: number }): Map<string, string[]> | null {
+/** "Header: value" lines, also those that go on in the next line, by lower-case name; and the lines that are no header. */
+function readHeaders(block: string): { headers: Map<string, string[]>; others: string[] } {
   const headers = new Map<string, string[]>();
+  const others: string[] = [];
   for (const line of block.replace(/\n[ \t]+/g, " ").split("\n")) {
-    const m = line.match(skipped ? /^([^\s:]+)[ \t]*:\s?(.*)$/ : /^([A-Za-z][\w-]*):\s?(.*)$/);
-    if (!m && skipped) skipped.lines++;
-    if (!m && !skipped) return null;
-    if (!m) continue;
+    const m = line.match(/^([^\s:]+)[ \t]*:\s?(.*)$/);
+    if (!m) {
+      others.push(line);
+      continue;
+    }
     const name = m[1].toLowerCase();
     const known = headers.get(name);
     if (known) known.push(m[2]);
     else headers.set(name, [m[2]]);
   }
-  return headers;
+  return { headers, others };
 }
 
+// Programs that export mailboxes put such a line before each email.
+const MBOX_LINE = /^>?From [^\n]*\n/;
+
 /** Split the headers of an email from the body. */
-function splitHeaders(raw: string): { headers: Map<string, string[]>; body: string } | null {
-  const text = raw.replace(/\r\n/g, "\n");
+function splitHeaders(raw: string): { headers: Map<string, string[]>; others: string[]; body: string } | null {
+  const text = raw.replace(/\r\n/g, "\n").replace(MBOX_LINE, "");
   const end = text.search(/\n\s*\n/);
   if (end < 0) return null;
-  const headers = readHeaders(text.slice(0, end));
-  if (!headers) return null;
+  if (!/^[^\s:]+[ \t]*:/.test(text)) return null;
+  const { headers, others } = readHeaders(text.slice(0, end));
   const looksLikeMail = headers.has("from") && (headers.has("subject") || headers.has("received") || headers.has("date") || headers.has("to"));
-  return looksLikeMail ? { headers, body: text.slice(end).trim() } : null;
+  return looksLikeMail ? { headers, others, body: text.slice(end).trim() } : null;
 }
 
 /** What an email says: its plain text and its HTML. `incomplete`: a part could not be read. */
@@ -120,10 +122,12 @@ interface Parts {
 }
 
 const MAX_DEPTH = 10;
+/** Signatures of signed emails: mail programs check them and show no content of theirs. */
+const SIGNATURES = new Set(["application/pkcs7-signature", "application/x-pkcs7-signature", "application/pgp-signature"]);
 
 /**
  * Reads one part of an email and the parts inside it into `out`. Every part is read, or it makes the message incomplete;
- * only pictures are passed over, since almost every signature has one.
+ * only pictures, which stand under almost every email, and digital signatures are passed over.
  */
 function readPart(headers: Map<string, string[]>, body: string, out: Parts, depth = 0): void {
   const [ctype = "", ...moreTypes] = headers.get("content-type") ?? [];
@@ -146,10 +150,14 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   }
 
   // A file without a real type is what its name says, if that is HTML.
-  const name = `${ctype} ${headers.get("content-disposition")?.[0] ?? ""}`.match(/name\*?\s*=\s*"?([^";]+)/i)?.[1].trim() ?? "";
-  // A picture that is one: an SVG is a document, and a name such as "a.html" says something else.
-  if (type.startsWith("image/") && !type.startsWith("image/svg") && !/\.(?:x?html?|svgz?)$/i.test(name)) return;
-  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && /\.x?html?$/i.test(name));
+  const names = fileNames(`${ctype}; ${(headers.get("content-disposition") ?? []).join("; ")}`);
+  const named = (ending: RegExp) => names.some((x) => ending.test(x));
+  // A picture or a signature that is one: an SVG is a document, and a name such as "a.html" says something else. A picture
+  // may have a name without an ending.
+  const allNamed = (ending: RegExp) => names.every((x) => ending.test(x));
+  if (SIGNATURES.has(type) && allNamed(/\.(?:p7s|asc|sig)$/i)) return;
+  if (type.startsWith("image/") && !type.startsWith("image/svg") && allNamed(/^[^.]*$|\.(?:png|jpe?g|jfif|gif|webp|bmp|tiff?|ico|heic|heif|avif)$/i)) return;
+  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && named(/\.x?html?$/i));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
     return;
@@ -162,6 +170,37 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   else (isHtml ? out.htmls : out.texts).push(content.text);
 }
 
+// Text that was not taken apart but names an encoding holds something that was not decoded.
+const ENCODED = /^[ \t]*content-transfer-encoding[ \t]*:[ \t]*(?:base64|quoted-printable)/im;
+
+/** Lines among the headers that are none: they are read, but what they mean for the part is open. */
+function readOthers(lines: string[], out: Parts): void {
+  const text = lines.filter((x) => x.trim()).join("\n");
+  if (!text) return;
+  out.texts.push(text);
+  out.incomplete = true;
+}
+
+/** Every file name that the headers of a part give, decoded: name="…", filename="…", filename*=utf-8''…, and in pieces (name*0=…). */
+function fileNames(parameters: string): string[] {
+  const names: string[] = [];
+  let pieces = "";
+  for (const m of parameters.matchAll(/(?:^|[;\s])(?:file)?name(\*\d+)?(\*)?\s*=\s*(?:"([^"]*)"|([^;\s]*))/gi)) {
+    let value = m[3] ?? m[4] ?? "";
+    if (m[2]) {
+      try {
+        value = decodeURIComponent(value.replace(/^[^']*'[^']*'/, ""));
+      } catch {
+        // kept as it stands
+      }
+    }
+    if (m[1]) pieces += value;
+    else names.push(decodeEncodedWords(value));
+  }
+  // Programs that save a file drop dots and spaces at the end of its name.
+  return (pieces ? [...names, pieces] : names).map((x) => stripEdges(x, null, either(anyOf("."), isSpace)));
+}
+
 /** A part as it stands between two delimiters, or a forwarded email: headers, an empty line, the content. */
 function readPiece(piece: string, out: Parts, depth: number): void {
   const text = piece.replace(/\r\n/g, "\n");
@@ -172,13 +211,13 @@ function readPiece(piece: string, out: Parts, depth: number): void {
   }
   // An empty line at once: no headers.
   const end = /^[ \t]*\n/.test(text) ? 0 : text.search(/\n[ \t]*\n/);
-  const skipped = { lines: 0 };
-  const headers = end > 0 ? readHeaders(text.slice(0, end), skipped)! : new Map<string, string[]>();
-  if (headers.size && skipped.lines) out.incomplete = true;
+  const { headers, others } = readHeaders(end > 0 ? text.slice(0, end) : "");
   if (end < 0 || (end > 0 && !headers.size)) {
     out.texts.push(text); // not divided as it should be: read as it is
+    if (ENCODED.test(text)) out.incomplete = true;
     return;
   }
+  readOthers(others, out);
   const subject = headers.get("subject")?.join("\n");
   if (subject) out.texts.push(decodeEncodedWords(subject));
   readPart(headers, text.slice(end).trim(), out, depth);
@@ -270,11 +309,37 @@ function htmlToText(html: string): { text: string; links: LinkRef[]; incomplete?
     return { text: html, links: extractUrls(html).map((url) => ({ url })), incomplete: true };
   }
   const links: LinkRef[] = [];
-  $("a[href],area[href]").each((_, el) => {
-    const href = ($(el).attr("href") ?? "").trim().replace(/^\/\//, "https://");
-    if (/^https?:\/\//i.test(href)) links.push({ url: href, text: $(el).text().replace(/\s+/g, " ").trim().slice(0, 200) });
+  let incomplete = false;
+  const base = $("base[href]").first().attr("href");
+  $("a[href],area[href],form[action],[formaction]").each((_, el) => {
+    for (const name of ["href", "action", "formaction"]) {
+      const value = $(el).attr(name);
+      if (value === undefined) continue;
+      const target = linkTarget(value, base);
+      if (target === null) incomplete = true;
+      else if (target) links.push({ url: target, text: $(el).is("a") ? $(el).text().replace(/\s+/g, " ").trim().slice(0, 200) : undefined });
+    }
   });
-  return { text: readableText($).replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim(), links };
+  return { text: readableText($).replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim(), links, ...(incomplete ? { incomplete } : {}) };
+}
+
+/**
+ * Where a link leads, read the way browsers read it ("https:\\\\host", a line break in the middle). "" for a target that is no
+ * website (an anchor, an email address, a phone number, a part of the email); null when it is not known where it leads.
+ */
+function linkTarget(value: string, base: string | undefined): string | "" | null {
+  const v = value.trim();
+  // With a base, an empty target or an anchor leads there as well.
+  if (!base && (!v || v.startsWith("#"))) return "";
+  try {
+    const from = base ? new URL(base.trim()) : undefined;
+    // Without a base, "//host" is still a website.
+    const url = new URL(!from && /^[\\/]{2}/.test(v) ? `https:${v}` : v, from);
+    if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+    return ["mailto:", "tel:", "cid:"].includes(url.protocol) ? "" : null;
+  } catch {
+    return null;
+  }
 }
 
 const NOT_TEXT = new Set(["script", "style", "head"]);
@@ -287,12 +352,16 @@ function readableText($: cheerio.CheerioAPI): string {
   const stack: (AnyNode | string)[] = [$.root()[0]];
   for (let node = stack.pop(); node !== undefined; node = stack.pop()) {
     if (typeof node === "string") out.push(node);
-    else if (node.type === "text") out.push(node.data);
+    // A line break in the source is a space on screen.
+    else if (node.type === "text") out.push(node.data.replace(/\s+/g, " "));
     else if ("children" in node && !(("name" in node) && NOT_TEXT.has(node.name))) {
       if ("name" in node && BLOCKS.has(node.name)) {
         out.push("\n");
         stack.push("\n");
       }
+      // Words that stand in an attribute: the label of a button, the text for a picture.
+      const label = "attribs" in node ? (node.name === "img" ? node.attribs.alt : node.name === "input" && node.attribs.type?.toLowerCase() !== "hidden" ? node.attribs.value || node.attribs.alt : "") : "";
+      if (label) out.push(` ${label} `);
       for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i]);
     }
   }
@@ -315,6 +384,36 @@ function unwrapLinks(links: LinkRef[]): LinkRef[] {
     .filter((l) => (seen.has(l.url) ? false : (seen.add(l.url), true)));
 }
 
+/** Addresses that stand inside another one, as the target of a redirect or a tracking link, also URL-encoded. */
+export function innerTargets(url: string, depth = 3): string[] {
+  const found: string[] = [];
+  try {
+    const u = new URL(url);
+    const plain = (s: string) => {
+      try {
+        return decodeURIComponent(s);
+      } catch {
+        return s;
+      }
+    };
+    const inPath = [u.pathname, u.hash].map((x) => plain(x).match(/https?:\/\/[^\s"'<>]+/i)?.[0]);
+    for (const value of [...[...u.searchParams.values()].map((x) => (/^https?%3a/i.test(x) ? plain(x) : x).trim()), ...inPath]) {
+      if (value && /^https?:\/\/[^/]/i.test(value) && URL.canParse(value)) found.push(new URL(value).href);
+    }
+  } catch {
+    return [];
+  }
+  return depth > 1 ? found.flatMap((x) => [x, ...innerTargets(x, depth - 1)]) : found;
+}
+
+/** The links and the addresses inside them. More inner addresses than are kept make the message incomplete. */
+function withTargets(all: LinkRef[]): { links: LinkRef[]; incomplete?: true } {
+  const links = all.slice(0, MAX_LINKS);
+  const known = new Set(links.map((l) => l.url));
+  const inner = [...new Set(links.flatMap((l) => innerTargets(l.url)))].filter((x) => !known.has(x));
+  return { links: [...links, ...inner.slice(0, MAX_LINKS).map((url) => ({ url }))], ...(inner.length > MAX_LINKS ? { incomplete: true } : {}) };
+}
+
 export function parseMessage(raw: string): ParsedMessage {
   const input = raw.replace(/\u0000/g, "").trim();
   const split = splitHeaders(input);
@@ -323,6 +422,7 @@ export function parseMessage(raw: string): ParsedMessage {
     const h = split.headers;
     const parts: Parts = { texts: [], htmls: [], incomplete: false };
     readPart(h, split.body, parts);
+    readOthers(split.others, parts);
     const text = parts.texts.filter((x) => x.trim()).join("\n\n");
     // Each by itself, so that an unclosed element in one does not swallow the next.
     const htmls = parts.htmls.filter((x) => x.trim()).map(htmlToText);
@@ -343,7 +443,7 @@ export function parseMessage(raw: string): ParsedMessage {
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),
       ...(alternative ? { alternative: alternative.slice(0, MAX_SCAN_CHARS), beyond: beyond(alternative.slice(0, MAX_SCAN_CHARS), body) } : {}),
-      links: links.slice(0, MAX_LINKS),
+      ...withTargets(links),
       ...(parts.incomplete || htmls.some((x) => x.incomplete) || Math.max(body.length, alternative.length) > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
     };
   }
@@ -378,7 +478,7 @@ function emptyText(body: string, found: LinkRef[]): ParsedMessage {
     returnPath: null,
     auth: { spf: null, dkim: null, dmarc: null },
     body: body.slice(0, MAX_SCAN_CHARS),
-    links: links.slice(0, MAX_LINKS),
-    ...(body.length > MAX_SCAN_CHARS || links.length > MAX_LINKS ? { incomplete: true } : {}),
+    ...withTargets(links),
+    ...(body.length > MAX_SCAN_CHARS || links.length > MAX_LINKS || ENCODED.test(body) ? { incomplete: true } : {}),
   };
 }

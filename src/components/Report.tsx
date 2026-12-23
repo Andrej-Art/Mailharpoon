@@ -334,6 +334,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
               ))}
             </div>
           )}
+          {Boolean(state.report?.linksRated) && <p className="small mt-3">{r.linksRated.replace("{n}", String(state.report!.linksRated))}</p>}
         </div>
       )}
 

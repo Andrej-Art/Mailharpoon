@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { analyzeMessageContent } from "@/lib/analyzers/message";
 import { chooseLinks, runMessageScan } from "@/lib/scan-message";
-import { parseMessage } from "@/lib/text/parse";
+import { innerTargets, parseMessage } from "@/lib/text/parse";
 
 /** An email is read in all its parts, and of many links the most suspicious ones are checked. */
 const head = "From: Shop <service@shop.example>\nTo: a@example.com\nSubject: Your account\nMIME-Version: 1.0\n";
@@ -62,9 +62,62 @@ describe("the parts of an email", () => {
     ["an SVG", raw("Content-Type: image/svg+xml", "<svg/>")],
     ["a picture named like a document", raw('Content-Type: image/png; name="a.html"', "x")],
     ["a picture whose file is an SVG", raw('Content-Type: image/png\nContent-Disposition: attachment; filename="a.svg"', "x")],
+    ...[
+      'image/png; name=a.png\nContent-Disposition: attachment; filename="a.html"',
+      "image/png; name=a.png\nContent-Disposition: attachment; filename*=utf-8''a%2Ehtml",
+      'image/png; name=a.png\nContent-Disposition: attachment; filename*0="a.h"; filename*1="tml"',
+      'image/png; name="=?utf-8?B?YS5odG1s?="',
+      "image/png; name=a.html",
+      'image/png; name="a.html. "',
+      "image/png; name=Invoice.pdf",
+      "image/png; name=a.png\nContent-Disposition: attachment; filename=a.pdf",
+      "application/pgp-signature; name=Invoice.pdf",
+      "application/pkcs7-signature; name=smime.p7s\nContent-Disposition: attachment; filename=a.zip",
+      "application/pkcs7-signature; name=smime",
+    ].map((x): [string, string] => [`a part whose name does not fit: ${x.replace("\n", " ")}`, raw(`Content-Type: ${x}`, "x")]),
     ["parts without a delimiter", raw("Content-Type: multipart/mixed", "x")],
   ])("%s makes the message incomplete", (_, second) => {
     expect(parseMessage(multipart("mixed", quiet, second)).incomplete).toBe(true);
+  });
+
+  it("reads the headers of the whole email the same way", () => {
+    const base64 = `Content-Type: text/plain\nContent-Transfer-Encoding: base64\n\n${Buffer.from(FULL).toString("base64")}`;
+    const read = (top: string) => {
+      const m = parseMessage(top);
+      return [analyzeMessageContent(m).data!.rules, m.incomplete ?? false];
+    };
+    expect(read(`From club Thu Jan  1 00:00:00 2026\n${head}${base64}`)).toEqual([["msg_storage_full"], false]);
+    expect(read(`>From club Thu Jan  1 00:00:00 2026\n${head}${base64}`)).toEqual([["msg_storage_full"], false]);
+    expect(read(`${head.replace("Subject:", "Subject :")}X.Y: 1\n${base64}`)).toEqual([["msg_storage_full"], false]);
+    expect(read(`${head}no header\n${base64}`)).toEqual([["msg_storage_full"], true]);
+    // A line among the headers is read as well, and so is encoded text that was not taken apart noticed.
+    expect(read(`${head}${FULL}\n\n${QUIET}`)).toEqual([["msg_storage_full"], true]);
+    expect(read(`Hello,\n${base64}`)[1]).toBe(true);
+  });
+
+  it.each(["application/pkcs7-signature", "application/x-pkcs7-signature", "application/pgp-signature"])("passes over the signature of a signed email: %s", (type) => {
+    expect(parseMessage(multipart("signed", quiet, raw(`Content-Type: ${type}; name="smime.p7s"`, "x")))).not.toHaveProperty("incomplete");
+    expect(parseMessage(multipart("signed", quiet, raw(`Content-Type: ${type}; name="a.html"`, "x"))).incomplete).toBe(true);
+  });
+
+  it("an encrypted email is incomplete", () => {
+    expect(parseMessage(`${head}Content-Type: application/pkcs7-mime\nContent-Transfer-Encoding: base64\n\neA==`).incomplete).toBe(true);
+  });
+
+  it("reads labels, and a line break in the source as a space", () => {
+    const text = (html: string) => parseMessage(`${head}Content-Type: text/html\n\n${html}`).body;
+    expect(text('<form><input type="submit" value="Open mailbox"><input type="hidden" value="x"></form><img alt="Our garden" src="cid:a">')).toBe("Open mailbox  Our garden".replace("  ", " "));
+    expect(rules(`${head}Content-Type: text/html\n\n<p>Your\nmailbox is\nfull.</p>`)).toEqual(["msg_storage_full"]);
+  });
+
+  it.each(["image/png; name=a.png", 'image/jpeg; name="Our garden.JPG"', "image/gif; name=image001", "image/png; name=a.png.", "application/pgp-signature; name=signature.asc", "application/pkcs7-signature"])("passes over %s", (type) => {
+    expect(parseMessage(multipart("mixed", quiet, raw(`Content-Type: ${type}`, "x")))).not.toHaveProperty("incomplete");
+  });
+
+  it("reads a very long file name quickly", () => {
+    const t0 = performance.now();
+    parseMessage(multipart("mixed", quiet, raw(`Content-Type: image/png; name="${" .".repeat(45_000)}x"`, "x")));
+    expect(performance.now() - t0).toBeLessThan(500);
   });
 
   it("passes over pictures", () => {
@@ -129,6 +182,49 @@ describe("the parts of an email", () => {
   });
 });
 
+describe("where links lead", () => {
+  const links = (html: string) => {
+    const m = parseMessage(`${head}Content-Type: text/html\n\n${html}`);
+    return [m.links.map((l) => l.url), m.incomplete ?? false];
+  };
+
+  it.each([
+    ["https:\\\\shop.example\\a", "https://shop.example/a"],
+    ["https:shop.example/a", "https://shop.example/a"],
+    ["ht\ntps://shop.example/a", "https://shop.example/a"],
+    ["//shop.example/a", "https://shop.example/a"],
+  ])("reads %j as browsers do", (href, url) => {
+    expect(links(`<a href="${href}">a</a>`)).toEqual([[url], false]);
+  });
+
+  it("reads relative targets with a base, forms and buttons", () => {
+    expect(links('<base href="https://shop.example/x/"><a href="a">a</a>')).toEqual([["https://shop.example/x/a"], false]);
+    expect(links('<form action="https://shop.example/send"><button formaction="https://shop.example/other">b</button></form>')).toEqual([["https://shop.example/send", "https://shop.example/other"], false]);
+  });
+
+  it.each(["#", "#x", ""])("an anchor leads to the base if there is one: %j", (href) => {
+    const url = `https://shop.example/login${href}`;
+    expect(links(`<base href="https://shop.example/login"><a href="${href}">a</a>`)).toEqual([[url], false]);
+    expect(links(`<a href="${href}">a</a>`)).toEqual([[], false]);
+  });
+
+  it("is incomplete when it is not known where a link leads", () => {
+    for (const href of ["a.html", "data:text/html,x", "ftp://shop.example/"]) expect(links(`<a href="${href}">a</a>`), href).toEqual([[], true]);
+    for (const href of ["#top", "", "mailto:a@example.com", "tel:+490000", "cid:a"]) expect(links(`<a href="${href}">a</a>`), href).toEqual([[], false]);
+  });
+
+  it("collects the address inside another one", () => {
+    const inner = "https://roses.example/a?b=1";
+    const encoded = encodeURIComponent(inner);
+    expect(innerTargets(`https://shop.example/go?to=${encoded}`)).toEqual([inner]);
+    expect(innerTargets(`https://shop.example/go?to=${encodeURIComponent(encoded)}`)).toEqual([inner]);
+    expect(innerTargets(`https://shop.example/go/${encoded}`)).toEqual([inner]);
+    expect(innerTargets(`https://shop.example/go?to=${encodeURIComponent(`https://tulips.example/?u=${encoded}`)}`)).toEqual([`https://tulips.example/?u=${encoded}`, inner]);
+    expect(innerTargets("https://shop.example/a?b=1&c=http")).toEqual([]);
+    expect(links(`<a href="https://shop.example/go?to=${encoded}">a</a>`)).toEqual([[`https://shop.example/go?to=${encoded}`, inner], false]);
+  });
+});
+
 describe("many links", () => {
   const url = (u: string) => ({ url: u });
   const known = Array.from({ length: 40 }, (_, i) => url(`https://www.google.com/page${i}`));
@@ -175,9 +271,12 @@ describe("many links", () => {
     vi.stubGlobal("fetch", async () => {
       throw new Error("no network in this test");
     });
-    const scan = async (links: { url: string }[]) => (await runMessageScan(links.map((l) => l.url).join(" "), { locale: "en", ai: false, intel: false }, () => {})).message!.incomplete;
-    expect(await scan([odd(1), odd(2), odd(3), odd(4)])).toBe(true);
-    expect(await scan([odd(1), odd(2)])).toBeUndefined();
+    const scan = async (links: { url: string }[]) => {
+      const r = await runMessageScan(links.map((l) => l.url).join(" "), { locale: "en", ai: false, intel: false }, () => {});
+      return [r.message!.incomplete ?? false, r.links!.length, r.linksRated ?? 0];
+    };
+    expect(await scan([odd(1), odd(2), odd(3), odd(4)])).toEqual([true, 3, 1]);
+    expect(await scan([odd(1), odd(2)])).toEqual([false, 2, 0]);
     vi.unstubAllGlobals();
   }, 30_000);
 });

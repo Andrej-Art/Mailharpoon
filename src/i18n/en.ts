@@ -463,6 +463,7 @@ export const en = {
     replyTo: "Reply-To",
     authResults: "Authentication",
     linksTitle: "Links in the message",
+    linksRated: "Further links rated by their address only: {n}. Check one on its own before you open it.",
     noLinks: "The message contains no links.",
     linkScore: "Risk",
     shown: "Displayed as",
