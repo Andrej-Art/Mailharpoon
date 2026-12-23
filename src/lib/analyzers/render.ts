@@ -120,6 +120,19 @@ const MAX_HTML = 1_500_000;
 const FRAMES_MS = 2000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const within = <T,>(ms: number, p: Promise<T>, fallback: T) => Promise.race([p, sleep(ms).then(() => fallback)]);
+/**
+ * The promise, or a rejection as soon as the signal aborts. A page that is being opened while its context closes would
+ * otherwise only fail after the browser's own time limit of 30 s.
+ */
+function unlessAborted<T>(p: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return p;
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(signal.reason);
+    if (signal.aborted) stop();
+    signal.addEventListener("abort", stop, { once: true });
+    p.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
+  });
+}
 const reg = (u: string) => parse(u, { allowPrivateDomains: true }).domain ?? "";
 
 /** The navigation of the main window that is under way, and the address of the last one. */
@@ -182,7 +195,7 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
     lease = await acquireBrowser(proxy.url);
     opts.signal?.throwIfAborted(); // aborted while the browser was starting
     stage = "context";
-    const page = await lease.newPage();
+    const page = await unlessAborted(lease.newPage(), opts.signal);
     stage = "page";
     await page.setUserAgent({ userAgent: configuredUserAgent() ?? BROWSER_UA });
     await page.setViewport({ width: 1280, height: 800 });
