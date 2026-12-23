@@ -163,8 +163,12 @@
 @keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes scan { to { top: 100%; } }
-@keyframes reach { 0%, 6% { transform: translate(-67.41%, 60.87%); } 38%, 86% { transform: none; } 100% { transform: translate(-67.41%, 60.87%); } }
-@keyframes letter { 0%, 38% { opacity: 0; } 44%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
+/* The magnifier scene, one 14 s loop: the hand arrives at 32%, then flap, letter and glass follow; all of it closes again before the hand leaves at 88%. */
+@keyframes reach { 0%, 5% { transform: translate(-67.41%, 60.87%); } 32%, 88% { transform: none; } 100% { transform: translate(-67.41%, 60.87%); } }
+@keyframes flap-closed { 0%, 33% { transform: rotate(-14deg) scaleY(1) rotate(14deg); animation-timing-function: ease-in; } 36%, 85% { transform: rotate(-14deg) scaleY(0) rotate(14deg); animation-timing-function: ease-out; } 88%, 100% { transform: rotate(-14deg) scaleY(1) rotate(14deg); } }
+@keyframes flap-open { 0%, 36% { transform: rotate(-14deg) scaleY(0) rotate(14deg); animation-timing-function: ease-out; } 39.5%, 82% { transform: rotate(-14deg) scaleY(1) rotate(14deg); animation-timing-function: ease-in; } 85%, 100% { transform: rotate(-14deg) scaleY(0) rotate(14deg); } }
+@keyframes letter { 0%, 38.5% { transform: translate(6.6%, 35.8%); } 44%, 78% { transform: none; } 82.5%, 100% { transform: translate(6.6%, 35.8%); } }
+@keyframes lens { 0%, 43% { opacity: 0; } 46%, 75.5% { opacity: 1; } 78%, 100% { opacity: 0; } }
 /* The eye blinks about every two seconds: one blink, then a double blink, over a 6.4 s cycle. */
 @keyframes eyelid { 0%, 38% { clip-path: inset(0 0 100% 0); } 39.5%, 40.5% { clip-path: inset(0 0 0 0); } 42.5%, 84% { clip-path: inset(0 0 100% 0); } 85.5%, 86.3% { clip-path: inset(0 0 0 0); } 88% { clip-path: inset(0 0 100% 0); } 89.5%, 90.3% { clip-path: inset(0 0 0 0); } 92%, 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
@@ -327,12 +331,16 @@
   /* The blinking eye: the closed-eye plate, cropped to the eye, revealed top-down and hidden bottom-up. The box is the eye in the 1344 x 756 plate (x 545-805, y 285-475). */
   .plate-img .lid { position: absolute; left: 40.55%; top: 37.7%; width: 19.35%; height: 25.13%; overflow: hidden; z-index: 1; clip-path: inset(0 0 100% 0); animation: eyelid 6.4s cubic-bezier(.4, 0, .2, 1) infinite; }
   .plate-img .lid img { position: absolute; left: -209.62%; top: -150%; width: 516.92%; height: auto; max-width: none; object-fit: unset; }
-  /* The magnifier scene on the checks plate: the hand travels in from the bottom left, then the opened letter and the hook under the glass fade in. */
-  .plate-img .open, .plate-img .lens, .plate-img .hand { position: absolute; display: block; z-index: 1; }
-  .plate-img .open { left: 28.1875%; top: 10.111%; width: 35.25%; height: 68.222%; opacity: 0; animation: letter 12s linear infinite; }
-  .plate-img .lens { left: 38.0625%; top: 27.111%; width: 17%; height: 30.222%; opacity: 0; animation: letter 12s linear infinite; }
-  .plate-img .hand { left: 35.9375%; top: 23.333%; width: 50.4375%; height: 69%; transform: translate(-67.41%, 60.87%); animation: reach 12s cubic-bezier(.45, 0, .2, 1) infinite; }
-  .plate-img .open img, .plate-img .lens img, .plate-img .hand img { object-fit: fill; }
+  /* The magnifier scene on the checks plate, bottom to top: open flap, letter inside the pocket, closed flap, glass, hand. The base plate shows the envelope without a flap.
+     Both flaps turn about the hinge line, which rises by 14 degrees; the transform-origin is its left end. The pocket clips the letter along the front edge of the envelope. */
+  .plate-img .flap-open, .plate-img .flap-closed, .plate-img .pocket, .plate-img .letter, .plate-img .lens, .plate-img .hand { position: absolute; display: block; z-index: 1; }
+  .plate-img .flap-open { left: 28.125%; top: 15.222%; width: 33%; height: 31.444%; transform-origin: 2.93% 97.98%; transform: rotate(-14deg) scaleY(0) rotate(14deg); animation: flap-open 14s linear infinite; }
+  .plate-img .flap-closed { left: 28.875%; top: 32%; width: 31.4375%; height: 27.667%; transform-origin: 0.69% 50.72%; animation: flap-closed 14s linear infinite; }
+  .plate-img .pocket { inset: 0; clip-path: polygon(29.02% 45.77%, 31.77% 46.89%, 36.24% 49.8%, 43.01% 55.36%, 50.74% 52.05%, 52.6% 49.07%, 56.62% 37.04%, 58.56% 32.8%, 59.97% 32.01%, 62% 0, 28% 0); }
+  .plate-img .letter { left: 32%; top: 22.889%; width: 25.125%; height: 33%; transform: translate(6.6%, 35.8%); animation: letter 14s cubic-bezier(.3, 0, .2, 1) infinite; }
+  .plate-img .lens { left: 38.0625%; top: 27.111%; width: 17%; height: 30.222%; opacity: 0; animation: lens 14s linear infinite; }
+  .plate-img .hand { left: 35.9375%; top: 23.333%; width: 50.4375%; height: 69%; transform: translate(-67.41%, 60.87%); animation: reach 14s cubic-bezier(.45, 0, .2, 1) infinite; }
+  .plate-img .flap-open img, .plate-img .flap-closed img, .plate-img .letter img, .plate-img .lens img, .plate-img .hand img { object-fit: fill; }
   .plate-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); mix-blend-mode: multiply; }
 
   /* ---------- Decision strip ---------- */
@@ -619,10 +627,10 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .layer-held, .layer-throw, .hook-body, .layer-hook img.stuck, .plate-img .lid, .plate-img .open, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
-  .plate-img .hand { transform: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .layer-held, .layer-throw, .hook-body, .layer-hook img.stuck, .plate-img .lid, .plate-img .flap-open, .plate-img .flap-closed, .plate-img .letter, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
+  .plate-img .hand, .plate-img .letter, .plate-img .flap-open { transform: none !important; }
   .plate-img .lens { opacity: 1 !important; }
-  .plate-img .open { opacity: 0 !important; }
+  .plate-img .flap-closed { opacity: 0 !important; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

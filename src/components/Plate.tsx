@@ -21,18 +21,27 @@ export function Plate({ src, width, height, ratio = "16 / 9", className = "", li
 }
 
 /**
- * The checks plate as a small scene. The plate has the hand painted out; the hand with the magnifier
- * is a cut-out that comes in from the bottom left. When the lens reaches the envelope, the opened
- * letter and the hook under the glass fade in, hold, and fade out before the hand withdraws (see
- * .plate-img .hand). With reduced motion the scene stands still as the original collage.
+ * The checks plate as a small scene. The envelope lies there closed until the hand has brought the
+ * magnifier in from the bottom left. Only then the flap folds up, the letter slides out of the pocket
+ * and the hook shows under the glass; everything closes again before the hand withdraws (see
+ * .plate-img .hand). The flap is two cut-outs that turn about the same hinge line, so the envelope is
+ * never open and closed at once. With reduced motion the scene stands still, open under the glass.
  */
 export function MagnifierPlate({ className = "" }: { className?: string }) {
   return (
     <figure className={`plate ${className}`}>
       <div className="plate-img" style={{ aspectRatio: "16 / 9" }}>
-        <Image src="/collage/checks-base.png" alt="" width={1600} height={900} sizes="(max-width: 960px) 100vw, 560px" />
-        <span className="open" aria-hidden>
-          <Image src="/collage/checks-open.png" alt="" width={564} height={614} sizes="(max-width: 960px) 36vw, 200px" />
+        <Image src="/collage/checks-desk.png" alt="" width={1600} height={900} sizes="(max-width: 960px) 100vw, 560px" />
+        <span className="flap-open" aria-hidden>
+          <Image src="/collage/checks-flap-up.png" alt="" width={528} height={283} sizes="(max-width: 960px) 34vw, 190px" />
+        </span>
+        <span className="pocket" aria-hidden>
+          <span className="letter">
+            <Image src="/collage/checks-letter.png" alt="" width={402} height={297} sizes="(max-width: 960px) 26vw, 145px" />
+          </span>
+        </span>
+        <span className="flap-closed" aria-hidden>
+          <Image src="/collage/checks-flap-down.png" alt="" width={503} height={249} sizes="(max-width: 960px) 32vw, 180px" />
         </span>
         <span className="lens" aria-hidden>
           <Image src="/collage/checks-lens.png" alt="" width={272} height={272} sizes="(max-width: 960px) 18vw, 100px" />
