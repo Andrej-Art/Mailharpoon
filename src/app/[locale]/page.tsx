@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeroStage } from "@/components/HeroStage";
-import { Plate } from "@/components/Plate";
+import { Plate, MagnifierPlate } from "@/components/Plate";
 import { Scanner } from "@/components/Scanner";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { MCP_EXAMPLE, mcpPage } from "@/content/mcp-page";
@@ -201,7 +201,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <p className="small mb-0">{t.layers.demo.reputation.note}</p>
                 </div>
               </div>
-              <Plate src="/collage/checks.png" width={1600} height={900} className="mt-[18px]" />
+              <MagnifierPlate className="mt-[18px]" />
             </div>
           </div>
         </section>
