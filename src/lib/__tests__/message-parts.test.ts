@@ -6,6 +6,7 @@ import { innerTargets, parseMessage } from "@/lib/text/parse";
 /** An email is read in all its parts, and of many links the most suspicious ones are checked. */
 const head = "From: Shop <service@shop.example>\nTo: a@example.com\nSubject: Your account\nMIME-Version: 1.0\n";
 const part = (type: string, body: string, encoding = "7bit") => `--b1\nContent-Type: ${type}; charset=utf-8\nContent-Transfer-Encoding: ${encoding}\n\n${body}\n`;
+const raw = (headers: string, body: string | Buffer) => `--b1\n${headers}${headers ? "\n" : ""}\n${typeof body === "string" ? body : body.toString("base64")}\n`;
 const multipart = (kind: string, ...parts: string[]) => `${head}Content-Type: multipart/${kind}; boundary="b1"\n\n${parts.join("")}--b1--`;
 const rules = (raw: string) => analyzeMessageContent(parseMessage(raw)).data!.rules;
 const QUIET = "See you at the garden club on Monday.";
@@ -24,7 +25,6 @@ describe("the parts of an email", () => {
     expect(rules(raw)).toEqual(["msg_storage_full"]);
   });
 
-  const raw = (headers: string, body: string | Buffer) => `--b1\n${headers}${headers ? "\n" : ""}\n${typeof body === "string" ? body : body.toString("base64")}\n`;
   const quiet = part("text/plain", QUIET);
   const html = `<p>${FULL}</p>`;
   const utf16 = (s: string) => Buffer.from(s, "utf16le");
@@ -222,6 +222,56 @@ describe("where links lead", () => {
     expect(innerTargets(`https://shop.example/go?to=${encodeURIComponent(`https://tulips.example/?u=${encoded}`)}`)).toEqual([`https://tulips.example/?u=${encoded}`, inner]);
     expect(innerTargets("https://shop.example/a?b=1&c=http")).toEqual([]);
     expect(links(`<a href="https://shop.example/go?to=${encoded}">a</a>`)).toEqual([[`https://shop.example/go?to=${encoded}`, inner], false]);
+  });
+});
+
+describe("HTML that does something", () => {
+  const body = (html: string) => parseMessage(multipart("mixed", part("text/plain", QUIET), raw("Content-Type: text/html", `<p>${QUIET}</p>${html}`)));
+  const file = (headers: string, html: string) => parseMessage(multipart("mixed", part("text/plain", QUIET), raw(headers, `<p>${QUIET}</p>${html}`)));
+  const NAMED = 'Content-Type: text/html; name="a.html"';
+
+  it.each([
+    ["a script", "<script>document.write(atob('eA=='))</script>"],
+    ["a script in a drawing", "<svg><script>x()</script></svg>"],
+    ["a script of another type", '<script type="application/ld+json; x">{}</script>'],
+    ["a document in an attribute", '<iframe srcdoc="x"></iframe>'],
+  ])("%s makes the message incomplete", (_, html) => {
+    expect(body(html).incomplete).toBe(true);
+    expect(file(NAMED, html).incomplete).toBe(true);
+  });
+
+  it("data about an order does not", () => {
+    for (const type of ["application/ld+json", " Application/LD+JSON "]) {
+      const html = `<script type="${type}">{"@type":"Order"}</script>`;
+      expect(body(html)).not.toHaveProperty("incomplete");
+      expect(file(NAMED, html)).not.toHaveProperty("incomplete");
+    }
+  });
+
+  it("an attribute that runs something counts in a file, not in the email itself", () => {
+    const html = '<p onclick="x()">a</p>';
+    expect(body(html)).not.toHaveProperty("incomplete");
+    for (const headers of [NAMED, "Content-Type: text/html\nContent-Disposition: attachment", "Content-Type: application/xhtml+xml", "Content-Type: application/octet-stream; name=a.html", 'Content-Type: text/html\nContent-Disposition: inline; filename="a.html"']) {
+      expect(file(headers, html).incomplete, headers).toBe(true);
+      expect(file(headers, ""), headers).not.toHaveProperty("incomplete");
+    }
+  });
+
+  it("collects where the document goes by itself", () => {
+    const urls = (html: string) => [body(html).links.map((l) => l.url), body(html).incomplete ?? false];
+    const url = "https://shop.example/a";
+    for (const content of [`0; url=${url}`, `0;URL='${url}'`, `5 , ${url}`, `0;${url}`]) expect(urls(`<meta http-equiv="Refresh" content="${content}">`), content).toEqual([[url], false]);
+    for (const html of [`<iframe src="${url}"></iframe>`, `<object data="${url}"></object>`, `<embed src="${url}">`]) expect(urls(html), html).toEqual([[url], false]);
+    expect(parseMessage(`${head}Content-Type: text/html\n\n<html><frameset><frame src="${url}"></frameset></html>`).links.map((l) => l.url)).toEqual([url]);
+    expect(urls('<base href="https://shop.example/"><iframe src="a"></iframe>')).toEqual([[url], false]);
+    expect(urls('<iframe src="a"></iframe>')).toEqual([[], true]);
+    expect(urls('<iframe src="about:blank"></iframe><meta http-equiv="refresh" content="30">')).toEqual([[], false]);
+  });
+
+  it("a message with such a file is never called safe", async () => {
+    const { checkMessage } = await import("@/lib/mcp/check");
+    const text = multipart("mixed", part("text/plain", QUIET), raw(NAMED, "<script>document.write(atob('eA=='))</script>"));
+    expect(await checkMessage({ text, locale: "en", ai: false })).toMatchObject({ decision: "ask", complete: false });
   });
 });
 
