@@ -138,6 +138,8 @@ export interface FuseOptions {
   /** The rule currently tested alongside the live one in the weekly evaluation. */
   candidate?: boolean;
   requireConfirmation?: boolean;
+  /** Set to false for the verdict that hints usual in newsletters would give without their limit (onlyUsual). */
+  limitUsual?: boolean;
 }
 
 export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
@@ -166,7 +168,7 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
   }
 
-  if (probability >= 0.7 && !malicious && onlyUsual(signals)) probability = CAPPED;
+  if (opts.limitUsual !== false && probability >= 0.7 && !malicious && onlyUsual(signals)) probability = CAPPED;
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
   const ok = layers.filter((l) => l.status === "ok").map((l) => l.layer);

@@ -33,6 +33,10 @@ describe("hints that are usual in newsletters", () => {
     expect(rate(TEXT, { more: [UNKNOWN, layer("wording", "wording_model", 2)] }).verdict).toBe("suspicious");
   });
 
+  it("an AI model that finds it harmless does not lift the limit", () => {
+    expect(rate(TEXT, { more: [UNKNOWN, layer("ai", "ai_legitimate", -0.1)] }).verdict).toBe("suspicious");
+  });
+
   it.each([
     ["an answer to a free mailbox", TEXT, { headers: HEADERS.replace("help@support.example.org", "shop.help@gmail.com") }],
     ["a suspicious link", TEXT, { more: [layer("links", "link_suspicious", 1.4)] }],
@@ -42,7 +46,7 @@ describe("hints that are usual in newsletters", () => {
     ["a company in the sender's name", TEXT, { from: "PayPal <service@shop.example>" }],
     ["a sender address that imitates a company", TEXT, { from: "Shop <service@paypa1.com>" }],
     ["a company named in the text", `${TEXT} PayPal`, {}],
-    ["the AI model", TEXT, { more: [UNKNOWN, layer("ai", "ai_phishing", 1)] }],
+    ["an AI model that finds it dangerous", TEXT, { more: [UNKNOWN, layer("ai", "ai_phishing", 1)] }],
   ])("do not limit the verdict next to %s", (_, text, options) => {
     expect(rate(text, options).verdict).toBe("dangerous");
   });

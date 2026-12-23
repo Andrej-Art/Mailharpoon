@@ -50,6 +50,12 @@ describe("a model that finds the text harmless", () => {
     expect((await check(mild)).verdict).toBe("safe");
   });
 
+  it("does not lower a message further whose usual hints were limited to suspicious", async () => {
+    const newsletter = `Return-Path: <a@mailings.example.net>\nReply-To: <help@support.example.org>\n${mail("https://safe.example/")}\nDear customer, only today, within 24 hours.`;
+    expect((await check(newsletter, false)).verdict).toBe("suspicious");
+    expect((await check(newsletter)).verdict).toBe("suspicious");
+  });
+
   it("lowers a message whose links are safe, as before", async () => {
     const text = "Your mailbox is full, see https://safe.example/";
     expect((await check(text)).score).toBeLessThan((await check(text, false)).score);
