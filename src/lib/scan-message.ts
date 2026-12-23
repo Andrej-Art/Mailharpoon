@@ -75,9 +75,11 @@ export async function runMessageScan(
   if (sender) push(sender);
 
   const links: LinkSummary[] = [];
+  let linksRated = 0;
   if (opts.links !== false && m.links.length) {
     const started = Date.now();
     const { chosen: targets, unchecked } = chooseLinks(m.links);
+    linksRated = m.links.length - targets.length;
     if (unchecked) meta.incomplete = m.incomplete = true;
     const results = await Promise.all(
       targets.map(async (l) => {
@@ -156,6 +158,7 @@ export async function runMessageScan(
     scannedAt: new Date().toISOString(),
     message: meta,
     links,
+    ...(linksRated ? { linksRated } : {}),
     result: result(),
     layers,
     durationMs: Date.now() - started,

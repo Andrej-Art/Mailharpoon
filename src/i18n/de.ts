@@ -464,6 +464,7 @@ export const de: Dict = {
     replyTo: "Antwortadresse",
     authResults: "Authentifizierung",
     linksTitle: "Links in der Nachricht",
+    linksRated: "Weitere Links, nur nach ihrer Adresse bewertet: {n}. Prüfen Sie einen davon einzeln, bevor Sie ihn öffnen.",
     noLinks: "Die Nachricht enthält keine Links.",
     linkScore: "Risiko",
     shown: "Angezeigt als",

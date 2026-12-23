@@ -58,6 +58,8 @@ export interface MessageCheck {
   summary: string;
   reasons: { id: string; text: string; weight: number }[];
   links: { url: string; domain: string; score: number; verdict: Fused["verdict"] }[];
+  /** How many further links were rated by their address only. */
+  links_address_only: number;
   checks_skipped: string[];
   /** false when a check that matters could not run: no verdict, a message not read in full, or a link's threat lists not all asked. */
   complete: boolean;
@@ -118,6 +120,7 @@ export async function checkMessage(opts: { text: string; locale: Locale; ai: boo
     ).replace("{score}", String(r.score)),
     reasons: ranked.map((s) => ({ id: s.id, text: clipText(signalText(dict, s)), weight: s.weight })),
     links: (report.links ?? []).map((l) => ({ url: l.url, domain: l.domain, score: l.score, verdict: l.verdict })),
+    links_address_only: report.linksRated ?? 0,
     checks_skipped: [...new Set(skipped)],
     complete: !listsUnchecked && r.verdict !== "unknown" && !report.message?.incomplete,
     duration_ms: Date.now() - started,

@@ -57,6 +57,8 @@ export interface Report {
   target?: ScanTarget;
   message?: MessageMeta;
   links?: LinkSummary[];
+  /** How many further links of a message were rated by their address only. */
+  linksRated?: number;
   result: Fused;
   layers: LayerResult[];
   durationMs: number;
