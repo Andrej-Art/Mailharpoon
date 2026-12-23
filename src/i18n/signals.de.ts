@@ -109,6 +109,7 @@ export const signalsDE: Record<string, string> = {
   msg_id_copy: "Die Nachricht verlangt eine Kopie Ihres Ausweises.",
   msg_generic_greeting: "Die Anrede ist unpersönlich, obwohl ein echtes Unternehmen Ihren Namen kennen würde.",
   msg_storage_full: "Die Nachricht behauptet, Ihr Postfach oder Speicher sei voll.",
+  msg_job_offer: "Die Nachricht bietet Arbeit mit hohem Verdienst an und nennt nur einen Messenger als Kontakt. Mit solchen Angeboten wollen Betrüger oft an Geld oder Daten.",
   msg_voicemail_lure: "Eine angebliche Sprachnachricht soll über einen Link abgerufen werden.",
   msg_link_text_mismatch: "Ein Link zeigt die Adresse {shown} an, führt tatsächlich aber zu {real}.",
   msg_no_call_to_action: "Die Nachricht enthält weder Links noch Zahlungs- oder Datenanfragen.",

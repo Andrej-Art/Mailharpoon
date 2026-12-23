@@ -3,6 +3,7 @@
 // (parcel fees, bank/TAN, "hi mum", fake support, prizes, advance fee, CEO fraud).
 import { parse as parseDomain } from "tldts";
 import { analyzeBrand, brandsIn, isOfficialDomain, ownsBrand } from "./brand";
+import { messengerJob } from "./messenger-job";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
 import type { ParsedMessage } from "@/lib/text/parse";
@@ -94,6 +95,12 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
         break;
       }
     }
+  }
+
+  // Alone at most "suspicious": there are genuine offers of this kind.
+  if (messengerJob(text)) {
+    rules.push("msg_job_offer");
+    s.push(signal("message", "msg_job_offer", 1.2));
   }
 
   const claimedBrands = brandsIn(text.slice(0, 4000));

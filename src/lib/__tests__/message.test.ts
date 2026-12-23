@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { fuse } from "@/lib/analyzers/fusion";
+import { signal } from "@/lib/analyzers/types";
 import { analyzeMessageContent, analyzeSender } from "@/lib/analyzers/message";
 import { extractUrls, parseMessage } from "@/lib/text/parse";
 import { redact } from "@/lib/text/redact";
@@ -51,6 +53,36 @@ describe("content analysis", () => {
     ["You have won a prize! Claim now.", "msg_prize"],
   ])("detects %s", (text, id) => {
     expect(ids(text)).toContain(id);
+  });
+
+  describe("work through a messenger", () => {
+    it.each([
+      "Remote job, 300 euros a day. Contact us on WhatsApp.",
+      "Nebenjob von zu Hause, 200 bis 500 Euro am Tag. Melden Sie sich per Telegram.",
+      "Work from home, one hour a day, $900 a week. Message us on WhatsApp.",
+      "Videos liken, 3 Euro pro Like. Infos bei Telegram.",
+      "Receive parcels at home and forward them, $2,500 a month. WhatsApp our manager.",
+    ])("%s", (text) => {
+      const message = analyzeMessageContent(parseMessage(text));
+      expect(ids(text)).toContain("msg_job_offer");
+      // Such an offer is a call to action, also without a link or a phone number.
+      expect(ids(text)).not.toContain("msg_no_call_to_action");
+      // Alone at most suspicious; with a dangerous link it is dangerous.
+      expect(fuse([message]).verdict).toBe("suspicious");
+      const link = { layer: "links" as const, status: "ok" as const, ms: 0, signals: [signal("links", "link_dangerous", 3.2, { domain: "shop.example", score: 90 })] };
+      expect(fuse([message, link]).verdict).toBe("dangerous");
+    });
+
+    it.each([
+      "Aushilfe gesucht, 15 Euro die Stunde. Melde dich per WhatsApp bei Lena.",
+      "Minijob im Kiosk, 538 € im Monat, keine Erfahrung nötig. Bitte per WhatsApp melden.",
+      "Teilzeitjob an der Kasse, bis zu 2.400 Euro im Monat, Fragen gern per WhatsApp.",
+      "Remote job, 300 euros a day. Please apply with your CV, questions on WhatsApp.",
+      "Mietwagen, 160 Euro am Tag. Fragen gern per WhatsApp.",
+      "The painter charges 200 euros a day. I'll send his number on WhatsApp.",
+    ])("not in: %s", (text) => {
+      expect(ids(text)).not.toContain("msg_job_offer");
+    });
   });
 
   it("treats a call-back request without a phone number as harmless", () => {

@@ -109,6 +109,7 @@ export const signalsEN: Record<string, string> = {
   msg_id_copy: "The message asks for a copy of your ID.",
   msg_generic_greeting: "The greeting is impersonal, although a genuine company would know your name.",
   msg_storage_full: "The message claims your mailbox or storage is full.",
+  msg_job_offer: "The message offers work with high pay and only a messenger as contact. Scammers often use such offers to get at money or data.",
   msg_voicemail_lure: "A supposed voice message is to be accessed via a link.",
   msg_link_text_mismatch: "A link displays the address {shown} but actually leads to {real}.",
   msg_no_call_to_action: "The message contains no links and no requests for payment or data.",
