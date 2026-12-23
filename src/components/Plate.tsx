@@ -94,11 +94,10 @@ export function Band({
 }
 
 /** The closing call to action of the sub-pages: a plain form that hands the link to the scanner. */
-export function CheckCta({ t, locale }: { t: { label: string; title: string; sub: string; button: string; placeholder: string }; locale: string }) {
+export function CheckCta({ t, locale }: { t: { title: string; sub: string; button: string; placeholder: string }; locale: string }) {
   return (
     <section className="block cta-block">
       <div className="wrap center">
-        <p className="crumb">{t.label}</p>
         <h2>{t.title}</h2>
         <p className="lead">{t.sub}</p>
         <form action={`/${locale}#scanner`} method="get" className="checker big">

@@ -37,7 +37,6 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
   const g = guideBySlug(locale, slug);
   if (!g) notFound();
   const t = getDict(locale);
-  const s = t.site;
   const c = g.content[locale];
   const others = GUIDES.filter((x) => x.id !== g.id);
   const date = (iso: string) => new Date(iso).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
@@ -134,7 +133,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <CheckCta t={{ ...t.cta, label: s.ctaLabel, button: t.guides.related }} locale={locale} />
+        <CheckCta t={{ ...t.cta, button: t.guides.related }} locale={locale} />
 
         <section className="block">
           <div className="wrap">

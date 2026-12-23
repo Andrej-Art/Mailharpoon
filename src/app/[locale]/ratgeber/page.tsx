@@ -116,7 +116,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
             </div>
           </div>
         </section>
-        <CheckCta t={{ ...t.cta, label: s.ctaLabel }} locale={locale} />
+        <CheckCta t={t.cta} locale={locale} />
       </main>
       <SiteFooter t={t} locale={locale} />
     </>

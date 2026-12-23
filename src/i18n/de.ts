@@ -43,7 +43,7 @@ export const de: Dict = {
     },
     agentsWhy: "Drei Dinge sind belegt.",
     guardTitle: "Der Wächter für Claude Code",
-    agentsTitle: "Dieselbe Entscheidung für Ihren Agenten.",
+    agentsTitle: "Dieselbe Entscheidung für Ihren Agenten",
     legalLabel: "Rechtliches",
     stepLabel: "Schritt für Schritt",
     direct: { title: "Direkt", lead: "Lieber ohne Formular?", note: "Wir antworten in der Regel innerhalb weniger Tage. Hinweise auf falsche Bewertungen sind in der Beta das Wichtigste." },
@@ -51,7 +51,6 @@ export const de: Dict = {
     guidesLabel: "Anleitungen",
     guidesTitle: "Vier Ratgeber",
     faqContact: ["Ihre Frage ist nicht dabei?", "Schreiben Sie uns", ", wir antworten persönlich."],
-    ctaLabel: "Im Zweifel prüfen",
     report: {
       label: "Ergebnis",
       running: "Prüfung läuft",

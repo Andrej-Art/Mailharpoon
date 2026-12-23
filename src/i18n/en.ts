@@ -42,7 +42,7 @@ export const en = {
     },
     agentsWhy: "Three things are documented.",
     guardTitle: "The guard for Claude Code",
-    agentsTitle: "The same decision for your agent.",
+    agentsTitle: "The same decision for your agent",
     legalLabel: "Legal",
     stepLabel: "Step by step",
     direct: { title: "Direct", lead: "Rather not use a form?", note: "We usually reply within a few days. Reports of wrong ratings are the most important thing in the beta." },
@@ -50,7 +50,6 @@ export const en = {
     guidesLabel: "Guides",
     guidesTitle: "Four guides",
     faqContact: ["Your question is not here?", "Write to us", ", we answer personally."],
-    ctaLabel: "When in doubt, check",
     report: {
       label: "Result",
       running: "Checking",

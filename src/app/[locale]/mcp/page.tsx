@@ -204,7 +204,6 @@ export default async function McpPage({ params }: { params: Promise<{ locale: st
         {/* ---------- Cloud or self-hosted ---------- */}
         <section className="block">
           <div className="wrap">
-            <p className="crumb">{p.optionsTitle}</p>
             <h2>{p.optionsTitle}</h2>
             <p className="lead">{p.optionsLead}</p>
             <div className="cards3">

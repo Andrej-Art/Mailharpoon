@@ -192,7 +192,7 @@
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 300; margin: 0; }
   h1 { font-size: clamp(56px, 7vw, 108px); line-height: 0.92; font-weight: 200; }
   h1 em { font-style: normal; color: var(--color-accent); }
-  h2 { font-size: clamp(40px, 4.6vw, 64px); line-height: 0.96; margin-bottom: 22px; }
+  h2 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.06; margin-bottom: 22px; }
   h3 { font-size: 28px; font-weight: 400; line-height: 1.1; }
   p { margin: 0 0 14px; }
   img { max-width: 100%; display: block; }
@@ -373,8 +373,9 @@
   .strip.stacked .cell:last-child { border-bottom: 0; }
 
   /* ---------- Sections ---------- */
-  /* The section word: thin, uppercase, left with the text, readable as a faint fill with a stroke. */
-  .word { font-family: var(--font-display); font-weight: 200; font-size: clamp(52px, 6.5vw, 104px); line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; margin: 0 0 22px; color: color-mix(in srgb, var(--color-ink) 14%, transparent); -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 42%, transparent); user-select: none; }
+  /* The section title, built like the hero: one large word in full ink to find the section by, the sentence below it smaller and in the accent colour. */
+  .section-title { font-size: clamp(56px, 6.5vw, 100px); line-height: 1; text-transform: uppercase; margin: 0 0 40px; }
+  .section-title em { display: block; font-style: normal; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; text-transform: none; color: var(--color-accent); margin-top: 10px; }
   section.block > .wrap { position: relative; z-index: 1; }
   section.block { position: relative; padding: 72px 0 64px; border-bottom: 1px solid var(--color-hairline); overflow: hidden; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -585,7 +586,7 @@
     .strip { grid-template-columns: 1fr; }
     .strip .cell { border-right: 0; border-bottom: 1px solid var(--color-hairline); }
     .foot-cols { grid-template-columns: 1fr 1fr; }
-    .word { font-size: 44px; margin-bottom: 14px; }
+    .section-title { font-size: clamp(46px, 13.5vw, 72px); margin-bottom: 28px; }
     .band { min-height: 0; }
     .band-img img { object-position: 70% 50%; }
     .band-text { padding-top: 56px; padding-bottom: 84px; }
