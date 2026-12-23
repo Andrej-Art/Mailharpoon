@@ -30,6 +30,8 @@ export interface ParsedMessage {
   subject: string | null;
   from: Address | null;
   replyTo: Address | null;
+  /** The domains of all addresses an answer goes to; null when one of them could not be read. */
+  replyDomains: string[] | null;
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
@@ -80,6 +82,22 @@ export function parseAddress(raw: string | undefined): Address | null {
   if (!m) return null;
   const address = m[1].toLowerCase().replace(/^mailto:/, "");
   return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
+}
+
+/** The domain of every address in the given headers, as it is looked up; null when one of them could not be read. */
+function allDomains(headers: string[]): string[] | null {
+  const domains: string[] = [];
+  for (const header of headers) {
+    if (header.length > 2000) return null;
+    // A comma in quotes belongs to a name.
+    for (const one of header.match(/(?:"(?:\\.|[^"\\])*"|[^",]|")+/g) ?? [""]) {
+      const domain = parseAddress(one)?.domain.replace(/\.+$/, "");
+      // More than one "@": a second address without a comma, or a name that looks like one.
+      if (!domain || decodeEncodedWords(one).split("@").length !== 2 || !URL.canParse(`https://${domain}`)) return null;
+      domains.push(new URL(`https://${domain}`).hostname);
+    }
+  }
+  return domains;
 }
 
 /** "Header: value" lines, also those that go on in the next line, by lower-case name; and the lines that are no header. */
@@ -494,6 +512,7 @@ export function parseMessage(raw: string): ParsedMessage {
       subject: h.get("subject") ? decodeEncodedWords(h.get("subject")![0]).trim() : null,
       from: parseAddress(h.get("from")?.[0]),
       replyTo: parseAddress(h.get("reply-to")?.[0]),
+      replyDomains: allDomains(h.get("reply-to") ?? []),
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),
@@ -540,6 +559,7 @@ function emptyText(body: string, found: LinkRef[]): ParsedMessage {
     subject: null,
     from: null,
     replyTo: null,
+    replyDomains: [],
     returnPath: null,
     auth: { spf: null, dkim: null, dmarc: null },
     body: body.slice(0, MAX_SCAN_CHARS),

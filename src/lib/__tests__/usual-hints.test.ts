@@ -30,7 +30,42 @@ describe("hints that are usual in newsletters", () => {
   });
 
   it("nor does the wording model make it dangerous", () => {
-    expect(rate(TEXT, { more: [UNKNOWN, layer("wording", "wording_model", 2)] }).verdict).toBe("suspicious");
+    expect(rate("Test text https://shop.example/", { more: [UNKNOWN, layer("wording", "wording_model", 2)] }).verdict).toBe("suspicious");
+  });
+
+  it("nor does an AI model that is not sure", () => {
+    expect(rate("Dear customer, test text. https://shop.example/", { more: [UNKNOWN, layer("ai", "ai_suspicious", 0.99)] }).verdict).toBe("suspicious");
+  });
+
+  it("never lower the verdict that a message has without them", () => {
+    const text = `${TEXT} Call us now: 0800 123 4567`;
+    for (const headers of ["", SUPPORT, HEADERS]) expect(rate(text, { headers }).verdict, headers).toBe("dangerous");
+    const wording = layer("wording", "wording_model", 2);
+    for (const headers of ["", HEADERS]) expect(rate(TEXT, { headers, more: [UNKNOWN, wording] }).verdict, headers).toBe("dangerous");
+  });
+
+  it.each([
+    ...["outlook.de", "hotmail.de", "live.de", "yahoo.de", "aol.de", "gmx.at", "gmx.com", "mail.com", "tutanota.com", "tuta.com", "zohomail.eu", "GMAIL.com", "gmail.com.", "paypa1.com", "service.paypa1.com"].map((x) => `Reply-To: <help@${x}>`),
+    "Reply-To: <help@support.example.org>, <shop.help@gmail.com>",
+    'Reply-To: "Help, Shop" <help@support.example.org>, shop.help@gmail.com',
+    "Reply-To: <help@support.example.org>\nReply-To: <shop.help@gmail.com>",
+    "Reply-To: <help@support.example.org>\n <shop.help@gmail.com>",
+    "Reply-To: <help@support.example.org>; <shop.help@gmail.com>",
+    "Reply-To: <help@support.example.org>, unreadable",
+    "Reply-To: =?utf-8?Q?shop.help=40gmail.com?= <help@support.example.org>",
+    `Reply-To: ${'"\\'.repeat(45_000)} <help@support.example.org>`,
+  ])("do not limit the verdict when an answer goes elsewhere: %.80s", (reply) => {
+    const t0 = performance.now();
+    const m = parseMessage(`Return-Path: <a@mailings.example.net>\n${reply}\nFrom: Shop <service@shop.example>\nTo: b@example.com\nSubject: News\n\n${TEXT}`);
+    const sender = analyzeSender(m, [])!;
+    expect(sender.signals.length).toBeGreaterThan(0);
+    expect(sender.signals.some((x) => x.usual)).toBe(false);
+    if (sender.signals.some((x) => x.id === "sender_reply_to_mismatch")) expect(fuse([analyzeMessageContent(m), sender, UNKNOWN]).verdict).toBe("dangerous");
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
+
+  it("limit it when all answers go to companies", () => {
+    for (const reply of ['"Help, Shop" <help@support.example.org>, <news@other.example.net>', "help@support.example.org."]) expect(rate(TEXT, { headers: `Return-Path: <a@mailings.example.net>\nReply-To: ${reply}\n` }).verdict, reply).toBe("suspicious");
   });
 
   it("an AI model that finds it harmless does not lift the limit", () => {
@@ -46,7 +81,7 @@ describe("hints that are usual in newsletters", () => {
     ["a company in the sender's name", TEXT, { from: "PayPal <service@shop.example>" }],
     ["a sender address that imitates a company", TEXT, { from: "Shop <service@paypa1.com>" }],
     ["a company named in the text", `${TEXT} PayPal`, {}],
-    ["an AI model that finds it dangerous", TEXT, { more: [UNKNOWN, layer("ai", "ai_phishing", 1)] }],
+    ["an AI model that finds it dangerous", "Dear customer, test text. https://shop.example/", { more: [UNKNOWN, layer("ai", "ai_phishing", 1)] }],
   ])("do not limit the verdict next to %s", (_, text, options) => {
     expect(rate(text, options).verdict).toBe("dangerous");
   });

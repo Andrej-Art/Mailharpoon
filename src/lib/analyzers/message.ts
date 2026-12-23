@@ -47,6 +47,17 @@ const FREEMAIL = new Set([
   "gmx.de", "gmx.net", "web.de", "t-online.de", "freenet.de", "mail.de", "posteo.de", "proton.me", "protonmail.com", "yandex.ru", "mail.ru",
 ]);
 
+/** Free mailboxes for the question who answers an email. Longer than FREEMAIL, which decides on weights. */
+const FREE_MAILBOXES = new Set([
+  ...FREEMAIL,
+  "outlook.de", "outlook.fr", "outlook.es", "outlook.it", "outlook.at", "hotmail.de", "hotmail.fr", "hotmail.it", "hotmail.es", "hotmail.co.uk",
+  "live.de", "live.fr", "live.nl", "live.co.uk", "msn.com", "yahoo.de", "yahoo.fr", "yahoo.it", "yahoo.es", "yahoo.co.uk", "ymail.com", "rocketmail.com",
+  "aol.de", "mac.com", "gmx.at", "gmx.ch", "gmx.com", "email.de", "arcor.de", "mailbox.org", "mail.com", "email.com",
+  "tutanota.com", "tutanota.de", "tuta.com", "tuta.io", "tutamail.com", "pm.me", "protonmail.ch", "zohomail.com", "zohomail.eu", "zoho.com",
+  "fastmail.com", "yandex.com", "ya.ru", "bk.ru", "inbox.ru", "list.ru", "bluewin.ch", "aon.at", "chello.at", "orange.fr", "laposte.net", "free.fr",
+  "libero.it", "wp.pl", "o2.pl", "onet.pl", "interia.pl", "seznam.cz", "btinternet.com", "comcast.net", "qq.com", "163.com", "126.com",
+]);
+
 const reg = (domain: string) => parseDomain(domain, { allowPrivateDomains: true }).domain ?? domain;
 
 export interface MessageData {
@@ -121,6 +132,15 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
   };
 }
 
+/** What shows that a domain imitates a company (paypa1-service.com), by the brand checks for links. */
+function imitation(domain: string): Signal[] {
+  try {
+    return analyzeBrand(parseTarget(`https://${domain}`)).signals.filter((x) => x.weight > 0 && ["homoglyph", "typosquat", "mixed_script"].includes(x.id));
+  } catch {
+    return [];
+  }
+}
+
 /** Sender checks: only meaningful when the user pasted an email with a sender. */
 export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerResult | null {
   if (!m.from) return null;
@@ -137,12 +157,11 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (dmarc === "fail") s.push(signal(S, "sender_dmarc_fail", 2.6));
   else if (spf === "fail" || spf === "softfail" || dkim === "fail") s.push(signal(S, "sender_auth_fail", 1.6, { spf: spf ?? "-", dkim: dkim ?? "-" }));
 
-  if (m.replyTo && reg(m.replyTo.domain) !== domain) {
-    // Companies let another one answer their emails; an answer that goes to a free mailbox is something else.
-    const usual = FREEMAIL.has(m.replyTo.domain) ? {} : { usual: true as const };
-    s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
-  }
-  if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), usual: true });
+  // Companies let others send and answer their emails. An answer that goes to a free mailbox, to a domain that imitates a
+  // company or to an address that cannot be read is something else.
+  const usual = m.replyDomains?.every((d) => !FREE_MAILBOXES.has(d) && !FREE_MAILBOXES.has(reg(d)) && !imitation(d).length) ? { usual: true as const } : {};
+  if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
+  if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual });
 
   // Display name or content claims a brand, but the address belongs to someone else.
   const nameBrands = brandsIn(m.from.name);
@@ -156,13 +175,7 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (freemail && brand) s.push(signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }));
 
   // Lookalike sender domains (paypa1-service.com) – reuse the URL brand checks.
-  if (!freemail) {
-    try {
-      for (const x of analyzeBrand(parseTarget(`https://${m.from.domain}`)).signals) {
-        if (x.weight > 0 && ["homoglyph", "typosquat", "mixed_script"].includes(x.id)) s.push({ ...x, layer: S });
-      }
-    } catch {}
-  }
+  if (!freemail) s.push(...imitation(m.from.domain).map((x) => ({ ...x, layer: S })));
 
   return {
     layer: S,

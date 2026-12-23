@@ -126,19 +126,24 @@ function candidateSignals(signals: Signal[]): Signal[] {
 }
 
 // Newsletters and orders are often sent by a mailing service and answered by a support company, and say "Dear customer" or
-// "only today". A message with nothing else against it is "suspicious" at most. The wording model is no other evidence: it
-// does not make a message "dangerous" either.
-const WEAK_RULE = 1;
+// "only today". A message that is "dangerous" only with such addresses, and has nothing stronger against it, is
+// "suspicious". Stronger is a text rule or a finding of the AI model that weighs at least STRONG, and any other evidence but
+// the wording model.
+const STRONG = 1;
 
-function onlyUsual(signals: Signal[]): boolean {
-  return signals.every((s) => s.weight <= 0 || s.usual || s.layer === "wording" || (s.layer === "message" && s.weight < WEAK_RULE));
+/** The layers without the addresses that are usual in newsletters, when the message has nothing stronger against it. */
+function withoutUsual(layers: LayerResult[]): LayerResult[] | null {
+  const against = layers.flatMap((l) => l.signals).filter((s) => s.weight > 0);
+  const weak = (s: Signal) => s.usual || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG);
+  if (!against.some((s) => s.usual) || !against.every(weak)) return null;
+  return layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !s.usual) }));
 }
 
 export interface FuseOptions {
   /** The rule currently tested alongside the live one in the weekly evaluation. */
   candidate?: boolean;
   requireConfirmation?: boolean;
-  /** Set to false for the verdict that hints usual in newsletters would give without their limit (onlyUsual). */
+  /** Set to false for the verdict that hints usual in newsletters would give without their limit (withoutUsual). */
   limitUsual?: boolean;
 }
 
@@ -168,7 +173,11 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
   }
 
-  if (opts.limitUsual !== false && probability >= 0.7 && !malicious && onlyUsual(signals)) probability = CAPPED;
+  if (opts.limitUsual !== false && probability >= 0.7 && !malicious) {
+    // Without these addresses it may be "dangerous" as well: then it stays so, since another hint never lowers a verdict.
+    const rest = withoutUsual(layers);
+    if (rest && fuse(rest, opts).verdict !== "dangerous") probability = CAPPED;
+  }
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
   const ok = layers.filter((l) => l.status === "ok").map((l) => l.layer);
