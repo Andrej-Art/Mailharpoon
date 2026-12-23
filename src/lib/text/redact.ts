@@ -24,7 +24,9 @@ export function redact(text: string): string {
   return out;
 }
 
-// The model reads the first 6,000 characters (ai.ts). More is redacted, so no number is cut before it is recognised.
+/** The model reads this many characters of the redacted message (ai.ts). */
+export const MODEL_CHARS = 6_000;
+// More is redacted, so no number is cut before it is recognised.
 const MAX_FOR_MODEL = 8_000;
 const CUT_EDGE = 200;
 
@@ -33,3 +35,6 @@ export function redactForModel(text: string): string {
   if (text.length <= MAX_FOR_MODEL) return redact(text);
   return redact(text.slice(0, MAX_FOR_MODEL)).slice(0, -CUT_EDGE);
 }
+
+/** Whether the model sees all of the message, given its text before redaction. */
+export const seenInFull = (text: string): boolean => text.length <= MAX_FOR_MODEL && redact(text).length <= MODEL_CHARS;
