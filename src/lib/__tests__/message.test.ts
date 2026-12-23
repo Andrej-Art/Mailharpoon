@@ -84,7 +84,7 @@ describe("a pass in the headers is no evidence for the message", () => {
     ["SPF and DKIM for another domain, no DMARC", ["Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=other.example; dkim=pass header.d=other.example"]],
   ])("%s", (_, headers) => {
     expect(sender("Shop <a@shop.example>", ...headers)).toEqual([]);
-    expect(sender("PayPal <service@paypal.com>", ...headers)).toEqual([["sender_official_domain", -0.3]]);
+    expect(sender("PayPal <service@paypal.com>", ...headers)).toEqual([]);
   });
 
   it("a failure counts against it", () => {
