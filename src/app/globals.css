@@ -157,6 +157,8 @@
 @keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes scan { to { top: 100%; } }
+@keyframes reach { 0%, 6% { transform: translate(-67.41%, 60.87%); } 38%, 86% { transform: none; } 100% { transform: translate(-67.41%, 60.87%); } }
+@keyframes letter { 0%, 38% { opacity: 0; } 44%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
 @keyframes eyelid { 0%, 91% { clip-path: inset(0 0 100% 0); } 94%, 95.5% { clip-path: inset(0 0 0 0); } 99%, 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes fill { from { width: 0; } to { width: 100%; } }
@@ -313,6 +315,12 @@
   /* The blinking eye: the closed-eye plate, cropped to the eye, revealed top-down and hidden bottom-up. The box is the eye in the 1344 x 756 plate (x 545-805, y 285-475). */
   .plate-img .lid { position: absolute; left: 40.55%; top: 37.7%; width: 19.35%; height: 25.13%; overflow: hidden; z-index: 1; clip-path: inset(0 0 100% 0); animation: eyelid 4.6s cubic-bezier(.4, 0, .2, 1) infinite; }
   .plate-img .lid img { position: absolute; left: -209.62%; top: -150%; width: 516.92%; height: auto; max-width: none; object-fit: unset; }
+  /* The magnifier scene on the checks plate: the hand travels in from the bottom left, then the opened letter and the hook under the glass fade in. */
+  .plate-img .open, .plate-img .lens, .plate-img .hand { position: absolute; display: block; z-index: 1; }
+  .plate-img .open { left: 28.1875%; top: 10.111%; width: 35.25%; height: 68.222%; opacity: 0; animation: letter 12s linear infinite; }
+  .plate-img .lens { left: 38.0625%; top: 27.111%; width: 17%; height: 30.222%; opacity: 0; animation: letter 12s linear infinite; }
+  .plate-img .hand { left: 35.9375%; top: 23.333%; width: 50.4375%; height: 69%; transform: translate(-67.41%, 60.87%); animation: reach 12s cubic-bezier(.45, 0, .2, 1) infinite; }
+  .plate-img .open img, .plate-img .lens img, .plate-img .hand img { object-fit: fill; }
   .plate-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); mix-blend-mode: multiply; }
 
   /* ---------- Decision strip ---------- */
@@ -607,7 +615,10 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .plate-img .lid { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .plate-img .lid, .plate-img .open, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
+  .plate-img .hand { transform: none !important; }
+  .plate-img .lens { opacity: 1 !important; }
+  .plate-img .open { opacity: 0 !important; }
   .slider.playing .progress i { animation: none !important; width: 100%; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -20,6 +20,31 @@ export function Plate({ src, width, height, ratio = "16 / 9", className = "", li
   );
 }
 
+/**
+ * The checks plate as a small scene. The plate has the hand painted out; the hand with the magnifier
+ * is a cut-out that comes in from the bottom left. When the lens reaches the envelope, the opened
+ * letter and the hook under the glass fade in, hold, and fade out before the hand withdraws (see
+ * .plate-img .hand). With reduced motion the scene stands still as the original collage.
+ */
+export function MagnifierPlate({ className = "" }: { className?: string }) {
+  return (
+    <figure className={`plate ${className}`}>
+      <div className="plate-img" style={{ aspectRatio: "16 / 9" }}>
+        <Image src="/collage/checks-base.png" alt="" width={1600} height={900} sizes="(max-width: 960px) 100vw, 560px" />
+        <span className="open" aria-hidden>
+          <Image src="/collage/checks-open.png" alt="" width={564} height={614} sizes="(max-width: 960px) 36vw, 200px" />
+        </span>
+        <span className="lens" aria-hidden>
+          <Image src="/collage/checks-lens.png" alt="" width={272} height={272} sizes="(max-width: 960px) 18vw, 100px" />
+        </span>
+        <span className="hand" aria-hidden>
+          <Image src="/collage/checks-hand.png" alt="" width={807} height={621} sizes="(max-width: 960px) 51vw, 290px" />
+        </span>
+      </div>
+    </figure>
+  );
+}
+
 /** The banner band at the top of a sub-page: collage, crumb, title with the pink second line, lead. */
 export function Band({
   image,
