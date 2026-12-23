@@ -137,8 +137,12 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (dmarc === "fail") s.push(signal(S, "sender_dmarc_fail", 2.6));
   else if (spf === "fail" || spf === "softfail" || dkim === "fail") s.push(signal(S, "sender_auth_fail", 1.6, { spf: spf ?? "-", dkim: dkim ?? "-" }));
 
-  if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push(signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }));
-  if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push(signal(S, "sender_return_path_mismatch", 0.4));
+  if (m.replyTo && reg(m.replyTo.domain) !== domain) {
+    // Companies let another one answer their emails; an answer that goes to a free mailbox is something else.
+    const usual = FREEMAIL.has(m.replyTo.domain) ? {} : { usual: true as const };
+    s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
+  }
+  if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), usual: true });
 
   // Display name or content claims a brand, but the address belongs to someone else.
   const nameBrands = brandsIn(m.from.name);

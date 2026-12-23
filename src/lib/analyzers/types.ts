@@ -17,6 +17,8 @@ export interface Signal {
   override?: "malicious" | "benign";
   /** Set on signals that rest on a Google Web Risk match (src/lib/webrisk-advisory.ts). */
   basis?: "webrisk";
+  /** Also usual in harmless newsletters and orders: does not make a message "dangerous" by itself (onlyUsual in fusion.ts). */
+  usual?: true;
 }
 
 export interface LayerResult<T = unknown> {

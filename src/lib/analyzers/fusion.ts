@@ -125,6 +125,15 @@ function candidateSignals(signals: Signal[]): Signal[] {
   return quietPlatformPage(weighted, signals);
 }
 
+// Newsletters and orders are often sent by a mailing service and answered by a support company, and say "Dear customer" or
+// "only today". A message with nothing else against it is "suspicious" at most. The wording model is no other evidence: it
+// does not make a message "dangerous" either.
+const WEAK_RULE = 1;
+
+function onlyUsual(signals: Signal[]): boolean {
+  return signals.every((s) => s.weight <= 0 || s.usual || s.layer === "wording" || (s.layer === "message" && s.weight < WEAK_RULE));
+}
+
 export interface FuseOptions {
   /** The rule currently tested alongside the live one in the weekly evaluation. */
   candidate?: boolean;
@@ -156,6 +165,8 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     const wording = Math.max(-4, Math.min(4.5, perLayer.get("wording") ?? 0));
     if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
   }
+
+  if (probability >= 0.7 && !malicious && onlyUsual(signals)) probability = CAPPED;
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
   const ok = layers.filter((l) => l.status === "ok").map((l) => l.layer);
