@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-23T10:37:43.229Z",
+ "updated": "2026-12-23T19:59:56.757Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -11498,6 +11498,296 @@
    "headline_en": "Security vulnerability discovered in Starface telephone systems",
    "summary_en": "A security flaw in Starface software allows unauthorized access to telephone systems. This primarily affects administrators and businesses, making it less relevant for private individuals.",
    "at": "2026-12-23T10:37:43.223Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "W3C setzt alle Passwörter nach Datenpanne zurück",
+   "summary_de": "Nach einem Hackerangriff auf das World Wide Web Consortium wurden interne Datenbanken und E-Mails gestohlen. Die Organisation hat vorsorglich alle Kontopasswörter zurückgesetzt.",
+   "headline_en": "W3C resets all passwords after security breach",
+   "summary_en": "The World Wide Web Consortium reset all account passwords following a hack that exposed internal databases and emails. Users should be cautious of potential phishing attempts.",
+   "at": "2026-12-23T19:10:56.882Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Kreditkartendaten bei DigiCert und Barnes & Noble gestohlen",
+   "summary_de": "Hacker haben bösartigen Code in Drittanbieter-Skripte eingeschleust, um Zahlungsdaten auf den Webseiten von DigiCert und Barnes & Noble abzugreifen. Achten Sie bei Zahlungen auf ungewöhnliche Weiterleitungen.",
+   "headline_en": "Credit card data stolen from DigiCert and Barnes & Noble sites",
+   "summary_en": "Hackers injected malicious code into third-party scripts to steal payment card data from the checkout pages of DigiCert and Barnes & Noble. Be cautious when entering payment details.",
+   "at": "2026-12-23T19:12:52.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware stiehlt WhatsApp-Sitzungen und Passwörter",
+   "summary_de": "Eine neue Schadsoftware stiehlt WhatsApp-Web-Sitzungen, Browser-Cookies und gespeicherte Passwörter. Betroffene Konten werden genutzt, um gefälschte Rechnungen an Kunden zu senden.",
+   "headline_en": "Malware steals WhatsApp sessions and saved passwords",
+   "summary_en": "New malware is stealing WhatsApp Web sessions, browser cookies, and saved passwords. Attackers use these hijacked accounts to send fake invoices to customers.",
+   "at": "2026-12-23T19:14:42.868Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/fidelity-uk-investment-platform-data-breach": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Investmentplattform Fidelity International",
+   "summary_de": "Die britische Investmentplattform Fidelity International meldet eine Datenschutzverletzung. Nutzer sollten auf verdächtige Anfragen zu ihren Kontodaten achten.",
+   "headline_en": "Data breach reported at investment platform Fidelity International",
+   "summary_en": "The British investment platform Fidelity International has reported a data breach. Users should be cautious of suspicious requests regarding their account details.",
+   "at": "2026-12-23T19:16:28.165Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117836531989639469": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Volksbank zur AGB-Aktualisierung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails der Volksbank, um Kunden zur Bestätigung neuer AGB zu bewegen. Klicken Sie nicht auf Links in solchen Nachrichten und nutzen Sie stattdessen die offiziellen Kanäle Ihrer Bank.",
+   "headline_en": "Phishing email in the name of Volksbank regarding AGB update",
+   "summary_en": "Fraudsters are sending fake emails from Volksbank asking customers to confirm new terms and conditions. Do not click on links in such emails and use your bank's official channels instead.",
+   "at": "2026-12-23T19:18:48.569Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in MongoDB Ops Manager ermöglicht Passwort-Zurücksetzung",
+   "summary_de": "Eine Sicherheitslücke erlaubt es unbefugten Personen, Administrator-Passwörter in MongoDB Ops Manager zurückzusetzen. Dies betrifft vor allem Systeme mit aktiver Selbstregistrierung.",
+   "headline_en": "Security Flaw in MongoDB Ops Manager Allows Password Resets",
+   "summary_en": "A critical vulnerability allows unauthenticated attackers to reset administrator passwords in MongoDB Ops Manager. It affects installations where self-registration is enabled.",
+   "at": "2026-12-23T19:20:38.461Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/cyberangriffe/shinyhunters-auftragsmord-google-forscher-337438.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Hacker-Gruppe ShinyHunters im Fokus von Sicherheitsvorfall",
+   "summary_de": "Ein mutmaßlicher Hacker soll einen Angriff gegen einen Sicherheitsforscher von Google geplant haben. Dieser Vorfall betrifft primär Fachleute aus der IT-Sicherheit.",
+   "headline_en": "Hacker group ShinyHunters targeted in security incident",
+   "summary_en": "A suspected hacker allegedly planned an attack against a Google security researcher. This incident primarily affects IT security professionals.",
+   "at": "2026-12-23T19:22:15.030Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in Grafana-Software behoben",
+   "summary_de": "Eine kritische Sicherheitslücke in der Monitoring-Software Grafana wurde geschlossen. Die Schwachstelle ermöglichte es Benutzern mit eingeschränkten Rechten, Schadcode auszuführen.",
+   "headline_en": "Security Flaw in Grafana Software Patched",
+   "summary_en": "A critical vulnerability in the Grafana monitoring software has been patched. The flaw could have allowed users with limited permissions to execute arbitrary code on the server.",
+   "at": "2026-12-23T19:24:00.039Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware auf Gaming- und Software-Websites verbreitet",
+   "summary_de": "Angreifer haben durch KI-Unterstützung fünf Download-Seiten kompromittiert. Nutzer können beim Herunterladen von Spielen oder Software Schadsoftware erhalten, die Fernzugriff auf den PC ermöglicht.",
+   "headline_en": "Malware spread on gaming and software download websites",
+   "summary_en": "Attackers used AI tools to compromise five download sites. Users risk downloading malware that grants remote access to their computers when trying to get games or software.",
+   "at": "2026-12-23T19:25:42.384Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Auslieferung eines mutmaßlichen Betrugsbosses aus Japan",
+   "summary_de": "Ein mutmaßlicher Anführer der Betrugsindustrie in Südostasien wurde aus Japan in die USA ausgeliefert. Er soll dort vor Gericht wegen seiner Beteiligung an großangelegten Betrugsaktivitäten angeklagt werden.",
+   "headline_en": "Suspected Scam Boss Extradited from Japan to the US",
+   "summary_en": "A suspected leader of the scamming industry in Southeast Asia was extradited from Japan to the United States. He faces charges related to his involvement in large-scale fraud operations.",
+   "at": "2026-12-23T19:27:35.461Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Netzwerkgeräten von Fortinet, Cisco und anderen",
+   "summary_de": "InfraTrust warnt vor Sicherheitslücken in Netzwerkgeräten bekannter Hersteller. Angreifer nutzen zunehmend KI-gestützte Methoden, um diese Schwachstellen auszunutzen.",
+   "headline_en": "Security Flaws in Network Devices from Fortinet, Cisco, and Others",
+   "summary_en": "InfraTrust warns of vulnerabilities in network appliances from major manufacturers. Attackers are increasingly using AI-powered methods to exploit these flaws.",
+   "at": "2026-12-23T19:29:12.182Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Buchhaltungssoftware Cegid gefährdet Bankdaten",
+   "summary_de": "Ein Hackerangriff auf die Softwarefirma Cegid könnte Daten von 750.000 Kunden betreffen. Nutzer sollten auf verdächtige Aktivitäten oder Anfragen bezüglich ihrer Bankkonten achten.",
+   "headline_en": "Cyberattack on accounting software Cegid risks bank account data",
+   "summary_en": "A cyberattack on the software company Cegid may affect data from 750,000 customers. Users should watch out for suspicious activity or inquiries regarding their bank accounts.",
+   "at": "2026-12-23T19:30:52.749Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/toniebox-amazon-marken-doppelgaenger-fake-shops/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Warnung vor Fake-Shops von Toniebox, Amazon und Fisher-Price",
+   "summary_de": "Im Internet entstehen ständig gefälschte Webseiten bekannter Marken. Achten Sie auf unseriöse Angebote und prüfen Sie die Shop-Details, um Betrug zu vermeiden.",
+   "headline_en": "Warning: Fake shops for Toniebox, Amazon and Fisher-Price",
+   "summary_en": "Fake websites for well-known brands are being created constantly. Check shop details and be wary of suspicious offers to avoid falling victim to scams.",
+   "at": "2026-12-23T19:32:31.470Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kennzeichen-alf-verboten-facebook-clickbait-pinneberg/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Warnung vor Kennzeichen-Verbot auf Facebook",
+   "summary_de": "Ein Facebook-Beitrag verbreitet falsche Informationen über ein angebliches Verbot des Kennzeichens ALF. Nutzer sollten vorsichtig sein, da solche Beiträge oft nur Klicks generieren.",
+   "headline_en": "False Warning About License Plate Ban on Facebook",
+   "summary_en": "A Facebook post spreads misinformation about a supposed ban on the ALF license plate. Users should be cautious as such posts are often designed to generate clicks.",
+   "at": "2026-12-23T19:34:15.057Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei dem Spiele-Marktplatz itch.io",
+   "summary_de": "Bei dem Spiele-Marktplatz itch.io wurden Daten von Konten gestohlen, die vor April 2015 registriert wurden. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Data breach at game marketplace itch.io",
+   "summary_en": "The game marketplace itch.io reported a data breach affecting accounts registered before April 2015. Users should monitor their accounts for any suspicious activity.",
+   "at": "2026-12-23T19:35:46.331Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/job-interview-binances-6-3-billion-crypto-heist": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Fake-Jobangebot führt zu Diebstahl von 6 Milliarden Dollar",
+   "summary_de": "Ein Software-Entwickler wurde durch ein gefälschtes Vorstellungsgespräch dazu verleitet, Code zu schreiben. Diese Daten halfen Hackern aus Nordkorea, über 6 Milliarden Dollar zu stehlen.",
+   "headline_en": "Fake Job Interview Leads to $6.3 Billion Crypto Heist",
+   "summary_en": "A software engineer was tricked into a fake job interview where they performed a coding test. This allowed North Korean hackers to steal over $6.3 billion in cryptocurrency.",
+   "at": "2026-12-23T19:37:38.084Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in DNSSEC betrifft DNS-Resolver",
+   "summary_de": "Eine Schwachstelle in der DNSSEC-Validierung ermöglicht es Angreifern, gefälschte Antworten von DNS-Resolvern auszugeben. Diese Sicherheitslücke betrifft primär technische Infrastrukturen und DNS-Server.",
+   "headline_en": "DNSSEC Flaw Affects Major DNS Resolvers",
+   "summary_en": "A flaw in DNSSEC validation allows attackers to trick DNS resolvers into providing forged answers for nonexistent names. This issue primarily affects technical infrastructure and DNS servers.",
+   "at": "2026-12-23T19:39:19.042Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/android-tablets-bsi-keenadu-warnmeldung/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Warnung vor Schadsoftware auf Android-Tablets",
+   "summary_de": "Das BSI warnt vor der Schadsoftware Keenadu auf Android-Geräten. Betroffene Nutzer sollten auf die rote Warnmeldung achten und entsprechende Sicherheitsmaßnahmen ergreifen.",
+   "headline_en": "Warning about malware on Android tablets",
+   "summary_en": "The BSI warns about Keenadu malware on Android devices. Affected users should pay attention to the red warning message and take appropriate security measures.",
+   "at": "2026-12-23T19:40:49.737Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Über 500 Sicherheitslücken im Linux-Kernel gemeldet",
+   "summary_de": "Das Linux-Kernel-Projekt hat über 500 neue Sicherheitslücken gleichzeitig veröffentlicht. Diese betreffen primär IT-Systeme und werden durch aktuelle Kernel-Updates behoben.",
+   "headline_en": "Over 500 Linux Kernel Vulnerabilities Reported in One Day",
+   "summary_en": "The Linux kernel project announced over 500 new vulnerabilities in a single day. These primarily affect IT systems and are addressed in the latest stable kernel updates.",
+   "at": "2026-12-23T19:42:36.811Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Redis bestätigt unbefugten Zugriff durch gestohlene Zugangsdaten",
+   "summary_de": "Nach einem Sicherheitsvorfall bei Redis wurden gestohlene Zugangsdaten für unbefugte Zugriffe genutzt. Das Unternehmen hat den Zugriff eingeschränkt und untersucht den Vorfall weiterhin.",
+   "headline_en": "Redis confirms unauthorized access via stolen credentials",
+   "summary_en": "Redis confirmed that stolen credentials from a recent breach were used to gain unauthorized access. The company has restricted the access and is continuing its investigation.",
+   "at": "2026-12-23T19:44:20.959Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Apple behebt Sicherheitslücke in iPhones und Macs",
+   "summary_de": "Apple hat Sicherheitsupdates für iPhone, iPad und Mac veröffentlicht. Installieren Sie die neuesten Updates sofort, um sich vor gezielten Angriffen über eine Sicherheitslücke zu schützen.",
+   "headline_en": "Apple fixes security flaw in iPhones and Macs",
+   "summary_en": "Apple has released security updates for iPhone, iPad, and Mac devices. Install the latest updates immediately to protect yourself against targeted attacks exploiting a security flaw.",
+   "at": "2026-12-23T19:45:54.960Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/iOS-26-Offenbar-Ende-der-Sicherheitsupdates-Umzug-auf-iOS-27-noetig-11570625.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdates für ältere iOS-Versionen werden eingestellt",
+   "summary_de": "Apple wird die Sicherheitsaktualisierungen für das aktuelle iOS 26 offenbar nicht weiter pflegen. Nutzer sollten daher auf die neueste Version aktualisieren, um geschützt zu bleiben.",
+   "headline_en": "Security updates for older iOS versions to be discontinued",
+   "summary_en": "Apple will reportedly stop providing security updates for the current iOS 26. Users should update to the latest version to ensure their devices remain secure.",
+   "at": "2026-12-23T19:47:28.825Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Betrugsmasche: IT-Support fordert Fernzugriff via Microsoft Teams",
+   "summary_de": "Angreifer geben sich als IT-Support aus und fordern Nutzer auf, Codes für Fernzugriffstools wie Quick Assist preiszugeben. Seien Sie vorsichtig bei dringenden Anfragen von vermeintlichen Technikern.",
+   "headline_en": "Scam Alert: Fake IT Support requests remote access via Microsoft Teams",
+   "summary_en": "Attackers pose as IT support to trick users into sharing codes for remote access tools like Quick Assist. Be cautious of urgent requests from people claiming to be technical staff.",
+   "at": "2026-12-23T19:49:26.114Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Hacker-Angriff auf Nachrichtenportale zur Diebstahl von iPhone-Daten",
+   "summary_de": "Hacker nutzen Sicherheitslücken auf verschiedenen Nachrichten-Websites, um iPhone-Passwörter, Nachrichten und Krypto-Wallets zu stehlen. Besuchen Sie diese Seiten vorsichtig und achten Sie auf ungewöhnliche Abfragen.",
+   "headline_en": "Hackers Attack News Sites to Steal iPhone Passwords and Crypto Wallets",
+   "summary_en": "Hackers are exploiting vulnerabilities on several news websites to steal iPhone passwords, messages, and crypto wallets. Be cautious when visiting these sites and watch for unusual prompts.",
+   "at": "2026-12-23T19:51:20.511Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Voya Financial betrifft Finanzberater",
+   "summary_de": "Der US-Finanzdienstleister Voya Financial gab bekannt, dass Angreifer persönliche Daten von tausenden Finanzberatern gestohlen haben. Da dies primär Berater betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Data breach at Voya Financial affects financial advisors",
+   "summary_en": "American financial services company Voya Financial disclosed that attackers stole personal information from thousands of financial advisors. This primarily affects professionals rather than private individuals.",
+   "at": "2026-12-23T19:52:56.969Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/facebook-fanpages-der-bfdi-gibt-sich-mit-dem-status-quo-zufrieden/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "BfDI und Bundespresseamt schließen Vergleich zu Facebook-Fanpage ab",
+   "summary_de": "Der Bundesdatenschutzbeauftragte und das Bundespresseamt haben einen Vergleich bezüglich der Facebook-Seite der Bundesregierung geschlossen. Die Vereinbarung schafft jedoch keine neue Rechtsklarheit für die Nutzer.",
+   "headline_en": "BfDI and Federal Press Office reach settlement on Facebook fan page",
+   "summary_en": "The Federal Data Protection Commissioner and the Federal Press Office reached a settlement regarding the government's Facebook page. The agreement does not provide new legal clarity for users.",
+   "at": "2026-12-23T19:54:51.765Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/facebook-violetter-daumen-super-like/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Facebook führt kostenpflichtiges Super-Like ein",
+   "summary_de": "Ein violetter Daumen als Reaktion auf Beiträge gehört zum kostenpflichtigen Facebook Plus Abo. Ein langes Drücken der Like-Taste aktiviert diese Funktion nicht kostenlos.",
+   "headline_en": "Facebook introduces paid Super-Like reaction",
+   "summary_en": "A purple thumb reaction on Facebook posts is part of the paid Facebook Plus subscription. Long-pressing the like button does not activate this feature for free.",
+   "at": "2026-12-23T19:56:24.804Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei ScyllaDB durch gestohlene Zugangsdaten",
+   "summary_de": "Ein Angreifer verschaffte sich erneut Zugang zum Cloud-Dienst von ScyllaDB, indem er gestohlene Zugangsdaten nutzte. Diese Daten waren zwar bereits gelöscht, wurden aber von den Diensten noch akzeptiert.",
+   "headline_en": "ScyllaDB Cloud Breach via Stolen Credentials",
+   "summary_en": "An attacker regained access to ScyllaDB's cloud service using stolen credentials. Even though the company had deleted these credentials, the services still accepted them.",
+   "at": "2026-12-23T19:58:17.032Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in ServiceNow KI-Plattform gemeldet",
+   "summary_de": "ServiceNow warnt vor einer kritischen Zero-Day-Schwachstelle in seiner KI-Plattform. Da dies primär Unternehmen und IT-Systeme betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Security Flaw in ServiceNow AI Platform Reported",
+   "summary_en": "ServiceNow warned of a critical zero-day vulnerability in its AI platform. This primarily affects enterprise systems and is not a direct threat to private individuals.",
+   "at": "2026-12-23T19:59:56.750Z",
    "model": "gemma4:12b"
   }
  }
