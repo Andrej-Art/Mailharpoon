@@ -37,6 +37,15 @@ describe("a model that finds the text harmless", () => {
     expect(r.score).toBeGreaterThanOrEqual(35);
   });
 
+  it("lowers the verdict on the text by one step at most", async () => {
+    const strong = "Your computer is infected with a virus, call us now: 0800 123 4567. Your account is locked.";
+    expect((await check(strong, false)).verdict).toBe("dangerous");
+    expect((await check(strong)).verdict).toBe("suspicious");
+    const mild = "Your mailbox is full.";
+    expect((await check(mild, false)).verdict).toBe("suspicious");
+    expect((await check(mild)).verdict).toBe("safe");
+  });
+
   it("lowers a message whose links are safe, as before", async () => {
     const text = "Your mailbox is full, see https://safe.example/";
     expect((await check(text)).score).toBeLessThan((await check(text, false)).score);

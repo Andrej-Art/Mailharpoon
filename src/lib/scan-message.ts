@@ -19,11 +19,13 @@ const RANK = { unknown: 0, safe: 0, suspicious: 1, dangerous: 2 } as const;
 
 /**
  * A model that reads the text does not speak for the links. As far as the verdict without the model rests on a suspicious
- * or dangerous link, it is the least the message gets. The model can still raise it.
+ * or dangerous link, it is the least the message gets. And the model lowers a verdict by one step at most: "dangerous"
+ * does not become "safe". It can still raise it.
  */
-function keepLinkVerdict(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused {
+function limitModel(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused {
   if (!layers.some((l) => l.layer === "ai")) return f;
-  const least = Math.min(RANK[fuse(layers.filter((l) => l.layer !== "ai")).verdict], Math.max(0, ...links.map((l) => RANK[l.verdict])));
+  const without = RANK[fuse(layers.filter((l) => l.layer !== "ai")).verdict];
+  const least = Math.max(without - 1, Math.min(without, Math.max(0, ...links.map((l) => RANK[l.verdict]))));
   if (RANK[f.verdict] >= least) return f;
   const probability = least === 2 ? 0.7 : 0.35;
   return { ...f, probability, score: Math.round(probability * 100), verdict: least === 2 ? "dangerous" : "suspicious" };
@@ -80,7 +82,7 @@ export async function runMessageScan(
   };
   // A message that was not read in full is never "safe"; evidence against it stands.
   const result = () => {
-    const f = keepLinkVerdict(fuse(layers), layers, links);
+    const f = limitModel(fuse(layers), layers, links);
     return m.incomplete && f.verdict === "safe" ? { ...f, verdict: "unknown" as const, confidence: "low" as const } : f;
   };
 
