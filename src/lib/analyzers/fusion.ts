@@ -125,10 +125,26 @@ function candidateSignals(signals: Signal[]): Signal[] {
   return quietPlatformPage(weighted, signals);
 }
 
+// Newsletters and orders are often sent by a mailing service and answered by a support company, and say "Dear customer" or
+// "only today". A message that is "dangerous" only with such addresses, and has nothing stronger against it, is
+// "suspicious". Stronger is a text rule or a finding of the AI model that weighs at least STRONG, and any other evidence but
+// the wording model.
+const STRONG = 1;
+
+/** The layers without the addresses that are usual in newsletters, when the message has nothing stronger against it. */
+function withoutUsual(layers: LayerResult[]): LayerResult[] | null {
+  const against = layers.flatMap((l) => l.signals).filter((s) => s.weight > 0);
+  const weak = (s: Signal) => s.usual || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG);
+  if (!against.some((s) => s.usual) || !against.every(weak)) return null;
+  return layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !s.usual) }));
+}
+
 export interface FuseOptions {
   /** The rule currently tested alongside the live one in the weekly evaluation. */
   candidate?: boolean;
   requireConfirmation?: boolean;
+  /** Set to false for the verdict that hints usual in newsletters would give without their limit (withoutUsual). */
+  limitUsual?: boolean;
 }
 
 export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
@@ -155,6 +171,12 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
   if (probability >= 0.7 && !malicious && perLayer.has("wording")) {
     const wording = Math.max(-4, Math.min(4.5, perLayer.get("wording") ?? 0));
     if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
+  }
+
+  if (opts.limitUsual !== false && probability >= 0.7 && !malicious) {
+    // Without these addresses it may be "dangerous" as well: then it stays so, since another hint never lowers a verdict.
+    const rest = withoutUsual(layers);
+    if (rest && fuse(rest, opts).verdict !== "dangerous") probability = CAPPED;
   }
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
