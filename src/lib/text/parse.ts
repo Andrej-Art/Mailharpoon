@@ -123,6 +123,10 @@ interface Parts {
 }
 
 const MAX_DEPTH = 10;
+/** Files that open in a browser, whatever type the email states. */
+const MARKUP_NAME = /\.(?:x?html?|xht|shtml?|svg)$/i;
+/** The usual names of text files, or a name without an ending ("Invoice No. 5"). */
+const TEXT_NAME = /\.(?:txt|text|log|md|csv|tsv|ics|ifb|vcf|asc)$|^(?!.*\.[^.\s]+$)/i;
 /** Signatures of signed emails: mail programs check them and show no content of theirs. */
 const SIGNATURES = new Set(["application/pkcs7-signature", "application/x-pkcs7-signature", "application/pgp-signature"]);
 
@@ -150,7 +154,6 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
     return;
   }
 
-  // A file without a real type is what its name says, if that is HTML.
   const names = fileNames(`${ctype}; ${(headers.get("content-disposition") ?? []).join("; ")}`);
   const named = (ending: RegExp) => names.some((x) => ending.test(x));
   // A picture or a signature that is one: an SVG is a document, and a name such as "a.html" says something else. A picture
@@ -158,16 +161,25 @@ function readPart(headers: Map<string, string[]>, body: string, out: Parts, dept
   const allNamed = (ending: RegExp) => names.every((x) => ending.test(x));
   if (SIGNATURES.has(type) && allNamed(/\.(?:p7s|asc|sig)$/i)) return;
   if (type.startsWith("image/") && !type.startsWith("image/svg") && allNamed(/^[^.]*$|\.(?:png|jpe?g|jfif|gif|webp|bmp|tiff?|ico|heic|heif|avif)$/i)) return;
-  const isHtml = type === "text/html" || type === "application/xhtml+xml" || (type === "application/octet-stream" && named(/\.x?html?$/i));
+  const isEmail = type === "message/rfc822" || type === "message/global";
+  const isHtml = !isEmail && (["text/html", "application/xhtml+xml", "image/svg+xml"].includes(type) || named(MARKUP_NAME));
   if (!type.startsWith("text/") && !type.startsWith("message/") && !isHtml) {
     out.incomplete = true; // PDF, office files, archives and anything unknown
     return;
   }
+  // The type and the name both say what a program does with the file. If one of them says anything but text, HTML or an
+  // email, the part is read, but not only read. XML has more ways to write a link or a script than are read here.
+  const fits = isEmail
+    ? allNamed(/\.eml$/i)
+    : (isHtml ? /^(?:text\/|application\/octet-stream$)/ : /^(?:text|message)\//).test(type) &&
+      !/^text\/.*(?:xml|script)/.test(type) &&
+      names.every((x) => TEXT_NAME.test(x) || (MARKUP_NAME.test(x) && !/\.(?:xhtml?|xht|svg)$/i.test(x)));
+  if (!fits) out.incomplete = true;
   const content = decodeBody(body, encoding, ctype.match(/charset\s*=\s*"?([^\s;"]+)/i)?.[1]);
   if (content.incomplete) out.incomplete = true;
   // Calendar entries break their lines anywhere.
   if (type === "text/calendar") content.text = content.text.replace(/\r?\n[ \t]/g, "").replace(/\\n/gi, "\n");
-  if (type === "message/rfc822" || type === "message/global") readPiece(content.text, out, depth + 1);
+  if (isEmail) readPiece(content.text, out, depth + 1);
   else if (!isHtml) out.texts.push(content.text);
   // The text of the email itself is text/html without a name. When in doubt it is a file.
   else out.htmls.push({ html: content.text, file: type !== "text/html" || names.length > 0 || /attachment/i.test((headers.get("content-disposition") ?? []).join()) });
@@ -317,7 +329,7 @@ const refreshTarget = (content: string) => content.match(/^[\s\d.]*[;,]?\s*(?:ur
 function htmlToText(html: string, file: boolean): { text: string; links: LinkRef[]; incomplete?: boolean } {
   let $: cheerio.CheerioAPI;
   try {
-    $ = loadHtml(html);
+    $ = loadHtml(html, { scripts: false });
   } catch (e) {
     if (!(e instanceof PageTooComplex)) throw e;
     // Not parsed: the addresses and the source as text are still checked, but the check counts as incomplete.
@@ -348,6 +360,8 @@ function htmlToText(html: string, file: boolean): { text: string; links: LinkRef
     if (!isData($(el).attr("type"))) incomplete = true;
   });
   if ($("[srcdoc]").length) incomplete = true;
+  // A browser that runs scripts skips <noscript> and reads what follows it differently. A drawing can change its links.
+  if (file && $("noscript,set,animate").length) incomplete = true;
   if (file) $("*").each((_, el) => void (incomplete ||= Object.keys((el as Element).attribs ?? {}).some((x) => x.startsWith("on"))));
   return { text: readableText($).replace(/[^\S\n]+/g, " ").replace(/ ?\n[ \n]*/g, "\n").trim(), links, ...(incomplete ? { incomplete } : {}) };
 }
@@ -443,6 +457,9 @@ function withTargets(all: LinkRef[]): { links: LinkRef[]; incomplete?: true } {
   return { links: [...links, ...inner.slice(0, MAX_LINKS).map((url) => ({ url }))], ...(inner.length > MAX_LINKS ? { incomplete: true } : {}) };
 }
 
+const HTML_TAG =
+  /<(?:!doctype|html|head|body|script|noscript|style|title|meta|base|link|div|span|p|br|hr|table|tbody|tr|td|th|a|area|b|i|u|strong|em|font|center|h[1-6]|ul|ol|li|img|picture|video|audio|source|svg|math|form|input|button|select|textarea|details|iframe|frameset|object|embed|template|marquee|section|article|main|header|footer|nav)(?=[\s/>])/i;
+
 export function parseMessage(raw: string): ParsedMessage {
   const input = raw.replace(/\u0000/g, "").trim();
   const split = splitHeaders(input);
@@ -493,7 +510,17 @@ export function parseMessage(raw: string): ParsedMessage {
     res.from = parseAddress(fromLine);
   }
   if (subjectLine) res.subject = subjectLine.trim();
-  return res;
+  if (!HTML_TAG.test(input)) return res;
+  // HTML without a link: read as text and as HTML, since nothing says which of them the reader sees.
+  const { text, links, incomplete } = htmlToText(input, true);
+  const all = unwrapLinks([...links, ...[...extractUrls(input), ...extractUrls(text)].map((url) => ({ url }))]);
+  return {
+    ...res,
+    alternative: text.slice(0, MAX_SCAN_CHARS),
+    beyond: beyond(text.slice(0, MAX_SCAN_CHARS), input),
+    ...withTargets(all),
+    ...(res.incomplete || incomplete || all.length > MAX_LINKS ? { incomplete: true } : {}),
+  };
 }
 
 function emptyText(body: string, found: LinkRef[]): ParsedMessage {

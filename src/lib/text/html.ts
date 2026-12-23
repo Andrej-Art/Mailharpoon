@@ -15,8 +15,11 @@ export class PageTooComplex extends Error {
   }
 }
 
-/** cheerio.load for a document; throws PageTooComplex as soon as more than MAX_NESTING elements are open. */
-export function loadHtml(html: string): cheerio.CheerioAPI {
+/**
+ * cheerio.load for a document; throws PageTooComplex as soon as more than MAX_NESTING elements are open. `scripts`: read
+ * it like a browser that runs scripts, which skips <noscript>; mail programs run none and show it.
+ */
+export function loadHtml(html: string, { scripts = true } = {}): cheerio.CheerioAPI {
   let open = 0;
   const treeAdapter = {
     ...adapter,
@@ -27,5 +30,5 @@ export function loadHtml(html: string): cheerio.CheerioAPI {
       open--;
     },
   };
-  return cheerio.load(html, { treeAdapter });
+  return cheerio.load(html, { treeAdapter, scriptingEnabled: scripts });
 }
