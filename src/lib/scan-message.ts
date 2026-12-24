@@ -163,7 +163,7 @@ export async function runMessageScan(
     const facts = {
       kind: m.kind,
       sender: m.from ? { name: m.from.name, domain: m.from.domain } : null,
-      reply_to_domain: m.replyTo?.domain ?? null,
+      reply_to_domain: m.replyDomains.join(", ") || null,
       // Only what speaks against the sender: a "pass" in the text confirms nothing.
       auth_failed: (["spf", "dkim", "dmarc"] as const).filter((k) => /fail$/.test(m.auth[k] ?? "")),
       links: links.map((l) => ({ domain: l.domain, verdict: l.verdict, score: l.score })),

@@ -129,7 +129,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
   const rdapReason = reasonFor(rep?.rdapNote);
   const ctReason = reasonFor(rep?.ctNote);
   const actions = isMsg ? r.messageActions : r.actions;
-  const sender = get<{ from: { name: string; address: string } | null; replyTo: { address: string } | null; auth: { spf: string | null; dkim: string | null; dmarc: string | null } }>("sender")?.data;
+  const sender = get<{ from: { name: string; address: string } | null; replyTo: { address: string } | null; replyDomains?: string[]; auth: { spf: string | null; dkim: string | null; dmarc: string | null } }>("sender")?.data;
   const weight = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "always" });
   const checkedAt = state.report ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(state.report.scannedAt)) : null;
   const reasonTitle = (sig: Signal) => {
@@ -375,7 +375,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
             <Panel title={r.sender} className="lg:col-span-2">
               <dl>
                 <Row k={r.sender} v={sender?.from?.address ?? state.message?.from?.address ?? null} />
-                <Row k={r.replyTo} v={sender?.replyTo?.address ?? null} />
+                <Row k={r.replyTo} v={sender?.replyTo?.address ?? (sender?.replyDomains?.join(", ") || null)} />
                 <Row k="SPF" v={said(sender?.auth.spf)} />
                 <Row k="DKIM" v={said(sender?.auth.dkim)} />
                 <Row k="DMARC" v={said(sender?.auth.dmarc)} />

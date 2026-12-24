@@ -43,17 +43,18 @@ const PHONE_RE = /(?:\+|00)\d{1,3}[\s/-]?\d{2,5}[\s/-]?\d{3,}|\b0\d{2,5}[\s/-]?\
 const CTA_RE =
   /\bh\s?t\s?t\s?p\s?s?\s?:\s?\/\s?\/|\bwww\s?\.\s?[a-z0-9-]+\s?\.\s?[a-z]{2,}|\b(text|txt|send|sms|reply|simse?)\s+[A-Z0-9]{2,12}\s+(to|an)\s+\d{4,6}\b|\b09\d{8,10}\b|\b(click|klicken sie) (here|hier)\b|\b(visit|besuchen sie|order|bestellen sie) (now|today|jetzt|heute|our|unsere)/i;
 
-const FREEMAIL = new Set([
+/** Providers whose senders are rated as private ones (see also isMailProvider). A Return-Path at another domain is not counted there. */
+const LARGE_FREEMAIL = new Set([
   "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com", "me.com", "aol.com",
   "gmx.de", "gmx.net", "web.de", "t-online.de", "freenet.de", "mail.de", "posteo.de", "proton.me", "protonmail.com", "yandex.ru", "mail.ru",
 ]);
 
-/** Free mailboxes for the question who answers an email. Longer than FREEMAIL, which decides on weights. */
-const FREE_MAILBOXES = new Set([
-  ...FREEMAIL,
+/** All known providers where anybody gets a mailbox: for the addresses that an answer goes to. */
+const FREEMAIL = new Set([
+  ...LARGE_FREEMAIL,
   "outlook.de", "outlook.fr", "outlook.es", "outlook.it", "outlook.at", "hotmail.de", "hotmail.fr", "hotmail.it", "hotmail.es", "hotmail.co.uk",
   "live.de", "live.fr", "live.nl", "live.co.uk", "msn.com", "yahoo.de", "yahoo.fr", "yahoo.it", "yahoo.es", "yahoo.co.uk", "ymail.com", "rocketmail.com",
-  "aol.de", "mac.com", "gmx.at", "gmx.ch", "gmx.com", "email.de", "arcor.de", "mailbox.org", "mail.com", "email.com",
+  "aol.de", "mac.com", "gmx.at", "gmx.ch", "gmx.com", "arcor.de", "mailbox.org", "mail.com", "email.com",
   "tutanota.com", "tutanota.de", "tuta.com", "tuta.io", "tutamail.com", "pm.me", "protonmail.ch", "zohomail.com", "zohomail.eu", "zoho.com",
   "fastmail.com", "yandex.com", "ya.ru", "bk.ru", "inbox.ru", "list.ru", "bluewin.ch", "aon.at", "chello.at", "orange.fr", "laposte.net", "free.fr",
   "libero.it", "wp.pl", "o2.pl", "onet.pl", "interia.pl", "seznam.cz", "btinternet.com", "comcast.net", "qq.com", "163.com", "126.com",
@@ -149,7 +150,7 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const s: Signal[] = [];
   const S = "sender" as const;
   const domain = reg(m.from.domain);
-  const freemail = FREEMAIL.has(m.from.domain) || isMailProvider(m.from.domain);
+  const freemail = LARGE_FREEMAIL.has(m.from.domain) || isMailProvider(m.from.domain);
 
   // Authentication results are only present when the full source (headers) was pasted, and then they are part of the text:
   // a failure counts against the message, a "pass" does not count for it. It would not say that the message is harmless
@@ -160,8 +161,14 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
 
   // Companies let others send and answer their emails. An answer that goes to a free mailbox, to a domain that imitates a
   // company or to an address that cannot be read is something else.
-  const usual = m.replyDomains?.every((d) => !FREE_MAILBOXES.has(d) && !FREE_MAILBOXES.has(reg(d)) && !imitation(d).length) ? { usual: true as const } : {};
-  if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
+  const free = (d: string) => FREEMAIL.has(d) || FREEMAIL.has(reg(d));
+  const imitates = (d: string) => imitation(d).length > 0;
+  const odd = [...m.replyDomains.filter(imitates), ...m.replyDomains.filter(free)];
+  const usual = odd.length || m.replyUnread || m.replyAside ? {} : { usual: true as const };
+  // Of several addresses the most conspicuous one counts.
+  const elsewhere = [...odd, ...m.replyDomains].find((d) => reg(d) !== domain);
+  if (elsewhere) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: elsewhere }), ...usual });
+  else if (m.replyUnread) s.push(signal(S, "sender_reply_to_unread", 1.4));
 
   // Display name or content claims a brand, but the address belongs to someone else.
   // Anybody gets a mailbox at such a provider, so an address there does not speak for the provider itself.
@@ -193,9 +200,11 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   else if (brand && !names.length && !owns(brand) && !official) s.push({ ...signal(S, "sender_brand_mismatch", 1.6, { brand, domain: m.from.domain }), ...mention });
   if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
 
-  if (m.returnPath && reg(m.returnPath) !== domain && !FREEMAIL.has(m.from.domain)) {
-    const service = usual.usual && !freemail && !names.length && !named.poses && !companiesInMailbox(m.from.address).sure.length ? { service: true as const } : {};
-    s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual, ...service });
+  if (m.returnPath && reg(m.returnPath) !== domain && !LARGE_FREEMAIL.has(m.from.domain)) {
+    // Nor does a mailing service have an imitated name. Small companies do send through a free mailbox.
+    const common = imitates(m.returnPath) ? {} : usual;
+    const service = common.usual && !freemail && !names.length && !named.poses && !companiesInMailbox(m.from.address).sure.length ? { service: true as const } : {};
+    s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...common, ...service });
   }
 
   // Lookalike sender domains (paypa1-service.com) – reuse the URL brand checks.
@@ -206,6 +215,6 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
     status: "ok",
     ms: Date.now() - start,
     signals: s,
-    data: { from: m.from, replyTo: m.replyTo, returnPath: m.returnPath, auth: m.auth, freemail },
+    data: { from: m.from, replyTo: m.replyTo, replyDomains: m.replyDomains, returnPath: m.returnPath, auth: m.auth, freemail },
   };
 }

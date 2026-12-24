@@ -116,6 +116,7 @@ export const signalsEN: Record<string, string> = {
   sender_dmarc_fail: "The sender verification (DMARC) failed. The email very likely did not come from the stated sender.",
   sender_auth_fail: "The technical sender verification failed (SPF {spf}, DKIM {dkim}).",
   sender_reply_to_mismatch: "Replies would go to a different domain ({replyTo}) than the sender's.",
+  sender_reply_to_unread: "The address that answers go to could not be read.",
   sender_return_path_mismatch: "The technical return address belongs to a different domain than the sender.",
   sender_display_spoof: "The sender name reads \"{brand}\", but the address comes from {domain}.",
   sender_brand_mismatch: "The message presents itself as {brand} but was sent from {domain}.",
