@@ -27,8 +27,8 @@ function withLeast(f: Fused, layers: LayerResult[], links: LinkSummary[]): Fused
   const worst = Math.max(0, ...links.map((l) => RANK[l.verdict]));
   const byModel = () => {
     if (!layers.some((l) => l.layer === "ai")) return 0;
-    // A message that is only "suspicious" because its hints are usual ones was lowered by a step already.
-    const without = RANK[fuse(layers.filter((l) => l.layer !== "ai"), { limitUsual: false }).verdict];
+    // A message that is only "suspicious" because its hints are common ones was lowered by a step already.
+    const without = RANK[fuse(layers.filter((l) => l.layer !== "ai"), { limitCommon: false }).verdict];
     return Math.max(without - 1, Math.min(without, worst));
   };
   const least = dangerous.length ? 2 : byModel();

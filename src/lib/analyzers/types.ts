@@ -17,8 +17,10 @@ export interface Signal {
   override?: "malicious" | "benign";
   /** Set on signals that rest on a Google Web Risk match (src/lib/webrisk-advisory.ts). */
   basis?: "webrisk";
-  /** Also usual in harmless newsletters and orders: does not make a message "dangerous" by itself (withoutUsual in fusion.ts). */
+  /** Also usual in harmless newsletters and orders: does not make a message "dangerous" by itself (LIMITS in fusion.ts). */
   usual?: true;
+  /** A private mail that names a company in its text: the same, with a rule of its own. */
+  mention?: true;
 }
 
 export interface LayerResult<T = unknown> {
