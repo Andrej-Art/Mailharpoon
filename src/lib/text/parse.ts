@@ -30,8 +30,10 @@ export interface ParsedMessage {
   subject: string | null;
   from: Address | null;
   replyTo: Address | null;
-  /** The domains of all addresses an answer goes to; null when one of them could not be read. */
-  replyDomains: string[] | null;
+  /** The domains of all addresses an answer goes to. */
+  replyDomains: string[];
+  /** An answer goes to an address that could not be read. */
+  replyUnread?: true;
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
@@ -75,29 +77,42 @@ function decodeEncodedWords(s: string): string {
   });
 }
 
+/** One domain in one form: wide letters and dots are the usual ones, and a dot at the end changes nothing. */
+const cleanDomain = (domain: string) => stripEdges(domain.normalize("NFKC").replace(/\u3002/g, ".").toLowerCase(), null, anyOf("."));
+
 export function parseAddress(raw: string | undefined): Address | null {
   if (!raw) return null;
   const v = decodeEncodedWords(raw).trim();
   const m = angleAddress(v) ?? v.match(/^()([^\s<>]+@[^\s<>]+)/)?.slice(1);
   if (!m) return null;
   const address = m[1].toLowerCase().replace(/^mailto:/, "");
-  return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: address.split("@")[1] ?? "" };
+  return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: cleanDomain(address.split("@")[1] ?? "") };
 }
 
-/** The domain of every address in the given headers, as it is looked up; null when one of them could not be read. */
-function allDomains(headers: string[]): string[] | null {
-  const domains: string[] = [];
+/**
+ * The domains of all addresses that the given headers name: several in a line, in a group ("Team: a@example.com;"), or in a
+ * name. `unread`: an entry has no address that can be read.
+ */
+function addressDomains(headers: string[]): { domains: string[]; unread: boolean } {
+  const domains = new Set<string>();
+  let unread = false;
   for (const header of headers) {
-    if (header.length > 2000) return null;
-    // A comma in quotes belongs to a name.
-    for (const one of header.match(/(?:"(?:\\.|[^"\\])*"|[^",]|")+/g) ?? [""]) {
-      const domain = parseAddress(one)?.domain.replace(/\.+$/, "");
-      // More than one "@": a second address without a comma, or a name that looks like one.
-      if (!domain || decodeEncodedWords(one).split("@").length !== 2 || !URL.canParse(`https://${domain}`)) return null;
-      domains.push(new URL(`https://${domain}`).hostname);
+    if (header.length > 2000) {
+      unread = true;
+      continue;
     }
+    // Commas and semicolons in quotes belong to a name.
+    const entries = (header.match(/(?:"(?:\\.|[^"\\])*"|[^",;]|")+/g) ?? []).map((x) => decodeEncodedWords(x).replace(/^[^@<]*:/, "").trim());
+    if (header.trim() && !entries.some(Boolean)) unread = true; // a group without anybody in it
+    entries.forEach((entry, i) => {
+      const found = [...entry.matchAll(/@([^\s<>"'(),;:@[\]]+)/g)].map((m) => cleanDomain(m[1])).filter((x) => x.includes(".") && URL.canParse(`https://${x}`));
+      found.forEach((x) => domains.add(x));
+      // "Miller, Max <max@example.com>": the first half of a name that lacks its quotes.
+      const partOfName = !/[@<]/.test(entry) && entries[i + 1]?.includes("<");
+      if (entry && !found.length && !partOfName) unread = true;
+    });
   }
-  return domains;
+  return { domains: [...domains], unread };
 }
 
 /** "Header: value" lines, also those that go on in the next line, by lower-case name; and the lines that are no header. */
@@ -503,6 +518,7 @@ export function parseMessage(raw: string): ParsedMessage {
     const body = (text || htmlText || split.body).trim();
     const alternative = text ? htmlText : "";
     const linkMap = new Map<string, LinkRef>();
+    const reply = addressDomains(h.get("reply-to") ?? []);
     for (const l of htmls.flatMap((x) => x.links)) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
     for (const u of [...extractUrls(body), ...extractUrls(alternative)]) if (!linkMap.has(u)) linkMap.set(u, { url: u });
     const links = unwrapLinks([...linkMap.values()]);
@@ -512,7 +528,8 @@ export function parseMessage(raw: string): ParsedMessage {
       subject: h.get("subject") ? decodeEncodedWords(h.get("subject")![0]).trim() : null,
       from: parseAddress(h.get("from")?.[0]),
       replyTo: parseAddress(h.get("reply-to")?.[0]),
-      replyDomains: allDomains(h.get("reply-to") ?? []),
+      replyDomains: reply.domains,
+      ...(reply.unread ? { replyUnread: true as const } : {}),
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),

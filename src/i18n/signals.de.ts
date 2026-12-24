@@ -116,6 +116,7 @@ export const signalsDE: Record<string, string> = {
   sender_dmarc_fail: "Die Absenderprüfung (DMARC) ist fehlgeschlagen. Die E-Mail stammt sehr wahrscheinlich nicht vom angegebenen Absender.",
   sender_auth_fail: "Die technische Absenderprüfung ist fehlgeschlagen (SPF {spf}, DKIM {dkim}).",
   sender_reply_to_mismatch: "Antworten würden an eine andere Domain gehen ({replyTo}) als die des Absenders.",
+  sender_reply_to_unread: "Die Adresse, an die Antworten gehen, ließ sich nicht lesen.",
   sender_return_path_mismatch: "Die technische Rücksendeadresse gehört zu einer anderen Domain als der Absender.",
   sender_display_spoof: "Der Absendername lautet „{brand}“, die Adresse stammt aber von {domain}.",
   sender_brand_mismatch: "Die Nachricht gibt sich als {brand} aus, wurde aber von {domain} gesendet.",
