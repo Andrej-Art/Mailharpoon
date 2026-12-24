@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyzeSender } from "@/lib/analyzers/message";
+import { analyzeMessageContent, analyzeSender } from "@/lib/analyzers/message";
 import { parseMessage } from "@/lib/text/parse";
 
 /** Every address an answer goes to is read, and the most conspicuous one counts. */
@@ -117,6 +117,15 @@ describe("the addresses an answer goes to", () => {
     const t0 = performance.now();
     signals(headers);
     expect(performance.now() - t0).toBeLessThan(200);
+  });
+
+  it("a message without a call to action has one when an answer goes to an odd address", () => {
+    const relieved = (headers: string, from?: string) => analyzeMessageContent(parse(headers, from)).signals.some((x) => x.id === "msg_no_call_to_action");
+    for (const to of ["a@gmail.com", "a@shop.example, b@gmx.at", "a@paypa1.com", "unreadable"]) expect(relieved(`Reply-To: ${to}`), to).toBe(false);
+    for (const to of ["", "a@shop.example", "a@other.example.net"]) expect(relieved(`Reply-To: ${to}`), to).toBe(true);
+    // Between free mailboxes nothing changes.
+    expect(relieved("Reply-To: a@gmail.com", "Anna <a@gmx.de>")).toBe(true);
+    expect(relieved("Reply-To: a@paypa1.com", "Anna <a@gmx.de>")).toBe(false);
   });
 
   it("reads long headers quickly", () => {
