@@ -14,6 +14,13 @@ describe("the addresses an answer goes to", () => {
     ["the address as its own name", 'Reply-To: "service@shop.example" <service@shop.example>'],
     ["a name without quotes", "Reply-To: Miller, Max <max@shop.example>"],
     ["a group", "Reply-To: Team: a@shop.example, b@shop.example;"],
+    ["a group without anybody", "Reply-To: undisclosed-recipients:;"],
+    ["a comment with a comma", "Reply-To: a@shop.example (Max, Support)"],
+    ["a comment in front, nested, with a semicolon", "Reply-To: (Support; Team (a, b)) a@shop.example"],
+    ["a name of three parts without quotes", "Reply-To: Miller, Max, Dr. <a@shop.example>"],
+    ["an address in percent code", "Reply-To: a@sh%6Fp.example"],
+    ["invisible characters", "Reply-To: a@sh\u00ADop.exam\u200Bple\u200B"],
+    ["another address in the name, but not behind it", 'Reply-To: "b@other.example.net" <a@shop.example>'],
     ["an account in the name", "Reply-To: Shop @shop_1 <a@shop.example>"],
     ["two addresses without brackets", "Reply-To: a@shop.example, b@shop.example"],
     ["an empty header", "Reply-To: "],
@@ -43,7 +50,7 @@ describe("the addresses an answer goes to", () => {
     expect(signals("Reply-To: Team: a@other.example.net, b@gmx.at;")).toEqual(elsewhere("gmx.at"));
   });
 
-  it.each(["Reply-To: unreadable", "Reply-To: a@shop.example, unreadable", "Reply-To: a@[192.0.2.1]", "Reply-To: Team:;", "Reply-To: a@shop.example\nReply-To: <>"])("an entry that cannot be read counts as well: %s", (headers) => {
+  it.each(["Reply-To: unreadable", "Reply-To: a@shop.example, unreadable", "Reply-To: a@[192.0.2.1]", "Reply-To: Team:;, unreadable", "Reply-To: A:;B:;", "Reply-To: Miller, Max, Dr.", "Reply-To: a@shop.example\nReply-To: <>"])("an entry that cannot be read counts as well: %s", (headers) => {
     expect(signals(headers)).toEqual([["sender_reply_to_unread", null, 1.4, false]]);
   });
 
@@ -60,7 +67,31 @@ describe("the addresses an answer goes to", () => {
   it("an address that errors go to is a mailing service only at a company", () => {
     const path = (domain: string) => signals(`Return-Path: <a@${domain}>`);
     expect(path("mailings.example.net")).toEqual([["sender_return_path_mismatch", null, 0.4, true]]);
-    for (const domain of ["gmail.com", "gmx.at", "paypa1.com", "gmail.com."]) expect(path(domain), domain).toEqual([["sender_return_path_mismatch", null, 0.4, false]]);
+    expect(path("gmail.com")).toEqual([["sender_return_path_mismatch", null, 0.4, true]]);
+    for (const domain of ["paypa1.com", "PAYPA1.com.", "pay\u200Bpa1.com"]) expect(path(domain), domain).toEqual([["sender_return_path_mismatch", null, 0.4, false]]);
+  });
+
+  it("reads one domain in one form", () => {
+    for (const to of ["a@gmail.com\u200B", "a@gma\u00ADil.com", "a@gm%61il.com", "a@GMAIL.com.", "a@ｇmail.com", "<a@gma\u200Bil.com>", "(x, y) a@gmail.com"]) expect(signals(`Reply-To: ${to}`), to).toEqual(elsewhere("gmail.com"));
+    expect(signals("Reply-To: a@xn--mller-kva.example\nReturn-Path: <a@MÜLLER.example>", "Shop <service@müller.example>")).toEqual([]);
+  });
+
+  it("an address in the name that differs from the one behind it is not usual", () => {
+    const to = "a@other.example.net";
+    for (const name of ['"service@shop.example"', "service@shop.example", "=?utf-8?Q?service=40shop.example?="]) expect(signals(`Reply-To: ${name} <${to}>`), name).toEqual(elsewhere("other.example.net"));
+    for (const name of [`"${to}"`, '"b@mail.other.example.net"', '"Shop @shop_1"', '"Müller, Käthe"']) expect(signals(`Reply-To: ${name} <${to}>`), name).toEqual(elsewhere("other.example.net", true));
+  });
+
+  it("looks at 20 domains at most", () => {
+    const list = (n: number) => Array.from({ length: n }, (_, i) => `a@s${i}.example`).join(",");
+    expect(parse(`Reply-To: ${list(20)}`)).not.toHaveProperty("replyUnread");
+    expect(parse(`Reply-To: ${list(21)}`)).toMatchObject({ replyUnread: true, replyDomains: { length: 20 } });
+    expect(signals(`Reply-To: ${list(21)}`)).toEqual(elsewhere("s0.example"));
+    const headers = Array.from({ length: 5_000 }, (_, i) => `Reply-To: a@s${i}.example`).join("\n");
+    signals("Reply-To: a@b.example");
+    const t0 = performance.now();
+    signals(headers);
+    expect(performance.now() - t0).toBeLessThan(200);
   });
 
   it("reads long headers quickly", () => {

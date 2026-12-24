@@ -30,10 +30,12 @@ export interface ParsedMessage {
   subject: string | null;
   from: Address | null;
   replyTo: Address | null;
-  /** The domains of all addresses an answer goes to. */
+  /** The domains of all addresses an answer goes to, at most MAX_ANSWER_DOMAINS. */
   replyDomains: string[];
-  /** An answer goes to an address that could not be read. */
+  /** An answer goes to an address that could not be read, or to too many. */
   replyUnread?: true;
+  /** The name before such an address shows one at another domain. */
+  replyAside?: true;
   returnPath: string | null;
   auth: { spf: string | null; dkim: string | null; dmarc: string | null };
   body: string;
@@ -77,42 +79,98 @@ function decodeEncodedWords(s: string): string {
   });
 }
 
-/** One domain in one form: wide letters and dots are the usual ones, and a dot at the end changes nothing. */
-const cleanDomain = (domain: string) => stripEdges(domain.normalize("NFKC").replace(/\u3002/g, ".").toLowerCase(), null, anyOf("."));
+/** Characters that are not shown: they part no word and change no address. */
+const invisible = /\p{Cf}/gu;
+
+/** A domain as programs look it up, for every address of an email: wide, encoded or accented letters, capitals, a dot at the end. Null when it is none. */
+function cleanDomain(domain: string): string | null {
+  try {
+    return stripEdges(new URL(`https://${domain.replace(invisible, "")}`).hostname, null, anyOf(".")) || null;
+  } catch {
+    return null;
+  }
+}
 
 export function parseAddress(raw: string | undefined): Address | null {
   if (!raw) return null;
   const v = decodeEncodedWords(raw).trim();
-  const m = angleAddress(v) ?? v.match(/^()([^\s<>]+@[^\s<>]+)/)?.slice(1);
+  const m = angleAddress(v) ?? v.match(/^()([^\s<>,;]+@[^\s<>,;]+)/)?.slice(1);
   if (!m) return null;
   const address = m[1].toLowerCase().replace(/^mailto:/, "");
-  return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: cleanDomain(address.split("@")[1] ?? "") };
+  return { name: stripEdges(m[0], QUOTE_OR_SPACE, QUOTE_OR_SPACE), address, domain: cleanDomain(address.split("@")[1] ?? "") ?? address.split("@")[1] ?? "" };
 }
 
-/**
- * The domains of all addresses that the given headers name: several in a line, in a group ("Team: a@example.com;"), or in a
- * name. `unread`: an entry has no address that can be read.
- */
-function addressDomains(headers: string[]): { domains: string[]; unread: boolean } {
+interface Answers {
+  /** The domains of all addresses. */
+  domains: string[];
+  /** An entry has no address that can be read, or there are too many to look at. */
+  unread: boolean;
+  /** A name shows an address at another domain than the one behind it. */
+  aside: boolean;
+}
+
+/** More different domains than this are not looked at: each is compared with all known companies. */
+const MAX_ANSWER_DOMAINS = 20;
+
+/** The entries of an address header, parted at commas and semicolons. Not at those in a quoted name or a comment. */
+function addressEntries(header: string): { text: string; plain: string }[] {
+  const entries: { text: string; plain: string }[] = [];
+  let text = "";
+  let plain = ""; // without quoted names and comments
+  let quoted = false;
+  let comment = 0;
+  for (let i = 0; i < header.length; i++) {
+    const c = header[i];
+    if (c === "\\" && (quoted || comment)) text += c + (header[++i] ?? "");
+    else if (!quoted && !comment && (c === "," || c === ";")) {
+      entries.push({ text, plain });
+      text = plain = "";
+    } else {
+      if (c === '"' && !comment) quoted = !quoted;
+      else if (c === "(" && !quoted) comment++;
+      else if (!quoted && !comment) plain += c;
+      else if (c === ")" && comment) comment--;
+      text += c;
+    }
+  }
+  return [...entries, { text, plain }];
+}
+
+/** Several addresses in a line, in a group ("Team: a@example.com;") and in several headers are all read. */
+function answerAddresses(headers: string[]): Answers {
   const domains = new Set<string>();
   let unread = false;
+  let aside = false;
+  const site = (domain: string) => parseDomain(domain, { allowPrivateDomains: true }).domain ?? domain;
+  const domainsIn = (text: string) => [...text.matchAll(/@([^\s<>"'(),;:@[\]]+)/g)].map((m) => cleanDomain(m[1])).filter((x): x is string => x !== null && x.includes("."));
   for (const header of headers) {
-    if (header.length > 2000) {
+    if (header.length > 2000 || domains.size > MAX_ANSWER_DOMAINS) {
       unread = true;
       continue;
     }
-    // Commas and semicolons in quotes belong to a name.
-    const entries = (header.match(/(?:"(?:\\.|[^"\\])*"|[^",;]|")+/g) ?? []).map((x) => decodeEncodedWords(x).replace(/^[^@<]*:/, "").trim());
-    if (header.trim() && !entries.some(Boolean)) unread = true; // a group without anybody in it
-    entries.forEach((entry, i) => {
-      const found = [...entry.matchAll(/@([^\s<>"'(),;:@[\]]+)/g)].map((m) => cleanDomain(m[1])).filter((x) => x.includes(".") && URL.canParse(`https://${x}`));
+    const shown = decodeEncodedWords(header).replace(invisible, "");
+    // An empty line, or a group without anybody in it ("undisclosed-recipients:;"): nobody is named.
+    if (/^\s*(?:[^@<>,;:]*:\s*;\s*)?$/.test(shown)) continue;
+    // The header is parted before it is decoded, since an encoded name may hold a comma.
+    const entries = addressEntries(header.replace(invisible, "")).map((x) => ({
+      text: decodeEncodedWords(x.text).replace(invisible, "").replace(/^[^@<"(]*:/, "").trim(),
+      plain: decodeEncodedWords(x.plain).replace(invisible, "").replace(/^[^@<]*:/, "").trim(),
+    }));
+    if (!entries.some((x) => x.plain || x.text.includes("@"))) unread = true;
+    entries.forEach(({ text, plain }, i) => {
+      if (!plain) return;
+      const brackets = [...plain.matchAll(/<([^<>]*)>?/g)].map((m) => m[1]);
+      const found = domainsIn(brackets.length ? brackets.join(" ") : plain);
       found.forEach((x) => domains.add(x));
-      // "Miller, Max <max@example.com>": the first half of a name that lacks its quotes.
-      const partOfName = !/[@<]/.test(entry) && entries[i + 1]?.includes("<");
-      if (entry && !found.length && !partOfName) unread = true;
+      if (brackets.length && domainsIn(text).some((x) => !found.some((y) => site(x) === site(y)))) aside = true;
+      // "Miller, Max, Dr. <max@example.com>": parts of a name that lacks its quotes.
+      const next = entries.slice(i).find((x) => /[@<]/.test(x.plain));
+      const partOfName = !/[@<]/.test(plain) && next?.plain.includes("<");
+      if (!found.length && !partOfName) unread = true;
     });
   }
-  return { domains: [...domains], unread };
+  if (domains.size > MAX_ANSWER_DOMAINS) unread = true;
+  return { domains: [...domains].slice(0, MAX_ANSWER_DOMAINS), unread, aside };
 }
 
 /** "Header: value" lines, also those that go on in the next line, by lower-case name; and the lines that are no header. */
@@ -518,7 +576,7 @@ export function parseMessage(raw: string): ParsedMessage {
     const body = (text || htmlText || split.body).trim();
     const alternative = text ? htmlText : "";
     const linkMap = new Map<string, LinkRef>();
-    const reply = addressDomains(h.get("reply-to") ?? []);
+    const reply = answerAddresses(h.get("reply-to") ?? []);
     for (const l of htmls.flatMap((x) => x.links)) if (!linkMap.has(l.url)) linkMap.set(l.url, l);
     for (const u of [...extractUrls(body), ...extractUrls(alternative)]) if (!linkMap.has(u)) linkMap.set(u, { url: u });
     const links = unwrapLinks([...linkMap.values()]);
@@ -530,6 +588,7 @@ export function parseMessage(raw: string): ParsedMessage {
       replyTo: parseAddress(h.get("reply-to")?.[0]),
       replyDomains: reply.domains,
       ...(reply.unread ? { replyUnread: true as const } : {}),
+      ...(reply.aside ? { replyAside: true as const } : {}),
       returnPath: parseAddress(h.get("return-path")?.[0])?.domain ?? null,
       auth: { spf: authResult(h, "spf"), dkim: authResult(h, "dkim"), dmarc: authResult(h, "dmarc") },
       body: body.slice(0, MAX_SCAN_CHARS),

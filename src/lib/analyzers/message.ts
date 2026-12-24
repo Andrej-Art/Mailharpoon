@@ -49,7 +49,7 @@ const LARGE_FREEMAIL = new Set([
   "gmx.de", "gmx.net", "web.de", "t-online.de", "freenet.de", "mail.de", "posteo.de", "proton.me", "protonmail.com", "yandex.ru", "mail.ru",
 ]);
 
-/** All known providers where anybody gets a mailbox: for the addresses that an answer or an error goes to. */
+/** All known providers where anybody gets a mailbox: for the addresses that an answer goes to. */
 const FREEMAIL = new Set([
   ...LARGE_FREEMAIL,
   "outlook.de", "outlook.fr", "outlook.es", "outlook.it", "outlook.at", "hotmail.de", "hotmail.fr", "hotmail.it", "hotmail.es", "hotmail.co.uk",
@@ -164,7 +164,7 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const free = (d: string) => FREEMAIL.has(d) || FREEMAIL.has(reg(d));
   const imitates = (d: string) => imitation(d).length > 0;
   const odd = [...m.replyDomains.filter(imitates), ...m.replyDomains.filter(free)];
-  const usual = odd.length || m.replyUnread ? {} : { usual: true as const };
+  const usual = odd.length || m.replyUnread || m.replyAside ? {} : { usual: true as const };
   // Of several addresses the most conspicuous one counts.
   const elsewhere = [...odd, ...m.replyDomains].find((d) => reg(d) !== domain);
   if (elsewhere) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: elsewhere }), ...usual });
@@ -201,8 +201,8 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
 
   if (m.returnPath && reg(m.returnPath) !== domain && !LARGE_FREEMAIL.has(m.from.domain)) {
-    // Nor does a mailing service have a free mailbox or an imitated name.
-    const common = !free(m.returnPath) && !imitates(m.returnPath) ? usual : {};
+    // Nor does a mailing service have an imitated name. Small companies do send through a free mailbox.
+    const common = imitates(m.returnPath) ? {} : usual;
     const service = common.usual && !freemail && !names.length && !named.poses && !companiesInMailbox(m.from.address).sure.length ? { service: true as const } : {};
     s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...common, ...service });
   }
