@@ -17,7 +17,9 @@
 // caller is a shortened hash of the IP address (see the privacy policy, section 8).
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createMcpHandler, originValidationResponse } from "@modelcontextprotocol/server";
+import { after } from "next/server";
 import { aiEnabled } from "@/lib/analyzers/ai";
+import { browserChecksClosed } from "@/lib/analyzers/render";
 import { clientIp, limitKey } from "@/lib/client-ip";
 import { isManagedKey, lookupKey } from "@/lib/mcp/keys";
 import { takeCheck, type Caller } from "@/lib/mcp/limits";
@@ -83,6 +85,12 @@ async function serve(req: Request): Promise<Response> {
   if (refused) return refused;
   const caller = await identify(req);
   if (!caller) return unauthorized();
+  // When the caller hangs up, the platform reports it on req.signal (vercel.json, supportsCancellation) and may end the
+  // function. The check closes its browser and proxy on that signal; this keeps the function alive until they are closed.
+  after(async () => {
+    await browserChecksClosed();
+    if (req.signal.aborted) console.info("mcp: call cancelled, browser closed");
+  });
   return handler.fetch(req, { authInfo: { token: bearer(req) ?? "", clientId: caller.id, scopes: [], extra: { caller } } });
 }
 
