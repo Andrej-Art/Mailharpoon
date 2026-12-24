@@ -129,19 +129,21 @@ function candidateSignals(signals: Signal[]): Signal[] {
 // stronger against it, is "suspicious":
 // - `usual`: newsletters and orders are often sent by a mailing service and answered by a support company;
 // - `mention`: private mails name companies. Here a general greeting is stronger evidence, since people do not write one.
+// - `service`: the same mailing service, when the email names another company as well. That is common in newsletters.
 // Stronger is a text rule or a finding of the AI model that weighs at least STRONG, and any other evidence but the wording
 // model.
 const STRONG = 1;
-const LIMITS: { of: (s: Signal) => boolean; stronger: Set<string> }[] = [
-  { of: (s) => s.usual === true, stronger: new Set() },
+const LIMITS: { of: (s: Signal) => boolean; stronger?: Set<string>; weaker?: (s: Signal) => boolean }[] = [
+  { of: (s) => s.usual === true },
   { of: (s) => s.mention === true, stronger: new Set(["msg_generic_greeting"]) },
+  { of: (s) => s.service === true, weaker: (s) => s.usual === true || s.id === "sender_brand_mismatch" },
 ];
 
 /** Whether the message is "dangerous" only with such hints. Without them it may be so as well: another hint never lowers a verdict. */
 function onlyCommon(layers: LayerResult[], opts: FuseOptions): boolean {
   const against = layers.flatMap((l) => l.signals).filter((s) => s.weight > 0);
-  return LIMITS.some(({ of, stronger }) => {
-    const weak = (s: Signal) => of(s) || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG && !stronger.has(s.id));
+  return LIMITS.some(({ of, stronger, weaker }) => {
+    const weak = (s: Signal) => of(s) || weaker?.(s) || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG && !stronger?.has(s.id));
     if (!against.some(of) || !against.every(weak)) return false;
     return fuse(layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !of(s)) })), opts).verdict !== "dangerous";
   });

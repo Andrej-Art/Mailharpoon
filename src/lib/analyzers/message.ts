@@ -162,7 +162,6 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   // company or to an address that cannot be read is something else.
   const usual = m.replyDomains?.every((d) => !FREE_MAILBOXES.has(d) && !FREE_MAILBOXES.has(reg(d)) && !imitation(d).length) ? { usual: true as const } : {};
   if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
-  if (m.returnPath && reg(m.returnPath) !== domain && !FREEMAIL.has(m.from.domain)) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual });
 
   // Display name or content claims a brand, but the address belongs to someone else.
   // Anybody gets a mailbox at such a provider, so an address there does not speak for the provider itself.
@@ -193,6 +192,11 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   if (spoof) s.push({ ...signal(S, "sender_display_spoof", 2.4, { brand: spoof, domain: m.from.domain }), ...mention });
   else if (brand && !names.length && !owns(brand) && !official) s.push({ ...signal(S, "sender_brand_mismatch", 1.6, { brand, domain: m.from.domain }), ...mention });
   if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
+
+  if (m.returnPath && reg(m.returnPath) !== domain && !FREEMAIL.has(m.from.domain)) {
+    const service = usual.usual && !freemail && !names.length && !named.poses && !companiesInMailbox(m.from.address).sure.length ? { service: true as const } : {};
+    s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual, ...service });
+  }
 
   // Lookalike sender domains (paypa1-service.com) – reuse the URL brand checks.
   if (!freemail) s.push(...imitation(m.from.domain).map((x) => ({ ...x, layer: S })));
