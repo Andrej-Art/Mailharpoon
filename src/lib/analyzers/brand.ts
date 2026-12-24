@@ -68,8 +68,13 @@ export const isBrandName = (label: string) => Boolean(BRANDS[label]) || OFFICIAL
 
 /**
  * Mail providers whose names resemble another one (mail.com, gmail.com) or stand under another country, with their brand if
- * the list has it. They imitate nobody. No more than that: they are no official domains, which would earn them trust, since
- * their owner is known here only for these exact domains.
+ * the list has it. They imitate nobody. No more than that: they are no official domains, which would earn them trust.
+ *
+ * All of them stand in the Thunderbird ISPDB (repository thunderbird/autoconfig, commit
+ * 713ec7c20488a519281240a293d22b17cbf3ef84, read on 2026-12-24): ispdb/hotmail.com.xml (Outlook.com) has outlook.* and
+ * live.*, ispdb/yahoo.com.xml (Yahoo! Mail) has yahoo.* and ymail.com, ispdb/mail.com.xml has mail.com and email.com. So a
+ * mail program sets these domains up with the servers of the service; that is no proof of who owns them. Add others only
+ * one by one and after the same check, never a whole list of somebody else.
  */
 const MAIL_PROVIDERS = new Map<string, string | null>([
   ...["outlook.de", "outlook.fr", "outlook.es", "outlook.it", "outlook.at"].map((d) => [d, "outlook"] as const),
