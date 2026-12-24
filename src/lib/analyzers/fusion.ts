@@ -125,26 +125,34 @@ function candidateSignals(signals: Signal[]): Signal[] {
   return quietPlatformPage(weighted, signals);
 }
 
-// Newsletters and orders are often sent by a mailing service and answered by a support company, and say "Dear customer" or
-// "only today". A message that is "dangerous" only with such addresses, and has nothing stronger against it, is
-// "suspicious". Stronger is a text rule or a finding of the AI model that weighs at least STRONG, and any other evidence but
-// the wording model.
+// Some hints about the sender are common in harmless messages. A message that is "dangerous" only with them, and has nothing
+// stronger against it, is "suspicious":
+// - `usual`: newsletters and orders are often sent by a mailing service and answered by a support company;
+// - `mention`: private mails name companies. Here a general greeting is stronger evidence, since people do not write one.
+// Stronger is a text rule or a finding of the AI model that weighs at least STRONG, and any other evidence but the wording
+// model.
 const STRONG = 1;
+const LIMITS: { of: (s: Signal) => boolean; stronger: Set<string> }[] = [
+  { of: (s) => s.usual === true, stronger: new Set() },
+  { of: (s) => s.mention === true, stronger: new Set(["msg_generic_greeting"]) },
+];
 
-/** The layers without the addresses that are usual in newsletters, when the message has nothing stronger against it. */
-function withoutUsual(layers: LayerResult[]): LayerResult[] | null {
+/** Whether the message is "dangerous" only with such hints. Without them it may be so as well: another hint never lowers a verdict. */
+function onlyCommon(layers: LayerResult[], opts: FuseOptions): boolean {
   const against = layers.flatMap((l) => l.signals).filter((s) => s.weight > 0);
-  const weak = (s: Signal) => s.usual || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG);
-  if (!against.some((s) => s.usual) || !against.every(weak)) return null;
-  return layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !s.usual) }));
+  return LIMITS.some(({ of, stronger }) => {
+    const weak = (s: Signal) => of(s) || s.layer === "wording" || ((s.layer === "message" || s.layer === "ai") && s.weight < STRONG && !stronger.has(s.id));
+    if (!against.some(of) || !against.every(weak)) return false;
+    return fuse(layers.map((l) => ({ ...l, signals: l.signals.filter((s) => !of(s)) })), opts).verdict !== "dangerous";
+  });
 }
 
 export interface FuseOptions {
   /** The rule currently tested alongside the live one in the weekly evaluation. */
   candidate?: boolean;
   requireConfirmation?: boolean;
-  /** Set to false for the verdict that hints usual in newsletters would give without their limit (withoutUsual). */
-  limitUsual?: boolean;
+  /** Set to false for the verdict that hints common in harmless messages would give without their limit (LIMITS). */
+  limitCommon?: boolean;
 }
 
 export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
@@ -173,11 +181,7 @@ export function fuse(layers: LayerResult[], opts: FuseOptions = {}): Fused {
     if (sigmoid(logit - wording) < 0.35) probability = CAPPED;
   }
 
-  if (opts.limitUsual !== false && probability >= 0.7 && !malicious) {
-    // Without these addresses it may be "dangerous" as well: then it stays so, since another hint never lowers a verdict.
-    const rest = withoutUsual(layers);
-    if (rest && fuse(rest, opts).verdict !== "dangerous") probability = CAPPED;
-  }
+  if (opts.limitCommon !== false && probability >= 0.7 && !malicious && onlyCommon(layers, opts)) probability = CAPPED;
 
   const verdict: Verdict = probability >= 0.7 ? "dangerous" : probability >= 0.35 ? "suspicious" : "safe";
   const ok = layers.filter((l) => l.status === "ok").map((l) => l.layer);

@@ -168,10 +168,12 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const owns = (b: string) => !isMailProvider(domain) && ownsBrand(domain, b);
   const nameBrands = brandsIn(m.from.name);
   const brand = nameBrands[0] ?? claimedBrands.find((b) => !owns(b));
+  // People write about companies: "I ordered it at …" from a private mailbox.
+  const mention = freemail && !nameBrands.length ? { mention: true as const } : {};
   if (brand && !owns(brand) && !isOfficialDomain(domain)) {
-    s.push(signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }));
+    s.push({ ...signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }), ...mention });
   }
-  if (freemail && brand) s.push(signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }));
+  if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
 
   // Lookalike sender domains (paypa1-service.com) – reuse the URL brand checks.
   if (!freemail) s.push(...imitation(m.from.domain).map((x) => ({ ...x, layer: S })));
