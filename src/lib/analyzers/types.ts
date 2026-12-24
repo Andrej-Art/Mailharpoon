@@ -19,7 +19,7 @@ export interface Signal {
   basis?: "webrisk";
   /** Also usual in harmless newsletters and orders: does not make a message "dangerous" by itself (LIMITS in fusion.ts). */
   usual?: true;
-  /** A private mail that names a company in its text: the same, with a rule of its own. */
+  /** A private mail that names a company in its text, or whose sender may only be called like one: the same, with a rule of its own. */
   mention?: true;
 }
 

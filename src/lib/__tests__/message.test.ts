@@ -96,6 +96,24 @@ describe("a pass in the headers is no evidence for the message", () => {
   });
 });
 
+describe("a company in the name of the sender", () => {
+  const ids = (from: string, claimed: string[] = []) => analyzeSender(parseMessage(`From: ${from}\nTo: b@example.com\nSubject: News\n\nHello`), claimed)!.signals.map((x) => x.id);
+
+  it.each(["gmail.com", "outlook.com", "live.com", "yahoo.com", "icloud.com", "t-online.de", "gmx.de", "outlook.de"])("does not stand behind a mailbox at %s", (domain) => {
+    expect(ids(`PayPal <a@${domain}>`)).toEqual(["sender_display_spoof", "sender_freemail_brand"]);
+  });
+
+  it("nor does it next to the name of the provider", () => {
+    for (const from of ["PayPal Google <a@gmail.com>", "Google PayPal <a@gmail.com>", "Outlook DHL <a@outlook.com>"]) expect(ids(from), from).toContain("sender_display_spoof");
+    expect(ids("Google <a@gmail.com>")).not.toContain("sender_display_spoof");
+  });
+
+  it("a private mail that names one in the text, or a known company with another in its name, is no pose", () => {
+    expect(ids("A <a@gmail.com>", ["paypal"])).toEqual(["sender_freemail_brand"]);
+    for (const from of ["DHL via Google Drive <a@google.com>", "DHL <a@google.com>", "PayPal <a@paypal.com>"]) expect(ids(from), from).toEqual([]);
+  });
+});
+
 describe("content analysis", () => {
   it.each([
     ["Hallo Mama, das ist meine neue Nummer, mein Handy ist kaputt.", "msg_family_new_number"],

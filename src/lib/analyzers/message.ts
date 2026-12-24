@@ -167,14 +167,18 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   // Display name or content claims a brand, but the address belongs to someone else.
   // Anybody gets a mailbox at such a provider, so an address there does not speak for the provider itself.
   const owns = (b: string) => !isMailProvider(domain) && ownsBrand(domain, b);
-  const nameBrands = brandsIn(m.from.name);
-  const brand = nameBrands[0] ?? claimedBrands.find((b) => !owns(b));
-  // People write about companies: "I ordered it at …" from a private mailbox. Not a sender who poses as one, also in another
-  // spelling or in the address ("paypal-service@…").
-  const poses = nameBrands.length || companiesInName(m.from.name).sure.length || companiesInMailbox(m.from.address).sure.length;
-  const mention = freemail && !poses ? { mention: true as const } : {};
-  if (brand && !owns(brand) && !isOfficialDomain(domain)) {
-    s.push({ ...signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }), ...mention });
+  // Behind a free mailbox stands no company, also when a known one runs the provider (gmail.com). There, any foreign one in
+  // the name counts, next to the provider's own as well.
+  const { sure, maybe } = freemail ? companiesInName(m.from.name) : { sure: brandsIn(m.from.name), maybe: [] };
+  const nameBrands = [...sure, ...maybe];
+  const foreign = (b: string) => !owns(b);
+  const posesAs = freemail ? (sure.find(foreign) ?? maybe.find(foreign)) : undefined;
+  const brand = posesAs ?? nameBrands[0] ?? claimedBrands.find(foreign);
+  // People write about companies ("I ordered it at …" from a private mailbox), and some are called like one. Not a sender who
+  // poses as one, also in the address ("paypal-service@…").
+  const mention = freemail && !sure.some(foreign) && !companiesInMailbox(m.from.address).sure.length ? { mention: true as const } : {};
+  if (posesAs || (brand && !owns(brand) && !isOfficialDomain(domain))) {
+    s.push({ ...signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand: brand!, domain: m.from.domain }), ...mention });
   }
   if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
 
