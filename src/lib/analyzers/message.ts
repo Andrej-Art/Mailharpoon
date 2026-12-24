@@ -113,7 +113,7 @@ export function analyzeMessageContent(m: ParsedMessage): LayerResult<MessageData
 
   const claimedBrands = [...new Set(texts.flatMap((text) => brandsIn(text.slice(0, 4000))))];
   const hasAsk = m.links.length > 0 || hasPhone || rules.length > 0 || texts.some((text) => CTA_RE.test(text));
-  if (!hasAsk && m.body.length > 0) s.push(signal("message", "msg_no_call_to_action", -1.4));
+  if (!hasAsk && !oddAnswer(m) && m.body.length > 0) s.push(signal("message", "msg_no_call_to_action", -1.4));
 
   return {
     layer: "message",
@@ -143,6 +143,12 @@ function imitation(domain: string): Signal[] {
   }
 }
 
+const free = (d: string) => FREEMAIL.has(d) || FREEMAIL.has(reg(d));
+const imitates = (d: string) => imitation(d).length > 0;
+
+/** An answer leaves a company for a free mailbox, or goes to an imitated domain or an address that cannot be read. That is a call to action too. */
+const oddAnswer = (m: ParsedMessage) => m.from !== null && (m.replyUnread === true || m.replyDomains.some((d) => imitates(d) || (free(d) && !free(m.from!.domain))));
+
 /** Sender checks: only meaningful when the user pasted an email with a sender. */
 export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerResult | null {
   if (!m.from) return null;
@@ -161,8 +167,6 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
 
   // Companies let others send and answer their emails. An answer that goes to a free mailbox, to a domain that imitates a
   // company or to an address that cannot be read is something else.
-  const free = (d: string) => FREEMAIL.has(d) || FREEMAIL.has(reg(d));
-  const imitates = (d: string) => imitation(d).length > 0;
   const odd = [...m.replyDomains.filter(imitates), ...m.replyDomains.filter(free)];
   const usual = odd.length || m.replyUnread || m.replyAside ? {} : { usual: true as const };
   // Of several addresses the most conspicuous one counts.
