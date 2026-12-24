@@ -28,6 +28,13 @@ describe("a company in the name of a sender with a free mailbox", () => {
     for (const name of ["PayPal Weber", "Hermes Weber", "Apple Weber", "Chase Norton", "Visa Beratung", "ING Karl Huber"]) expect(signals(`${name} <a@${domain}>`), name).toEqual(["sender_freemail_brand"]);
   });
 
+  it("a short name with a service word attached counts in full, the bank only in capitals", () => {
+    for (const domain of ["gmail.com", "gmx.de"]) {
+      for (const name of ["DHLPaket", "dhlpaket", "UPSVersand", "ING-Service", "INGService"]) expect(rate(`${name} <a@${domain}>`), `${name} ${domain}`).toBe("dangerous");
+      expect(signals(`Ingservice Huber <a@${domain}>`), domain).toEqual([]);
+    }
+  });
+
   it("the provider's own name is no other company", () => {
     for (const from of ["Google <a@gmail.com>", "Google Support <a@gmail.com>", "Outlook <a@outlook.com>", "Telekom <a@t-online.de>"]) expect(signals(from), from).toEqual(["sender_freemail_brand"]);
     for (const from of ["Google <a@gmail.com>", "Outlook <a@outlook.com>", "Telekom <a@t-online.de>"]) expect(rate(from), from).toBe("suspicious");
