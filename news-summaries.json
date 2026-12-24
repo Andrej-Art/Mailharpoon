@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-23T19:59:56.757Z",
+ "updated": "2026-12-24T01:49:39.575Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -11788,6 +11788,106 @@
    "headline_en": "Security Flaw in ServiceNow AI Platform Reported",
    "summary_en": "ServiceNow warned of a critical zero-day vulnerability in its AI platform. This primarily affects enterprise systems and is not a direct threat to private individuals.",
    "at": "2026-12-23T19:59:56.750Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/24/scanfellow-ds130-dokumentenscanner-unter-linux-teil-4/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Testbericht zum ScanFellow DS130 Dokumentenscanner",
+   "summary_de": "Ein Blogbericht beschreibt die Funktionen und die Nutzung des ScanFellow DS130 Dokumentenscanners unter Linux. Der Artikel richtet sich primär an Technikbegeisterte und IT-Nutzer.",
+   "headline_en": "Review of the ScanFellow DS130 Document Scanner",
+   "summary_en": "A blog post reviews the features and Linux compatibility of the ScanFellow DS130 document scanner. The content is primarily aimed at tech enthusiasts and IT users.",
+   "at": "2026-12-24T01:38:19.187Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/24/node-js-microsoft-beobachtet-angriffe-auf-cve-2026-143945/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schwachstelle in Node.js bekannt",
+   "summary_de": "Es wurde eine kritische Sicherheitslücke in Node.js entdeckt. Da dies primär Softwareentwickler und IT-Profis betrifft, besteht für Privatpersonen kein direktes Risiko.",
+   "headline_en": "Vulnerability in Node.js identified",
+   "summary_en": "A critical security flaw in Node.js has been discovered. This primarily affects software developers and IT professionals, posing no direct risk to private users.",
+   "at": "2026-12-24T01:39:28.863Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/moneygram-new-york-state-5-million-settlement": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "MoneyGram zahlt 5 Millionen Dollar nach Cyberangriff",
+   "summary_de": "Der Zahlungsdienstleister MoneyGram hat sich nach einem Cyberangriff auf Sicherheitsmängel geeinigt. Nutzer sollten vorsichtig sein, wenn sie Zahlungsanfragen von dieser Plattform erhalten.",
+   "headline_en": "MoneyGram agrees to $5 million settlement after cyberattack",
+   "summary_en": "Payment provider MoneyGram settled a lawsuit following a cyberattack and security violations. Users should remain cautious when receiving payment requests from this platform.",
+   "at": "2026-12-24T01:40:41.096Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Casio durch Drittanbieter Yotpo",
+   "summary_de": "Ein Datenleck beim Dienstleister Yotpo hat Kundendaten von Casio offengelegt. Betroffene Personen sollten auf verdächtige Nachrichten oder Phishing-Versuche achten.",
+   "headline_en": "Data breach at Casio via third-party provider Yotpo",
+   "summary_en": "A data breach at service provider Yotpo exposed customer records from Casio. Affected individuals should be alert for potential phishing attempts or suspicious messages.",
+   "at": "2026-12-24T01:41:51.015Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Australische Behörden schalten Online-Dienste während der Feiertage ab",
+   "summary_de": "Mehrere australische Behörden nehmen Online-Dienste während der Weihnachtsfeiertage vorübergehend offline. Diese Maßnahme dient als Sicherheitsvorsorge gegen Hackerangriffe.",
+   "headline_en": "Australian agencies pause online services during holidays",
+   "summary_en": "Several Australian federal agencies are taking online services offline during the Christmas and New Year holidays. This is a cybersecurity precaution to prevent hacker attacks.",
+   "at": "2026-12-24T01:43:00.649Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/omaha-cyberattack-ransomware-nebraska": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Ransomware-Angriff in Omaha: Daten von 500.000 Einwohnern gestohlen",
+   "summary_de": "Die Stadt Omaha bestätigt einen Ransomware-Angriff, bei dem Daten von fast 500.000 Einwohnern gestohlen wurden. Achten Sie auf verdächtige Nachrichten oder Anrufe, die Ihre persönlichen Daten nutzen.",
+   "headline_en": "Ransomware attack in Omaha: Data of 500,000 residents stolen",
+   "summary_en": "The city of Omaha confirmed a ransomware attack where data from nearly 500,000 residents was stolen. Be alert for suspicious messages or calls using your personal information.",
+   "at": "2026-12-24T01:44:19.130Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Anthropic meldet Behebung von über 20.000 Sicherheitslücken in Open-Source-Software",
+   "summary_de": "Das Unternehmen Anthropic veröffentlichte Daten über die Behebung von über 21.000 Sicherheitslücken in Open-Source-Projekten durch einen KI-Scanner. Diese Information richtet sich primär an Software-Entwickler und IT-Experten.",
+   "headline_en": "Anthropic reports over 20,000 security flaws patched in open-source software",
+   "summary_en": "Anthropic released data showing that over 21,000 vulnerabilities in open-source projects were patched using its AI-powered scanner. This news primarily concerns software developers and IT professionals.",
+   "at": "2026-12-24T01:45:49.935Z",
+   "model": "gemma4:12b"
+  },
+  "https://grahamcluley.com/smashing-security-podcast-498/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Podcast-Folge zum 10. Jubiläum von Smashing Security",
+   "summary_de": "Die neue Podcast-Folge feiert das zehnjährige Bestehen der Sendung mit einem weihnachtlichen Quiz und humoristischen Beiträgen. Der Inhalt ist rein unterhaltend und bietet keine Sicherheitswarnungen für Privatpersonen.",
+   "headline_en": "Smashing Security Podcast celebrates 10th anniversary",
+   "summary_en": "The latest podcast episode features a festive quiz and humorous segments to celebrate ten years of the show. It contains no specific security alerts or scam warnings for private users.",
+   "at": "2026-12-24T01:47:12.177Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Stanley Black & Decker gefährdet Millionen von Kunden",
+   "summary_de": "Ein Datenleck bei Stanley Black & Decker hat Kundendaten wie Namen, Telefonnummern und Adressen offengelegt. Betroffene erhalten möglicherweise gefälschte Benachrichtigungen mit Links zu den geleakten Daten.",
+   "headline_en": "Data breach at Stanley Black & Decker affects millions of customers",
+   "summary_en": "A data breach at Stanley Black & Decker exposed customer names, phone numbers, and addresses. Victims may receive fake breach notices containing links to the leaked information.",
+   "at": "2026-12-24T01:48:28.457Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163510.html": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Telekom sperrt t-online-Konten wegen Angriffsversuchen",
+   "summary_de": "Die Telekom deaktiviert vorübergehend betroffene t-online-Konten, wenn diese Ziel von Angriffswellen werden. Dies kann dazu führen, dass E-Mails in Programmen wie Outlook oder Thunderbird nicht mehr geladen werden.",
+   "headline_en": "Telekom suspends t-online accounts due to attack attempts",
+   "summary_en": "Telekom is temporarily disabling t-online accounts targeted by recent attack waves. This may cause emails to stop loading in mail clients like Outlook or Thunderbird.",
+   "at": "2026-12-24T01:49:39.569Z",
    "model": "gemma4:12b"
   }
  }
