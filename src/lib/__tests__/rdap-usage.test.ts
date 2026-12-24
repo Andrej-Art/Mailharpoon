@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { dayUsage, linksOf, reports, withoutAnswer, type DayUsage } from "@/lib/rdap-usage";
 
 const day = (n: number, asked: number, empty: number, share = 0): DayUsage =>
-  dayUsage(`2027-01-0${n}`, ["q1:asked", String(asked), "q3:empty", String(empty), "q4:share", String(share), "emptied", "12:01"])!;
+  dayUsage(`2027-01-0${n}`, ["q1:asked", String(asked), "q3:quarter", String(empty), "q4:share", String(share), "emptied", "12:01"])!;
 
 describe("the sums of the registration queries", () => {
   it("adds up the quarters", () => {
-    const d = dayUsage("2027-01-01", ["q1:asked", "3", "q2:asked", "4", "q2:cached", "2", "q4:empty", "1", "q4:share", "5", "q3:absent", "9"])!;
-    expect([d.asked, d.cached, linksOf(d), withoutAnswer(d), d.quarters[1].asked, d.emptied]).toEqual([7, 2, 15, 6, 4, null]);
+    const d = dayUsage("2027-01-01", ["q1:asked", "3", "q2:asked", "4", "q2:cached", "2", "q4:day", "1", "q4:share", "5", "q2:failed", "2", "q3:stopped", "1"])!;
+    expect([d.asked, d.cached, linksOf(d), withoutAnswer(d), d.quarters[1].asked, d.emptied]).toEqual([7, 2, 16, 9, 4, null]);
     expect(dayUsage("2027-01-01", [])).toBeNull();
     expect(dayUsage("2027-01-01", undefined)).toBeNull();
   });

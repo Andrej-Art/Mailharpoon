@@ -28,7 +28,6 @@ describe("MH_CT switch for crt.sh", () => {
   });
 
   it("MH_CT=off makes no crt.sh request and reports not queried, not failed", async () => {
-    vi.stubEnv("MH_RDAP", "off"); // no name server lookup in a test
     vi.stubEnv("MH_CT", "off");
     const r = await analyzeReputation(parseTarget("https://unranked-mh-ct-test-domain.com/login"));
     expect(urls.filter((u) => u.includes("crt.sh"))).toHaveLength(0);

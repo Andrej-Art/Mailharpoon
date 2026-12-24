@@ -9,7 +9,7 @@
 // day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). The limit is
 // released over the day: another quarter every six hours, and what is not used stays available until
 // the day ends. A query that is refused is taken off the count again. One caller may use at most a
-// tenth of the day's limit. A domain that does not exist (NXDOMAIN) is not queried. On Vercel nothing is queried
+// tenth of the day's limit. On Vercel nothing is queried
 // while Redis is missing or fails, because nobody could then say how many queries the instances make
 // together; elsewhere the one process counts for itself against the whole limit. Within one process the
 // queries run one at a time and at least two seconds apart. Redirects are refused (redirect: "error"),
@@ -22,10 +22,10 @@
 //   mh:rdap:<YYYY-MM-DD>:c:<caller hash> queries of one caller that day, 2 days
 //   mh:rdap:stop:<YYYY-MM-DD> set after a 429 or 403 that day, 2 days
 //   mh:rdap:stats:<YYYY-MM-DD> sums of that day, without domains or callers, 390 days (`npm run rdap:usage`):
-//                        per quarter q1 to q4 "asked", "cached", "empty" (no query because the released part was
-//                        used up), "share" (because the caller's share was) and "absent" (NXDOMAIN); "emptied": when that first happened, HH:MM
+//                        per quarter q1 to q4 "asked", "cached", "failed" (asked, but no answer came), and why nothing was
+//                        asked: "quarter" (the released part was used up), "day" (the whole limit was), "share" (the
+//                        caller's share was), "stopped" (after a 429 or 403); "emptied": when the first of the first two happened, HH:MM
 import { createHash } from "node:crypto";
-import { Resolver } from "node:dns/promises";
 import { getJsonStatus } from "@/lib/net/safe-fetch";
 import { redisConfig, redisPipeline, type RedisPipeline } from "@/lib/redis";
 
@@ -87,33 +87,13 @@ export function toRegistration(r: RdapDomain): Registration {
 export interface RdapDeps {
   fetchJson: <T>(url: string, init: RequestInit, ms: number) => Promise<{ status: number | null; data: T | null }>;
   redis: RedisPipeline | null;
-  /** Whether the DNS says for certain that the domain does not exist, so there is nothing to look up. */
-  doesNotExist: (domain: string) => Promise<boolean>;
   now: () => number;
   env: Record<string, string | undefined>;
-}
-
-/** True only when the DNS says that the domain does not exist (NXDOMAIN). Any other answer, an error, or none within `ms` says nothing. */
-export async function doesNotExist(domain: string, resolveNs?: (domain: string) => Promise<unknown>, ms = 1000): Promise<boolean> {
-  const resolver = new Resolver({ timeout: ms, tries: 1 });
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<false>((r) => (timer = setTimeout(() => r(false), ms)));
-  const answer = (resolveNs ?? ((d: string) => resolver.resolveNs(d)))(domain).then(
-    () => false,
-    (e: { code?: string }) => e?.code === "ENOTFOUND",
-  );
-  try {
-    return await Promise.race([answer, late]);
-  } finally {
-    clearTimeout(timer);
-    resolver.cancel();
-  }
 }
 
 const defaultDeps = (): RdapDeps => ({
   fetchJson: (url, init, ms) => getJsonStatus(url, init, ms),
   redis: redisConfig() ? redisPipeline : null,
-  doesNotExist: (domain) => doesNotExist(domain),
   now: Date.now,
   env: process.env,
 });
@@ -179,29 +159,32 @@ export const released = (limit: number, now: number) => Math.ceil((limit * quart
 export const rdapCallerLimit = (limit: number) => Math.max(1, Math.floor(limit * RDAP_CALLER_SHARE));
 export const rdapStatsKey = (day: string) => `mh:rdap:stats:${day}`;
 
+export const USAGE_SUMS = ["asked", "cached", "failed", "quarter", "day", "share", "stopped"] as const;
+export type UsageSum = (typeof USAGE_SUMS)[number];
+
 /** Adds one to a sum of the day. The sums are for reading only, so a failure changes nothing. */
-async function note(what: "asked" | "cached" | "empty" | "share" | "absent", deps: RdapDeps) {
+async function note(what: UsageSum, deps: RdapDeps) {
   if (!deps.redis) return;
   const now = deps.now();
   const key = rdapStatsKey(dayOf(now));
   await deps
     .redis([
       ["HINCRBY", key, `q${quarterOf(now)}:${what}`, 1],
-      ...(what === "empty" ? [["HSETNX", key, "emptied", new Date(now).toISOString().slice(11, 16)]] : []),
+      ...(what === "quarter" || what === "day" ? [["HSETNX", key, "emptied", new Date(now).toISOString().slice(11, 16)]] : []),
       ["EXPIRE", key, STATS_TTL_S],
     ])
     .catch(() => undefined);
 }
 
-/** Adds one to a counter; over the limit it is taken off again, so a refused query uses nothing up. */
-async function takeOne(redis: RedisPipeline, key: string, limit: number): Promise<boolean> {
+/** Adds one to a counter; over the limit it is taken off again, so a refused query uses nothing up. Returns the count it met, null when it fits. */
+async function takeOne(redis: RedisPipeline, key: string, limit: number): Promise<number | null> {
   const [n] = await redis([["INCR", key], ["EXPIRE", key, COUNT_TTL_S]]);
   const c = Number(n);
   if (!Number.isFinite(c) || c < 1) throw new Error("unexpected answer");
-  if (c <= limit) return true;
+  if (c <= limit) return null;
   // If this fails the count stays one too high, never too low.
   await redis([["DECR", key]]).catch(() => undefined);
-  return false;
+  return c - 1;
 }
 
 /** Counts one query for today and says whether it may be made. */
@@ -219,16 +202,17 @@ async function takeQuery(deps: RdapDeps, caller?: string): Promise<boolean> {
   }
   try {
     const mine = caller && `mh:rdap:${day}:c:${createHash("sha256").update(`${caller}|${redisConfig()?.token ?? ""}`).digest("hex").slice(0, 16)}`;
-    if (mine && !(await takeOne(deps.redis, mine, rdapCallerLimit(limit)))) {
+    if (mine && (await takeOne(deps.redis, mine, rdapCallerLimit(limit))) !== null) {
       await note("share", deps);
       return false;
     }
-    if (await takeOne(deps.redis, `mh:rdap:${day}`, released(limit, now))) {
+    const met = await takeOne(deps.redis, `mh:rdap:${day}`, released(limit, now));
+    if (met === null) {
       await note("asked", deps);
       return true;
     }
     if (mine) await deps.redis([["DECR", mine]]).catch(() => undefined);
-    await note("empty", deps);
+    await note(met >= limit ? "day" : "quarter", deps);
   } catch {
     // Not counted is not queried.
   }
@@ -273,9 +257,9 @@ export async function registration(domain: string, caller?: string, partial: Par
     return { note: "queried", data: hit };
   }
   const server = await verisignServer(tld, deps);
-  if (!server || (await stopped(deps))) return { note: "not_queried", data: null };
-  if (await deps.doesNotExist(d)) {
-    await note("absent", deps);
+  if (!server) return { note: "not_queried", data: null };
+  if (await stopped(deps)) {
+    await note("stopped", deps);
     return { note: "not_queried", data: null };
   }
   if (!(await takeQuery(deps, caller))) return { note: "not_queried", data: null };
@@ -288,7 +272,10 @@ export async function registration(domain: string, caller?: string, partial: Par
     await stop(deps);
     return { note: "not_queried", data: null };
   }
-  if (!raw) return { note: "queried", data: null };
+  if (!raw) {
+    if (status !== 404) await note("failed", deps);
+    return { note: "queried", data: null };
+  }
   const r = toRegistration(raw);
   await store(d, r, deps);
   return { note: "queried", data: r };

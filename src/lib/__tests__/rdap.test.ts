@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { RedisCmd } from "@/lib/redis";
-import { DEFAULT_RDAP_DAILY_LIMIT, doesNotExist, rdapDailyLimit, rdapMode, registration, resetRdapState, toRegistration, type RdapDeps } from "@/lib/rdap";
+import { DEFAULT_RDAP_DAILY_LIMIT, rdapDailyLimit, rdapMode, registration, resetRdapState, toRegistration, type RdapDeps } from "@/lib/rdap";
 
 const BOOTSTRAP = { services: [[["com"], ["https://rdap.verisign.com/com/v1/"]], [["net"], ["https://rdap.verisign.com/net/v1/"]], [["org"], ["https://rdap.publicinterestregistry.org/rdap/"]]] };
 const ANSWER: Parameters<typeof toRegistration>[0] & { notices: unknown[] } = {
@@ -38,7 +38,6 @@ function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
       return { status: 200, data: (url.includes("data.iana.org") ? ("bootstrap" in over ? over.bootstrap : BOOTSTRAP) : ANSWER) as T };
     },
     redis,
-    doesNotExist: async () => false,
     now: evening,
     env: {},
     ...over,
@@ -164,35 +163,36 @@ describe("RDAP within the registries' terms", () => {
     for (const k of callers) expect(k).toMatch(/^mh:rdap:\d{4}-\d\d-\d\d:c:[0-9a-f]{16}$/);
   }, 10_000);
 
-  it("does not ask about a domain that does not exist, and uses nothing up for it", async () => {
-    const t = deps({ doesNotExist: async () => true });
-    expect((await registration("example.com", "one", t.d)).note).toBe("not_queried");
-    expect(t.rdapUrls()).toHaveLength(0);
-    expect([...t.kv.keys()]).toEqual([expect.stringMatching(/^mh:rdap:stats:.* q4:absent$/)]);
-  });
-
-  it("takes only NXDOMAIN for a domain that does not exist", async () => {
-    const failing = (code?: string) => () => Promise.reject(Object.assign(new Error("dns"), { code }));
-    expect(await doesNotExist("example.com", failing("ENOTFOUND"))).toBe(true);
-    for (const code of ["ENODATA", "ESERVFAIL", "EREFUSED", "ETIMEOUT", "EFORMERR", "EBADRESP", "ECONNREFUSED", "ECANCELLED", undefined])
-      expect(await doesNotExist("example.com", failing(code)), code).toBe(false);
-    expect(await doesNotExist("example.com", async () => [])).toBe(false);
-    expect(await doesNotExist("example.com", async () => ["ns1.example.net"])).toBe(false);
-  });
-
-  it("does not wait for a DNS answer that never comes, and asks the registry then", async () => {
-    const began = Date.now();
-    const t = deps({ doesNotExist: (d) => doesNotExist(d, () => new Promise(() => undefined), 200) });
-    expect((await registration("example.com", undefined, t.d)).note).toBe("queried");
-    expect(Date.now() - began).toBeLessThan(1500);
-  });
-
   it("keeps sums per day without a domain or a caller", async () => {
     const t = deps({ env: { RDAP_DAILY_LIMIT: "2" }, now: at("13:07") });
     for (const d of ["h1.com", "h1.com", "h2.com", "h3.com"]) await registration(d, `caller of ${d}`, t.d);
     const stats = Object.fromEntries([...t.kv].filter(([k]) => k.startsWith("mh:rdap:stats:")).map(([k, v]) => [k.slice(`mh:rdap:stats:${DAY} `.length), v]));
-    expect(stats).toEqual({ "q3:asked": 2, "q3:cached": 1, "q3:empty": 1, emptied: "13:07" });
+    expect(stats).toEqual({ "q3:asked": 2, "q3:cached": 1, "q3:day": 1, emptied: "13:07" });
   }, 10_000);
+
+  it("counts apart why a link went without an answer", async () => {
+    const sums = (t: ReturnType<typeof deps>) => [...t.kv].filter(([k]) => k.startsWith("mh:rdap:stats:")).map(([k, v]) => `${k.split(" ")[1]} ${v}`);
+    const quarter = deps({ env: { RDAP_DAILY_LIMIT: "1" }, now: at("00:30") });
+    quarter.kv.set(`mh:rdap:${DAY}`, 1);
+    await registration("i1.com", undefined, quarter.d);
+    expect(sums(quarter)).toEqual(["q1:day 1", "emptied 00:30"]);
+    const early = deps({ env: { RDAP_DAILY_LIMIT: "4" }, now: at("00:30") });
+    early.kv.set(`mh:rdap:${DAY}`, 1);
+    await registration("i2.com", undefined, early.d);
+    expect(sums(early)).toEqual(["q1:quarter 1", "emptied 00:30"]);
+    const share = deps({ env: { RDAP_DAILY_LIMIT: "4" } });
+    await registration("i3.com", "one", share.d);
+    await registration("i4.com", "one", share.d);
+    expect(sums(share)).toEqual(["q4:asked 1", "q4:share 1"]);
+    for (const [status, sum] of [[500, ["q4:asked 1", "q4:failed 1"]], [null, ["q4:asked 1", "q4:failed 1"]], [404, ["q4:asked 1"]], [429, ["q4:asked 1", "q4:stopped 1"]]] as const) {
+      resetRdapState();
+      const t = deps();
+      t.d.fetchJson = async <T,>(url: string) => (url.includes("data.iana.org") ? { status: 200, data: BOOTSTRAP as T } : { status, data: null });
+      await registration("i5.com", undefined, t.d);
+      if (status === 429) await registration("i6.com", undefined, t.d);
+      expect(sums(t), String(status)).toEqual(sum);
+    }
+  }, 20_000);
 
   it("MH_RDAP=off and a limit of 0 query nothing", async () => {
     for (const env of [{ MH_RDAP: "off" }, { RDAP_DAILY_LIMIT: "0" }]) {
