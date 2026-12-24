@@ -84,6 +84,8 @@ const MAIL_PROVIDERS = new Map<string, string | null>([
 ]);
 export const isMailProvider = (domain: string) => MAIL_PROVIDERS.has(domain);
 
+export const BRAND_NAMES = Object.keys(BRANDS);
+
 export const isOfficialDomain = (registrable: string) => OFFICIAL.has(registrable) || PLATFORM.has(registrable);
 
 /**

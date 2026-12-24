@@ -44,6 +44,17 @@ describe("a company named in a private mail", () => {
     expect(rate(text, options).verdict).toBe("dangerous");
   });
 
+  it.each([
+    "paypal-service@gmx.de", "paypal.service@outlook.de", "paypal@gmx.de", "pay.pal@gmx.de", "paypa1.info@gmx.de", "my_dhl_24@web.de", "hermes-paket@gmx.de", "hermespaket@gmx.de", "chase.support24@gmx.de",
+    "Pay Pal <anna@gmx.de>", "PаyPal <anna@gmx.de>", "P a y P a l <anna@gmx.de>", "PayPa1 <anna@gmx.de>", "Pay-Pal Weber <anna@web.de>",
+  ])("nor for a sender who poses as a company: %s", (from) => {
+    expect(rate(TEXT, { from }).verdict).toBe("dangerous");
+  });
+
+  it.each(["anna.hermes@gmx.de", "chase.miller@gmx.de", "hermes@gmx.de", "k.elster_77@web.de", "lisa-santander@outlook.de", "elstermann@gmx.de", "ing.karl.huber@gmx.de", "a.payer@gmx.de", "Paul Payne <p.payne@gmx.de>", "Tim Eta <tim.eta@gmx.de>"])("but for a person who is only called like one: %s", (from) => {
+    expect(rate(TEXT, { from }).verdict).toBe("suspicious");
+  });
+
   it("changes nothing for a sender at a domain of its own", () => {
     const from = "Shop <service@shop.example>";
     expect(rate(TEXT, { from })).toEqual(rate(TEXT, { from }, false));

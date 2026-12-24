@@ -6,6 +6,7 @@ import { analyzeBrand, brandsIn, isMailProvider, isOfficialDomain, ownsBrand } f
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
 import type { ParsedMessage } from "@/lib/text/parse";
+import { companiesInMailbox, companiesInName } from "@/lib/text/sender-name";
 
 type Rule = [id: string, weight: number, pattern: RegExp];
 
@@ -168,8 +169,10 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const owns = (b: string) => !isMailProvider(domain) && ownsBrand(domain, b);
   const nameBrands = brandsIn(m.from.name);
   const brand = nameBrands[0] ?? claimedBrands.find((b) => !owns(b));
-  // People write about companies: "I ordered it at …" from a private mailbox.
-  const mention = freemail && !nameBrands.length ? { mention: true as const } : {};
+  // People write about companies: "I ordered it at …" from a private mailbox. Not a sender who poses as one, also in another
+  // spelling or in the address ("paypal-service@…").
+  const poses = nameBrands.length || companiesInName(m.from.name).sure.length || companiesInMailbox(m.from.address).sure.length;
+  const mention = freemail && !poses ? { mention: true as const } : {};
   if (brand && !owns(brand) && !isOfficialDomain(domain)) {
     s.push({ ...signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }), ...mention });
   }
