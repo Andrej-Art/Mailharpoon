@@ -1,7 +1,7 @@
 // Orchestrates all layers. Fast, offline layers run first so the UI can show
 // a preliminary verdict instantly; network layers stream in as they finish.
 import { analyzeAi, type AiVerdict } from "./analyzers/ai";
-import { analyzeBrand, ownsBrand, type BrandData } from "./analyzers/brand";
+import { analyzeBrand, isMailProvider, ownsBrand, type BrandData } from "./analyzers/brand";
 import { fuse, withEvidence, type Fused } from "./analyzers/fusion";
 import { analyzeIntel } from "./analyzers/intel";
 import { WEB_RISK_SOURCE, webRiskInUse } from "./webrisk-advisory";
@@ -184,7 +184,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
         // A link that only forwards to the official site of the brand in its name is harmless:
         // the visitor ends up at the real bank (volksbank-mittelhessen.de to vb-mittelhessen.de).
         const claimed = (layers.find((l) => l.layer === "brand")?.data as BrandData | undefined)?.claimedBrands ?? [];
-        const owned = claimed.find((b) => ownsBrand(dest.registrable, b));
+        const owned = isMailProvider(dest.registrable) ? undefined : claimed.find((b) => ownsBrand(dest.registrable, b));
         if (owned && !isUserContentHost(dest)) sigs.push(signal("redirect", "dest_official_brand", -2.6, { brand: owned, domain: dest.registrable }));
         push({
           layer: "redirect",

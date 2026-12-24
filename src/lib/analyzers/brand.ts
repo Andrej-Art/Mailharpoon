@@ -66,6 +66,19 @@ const officialSlds = [...new Set([...OFFICIAL.keys()].map((d) => d.split(".")[0]
 /** Is the label exactly a brand name or the name part of an official domain ("paypal", "ebay")? */
 export const isBrandName = (label: string) => Boolean(BRANDS[label]) || OFFICIAL_BY_SLD.has(label);
 
+/**
+ * Mail providers whose names resemble another one (mail.com, gmail.com) or stand under another country, with their brand if
+ * the list has it. They imitate nobody. No more than that: they are no official domains, which would earn them trust, since
+ * their owner is known here only for these exact domains.
+ */
+const MAIL_PROVIDERS = new Map<string, string | null>([
+  ...["outlook.de", "outlook.fr", "outlook.es", "outlook.it", "outlook.at"].map((d) => [d, "outlook"] as const),
+  ...["live.de", "live.fr", "live.nl", "live.co.uk"].map((d) => [d, "microsoft"] as const),
+  ...["yahoo.de", "yahoo.fr", "yahoo.it", "yahoo.co.uk"].map((d) => [d, "yahoo"] as const),
+  ...["ymail.com", "mail.com", "email.com"].map((d) => [d, null] as const),
+]);
+export const isMailProvider = (domain: string) => MAIL_PROVIDERS.has(domain);
+
 export const isOfficialDomain = (registrable: string) => OFFICIAL.has(registrable) || PLATFORM.has(registrable);
 
 /**
@@ -73,7 +86,7 @@ export const isOfficialDomain = (registrable: string) => OFFICIAL.has(registrabl
  * Wikidata knowledge base, which knows group members such as the individual Sparkassen.
  */
 export function ownsBrand(registrable: string, brand: string): boolean {
-  return (BRANDS[brand]?.includes(registrable) ?? false) || platformOwner(registrable) === brand || kbBrandAt(brand, registrable);
+  return (BRANDS[brand]?.includes(registrable) ?? false) || MAIL_PROVIDERS.get(registrable) === brand || platformOwner(registrable) === brand || kbBrandAt(brand, registrable);
 }
 
 /** Are both domains official sites of one brand (amazon.com and amazon.de)? */
@@ -157,7 +170,7 @@ export function analyzeBrand(t: ParsedTarget): LayerResult<BrandData> {
   let typosquatOf: string | null = null;
   let homoglyphOf: string | null = null;
   const unicodeSld = t.unicodeHost.split(".").slice(-1 - t.suffix.split(".").length, -t.suffix.split(".").length).join("") || t.sld;
-  if (!officialBrand && !t.isIp && t.sld) {
+  if (!officialBrand && !t.isIp && t.sld && !isMailProvider(t.registrable)) {
     const skel = skeleton(unicodeSld);
     for (const off of officialSlds) {
       if (t.sld === off) continue;
