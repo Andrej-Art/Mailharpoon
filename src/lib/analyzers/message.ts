@@ -188,7 +188,7 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   }
   // People write about companies ("I ordered it at …" from a private mailbox), and some are called like one. Not a sender who
   // poses as one, also in another spelling or in the address ("paypal-service@…").
-  const poses = named.sure.length || (official && names.length) || companiesInMailbox(m.from.address).sure.length;
+  const poses = named.poses || (official && names.length) || companiesInMailbox(m.from.address).sure.length;
   const mention = freemail && !poses ? { mention: true as const } : {};
   if (spoof) s.push({ ...signal(S, "sender_display_spoof", 2.4, { brand: spoof, domain: m.from.domain }), ...mention });
   else if (brand && !names.length && !owns(brand) && !official) s.push({ ...signal(S, "sender_brand_mismatch", 1.6, { brand, domain: m.from.domain }), ...mention });

@@ -34,8 +34,16 @@ describe("a company in the name of a sender with a free mailbox", () => {
     expect(signals("Google PayPal <a@gmail.com>")).toContain("sender_display_spoof");
   });
 
-  it.each(["Pay Pal", "PаyPal", "PayPaI", "PayPa1 Support", "P a y P a l", "D.H.L.", "D H L", "dhlpaket", "DHLPaketshop", "dhlkundenservice24", "MyHermes", "meindhl", "HermesPaket", "WiseTeam", "Visa24"])("is found in another spelling: %s", (name) => {
+  it.each(["Pay Pal", "PаyPal", "PayPaI", "PayPa1 Support", "P a y P a l", "D.H.L.", "D H L", "dhlpaket", "DHLPaketshop", "dhlkundenservice24", "MyHermes", "meindhl", "HermesPaket", "HermesTeam", "LedgerLive", "Norton24", "VisaCard"])("is found in another spelling: %s", (name) => {
     for (const domain of ["gmail.com", "gmx.de", "outlook.de"]) expect(rate(`${name} <a@${domain}>`), domain).toBe("dangerous");
+  });
+
+  it.each(["MetaFit Studio", "NikeLauf Verein", "VisaFoto Studio", "WiseMind Coaching", "Nike24 Sport", "ChaseHof", "Visateam Reisen", "Metainfo Verlag", "Zoomteam Foto"])("a word that begins like a short name is no company: %s", (name) => {
+    for (const domain of ["gmail.com", "gmx.de"]) expect(signals(`${name} <a@${domain}>`), domain).toEqual([]);
+  });
+
+  it("nor is a word made of a word", () => {
+    expect(signals("Orangeteam Garten <a@gmail.com>")).toEqual(["sender_freemail_brand"]);
   });
 
   it("is found in the address", () => {

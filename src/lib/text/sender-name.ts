@@ -63,15 +63,20 @@ function spelled(all: string[]): Map<string, [from: number, to: number]> {
   return found;
 }
 
-/** The companies with a service word attached ("HermesPaket", "dhlkundenservice24"), or "my" in front. */
-function attached(all: string[]): Set<string> {
+/** Short names begin many other words ("MetaFit", "Visateam"), and "orange" is a word itself. */
+const LONG_NAME = 6;
+const TEAM_OR_INFO = /^(?:team|info)/;
+const distinct = (brand: string) => brand.length >= LONG_NAME && brand !== "orange";
+
+/** The companies with a service word attached ("HermesPaket", "dhlkundenservice24"), or "my" in front. `loose`: "Visateam" as well. */
+function attached(all: string[], loose = false): Set<string> {
   const found = new Set<string>();
   for (const word of all) {
     const mine = MINE.test(word);
     for (const w of mine ? [word, word.replace(MINE, "")] : [word]) {
       for (const [name, brand] of BY_NAME) {
         // "Meining" is a surname.
-        if (w.startsWith(name) && (startsWithService(w.slice(name.length)) || (w !== word && w === name && brand !== "ing"))) found.add(brand);
+        if (w.startsWith(name) && ((startsWithService(w.slice(name.length)) && (loose || distinct(brand) || !TEAM_OR_INFO.test(w.slice(name.length)))) || (w !== word && w === name && brand !== "ing"))) found.add(brand);
       }
     }
   }
@@ -83,7 +88,7 @@ function attached(all: string[]): Set<string> {
  * next to them and nothing a company would add.
  */
 function companies(raw: string, all: string[], alone: boolean): Companies {
-  const sure = attached([...all, ...all.map(skeleton)]);
+  const sure = attached([...all, ...all.map(skeleton)], true);
   const maybe = new Set<string>();
   const found = spelled(all);
   for (const brand of new Set([...brandsIn(raw), ...found.keys()])) {
@@ -108,11 +113,13 @@ export interface NamedCompanies {
   maybe: string[];
   /** Those of `sure` with nothing else in the name, or with a word that a company adds. */
   only: string[];
+  /** The sender may pose as a company, so what the text says about one is not a private remark. */
+  poses: boolean;
 }
 
 /** "LedgerLive", "Norton360": a new word begins behind the company. */
 const continued = (word: string, brand: string) =>
-  word.toLowerCase().startsWith(brand) && (/^\d/.test(word.slice(brand.length)) || (/^\p{Lu}/u.test(word.slice(brand.length)) && /\p{Ll}/u.test(word[brand.length - 1])));
+  brand.length >= LONG_NAME && word.toLowerCase().startsWith(brand) && (/^\d/.test(word.slice(brand.length)) || (/^\p{Lu}/u.test(word.slice(brand.length)) && /\p{Ll}/u.test(word[brand.length - 1])));
 
 /** Companies in the name that a sender gives. */
 export function companiesInName(name: string): NamedCompanies {
@@ -133,7 +140,7 @@ export function companiesInName(name: string): NamedCompanies {
     for (const brand of ALSO_NAMES) if (brand !== "ing" && continued(w, brand)) joined.set(brand, i);
   });
 
-  const result: NamedCompanies = { written, sure: [], maybe: [], only: [] };
+  const result: NamedCompanies = { written, sure: [], maybe: [], only: [], poses: attached(all, true).size > 0 };
   for (const brand of new Set([...written, ...found.keys(), ...joined.keys()])) {
     const [from, to] = joined.has(brand) ? [joined.get(brand)!, joined.get(brand)!] : (found.get(brand) ?? [-1, -1]);
     const others = all.filter((w, i) => (i < from || i > to) && w !== brand);
@@ -144,6 +151,7 @@ export function companiesInName(name: string): NamedCompanies {
     const clear = !ALSO_NAMES.has(brand) || !found.has(brand) || joined.has(brand) || address || mine || alone || others.some(isService) || (brand === "ing" && capitals);
     (clear ? result.sure : result.maybe).push(brand);
 
+    if (clear) result.poses = true;
     if (from < 0) continue;
     // Other companies in the name are no name of a person, unless people are called like that.
     const names = others.filter((w) => isName(w) && !(address && /^(?:com|net|at)$/.test(w)) && (ALSO_NAMES.has(w) || !spells(w)));
