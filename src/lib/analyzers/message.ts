@@ -167,15 +167,31 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   // Display name or content claims a brand, but the address belongs to someone else.
   // Anybody gets a mailbox at such a provider, so an address there does not speak for the provider itself.
   const owns = (b: string) => !isMailProvider(domain) && ownsBrand(domain, b);
-  const nameBrands = brandsIn(m.from.name);
-  const brand = nameBrands[0] ?? claimedBrands.find((b) => !owns(b));
-  // People write about companies: "I ordered it at …" from a private mailbox. Not a sender who poses as one, also in another
-  // spelling or in the address ("paypal-service@…").
-  const poses = nameBrands.length || companiesInName(m.from.name).sure.length || companiesInMailbox(m.from.address).sure.length;
-  const mention = freemail && !poses ? { mention: true as const } : {};
-  if (brand && !owns(brand) && !isOfficialDomain(domain)) {
-    s.push({ ...signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }), ...mention });
+  const named = companiesInName(m.from.name);
+  const foreign = (b: string) => !owns(b);
+  const inText = claimedBrands.find(foreign);
+  const official = isOfficialDomain(domain);
+  const names = freemail ? named.written : brandsIn(m.from.name);
+  let spoof: string | undefined;
+  let brand: string | undefined;
+  if (!freemail) {
+    brand = names[0] ?? inText;
+    if (names.length && !owns(names[0]) && !official) spoof = names[0];
+  } else if (official) {
+    // Behind a free mailbox stands no company, also when a known one runs the provider (gmail.com). There, another one in the
+    // name has to stand alone or next to a word that a company adds.
+    spoof = named.only.find(foreign);
+    brand = spoof ?? names[0] ?? inText;
+  } else {
+    spoof = named.sure[0] ?? named.maybe[0];
+    brand = spoof ?? inText;
   }
+  // People write about companies ("I ordered it at …" from a private mailbox), and some are called like one. Not a sender who
+  // poses as one, also in another spelling or in the address ("paypal-service@…").
+  const poses = named.sure.length || (official && names.length) || companiesInMailbox(m.from.address).sure.length;
+  const mention = freemail && !poses ? { mention: true as const } : {};
+  if (spoof) s.push({ ...signal(S, "sender_display_spoof", 2.4, { brand: spoof, domain: m.from.domain }), ...mention });
+  else if (brand && !names.length && !owns(brand) && !official) s.push({ ...signal(S, "sender_brand_mismatch", 1.6, { brand, domain: m.from.domain }), ...mention });
   if (freemail && brand) s.push({ ...signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }), ...mention });
 
   // Lookalike sender domains (paypa1-service.com) – reuse the URL brand checks.
