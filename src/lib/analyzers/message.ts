@@ -2,7 +2,7 @@
 // Patterns follow the scam types reported by consumer-protection agencies
 // (parcel fees, bank/TAN, "hi mum", fake support, prizes, advance fee, CEO fraud).
 import { parse as parseDomain } from "tldts";
-import { analyzeBrand, brandsIn, isOfficialDomain, ownsBrand } from "./brand";
+import { analyzeBrand, brandsIn, isMailProvider, isOfficialDomain, ownsBrand } from "./brand";
 import { signal, type LayerResult, type Signal } from "./types";
 import { parseTarget } from "./url";
 import type { ParsedMessage } from "@/lib/text/parse";
@@ -148,7 +148,7 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   const s: Signal[] = [];
   const S = "sender" as const;
   const domain = reg(m.from.domain);
-  const freemail = FREEMAIL.has(m.from.domain);
+  const freemail = FREEMAIL.has(m.from.domain) || isMailProvider(m.from.domain);
 
   // Authentication results are only present when the full source (headers) was pasted, and then they are part of the text:
   // a failure counts against the message, a "pass" does not count for it. It would not say that the message is harmless
@@ -161,12 +161,14 @@ export function analyzeSender(m: ParsedMessage, claimedBrands: string[]): LayerR
   // company or to an address that cannot be read is something else.
   const usual = m.replyDomains?.every((d) => !FREE_MAILBOXES.has(d) && !FREE_MAILBOXES.has(reg(d)) && !imitation(d).length) ? { usual: true as const } : {};
   if (m.replyTo && reg(m.replyTo.domain) !== domain) s.push({ ...signal(S, "sender_reply_to_mismatch", 1.4, { replyTo: m.replyTo.domain }), ...usual });
-  if (m.returnPath && reg(m.returnPath) !== domain && !freemail) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual });
+  if (m.returnPath && reg(m.returnPath) !== domain && !FREEMAIL.has(m.from.domain)) s.push({ ...signal(S, "sender_return_path_mismatch", 0.4), ...usual });
 
   // Display name or content claims a brand, but the address belongs to someone else.
+  // Anybody gets a mailbox at such a provider, so an address there does not speak for the provider itself.
+  const owns = (b: string) => !isMailProvider(domain) && ownsBrand(domain, b);
   const nameBrands = brandsIn(m.from.name);
-  const brand = nameBrands[0] ?? claimedBrands.find((b) => !ownsBrand(domain, b));
-  if (brand && !ownsBrand(domain, brand) && !isOfficialDomain(domain)) {
+  const brand = nameBrands[0] ?? claimedBrands.find((b) => !owns(b));
+  if (brand && !owns(brand) && !isOfficialDomain(domain)) {
     s.push(signal(S, nameBrands.length ? "sender_display_spoof" : "sender_brand_mismatch", nameBrands.length ? 2.4 : 1.6, { brand, domain: m.from.domain }));
   }
   if (freemail && brand) s.push(signal(S, "sender_freemail_brand", 1.2, { domain: m.from.domain, brand }));
