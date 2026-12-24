@@ -6,7 +6,7 @@ const day = (n: number, asked: number, empty: number, share = 0): DayUsage =>
 
 describe("the sums of the registration queries", () => {
   it("adds up the quarters", () => {
-    const d = dayUsage("2027-01-01", ["q1:asked", "3", "q2:asked", "4", "q2:cached", "2", "q4:empty", "1", "q4:share", "5"])!;
+    const d = dayUsage("2027-01-01", ["q1:asked", "3", "q2:asked", "4", "q2:cached", "2", "q4:empty", "1", "q4:share", "5", "q3:absent", "9"])!;
     expect([d.asked, d.cached, linksOf(d), withoutAnswer(d), d.quarters[1].asked, d.emptied]).toEqual([7, 2, 15, 6, 4, null]);
     expect(dayUsage("2027-01-01", [])).toBeNull();
     expect(dayUsage("2027-01-01", undefined)).toBeNull();

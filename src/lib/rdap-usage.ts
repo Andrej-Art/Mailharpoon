@@ -1,6 +1,6 @@
 // Reads the daily sums of the registration queries (src/lib/rdap.ts) and says when too many links went
 // without an answer. Sums only: no domain and no caller is in them. Used by scripts/rdap-usage.mts.
-const WHAT = ["asked", "cached", "empty", "share"] as const;
+const WHAT = ["asked", "cached", "empty", "share", "absent"] as const;
 type Sums = Record<(typeof WHAT)[number], number>;
 
 export interface DayUsage extends Sums {
@@ -22,7 +22,7 @@ export function dayUsage(day: string, raw: unknown): DayUsage | null {
   return { day, ...sum, quarters, emptied: h.get("emptied") ?? null };
 }
 
-/** Links on .com and .net that could have had an answer, and those that got none because a limit was reached. */
+/** Links on .com and .net that could have had an answer (domains that do not exist left out), and those that got none because a limit was reached. */
 export const linksOf = (d: Sums) => d.asked + d.cached + d.empty + d.share;
 export const withoutAnswer = (d: Sums) => d.empty + d.share;
 

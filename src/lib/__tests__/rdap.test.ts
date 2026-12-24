@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { RedisCmd } from "@/lib/redis";
-import { DEFAULT_RDAP_DAILY_LIMIT, rdapDailyLimit, rdapMode, registration, resetRdapState, toRegistration, type RdapDeps } from "@/lib/rdap";
+import { DEFAULT_RDAP_DAILY_LIMIT, doesNotExist, rdapDailyLimit, rdapMode, registration, resetRdapState, toRegistration, type RdapDeps } from "@/lib/rdap";
 
 const BOOTSTRAP = { services: [[["com"], ["https://rdap.verisign.com/com/v1/"]], [["net"], ["https://rdap.verisign.com/net/v1/"]], [["org"], ["https://rdap.publicinterestregistry.org/rdap/"]]] };
 const ANSWER: Parameters<typeof toRegistration>[0] & { notices: unknown[] } = {
@@ -38,7 +38,7 @@ function deps(over: Partial<RdapDeps> & { bootstrap?: unknown } = {}) {
       return { status: 200, data: (url.includes("data.iana.org") ? ("bootstrap" in over ? over.bootstrap : BOOTSTRAP) : ANSWER) as T };
     },
     redis,
-    hasNameServers: async () => true,
+    doesNotExist: async () => false,
     now: evening,
     env: {},
     ...over,
@@ -57,7 +57,8 @@ describe("RDAP within the registries' terms", () => {
     expect(rdapMode({ MH_RDAP: "all" })).toBe("off");
     expect(rdapDailyLimit({})).toBe(DEFAULT_RDAP_DAILY_LIMIT);
     expect(rdapDailyLimit({ RDAP_DAILY_LIMIT: "50" })).toBe(50);
-    expect(rdapDailyLimit({ RDAP_DAILY_LIMIT: "-1" })).toBe(DEFAULT_RDAP_DAILY_LIMIT);
+    expect(rdapDailyLimit({ RDAP_DAILY_LIMIT: "-1" })).toBe(0);
+    expect(rdapDailyLimit({ RDAP_DAILY_LIMIT: "2OO" })).toBe(0);
   });
 
   it("keeps only derived values of an answer", () => {
@@ -163,11 +164,27 @@ describe("RDAP within the registries' terms", () => {
     for (const k of callers) expect(k).toMatch(/^mh:rdap:\d{4}-\d\d-\d\d:c:[0-9a-f]{16}$/);
   }, 10_000);
 
-  it("does not ask about a domain without name servers, and counts nothing for it", async () => {
-    const t = deps({ hasNameServers: async () => false });
+  it("does not ask about a domain that does not exist, and uses nothing up for it", async () => {
+    const t = deps({ doesNotExist: async () => true });
     expect((await registration("example.com", "one", t.d)).note).toBe("not_queried");
     expect(t.rdapUrls()).toHaveLength(0);
-    expect([...t.kv.keys()]).toEqual([]);
+    expect([...t.kv.keys()]).toEqual([expect.stringMatching(/^mh:rdap:stats:.* q4:absent$/)]);
+  });
+
+  it("takes only NXDOMAIN for a domain that does not exist", async () => {
+    const failing = (code?: string) => () => Promise.reject(Object.assign(new Error("dns"), { code }));
+    expect(await doesNotExist("example.com", failing("ENOTFOUND"))).toBe(true);
+    for (const code of ["ENODATA", "ESERVFAIL", "EREFUSED", "ETIMEOUT", "EFORMERR", "EBADRESP", "ECONNREFUSED", "ECANCELLED", undefined])
+      expect(await doesNotExist("example.com", failing(code)), code).toBe(false);
+    expect(await doesNotExist("example.com", async () => [])).toBe(false);
+    expect(await doesNotExist("example.com", async () => ["ns1.example.net"])).toBe(false);
+  });
+
+  it("does not wait for a DNS answer that never comes, and asks the registry then", async () => {
+    const began = Date.now();
+    const t = deps({ doesNotExist: (d) => doesNotExist(d, () => new Promise(() => undefined), 200) });
+    expect((await registration("example.com", undefined, t.d)).note).toBe("queried");
+    expect(Date.now() - began).toBeLessThan(1500);
   });
 
   it("keeps sums per day without a domain or a caller", async () => {

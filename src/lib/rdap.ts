@@ -9,7 +9,7 @@
 // day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). The limit is
 // released over the day: another quarter every six hours, and what is not used stays available until
 // the day ends. A query that is refused is taken off the count again. One caller may use at most a
-// tenth of the day's limit. Only domains with name servers are queried. On Vercel nothing is queried
+// tenth of the day's limit. A domain that does not exist (NXDOMAIN) is not queried. On Vercel nothing is queried
 // while Redis is missing or fails, because nobody could then say how many queries the instances make
 // together; elsewhere the one process counts for itself against the whole limit. Within one process the
 // queries run one at a time and at least two seconds apart. Redirects are refused (redirect: "error"),
@@ -23,7 +23,7 @@
 //   mh:rdap:stop:<YYYY-MM-DD> set after a 429 or 403 that day, 2 days
 //   mh:rdap:stats:<YYYY-MM-DD> sums of that day, without domains or callers, 390 days (`npm run rdap:usage`):
 //                        per quarter q1 to q4 "asked", "cached", "empty" (no query because the released part was
-//                        used up) and "share" (because the caller's share was); "emptied": when that first happened, HH:MM
+//                        used up), "share" (because the caller's share was) and "absent" (NXDOMAIN); "emptied": when that first happened, HH:MM
 import { createHash } from "node:crypto";
 import { Resolver } from "node:dns/promises";
 import { getJsonStatus } from "@/lib/net/safe-fetch";
@@ -63,7 +63,8 @@ export function rdapDailyLimit(env: Record<string, string | undefined> = process
   const raw = env.RDAP_DAILY_LIMIT?.trim();
   if (!raw) return DEFAULT_RDAP_DAILY_LIMIT;
   const n = Number(raw);
-  return Number.isInteger(n) && n >= 0 ? n : DEFAULT_RDAP_DAILY_LIMIT;
+  // A value that is no whole number stops the queries: the limit is an upper bound shared with others.
+  return Number.isInteger(n) && n >= 0 ? n : 0;
 }
 
 export interface RdapDomain {
@@ -86,24 +87,33 @@ export function toRegistration(r: RdapDomain): Registration {
 export interface RdapDeps {
   fetchJson: <T>(url: string, init: RequestInit, ms: number) => Promise<{ status: number | null; data: T | null }>;
   redis: RedisPipeline | null;
-  /** Whether the domain is delegated at all: one without name servers has nothing to look up. */
-  hasNameServers: (domain: string) => Promise<boolean>;
+  /** Whether the DNS says for certain that the domain does not exist, so there is nothing to look up. */
+  doesNotExist: (domain: string) => Promise<boolean>;
   now: () => number;
   env: Record<string, string | undefined>;
 }
 
-async function hasNameServers(domain: string): Promise<boolean> {
+/** True only when the DNS says that the domain does not exist (NXDOMAIN). Any other answer, an error, or none within `ms` says nothing. */
+export async function doesNotExist(domain: string, resolveNs?: (domain: string) => Promise<unknown>, ms = 1000): Promise<boolean> {
+  const resolver = new Resolver({ timeout: ms, tries: 1 });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<false>((r) => (timer = setTimeout(() => r(false), ms)));
+  const answer = (resolveNs ?? ((d: string) => resolver.resolveNs(d)))(domain).then(
+    () => false,
+    (e: { code?: string }) => e?.code === "ENOTFOUND",
+  );
   try {
-    return (await new Resolver({ timeout: 1500, tries: 2 }).resolveNs(domain)).length > 0;
-  } catch {
-    return false;
+    return await Promise.race([answer, late]);
+  } finally {
+    clearTimeout(timer);
+    resolver.cancel();
   }
 }
 
 const defaultDeps = (): RdapDeps => ({
   fetchJson: (url, init, ms) => getJsonStatus(url, init, ms),
   redis: redisConfig() ? redisPipeline : null,
-  hasNameServers,
+  doesNotExist: (domain) => doesNotExist(domain),
   now: Date.now,
   env: process.env,
 });
@@ -170,7 +180,7 @@ export const rdapCallerLimit = (limit: number) => Math.max(1, Math.floor(limit *
 export const rdapStatsKey = (day: string) => `mh:rdap:stats:${day}`;
 
 /** Adds one to a sum of the day. The sums are for reading only, so a failure changes nothing. */
-async function note(what: "asked" | "cached" | "empty" | "share", deps: RdapDeps) {
+async function note(what: "asked" | "cached" | "empty" | "share" | "absent", deps: RdapDeps) {
   if (!deps.redis) return;
   const now = deps.now();
   const key = rdapStatsKey(dayOf(now));
@@ -264,7 +274,11 @@ export async function registration(domain: string, caller?: string, partial: Par
   }
   const server = await verisignServer(tld, deps);
   if (!server || (await stopped(deps))) return { note: "not_queried", data: null };
-  if (!(await deps.hasNameServers(d)) || !(await takeQuery(deps, caller))) return { note: "not_queried", data: null };
+  if (await deps.doesNotExist(d)) {
+    await note("absent", deps);
+    return { note: "not_queried", data: null };
+  }
+  if (!(await takeQuery(deps, caller))) return { note: "not_queried", data: null };
   const { status, data: raw } = await oneAtATime(async () => {
     // Another query may have been refused while this one waited at the gate.
     if (stoppedDay === dayOf(deps.now())) return { status: null, data: null };

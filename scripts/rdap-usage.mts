@@ -23,6 +23,6 @@ days.forEach((day, i) => {
   if (!d) return console.log(`${day}: nothing counted`);
   week.push(d);
   const quarters = d.quarters.map((q) => `${q.asked}/${withoutAnswer(q)}`).join(" ");
-  console.log(`${day}: ${linksOf(d)} links, queried ${d.asked}, cached ${d.cached}, without an answer ${withoutAnswer(d)} (released part used up ${d.empty}, caller's share ${d.share}); queried/without per quarter ${quarters}; first used up ${d.emptied ?? "never"}`);
+  console.log(`${day}: ${linksOf(d)} links, queried ${d.asked}, cached ${d.cached}, without an answer ${withoutAnswer(d)} (released part used up ${d.empty}, caller's share ${d.share}), not existing ${d.absent}; queried/without per quarter ${quarters}; first used up ${d.emptied ?? "never"}`);
 });
 for (const r of reports(week)) console.log(`REPORT ${r}`);
