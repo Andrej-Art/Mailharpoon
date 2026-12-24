@@ -112,8 +112,8 @@ interface Answers {
 /** More different domains than this are not looked at: each is compared with all known companies. */
 const MAX_ANSWER_DOMAINS = 20;
 
-/** The entries of an address header, parted at commas and semicolons. Not at those in a quoted name or a comment. */
-function addressEntries(header: string): { text: string; plain: string }[] {
+/** The entries of an address header, parted at commas and semicolons. Not at those in a quoted name or a comment. `open`: one of these has no end. */
+function addressEntries(header: string): { entries: { text: string; plain: string }[]; open: boolean } {
   const entries: { text: string; plain: string }[] = [];
   let text = "";
   let plain = ""; // without quoted names and comments
@@ -133,7 +133,7 @@ function addressEntries(header: string): { text: string; plain: string }[] {
       text += c;
     }
   }
-  return [...entries, { text, plain }];
+  return { entries: [...entries, { text, plain }], open: quoted || comment > 0 };
 }
 
 /** Several addresses in a line, in a group ("Team: a@example.com;") and in several headers are all read. */
@@ -152,12 +152,16 @@ function answerAddresses(headers: string[]): Answers {
     // An empty line, or a group without anybody in it ("undisclosed-recipients:;"): nobody is named.
     if (/^\s*(?:[^@<>,;:]*:\s*;\s*)?$/.test(shown)) continue;
     // The header is parted before it is decoded, since an encoded name may hold a comma.
-    const entries = addressEntries(header.replace(invisible, "")).map((x) => ({
+    const parted = addressEntries(header.replace(invisible, ""));
+    if (parted.open) unread = true;
+    const entries = parted.entries.map((x) => ({
       text: decodeEncodedWords(x.text).replace(invisible, "").replace(/^[^@<"(]*:/, "").trim(),
       plain: decodeEncodedWords(x.plain).replace(invisible, "").replace(/^[^@<]*:/, "").trim(),
     }));
     if (!entries.some((x) => x.plain || x.text.includes("@"))) unread = true;
     entries.forEach(({ text, plain }, i) => {
+      // An address that stands only in quotes or in a comment: programs differ in what they make of it.
+      if (/[@＠﹫]/.test(text) && !/[@＠﹫]/.test(plain)) unread = true;
       if (!plain) return;
       const brackets = [...plain.matchAll(/<([^<>]*)>?/g)].map((m) => m[1]);
       const found = domainsIn(brackets.length ? brackets.join(" ") : plain);

@@ -54,6 +54,31 @@ describe("the addresses an answer goes to", () => {
     expect(signals(headers)).toEqual([["sender_reply_to_unread", null, 1.4, false]]);
   });
 
+  const HIDDEN = [
+    // A quote or a comment without an end.
+    '"a@shop.example <b@other.example.net>',
+    '"Max <b@other.example.net>',
+    'a@shop.example, "Max <b@other.example.net>',
+    "(((a@shop.example <b@other.example.net>",
+    "(b@other.example.net",
+    "<a@shop.example> (Team",
+    // An address in quotes or in a comment only.
+    '"b@other.example.net"',
+    'a@shop.example, "b@other.example.net"',
+    'a@shop.example, "b＠other.example.net"',
+    'Shop "b@other.example.net", Max <a@shop.example>',
+    "(b@other.example.net)",
+    "a@shop.example, (b@other.example.net)",
+  ];
+
+  it.each(HIDDEN)("an address inside quotes or a comment that nobody can be sure of counts as unread: %s", (to) => {
+    expect(signals(`Reply-To: ${to}`)).toEqual([["sender_reply_to_unread", null, 1.4, false]]);
+  });
+
+  it.each(["a@shop.example (b@other.example.net)", "(Team, Support) a@shop.example", '"Miller, Max (Team" <a@shop.example>', '"Max \\"M\\" Miller" <a@shop.example>'])("a comment or a name beside a readable address changes nothing: %s", (to) => {
+    expect(signals(`Reply-To: ${to}`)).toEqual([]);
+  });
+
   it("reads the sender the same way", () => {
     expect(parse("Return-Path: <a@Shop.example.>", "Shop <service@SHOP.example.>")).toMatchObject({ from: { domain: "shop.example" }, returnPath: "shop.example" });
     expect(signals("Return-Path: <a@other.example.net>", "Shop <service@gmx.de.>")).toEqual([]);
