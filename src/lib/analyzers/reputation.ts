@@ -70,7 +70,7 @@ export function localReputation(t: ParsedTarget): { signals: Signal[]; rank: num
   return { signals: s, rank, userContent };
 }
 
-export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<ReputationData>> {
+export async function analyzeReputation(t: ParsedTarget, caller?: string): Promise<LayerResult<ReputationData>> {
   const start = Date.now();
   const R = "reputation" as const;
   const local = localReputation(t);
@@ -98,7 +98,7 @@ export async function analyzeReputation(t: ParsedTarget): Promise<LayerResult<Re
     // Registration data only where the registry's terms allow it (src/lib/rdap.ts).
     // MH_CT=off (batch evaluations): no crt.sh request, reported as not queried rather than failed.
     const ctOff = ctMode() === "off";
-    const [reg0, ct] = await Promise.all([registration(t.icannDomain), rank || ctOff ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
+    const [reg0, ct] = await Promise.all([registration(t.icannDomain, caller), rank || ctOff ? Promise.resolve(null) : firstCertificate(t.icannDomain)]);
     data.ctNote = rank ? "skipped_popular" : ctOff ? "not_queried" : ct ? "ok" : "failed";
     const r = reg0.data;
     data.rdapNote = reg0.note !== "queried" ? reg0.note : !r ? "failed" : r.registeredAt ? "ok" : "no_dates";

@@ -389,7 +389,7 @@ export function Report({ state, t, locale, onReset }: { state: ScanState; t: Dic
                   <Row k={r.domain} v={state.target?.registrable} />
                   <Row k={r.popularity} v={rep ? (rep.popularRank ? fill(r.ranked, { n: rep.popularRank.toLocaleString() }) : r.notRanked) : null} />
                   <Row k={r.registered} v={fmtDate(rep?.registeredAt) ?? rdapReason} />
-                  <Row k={r.age} v={rep?.ageDays != null ? `${rep.ageDays.toLocaleString()} ${r.days}` : rdapReason} />
+                  <Row k={r.age} v={rep?.ageDays != null ? `${rep.ageDays.toLocaleString()} ${r.days}` : rep?.rdapNote === "not_queried" ? r.ageNotChecked : rdapReason} />
                   <Row k={r.registrar} v={rep?.registrar ?? (rep?.rdapNote === "ok" ? fill(r.notPublished, { tld }) : rdapReason)} />
                   <Row k={r.firstCert} v={fmtDate(rep?.firstCertAt) ?? ctReason} />
                 </dl>
