@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-24T01:49:39.575Z",
+ "updated": "2026-12-24T10:57:46.235Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -11888,6 +11888,136 @@
    "headline_en": "Telekom suspends t-online accounts due to attack attempts",
    "summary_en": "Telekom is temporarily disabling t-online accounts targeted by recent attack waves. This may cause emails to stop loading in mail clients like Outlook or Thunderbird.",
    "at": "2026-12-24T01:49:39.569Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Schwachstelle in MongoDB Ops Manager ermöglicht Passwort-Zurücksetzung",
+   "summary_de": "Eine Sicherheitslücke im MongoDB Ops Manager erlaubt es Angreifern, Passwörter von Administrator-Konten zurückzusetzen. Dies betrifft primär IT-Infrastrukturen und Unternehmen.",
+   "headline_en": "MongoDB Ops Manager Flaw Allows Admin Password Resets",
+   "summary_en": "A critical vulnerability in MongoDB Ops Manager could allow attackers to reset Global Owner passwords and gain full admin privileges. This mainly affects enterprise IT environments.",
+   "at": "2026-12-24T10:43:12.336Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hacker-Kampagne nutzt Hugging Face zur Erprobung von KI-Angriffen",
+   "summary_de": "Forscher entdeckten über 40 Repositories auf Hugging Face, die für Angriffe auf KI-Infrastrukturen genutzt werden. Die Kampagne enthält bösartige Dateien und Proben für Sicherheitslücken.",
+   "headline_en": "Hacker Campaign Uses Hugging Face to Test AI Infrastructure Attacks",
+   "summary_en": "Researchers discovered over 40 repositories on Hugging Face used to test attacks on AI infrastructure. The campaign contains malicious files and probes for security vulnerabilities.",
+   "at": "2026-12-24T10:44:32.347Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schwerwiegende Sicherheitslücken in Trellix HX-Systemen entdeckt",
+   "summary_de": "Sicherheitslücken in Trellix HX-Geräten werden aktiv ausgenutzt. Diese Schwachstellen können es Angreifern ermöglichen, unbefugten Zugriff auf geschützte Informationen zu erlangen.",
+   "headline_en": "Critical Security Flaws in Trellix HX Systems Exploited",
+   "summary_en": "Attackers are actively exploiting critical vulnerabilities in Trellix HX appliances. These flaws could allow unauthorized access to protected information.",
+   "at": "2026-12-24T10:45:46.080Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-top-certification-in-all-6-mrg-effitas-tests-of-2026": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Malwarebytes erhält Zertifizierung für Sicherheitssoftware",
+   "summary_de": "Die Sicherheitssoftware von Malwarebytes hat in allen Tests von MRG Effitas die höchste Zertifizierung erreicht. Diese Information ist primär für IT-Experten und Software-Vergleiche relevant.",
+   "headline_en": "Malwarebytes earns top certification for security software",
+   "summary_en": "Malwarebytes Premium Security achieved the highest certification in all MRG Effitas consumer security tests. This news is mainly relevant for IT professionals and software comparisons.",
+   "at": "2026-12-24T10:46:52.314Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-termine/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama präsentiert Rückblick auf Präsenzjahr 2026",
+   "summary_de": "Die Organisation Mimikama veröffentlicht eine Übersicht über ihre zahlreichen Termine in Seminaren und im Fernsehen während des Jahres 2026.",
+   "headline_en": "Mimikama presents review of presence in 2026",
+   "summary_en": "The organization Mimikama provides an overview of its numerous appearances in seminars and on television throughout the year 2026.",
+   "at": "2026-12-24T10:47:57.325Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-muse-apps-app-store-facebook-hijacking": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Apple entfernt gefälschte Meta-Apps aus dem App Store",
+   "summary_de": "Apple hat fünf gefälschte Meta-Apps entfernt, die dazu dienten, Facebook-Konten zu übernehmen. Nutzer sollten keine Apps von unbekannten Quellen installieren, um ihr Konto zu schützen.",
+   "headline_en": "Apple removes fake Meta apps from App Store",
+   "summary_en": "Apple removed five fake Meta apps that were used to hijack Facebook accounts. Users should avoid installing apps from unknown sources to keep their accounts secure.",
+   "at": "2026-12-24T10:49:05.310Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/24/fuenf-sicherheitsluecken-in-proxmox-ve/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Sicherheitslücken in Virtualisierungsplattform Proxmox VE",
+   "summary_de": "In der Plattform Proxmox VE wurden fünf Sicherheitslücken entdeckt. Diese können zum vollständigen Zugriff auf den physischen Server führen, weshalb Nutzer zeitnah reagieren sollten.",
+   "headline_en": "Security Vulnerabilities in Proxmox VE Virtualization Platform",
+   "summary_en": "Five security vulnerabilities have been discovered in Proxmox VE. These flaws could allow full access to the physical server, and users are advised to take action immediately.",
+   "at": "2026-12-24T10:50:20.739Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/24/sicherheits-news-sammelbeitrag-zum-24-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sammelbericht zu Sicherheitsvorfällen",
+   "summary_de": "Der Beitrag fasst verschiedene Sicherheitsvorfälle zusammen. Da es sich um allgemeine IT-Sicherheitsmeldungen handelt, sind die Informationen primär für IT-Fachleute relevant.",
+   "headline_en": "Summary of Security Incidents",
+   "summary_en": "The article provides a collection of recent security incidents. These updates are primarily relevant for IT professionals and do not target private consumers directly.",
+   "at": "2026-12-24T10:51:32.388Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Windows SMB-Signatur entdeckt",
+   "summary_de": "Eine Sicherheitslücke in Windows 11 und Windows Server ermöglicht es Angreifern, Dateifreigaben zu manipulieren. Betroffene Systeme können ohne Account-Zugriff ausgelesen oder gelöscht werden.",
+   "headline_en": "Security Flaw in Windows SMB Signing Discovered",
+   "summary_en": "A flaw in Windows 11 and Windows Server allows attackers to manipulate file-sharing traffic. This could let them read or delete files without needing a valid account.",
+   "at": "2026-12-24T10:52:52.641Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-microsoft-365-datenschutzkonform-konfigurieren-und-betreiben-2612-216429.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Workshop zur DSGVO-Konformität von Microsoft 365",
+   "summary_de": "Ein Workshop informiert über technische Möglichkeiten zur DSGVO-konformen Konfiguration von Microsoft 365. Er richtet sich primär an Unternehmen und IT-Verantwortliche.",
+   "headline_en": "Workshop on GDPR Compliance for Microsoft 365",
+   "summary_en": "A workshop explains technical options for running Microsoft 365 in compliance with GDPR. It is primarily aimed at companies and IT professionals.",
+   "at": "2026-12-24T10:54:00.381Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/24/habt-ihr-fritzox-8-55-schon-erhalten/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Update für FRITZ!OS 8.55 wird ausgerollt",
+   "summary_de": "Der Hersteller FRITZ hat mit der Verteilung der neuen Softwareversion 8.55 für verschiedene Routermodelle begonnen. Nutzer können das Update nun auf ihren Geräten finden.",
+   "headline_en": "Rollout of FRITZ!OS 8.55 begins",
+   "summary_en": "The manufacturer FRITZ has started rolling out software version 8.55 for various router models. Users can now find the update on their respective devices.",
+   "at": "2026-12-24T10:55:15.978Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schwachstellen in Quantum CatDV Server werden aktiv ausgenutzt",
+   "summary_de": "Hacker nutzen Sicherheitslücken in Quantum CatDV Servern aus, um Administratorkonten zu erstellen. Diese Meldung betrifft primär IT-Infrastrukturen und keine privaten Endanwender.",
+   "headline_en": "Hackers exploit vulnerabilities in Quantum CatDV Servers",
+   "summary_en": "Hackers are exploiting security flaws in Quantum CatDV Servers to create admin accounts. This issue primarily affects enterprise infrastructure rather than private users.",
+   "at": "2026-12-24T10:56:30.951Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "SpaceX bestätigt Geschwindigkeitsbegrenzung für Satelliten-Internet",
+   "summary_de": "SpaceX hat bestätigt, dass es Geschwindigkeitsbegrenzungen für Satellitenverbindungen eingeführt hat. Diese Maßnahmen betrafen ukrainische Militärdrohnen und wurden zuvor der US-Regierung zugeschrieben.",
+   "headline_en": "SpaceX confirms speed limits on satellite internet connections",
+   "summary_en": "SpaceX confirmed it imposed speed limits that affected Ukrainian military drones. These restrictions were previously attributed to the US government by Elon Musk.",
+   "at": "2026-12-24T10:57:46.229Z",
    "model": "gemma4:12b"
   }
  }
