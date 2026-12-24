@@ -64,6 +64,23 @@ describe("hints that are usual in newsletters", () => {
     expect(performance.now() - t0).toBeLessThan(500);
   });
 
+  it("a mailing service alone does not make an email dangerous that names another company", () => {
+    const text = "Test text PayPal. https://shop.example/";
+    const path = "Return-Path: <a@mailings.example.net>\n";
+    const mail = (headers: string, options: { from?: string; more?: LayerResult[] } = {}, body = text) => rate(body, { headers, ...options }).verdict;
+    expect(mail("")).toBe("suspicious");
+    expect(mail(path)).toBe("suspicious");
+    expect(mail(path, {}, `Dear customer, ${text}`)).toBe(mail("", {}, `Dear customer, ${text}`));
+    // Everything stronger lifts the limit.
+    for (const headers of [SUPPORT, `${path}${SUPPORT}`]) expect(mail(headers)).toBe("dangerous");
+    expect(mail(`${path}Reply-To: <shop.help@gmail.com>\n`)).toBe("dangerous");
+    expect(mail(`${path}Reply-To: unreadable\n`)).toBe("dangerous");
+    expect(mail(`${path}Authentication-Results: mx.example.com; dmarc=fail\n`)).toBe("dangerous");
+    for (const from of ["PayPal <service@shop.example>", "Pay Pal <service@shop.example>", "Shop <paypal-service@shop.example>"]) expect(mail(path, { from }), from).toBe("dangerous");
+    expect(mail(path, { more: [layer("links", "link_suspicious", 1.4)] })).toBe("dangerous");
+    expect(mail(path, {}, `${text} Your mailbox is full.`)).toBe("dangerous");
+  });
+
   it("limit it when all answers go to companies", () => {
     for (const reply of ['"Help, Shop" <help@support.example.org>, <news@other.example.net>', "help@support.example.org."]) expect(rate(TEXT, { headers: `Return-Path: <a@mailings.example.net>\nReply-To: ${reply}\n` }).verdict, reply).toBe("suspicious");
   });

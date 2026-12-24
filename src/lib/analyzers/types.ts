@@ -21,6 +21,8 @@ export interface Signal {
   usual?: true;
   /** A private mail that names a company in its text: the same, with a rule of its own. */
   mention?: true;
+  /** The mailing service of a sender with a domain of its own: common also when the text names another company. */
+  service?: true;
 }
 
 export interface LayerResult<T = unknown> {
