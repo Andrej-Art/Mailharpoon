@@ -15,7 +15,7 @@
 // MCP_LIMIT_DEEP (default 20) and MCP_LIMIT_FAST (default 300) for anonymous callers and static
 // keys; managed keys can set their own. Message checks count as deep checks. Without a key the
 // caller is a shortened hash of the IP address (see the privacy policy, section 8).
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createMcpHandler, originValidationResponse } from "@modelcontextprotocol/server";
 import { aiEnabled } from "@/lib/analyzers/ai";
 import { clientIp, limitKey } from "@/lib/client-ip";
@@ -33,14 +33,17 @@ const STATIC_KEYS = (process.env.MCP_API_KEYS ?? "").split(",").map((k) => k.tri
 const KEY_REQUIRED = process.env.MCP_REQUIRE_KEY === "1" || STATIC_KEYS.length > 0;
 const digest = (s: string) => createHash("sha256").update(s).digest();
 
+/** Salt for the hash of a caller's address while there is no Redis token: random, and only in the memory of this instance. */
+const INSTANCE_SALT = randomBytes(32).toString("hex");
+
 const bearer = (req: Request) => req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim() || null;
 
 /** The caller behind a request; null when the request must be refused. */
 async function identify(req: Request): Promise<Caller | null> {
   const token = bearer(req);
   // Anonymous callers are counted under a shortened hash of their address, never the address itself.
-  // The Redis token is the salt, so the hash cannot be recomputed from a list of IP addresses.
-  if (!token) return KEY_REQUIRED ? null : { id: `ip:${digest(`${limitKey(clientIp(req))}|${redisConfig()?.token ?? ""}`).toString("hex").slice(0, 16)}`, limit: LIMIT };
+  // The Redis token is the salt (without one a random value of this instance), so the hash cannot be recomputed from a list of IP addresses.
+  if (!token) return KEY_REQUIRED ? null : { id: `ip:${digest(`${limitKey(clientIp(req))}|${redisConfig()?.token ?? INSTANCE_SALT}`).toString("hex").slice(0, 16)}`, limit: LIMIT };
   if (isManagedKey(token) && redisConfig()) {
     const record = await lookupKey(redisPipeline, token).catch((e) => {
       console.error("mcp: key lookup failed", e);
