@@ -15,7 +15,23 @@
       "mcp__claude-code-remote__switch_environment",
       "mcp__claude-code-remote__request_credential",
       "mcp__claude-code-remote__request_computer_folder",
-      "mcp__claude-code-remote__confirm_repository_trust"
+      "mcp__claude-code-remote__confirm_repository_trust",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/typecheck-on-stop.sh",
+            "timeout": 120
+          }
+        ]
+      }
     ]
   }
 }
