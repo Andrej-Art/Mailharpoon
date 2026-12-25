@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-24T19:16:54.828Z",
+ "updated": "2026-12-25T01:32:38.890Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12168,6 +12168,46 @@
    "headline_en": "Security Flaw in Windows SMB Protocol Reported",
    "summary_en": "Microsoft warned of a flaw in the SMB protocol that could allow unauthorized access to shared files. This primarily affects enterprise network infrastructures rather than private users.",
    "at": "2026-12-24T19:16:54.820Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/update-zu-vorfaellen-bei-hanseatic-bank-easybank-und-mehr/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Störungen beim Online-Banking bei Hanseatic Bank und easybank",
+   "summary_de": "Die Hanseatic Bank und die easybank verzeichneten Unterbrechungen im Online-Banking. Die genauen Ursachen für diese Ausfälle sind derzeit noch unklar.",
+   "headline_en": "Online banking disruptions at Hanseatic Bank and easybank",
+   "summary_en": "The Hanseatic Bank and easybank experienced interruptions to their online banking services. The exact causes of these outages are currently unknown.",
+   "at": "2026-12-25T01:30:22.728Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/softmaker-freeoffice-2026-als-64-bit-version-erschienen/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "SoftMaker veröffentlicht FreeOffice 2026 in 64-Bit-Version",
+   "summary_de": "Der Hersteller SoftMaker hat die neue Version des kostenlosen Office-Pakets veröffentlicht. Die Software ist nun als 64-Bit-Programm verfügbar, um mehr Komfort auf modernen Systemen zu bieten.",
+   "headline_en": "SoftMaker releases FreeOffice 2026 in 64-bit version",
+   "summary_en": "SoftMaker has released the new version of its free office suite. The software is now available as a 64-bit program to provide better performance on modern computers.",
+   "at": "2026-12-25T01:31:10.002Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/eu-digital-fairness-act-bringt-recht-auf-menschlichen-support/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "EU Digital Fairness Act soll menschlichen Support regeln",
+   "summary_de": "Der Entwurf des EU Digital Fairness Act sieht vor, dass Unternehmen Kunden künftig einen menschlichen Ansprechpartner garantieren müssen. Dies soll verhindern, dass Nutzer in automatisierten Telefon-Schleifen stecken bleiben.",
+   "headline_en": "EU Digital Fairness Act to regulate human support",
+   "summary_en": "The draft of the EU Digital Fairness Act aims to ensure that companies provide human support to customers. This is intended to prevent users from getting stuck in automated phone loops.",
+   "at": "2026-12-25T01:31:55.980Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Gesundheitsdienstleister in Singapur",
+   "summary_de": "Ein Datenleck bei NHG Health betrifft rund 1,1 Millionen Personen. Es wird vermutet, dass die Angreifer KI-Tools einsetzten, um die Daten abzugreifen.",
+   "headline_en": "Data Breach at Singapore Healthcare Provider Affects 1.1 Million People",
+   "summary_en": "A data breach at NHG Health has affected approximately 1.1 million people. It is suspected that the attackers used AI tools to carry out the breach.",
+   "at": "2026-12-25T01:32:38.883Z",
    "model": "gemma4:12b"
   }
  }
