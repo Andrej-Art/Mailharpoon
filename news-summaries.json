@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-25T01:32:38.890Z",
+ "updated": "2026-12-25T11:06:08.342Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12208,6 +12208,96 @@
    "headline_en": "Data Breach at Singapore Healthcare Provider Affects 1.1 Million People",
    "summary_en": "A data breach at NHG Health has affected approximately 1.1 million people. It is suspected that the attackers used AI tools to carry out the breach.",
    "at": "2026-12-25T01:32:38.883Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Lazarus-Hacker nutzt neue Schadsoftware zum Stehlen von Browser-Passwörtern",
+   "summary_de": "Die Lazarus-Gruppe nutzt eine neue Version der BLINDINGCAN-Schadsoftware, um Passwörter aus Chrome und Edge zu entschlüsseln. Achten Sie auf ungewöhnliche Aktivitäten an Ihrem Computer und halten Sie Ihre Browser aktuell.",
+   "headline_en": "Lazarus Group uses new malware to steal Chrome and Edge passwords",
+   "summary_en": "The Lazarus Group is using a rewritten version of the BLINDINGCAN backdoor to decrypt passwords from Chrome and Edge. Keep your browsers updated and watch for unusual system behavior.",
+   "at": "2026-12-25T10:50:31.916Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücken in wolfSSL-Bibliothek entdeckt",
+   "summary_de": "Ein Sicherheitsforscher fand drei Schwachstellen in der wolfSSL-Bibliothek, die eine Umgehung der Zertifikatsprüfung ermöglichen. Die Fehler wurden bereits behoben, aber es wurden keine offiziellen CVE-Nummern vergeben.",
+   "headline_en": "Security flaws found in wolfSSL library",
+   "summary_en": "A security researcher discovered three flaws in the wolfSSL library that could bypass client certificate authentication. The issues have already been patched by the developers.",
+   "at": "2026-12-25T10:52:35.504Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-stimmen/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama veröffentlicht Leserberichte zum Jahresrückblick 2026",
+   "summary_de": "Der Bericht fasst verschiedene Erfahrungen von Lesern zusammen, die von Betrugsversuchen betroffen waren. Er dient als Rückblick auf die gängigen Maschen im Jahr 2026.",
+   "headline_en": "Mimikama publishes reader reports for the 2026 annual review",
+   "summary_en": "The report summarizes various experiences from readers who were affected by fraud attempts. It serves as a review of common scam tactics in 2026.",
+   "at": "2026-12-25T10:54:36.003Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/jailbreaks/ps5-jailbreak-elnino-knackt-sogar-die-aktuelle-firmware-version-14-42-337811.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "PS5 Jailbreak für Firmware 14.42 möglich",
+   "summary_de": "Ein Jailbreak für die PlayStation 5 wurde bis zur Firmware-Version 14.42 entdeckt. Der Vorgang erfolgt über den Browser und benötigt keine externe Hardware.",
+   "headline_en": "PS5 Jailbreak possible for firmware 14.42",
+   "summary_en": "A jailbreak for the PlayStation 5 has been discovered for firmware version 14.42. The process is performed via the browser and requires no external hardware.",
+   "at": "2026-12-25T10:56:31.887Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/cyberangriff-auf-us-anbieter-zerotier-21-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Netzwerkdienst ZeroTier gefährdet Kundenkonten",
+   "summary_de": "Der Anbieter ZeroTier wurde Opfer eines Cyberangriffs, bei dem Angreifer Zugriff auf Kundenkonten erlangten. Nutzer sollten ihre Zugangsdaten prüfen und die Sicherheit ihrer Netzwerke überwachen.",
+   "headline_en": "Cyberattack on ZeroTier compromises customer accounts",
+   "summary_en": "The network software provider ZeroTier suffered a cyberattack that allowed hackers to access customer accounts. Users should check their login credentials and monitor their network security.",
+   "at": "2026-12-25T10:58:28.073Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in iOS ermöglicht automatisches Öffnen von AirDrop-Dateien",
+   "summary_de": "Eine Schwachstelle in iOS erlaubte es Angreifern, PDF-Dateien automatisch auf iPhones zu öffnen. Apple hat den Fehler mit dem Update auf die Version 27.3.1 behoben.",
+   "headline_en": "iOS flaw allows automatic opening of AirDrop files",
+   "summary_en": "A security flaw in iOS allowed nearby attackers to force iPhones to open PDF files via AirDrop without user interaction. Apple fixed the issue in version 27.3.1.",
+   "at": "2026-12-25T11:00:34.429Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Gehackter Marketplace-Eintrag für Java-Entwicklungskit",
+   "summary_de": "Ein Bot-Account änderte kurzzeitig den Download-Link für das Eclipse Temurin 17 Java-Kit. Der Link führte auf einen externen Host, was IT-Entwickler betreffen könnte.",
+   "headline_en": "Hacked Marketplace Listing for Java Development Kit",
+   "summary_en": "A bot account briefly changed the download link for the Eclipse Temurin 17 Java kit to an external host. This incident primarily affects developers and IT professionals.",
+   "at": "2026-12-25T11:02:32.640Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hintertür in Linux-Paket Anacron entdeckt",
+   "summary_de": "Forscher fanden eine Hintertür im Anacron-Paket für Ubuntu und Debian. Diese betrifft hauptsächlich Systemadministratoren und IT-Infrastrukturen.",
+   "headline_en": "Backdoor discovered in Linux Anacron package",
+   "summary_en": "Researchers found a backdoor in the Anacron package for Ubuntu and Debian. This primarily affects system administrators and IT infrastructure.",
+   "at": "2026-12-25T11:04:27.183Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/sicherheits-news-sammelbeitrag-zum-25-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Keine relevanten Sicherheitsmeldungen",
+   "summary_de": "Der vorliegende Text enthält keine Informationen zu Phishing, Betrug oder Sicherheitsrisiken für Privatpersonen.",
+   "headline_en": "No relevant security news",
+   "summary_en": "The provided text does not contain information regarding phishing, scams, or security risks for private individuals.",
+   "at": "2026-12-25T11:06:08.333Z",
    "model": "gemma4:12b"
   }
  }
