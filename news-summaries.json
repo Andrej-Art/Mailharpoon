@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-25T11:06:08.342Z",
+ "updated": "2026-12-25T19:03:08.730Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12298,6 +12298,86 @@
    "headline_en": "No relevant security news",
    "summary_en": "The provided text does not contain information regarding phishing, scams, or security risks for private individuals.",
    "at": "2026-12-25T11:06:08.333Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Angreifer nutzt Firewall einer Universität für WordPress-Kampagne",
+   "summary_de": "Ein Hacker nutzte die Firewall einer indonesischen Universität, um über 350.000 WordPress-Websites zu scannen. Diese Information betrifft primär IT-Sicherheit und Webmaster.",
+   "headline_en": "Attacker uses university firewall for WordPress scanning campaign",
+   "summary_en": "A threat actor exploited a university's firewall to scan over 351,000 WordPress websites. This news primarily concerns IT infrastructure and web administrators.",
+   "at": "2026-12-25T18:54:43.453Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Coinbase meldet Bug bei Einzahlungen",
+   "summary_de": "Hacker nutzten einen Fehler bei der Bearbeitung von Einzahlungen aus, um Firmengelder von Coinbase zu stehlen. Kundengelder blieben laut Unternehmen unbetroffen und der Fehler wurde bereits behoben.",
+   "headline_en": "Coinbase reports deposit processing bug",
+   "summary_en": "Hackers exploited a bug in Coinbase's deposit processing to steal corporate funds. The company confirmed that customer funds were not affected and the issue has been patched.",
+   "at": "2026-12-25T18:55:57.684Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenklau-bei-KFC-Japan-Moeglicherweise-bis-zu-17-45-Millionen-Kunden-betroffen-11571775.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Datenleck bei KFC Japan betrifft Millionen von App-Nutzern",
+   "summary_de": "Angreifer haben Zugriff auf einen Server der KFC-App erhalten und möglicherweise sensible Daten von bis zu 17,45 Millionen Kunden gestohlen. Achten Sie auf verdächtige Nachrichten oder Anfragen im Zusammenhang mit Ihrem Konto.",
+   "headline_en": "Data breach at KFC Japan affects millions of app users",
+   "summary_en": "Attackers gained access to a KFC app server and potentially stole sensitive data from up to 17.45 million customers. Be cautious of suspicious messages regarding your account.",
+   "at": "2026-12-25T18:57:09.919Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Adminer behoben",
+   "summary_de": "Die Datenbank-Software Adminer hat eine kritische Sicherheitslücke geschlossen. Nutzer sollten auf die Version 6.3.4 aktualisieren, da das offizielle Docker-Image noch eine anfällige Version enthält.",
+   "headline_en": "Critical Security Flaw Fixed in Adminer",
+   "summary_en": "Adminer has released version 6.3.4 to fix a critical remote code execution flaw. Users should update immediately as the official Docker image still contains the vulnerable version.",
+   "at": "2026-12-25T18:58:24.489Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Linux-Paketen entdeckt",
+   "summary_de": "Google fand eine einjährige Hintertür in Debian-Paketen, die es Angreifern ermöglicht, höhere Rechte auf Linux-Systemen zu erlangen. Dies betrifft primär IT-Systeme und Entwicklerumgebungen.",
+   "headline_en": "Security backdoor found in Linux packages",
+   "summary_en": "Google discovered a year-old backdoor in Debian packages that could allow attackers to escalate privileges on Linux systems. This primarily affects IT systems and developer environments.",
+   "at": "2026-12-25T18:59:39.708Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Linux-Hintertuer-in-Debian-und-Ubuntu-nach-einem-Jahr-geschlossen-11571719.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Debian und Ubuntu behoben",
+   "summary_de": "Ein manipulierter Patch ermöglichte Angreifern vollen Zugriff auf Debian testing und Ubuntu 26.10. Ein Fix wurde bereits veröffentlicht, um die Sicherheitslücke zu schließen.",
+   "headline_en": "Security flaw in Debian and Ubuntu patched",
+   "summary_en": "A manipulated patch allowed attackers to gain full system rights on Debian testing and Ubuntu 26.10. A fix has been released to close the vulnerability.",
+   "at": "2026-12-25T19:00:47.118Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/25/backdoor-in-debian-anacron-seit-2025/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Backdoor in Debian-Software anacron entdeckt",
+   "summary_de": "In der Software anacron wurde eine Backdoor entdeckt. Da dies primär IT-Systeme und Server betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Backdoor discovered in Debian software anacron",
+   "summary_en": "A backdoor was discovered in the anacron software. This primarily affects IT systems and servers, posing a low risk to private individuals.",
+   "at": "2026-12-25T19:01:53.399Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163531.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Australische Behörden schalten Webseiten wegen Hackerangriffen offline",
+   "summary_de": "Die australischen Behörden nehmen Webseiten während der Feiertage vorsorglich offline, um sich vor Hackerangriffen zu schützen. Dies betrifft primär staatliche Infrastrukturen.",
+   "headline_en": "Australian authorities take websites offline due to hacker attacks",
+   "summary_en": "Australian authorities are taking websites offline during the holidays as a precaution against recent hacker attacks. This primarily affects government infrastructure.",
+   "at": "2026-12-25T19:03:08.723Z",
    "model": "gemma4:12b"
   }
  }
