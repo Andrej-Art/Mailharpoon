@@ -54,25 +54,55 @@ export function MagnifierPlate({ className = "" }: { className?: string }) {
   );
 }
 
-/** The banner band at the top of a sub-page: collage, crumb, title with the pink second line, lead. */
+/**
+ * The banner scene of the incident response page: the scissors have cut the fishing line above the hooked fish.
+ * The loose end of the line sways and the tail fin moves; hand, scissors, fish and sea stand still (see .cut-scene).
+ */
+export function CutLineScene() {
+  return (
+    <div className="cut-scene">
+      <Image src="/collage/help-scene.png" alt="" width={1140} height={1134} priority sizes="(max-width: 600px) 212px, (max-width: 960px) 62vw, (max-width: 1660px) 50vw, 764px" />
+      <span className="tail">
+        <Image src="/collage/help-tail.png" alt="" width={235} height={266} priority sizes="160px" />
+      </span>
+      <span className="line-end">
+        <Image src="/collage/help-line.png" alt="" width={63} height={211} priority sizes="48px" />
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The banner band at the top of a sub-page: collage, crumb, title with the pink second line, lead.
+ * `image` is a full-width plate that fades out behind the text; `scene` is a layered cut-out that stands beside it.
+ */
 export function Band({
   image,
+  scene,
   crumb,
   title,
   lead,
   children,
 }: {
-  image: string;
+  image?: string;
+  scene?: React.ReactNode;
   crumb: string;
   title: [string, string] | string;
   lead?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="band">
-      <div className="band-img" aria-hidden>
-        <Image src={image} alt="" width={2016} height={1134} priority sizes="100vw" />
-      </div>
+    <section className={scene ? "band with-scene" : "band"}>
+      {image && (
+        <div className="band-img" aria-hidden>
+          <Image src={image} alt="" width={2016} height={1134} priority sizes="100vw" />
+        </div>
+      )}
+      {scene && (
+        <div className="band-scene" aria-hidden>
+          {scene}
+        </div>
+      )}
       <div className="wrap band-text">
         <p className="crumb">{crumb}</p>
         <h1>
