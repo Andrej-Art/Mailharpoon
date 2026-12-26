@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-26T01:31:01.463Z",
+ "updated": "2026-12-26T10:27:15.972Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12448,6 +12448,76 @@
    "headline_en": "Backdoor discovered in Linux tool Anacron",
    "summary_en": "A year-old backdoor in the Linux tool Anacron has been discovered. It allows attackers to gain root privileges on various Linux distributions such as Ubuntu or Kali Linux.",
    "at": "2026-12-26T01:31:01.457Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/webgpu-und-datenschutz-wie-die-grafikkarte-zum-fingerabdruck-wird-2612-216688.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "GPU-Fingerprinting gefährdet den Datenschutz im Web",
+   "summary_de": "Die Analyse zeigt, wie Grafikkarten zur Identifizierung von Nutzern genutzt werden können. Dies stellt bisherige Schutzmechanismen im Webbrowser infrage.",
+   "headline_en": "GPU Fingerprinting threatens web privacy",
+   "summary_en": "Analysis shows how graphics cards can be used to identify users. This poses a threat to existing privacy protections in web browsers.",
+   "at": "2026-12-26T10:19:39.560Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-ausblick-2027/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama plant Personalaufbau für 2027",
+   "summary_de": "Die Plattform Mimikama plant, im Jahr 2027 eine weitere Person in Vollzeit in das Online-Team aufzunehmen, um die Bearbeitung von Anfragen zu unterstützen.",
+   "headline_en": "Mimikama plans to expand its team in 2027",
+   "summary_en": "The platform Mimikama plans to hire an additional full-time staff member for its online team in 2027 to help handle inquiries.",
+   "at": "2026-12-26T10:20:49.965Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/krypto/bestechungsvorwuerfe-366-mio-us-dollar-flossen-an-donald-trump-und-seine-soehne-337883.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Bestechungsvorwürfe gegen Donald Trump",
+   "summary_de": "Analysen von Blockchains sollen zeigen, dass Donald Trump und seine Söhne Kryptowährungen in Höhe von 366 Millionen US-Dollar erhalten haben. Da es sich um politische Nachrichten handelt, ist dies für Privatpersonen nicht relevant.",
+   "headline_en": "Bribery allegations against Donald Trump",
+   "summary_en": "Blockchain analyses allegedly show that Donald Trump and his sons received $366 million in cryptocurrency. This is a political news item and is not relevant for private individuals.",
+   "at": "2026-12-26T10:22:03.901Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Zahlungsanbieter Nexi gefährdet Kreditkartendaten",
+   "summary_de": "Der italienische Zahlungsanbieter Nexi meldete einen unbefugten Systemzugriff. Dabei wurden Daten von etwa 42.000 Transaktionen gestohlen, darunter teilweise auch Kreditkartendetails und CVV-Nummern.",
+   "headline_en": "Nexi Payment Group Breach Exposes Credit Card Data",
+   "summary_en": "The Italian payment group Nexi reported unauthorized access to its systems. Attackers stole transaction data from approximately 42,000 customers, including some credit card details and CVV numbers.",
+   "at": "2026-12-26T10:23:22.664Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/ki-meeting-notizen-fehler-1757464": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Meeting-Notizen können Fehler enthalten",
+   "summary_de": "KI-Systeme zur Erstellung von Meeting-Notizen arbeiten nicht immer fehlerfrei. Nutzer sollten die generierten Inhalte daher kritisch prüfen und nicht ungeprüft übernehmen.",
+   "headline_en": "AI meeting notes can contain errors",
+   "summary_en": "AI systems for generating meeting notes do not always work perfectly. Users should critically review the generated content instead of accepting it without verification.",
+   "at": "2026-12-26T10:24:34.268Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Modehändler Supré: Kreditkartendaten gestohlen",
+   "summary_de": "Bei dem australischen Modehändler Supré wurden Daten von über 32.000 Kunden durch einen Skimmer auf der Checkout-Seite entwendet. Betroffene sollten auf verdächtige Abbuchungen achten.",
+   "headline_en": "Data Leak at Fashion Retailer Supré: Credit Card Data Stolen",
+   "summary_en": "Over 32,000 customers of the Australian fashion retailer Supré may have had their credit card details stolen via a skimmer on the checkout page. Affected users should monitor their accounts.",
+   "at": "2026-12-26T10:25:55.546Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/26/aus-der-gruft-windows-3-1-quellcode-leak/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Quellcode von Windows 3.1 taucht im Internet auf",
+   "summary_de": "Der Quellcode der veralteten Software Windows 3.1 wurde in einem Torrent-Netzwerk entdeckt. Da es sich um ein System aus den 1990er Jahren handelt, besteht keine Gefahr für heutige Nutzer.",
+   "headline_en": "Source code for Windows 3.1 leaked online",
+   "summary_en": "The source code for the obsolete Windows 3.1 software was discovered in a torrent network. As it is a system from the 1990s, it poses no risk to modern users.",
+   "at": "2026-12-26T10:27:15.964Z",
    "model": "gemma4:12b"
   }
  }
