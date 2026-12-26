@@ -165,6 +165,9 @@
 @keyframes sweep { 0% { transform: translateY(0); } 100% { transform: translateY(100vh); } }
 @keyframes rock { from { transform: rotate(-1.6deg) translateY(3px); } to { transform: rotate(1.6deg) translateY(-3px); } }
 @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+/* The cut line on the incident response banner: the loose end sways from a point above the picture, the tail fin turns in its joint. */
+@keyframes line-end { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes tail { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes scan { to { top: 100%; } }
 /* The magnifier scene, one 14 s loop: the hand arrives at 32%, then flap, letter and glass follow; all of it closes again before the hand leaves at 88%. */
 @keyframes reach { 0%, 5% { transform: translate(-67.41%, 60.87%); } 32%, 88% { transform: none; } 100% { transform: translate(-67.41%, 60.87%); } }
@@ -450,9 +453,20 @@
   .band-img img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
   .band-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--canvas-rgb) / 0.97) 0%, rgb(var(--canvas-rgb) / 0.94) 40%, rgb(var(--canvas-rgb) / 0.72) 55%, rgb(var(--canvas-rgb) / 0.3) 72%, rgb(var(--canvas-rgb) / 0.12) 100%), linear-gradient(180deg, rgb(var(--canvas-rgb) / 0.3) 0%, rgb(var(--canvas-rgb) / 0) 30%, rgb(var(--canvas-rgb) / 0) 70%, rgb(var(--canvas-rgb) / 0.85) 100%), repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.14) 2px 3px); }
   .band-text { position: relative; z-index: 2; padding-top: 72px; padding-bottom: 56px; max-width: 1180px; width: 100%; }
-  .band h1 { font-size: clamp(48px, 6.4vw, 96px); max-width: 14ch; margin: 6px 0 20px; }
+  .band h1 { font-size: clamp(48px, 6.4vw, 96px); line-height: 1.06; max-width: 14ch; margin: 6px 0 20px; }
+  .band h1 em { display: block; margin-top: 0.08em; }
   .band .lead { max-width: 54ch; margin-bottom: 18px; }
   .band .facts { max-width: 640px; margin: 8px 0 0; }
+  /* A band with a scene: a torn cut-out from the right edge instead of a full-width plate, so nothing fades and nothing lies behind the text.
+     The scene is as high as the band or higher and starts at the middle; where it is wider than the space, the sleeve runs out of the picture. */
+  .band.with-scene { min-height: min(41.5vw, 690px); }
+  .band.with-scene .lead { max-width: min(54ch, 40vw); }
+  .band-scene { position: absolute; inset: 0 0 0 50%; display: flex; }
+  .cut-scene { position: relative; flex: none; height: max(100%, min(46vw, 760px)); aspect-ratio: 1140 / 1134; margin-left: auto; }
+  .cut-scene img { display: block; width: 100%; height: 100%; }
+  .cut-scene .tail, .cut-scene .line-end { position: absolute; display: block; }
+  .cut-scene .tail { left: 70.439%; top: 57.407%; width: 20.614%; height: 23.457%; transform-origin: 25.96% 79.51%; animation: tail 3.6s ease-in-out infinite alternate; }
+  .cut-scene .line-end { left: 19.474%; top: 0; width: 5.526%; height: 18.607%; transform-origin: 73.81% -21.33%; animation: line-end 4.8s ease-in-out infinite alternate; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .fact b { display: block; font-family: var(--font-display); font-weight: 300; font-size: 48px; line-height: 1; margin-bottom: 4px; }
   .fact span { font-size: 13px; color: var(--color-ink-muted); }
@@ -573,6 +587,9 @@
   .tui-btn-primary { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
   .tui-btn-primary:hover { border-color: var(--color-accent-hover); background: var(--color-accent-hover); }
 
+  @media (max-width: 1100px) {
+    .band-scene { left: 46%; }
+  }
   @media (max-width: 960px) {
     .hero { min-height: 0; }
     .stage-fit { transform: translate(-76%, -50%); }
@@ -590,6 +607,7 @@
     .band { min-height: 0; }
     .band-img img { object-position: 70% 50%; }
     .band-text { padding-top: 56px; padding-bottom: 84px; }
+    .band.with-scene .band-text { padding-bottom: 56px; }
     .facts, .cards3 { grid-template-columns: 1fr; }
     .verdict { flex-direction: column; }
     .guides .row-name { font-size: 19px; }
@@ -630,6 +648,12 @@
     section.block { padding: 56px 0 40px; }
     .verdict .score b { font-size: 72px; }
     .foot-cols { grid-template-columns: 1fr; }
+    /* The scene stands small below the text, so the first steps stay on the first screen. */
+    .band.with-scene { flex-direction: column; align-items: stretch; min-height: 0; }
+    .band.with-scene .band-text { padding-top: 32px; padding-bottom: 8px; }
+    .band.with-scene .lead { max-width: none; }
+    .band-scene { position: relative; inset: auto; order: 1; }
+    .cut-scene { height: 210px; }
   }
 }
 
@@ -637,7 +661,7 @@
 .table { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .lean, .arm-upper, .arm-fore, .layer-harpoon, .layer-throw, .hook-body, .layer-hook img.stuck, .plate-img .lid, .plate-img .flap-open, .plate-img .flap-closed, .plate-img .letter, .plate-img .lens, .plate-img .hand { animation: none !important; transition: none !important; }
+  .stage, .ping, .sweep, .spot, .hud, .slides, .layer-boat, .layer-screen, .scan, .layer-hook, .lean, .arm-upper, .arm-fore, .layer-harpoon, .layer-throw, .hook-body, .layer-hook img.stuck, .plate-img .lid, .plate-img .flap-open, .plate-img .flap-closed, .plate-img .letter, .plate-img .lens, .plate-img .hand, .cut-scene .tail, .cut-scene .line-end { animation: none !important; transition: none !important; }
   .plate-img .hand, .plate-img .letter, .plate-img .flap-open { transform: none !important; }
   .plate-img .lens { opacity: 1 !important; }
   .plate-img .flap-closed { opacity: 0 !important; }

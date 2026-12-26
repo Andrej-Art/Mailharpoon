@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Band, CheckCta, Plate } from "@/components/Plate";
+import { Band, CheckCta, CutLineScene, Plate } from "@/components/Plate";
 import { RescuePlan } from "@/components/RescuePlan";
 import { SiteFooter, SiteNav } from "@/components/Site";
 import { GUIDES, guidePath } from "@/content/guides";
@@ -27,7 +27,7 @@ export default async function EmergencyPage({ params }: { params: Promise<{ loca
     <>
       <SiteNav t={t} locale={locale} path="/notfallplan" section="help" />
       <main>
-        <Band image="/collage/banner-notfallplan.png" crumb={t.nav.help} title={s.titles.help} lead={t.help.lead} />
+        <Band scene={<CutLineScene />} crumb={t.nav.help} title={s.titles.help} lead={t.help.lead} />
         <section className="block">
           <div className="wrap two">
             <div>
