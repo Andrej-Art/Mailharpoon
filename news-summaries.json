@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-26T17:58:07.983Z",
+ "updated": "2026-12-26T22:05:40.190Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12578,6 +12578,16 @@
    "headline_en": "Kali Linux 2026.4 Update Released",
    "summary_en": "Kali Linux has released version 2026.4. This update includes new tools, the GNOME 51 desktop environment, and various security improvements.",
    "at": "2026-12-26T17:58:07.975Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/was-tun-wenn-die-vorratsdatenspeicherung-wirklich-kommt/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Wiedereinführung der Vorratsdatenspeicherung für IP-Adressen beschlossen",
+   "summary_de": "Der Bundestag hat beschlossen, dass Internetanbieter IP-Adresszuordnungen für drei Monate speichern müssen. Dies betrifft die flächendeckende Speicherung von Nutzerdaten ohne konkreten Anlass.",
+   "headline_en": "Reintroduction of data retention for IP addresses decided",
+   "summary_en": "The Bundestag has decided that internet providers must store IP address assignments for three months. This involves the blanket storage of user data without any specific reason.",
+   "at": "2026-12-26T22:05:40.180Z",
    "model": "gemma4:12b"
   }
  }
