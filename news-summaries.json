@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-25T19:03:08.730Z",
+ "updated": "2026-12-26T01:31:01.463Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12378,6 +12378,76 @@
    "headline_en": "Australian authorities take websites offline due to hacker attacks",
    "summary_en": "Australian authorities are taking websites offline during the holidays as a precaution against recent hacker attacks. This primarily affects government infrastructure.",
    "at": "2026-12-25T19:03:08.723Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Fehlwarnung-vor-40C3-Hamburg-verlassen-stammt-von-einem-Troll-11571861.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Fehlalarm: Troll-E-Mails warnen fälschlich vor Sicherheitskonferenz",
+   "summary_de": "Eine E-Mail-Kampagne warnte fälschlicherweise vor einer Sicherheitskonferenz in Hamburg. Die Nachrichten stammten von einem Troll und betrafen primär Fachbesucher der Veranstaltung.",
+   "headline_en": "False Alarm: Troll Emails Issue Fake Warning About Security Conference",
+   "summary_en": "An email campaign falsely warned people against attending a security conference in Hamburg. The messages were sent by a troll and primarily targeted attendees of the event.",
+   "at": "2026-12-26T01:23:33.338Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/26/sicherheits-news-sammelbeitrag-zum-26-12-2026/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall beim Zahlungsdienstleister Konfipay",
+   "summary_de": "Der Zahlungsdienstleister Konfipay wurde Opfer eines schweren Sicherheitsvorfalls. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten und ihre Passwörter prüfen.",
+   "headline_en": "Security Breach at Payment Provider Konfipay",
+   "summary_en": "The payment service provider Konfipay was hit by a serious security incident. Users should watch out for suspicious activity in their accounts and check their passwords.",
+   "at": "2026-12-26T01:24:45.393Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/26/windows-screenshot-bug-in-nvidia-app-erzeugt-erhoehte-ssd-schreibvorgaenge/": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Nvidia-App verursacht erhöhte SSD-Schreibvorgänge",
+   "summary_de": "Ein Fehler in der Nvidia-App unter Windows 11 führt bei Screenshots zu einer erhöhten CPU-Belastung und zusätzlichen Schreibvorgängen auf der SSD. Dies betrifft hauptsächlich Besitzer von Nvidia Geforce Grafikkarten.",
+   "headline_en": "Nvidia App causes increased SSD write operations",
+   "summary_en": "A bug in the Nvidia app on Windows 11 causes high CPU usage and extra write operations on the SSD when taking screenshots. This affects owners of Nvidia Geforce graphics cards.",
+   "at": "2026-12-26T01:26:05.505Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/26/akkus-aa-aaa-mit-usb-c-anschluss/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Wiederaufladbare AA- und AAA-Akkus mit USB-C-Anschluss",
+   "summary_de": "Es gibt wiederaufladbare Akkus im AA- und AAA-Format mit integriertem USB-C-Anschluss. Diese können bequem über ein spezielles Kabel an einem USB-A-Anschluss geladen werden.",
+   "headline_en": "Rechargeable AA and AAA batteries with USB-C connection",
+   "summary_en": "Rechargeable AA and AAA batteries are available with an integrated USB-C port. They can be conveniently charged using a special cable connected to a USB-A port.",
+   "at": "2026-12-26T01:27:23.693Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Interpol zerschlägt großangelegte Cyberbetrugs-Operation",
+   "summary_de": "Die Polizei hat im Rahmen der Operation HAECHI-VII über 140 Millionen Dollar beschlagnahmt. Die Ermittlungen deckten Betrugsmaschen wie Voice-Phishing und Romance-Scams auf.",
+   "headline_en": "Interpol Dismantles Major Cyber Fraud Operation",
+   "summary_en": "Law enforcement seized over $142 million and identified thousands of suspects in a global operation. The investigation targeted various crimes including voice phishing and romance scams.",
+   "at": "2026-12-26T01:28:43.892Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/e-books/annas-archive-wikipedia-fake-website-337861.html": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Hacker nutzen Wikipedia-Konten für Fake-Websites",
+   "summary_de": "Betrüger nutzen gekaperte Wikipedia-Konten, um Links zu gefälschten Webseiten zu verbreiten. Diese locken Nutzer mit falschen Premium-Zugängen an.",
+   "headline_en": "Hackers use Wikipedia accounts to promote fake websites",
+   "summary_en": "Fraudsters are using hijacked Wikipedia accounts to spread links to fake websites. These sites attempt to lure users with fake premium access offers.",
+   "at": "2026-12-26T01:29:49.870Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163544.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hintertür in Linux-Werkzeug Anacron entdeckt",
+   "summary_de": "Eine ein Jahr alte Hintertür im Linux-Werkzeug Anacron wurde entdeckt. Sie ermöglicht Angreifern Root-Rechte auf verschiedenen Linux-Distributionen wie Ubuntu oder Kali Linux.",
+   "headline_en": "Backdoor discovered in Linux tool Anacron",
+   "summary_en": "A year-old backdoor in the Linux tool Anacron has been discovered. It allows attackers to gain root privileges on various Linux distributions such as Ubuntu or Kali Linux.",
+   "at": "2026-12-26T01:31:01.457Z",
    "model": "gemma4:12b"
   }
  }
