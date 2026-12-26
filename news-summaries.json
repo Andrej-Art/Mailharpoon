@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-26T10:27:15.972Z",
+ "updated": "2026-12-26T17:58:07.983Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12518,6 +12518,66 @@
    "headline_en": "Source code for Windows 3.1 leaked online",
    "summary_en": "The source code for the obsolete Windows 3.1 software was discovered in a torrent network. As it is a system from the 1990s, it poses no risk to modern users.",
    "at": "2026-12-26T10:27:15.964Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf US-Krankenhaus Orlando Health stört IT-Systeme",
+   "summary_de": "Ein KI-gestützter Cyberangriff hat die IT-Systeme des US-Krankenhausesystems Orlando Health lahmgelegt. Betroffene Patienten und Besucher könnten von Einschränkungen im Krankenhausbetrieb betroffen sein.",
+   "headline_en": "AI-powered cyberattack disrupts IT systems at Orlando Health",
+   "summary_en": "A cyberattack using AI technology forced Orlando Health to take its IT systems offline. This disruption may affect hospital services and patient care in the region.",
+   "at": "2026-12-26T17:49:03.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/datenpanne-newsletter-versender-cleverreach-gehackt-2612-216737.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Datenleck beim Newsletter-Versender CleverReach",
+   "summary_de": "Bei dem Newsletter-Versender CleverReach wurden personenbezogene Daten durch einen Hackerangriff gestohlen. Seien Sie vorsichtig bei unerwarteten Nachrichten oder Spam-Versuchen aus diesen Quellen.",
+   "headline_en": "Data Breach at Newsletter Provider CleverReach",
+   "summary_en": "A hacker attack on the newsletter provider CleverReach resulted in the theft of personal data. Be cautious of unexpected messages or spam attempts originating from these sources.",
+   "at": "2026-12-26T17:50:49.323Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Coinbase bestätigt Sicherheitslücke und Diebstahl von Kryptowährungen",
+   "summary_de": "Die Kryptowährungsbörse Coinbase bestätigte einen Angriff, bei dem über 80 Millionen Dollar gestohlen wurden. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Coinbase confirms security exploit and theft of cryptocurrency",
+   "summary_en": "The cryptocurrency exchange Coinbase confirmed a breach where over $80 million was stolen. Users should remain vigilant and monitor their accounts for any suspicious activity.",
+   "at": "2026-12-26T17:52:39.996Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/cyberangriffe/qilin-hacker-festnahme-japan-337895.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Ermittler nehmen Qilin-Hacker in Japan fest",
+   "summary_de": "Polizeiermittler aus Nordrhein-Westfalen haben einen Hacker der Gruppe Qilin durch gezielte Überwachung und technische Eingriffe in Japan gefasst.",
+   "headline_en": "Authorities arrest Qilin hacker in Japan",
+   "summary_en": "Investigators from North Rhine-Westphalia captured a Qilin group hacker in Japan after monitoring his devices and leading him into a trap.",
+   "at": "2026-12-26T17:54:32.517Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/IKEA-Flaconi-Co-Datenabfluss-bei-Dienstleister-betrifft-Millionen-11571923.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenabfluss bei Yotpo betrifft Millionen Kunden von IKEA und Flaconi",
+   "summary_de": "Ein Sicherheitsvorfall bei dem Dienstleister Yotpo führte zum Abfluss von Kundendaten bei Unternehmen wie IKEA und Flaconi. Achten Sie auf verdächtige Nachrichten und schützen Sie Ihre Konten.",
+   "headline_en": "Data leak at Yotpo affects millions of customers of IKEA and Flaconi",
+   "summary_en": "A security incident at the service provider Yotpo led to the leak of customer data from companies like IKEA and Flaconi. Be alert for suspicious messages and secure your accounts.",
+   "at": "2026-12-26T17:56:23.682Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "Update für Kali Linux veröffentlicht",
+   "summary_de": "Die Version 2026.4 von Kali Linux wurde veröffentlicht. Diese Aktualisierung enthält neue Werkzeuge und Sicherheitsupdates für das Betriebssystem.",
+   "headline_en": "Kali Linux 2026.4 Update Released",
+   "summary_en": "Kali Linux has released version 2026.4. This update includes new tools, the GNOME 51 desktop environment, and various security improvements.",
+   "at": "2026-12-26T17:58:07.975Z",
    "model": "gemma4:12b"
   }
  }
