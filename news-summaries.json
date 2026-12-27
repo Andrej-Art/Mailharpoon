@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-26T22:05:40.190Z",
+ "updated": "2026-12-27T06:06:12.736Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12588,6 +12588,36 @@
    "headline_en": "Reintroduction of data retention for IP addresses decided",
    "summary_en": "The Bundestag has decided that internet providers must store IP address assignments for three months. This involves the blanket storage of user data without any specific reason.",
    "at": "2026-12-26T22:05:40.180Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/windows-11-update-kb5143899-ursache-fuer-error-0x800f081f-gefunden/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Fehlermeldung bei Windows 11 Update KB5143899",
+   "summary_de": "Einige Nutzer erleben Fehler bei der Installation des Windows 11 Updates KB5143899. Es gibt Hinweise auf eine mögliche Ursache für diesen technischen Fehler.",
+   "headline_en": "Error in Windows 11 Update KB5143899",
+   "summary_en": "Some users are experiencing errors when installing the Windows 11 update KB5143899. Evidence suggests a potential cause for this technical issue.",
+   "at": "2026-12-27T06:02:21.971Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/power-drainage-wenn-das-notebook-wegen-falscher-parameter-nicht-laedt/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Notebook lädt nicht mehr wegen falscher Parameter",
+   "summary_de": "Ein Notebook kann aufgrund falscher Parameter die Ladung verweigern. In diesem Fall kann eine Reststromentladung durch langes Drücken des Ausschaltknopfes das Problem lösen.",
+   "headline_en": "Notebook fails to charge due to incorrect parameters",
+   "summary_en": "A laptop may refuse to charge if it detects incorrect parameters. A power drain by holding the power button for about 60 seconds can resolve this issue.",
+   "at": "2026-12-27T06:04:17.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/sicherheits-news-sammelbeitrag-zum-27-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Ransomware-Angriffe auf Medizinzentrum und Sportwettenanbieter",
+   "summary_de": "Die Ransomware-Gruppe „The Gentleman“ hat Angriffe auf das Medizinische Versorgungszentrum Laim und den Sportwettenanbieter Tipico gemeldet. Diese Vorfälle betreffen primär Unternehmen und Organisationen.",
+   "headline_en": "Ransomware attacks on medical center and sports betting provider",
+   "summary_en": "The ransomware group \"The Gentleman\" reported attacks on the Medical Care Center Laim and the sports betting provider Tipico. These incidents primarily affect companies and organizations.",
+   "at": "2026-12-27T06:06:12.726Z",
    "model": "gemma4:12b"
   }
  }
