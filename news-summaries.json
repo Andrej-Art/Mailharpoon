@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-27T06:06:12.736Z",
+ "updated": "2026-12-27T13:42:53.386Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12618,6 +12618,36 @@
    "headline_en": "Ransomware attacks on medical center and sports betting provider",
    "summary_en": "The ransomware group \"The Gentleman\" reported attacks on the Medical Care Center Laim and the sports betting provider Tipico. These incidents primarily affect companies and organizations.",
    "at": "2026-12-27T06:06:12.726Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Tanium präsentiert neue Strategien gegen KI-gestützte Cyberangriffe",
+   "summary_de": "Der Sicherheitsanbieter Tanium stellte auf seiner Konferenz neue Ansätze zur Abwehr von KI-gesteuerten Angriffen vor. Diese Informationen richten sich primär an IT-Fachleute und Unternehmen.",
+   "headline_en": "Tanium presents new strategies against AI-powered cyberattacks",
+   "summary_en": "Security specialist Tanium presented new approaches to counter AI-driven attacks at its conference. This information is primarily intended for IT professionals and companies.",
+   "at": "2026-12-27T13:39:19.534Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/rechtssachen/one-battle-after-another-filesharing-abmahnung-erhalten-was-tun-337939.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Abmahnungen wegen Filesharing bei Filmen",
+   "summary_de": "Nutzer erhalten Abmahnungen wegen des illegalen Herunterladens von Filmen wie One Battle After Another. Sie sollten vorsichtig sein und die rechtlichen Konsequenzen prüfen.",
+   "headline_en": "Legal warnings for illegal file sharing",
+   "summary_en": "Users are receiving legal warnings for downloading movies like One Battle After Another illegally. Be aware of these claims and check the legal implications.",
+   "at": "2026-12-27T13:41:09.175Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-mithelfen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Mimikama sucht Unterstützung für Faktenchecks",
+   "summary_de": "Die Plattform Mimikama informiert über verschiedene Möglichkeiten, ihre Arbeit bei der Aufklärung von Betrugsmaschen zu unterstützen. Die Informationen richten sich an Unterstützer der Organisation.",
+   "headline_en": "Mimikama seeks support for fact-checking",
+   "summary_en": "The platform Mimikama provides information on different ways to support their work in exposing scams. This information is intended for supporters of the organization.",
+   "at": "2026-12-27T13:42:53.379Z",
    "model": "gemma4:12b"
   }
  }
