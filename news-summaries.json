@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-27T13:42:53.386Z",
+ "updated": "2026-12-27T20:13:14.248Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12648,6 +12648,116 @@
    "headline_en": "Mimikama seeks support for fact-checking",
    "summary_en": "The platform Mimikama provides information on different ways to support their work in exposing scams. This information is intended for supporters of the organization.",
    "at": "2026-12-27T13:42:53.379Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/sicherheitsvorfall-datenabfluss-bei-plusnet/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Datenabfluss beim Telekommunikationsanbieter Plusnet",
+   "summary_de": "Beim Unternehmen Plusnet gab es einen Cybervorfall, bei dem möglicherweise Kundendaten gestohlen wurden. Seien Sie vorsichtig bei verdächtigen Anfragen oder Nachrichten von diesem Anbieter.",
+   "headline_en": "Data Breach at Telecommunications Provider Plusnet",
+   "summary_en": "A cyber incident at Plusnet may have resulted in a leak of customer data. Be cautious regarding any suspicious messages or requests related to this provider.",
+   "at": "2026-12-27T19:56:33.511Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/kryptoboerse-coinbase-gehackt-millionen-euro-schaden/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf Kryptobörse Coinbase führt zu Millionenverlusten",
+   "summary_de": "Die Kryptobörse Coinbase wurde Opfer eines Hackerangriffs auf ihre Einzahlungsabwicklung. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten und ihre Sicherheitseinstellungen prüfen.",
+   "headline_en": "Cyberattack on Coinbase leads to millions in losses",
+   "summary_en": "The cryptocurrency exchange Coinbase was hit by a cyberattack targeting its deposit processing. Users should monitor their accounts for suspicious activity and review their security settings.",
+   "at": "2026-12-27T19:58:17.144Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/eudi-wallet-d-you-vorerst-einfach-nur-eine-teure-app-2612-216750.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "EUDI-Wallet D-You startet mit eingeschränkter Funktionalität",
+   "summary_de": "Die neue deutsche EUDI-Wallet D-You wird in Kürze gestartet, ist jedoch laut Expertenberichten für viele wichtige Zwecke noch nicht voll einsatzfähig.",
+   "headline_en": "EUDI-Wallet D-You to launch with limited functionality",
+   "summary_en": "The new German EUDI-Wallet D-You is launching soon, but experts report that it is not yet fully functional for many important purposes.",
+   "at": "2026-12-27T19:59:56.206Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Nature-com-seit-Heiligabend-offline-Verlag-spricht-von-Sicherheitsvorfall-11572219.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei Nature.com führt zu Ausfall",
+   "summary_de": "Der Verlag Springer Nature meldet einen Sicherheitsvorfall, der dazu führte, dass die Plattformen Nature.com und Springer Nature Link seit Heiligabend nicht mehr erreichbar sind.",
+   "headline_en": "Security incident causes outage at Nature.com",
+   "summary_en": "Publisher Springer Nature reported a security incident that has left platforms like Nature.com and Springer Nature Link inaccessible since Christmas Eve.",
+   "at": "2026-12-27T20:01:26.876Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/IT-Sicherheitsvorfall-bei-Adesso-Auch-Kunden-werden-informiert-11572213.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf IT-Beratung Adesso gefährdet Kundendaten",
+   "summary_de": "Der IT-Dienstleister Adesso meldet einen Cyberangriff auf seine Projektmanagement-Tools. Es ist möglich, dass Daten von Kunden und Behörden betroffen sind.",
+   "headline_en": "Cyberattack on IT Consultant Adesso Compromises Customer Data",
+   "summary_en": "IT service provider Adesso reported a cyberattack on its project management tools. Data belonging to customers and government agencies may have been affected.",
+   "at": "2026-12-27T20:02:57.448Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Vodafone gefährdet Bankdaten von Kunden",
+   "summary_de": "Ein Datenleck bei Vodafone hat die persönlichen Daten und Bankverbindungen von bis zu 25.000 Kunden in Großbritannien offengelegt. Achten Sie auf verdächtige Anfragen und schützen Sie Ihre Konten.",
+   "headline_en": "Vodafone data breach exposes banking details of customers",
+   "summary_en": "A data breach at Vodafone has exposed personal information and bank details of up to 25,000 customers in the UK. Be alert for suspicious requests and secure your accounts.",
+   "at": "2026-12-27T20:04:38.711Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/rechtssachen/frommer-legal-facebook-foto-abmahnung-337960.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Abmahnung wegen Facebook-Foto fordert hohe Summe",
+   "summary_de": "Ein Nutzer erhielt eine Abmahnung über 2.900 Euro für ein altes Facebook-Foto. Seien Sie vorsichtig bei unklaren Forderungen zu Lizenzgebühren oder Nutzungsrechten auf sozialen Medien.",
+   "headline_en": "Legal claim for old Facebook photo demands high fee",
+   "summary_en": "A user received a legal notice demanding over 2,900 euros for an old Facebook photo. Be cautious regarding unclear claims for license fees or usage rights on social media.",
+   "at": "2026-12-27T20:06:31.594Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Waehrend-der-Weihnachtstage-Kryptoboerse-Coinbase-erleidet-Cyberangriff-11572151.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf Kryptobörse Coinbase",
+   "summary_de": "Bei der Kryptobörse Coinbase wurden Kryptowährungen im Wert von etwa 86 Millionen US-Dollar gestohlen. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Cyberattack on Cryptocurrency Exchange Coinbase",
+   "summary_en": "Hackers stole approximately 86 million USD worth of cryptocurrency from the Coinbase exchange. Users should monitor their accounts for any suspicious activity.",
+   "at": "2026-12-27T20:07:59.307Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Rogers: Kundendaten von Internet- und TV-Nutzern betroffen",
+   "summary_de": "Der kanadische Anbieter Rogers warnt vor einem Datenleck, bei dem Angreifer Zugriff auf interne Kundendaten erlangt haben. Betroffene Nutzer sollten auf verdächtige Nachrichten oder Anruche achten.",
+   "headline_en": "Rogers Data Breach: Internet and TV Customer Information Exposed",
+   "summary_en": "Canadian telecom giant Rogers warns that attackers gained access to internal systems containing customer data. Users should remain vigilant against potential phishing attempts.",
+   "at": "2026-12-27T20:09:43.398Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Warum-verschluesselte-Gruppenchats-truegerische-Sicherheit-bieten-11572173.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Eingeschränkte Sicherheit bei verschlüsselten Gruppenchats",
+   "summary_de": "Forscher zeigen, dass Ende-zu-Ende-Verschlüsselung in Gruppenchats Manipulationen nicht verhindert. Dies betrifft vor allem technische Sicherheitsaspekte und keine direkten Betrugsmaschen.",
+   "headline_en": "Limited Security in Encrypted Group Chats",
+   "summary_en": "Researchers demonstrated that end-to-end encryption does not prevent manipulation in group chats. This finding concerns technical security and does not involve direct scams.",
+   "at": "2026-12-27T20:11:28.527Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/jailbreak-neue-ps5-firmware-nach-nur-neun-tagen-geknackt-2612-216749.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Neue PS5-Firmware wurde kurz nach Veröffentlichung geknackt",
+   "summary_de": "Die neueste Firmware der PlayStation 5 wurde bereits nach neun Tagen durch einen Jailbreak kompromittiert. Dies betrifft primär die technische Sicherheit der Konsole und keine direkten Betrugsversuche gegen Privatpersonen.",
+   "headline_en": "New PS5 firmware cracked just nine days after release",
+   "summary_en": "The latest PlayStation 5 firmware was compromised by a jailbreak only nine days after its release. This primarily affects console security and does not involve direct scams against private users.",
+   "at": "2026-12-27T20:13:14.241Z",
    "model": "gemma4:12b"
   }
  }
