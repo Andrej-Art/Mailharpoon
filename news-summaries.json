@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-27T20:13:14.248Z",
+ "updated": "2026-12-28T01:26:14.205Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12758,6 +12758,56 @@
    "headline_en": "New PS5 firmware cracked just nine days after release",
    "summary_en": "The latest PlayStation 5 firmware was compromised by a jailbreak only nine days after its release. This primarily affects console security and does not involve direct scams against private users.",
    "at": "2026-12-27T20:13:14.241Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/eudi-wallet-d-you-wie-sich-digitale-identitaeten-stehlen-lassen-2612-216754.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei digitaler Brieftasche D-You entdeckt",
+   "summary_de": "Die geplante digitale Brieftasche D-You weist Sicherheitsmängel auf, die es Kriminellen ermöglichen, digitale Identitäten zu stehlen. Experten warnen vor einem relativ einfachen Übernahme der Konten.",
+   "headline_en": "Security Flaw in D-You Digital Wallet Discovered",
+   "summary_en": "The planned D-You digital wallet has security flaws that could allow criminals to steal digital identities. Experts warn that taking over these accounts is relatively easy.",
+   "at": "2026-12-28T01:23:06.300Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/28/windows-11-27h2-native-nvme-unterstuetzung-und-mehr/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Native NVMe-Unterstützung in Windows 11 27H2",
+   "summary_de": "Microsoft plant, die native NVMe-Unterstützung fest in die Version Windows 11 27H2 zu integrieren. Diese technische Änderung betrifft primär die Systemleistung und Hardware-Kompatibilität.",
+   "headline_en": "Native NVMe Support in Windows 11 27H2",
+   "summary_en": "Microsoft plans to integrate native NVMe support directly into Windows 11 27H2. This technical update focuses on hardware compatibility and system performance.",
+   "at": "2026-12-28T01:23:54.216Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/28/ecc-umstellung-bei-smc-kt-karten-kulanzfrist-bis-31-03-2027/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "ECC-Umstellung für smc-kt-Karten in Arztpraxen",
+   "summary_de": "Ab Ende 2027 müssen smc-kt-Karten in Arztpraxen den ECC-Standard unterstützen. Die Umstellung betrifft technische Hardware für die Praxisverwaltung und ist kein privates Sicherheitsrisiko.",
+   "headline_en": "ECC Update for smc-kt Cards in Medical Practices",
+   "summary_en": "Starting in late 2027, smc-kt cards in medical practices must support the ECC standard. This is a technical hardware update for practice management systems and does not affect private users.",
+   "at": "2026-12-28T01:24:45.292Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/27/it-dienstleister-adesso-opfer-eines-cyberangriffs-dezember-2026/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "IT-Dienstleister Adesso SE Ziel eines Cyberangriffs",
+   "summary_de": "Der IT-Dienstleister Adesso SE wurde Opfer eines Cyberangriffs. Da es sich primär um einen Angriff auf ein Unternehmen handelt, sind private Nutzer derzeit nicht direkt betroffen.",
+   "headline_en": "IT Service Provider Adesso SE Targeted by Cyberattack",
+   "summary_en": "The IT service provider Adesso SE was hit by a cyberattack. As this primarily affects a corporate entity, private individuals are not directly impacted at this time.",
+   "at": "2026-12-28T01:25:30.163Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Warum-die-EU-Staaten-die-EUDI-Wallet-Frist-gerissen-haben-11572233.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Verzögerung bei der Einführung der EUDI-Wallet in der EU",
+   "summary_de": "Die EU-Staaten haben die Frist für die Einführung der EUDI-Wallet verpasst. Experten erklären auf der Konferenz 40C3 die Gründe für die Verzögerungen bei Funktionen und Zertifizierungen.",
+   "headline_en": "Delay in EU EUDI-Wallet Implementation",
+   "summary_en": "EU member states missed the deadline for implementing the EUDI-Wallet. Experts at the 40C3 conference explained the reasons for delays regarding functionality and certification.",
+   "at": "2026-12-28T01:26:14.193Z",
    "model": "gemma4:12b"
   }
  }
