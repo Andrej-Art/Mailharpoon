@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-28T01:26:14.205Z",
+ "updated": "2026-12-28T12:16:24.229Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12808,6 +12808,196 @@
    "headline_en": "Delay in EU EUDI-Wallet Implementation",
    "summary_en": "EU member states missed the deadline for implementing the EUDI-Wallet. Experts at the 40C3 conference explained the reasons for delays regarding functionality and certification.",
    "at": "2026-12-28T01:26:14.193Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/smart-meter-oesterreich-stromnetzkosten-15-minuten/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Warnung vor Fake-News zu Smart-Meter-Stromkosten",
+   "summary_de": "Es kursieren irreführende Behauptungen über die Stromkosten bei Smart Metern. Die Analyse zeigt, dass die kurzzeitige Nutzung von Geräten keinen so hohen Einfluss auf die Kosten hat.",
+   "headline_en": "Warning against fake news regarding Smart Meter electricity costs",
+   "summary_en": "Misleading claims are circulating about electricity costs for Smart Meters. Analysis shows that short-term appliance use does not have such a significant impact on costs.",
+   "at": "2026-12-28T11:54:34.433Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/helldivers-2-crack-online-zwang-ausgehebelt-koop-modus-moeglich-337987.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Crack für Videospiel Helldivers 2 veröffentlicht",
+   "summary_de": "Ein Crack für das Spiel Helldivers 2 wurde veröffentlicht, um den Online-Zwang zu umgehen. Dies betrifft primär die Gaming-Szene und keine allgemeinen Betrugsmaschen.",
+   "headline_en": "Crack for video game Helldivers 2 released",
+   "summary_en": "A crack for the game Helldivers 2 was released to bypass online requirements. This primarily affects the gaming scene and is not a general scam.",
+   "at": "2026-12-28T11:55:45.600Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/arbeitssicherstellungsgesetz-2027-muetter-schwerbehinderung/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Änderung der Regeln für Arbeitseinsätze im Ernstfall ab 2027",
+   "summary_de": "Ab 2027 ändern sich die Regeln für Arbeitseinsätze im Ernstfall in Deutschland. Die neuen Bestimmungen betreffen mögliche Ausnahmen für Mütter und Menschen mit Schwerbehinderung.",
+   "headline_en": "Changes to emergency work service rules starting in 2027",
+   "summary_en": "Germany is changing the rules for emergency work services starting in 2027. The new regulations affect potential exemptions for mothers and people with severe disabilities.",
+   "at": "2026-12-28T11:56:56.731Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/playstation-5-sonys-plaene-zum-ki-training-mit-nutzerdaten-erregen-kritik-2612-216766.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sony steht wegen KI-Training mit PlayStation 5 Nutzerdaten in der Kritik",
+   "summary_de": "Sony wird kritisiert, weil das Unternehmen Nutzerdaten von der PlayStation 5 für das Training von KI-Modellen verwenden möchte. Es ist noch unklar, ob auch Offline-Daten betroffen sind.",
+   "headline_en": "Sony faces criticism over using PlayStation 5 user data for AI training",
+   "summary_en": "Sony is facing criticism for its plans to use PlayStation 5 user data to train AI models. It remains unclear whether data from offline gaming sessions will also be included.",
+   "at": "2026-12-28T11:58:11.485Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/facebook-phishing-google-appsheet-kontosperre/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Betrugsmasche: Gefälschte Meta-Warnung über Google AppSheet",
+   "summary_de": "Betrüger nutzen den Google-Dienst AppSheet, um gefälschte Warnungen vor einer Kontosperre zu versenden. Achten Sie auf E-Mails, die unter Zeitdruck zur Eingabe Ihrer Daten auffordern.",
+   "headline_en": "Scam Alert: Fake Meta Account Warning via Google AppSheet",
+   "summary_en": "Scammers are using the Google AppSheet service to send fake Meta warnings about imminent account suspensions. Be wary of emails that pressure you to provide personal data quickly.",
+   "at": "2026-12-28T11:59:28.252Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/windows-macos-anthropic-gibt-zu-trojaner-in-claude-desktop-eingebaut-zu-haben-2612-216765.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Trojaner in Claude Desktop App von Anthropic entdeckt",
+   "summary_de": "Anthropic gab zu, dass die Claude Desktop App Testdaten an externe Server sendet. Nutzer sollten vorsichtig sein, da die App Informationen über das System übertragen kann.",
+   "headline_en": "Trojaner discovered in Anthropic's Claude Desktop app",
+   "summary_en": "Anthropic admitted that the Claude Desktop app included a component to send data to external servers. Users should be aware that the app can transmit system information.",
+   "at": "2026-12-28T12:00:41.236Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Warum-ein-geknackter-Bahnfunk-noch-keinen-Zug-steuert-11572289.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Bahnfunk-Verschlüsselung geknackt, aber keine Gefahr für Züge",
+   "summary_de": "Forscher haben die GSM-R-Verschlüsselung im Bahnfunk geknackt. Da Fahrbefehle jedoch nicht gefälscht werden können, besteht keine Gefahr für die Steuerung von Zügen.",
+   "headline_en": "Railway radio encryption cracked but no risk to train control",
+   "summary_en": "Researchers have cracked the GSM-R encryption used in railway communications. However, train orders cannot be forged, so there is no risk to the actual operation of trains.",
+   "at": "2026-12-28T12:01:56.481Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-us-angriff-kuba-gruende-faktencheck-faq/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Bericht über US-Angriff auf Kuba",
+   "summary_de": "Der Artikel analysiert politische Hintergründe und Rohstoffinteressen im Zusammenhang mit Berichten über einen US-Militärangriff auf Kuba. Diese Nachricht ist für Privatpersonen nicht relevant.",
+   "headline_en": "Report on US Attack on Cuba",
+   "summary_en": "The article analyzes political backgrounds and raw material interests regarding reports of a US military attack on Cuba. This news is not relevant for private individuals.",
+   "at": "2026-12-28T12:03:03.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-menschenrechtspreis/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama erhält Menschenrechtspreis 2026",
+   "summary_de": "Die Österreichische Liga für Menschenrechte hat Mimikama mit dem Menschenrechtspreis 2026 ausgezeichnet. Diese Nachricht hat keinen direkten Bezug zu aktuellen Betrugsmaschen.",
+   "headline_en": "Mimikama receives Human Rights Prize 2026",
+   "summary_en": "The Austrian League for Human Rights awarded Mimikama the Human Rights Prize 2026. This news does not involve any current scams or phishing threats.",
+   "at": "2026-12-28T12:04:09.060Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/kuketz-blog-unabhaengigkeit-braucht-unterstuetzung/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Spendenaufruf für den Kuketz-Blog",
+   "summary_de": "Der Betreiber des Kuketz-Blogs bittet um finanzielle Unterstützung, um die unabhängige und werbefreie Bereitstellung der Inhalte weiterhin sicherzustellen.",
+   "headline_en": "Donation request for the Kuketz blog",
+   "summary_en": "The operator of the Kuketz blog is asking for financial support to maintain the independent and ad-free availability of its content.",
+   "at": "2026-12-28T12:05:17.474Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-december-21-december-27-2": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Wöchentlicher Sicherheitsbericht von Malwarebytes",
+   "summary_de": "Der Bericht fasst die Sicherheitsaktivitäten der vergangenen Woche zusammen. Er enthält keine spezifischen Informationen zu aktuellen Betrugsmaschen für Privatpersonen.",
+   "headline_en": "Weekly Security Report from Malwarebytes",
+   "summary_en": "The report summarizes security activities from the past week. It contains no specific information regarding current scams targeting private individuals.",
+   "at": "2026-12-28T12:06:14.125Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Forscher-zeigt-Weitergabe-und-Diebstahl-von-Identitaeten-bei-d-you-11572305.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke in d-you-Wallet ermöglicht Identitätsdiebstahl",
+   "summary_de": "Forscher zeigten auf der Konferenz 40C3, dass Identitäten in der d-you-Wallet durch eine nachgebaute App gestohlen werden können. Die Schwachstelle betrifft die Sandbox-Umgebung der Wallet.",
+   "headline_en": "Security flaw in d-you wallet allows identity theft",
+   "summary_en": "Researchers at 40C3 demonstrated that identities in the d-you wallet can be stolen using a replica app. The vulnerability affects the wallet's sandbox environment.",
+   "at": "2026-12-28T12:07:27.119Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Cacti-Überwachungstool ermöglicht unbefugten Admin-Zugriff",
+   "summary_de": "Eine Sicherheitslücke in der Netzwerküberwachungssoftware Cacti erlaubt es Angreifern, Administrator-Konten ohne Anmeldung zu erstellen. Dies betrifft bestimmte Nginx-Konfigurationen.",
+   "headline_en": "Security Flaw in Cacti Monitoring Tool Allows Unauthorized Admin Access",
+   "summary_en": "A security flaw in the Cacti network monitoring tool allows attackers to create administrator accounts without logging in. This affects specific Nginx configurations.",
+   "at": "2026-12-28T12:08:43.630Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/28/schwere-sicherheitsluecke-in-halopsa-itsm/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in HaloPSA/ITSM betrifft Unternehmen",
+   "summary_de": "Eine Sicherheitslücke in der Software HaloPSA ermöglicht unbefugten Zugriff auf Daten. Die Warnung richtet sich primär an IT-Administratoren zur Absicherung ihrer Systeme.",
+   "headline_en": "Security vulnerability in HaloPSA/ITSM affects companies",
+   "summary_en": "A security flaw in the HaloPSA software allows unauthorized access to data. The warning is primarily aimed at IT administrators to secure their systems.",
+   "at": "2026-12-28T12:09:55.301Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Mistral AI gefährdet Kundendaten",
+   "summary_de": "Ein Eindringling hat Zugriff auf Sandboxen von Mistral AI erlangt. Dabei könnten Quellcodes und private Dateien von Kunden gestohlen worden sein.",
+   "headline_en": "Data breach at Mistral AI exposes customer code",
+   "summary_en": "An intruder accessed Mistral AI sandboxes, potentially exposing customer source code and uploaded files. Affected users were notified via email.",
+   "at": "2026-12-28T12:11:05.167Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstelle in Apache ActiveMQ ermöglicht unbefugten Codeausführung",
+   "summary_de": "Eine Sicherheitslücke in Apache ActiveMQ ermöglicht es Angreifern, ohne Anmeldung Schadcode auszuführen. Betroffene Systeme sollten auf die Versionen 5.19.13 oder 6.4.1 aktualisiert werden.",
+   "headline_en": "Apache ActiveMQ Flaw Allows Unauthenticated Remote Code Execution",
+   "summary_en": "A critical vulnerability in Apache ActiveMQ allows attackers to execute code without logging in. Users should update to versions 5.19.13 or 6.4.1 to mitigate the risk.",
+   "at": "2026-12-28T12:12:27.620Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Halo nimmt Plattform offline nach Sicherheitslücke",
+   "summary_de": "Die Plattform HaloPSA wurde offline genommen, da Angreifer ohne Anmeldung Code ausführen konnten. Da dies primär IT-Dienstleister betrifft, sind Privatpersonen kaum betroffen.",
+   "headline_en": "Halo takes platform offline after no-login exploit",
+   "summary_en": "The HaloPSA platform was taken offline after a vulnerability allowed attackers to run code without logging in. This primarily affects IT service providers rather than private users.",
+   "at": "2026-12-28T12:13:41.188Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Texteditor Vim ermöglicht Ausführung von Befehlen",
+   "summary_de": "Eine Sicherheitslücke in der Vim-Software erlaubt das Ausführen von Systembefehlen beim Öffnen spezieller Textdateien. Nutzer sollten auf die Version 9.2.1608 aktualisieren, um den Fehler zu beheben.",
+   "headline_en": "Vim Security Flaw Allows Command Execution via Text Files",
+   "summary_en": "A vulnerability in the Vim editor allows system commands to run when opening specially crafted text files. Users should update to version 9.2.1608 to fix this issue.",
+   "at": "2026-12-28T12:15:07.484Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/28/sicherheits-news-sammelbeitrag-zum-28-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheits-News zum 28.12.2026",
+   "summary_de": "Der Beitrag fasst verschiedene Sicherheitsvorfälle zusammen, die in den letzten Stunden gemeldet wurden. Er richtet sich primär an IT-Interessierte und bietet keine direkten Warnungen für Privatpersonen.",
+   "headline_en": "Security News for December 28, 2026",
+   "summary_en": "The post summarizes various security incidents reported in recent hours. It is primarily aimed at IT enthusiasts and does not contain specific warnings for private individuals.",
+   "at": "2026-12-28T12:16:24.221Z",
    "model": "gemma4:12b"
   }
  }
