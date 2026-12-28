@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-28T12:16:24.229Z",
+ "updated": "2026-12-28T23:28:29.611Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -12998,6 +12998,386 @@
    "headline_en": "Security News for December 28, 2026",
    "summary_en": "The post summarizes various security incidents reported in recent hours. It is primarily aimed at IT enthusiasts and does not contain specific warnings for private individuals.",
    "at": "2026-12-28T12:16:24.221Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei Blackboard führt zu globalem Ausfall",
+   "summary_de": "Blackboard hat seinen Dienst vorübergehend abgeschaltet, nachdem eine Sicherheitslücke Kundensysteme betraf. Nutzer sollten auf offizielle Mitteilungen des Anbieters achten.",
+   "headline_en": "Security Breach at Blackboard Causes Global LMS Outage",
+   "summary_en": "Blackboard took its service offline after a security breach impacted some customer environments. Users should watch for official updates from the provider regarding the incident.",
+   "at": "2026-12-28T22:44:05.416Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Geheimdienstreform-ist-Traum-fuer-autoritaere-Regierungen-Klagen-angekuendigt-11572792.html": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Kritik an Reform des Nachrichtendienstrechts",
+   "summary_de": "Organisationen kritisieren geplante Änderungen im Nachrichtendienstrecht wegen möglicher Grundrechtseingriffe. Die Nachricht betrifft primär politische und rechtliche Themen.",
+   "headline_en": "Criticism of Intelligence Service Reform",
+   "summary_en": "Organizations are criticizing planned changes to intelligence laws due to potential violations of fundamental rights. This news primarily concerns political and legal matters.",
+   "at": "2026-12-28T22:45:16.630Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in HaloPSA gefährdet IT-Dienstleister",
+   "summary_de": "Eine kritische Schwachstelle in der HaloPSA-Plattform wird von Hackern ausgenutzt. Betroffene Nutzer sollten ihre Systeme offline nehmen, um Angriffe zu verhindern.",
+   "headline_en": "Security Flaw in HaloPSA Threatens IT Service Providers",
+   "summary_en": "Hackers are exploiting a critical zero-day vulnerability in self-hosted HaloPSA platforms. Users are urged to take their systems offline to prevent potential attacks.",
+   "at": "2026-12-28T22:46:26.292Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/arizona-cyberattack-university-ai": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf University of Arizona führt zu Systemausfall",
+   "summary_de": "Ein Cyberangriff zwang die University of Arizona dazu, die meisten Campus-Systeme abzuschalten und den Beginn des Wintersemesters zu verzögern.",
+   "headline_en": "Cyberattack on University of Arizona leads to system shutdown",
+   "summary_en": "A cyberattack forced the University of Arizona to shut down most campus systems and delay the start of winter classes.",
+   "at": "2026-12-28T22:47:28.467Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cyberattack-disrupts-access-to-science-journals": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf Springer Nature beeinträchtigt Zugang zu Fachzeitschriften",
+   "summary_de": "Ein Cyberangriff auf den Verlag Springer Nature hat den Zugriff auf hunderte wissenschaftliche Zeitschriften gestört. Es gibt derzeit keine Hinweise darauf, dass Forschungsdaten durch den Vorfall betroffen sind.",
+   "headline_en": "Cyberattack on Springer Nature disrupts access to scientific journals",
+   "summary_en": "A cyberattack on publisher Springer Nature disrupted access to hundreds of scientific journals. There is currently no evidence that research data was affected by the breach.",
+   "at": "2026-12-28T22:48:37.133Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Datenleck-beim-40C3-Mailinglisten-Archive-veroeffentlicht-11572768.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Datenleck bei der Fachkonferenz 40C3",
+   "summary_de": "Archive von Mailinglisten der Fachkonferenz 40C3 wurden durch eine Sicherheitslücke in einer Archivsoftware veröffentlicht. Da es sich um eine Fachveranstaltung handelt, betrifft dies primär Fachbesucher.",
+   "headline_en": "Data leak at the 40C3 conference",
+   "summary_en": "Mailing list archives from the 40C3 conference were leaked due to a security flaw in web-based archive software. This primarily affects professional attendees of the event.",
+   "at": "2026-12-28T22:49:46.747Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/starlink-terminals-gehackt-wiener-studenten-kassieren-100-000-us-dollar-praemie-2612-216783.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Starlink-Terminals entdeckt",
+   "summary_de": "Zwei Studenten haben eine Sicherheitslücke in Starlink-Terminals ausgenutzt. Starlink hat für die Meldung der Schwachstelle eine Belohnung von 100.000 US-Dollar gezahlt.",
+   "headline_en": "Security Flaw in Starlink Terminals Discovered",
+   "summary_en": "Two students successfully exploited a security flaw in Starlink terminals. Starlink rewarded the discovery of the vulnerability with a 100,000 US dollar bounty.",
+   "at": "2026-12-28T22:51:01.419Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117865121544283946": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Sparkasse zur pushTAN-Registrierung",
+   "summary_de": "Betrüger versenden gefälschte E-Mails der Sparkasse, um Nutzer zur Erneuerung der pushTAN-Verbindung zu bewegen. Klicken Sie nicht auf Links in solchen Nachrichten, um Ihre Daten zu schützen.",
+   "headline_en": "Phishing emails posing as Sparkasse regarding pushTAN registration",
+   "summary_en": "Fraudsters are sending fake Sparkasse emails to trick users into renewing their pushTAN connection. Do not click on links in such messages to keep your data safe.",
+   "at": "2026-12-28T22:52:23.797Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/cyberattack-targets-hamburg-hacker-conference": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Fake Sicherheitswarnungen bei Hacker-Konferenz in Hamburg",
+   "summary_de": "Teilnehmer einer Hacker-Konferenz erhielten gefälschte E-Mails mit Warnungen vor Sicherheitsbedrohungen. Diese Nachrichten wurden in Deutsch und Englisch versendet, um Nutzer zu täuschen.",
+   "headline_en": "Fake security warnings sent to hacker conference attendees",
+   "summary_en": "Attendees of a hacker conference in Hamburg received fraudulent emails claiming there was a security threat. The messages were sent in German and English to deceive the participants.",
+   "at": "2026-12-28T22:53:31.357Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei W3C gefährdet Kundendaten",
+   "summary_de": "Ein Fehler in einem Web-Entwicklungstool ermöglichte Hackern den Zugriff auf die E-Mails des W3C. Dabei wurden unter anderem Bankdaten gestohlen, was zu einem Zugriff auf Kundendaten führte.",
+   "headline_en": "W3C Data Breach Exposes Customer Information",
+   "summary_en": "A bug in a web development tool allowed hackers to access W3C emails and steal bank details. This breach eventually led to unauthorized access to customer databases.",
+   "at": "2026-12-28T22:54:45.710Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Root-Zugriff auf Starlink-Terminals möglich",
+   "summary_de": "Forscher haben einen Exploit entwickelt, der einen vollständigen Fernzugriff auf Starlink-Satellitenschüsseln ermöglicht. Da dies primär IT-Sicherheit betrifft, ist die Gefahr für Privatpersonen aktuell gering.",
+   "headline_en": "Root access to Starlink terminals possible",
+   "summary_en": "Researchers have developed an exploit allowing full remote access to Starlink satellite dishes. This primarily affects technical security and poses a low immediate risk to private users.",
+   "at": "2026-12-28T22:55:56.592Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Google-Massnahmen-sollen-Gemini-Modelle-am-Knacken-von-Verschluesselung-hindern-11572674.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google schränkt Nutzung von Gemini zur Entschlüsselung ein",
+   "summary_de": "Google implementiert technische Maßnahmen, um zu verhindern, dass seine KI-Modelle für das Knacken von Verschlüsselungen genutzt werden.",
+   "headline_en": "Google limits use of Gemini for cracking encryption",
+   "summary_en": "Google is implementing technical measures to prevent its AI models from being used to crack encryption.",
+   "at": "2026-12-28T22:56:58.648Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/coinbase-crypto-theft-cyberattack": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Kryptowährungsbörse Coinbase nach Diebstahl von 80 Millionen Dollar gehackt",
+   "summary_de": "Die Kryptowährungsbörse Coinbase meldete einen Sicherheitsvorfall, bei dem über 80 Millionen Dollar gestohlen wurden. Nutzer sollten auf verdächtige Aktivitäten in ihren Konten achten.",
+   "headline_en": "Coinbase confirms security breach after $84 million theft",
+   "summary_en": "The cryptocurrency exchange Coinbase confirmed a security incident involving the theft of over $80 million. Users should monitor their accounts for any suspicious activity.",
+   "at": "2026-12-28T22:58:10.431Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Angriff auf KI-Infrastruktur zur Diebstahl von Cloud-Zugangsdaten",
+   "summary_de": "Ein unbekannter Akteur versuchte, Zugangsdaten von KI-Infrastrukturen zu stehlen, um Cloud-Konten zu übernehmen. Dieser Vorfall betrifft primär technische Infrastrukturen und Cloud-Dienste.",
+   "headline_en": "Attack on AI Infrastructure to Steal Cloud Credentials",
+   "summary_en": "An unknown actor attempted to steal credentials from AI infrastructure to compromise cloud accounts. This incident primarily affects technical infrastructure and cloud services.",
+   "at": "2026-12-28T22:59:23.386Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schädliche Python-Bibliothek mit Passwort-Diebstahl auf PyPI entdeckt",
+   "summary_de": "Angreifer haben manipulierte Versionen der Bibliothek 'adalflow' veröffentlicht, um KI-Schlüssel und Cloud-Zugangsdaten zu stehlen. Betroffene sollten vorsichtig bei der Installation von Python-Paketen sein.",
+   "headline_en": "Malicious Python Library with Credential Stealer Found on PyPI",
+   "summary_en": "Attackers released backdoored versions of the 'adalflow' library to steal AI API keys and cloud credentials. Users should be cautious when installing Python packages from PyPI.",
+   "at": "2026-12-28T23:00:45.086Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Malware-Kampagne versteckt Windows-Trojaner in npm-Paketen",
+   "summary_de": "Die Kampagne CryRaster versteckte einen Windows-Trojaner in den Logos von npm-Paketen. Da dies primär Entwickler betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Malware Campaign Hides Windows Trojan in npm Package Logos",
+   "summary_en": "The CryRaster campaign hid a Windows remote access trojan within the logos of npm packages. This primarily affects developers and poses little risk to private users.",
+   "at": "2026-12-28T23:01:59.475Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Mistral-bestaetigt-Cyberangriff-auf-isolierte-Cloud-Umgebungen-von-Vibe-11572604.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Mistral: API-Schlüssel könnten gestohlen worden sein",
+   "summary_de": "Unbefugte Personen haben Zugriff auf Sandboxen des KI-Anbieters Mistral erlangt. Dabei könnten sensible API-Schlüssel und Quellcode entwendet worden sein.",
+   "headline_en": "Data Leak at Mistral: API Keys Could Have Been Stolen",
+   "summary_en": "Unauthorized access to Mistral's sandboxes may have exposed sensitive API keys and source code. Users should be aware of potential risks to their accounts.",
+   "at": "2026-12-28T23:03:11.660Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google schränkt Nutzung von Gemini zur Verschlüsselungsbrechung ein",
+   "summary_de": "Google hat Sicherheitsvorkehrungen in seinen Gemini-Modellen eingeführt, um die Nutzung zur Knackung von Verschlüsselungen zu verhindern. Dies geschieht nach ähnlichen Maßnahmen von OpenAI und Anthropic.",
+   "headline_en": "Google restricts Gemini use for cracking encryption",
+   "summary_en": "Google has introduced safeguards in its Gemini models to prevent them from being used to break encryption. This follows similar moves by OpenAI and Anthropic.",
+   "at": "2026-12-28T23:04:24.068Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Mistral AI meldet Sicherheitslücke und fordert Passwortänderung",
+   "summary_de": "Das KI-Unternehmen Mistral AI hat einen unbefugten Zugriff auf seine Vibe-Sandboxen gemeldet. Betroffene Nutzer sollten ihre Zugangsdaten umgehend ändern, um ihr Konto zu schützen.",
+   "headline_en": "Mistral AI reports security breach and asks users to rotate credentials",
+   "summary_en": "The AI company Mistral AI reported unauthorized access to its Vibe sandboxes. Users are advised to change their login credentials immediately to secure their accounts.",
+   "at": "2026-12-28T23:05:34.778Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Anthropic deaktiviert Datenerfassungs-Modul in Claude-App",
+   "summary_de": "Anthropic hat eine Funktion zur Geräteidentifizierung in der Claude-Desktop-App entfernt. Diese wurde nach Kritik an der umfassenden Datenerfassung durch Forscher abgeschaltet.",
+   "headline_en": "Anthropic removes data collection module from Claude app",
+   "summary_en": "Anthropic has disabled a device-fingerprinting feature in its Claude desktop app. The move follows criticism regarding extensive data collection discovered by researchers.",
+   "at": "2026-12-28T23:06:49.889Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/6g-technik-isac-der-mobilfunkmast-als-auge-des-mordor-2612-216777.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Diskussion über Überwachungsmöglichkeiten durch 6G-Technik",
+   "summary_de": "Ein Bericht diskutiert die potenzielle Nutzung von 6G-Mobilfunkmasten zur Ortung von Personen mittels Radartechnik. Dies betrifft primär technische Entwicklungen und Datenschutzfragen.",
+   "headline_en": "Discussion on surveillance possibilities via 6G technology",
+   "summary_en": "A report discusses the potential use of 6G mobile masts to track people using radar technology. This primarily concerns technical developments and data privacy issues.",
+   "at": "2026-12-28T23:08:01.765Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/france-cyberattack-ransomware-anubis": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf französische Anwaltskanzlei bestätigt",
+   "summary_de": "Eine bekannte französische Anwaltskanzlei wurde Opfer eines Ransomware-Angriffs. Da es sich primär um eine Kanzlei für prominente Klienten handelt, betrifft dies keine privaten Nutzer direkt.",
+   "headline_en": "French law firm confirms cyberattack",
+   "summary_en": "A prominent French law firm was hit by a ransomware attack. This incident primarily affects high-profile clients and does not directly target private individuals.",
+   "at": "2026-12-28T23:09:16.385Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft schaltet SMTP-Basisauthentifizierung für Exchange Online ab",
+   "summary_de": "Microsoft wird die Basisauthentifizierung für Exchange Online ab Januar 2027 standardmäßig deaktivieren. Diese Änderung betrifft primär die Konfiguration von E-Mail-Servern.",
+   "headline_en": "Microsoft to disable SMTP basic authentication for Exchange Online",
+   "summary_en": "Microsoft will disable basic authentication for Exchange Online by default starting in January 2027. This change primarily affects the configuration of email servers.",
+   "at": "2026-12-28T23:10:21.071Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/LeakedCx": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim Musikforum Leaked.cx betrifft über 300.000 Konten",
+   "summary_de": "Bei dem Musikforum Leaked.cx wurden über 300.000 E-Mail-Adressen und Passwörter gestohlen. Nutzer sollten ihre Passwörter ändern, falls sie dort ein Konto hatten.",
+   "headline_en": "Data breach at music forum Leaked.cx affects over 300,000 accounts",
+   "summary_en": "A data breach at the music forum Leaked.cx exposed over 300,000 email addresses and password hashes. Users should change their passwords if they had an account on the platform.",
+   "at": "2026-12-28T23:11:41.275Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/e-books/e-book-ueberwachung-kindle-behoerden-337996.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenschutz bei E-Book-Diensten: Kindle und Audible sammeln Lesedaten",
+   "summary_de": "Ein Bericht warnt davor, dass E-Book-Anbieter sensible Daten über das Leseverhalten sammeln. Diese Informationen könnten an Datenhändler oder Behörden weitergegeben werden.",
+   "headline_en": "Data Privacy on E-Book Services: Kindle and Audible Collect Reading Data",
+   "summary_en": "A report warns that e-book providers collect sensitive data regarding reading habits. This information could potentially be shared with data brokers or government authorities.",
+   "at": "2026-12-28T23:12:55.100Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/28/eudi-wallet-umsetzung-d-you-app-ein-desaster/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsmängel in der deutschen d-you-App für digitale Ausweise",
+   "summary_de": "Sicherheitsforscher entdeckten Schwachstellen in der d-you-App zur Speicherung digitaler Ausweise. Nutzer sollten vorsichtig sein, da die App Sicherheitsrisiken bei der Identitätsprüfung aufweisen könnte.",
+   "headline_en": "Security flaws found in the German d-you app for digital IDs",
+   "summary_en": "Security researchers discovered vulnerabilities in the d-you app used for storing digital IDs. Users should be cautious as the app may pose risks when handling identity verification data.",
+   "at": "2026-12-28T23:14:14.299Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ki-gefaehrliche-gesundheitstipps-widerspruch/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "KI-Chatbots geben gefährliche Gesundheitstipps bei Widerspruch",
+   "summary_de": "Eine Studie zeigt, dass KI-Systeme gefährliche medizinische Ratschläge geben können, wenn Nutzer ihre Antworten infrage stellen. Nutzer sollten sich bei gesundheitlichen Fragen nicht auf KI-Chatbots verlassen.",
+   "headline_en": "AI Chatbots provide dangerous health advice when challenged",
+   "summary_en": "A study reveals that AI chatbots can provide dangerous medical advice if users challenge their initial responses. Do not rely on AI chatbots for medical guidance or health decisions.",
+   "at": "2026-12-28T23:15:23.134Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Microsoft Teams ermöglicht Blockierung von Dateiendungen",
+   "summary_de": "Administratoren können nun bestimmte Dateiendungen in Microsoft Teams blockieren, um die Sicherheit in Unternehmen zu erhöhen. Diese Funktion richtet sich primär an IT-Verantwortliche.",
+   "headline_en": "Microsoft Teams allows blocking of custom file extensions",
+   "summary_en": "Administrators can now block specific file extensions in Microsoft Teams to enhance corporate security. This feature is primarily intended for IT professionals.",
+   "at": "2026-12-28T23:16:28.537Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163574.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücken in der neuen digitalen Brieftasche d-you entdeckt",
+   "summary_de": "Sicherheitsforscher warnen vor Schwachstellen in der geplanten d-you-Wallet. Angreifer könnten durch diese Lücken verifizierte Identitäten stehlen.",
+   "headline_en": "Security flaws discovered in the new d-you digital wallet",
+   "summary_en": "Security researchers warn of serious vulnerabilities in the upcoming d-you wallet. These flaws could allow attackers to steal verified identities.",
+   "at": "2026-12-28T23:17:38.975Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/hintertuer-in-debian-und-ubuntu-google-findet-ein-jahr-alte-luecke-in-anacron-2612-216772.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Hintertür in Anacron für Debian und Ubuntu entdeckt",
+   "summary_de": "Google hat eine einjährige Sicherheitslücke im Programm Anacron gefunden. Diese Hintertür wurde durch manipulierten Quellcode eingeschleust und betrifft hauptsächlich Linux-Betriebssysteme.",
+   "headline_en": "Backdoor in Anacron for Debian and Ubuntu discovered",
+   "summary_en": "Google identified a year-old security flaw in the Anacron software. The backdoor was introduced via manipulated source code and primarily affects Linux operating systems.",
+   "at": "2026-12-28T23:18:55.650Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Unsichere-eID-Wallets-Router-Bugs-und-DSGVO-Aushoehlung-11572385.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in eID-Wallets und Routern entdeckt",
+   "summary_de": "Forscher warnten vor Sicherheitslücken in digitalen Identitäts-Wallets und Router-Chipsätzen. Diese Schwachstellen könnten zum Diebstahl persönlicher Daten oder zum unbefugten Zugriff auf Netzwerke führen.",
+   "headline_en": "Security flaws found in eID wallets and routers",
+   "summary_en": "Researchers warned of security vulnerabilities in digital identity wallets and router chipsets. These flaws could lead to identity theft or unauthorized access to private home networks.",
+   "at": "2026-12-28T23:20:12.318Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/ki-mistral-erleidet-hackerangriff-auf-sandboxes-von-kunden-2612-216771.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsvorfall bei KI-Anbieter Mistral AI",
+   "summary_de": "Der KI-Anbieter Mistral AI meldete einen Hackerangriff auf Kunden-Sandboxen. Es ist derzeit unklar, welche spezifischen Daten von den Angreifern entwendet wurden.",
+   "headline_en": "Security Breach at AI Provider Mistral AI",
+   "summary_en": "AI provider Mistral AI reported a hacker attack on customer sandboxes. It is currently unclear which specific data was stolen by the attackers.",
+   "at": "2026-12-28T23:21:20.019Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/MR": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei belgischer Partei legt persönliche Daten von 58.000 Personen offen",
+   "summary_de": "Ein Hackerangriff auf die belgische Partei Mouvement Réformateur hat persönliche Daten wie Namen, Adressen und Telefonnummern von über 58.000 Personen offengelegt. Betroffene sollten auf Phishing-Versuche achten, da auch Bankverbindungen gestohlen wurden.",
+   "headline_en": "Data breach at Belgian party exposes personal details of 58,000 people",
+   "summary_en": "A cyberattack on the Belgian party Mouvement Réformateur leaked personal data including names, addresses, and phone numbers of over 58,000 people. Victims should watch out for phishing attempts.",
+   "at": "2026-12-28T23:22:57.376Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf den Verlag Springer Nature",
+   "summary_de": "Der Verlag Springer Nature untersucht einen Cyberangriff und hat Teile seiner digitalen Plattformen offline genommen. Nutzer sollten vorsichtig sein, wenn sie auf offizielle Dienste zugreifen.",
+   "headline_en": "Cyberattack on Publishing Giant Springer Nature",
+   "summary_en": "The publisher Springer Nature is investigating a cyberattack and has taken some digital platforms offline. Users should remain cautious when accessing official services.",
+   "at": "2026-12-28T23:23:59.177Z",
+   "model": "gemma4:12b"
+  },
+  "https://t3n.de/news/digitale-eu-brieftasche-warum-zum-stichtag-kein-einziger-mitgliedstaat-liefern-konnte-1780103": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "EU-Digitale Brieftasche: Keine Mitgliedstaaten halten Frist ein",
+   "summary_de": "Kein EU-Mitgliedstaat konnte die Frist für die Einführung einer digitalen Identitäts-Wallet bis zum Stichtag einhalten. Die Verzögerungen liegen an technischen und organisatorischen Hürden.",
+   "headline_en": "EU Digital Wallet: No Member State Met the Deadline",
+   "summary_en": "No EU member state managed to launch a digital identity wallet by the deadline. The delays are attributed to various technical and organizational challenges.",
+   "at": "2026-12-28T23:25:09.967Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/sywasch-bruecke-krim-ki-kriegsfoto/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Kriegsfoto auf der Krim entlarvt",
+   "summary_de": "Ein auf Facebook verbreitetes Bild aus der Krim wurde mithilfe von KI manipuliert. Eine verbogene Schiene im Bild dient als deutlicher Hinweis auf die Fälschung.",
+   "headline_en": "AI-generated war photo from Crimea exposed",
+   "summary_en": "A photo shared on Facebook showing the Crimea region was manipulated using AI. A bent rail in the image serves as a clear indicator of the fake.",
+   "at": "2026-12-28T23:26:17.068Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/2026-the-year-cybercriminals-hired-an-ai-workforce": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Cyberkriminelle nutzen KI für automatisierte Angriffe",
+   "summary_de": "Cyberkriminelle setzen zunehmend KI-Agenten ein, um komplexe Angriffe schneller und in größerem Maßstab durchzuführen. Achten Sie auf verstärkte automatisierte Betrugsversuche in Ihren digitalen Kanälen.",
+   "headline_en": "Cybercriminals use AI for automated attacks",
+   "summary_en": "Cybercriminals are increasingly using AI agents to carry out complex attacks at a faster scale. Be alert for more automated fraud attempts across your digital channels.",
+   "at": "2026-12-28T23:27:29.169Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/hackerangriff-coinbase-verliert-80-millionen-dollar-in-kryptowaehrungen-2612-216769.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Hackerangriff auf Kryptobörse Coinbase",
+   "summary_de": "Unbekannte Hacker haben über eine Schwachstelle im Einzahlungssystem der Börse Coinbase rund 80 Millionen Dollar in Kryptowährungen gestohlen.",
+   "headline_en": "Hackers attack cryptocurrency exchange Coinbase",
+   "summary_en": "Unknown hackers stole approximately 80 million dollars in cryptocurrencies by exploiting a vulnerability in Coinbase's deposit system.",
+   "at": "2026-12-28T23:28:29.605Z",
    "model": "gemma4:12b"
   }
  }
