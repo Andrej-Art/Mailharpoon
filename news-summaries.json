@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-28T23:28:29.611Z",
+ "updated": "2026-12-29T07:40:11.823Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -13378,6 +13378,126 @@
    "headline_en": "Hackers attack cryptocurrency exchange Coinbase",
    "summary_en": "Unknown hackers stole approximately 80 million dollars in cryptocurrencies by exploiting a vulnerability in Coinbase's deposit system.",
    "at": "2026-12-28T23:28:29.605Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-it-grundschutz-in-unternehmen-und-verwaltungen-umsetzen-2612-216784.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zum IT-Grundschutz für Unternehmen",
+   "summary_de": "Ein Online-Workshop vermittelt die BSI-Methodik zur Risikoeinschätzung in Unternehmen. Diese Information richtet sich primär an IT-Fachkräfte und ist für Privatpersonen nicht relevant.",
+   "headline_en": "Workshop on IT-Grundschutz for Companies",
+   "summary_en": "An online workshop teaches the BSI methodology for risk assessment in corporate environments. This information is intended for IT professionals and is not relevant for private individuals.",
+   "at": "2026-12-29T07:25:53.427Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in HaloPSA-Plattform wird ausgenutzt",
+   "summary_de": "Hacker nutzen eine Sicherheitslücke in der HaloPSA-Software aus. Betroffen sind vor allem selbst gehostete Server, während gehostete Instanzen bereits geschützt sind.",
+   "headline_en": "Security Flaw in HaloPSA Platform Exploited by Hackers",
+   "summary_en": "Hackers are exploiting a security flaw in the HaloPSA platform. The issue primarily affects self-hosted instances, while hosted versions are already patched.",
+   "at": "2026-12-29T07:27:12.991Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsrisiko: Kompromittierte Signierschlüssel bei Lantern VPN",
+   "summary_de": "Ein Datenleck bei Lantern VPN hat zum Diebstahl von Signierschlüsseln für Android und Linux geführt. Nutzer sollten vorsichtig sein, da die App weiterhin mit einem kompromittierten Schlüssel signiert wird.",
+   "headline_en": "Security Risk: Compromised Signing Keys in Lantern VPN",
+   "summary_en": "A data breach at Lantern VPN exposed signing keys for Android and Linux. Users should be cautious as the app continues to be signed with one of the compromised keys.",
+   "at": "2026-12-29T07:28:32.834Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Citrix Endpoint Management führt zu Passwort-Warnung",
+   "summary_de": "Ein Hacker hat Kundendaten aus dem Citrix-Cloud-Dienst gestohlen. Citrix empfiehlt allen Nutzern, ihre über diesen Dienst konfigurierten Zugangsdaten sofort zu ändern.",
+   "headline_en": "Data breach at Citrix Endpoint Management leads to credential warning",
+   "summary_en": "A hacker stole customer data from the Citrix cloud service. Citrix advises all users to immediately rotate any credentials configured through this service.",
+   "at": "2026-12-29T07:29:52.780Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für PaperCut-Drucksoftware veröffentlicht",
+   "summary_de": "PaperCut hat Sicherheitsupdates für seine Druckverwaltungssoftware veröffentlicht. Diese beheben Schwachstellen, die es Angreifern ermöglichten, Code auf internetfähigen Servern auszuführen.",
+   "headline_en": "Security patches released for PaperCut print management software",
+   "summary_en": "PaperCut has released security updates to fix vulnerabilities that could allow attackers to execute remote code on internet-facing servers. Users should update to the latest versions.",
+   "at": "2026-12-29T07:31:17.163Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gesteuerte Angriffe automatisieren Cyberattacken",
+   "summary_de": "Angreifer nutzen zunehmend KI, um Cyberattacken vollautomatisch durchzuführen. Diese Systeme können Schwachstellen selbstständig finden und Exploits ohne menschliches Eingreifen anpassen.",
+   "headline_en": "AI-driven attacks automate cyber campaigns",
+   "summary_en": "Attackers are increasingly using AI to run cyber campaigns fully automatically. These systems can independently find vulnerabilities and adapt exploits without any human intervention.",
+   "at": "2026-12-29T07:32:39.201Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Angriff auf Ansible Galaxy gefährdet GitHub-Zugangsdaten",
+   "summary_de": "Hacker haben bösartigen Code in die Ansible Galaxy Registry eingeschleust. Dieser Code versucht, GitHub-OAuth-Token von Nutzern zu stehlen, die sich über ihr GitHub-Konto anmelden.",
+   "headline_en": "Ansible Galaxy Breach Threatens GitHub Access Tokens",
+   "summary_en": "Hackers injected malicious code into the Ansible Galaxy registry to steal GitHub OAuth tokens. Users who log in via GitHub are at risk of having their access keys compromised.",
+   "at": "2026-12-29T07:33:56.392Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Mail-Server-Software gefährdet E-Mails",
+   "summary_de": "Eine Schwachstelle in der SOGo-Software ermöglicht es Angreifern, ohne Anmeldung auf alle Postfächer eines Mail-Servers zuzugreifen. Nutzer sollten sicherstellen, dass ihre Mail-Server-Software auf dem neuesten Stand ist.",
+   "headline_en": "Security Flaw in Mail Server Software Endangers Emails",
+   "summary_en": "A vulnerability in the SOGo software allows attackers to access all mailboxes on a server without logging in. Users should ensure their mail server software is up to date.",
+   "at": "2026-12-29T07:35:18.636Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/cybervorfall-bei-hornetsecurity/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cybervorfall bei Partneranbieter von HornetSECURITY",
+   "summary_de": "Der IT-Sicherheitsanbieter HornetSECURITY wurde indirekt durch einen Vorfall bei seinem Partner Unifyr betroffen. Das Portal von Unifyr wurde daraufhin offline genommen.",
+   "headline_en": "Cyber incident at HornetSECURITY partner provider",
+   "summary_en": "IT security provider HornetSECURITY was indirectly affected by a security incident at its partner Unifyr. The Unifyr portal was subsequently taken offline.",
+   "at": "2026-12-29T07:36:29.295Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/microsofts-chef-satya-nadella-zweifelt-wird-ki-die-menschen-wirklich-besser-stellen/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Microsoft-Chef äußert sich kritischer zu KI-Entwicklung",
+   "summary_de": "Satya Nadella zeigt sich nachdenklicher über die Auswirkungen von Künstlicher Intelligenz auf den Arbeitsmarkt. Der Artikel befasst sich mit der internen Strategie von Microsoft.",
+   "headline_en": "Microsoft CEO expresses skepticism about AI's impact on jobs",
+   "summary_en": "Microsoft CEO Satya Nadella has expressed more cautious views regarding how AI will affect human employment. The article discusses Microsoft's internal AI strategy.",
+   "at": "2026-12-29T07:37:49.046Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/domainfactory-migriert-wieder-mails/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "DomainFactory migriert Mail-Systeme erneut",
+   "summary_de": "Der Hoster DomainFactory stellt seine Mail-Systeme erneut um. Dies betrifft primär geschäftliche Kunden und IT-Infrastrukturen, keine privaten Endverbraucher.",
+   "headline_en": "DomainFactory migrates mail systems again",
+   "summary_en": "The hoster DomainFactory is migrating its mail systems again. This primarily affects business customers and IT infrastructures rather than private individuals.",
+   "at": "2026-12-29T07:39:01.268Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck beim japanischen My Number Portal",
+   "summary_de": "Ein Cyberangriff auf ein japanisches Regierungsportal könnte die Daten von 300.000 Personen offengelegt haben. Die Behörden haben einige Online-Dienste vorübergehend unterbrochen.",
+   "headline_en": "Data breach at Japanese My Number Portal",
+   "summary_en": "A cyberattack on a Japanese government portal potentially exposed the data of 300,000 people. Authorities have temporarily suspended some online services.",
+   "at": "2026-12-29T07:40:11.816Z",
    "model": "gemma4:12b"
   }
  }
