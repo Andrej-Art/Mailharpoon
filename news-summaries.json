@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-29T07:40:11.823Z",
+ "updated": "2026-12-29T18:46:08.705Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -13498,6 +13498,436 @@
    "headline_en": "Data breach at Japanese My Number Portal",
    "summary_en": "A cyberattack on a Japanese government portal potentially exposed the data of 300,000 people. Authorities have temporarily suspended some online services.",
    "at": "2026-12-29T07:40:11.816Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/security-wie-ki-das-kraefteverhaeltnis-zwischen-banken-und-hackern-veraendert-2612-216810.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KI verändert Sicherheitslage im Bankensektor",
+   "summary_de": "Der Artikel analysiert, wie Künstliche Intelligenz die Dynamik zwischen Banken und Hackern beeinflusst. Er konzentriert sich auf IT-Infrastrukturen und Systemausfälle im Finanzwesen.",
+   "headline_en": "AI changes security landscape in banking sector",
+   "summary_en": "The article analyzes how artificial intelligence influences the dynamics between banks and hackers. It focuses on IT infrastructure and system failures in the financial sector.",
+   "at": "2026-12-29T17:27:51.282Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/CleverReach-Kontakte-von-unter-anderem-AfD-und-Union-ausgeleitet-11573137.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Dienstleister CleverReach",
+   "summary_de": "Ein Cyberangriff auf den Dienstleister CleverReach führte zum Diebstahl von Daten. Betroffen sind unter anderem Fraktionen deutscher Parteien.",
+   "headline_en": "Data Leak at Service Provider CleverReach",
+   "summary_en": "A cyberattack on the service provider CleverReach resulted in stolen data. The breach affected several factions of German political parties.",
+   "at": "2026-12-29T17:29:30.991Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/starlink-hack-vienna-students": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei Starlink-Satellitenschüsseln entdeckt",
+   "summary_de": "Zwei Studenten entdeckten eine Schwachstelle, die die Übernahme des Betriebssystems von Starlink-Terminals ermöglichte. SpaceX hat die Sicherheitslücke geschlossen und eine Belohnung gezahlt.",
+   "headline_en": "Security Flaw Discovered in Starlink Satellite Dishes",
+   "summary_en": "Two students discovered a vulnerability that allowed them to seize control of Starlink terminal operating systems. SpaceX has addressed the flaw and issued a bug bounty reward.",
+   "at": "2026-12-29T17:31:24.823Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriffe auf Regierungssysteme in Wyoming",
+   "summary_de": "Der US-Bundesstaat Wyoming hat den Notstand ausgerufen, nachdem mehrere Cyberangriffe die staatlichen Systeme beeinträchtigt haben. Da dies primär Behörden betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Cyberattacks on Government Systems in Wyoming",
+   "summary_en": "The US state of Wyoming declared a state of emergency following multiple cyberattacks on government systems. This incident primarily affects public infrastructure rather than private individuals.",
+   "at": "2026-12-29T17:33:15.439Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Google bestätigt Diebstahl von KI-Modellcode durch Hacker",
+   "summary_de": "Hacker haben durch gestohlene Mitarbeiterdaten Zugriff auf eine Testumgebung von Google erhalten und Code für das Gemini-Modell entwendet. Da es sich um eine interne Testumgebung handelt, sind Privatpersonen derzeit nicht direkt betroffen.",
+   "headline_en": "Google confirms theft of AI model code by hackers",
+   "summary_en": "Hackers accessed a Google testing environment using stolen employee credentials to steal Gemini model code. This incident currently does not pose a direct threat to private users.",
+   "at": "2026-12-29T17:35:20.509Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Anthropic entfernt Überwachungsmodul aus der Claude-App",
+   "summary_de": "Der KI-Anbieter Anthropic hat ein Modul zur Geräteidentifizierung aus der Desktop-App entfernt. Der Code wurde ursprünglich zur Betrugsprävention genutzt, wird aber nun deaktiviert.",
+   "headline_en": "Anthropic removes tracking module from Claude app",
+   "summary_en": "AI company Anthropic has removed a device fingerprinting module from its desktop app. The code was originally used for fraud prevention tests but is now being discontinued.",
+   "at": "2026-12-29T17:37:21.127Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Virtualisierungsumgebung bei netcup",
+   "summary_de": "Eine Schwachstelle in der Software QEMU ermöglicht potenziell den Zugriff auf den Host-Server. Betroffene Nutzer müssen ihre virtuellen Server komplett ausschalten und neu starten.",
+   "headline_en": "Security Flaw in Virtualization Software at netcup",
+   "summary_en": "A vulnerability in QEMU software could allow attackers to access the host machine. Users must completely power cycle their virtual servers to apply the necessary fix.",
+   "at": "2026-12-29T17:39:18.977Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/google-gemini-cyberattack-ai": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Google: Testumgebung für KI-Modelle wurde gehackt",
+   "summary_de": "Ein Angreifer hat durch gestohlene Mitarbeiterdaten Zugriff auf Testumgebungen von Google erhalten. Dabei wurden Kopien der KI-Modelle Gemini 4 Hydrogen und Gemini 4 Carbon entwendet.",
+   "headline_en": "Data Leak at Google: AI Model Testing Environment Breached",
+   "summary_en": "An attacker accessed Google's testing environment using stolen employee credentials. The breach resulted in the theft of copies of the Gemini 4 Hydrogen and Gemini 4 Carbon AI models.",
+   "at": "2026-12-29T17:41:19.406Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Google bestätigt Diebstahl von KI-Modellcode durch Hacker",
+   "summary_de": "Hacker haben Zugriff auf eine Cloud-Testumgebung von Google erhalten und Code von zwei Gemini-KI-Modellen gestohlen. Da es sich um interne Entwicklerdaten handelt, sind private Nutzer nicht direkt betroffen.",
+   "headline_en": "Google confirms theft of AI model code by hackers",
+   "summary_en": "Hackers breached a Google cloud testing environment and stole code from two Gemini AI models. This incident affects internal development data and does not directly target private users.",
+   "at": "2026-12-29T17:43:13.209Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Anthropic entfernt Datenerfassungs-Tool aus Claude Desktop",
+   "summary_de": "Der Anbieter Anthropic hat eine Funktion zum Fingerprinting von Geräten in der Claude Desktop-App entfernt. Alle während des Tests gesammelten Daten werden gelöscht.",
+   "headline_en": "Anthropic removes data collection tool from Claude Desktop",
+   "summary_en": "Anthropic has removed a device-fingerprinting mechanism from the Claude Desktop app. All data collected during the testing phase is being deleted.",
+   "at": "2026-12-29T17:44:59.085Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/android-head-units-geheimcodes-fuer-vollen-zugriff-auf-das-autonavi-2612-216814.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Geheimcodes für Android-Infotainment-Systeme in Autos",
+   "summary_de": "Ein Bericht beschreibt, wie Geheimcodes in Android-basierten Autonavigationssystemen zusätzliche Funktionen und Hardware-Zugriffe freischalten können. Dies betrifft primär die technische Konfiguration von Nachrüstungen.",
+   "headline_en": "Secret Codes for Android Infotainment Systems in Cars",
+   "summary_en": "A report describes how secret codes can unlock additional functions and hardware access in Android-based car navigation systems. This primarily concerns the technical setup of retrofits.",
+   "at": "2026-12-29T17:46:57.731Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/starface-vserver-reboot-bei-netcup-und-firstkolo-erforderlich/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Virtualisierungsplattform betrifft Cloud-Instanzen",
+   "summary_de": "Eine Sicherheitslücke in einer Virtualisierungsplattform erfordert das Herunterfahren von Cloud-Instanzen bei netcup und Firstkolo. Diese Meldung richtet sich primär an Systemadministratoren von Telefonanlagen.",
+   "headline_en": "Security vulnerability in virtualization platform affects cloud instances",
+   "summary_en": "A security vulnerability in a virtualization platform requires shutting down cloud instances at netcup and Firstkolo. This notice primarily concerns system administrators of phone systems.",
+   "at": "2026-12-29T17:48:59.011Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/tiktok-ukrainekrieg-ki-nachrichten-konten/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "TikTok-Konten verbreiten Desinformation zum Ukrainekrieg",
+   "summary_de": "Drei TikTok-Profile nutzen ähnliche Designs und Veröffentlichungszeiten, um politische Narrative zum Ukrainekrieg zu verbreiten. Achten Sie auf koordinierte Desinformation in sozialen Medien.",
+   "headline_en": "TikTok accounts spread disinformation about the Ukraine war",
+   "summary_en": "Three TikTok profiles use similar designs and posting times to spread political narratives about the Ukraine war. Be aware of coordinated disinformation on social media platforms.",
+   "at": "2026-12-29T17:50:44.177Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/ki-videos-marcuscos-krieg-israel-katastrophe-miami/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generierte Videos verbreiten Falschmeldungen",
+   "summary_de": "Künstliche Intelligenz wird genutzt, um täuschend echte Videos von Katastrophen oder Angriffen zu erstellen. Diese Clips dienen dazu, gezielt Falschmeldungen in sozialen Medien zu verbreiten.",
+   "headline_en": "AI-generated videos spread fake news",
+   "summary_en": "Artificial intelligence is being used to create realistic videos of disasters or attacks. These clips are designed to spread fake news across social media platforms.",
+   "at": "2026-12-29T17:52:35.908Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163595.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriff auf kanadische Blutbank stört Spendenplanung",
+   "summary_de": "Ein Hackerangriff hat die Online-Dienste der kanadischen Blutbank Canadian Blood Services teilweise lahmgelegt. Dies beeinträchtigt die Planung von Blutspenden erheblich.",
+   "headline_en": "Cyberattack on Canadian blood bank disrupts donation planning",
+   "summary_en": "A cyberattack has partially disabled the online services of the Canadian Blood Services. This disruption significantly affects the planning of blood donations.",
+   "at": "2026-12-29T17:54:25.065Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/citrix-cyberattack-breach-cloud": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Citrix gefährdet Zugangsdaten für Geräteverwaltung",
+   "summary_de": "Ein Hackerangriff auf einen Citrix-Clouddienst hat Passwörter und Schlüssel zur Verwaltung von Dienstgeräten gestohlen. Betroffene Organisationen sollten ihre Zugangsdaten prüfen und ggf. ändern.",
+   "headline_en": "Citrix breach exposes credentials for device management",
+   "summary_en": "A cyberattack on a Citrix cloud service exposed passwords and keys used to manage employee devices. Affected organizations should review and update their access credentials.",
+   "at": "2026-12-29T17:56:20.148Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Yale New Haven Health gefährdet Millionen von Patienten",
+   "summary_de": "Ein Hacker griff auf Daten von rund 5,8 Millionen Patienten zu, weil Sicherheitsvorkehrungen vorübergehend deaktiviert wurden. Achten Sie auf verdächtige Anrufe oder Nachrichten, die versuchen, an Ihre persönlichen Gesundheitsdaten zu gelangen.",
+   "headline_en": "Data breach at Yale New Haven Health exposes millions of patients",
+   "summary_en": "A hacker accessed data from approximately 5.8 million patients after security protocols were temporarily disabled. Be cautious of suspicious communications attempting to steal your personal health data.",
+   "at": "2026-12-29T17:58:23.717Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/us-angriff-kuba-drei-virale-videos-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsche Videos zu US-Angriff auf Kuba entlarvt",
+   "summary_de": "Ein Faktencheck zeigt, dass virale Videos über US-Spezialkräfte auf Kuba falsch zugeordnet wurden. Die Aufnahmen stammen nicht aus der aktuellen Situation.",
+   "headline_en": "Fake videos of US attack on Cuba debunked",
+   "summary_en": "A fact-check revealed that viral videos showing US special forces in Cuba were misattributed. The footage does not depict the current situation.",
+   "at": "2026-12-29T18:00:15.255Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/systeme-abgeschaltet-cybersicherheitsvorfall-bei-wissenschaftsverlag-springer-nature-2612-216811.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cybersicherheitsvorfall bei Springer Nature",
+   "summary_de": "Der Wissenschaftsverlag Springer Nature verzeichnete einen Sicherheitsvorfall, der zum Abschalten einiger Systeme und der Website von Nature führte. Die Untersuchung des Vorfalls ist noch im Gange.",
+   "headline_en": "Cybersecurity Incident at Springer Nature",
+   "summary_en": "The scientific publisher Springer Nature experienced a security incident that led to the shutdown of several systems and the Nature website. The investigation is ongoing.",
+   "at": "2026-12-29T18:01:54.789Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/russia-ukraine-cyber-arrest-fsb": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Russland verhaftet Cybersicherheits-Chef wegen Spionageverdachts",
+   "summary_de": "Der russische Sicherheitsdienst hat den Leiter eines Cybersicherheitsunternehmens festgenommen. Ihm wird vorgeworfen, seinen Zugang zu Netzwerken genutzt zu haben, um für die Ukraine zu spionieren.",
+   "headline_en": "Russia arrests cybersecurity executive over spying allegations",
+   "summary_en": "Russian security services arrested the head of a cybersecurity firm. He is accused of using his professional network access to conduct espionage for Ukraine.",
+   "at": "2026-12-29T18:03:52.600Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Umgehung von IPv6-Firewalls",
+   "summary_de": "Eine Schwachstelle im Linux-Kernel erlaubt es Angreifern, Dienste zu erreichen, die eigentlich durch IPv6-Firewall-Regeln blockiert sind. Die Lücke betrifft primär die Systemadministration und Serverkonfiguration.",
+   "headline_en": "Linux Kernel Flaw Allows Bypass of IPv6 Firewall Rules",
+   "summary_en": "A vulnerability in the Linux kernel allows attackers to reach services that are blocked by IPv6 firewall rules. This issue primarily affects server administration and system configurations.",
+   "at": "2026-12-29T18:05:57.730Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Laravel Livewire ermöglicht Code-Ausführung",
+   "summary_de": "Ein kritischer Fehler im Laravel Livewire Framework könnte es Angreifern ermöglichen, PHP-Code auszuführen. Betroffene Entwickler sollten die veröffentlichten Sicherheits-Patches umgehend installieren.",
+   "headline_en": "Security Flaw in Laravel Livewire Allows Remote Code Execution",
+   "summary_en": "A critical vulnerability in the Laravel Livewire framework could allow unauthenticated attackers to execute PHP code. Developers should apply the released patches immediately to stay secure.",
+   "at": "2026-12-29T18:07:54.992Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Red Hat nimmt Ansible Galaxy wegen Sicherheitsverletzung offline",
+   "summary_de": "Red Hat hat den Community-Hub Ansible Galaxy vorübergehend abgeschaltet, um eine Sicherheitsverletzung zu untersuchen. Dies betrifft primär IT-Infrastrukturen und Entwicklerumgebungen.",
+   "headline_en": "Red Hat takes Ansible Galaxy offline following security breach",
+   "summary_en": "Red Hat has temporarily taken the Ansible Galaxy community hub offline to investigate a security breach. This primarily affects IT infrastructure and developer environments.",
+   "at": "2026-12-29T18:09:36.530Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gesteuerte Angriffe auf IT-Systeme",
+   "summary_de": "Angreifer nutzen zunehmend KI-Agenten, um automatisierte Cyberangriffe durchzuführen. Diese Frameworks sind primär für IT-Sicherheitsexperten und Unternehmen von Bedeutung.",
+   "headline_en": "AI-Driven Attacks on IT Systems",
+   "summary_en": "Attackers are increasingly using AI agents to perform automated cyberattacks. These frameworks primarily matter to IT security professionals and companies.",
+   "at": "2026-12-29T18:11:29.055Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "CISA warnt vor Sicherheitslücken in Software von SonicWall und Rocket",
+   "summary_de": "Die US-Behörde CISA warnt vor aktiv ausgenutzten Sicherheitslücken in verschiedenen Softwareprodukten. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "CISA warns of active exploits in SonicWall, Movable Type, and Rocket Software",
+   "summary_en": "The US agency CISA has identified active exploitation of security flaws in several software products. This information is primarily relevant for IT professionals and businesses.",
+   "at": "2026-12-29T18:13:33.828Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163593.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Starlink-Hardware entdeckt",
+   "summary_de": "Forscher fanden eine Schwachstelle, die eine Fernsteuerung der Starlink-Hardware ermöglicht. Nutzer sollten auf offizielle Sicherheitsupdates von SpaceX achten.",
+   "headline_en": "Security Flaw Discovered in Starlink Hardware",
+   "summary_en": "Researchers found a vulnerability allowing remote control of Starlink hardware. Users should stay updated with official security patches from SpaceX.",
+   "at": "2026-12-29T18:15:22.489Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/mobile/2026/12/if-your-phone-is-lost-or-stolen-do-these-5-things-first": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Handy verloren oder gestohlen? So schützen Sie Ihre Daten",
+   "summary_de": "Handeln Sie schnell, wenn Ihr Smartphone verloren geht, um Ihre Konten und persönlichen Daten zu sichern. Experten empfehlen sofortige Schritte, um Identitätsdiebstahl und finanziellen Schaden zu verhindern.",
+   "headline_en": "Phone lost or stolen? Take these steps to protect your data",
+   "summary_en": "Act quickly if your smartphone is lost or stolen to secure your accounts and personal information. Experts recommend immediate steps to prevent identity theft and financial loss.",
+   "at": "2026-12-29T18:17:13.364Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Schwachstellen-bei-d-you-Interview-mit-Martin-Tschirsich-11572796.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei d-you-Wallet entdeckt",
+   "summary_de": "Sicherheitsforscher zeigten auf der Konferenz 40C3, wie fremde digitale Identitäten in der d-you-Wallet gekapert werden können. Diese Information richtet sich primär an IT-Sicherheitsexperten.",
+   "headline_en": "Security Flaw in d-you Wallet Discovered",
+   "summary_en": "Security researchers demonstrated at the 40C3 conference how foreign digital identities can be hijacked in the d-you wallet. This information is primarily aimed at IT security experts.",
+   "at": "2026-12-29T18:19:07.674Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117869328486748338": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen von ELSTER zur angeblichen Steuererstattung",
+   "summary_de": "Betrüger versenden E-Mails, die eine Steuererstattung versprechen und zur Eingabe von Bankdaten auffordern. Nutzen Sie für offizielle Angelegenheiten nur die Webseite elster.de.",
+   "headline_en": "Phishing email posing as ELSTER regarding fake tax refund",
+   "summary_en": "Scammers are sending emails promising a tax refund to trick people into providing bank details. Only use the official website elster.de for any tax-related matters.",
+   "at": "2026-12-29T18:21:23.767Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke: Microsoft Defender blockiert bösartige Webseiten auf iPhones nicht",
+   "summary_de": "Microsoft Defender schützt iPhone-Nutzer unter iOS 27 nicht vor blockierten bösartigen Webseiten. Nutzer sollten vorsichtig sein, wenn sie auf unbekannte Links klicken.",
+   "headline_en": "Security Flaw: Microsoft Defender fails to block malicious sites on iPhones",
+   "summary_en": "Microsoft Defender fails to block malicious websites on iPhones running iOS 27. Users should remain cautious and avoid clicking on suspicious links.",
+   "at": "2026-12-29T18:23:02.802Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Tag-2-des-40C3-Netzneutralitaet-Nachrichtendienstreform-und-Pendeluhren-11572832.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Diskussionen zur Netzneutralität und KI auf der 40C3-Konferenz",
+   "summary_de": "Die Konferenz 40C3 befasst sich mit Themen wie staatlichen Angriffen auf Bürgerrechte und der Nutzung von KI. Diese Inhalte sind primär für IT-Fachleute und Experten von allgemeinem Interesse.",
+   "headline_en": "Discussions on Net Neutrality and AI at 40C3 Conference",
+   "summary_en": "The 40C3 conference covers topics such as state attacks on civil rights and the use of AI. These topics are primarily of interest to IT professionals and experts.",
+   "at": "2026-12-29T18:24:51.126Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kuba-havanna-trump-demonstration-ki-video/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-generiertes Video zeigt gefälschte Demonstration in Havanna",
+   "summary_de": "Ein Video, das eine Pro-Trump-Demonstration in Havanna zeigt, wurde mittels künstlicher Intelligenz erstellt. Es handelt sich um eine Falschmeldung ohne direkten Bezug zu Betrugsmaschen.",
+   "headline_en": "AI-generated video shows fake demonstration in Havana",
+   "summary_en": "A video showing a pro-Trump demonstration in Havana was created using artificial intelligence. It is a piece of misinformation and does not involve a specific scam.",
+   "at": "2026-12-29T18:26:35.624Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kuba-angriff-us-opfer-soldatenfoto-manipuliert/": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Opferfoto aus US-Angriff auf Kuba kursiert",
+   "summary_de": "In sozialen Netzwerken wird ein Bild eines ehemaligen US-Soldaten als Opfer eines Angriffs auf Kuba verbreitet. Achten Sie auf solche Falschmeldungen und prüfen Sie die Quellen kritisch.",
+   "headline_en": "Fake victim photo from US attack on Cuba circulating",
+   "summary_en": "A photo of a former US soldier is being shared on social media as a victim of an attack on Cuba. Be cautious of such misinformation and verify the source of the images.",
+   "at": "2026-12-29T18:28:22.754Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/digitale-forensik-analoge-luegen-digital-entlarvt-2612-216761.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Digitale Spuren helfen bei der Aufklärung von Kriminalfällen",
+   "summary_de": "Die Analyse digitaler Alltagsspuren half bei der Aufklärung von drei schweren Kriminalfällen. Der Bericht zeigt, wie wertvoll Smartphone-Daten für die Ermittlungsarbeit sind.",
+   "headline_en": "Digital traces help solve criminal cases",
+   "summary_en": "The analysis of digital everyday traces helped solve three serious criminal cases. The report shows how valuable smartphone data is for investigative work.",
+   "at": "2026-12-29T18:30:04.073Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/soldatengold-vorschussbetrug-bad-saulgau/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrugsmasche: Angebliches Soldatengold führt zuem Verlust von 150.000 Euro",
+   "summary_de": "Ein Mann verlor 150.000 Euro, nachdem er einem Betrüger versprach, Gold für einen angeblichen Soldaten aufzubewahren. Seien Sie vorsichtig bei Angeboten, die hohe Belohnungen für die Lagerung von Wertsachen versprechen.",
+   "headline_en": "Scam Alert: Fake 'Soldier's Gold' leads to loss of 150,000 Euros",
+   "summary_en": "A man lost 150,000 Euros after promising to store gold for a fake soldier. Be cautious of offers that promise high rewards for keeping valuables in storage.",
+   "at": "2026-12-29T18:32:09.539Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/sparkassen-phishing-pushtan-ablauf-29-dezember-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Mail im Namen der Sparkasse warnt vor pushTAN-Ablauf",
+   "summary_de": "Betrüger versenden gefälschte E-Mails, die behaupten, die pushTAN-Registrierung würde bald ablaufen. Klicken Sie nicht auf Links in solchen Nachrichten, um Ihre Daten zu schützen.",
+   "headline_en": "Fake Sparkasse email warns of pushTAN expiration",
+   "summary_en": "Scammers are sending fake emails claiming that pushTAN registration will expire soon. Do not click on any links in such messages to protect your account data.",
+   "at": "2026-12-29T18:33:56.818Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "SonicWall-Schwachstelle wird aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA bestätigt, dass eine Sicherheitslücke in SonicWall-Systemen aktiv ausgenutzt wird. Betroffene Systeme müssen dringend mit den neuesten Sicherheitsupdates geschützt werden.",
+   "headline_en": "SonicWall authentication bypass flaw actively exploited",
+   "summary_en": "The US agency CISA confirmed that a patched authentication bypass flaw in SonicWall systems is being exploited. Affected systems should be secured with the latest security updates.",
+   "at": "2026-12-29T18:35:38.640Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/jahresrueckblick-2026-ueberblick/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mimikama veröffentlicht Jahresrückblick 2026",
+   "summary_de": "Die Plattform Mimikama veröffentlicht eine Zusammenfassung ihrer Arbeit im Jahr 2026. Der Bericht umfasst veröffentlichte Artikel und Hilfestellungen zum Thema Betrugsprävention.",
+   "headline_en": "Mimikama publishes 2026 annual review",
+   "summary_en": "The Mimikama platform has released a summary of its work in 2026. The report covers published articles and resources provided to help prevent fraud.",
+   "at": "2026-12-29T18:37:19.718Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/sicherheits-news-sammelbeitrag-zum-29-12-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsvorfälle bei N-able, Citrix und HornetSECURITY",
+   "summary_de": "Es wurden neue Sicherheitsvorfälle bei den Unternehmen N-able, Citrix und HornetSECURITY gemeldet. Diese Informationen richten sich primär an IT-Fachleute und betreffen keine privaten Nutzer.",
+   "headline_en": "Security incidents reported for N-able, Citrix, and HornetSECURITY",
+   "summary_en": "New security incidents have been reported involving N-able, Citrix, and HornetSECURITY. These updates are primarily relevant for IT professionals and do not affect private users.",
+   "at": "2026-12-29T18:39:07.542Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Citrix meldet Datenleck und fordert Passwortwechsel",
+   "summary_de": "Nach einem Einbruch in den Cloud-Dienst von Citrix wurden Zugangsdaten und API-Schlüssel gestohlen. Betroffene Nutzer sollten ihre Passwörter umgehend ändern, um sich zu schützen.",
+   "headline_en": "Citrix reports data breach and urges password rotation",
+   "summary_en": "Attackers breached Citrix's cloud service and stole sensitive credentials and API keys. Users are advised to change their passwords immediately to secure their accounts.",
+   "at": "2026-12-29T18:40:52.332Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwere Sicherheitslücke in KI-Tool UI-TARS entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke in dem KI-Agenten UI-TARS ermöglicht die Ausführung beliebiger Befehle. Da die Lücke vor allem Entwickler und IT-Systeme betrifft, ist sie für Privatpersonen kaum relevant.",
+   "headline_en": "Critical Security Flaw Discovered in UI-TARS AI Tool",
+   "summary_en": "A critical vulnerability in the UI-TARS AI agent allows for arbitrary command execution. This issue primarily affects developers and IT systems, making it less relevant for private users.",
+   "at": "2026-12-29T18:42:49.184Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sicherheitsluecke-im-texteditor-vim-bug-textdatei-kann-befehle-ausfuehren-2612-216785.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Texteditor Vim",
+   "summary_de": "Eine Sicherheitslücke im Texteditor Vim ermöglicht die Ausführung von Systembefehlen durch manipulierte Dateien. Nutzer sollten die Software auf die neueste Version aktualisieren.",
+   "headline_en": "Security Flaw in Vim Text Editor",
+   "summary_en": "A security vulnerability in the Vim text editor allows system commands to be executed via manipulated files. Users should update the software to the latest version.",
+   "at": "2026-12-29T18:44:21.998Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.watchlist-internet.at/news/jahresrueckblick-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Jahresrückblick der Watchlist Internet",
+   "summary_de": "Der Bericht fasst die Highlights und Klickzahlen des Jahres 2026 der Watchlist Internet zusammen. Er enthält keine neuen Warnungen vor aktuellen Betrugsmaschen.",
+   "headline_en": "Watchlist Internet Annual Review 2026",
+   "summary_en": "The report summarizes the highlights and click statistics of the year 2026 for Watchlist Internet. It does not contain new warnings about current scams.",
+   "at": "2026-12-29T18:46:08.697Z",
    "model": "gemma4:12b"
   }
  }
