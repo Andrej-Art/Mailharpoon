@@ -83,8 +83,14 @@ The phishing feeds each model learned from are named in its model card (`ml/*-ca
 - **Phishing Website Dataset**: Putra, I Kadek Agus Ariesta (2023). Phishing Website Dataset.
   Zenodo. https://doi.org/10.5281/zenodo.8041387. License: CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model.
-- **Tranco** list, used to choose legitimate pages to open. Its parts and their terms: see the domain
-  model. Changes: used to train a model.
+- **Tranco** list (https://tranco-list.eu/), used to select legitimate pages to open, with its parts:
+  - **Chrome UX Report (CrUX)** by Google (https://developer.chrome.com/docs/crux). License: CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changes: used to select pages.
+  - **Majestic Million** by Majestic (https://majestic.com/reports/majestic-million). License: CC BY
+    3.0 (https://creativecommons.org/licenses/by/3.0/). Changes: used to select pages.
+  - **Cloudflare Radar** by Cloudflare (https://radar.cloudflare.com/). License: CC BY-NC 4.0
+    (https://creativecommons.org/licenses/by-nc/4.0/). Changes: used to select pages.
+  - **Cisco Umbrella** popularity list, under its own terms.
 
 ### Page text model (shipped, switched off by default)
 
