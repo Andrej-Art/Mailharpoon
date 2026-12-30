@@ -161,7 +161,7 @@ To test and train its detection, Mailharpoon opens public web addresses: links f
 - **Code:** open source under the [MIT license](LICENSE.md).
 - **Models:** all shipped models and their parity files are free for non-commercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). [LICENSE.md](LICENSE.md) lists the files. **Commercial use of the models is not covered.**
 - Several of the supported threat-list services are non-commercial or require a commercial licence. Check each service's terms before commercial use; `.env.example` lists them.
-- The models are trained partly on third-party data under its own terms, for the domain, platform and page models also on feeds whose licence status is under review. Our licence for the models does not change those terms; see the model cards and [NOTICE.md](NOTICE.md).
+- Our licence covers only our own rights in the model files, not the training data. The domain, platform and page models were trained partly on third-party feeds under their own terms, which may restrict use; their licence status is not cleared. See the model cards.
 - Attribution for third-party data and software: [NOTICE.md](NOTICE.md).
 
 Older documents: [docs/archiv/](docs/archiv/).

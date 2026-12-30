@@ -1,5 +1,12 @@
 {
-  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use. The code of Mailharpoon stays MIT. Training data from third parties keeps its own terms.",
+  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Covers only the rights the author holds in the model files; grants no rights in the training data. See LICENSE.md. Trained partly on third-party feeds under their own terms, which may restrict use; their licence status is not cleared.",
+  "attribution": [
+    "Phishing Website Dataset by Putra, I Kadek Agus Ariesta (2023), https://doi.org/10.5281/zenodo.8041387, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model",
+    "Tranco list, https://tranco-list.eu/, combines several lists, among them the Chrome UX Report, Majestic Million, Cloudflare Radar and Cisco Umbrella (under its own terms)",
+    "Majestic Million by Majestic (part of Tranco), https://majestic.com/reports/majestic-million, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changes: used to train a model",
+    "Cloudflare Radar by Cloudflare (part of Tranco), https://radar.cloudflare.com/, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), changes: used to train a model",
+    "Chrome UX Report (CrUX) by Google (part of Tranco), https://developer.chrome.com/docs/crux, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model"
+  ],
   "features": [
     "html_len_log",
     "text_len_log",
@@ -147,7 +154,7 @@
   },
   "sources": {
     "zenodo": "Phishing Website Dataset, Zenodo record 8041387 (CC BY 4.0), 2023: 5,151 phishing and 5,244 legitimate pages",
-    "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last days, Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms (GitHub project homepages and sites from the Common Crawl index)"
+    "crawl": "pages opened by Mailharpoon's own fetch and browser check right before training: phishing from the collected feeds of the last days (OpenPhish, PhishTank, PhishStats, phishunt.io), Tranco ranks 1,000 to 300,000, genuine pages on hosting platforms (GitHub project homepages and sites from the Common Crawl index)"
   },
   "parity_real_pages": {
     "pages": 10315,

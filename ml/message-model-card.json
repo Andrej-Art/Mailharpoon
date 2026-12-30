@@ -10,14 +10,14 @@
   "char": 25000
  },
  "export_check_max_abs_diff": 3.5610863629575995e-06,
- "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial use. The code of Mailharpoon stays MIT. Part of the training data of this model is itself non-commercial.",
+ "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Covers only the rights the author holds in the model files; grants no rights in the training data. See LICENSE.md. Part of the training data is itself non-commercial.",
  "attribution": [
-  "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0",
-  "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0",
-  "Tatoeba, https://tatoeba.org, CC BY 2.0 FR",
+  "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), changes: used to train a model",
+  "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), changes: used to train a model",
+  "Tatoeba, https://tatoeba.org, CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/), changes: used to train a model",
   "Common Voice Sentence Collector, Mozilla, CC0",
   "FragDenStaat, Open Knowledge Foundation Deutschland, https://fragdenstaat.de (answers of public authorities; requester texts CC0, authority answers official works under section 5 UrhG)",
-  "Smishing Dataset IMC 2025 by Agarwal et al., https://github.com/reportsmishing/Smishing-Dataset-IMC25, CC BY 4.0",
+  "Smishing Dataset IMC 2025 by Agarwal et al., https://github.com/reportsmishing/Smishing-Dataset-IMC25, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model",
   "Phishing-Radar der Verbraucherzentrale NRW, https://www.verbraucherzentrale.nrw/phishing-radar (public posts, used under the text and data mining exception (section 44b UrhG); no cooperation with or endorsement by the Verbraucherzentrale)"
  ],
  "not_used_for_training": "CodE Alltag (CC BY-SA 4.0) is used only as private test data, never for training, so its share-alike terms do not reach this model.",

@@ -1,5 +1,13 @@
 {
-  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use. The code of Mailharpoon stays MIT. Training data from third parties keeps its own terms.",
+  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Covers only the rights the author holds in the model files; grants no rights in the training data. See LICENSE.md. Trained partly on third-party feeds under their own terms, which may restrict use; their licence status is not cleared.",
+  "attribution": [
+    "PhiUSIIL Phishing URL (Website) by Prasad, A. & Chandra, S. (2024), https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model"
+  ],
+  "sources": {
+    "phiusiil": "UCI PhiUSIIL (Prasad & Chandra, 2024), phishing links on hosting platforms, CC BY 4.0",
+    "phishing_feeds": "OpenPhish, domains on hosting platforms, collected before the test window",
+    "github": "names of GitHub users, organisations and repositories, and homepages named in public GitHub projects (legitimate)"
+  },
   "test_from": "2026-11-12",
   "train_n": 22624,
   "features": [

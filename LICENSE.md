@@ -23,20 +23,23 @@ SOFTWARE.
 ---
 
 Exception: the trained models are not covered by the MIT license above. The model files and their
-parity files (reference inputs and outputs of the models) listed here are licensed under Creative
-Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
+parity files (reference inputs and outputs of the models) in `src/lib/model/`, all listed here, are
+licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
 https://creativecommons.org/licenses/by-nc/4.0/):
 
-- Domain model: `src/lib/model/domain-model.json`, `src/lib/model/parity.json`
-- Platform model: `src/lib/model/platform-model.json`, `src/lib/model/platform-parity.json`
-- Page model: `src/lib/model/page-model.json`, `src/lib/model/page-parity.json`
-- Page text model: `src/lib/model/page-text-model.json`, `src/lib/model/page-text-parity.json`, and
-  the small model for tests, `src/lib/__tests__/fixtures/page-text-mini-model.json` and
-  `src/lib/__tests__/fixtures/page-text-mini-parity.json`
-- German wording model: `src/lib/model/message-model.json`, `src/lib/model/message-parity.json`
+- Domain model: `domain-model.json`, `parity.json`
+- Platform model: `platform-model.json`, `platform-parity.json`
+- Page model: `page-model.json`, `page-parity.json`
+- Page text model: `page-text-model.json`, `page-text-parity.json`
+- German wording model: `message-model.json`, `message-parity.json`
 
-The code that trains and runs the models stays under the MIT license.
+This licence covers only the rights the author holds in these files. It grants no rights in the
+training data. The domain, platform and page models were trained partly on third-party feeds under
+their own terms, which may restrict use; their licence status is not cleared. No warranty is given
+that using these models is free of third-party rights. See the model cards.
 
-This license covers Mailharpoon's own rights in the models. The models were trained partly on data
-from third parties under their own terms, which it does not change. Known sources and attribution:
-`NOTICE.md` and the model cards in `ml/`.
+Versions of the domain, platform, page and page text model files published before
+[DATE OF MERGE] were released under the MIT licence; this change does not withdraw that.
+
+The code that trains and runs the models stays under the MIT license. Data and fonts from third
+parties in this repository keep their own licenses, see `NOTICE.md`.
