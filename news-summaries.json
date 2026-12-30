@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-30T00:02:37.664Z",
+ "updated": "2026-12-30T06:57:22.821Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14018,6 +14018,46 @@
    "headline_en": "Apple feature bypasses Microsoft Defender web protection",
    "summary_en": "A new Apple feature can bypass Microsoft Defender's web protection on iPhones by automatically switching to mobile data when it detects a VPN issue. This primarily affects corporate device setups.",
    "at": "2026-12-30T00:02:37.655Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in GLPI und anderen Systemen aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA warnt vor aktiv ausgenutzten Sicherheitslücken in Software wie GLPI. Diese Schwachstellen betreffen vor allem IT-Systeme und Infrastrukturen von Unternehmen.",
+   "headline_en": "Actively exploited vulnerabilities in GLPI and other systems flagged",
+   "summary_en": "The US agency CISA has identified four actively exploited vulnerabilities in software including GLPI. These flaws primarily affect enterprise IT systems and infrastructure.",
+   "at": "2026-12-30T06:51:20.745Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei Apache Software Foundation führt zu Datenabfluss",
+   "summary_de": "Ein Eindringling erlangte über eine öffentliche Demo Zugriff auf interne Systeme und Backups der Apache Software Foundation. Da es sich um eine technische Infrastruktur handelt, sind Privatpersonen nicht direkt betroffen.",
+   "headline_en": "Security Breach at Apache Software Foundation Exposes Backups",
+   "summary_en": "An intruder gained access to internal systems and backups of the Apache Software Foundation via a public demo. This incident primarily affects technical infrastructure and not private users.",
+   "at": "2026-12-30T06:53:20.519Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/ionos-vertrag-ploetzlich-sperre-beim-e-mail-versand/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Mögliche E-Mail-Sperren bei IONOS-Verträgen",
+   "summary_de": "Einige Nutzer berichten von plötzlichen Sperren beim E-Mail-Versand über IONOS. Da dies primär IT-Infrastruktur betrifft, ist es für Privatpersonen kaum relevant.",
+   "headline_en": "Possible Email Blockages on IONOS Contracts",
+   "summary_en": "Some users report sudden blocks on email sending via IONOS. This primarily affects IT infrastructure and is less relevant for private individuals.",
+   "at": "2026-12-30T06:55:17.843Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/asus-warnt-vor-touchpad-driver-schwachstelle-cve-2026-137719-geraete-aussortieren/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitswarnung für ASUS-Notebooks wegen Touchpad-Schwachstelle",
+   "summary_de": "ASUS warnt vor einer Sicherheitslücke in den Touchpad-Treibern. Da kein Update verfügbar ist, sollten betroffene ältere Geräte aus Sicherheitsgründen nicht mehr verwendet werden.",
+   "headline_en": "Security warning for ASUS notebooks due to touchpad vulnerability",
+   "summary_en": "ASUS warns of a security flaw in touchpad drivers. Since no update is available, affected older devices should no longer be used for security reasons.",
+   "at": "2026-12-30T06:57:22.812Z",
    "model": "gemma4:12b"
   }
  }
