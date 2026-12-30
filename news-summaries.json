@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-30T17:54:33.806Z",
+ "updated": "2026-12-30T23:55:05.903Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14418,6 +14418,106 @@
    "headline_en": "Code for Google AI models stolen",
    "summary_en": "An attacker stole the source code for two models from Google's Gemini generation. It is currently unclear whether the model weights were also compromised.",
    "at": "2026-12-30T17:54:33.797Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/31/chicane-tool-haelt-ai-angreifer-in-gefaelschten-websites-fest/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Neues Tool Chicane schützt Webseiten vor KI-gestützten Angriffen",
+   "summary_de": "Das Tool Chicane von Manifold Security nutzt Honeypots, um KI-gestützte Angriffe auf Webseiten abzuwehren. Es ist primär für den Schutz von Unternehmensinfrastrukturen konzipiert.",
+   "headline_en": "New Chicane Tool Protects Websites Against AI-Powered Attacks",
+   "summary_en": "Manifold Security's Chicane tool uses honeypots to deflect AI-driven attacks on websites. It is primarily designed to protect corporate infrastructure.",
+   "at": "2026-12-30T23:48:13.004Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/31/noviscan-software-zur-videoueberwachung/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Software zur Videoüberwachung vorgestellt",
+   "summary_de": "Der Blog berichtet über die Software noviscan, die Videostreams auswertet und bei unbekannten Gesichtern Alarme auslöst. Dies ist eine Information für Nutzer von Überwachungskameras.",
+   "headline_en": "Software for video surveillance introduced",
+   "summary_en": "The blog reports on the noviscan software, which analyzes video streams and triggers alarms for unknown faces. This is information for users of surveillance cameras.",
+   "at": "2026-12-30T23:48:56.574Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/31/brettchen-im-karton-ipad-desaster-in-schulen-im-jahr-2026/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Digitalisierung an Schulen wird kritisch diskutiert",
+   "summary_de": "Der Blogbeitrag thematisiert die Herausforderungen der Digitalisierung an Schulen im Jahr 2026. Es handelt sich um eine allgemeine Diskussion und keine aktuelle Betrugswelle.",
+   "headline_en": "Digitalization in schools under scrutiny",
+   "summary_en": "The blog post discusses the challenges of school digitalization in 2026. It is a general discussion and does not involve a current scam or phishing threat.",
+   "at": "2026-12-30T23:49:42.493Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "NSA warnt vor Schwachstellen in gängigen Verschlüsselungsalgorithmen",
+   "summary_de": "Die US-Regierung warnt vor mathematischen Entdeckungen, die gängige Verschlüsselungsverfahren wie ECC und DSA gefährden könnten. Dies betrifft primär die Sicherheit von Webverkehr und Software-Logins.",
+   "headline_en": "NSA warns of weaknesses in common encryption algorithms",
+   "summary_en": "The US government warns that mathematical discoveries could put widely used encryption algorithms like ECC and DSA at risk. This affects the security of web traffic and software logins.",
+   "at": "2026-12-30T23:50:28.092Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsbehörden warnen vor veralteten Verschlüsselungsalgorithmen",
+   "summary_de": "Die NSA und andere Behörden raten dazu, vier spezifische Verschlüsselungsalgorithmen durch sicherere Verfahren zu ersetzen. Diese Warnung richtet sich primär an Organisationen und IT-Experten.",
+   "headline_en": "Security agencies warn about outdated cryptographic algorithms",
+   "summary_en": "The NSA and other agencies advise replacing four specific cryptographic algorithms with higher-security alternatives. This warning is primarily aimed at organizations and IT professionals.",
+   "at": "2026-12-30T23:51:13.587Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/confusedtcp-linux-tcp-ip-luecke-cve-2026-157840/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle im Linux-Kernel entdeckt",
+   "summary_de": "Eine kritische Sicherheitslücke im Linux-TCP/IP-Stack wurde entdeckt. Da diese primär IT-Infrastrukturen betrifft, ist sie für Privatpersonen kaum relevant.",
+   "headline_en": "Vulnerability discovered in Linux kernel",
+   "summary_en": "A critical vulnerability in the Linux TCP/IP stack has been identified. This issue primarily affects IT infrastructure and is not relevant for private users.",
+   "at": "2026-12-30T23:51:57.524Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Snapchat einigt sich auf Zahlung von 350 Millionen Dollar wegen Kinderschutz",
+   "summary_de": "Snapchat wird eine hohe Summe zahlen und Sicherheitsmaßnahmen für Minderjährige verschärfen. Die Änderungen sollen den Schutz von Kindern auf der Plattform verbessern.",
+   "headline_en": "Snapchat to pay $350 million and improve child safety measures",
+   "summary_en": "Snapchat will pay a significant settlement and implement stricter safety measures for minors. These changes aim to improve child protection on the platform.",
+   "at": "2026-12-30T23:52:42.720Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/rhode-island-cancels-court-dates-after-incident": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf Justizbehörde in Rhode Island führt zu Gerichtsaussetzung",
+   "summary_de": "Ein Cyberangriff auf die Justizbehörde von Rhode Island führte dazu, dass Gerichtstermine vor Neujahr ausgesetzt wurden. Der Vorfall beeinträchtigt primär die Verwaltung und keine privaten Nutzer.",
+   "headline_en": "Cyberattack on Rhode Island Judiciary leads to suspension of court dates",
+   "summary_en": "A cyberattack on the Rhode Island Judiciary forced the suspension of court dates until January 6. This incident primarily affects judicial administration rather than private individuals.",
+   "at": "2026-12-30T23:53:28.816Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/singapore-cyberattacks-hiv-ai": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Erpressungsversuch nach Datenleck bei HIV-Behandlungszentrum",
+   "summary_de": "Ein in Singapur ansässiger Nichtregierungsorganisation wurde nach einem Hack angegriffen. Hacker forderten ein Lösegeld, nachdem sie Zugriff auf das Registrierungssystem für Tests erlangt hatten.",
+   "headline_en": "Ransom demand following data breach at HIV treatment provider",
+   "summary_en": "A Singaporean non-profit received a ransom demand after hackers breached its testing registration system. The incident is part of a larger wave of cyberattacks in the region.",
+   "at": "2026-12-30T23:54:17.726Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/mailcow-2026-12b-kritisches-sicherheitsupdate-in-sogo/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitsupdate für mailcow veröffentlicht",
+   "summary_de": "Die Entwickler von mailcow haben ein Update veröffentlicht, um eine kritische Sicherheitslücke in der SOGo-Komponente zu schließen. Da es sich um eine Software für Mailserver-Betreiber handelt, betrifft dies primär IT-Administratoren.",
+   "headline_en": "Security update released for mailcow",
+   "summary_en": "The developers of mailcow have released an update to fix a critical security vulnerability in the SOGo component. This primarily affects IT administrators managing mail server stacks.",
+   "at": "2026-12-30T23:55:05.895Z",
    "model": "gemma4:12b"
   }
  }
