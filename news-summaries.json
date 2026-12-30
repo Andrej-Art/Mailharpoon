@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-29T18:46:08.705Z",
+ "updated": "2026-12-30T00:02:37.664Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -13928,6 +13928,96 @@
    "headline_en": "Watchlist Internet Annual Review 2026",
    "summary_en": "The report summarizes the highlights and click statistics of the year 2026 for Watchlist Internet. It does not contain new warnings about current scams.",
    "at": "2026-12-29T18:46:08.697Z",
+   "model": "gemma4:12b"
+  },
+  "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "KrebsOnSecurity feiert 17. Jubiläum",
+   "summary_de": "Der Sicherheitsblog KrebsOnSecurity feiert sein 17-jähriges Bestehen. Der Text enthält keine Informationen zu aktuellen Betrugsmaschen oder Sicherheitswarnungen für Privatpersonen.",
+   "headline_en": "KrebsOnSecurity celebrates 17th anniversary",
+   "summary_en": "The security blog KrebsOnSecurity is celebrating its 17th anniversary. The text contains no information regarding current scams or security warnings for private individuals.",
+   "at": "2026-12-29T23:50:33.412Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/desaster-intelligente-strom-und-gaszaehler/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Schwachstellen bei intelligenten Strom- und Gaszählern",
+   "summary_de": "Ein Blogbericht weist auf Sicherheitslücken bei intelligenten Strom- und Gaszählern hin. Diese Informationen richten sich primär an IT-Fachleute und betreffen keine direkten Betrugsmaschen für Privatpersonen.",
+   "headline_en": "Vulnerabilities in Smart Electricity and Gas Meters",
+   "summary_en": "A blog post highlights security flaws in smart electricity and gas meters. This information is primarily relevant for IT professionals and does not involve direct scams for private individuals.",
+   "at": "2026-12-29T23:52:07.170Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/wyoming-state-government-cyberattacks": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriffe auf staatliche Infrastruktur in Wyoming",
+   "summary_de": "Der US-Bundesstaat Wyoming hat den Notstand ausgerufen, nachdem mehrere Cyberangriffe auf staatliche Websites und Infrastrukturen stattfanden. Da es sich um staatliche Systeme handelt, sind private Nutzer hier nicht direkt betroffen.",
+   "headline_en": "Cyberattacks on State Infrastructure in Wyoming",
+   "summary_en": "The US state of Wyoming declared a state of emergency following a series of cyberattacks on government websites and infrastructure. This incident primarily affects state systems rather than private individuals.",
+   "at": "2026-12-29T23:53:39.382Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitsupdates für PaperCut-Drucksoftware veröffentlicht",
+   "summary_de": "PaperCut hat Sicherheitsupdates für seine Druckverwaltungssoftware veröffentlicht, um sieben Schwachstellen zu schließen. Diese wurden bereits in Angriffen auf internetexponierte Server ausgenutzt.",
+   "headline_en": "Security updates released for PaperCut print management software",
+   "summary_en": "PaperCut has released emergency updates to address seven flaws in its print management software. Some of these vulnerabilities were already exploited in attacks against internet-exposed servers.",
+   "at": "2026-12-29T23:55:10.755Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/playstation-privacy-policy-ai": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sony nutzt Kundendaten für KI-Training",
+   "summary_de": "Sony hat seine Datenschutzbestimmungen geändert, um die Nutzung persönlicher Kundendaten für das Training künstlicher Intelligenz zu ermöglichen. Betroffene Nutzer sollten ihre Privatsphäre-Einstellungen prüfen.",
+   "headline_en": "Sony uses customer data for AI training",
+   "summary_en": "Sony updated its privacy policy to allow the use of PlayStation customers' personal data for training artificial intelligence. Users should review their privacy settings.",
+   "at": "2026-12-29T23:56:34.214Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Schwachstelle in ByteDance KI-Agentenprojekt UI-TARS entdeckt",
+   "summary_de": "Ein kritischer Fehler im Open-Source-Projekt UI-TARS ermöglicht es Hackern, Befehle ohne Anmeldung auszuführen. Da dies primär Entwickler und IT-Profis betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Critical vulnerability found in ByteDance's UI-TARS AI agent",
+   "summary_en": "A critical flaw in the UI-TARS open-source project allows hackers to execute commands without authentication. This primarily affects developers and IT professionals rather than private users.",
+   "at": "2026-12-29T23:58:09.570Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-ein-lokales-ki-labor-fuer-it-und-cybersecurity-einrichten-2612-216803.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zur Einrichtung eines KI-Labors für IT-Spezialisten",
+   "summary_de": "Ein Online-Workshop zeigt, wie man ein lokales KI-Labor mit Ollama und Open WebUI einrichtet. Diese Informationen richten sich primär an IT-Fachleute und Entwickler.",
+   "headline_en": "Workshop on setting up an AI lab for IT specialists",
+   "summary_en": "An online workshop demonstrates how to set up a local AI lab using Ollama and Open WebUI. This information is primarily intended for IT professionals and developers.",
+   "at": "2026-12-29T23:59:34.719Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/29/wtf-gmx-der-cloud-speicher-oesterreichs-urheberrechtsabgabe-und-sued-tirol/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Neue Urheberrechtsabgabe für Speichermedien in Österreich",
+   "summary_de": "Österreich führt ab März 2027 eine neue Urheberrechtsabgabe für Speichermedien ein. Diese Regelung betrifft die Nutzung von Cloud-Speichern und anderen Datenträgern.",
+   "headline_en": "New Copyright Levy for Storage Media in Austria",
+   "summary_en": "Austria is introducing a new copyright levy for storage media starting in March 2027. This regulation affects the use of cloud storage and other data carriers.",
+   "at": "2026-12-30T00:01:06.501Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163600.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Apple-Funktion beeinträchtigt Microsoft Defender Webschutz",
+   "summary_de": "Eine neue Apple-Funktion kann den Webschutz von Microsoft Defender auf iPhones umgehen, indem sie VPN-Verbindungen bei WLAN-Problemen automatisch unterbricht. Dies betrifft primär die Konfiguration von Firmen-Geräten.",
+   "headline_en": "Apple feature bypasses Microsoft Defender web protection",
+   "summary_en": "A new Apple feature can bypass Microsoft Defender's web protection on iPhones by automatically switching to mobile data when it detects a VPN issue. This primarily affects corporate device setups.",
+   "at": "2026-12-30T00:02:37.655Z",
    "model": "gemma4:12b"
   }
  }
