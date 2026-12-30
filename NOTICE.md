@@ -102,6 +102,10 @@ The phishing feeds each model learned from are named in its model card (`ml/*-ca
   adds: "should only be used for anti-phishing research." Also used by the benchmark scripts in
   `scripts/bench-mcps/`.
 
+The small test model `src/lib/__tests__/fixtures/page-text-mini-model.json` was probably trained on
+PhreshPhish as well; this is not documented. License of PhreshPhish: CC BY 4.0, see above. Changes:
+used to train a model.
+
 ### German wording model (shipped, switched off)
 
 Part of the training data of this model is itself non-commercial.
