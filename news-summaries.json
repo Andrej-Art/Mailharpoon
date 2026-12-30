@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-30T06:57:22.821Z",
+ "updated": "2026-12-30T17:54:33.806Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14058,6 +14058,366 @@
    "headline_en": "Security warning for ASUS notebooks due to touchpad vulnerability",
    "summary_en": "ASUS warns of a security flaw in touchpad drivers. Since no update is available, affected older devices should no longer be used for security reasons.",
    "at": "2026-12-30T06:57:22.812Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Angriff auf Kunden von Princess Cruises",
+   "summary_de": "Betrüger nutzen echte Buchungsdaten von Princess Cruises, um Kunden per E-Mail zur Preisgabe von Kreditkartendaten zu verleiten. Achten Sie auf verdächtige Nachrichten, die nach Zahlungsdetails fragen.",
+   "headline_en": "Phishing Attack Targets Princess Cruises Customers",
+   "summary_en": "Scammers are using real booking data to trick Princess Cruises customers into revealing credit card information via email. Be cautious of suspicious messages requesting payment details.",
+   "at": "2026-12-30T17:12:12.193Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kuba-ist-nicht-iran-drohvideo-lopez-miera/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Drohvideo des kubanischen Verteidigungsministers",
+   "summary_de": "Ein Video soll eine Warnung des kubanischen Verteidigungsministers an Donald Trump zeigen. Die zugeschriebenen Aussagen sind jedoch nicht belegt und dienen der Desinformation.",
+   "headline_en": "Fake threat video of Cuban Defense Minister",
+   "summary_en": "A short clip allegedly shows the Cuban Defense Minister issuing a warning to Donald Trump. The attributed quotes are unverified and appear to be disinformation.",
+   "at": "2026-12-30T17:13:22.412Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Datenexfiltration durch gefälschten IT-Support",
+   "summary_de": "Hacker haben mithilfe von Malware Daten von einer Organisation gestohlen, indem sie sich als IT-Support ausgaben. Dieser Vorfall betrifft primär Unternehmen und IT-Infrastrukturen.",
+   "headline_en": "Data Exfiltration via Fake IT Support",
+   "summary_en": "Hackers stole over 43 GB of data from an organization by posing as IT support. This incident primarily affects corporate environments and IT infrastructure.",
+   "at": "2026-12-30T17:14:34.503Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Schwachstelle in Citrix NetScaler wird für Massenangriffe ausgenutzt",
+   "summary_de": "Angreifer nutzten eine Sicherheitslücke in Citrix NetScaler Systemen aus, um unbefugten Zugriff zu erlangen. Da dies primär Unternehmen und IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Hacker Exploit Citrix NetScaler Flaw for Mass Exploitation",
+   "summary_en": "Attackers exploited a critical authentication bypass vulnerability in Citrix NetScaler endpoints to gain unauthorized access. This primarily affects corporate IT infrastructure rather than private individuals.",
+   "at": "2026-12-30T17:15:57.450Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Umstrittener-Partner-fuer-KI-Sicherheit-Zitis-dockt-beim-AISI-Deutschland-an-11573655.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Zitis tritt in das deutsche KI-Sicherheitsinstitut ein",
+   "summary_de": "Die Hackerbehörde Zitis wird Teil des Berliner KI-Sicherheitsinstituts. Diese Zusammenarbeit sorgt für Diskussionen über die Unabhängigkeit der neuen Behörde.",
+   "headline_en": "Zitis joins the German AI Safety Institute",
+   "summary_en": "The hacking agency Zitis is joining the Berlin-based AI Safety Institute. This move has sparked debates regarding the independence and credibility of the organization.",
+   "at": "2026-12-30T17:17:04.605Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Webseite der französischen Nationalversammlung wurde gehackt",
+   "summary_de": "Die Webseite der französischen Nationalversammlung wurde von Cyberkriminellen übernommen und zeigt eine Nachricht an. Da dies ein Angriff auf eine Regierungsbehörde ist, betrifft es keine privaten Nutzer.",
+   "headline_en": "Website of the French National Assembly hacked",
+   "summary_en": "The website of the French National Assembly was hijacked by cybercriminals and is displaying a message. This attack on a government body does not affect private individuals.",
+   "at": "2026-12-30T17:18:16.010Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in UniFi-Netzwerkgeräten korrigiert",
+   "summary_de": "UniFi hat Sicherheitsupdates für Router und Firewalls veröffentlicht, um kritische Schwachstellen zu schließen. Diese Fehler könnten es Angreifern ermöglichen, die Authentifizierung zu umgehen.",
+   "headline_en": "Security Flaw in UniFi Network Devices Patched",
+   "summary_en": "UniFi has released security updates for routers and firewalls to fix critical vulnerabilities. These flaws could allow attackers to bypass authentication and access sensitive information.",
+   "at": "2026-12-30T17:19:28.671Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/d-you-EUDI-Wallet-erstmal-ohne-Banken-aber-mit-aktivem-Telemetriedienst-11573393.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitskritik an digitaler Wallet d-you",
+   "summary_de": "Das Digitalministerium und Sprind reagieren auf Sicherheitsmängel bei der digitalen Wallet d-you. Die Kritik betrifft technische Sicherheitsaspekte und ist primär für Fachleute relevant.",
+   "headline_en": "Security criticism of d-you digital wallet",
+   "summary_en": "The Digital Ministry and Sprind responded to security research regarding the d-you digital wallet. The findings focus on technical security aspects and primarily affect IT professionals.",
+   "at": "2026-12-30T17:20:43.027Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/30/copperdragon-ein-chinesisches-cyberspionage-oekosystem/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Chinesisches Cyberspionage-Netzwerk 'CopperDragon' entdeckt",
+   "summary_de": "Sicherheitsforscher identifizierten ein chinesisches Spionage-Ökosystem, das gezielt Regierungsbehörden und kritische Infrastrukturen in mehreren Ländern angreift. Da es sich um staatliche Spionage handelt, sind Privatpersonen hierbei nicht direkt betroffen.",
+   "headline_en": "Chinese Cyber Espionage Network 'CopperDragon' Discovered",
+   "summary_en": "Security researchers identified a Chinese espionage ecosystem targeting government agencies and critical infrastructure. This state-sponsored activity does not directly affect private individuals.",
+   "at": "2026-12-30T17:22:02.025Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/hacker-wie-katzenbilder-beim-schutz-der-privatsphaere-helfen-2612-216843.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Verschlüsselte Messenger schützen Privatsphäre",
+   "summary_de": "Die Nutzung von verschlüsselten Messengern für alltägliche Gespräche trägt zum allgemeinen Datenschutz bei. Dies schützt auch politisch Verfolgte vor Überwachung.",
+   "headline_en": "Encrypted Messengers Protect Privacy",
+   "summary_en": "Using encrypted messengers for everyday conversations contributes to general data protection. This also helps protect politically persecuted individuals from surveillance.",
+   "at": "2026-12-30T17:23:11.155Z",
+   "model": "gemma4:12b"
+  },
+  "https://haveibeenpwned.com/Breach/Vail": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Vail Resorts betrifft fast 9 Millionen Konten",
+   "summary_de": "Bei dem Ski-Resort-Betreiber Vail Resorts wurden Daten von fast 9 Millionen Nutzern gestohlen. Die geleakten Informationen umfassen Namen, Geburtsdaten und teilweise Kreditkarteninformationen.",
+   "headline_en": "Data breach at Vail Resorts affects nearly 9 million accounts",
+   "summary_en": "The ski resort operator Vail Resorts confirmed a data breach exposing nearly 9 million accounts. Stolen data includes names, birth dates, and partial credit card information.",
+   "at": "2026-12-30T17:24:28.716Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei Apache Software Foundation führt zu Passwort-Zurücksetzung",
+   "summary_de": "Die Apache Software Foundation meldet einen Einbruch in interne Systeme und Backups. Betroffene Zugangsdaten wurden zurückgesetzt, um den Zugriff der Angreifer zu unterbinden.",
+   "headline_en": "Apache Software Foundation discloses breach and resets credentials",
+   "summary_en": "The Apache Software Foundation reported a breach of its internal systems and backups. Credentials have been reset to secure the environment against unauthorized access.",
+   "at": "2026-12-30T17:25:37.603Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Chef-der-Finanzaufsicht-warnt-vor-wachsender-Cyberbedrohung-11573593.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "BaFin warnt vor zunehmender Gefahr durch Cyberangriffe auf Banken",
+   "summary_de": "Der Chef der BaFin warnt vor immer gefährlicheren Cyberangriffen auf Banken. Da die Angreifer ihre Methoden ständig verbessern, ist erhöhte Wachsamkeit gegenüber digitalen Betrugsversuchen ratsam.",
+   "headline_en": "BaFin warns of increasing danger from cyberattacks on banks",
+   "summary_en": "The head of BaFin warns that cyberattacks on banks are becoming more dangerous as attackers upgrade their methods. Users should remain vigilant against digital fraud attempts.",
+   "at": "2026-12-30T17:26:53.529Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/slovakia-cyberattack-government-office": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf slowakische Regierungssysteme",
+   "summary_de": "Die slowakische Regierung hat einige Dienste vorsorglich offline genommen, nachdem ein Cyberangriff auf ihre Systeme bestätigt wurde. Da dies primär staatliche Infrastruktur betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Cyberattack on Slovakian Government Systems",
+   "summary_en": "The Slovakian government has taken some services offline as a precaution following a confirmed cyberattack. This primarily affects state infrastructure and has little direct impact on private individuals.",
+   "at": "2026-12-30T17:28:07.327Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/5-hard-lessons-in-cybersecurity-from-2026": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Cybersecurity-Trends für 2026",
+   "summary_de": "Der Bericht analysiert allgemeine Trends und Lehren aus der Cybersicherheit für das Jahr 2026. Er richtet sich primär an Fachleute und bietet keine konkreten Warnungen für Privatpersonen.",
+   "headline_en": "Cybersecurity Trends for 2026",
+   "summary_en": "The report analyzes general cybersecurity trends and lessons for the year 2026. It is primarily aimed at professionals and does not provide specific warnings for private individuals.",
+   "at": "2026-12-30T17:29:16.184Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Webinar zu Sicherheitslücken bei Browser-basierten Angriffen",
+   "summary_de": "Ein Webinar von BleepingComputer und Nord Security thematisiert Sicherheitslücken bei Browser-basierten Angriffen. Es wird erklärt, warum Passwörter allein nicht mehr ausreichen, um Konten zu schützen.",
+   "headline_en": "Webinar on Security Gaps in Browser-Based Attacks",
+   "summary_en": "A webinar by BleepingComputer and Nord Security explores security blind spots in browser-based attacks. It explains why passwords alone are no longer sufficient to protect accounts.",
+   "at": "2026-12-30T17:30:28.137Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gesteuerte Hacking-Kampagne in Usbekistan",
+   "summary_de": "Ein Hacker nutzte autonome KI-Systeme, um in kurzer Zeit Zugriff auf Dutzende IT-Systeme in Usbekistan zu erlangen. Dieser Vorfall betrifft primär die staatliche Infrastruktur und keine privaten Endverbraucher.",
+   "headline_en": "AI-driven hacking campaign targets Uzbekistan infrastructure",
+   "summary_en": "A hacker used autonomous AI to gain access to dozens of systems in Uzbekistan within 16 hours. This attack primarily targeted national infrastructure rather than private individuals.",
+   "at": "2026-12-30T17:31:43.337Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke in Linux-Bibliothek glibc entdeckt",
+   "summary_de": "Eine alte Sicherheitslücke in der GNU C Library ermöglicht es lokalen Angreifern, Administratorrechte auf vielen Linux-Distributionen zu erlangen. Dies betrifft primär IT-Systeme und Entwicklerumgebungen.",
+   "headline_en": "Security flaw in Linux glibc library discovered",
+   "summary_en": "A long-standing flaw in the GNU C Library allows local attackers to gain root privileges on many Linux distributions. This primarily affects IT systems and developer environments.",
+   "at": "2026-12-30T17:32:56.794Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/security-die-gitlab-luecke-ist-geschlossen-das-risiko-bleibt-2612-216807.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei GitLab für Serverdateien geschlossen",
+   "summary_de": "Eine Sicherheitslücke bei GitLab wurde behoben, die den Zugriff auf Serverdateien ermöglichte. Da der Austausch von Datenbankschlüsseln jedoch noch nicht standardisiert ist, bleibt ein Restrisiko.",
+   "headline_en": "Security flaw in GitLab for server files patched",
+   "summary_en": "A security flaw in GitLab that exposed server files has been patched. However, a risk remains because there is still no regular process for rotating database keys.",
+   "at": "2026-12-30T17:34:08.666Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sift-und-glistening-summit-weitere-malware-in-claude-desktop-entdeckt-2612-216836.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware in Claude Desktop entdeckt",
+   "summary_de": "In der Claude Desktop-Anwendung wurden die Tools Sift und Glistening Summit entdeckt, die Daten von Desktop-Nutzern sammeln. Nutzer sollten vorsichtig sein und auf verdächtige Aktivitäten achten.",
+   "headline_en": "Malware discovered in Claude Desktop",
+   "summary_en": "The tools Sift and Glistening Summit were discovered in the Claude Desktop app, collecting data from users. Users should be cautious and watch out for suspicious activity.",
+   "at": "2026-12-30T17:35:16.058Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/40C3-Azubitag-Live-Gaming-Performance-zum-Sturm-aufs-Kapitol-11573373.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "CCC-Kongress in Hamburg",
+   "summary_de": "Der Chaos Communication Congress in Hamburg befasste sich mit Themen wie Malware und gehackten Autoradios. Diese Meldung ist für Privatpersonen nicht relevant.",
+   "headline_en": "CCC Congress in Hamburg",
+   "summary_en": "The Chaos Communication Congress in Hamburg discussed topics like malware and hacked car radios. This news is not relevant for private individuals.",
+   "at": "2026-12-30T17:36:20.022Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Neue macOS-Malware tarnt sich als Chrome-Update",
+   "summary_de": "Eine neue Schadsoftware für macOS täuscht sich als Google Chrome-Update aus, um Passwörter und Kryptowährungsdaten zu stehlen. Achten Sie darauf, Software nur über offizielle Quellen zu installieren.",
+   "headline_en": "New macOS Malware Masquerades as Chrome Update",
+   "summary_en": "A new macOS malware poses as a Google Chrome update to steal passwords and cryptocurrency wallet data. Only download software from official sources to stay safe.",
+   "at": "2026-12-30T17:37:35.471Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/smarte-rauchmelder-was-temperatur-und-luftfeuchtigkeit-ueber-euren-alltag-verraten/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Datenschutzrisiko durch smarte Rauchmelder in Mietwohnungen",
+   "summary_de": "Smarte Rauchmelder können durch Messwerte von Temperatur und Luftfeuchtigkeit Rückschlüsse auf den Tagesablauf von Mietern zulassen. Nutzer sollten sich bewusst sein, dass diese Daten sensible Informationen über die Anwesenheit preisgeben können.",
+   "headline_en": "Privacy risks from smart smoke detectors in rental apartments",
+   "summary_en": "Smart smoke detectors can reveal tenants' daily routines by analyzing temperature and humidity levels. Users should be aware that these sensors can provide sensitive information about their presence.",
+   "at": "2026-12-30T17:38:55.406Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/digitale-brieftasche-warum-ich-die-eudi-wallet-d-you-nicht-nutzen-werde-2612-216831.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitsbedenken bei der neuen D-You EUDI-Wallet",
+   "summary_de": "Die neue digitale Brieftasche D-You weist laut Experten Sicherheitsdefizite auf. Nutzer sollten vorsichtig sein, da die App derzeit als risikoreich eingestuft wird.",
+   "headline_en": "Security concerns regarding the new D-You EUDI-Wallet",
+   "summary_en": "The new D-You digital wallet has security flaws according to experts. Users are advised to be cautious as the app is currently considered risky.",
+   "at": "2026-12-30T17:40:10.675Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/facebook-verlassen-europaeische-alternativen/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Diskussion über Alternativen zu Facebook",
+   "summary_de": "Der Artikel thematisiert die Suche nach europäischen Alternativen zu Facebook und die damit verbundenen Herausforderungen beim Plattformwechsel.",
+   "headline_en": "Discussion on Alternatives to Facebook",
+   "summary_en": "The article discusses the search for European alternatives to Facebook and the challenges associated with switching platforms.",
+   "at": "2026-12-30T17:41:09.100Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/openai-wie-eigenstaendig-habe-ki-agenten-ihre-hochzeit-wirklich-geplant-2612-216830.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "OpenAI veröffentlicht Bericht über KI-Agenten",
+   "summary_de": "OpenAI hat einen Bericht über KI-Agenten veröffentlicht, die Hochzeitspläne erstellt haben. Der Bericht zeigt, dass menschliche Fehler oft die Ursache für Fehlfunktionen sind.",
+   "headline_en": "OpenAI releases report on AI agents",
+   "summary_en": "OpenAI published a report on AI agents that planned weddings. The report highlights that human errors are often the primary cause of malfunctions in these systems.",
+   "at": "2026-12-30T17:42:14.708Z",
+   "model": "gemma4:12b"
+  },
+  "https://verbraucherzentrale.social/@phishing_radar/117874731674482194": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Nachricht im Namen der DKB zur Kontoverifizierung",
+   "summary_de": "Betrüger versenden Nachrichten, die zur Überprüfung der Kontodaten der DKB auffordern. Klicken Sie nicht auf Links in solchen Nachrichten, sondern nutzen Sie die offiziellen Kanäle Ihrer Bank.",
+   "headline_en": "Phishing message in the name of DKB for account verification",
+   "summary_en": "Scammers are sending messages requesting a verification of DKB account details. Do not click on links in such messages and use your bank's official channels instead.",
+   "at": "2026-12-30T17:43:33.906Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Coinbase meldet Hack ohne Auswirkungen auf Kundengelder",
+   "summary_de": "Die Kryptowährungsbörse Coinbase gab bekannt, dass ein Hackerangriff an Weihnachten keine Kundengelder betroffen hat. Es besteht kein unmittelbarer Handlungsbedarf für private Nutzer.",
+   "headline_en": "Coinbase reports hack with no impact on customer funds",
+   "summary_en": "The cryptocurrency exchange Coinbase announced that a hack on Christmas Day did not affect any customer funds. There is no immediate action required for private users.",
+   "at": "2026-12-30T17:44:44.692Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Linux-Kernel ermöglicht Umgehung von Firewalls",
+   "summary_de": "Eine alte Sicherheitslücke im Linux-Kernel erlaubt es Angreifern, IPv6-Firewallregeln zu umgehen. Dies kann den Zugriff auf interne Netzwerkdienste wie SSH ermöglichen.",
+   "headline_en": "Linux Kernel Flaw Allows Attackers to Bypass Firewalls",
+   "summary_en": "A long-standing Linux kernel vulnerability allows remote attackers to bypass IPv6 firewall rules. This can grant unauthorized access to internal network services like SSH.",
+   "at": "2026-12-30T17:45:57.715Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/us-u-boot-kuba-hafen-video-las-palmas-gran-canaria/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Video über US-U-Boot verbreitet sich auf X",
+   "summary_de": "Ein auf X verbreitetes Video zeigt ein US-U-Boot in einem Hafen. Die Aufnahmen sind jedoch älter und zeigen eigentlich Gran Canaria statt eines kubanischen Hafens.",
+   "headline_en": "Fake video of US submarine circulating on X",
+   "summary_en": "A video circulating on X claims to show a US submarine taking over a Cuban port. The footage is actually older and shows Gran Canaria instead.",
+   "at": "2026-12-30T17:47:08.319Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/likes-glaubwuerdigkeit-wahrgenommene-zustimmung/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Psychologie hinter Likes und Glaubwürdigkeit",
+   "summary_de": "Eine Studie untersucht, wie die Anzahl von Likes die Glaubwürdigkeit von Beiträgen beeinflusst. Die Ergebnisse zeigen, dass sichtbare Reaktionszahlen die Wahrnehmung von Zustimmung verändern.",
+   "headline_en": "Psychology behind likes and credibility",
+   "summary_en": "A study examines how the number of likes affects the credibility of posts. The results show that visible reaction counts influence the perception of agreement.",
+   "at": "2026-12-30T17:48:16.741Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kuba-havanna-fackelmarsch-video-protest-us-angriff/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Falsches Video über Fackelmarsch in Havanna",
+   "summary_de": "Ein Video eines Fackelmarsches in Havanna wird fälschlicherweise als Reaktion auf einen US-Angriff dargestellt. Tatsächlich stammt die Aufnahme jedoch von einer früheren Veranstaltung.",
+   "headline_en": "False video of torchlight procession in Havana",
+   "summary_en": "A video of a torchlight procession in Havana is being falsely presented as a reaction to a US attack. The footage actually comes from a much earlier event.",
+   "at": "2026-12-30T17:49:29.170Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/kinderfahrrad-kleinanzeigen-betrug-180-euro/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrug bei Privatverkauf: Verkäuferin verliert Geld durch gefälschten Link",
+   "summary_de": "Eine Verkäuferin verlor Geld, nachdem sie auf einen Link eines vermeintlichen Käufers geklickt und Bankdaten eingegeben hat. Seien Sie vorsichtig bei Links in Verkaufsanfragen, da diese zur Erfassung von Zahlungsdaten genutzt werden können.",
+   "headline_en": "Fraud in private sale: Seller loses money via fake link",
+   "summary_en": "A seller lost money after clicking a link from a fake buyer and entering her bank details. Be cautious with links in sales inquiries, as they can be used to steal payment information.",
+   "at": "2026-12-30T17:50:53.447Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Malware auf iPhones stiehlt Passwörter und Kryptowährungsdaten",
+   "summary_de": "Eine Schadsoftware namens P7 infiziert iPhones weltweit, um Passwörter und Kryptowährungsdaten zu stehlen. Die Angreifer verstecken ihre Server in manipulierten Logos bekannter Marken.",
+   "headline_en": "Malware on iPhones steals passwords and cryptocurrency data",
+   "summary_en": "A malware called P7 is infecting iPhones globally to steal passwords and cryptocurrency data. The attackers hide their command servers within manipulated logos of well-known brands.",
+   "at": "2026-12-30T17:52:09.709Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/anlagebetrug-anlagekonto-loeschen-fernzugriff/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Betrug bei vermeintlicher KI-Anlageplattform",
+   "summary_de": "Eine Frau verlor einen fünfstelligen Betrag, nachdem sie einem vermeintlichen Mitarbeiter einer KI-Anlageplattform Zugriff auf ihren Laptop gewährte. Seien Sie vorsichtig bei Anfragen nach Fernzugriffen auf Ihre Geräte.",
+   "headline_en": "Fraud via fake AI investment platform",
+   "summary_en": "A woman lost a five-figure sum after granting a fake employee of an AI investment platform remote access to her laptop. Be cautious of requests for remote access to your devices.",
+   "at": "2026-12-30T17:53:26.071Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Angriff-auf-Google-Code-zweier-KI-Modelle-entwendet-11573337.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Code von Google-KI-Modellen wurde gestohlen",
+   "summary_de": "Ein Angreifer hat den Quellcode von zwei KI-Modellen der Gemini-Generation gestohlen. Es ist derzeit unklar, ob auch die Modellgewichte betroffen sind.",
+   "headline_en": "Code for Google AI models stolen",
+   "summary_en": "An attacker stole the source code for two models from Google's Gemini generation. It is currently unclear whether the model weights were also compromised.",
+   "at": "2026-12-30T17:54:33.797Z",
    "model": "gemma4:12b"
   }
  }
