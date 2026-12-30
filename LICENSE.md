@@ -22,8 +22,21 @@ SOFTWARE.
 
 ---
 
-Exception: the German message model files `src/lib/model/message-model.json` and
-`src/lib/model/message-parity.json` are not covered by the MIT license above. They are licensed
-under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
-https://creativecommons.org/licenses/by-nc/4.0/), because part of the training data is
-non-commercial. Sources and attribution: `ml/message-model-card.json`.
+Exception: the trained models are not covered by the MIT license above. The model files and their
+parity files (reference inputs and outputs of the models) listed here are licensed under Creative
+Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
+https://creativecommons.org/licenses/by-nc/4.0/):
+
+- Domain model: `src/lib/model/domain-model.json`, `src/lib/model/parity.json`
+- Platform model: `src/lib/model/platform-model.json`, `src/lib/model/platform-parity.json`
+- Page model: `src/lib/model/page-model.json`, `src/lib/model/page-parity.json`
+- Page text model: `src/lib/model/page-text-model.json`, `src/lib/model/page-text-parity.json`, and
+  the small model for tests, `src/lib/__tests__/fixtures/page-text-mini-model.json` and
+  `src/lib/__tests__/fixtures/page-text-mini-parity.json`
+- German wording model: `src/lib/model/message-model.json`, `src/lib/model/message-parity.json`
+
+The code that trains and runs the models stays under the MIT license.
+
+This license covers Mailharpoon's own rights in the models. The models were trained partly on data
+from third parties under their own terms, which it does not change. Known sources and attribution:
+`NOTICE.md` and the model cards in `ml/`.

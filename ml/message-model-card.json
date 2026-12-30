@@ -10,7 +10,7 @@
   "char": 25000
  },
  "export_check_max_abs_diff": 3.5610863629575995e-06,
- "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). The code of Mailharpoon stays MIT; this model file is licensed separately because some training data is non-commercial.",
+ "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial use. The code of Mailharpoon stays MIT. Part of the training data of this model is itself non-commercial.",
  "attribution": [
   "Phishing Pot by rf-peixoto, https://github.com/rf-peixoto/phishing_pot, CC BY-NC 4.0",
   "Customer Support Tickets by Tobias Bueck, https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0",

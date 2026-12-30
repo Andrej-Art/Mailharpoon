@@ -65,5 +65,6 @@ testing, are in [SECURITY.md](SECURITY.md).
 
 ## License
 
-By contributing you agree that your contribution is licensed under the MIT license of this
-repository ([LICENSE.md](LICENSE.md)).
+By contributing you agree that your contribution is licensed like the part of the repository it
+belongs to ([LICENSE.md](LICENSE.md)): code under the MIT license, model files and their parity
+files under CC BY-NC 4.0.

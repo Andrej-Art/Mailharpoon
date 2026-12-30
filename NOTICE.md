@@ -1,6 +1,8 @@
 # Notices and attribution
 
-Mailharpoon's code is licensed under the MIT license ([LICENSE.md](LICENSE.md)). This file lists
+Mailharpoon's code is open source under the MIT license. The trained models are free for
+non-commercial use under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/);
+[LICENSE.md](LICENSE.md) lists their files. This file lists
 third-party data and software that Mailharpoon uses or ships, where their licenses ask for
 attribution, and a few sources we name voluntarily.
 
@@ -47,6 +49,9 @@ stored in this repository.
 
 ## Data in the shipped models
 
+All shipped models are licensed **CC BY-NC 4.0** (see [LICENSE.md](LICENSE.md)). The terms of the
+sources below stay as they are.
+
 ### Domain model and platform model
 
 - **PhiUSIIL Phishing URL (Website)**: Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL
@@ -74,9 +79,7 @@ stored in this repository.
 
 ### German wording model
 
-This model (`src/lib/model/message-model.json`, `message-parity.json`) is licensed
-**CC BY-NC 4.0** and may only be used non-commercially, because part of its training data is
-non-commercial (see [LICENSE.md](LICENSE.md) and `ml/message-model-card.json`).
+Part of the training data of this model is itself non-commercial (see `ml/message-model-card.json`).
 
 - **Phishing Pot** by rf-peixoto: https://github.com/rf-peixoto/phishing_pot. License: CC BY-NC 4.0
   (https://creativecommons.org/licenses/by-nc/4.0/).

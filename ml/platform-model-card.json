@@ -1,4 +1,5 @@
 {
+  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use. The code of Mailharpoon stays MIT. Training data from third parties keeps its own terms.",
   "test_from": "2026-11-12",
   "train_n": 22624,
   "features": [
