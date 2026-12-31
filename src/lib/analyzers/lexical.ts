@@ -3,6 +3,7 @@ import lexicon from "@/lib/data/lexicon.json";
 import { isBrandName } from "./brand";
 import { predictDomain } from "./domain-model";
 import { platformOf, siteOf } from "./lexical-features";
+import { modelOn } from "./model-switch";
 import { platformOwner, predictPlatformLabel } from "./platform";
 import { signal, type LayerResult, type Signal } from "./types";
 import type { ParsedTarget } from "./url";
@@ -14,6 +15,8 @@ const PLATFORM_MIN_P = 0.8;
 
 export interface LexicalData {
   modelProbability: number | null;
+  /** Set when the model for this kind of address is switched off (MH_MODELS_OFF). */
+  modelOff?: true;
   features: Record<string, number> | null;
   urlLength: number;
   subdomainDepth: number;
@@ -64,6 +67,7 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
 
   let modelProbability: number | null = null;
   let features: Record<string, number> | null = null;
+  let modelOff = false;
   if (isFreeHosting) {
     // The domain model must not judge platform pages: its training data holds no legitimate page on
     // a platform, so it rated every one of them as phishing, microsoft.github.io included (audit of
@@ -75,7 +79,9 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
     // Hosts outside the public suffix list (xu2724.craftum.io) put the page label in the subdomain. The
     // model reads only the label (no suffix features), so it is scored under a stand-in platform suffix.
     const label = siteOf(t).label ?? "";
-    const pred = label && !isBrandName(label) ? predictPlatformLabel(t.isPrivateSuffix ? t.registrable : `${label}.pages.dev`) : null;
+    const judged = Boolean(label) && !isBrandName(label);
+    modelOff = judged && !modelOn("platform");
+    const pred = judged && !modelOff ? predictPlatformLabel(t.isPrivateSuffix ? t.registrable : `${label}.pages.dev`) : null;
     modelProbability = pred?.probability ?? null;
     // How ordinary the page name looks is kept on the platform signal; the fusion uses it to tell a plain hobby page from a suspicious one.
     const hosting = s.find((x) => x.id === "free_hosting");
@@ -83,6 +89,8 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
     features = pred?.features ?? null;
     if (pred && pred.probability >= PLATFORM_MIN_P)
       s.push(signal(L, "ml_platform_label", Number(Math.min(2.0, pred.logit * 0.7).toFixed(2)), { p: Math.round(pred.probability * 100), label }));
+  } else if (!t.isIp && t.sld && !owner && !modelOn("domain")) {
+    modelOff = true;
   } else if (!t.isIp && t.sld && !owner) {
     const pred = predictDomain(t.hostname);
     modelProbability = pred.probability;
@@ -99,6 +107,7 @@ export function analyzeLexical(t: ParsedTarget): LayerResult<LexicalData> {
     signals: s,
     data: {
       modelProbability,
+      ...(modelOff ? { modelOff } : {}),
       features,
       urlLength: t.href.length,
       subdomainDepth: subdomainLabels.length,

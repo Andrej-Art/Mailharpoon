@@ -7,6 +7,7 @@
 // models are mixed in log-odds before the damping below, so the layer keeps its bounds.
 import model from "@/lib/model/page-model.json";
 import { rawScoreWith, sigmoid, type TreeModel } from "./domain-model";
+import { modelOn } from "./model-switch";
 import type { PageData } from "./page";
 import { PAGE_FEATURE_NAMES } from "./page-features";
 import { pageTextMix } from "./page-text-model";
@@ -49,6 +50,7 @@ export const pageModelReady = () => M.trees.length > 0 && M.features.length === 
 export function analyzePageModel(page?: LayerResult<PageData>, render?: LayerResult<RenderData>): LayerResult<PageModelData> {
   const start = Date.now();
   const P = "pagemodel" as const;
+  if (!modelOn("page")) return { layer: P, status: "skipped", ms: 0, signals: [], note: "disabled" };
   if (!pageModelReady()) return { layer: P, status: "skipped", ms: 0, signals: [], note: "unavailable" };
   const renderedPage = render?.status === "ok" && render.data?.page.modelFeatures ? render.data.page : null;
   const fetchedPage = page?.status === "ok" && page.data?.fetched && page.data.modelFeatures ? page.data : null;
