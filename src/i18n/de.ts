@@ -483,6 +483,7 @@ export const de: Dict = {
     unavailable: "derzeit nicht abrufbar",
     notApplicable: "nicht zutreffend",
     notQueried: "nicht abgefragt",
+    ageNotChecked: "nicht geprüft",
     firstCert: "Erstes Zertifikat (CT)",
     tls: "TLS-Zertifikat",
     issuer: "Aussteller",

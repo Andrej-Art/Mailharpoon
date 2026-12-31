@@ -483,6 +483,7 @@ export const en = {
     unavailable: "currently unavailable",
     notApplicable: "not applicable",
     notQueried: "not queried",
+    ageNotChecked: "not checked",
     firstCert: "First certificate (CT)",
     tls: "TLS certificate",
     issuer: "Issuer",

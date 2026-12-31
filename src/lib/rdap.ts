@@ -6,16 +6,26 @@
 // read. MH_RDAP=off switches every query off (evaluations and data jobs).
 //
 // In the hosted service each answer is kept in Redis for 30 days per domain, and the queries of a UTC
-// day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). Without Redis each
-// instance counts for itself; on Vercel it then gets a twentieth of the limit. Within one process the
+// day are counted there against RDAP_DAILY_LIMIT (default 300; 0 stops all queries). The limit is
+// released over the day: another quarter every six hours, and what is not used stays available until
+// the day ends. A query that is refused is taken off the count again. One caller may use at most a
+// tenth of the day's limit. On Vercel nothing is queried
+// while Redis is missing or fails, because nobody could then say how many queries the instances make
+// together; elsewhere the one process counts for itself against the whole limit. Within one process the
 // queries run one at a time and at least two seconds apart. Redirects are refused (redirect: "error"),
 // so an answer can only come from the server the bootstrap names. After a 429 or 403 from Verisign the
 // service makes no further query for the rest of the UTC day (legal review of #68).
 //
-// Keys, all without personal data:
+// Keys. Only the caller's key says anything about a person, as a salted, shortened hash:
 //   mh:rdap:d:<domain>   the derived registration values of one domain, 30 days
 //   mh:rdap:<YYYY-MM-DD> queries of that day, 2 days
+//   mh:rdap:<YYYY-MM-DD>:c:<caller hash> queries of one caller that day, 2 days
 //   mh:rdap:stop:<YYYY-MM-DD> set after a 429 or 403 that day, 2 days
+//   mh:rdap:stats:<YYYY-MM-DD> sums of that day, without domains or callers, 390 days (`npm run rdap:usage`):
+//                        per quarter q1 to q4 "asked", "cached", "failed" (asked, but no answer came), and why nothing was
+//                        asked: "quarter" (the released part was used up), "day" (the whole limit was), "share" (the
+//                        caller's share was), "stopped" (after a 429 or 403); "emptied": when the first of the first two happened, HH:MM
+import { createHash } from "node:crypto";
 import { getJsonStatus } from "@/lib/net/safe-fetch";
 import { redisConfig, redisPipeline, type RedisPipeline } from "@/lib/redis";
 
@@ -38,7 +48,9 @@ const VERISIGN = /^https:\/\/rdap\.verisign\.com\//;
 const CACHE_TTL_S = 30 * 86_400;
 const GAP_MS = 2000;
 const COUNT_TTL_S = 2 * 86_400;
-const HOSTED_LOCAL_PART = 20;
+const STATS_TTL_S = 390 * 86_400;
+/** Share of the day's limit one caller may use. */
+export const RDAP_CALLER_SHARE = 0.1;
 const UA = { "user-agent": "Mailharpoon/0.1-beta (+https://github.com/Andrej-Art/Mailharpoon)", accept: "application/rdap+json" };
 
 /** MH_RDAP: unset, empty or "comnet" queries .com and .net; "off" and any other value query nothing. */
@@ -51,7 +63,8 @@ export function rdapDailyLimit(env: Record<string, string | undefined> = process
   const raw = env.RDAP_DAILY_LIMIT?.trim();
   if (!raw) return DEFAULT_RDAP_DAILY_LIMIT;
   const n = Number(raw);
-  return Number.isInteger(n) && n >= 0 ? n : DEFAULT_RDAP_DAILY_LIMIT;
+  // A value that is no whole number stops the queries: the limit is an upper bound shared with others.
+  return Number.isInteger(n) && n >= 0 ? n : 0;
 }
 
 export interface RdapDomain {
@@ -139,28 +152,75 @@ async function stop(deps: RdapDeps) {
   if (deps.redis) await deps.redis([["SET", `mh:rdap:stop:${day}`, 1, "EX", COUNT_TTL_S]]).catch(() => undefined);
 }
 
+/** The quarter of the UTC day, 1 to 4. */
+const quarterOf = (now: number) => Math.floor(new Date(now).getUTCHours() / 6) + 1;
+/** How much of the day's limit is released by now. */
+export const released = (limit: number, now: number) => Math.ceil((limit * quarterOf(now)) / 4);
+export const rdapCallerLimit = (limit: number) => Math.max(1, Math.floor(limit * RDAP_CALLER_SHARE));
+export const rdapStatsKey = (day: string) => `mh:rdap:stats:${day}`;
+
+export const USAGE_SUMS = ["asked", "cached", "failed", "quarter", "day", "share", "stopped"] as const;
+export type UsageSum = (typeof USAGE_SUMS)[number];
+
+/** Adds one to a sum of the day. The sums are for reading only, so a failure changes nothing. */
+async function note(what: UsageSum, deps: RdapDeps) {
+  if (!deps.redis) return;
+  const now = deps.now();
+  const key = rdapStatsKey(dayOf(now));
+  await deps
+    .redis([
+      ["HINCRBY", key, `q${quarterOf(now)}:${what}`, 1],
+      ...(what === "quarter" || what === "day" ? [["HSETNX", key, "emptied", new Date(now).toISOString().slice(11, 16)]] : []),
+      ["EXPIRE", key, STATS_TTL_S],
+    ])
+    .catch(() => undefined);
+}
+
+/** Adds one to a counter; over the limit it is taken off again, so a refused query uses nothing up. Returns the count it met, null when it fits. */
+async function takeOne(redis: RedisPipeline, key: string, limit: number): Promise<number | null> {
+  const [n] = await redis([["INCR", key], ["EXPIRE", key, COUNT_TTL_S]]);
+  const c = Number(n);
+  if (!Number.isFinite(c) || c < 1) throw new Error("unexpected answer");
+  if (c <= limit) return null;
+  // If this fails the count stays one too high, never too low.
+  await redis([["DECR", key]]).catch(() => undefined);
+  return c - 1;
+}
+
 /** Counts one query for today and says whether it may be made. */
-async function takeQuery(deps: RdapDeps): Promise<boolean> {
+async function takeQuery(deps: RdapDeps, caller?: string): Promise<boolean> {
   const limit = rdapDailyLimit(deps.env);
   if (limit === 0) return false;
-  const day = dayOf(deps.now());
-  let ok: boolean;
-  try {
-    if (!deps.redis) throw new Error("no redis");
-    const [n] = await deps.redis([["INCR", `mh:rdap:${day}`], ["EXPIRE", `mh:rdap:${day}`, COUNT_TTL_S]]);
-    const c = Number(n);
-    if (!Number.isFinite(c)) throw new Error("unexpected answer");
-    ok = c <= limit;
-  } catch {
+  const now = deps.now();
+  const day = dayOf(now);
+  if (!deps.redis) {
+    if (deps.env.VERCEL) return false;
     if (local.day !== day) local = { day, count: 0 };
+    if (local.count >= limit) return false;
     local.count++;
-    ok = local.count <= (deps.env.VERCEL ? Math.ceil(limit / HOSTED_LOCAL_PART) : limit);
+    return true;
   }
-  if (!ok && loggedDay !== day) {
+  try {
+    const mine = caller && `mh:rdap:${day}:c:${createHash("sha256").update(`${caller}|${redisConfig()?.token ?? ""}`).digest("hex").slice(0, 16)}`;
+    if (mine && (await takeOne(deps.redis, mine, rdapCallerLimit(limit))) !== null) {
+      await note("share", deps);
+      return false;
+    }
+    const met = await takeOne(deps.redis, `mh:rdap:${day}`, released(limit, now));
+    if (met === null) {
+      await note("asked", deps);
+      return true;
+    }
+    if (mine) await deps.redis([["DECR", mine]]).catch(() => undefined);
+    await note(met >= limit ? "day" : "quarter", deps);
+  } catch {
+    // Not counted is not queried.
+  }
+  if (loggedDay !== day) {
     loggedDay = day;
-    console.warn("rdap budget: daily limit reached");
+    console.warn("rdap budget: no query left, or it could not be counted");
   }
-  return ok;
+  return false;
 }
 
 async function cached(domain: string, deps: RdapDeps): Promise<Registration | undefined> {
@@ -184,18 +244,25 @@ async function store(domain: string, r: Registration, deps: RdapDeps) {
   }
 }
 
-/** The registration values of a registrable (ICANN) domain, within the rules above. */
-export async function registration(domain: string, partial: Partial<RdapDeps> = {}): Promise<RegistrationOutcome> {
+/** The registration values of a registrable (ICANN) domain, within the rules above. `caller`: who asked (the rate limiter's key). */
+export async function registration(domain: string, caller?: string, partial: Partial<RdapDeps> = {}): Promise<RegistrationOutcome> {
   const deps = { ...defaultDeps(), ...partial };
   const d = domain.toLowerCase();
   const tld = d.split(".").pop() ?? "";
   if (tld === "de") return { note: "not_applicable", data: null };
   if (rdapMode(deps.env) === "off" || !RDAP_TLDS.has(tld)) return { note: "not_queried", data: null };
   const hit = await cached(d, deps);
-  if (hit) return { note: "queried", data: hit };
+  if (hit) {
+    await note("cached", deps);
+    return { note: "queried", data: hit };
+  }
   const server = await verisignServer(tld, deps);
-  if (!server || (await stopped(deps))) return { note: "not_queried", data: null };
-  if (!(await takeQuery(deps))) return { note: "not_queried", data: null };
+  if (!server) return { note: "not_queried", data: null };
+  if (await stopped(deps)) {
+    await note("stopped", deps);
+    return { note: "not_queried", data: null };
+  }
+  if (!(await takeQuery(deps, caller))) return { note: "not_queried", data: null };
   const { status, data: raw } = await oneAtATime(async () => {
     // Another query may have been refused while this one waited at the gate.
     if (stoppedDay === dayOf(deps.now())) return { status: null, data: null };
@@ -205,7 +272,10 @@ export async function registration(domain: string, partial: Partial<RdapDeps> = 
     await stop(deps);
     return { note: "not_queried", data: null };
   }
-  if (!raw) return { note: "queried", data: null };
+  if (!raw) {
+    if (status !== 404) await note("failed", deps);
+    return { note: "queried", data: null };
+  }
   const r = toRegistration(raw);
   await store(d, r, deps);
   return { note: "queried", data: r };

@@ -152,7 +152,7 @@ export async function runScan(raw: string, opts: { locale: "de" | "en"; ai: bool
           .then((p) => guarded("render", () => timeout(analyzeRender(t, p as LayerResult<PageData>, { reading: reading(opts.caller, RENDER_MS - 2000), limitMs: RENDER_MS - 500, signal: opts.signal }), RENDER_MS, timedOut("render"))))
           .then((r) => (r.status === "skipped" ? undefined : push(r)));
   const [, , , page, render] = await Promise.all([
-    guarded("reputation", () => timeout(analyzeReputation(t), 9_000, timedOut("reputation"))).then(push),
+    guarded("reputation", () => timeout(analyzeReputation(t, opts.caller), 9_000, timedOut("reputation"))).then(push),
     guarded("network", () => timeout(analyzeNetwork(t), 9_000, timedOut("network"))).then(push),
     // Intel also checks the final URL after redirects, so it waits for the page fetch.
     pageP.then((p) => {
