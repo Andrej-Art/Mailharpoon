@@ -148,7 +148,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
       lead: STATS
         ? "Mailharpoon braucht keine Anmeldung, setzt keine Werbung und keine Tracking-Cookies ein, zählt Besuche nur ohne Cookies und ohne Wiedererkennung (Abschnitt 2) und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum."
         : "Mailharpoon braucht keine Anmeldung, setzt kein Tracking und keine Werbung ein und speichert die geprüften Links und Nachrichten nicht. Hier steht genau, welche Daten bei der Nutzung trotzdem verarbeitet werden, von wem und warum.",
-      updated: "Stand: 22. Dezember 2026",
+      updated: "Stand: 31. Dezember 2026",
       sections: [
         { h: "1. Verantwortlicher", p: [`${address()}\nE-Mail: ${OPERATOR.email}`, "Einen Datenschutzbeauftragten gibt es nicht, weil keine Pflicht dazu besteht. Fragen zum Datenschutz richten Sie bitte an die oben genannte Adresse."] },
         {
@@ -172,7 +172,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           list: [
             "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Irland): Abgleich mit Googles Liste gefährlicher Seiten. Mit Google besteht für diesen Dienst nach den Google-Cloud-Bedingungen ein Vertrag über die Auftragsverarbeitung (Cloud Data Processing Addendum), der Teil dieser Bedingungen ist. Damit die Kosten begrenzt bleiben, gilt ein Tageslimit für Abfragen bei Google. Ist es erreicht oder schlägt die Abfrage fehl, kann das Ergebnis diese Prüfung als „nicht geprüft“ ausweisen und ein Urteil unter Vorbehalt geben.",
             "Quad9 (Quad9 Foundation, Zürich, Schweiz): DNS-Abfragen und Sperrlisten",
-            "VeriSign, Inc. (USA), Registrierungsstelle für .com und .net, über RDAP: Alter und Status der Domain. Andere Domain-Endungen, auch .de, fragen wir nicht ab. Das Ergebnis je Domain (Registrierungsdatum, Ablauf, Status, Registrar) halten wir bis zu 30 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
+            "VeriSign, Inc. (USA), Registrierungsstelle für .com und .net, über RDAP: Alter und Status der Domain. Andere Domain-Endungen, auch .de, fragen wir nicht ab. Das Ergebnis je Domain (Registrierungsdatum, Ablauf, Status, Registrar) halten wir bis zu 30 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie. Ist unser Kontingent an Abfragen ausgeschöpft, fragen wir nicht ab; beim Alter steht dann „nicht geprüft“.",
             "crt.sh (Sectigo Limited, Vereinigtes Königreich): öffentliche Protokolle ausgestellter Zertifikate",
             "ipwho.is: Land und Netzbetreiber des Zielservers. Das Ergebnis je IP-Adresse des Zielservers (Land, Netzbetreiber, AS-Nummer) halten wir bis zu 7 Tage bei Upstash Inc. vor; es enthält keine Angaben über Sie.",
           ],
@@ -192,7 +192,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         },
         {
           h: "7. Schutz vor Missbrauch",
-          p: ["Damit der Dienst nicht automatisiert überlastet wird, begrenzen wir die Zahl der Prüfungen pro IP-Adresse. Dafür wird Ihre IP-Adresse bis zu 11 Minuten nach Ihrer letzten Anfrage im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.", "Außerdem zählen wir je Tag, wie oft von Ihrer Adresse aus eine Prüfung bei Google Web Risk ausgelöst wurde, damit eine einzelne Quelle das Tageslimit nicht für alle aufbraucht. Dafür speichern wir einen gekürzten, mit einem geheimen Wert gesalzenen Hashwert Ihrer IP-Adresse mit einem Zähler bei Upstash Inc., nicht die IP-Adresse selbst. Der Zähler wird bis zu zwei Tage nach Ihrer letzten Anfrage automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch und Begrenzung der Kosten)."],
+          p: ["Damit der Dienst nicht automatisiert überlastet wird, begrenzen wir die Zahl der Prüfungen pro IP-Adresse. Dafür wird Ihre IP-Adresse bis zu 11 Minuten nach Ihrer letzten Anfrage im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.", "Außerdem zählen wir je Tag, wie oft von Ihrer IP-Adresse aus eine Abfrage bei Google Web Risk oder beim Domain-Register VeriSign (RDAP) ausgelöst wurde, damit eine einzelne Quelle die Tageslimits nicht für alle aufbraucht. Dafür speichern wir einen gekürzten, mit einem geheimen Wert gesalzenen Hashwert Ihrer IP-Adresse mit einem eigenen Zähler für jeden der beiden Dienste bei Upstash Inc., nicht die IP-Adresse selbst und nicht die geprüfte Domain. Nutzen Sie die Schnittstelle für KI-Agenten mit einem Zugangsschlüssel, bilden wir den Hashwert aus der Kennung des Schlüssels statt aus der IP-Adresse. Die Zähler werden bis zu zwei Tage nach Ihrer letzten Anfrage automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch und Begrenzung der Kosten und Schonung der Kontingente)."],
         },
         {
           h: "8. Schnittstelle für KI-Agenten (MCP)",
@@ -260,7 +260,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
     lead: STATS
       ? "Mailharpoon needs no sign-up, uses no ads and no tracking cookies, counts visits only without cookies and without recognising anyone (section 2), and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why."
       : "Mailharpoon needs no sign-up, uses no tracking and no ads, and does not store the links and messages you check. This page explains exactly which data is still processed when you use it, by whom and why.",
-    updated: "Last updated: 22 December 2026",
+    updated: "Last updated: 31 December 2026",
     sections: [
       { h: "1. Controller", p: [`${address()}\nGermany\nE-mail: ${OPERATOR.email}`, "There is no data protection officer, as none is required. Please send any privacy questions to the address above."] },
       {
@@ -284,7 +284,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
         list: [
           "Google Web Risk (Google Cloud EMEA Limited, 70 Sir John Rogerson’s Quay, Dublin 2, Ireland): comparison with Google’s list of dangerous pages. For this service there is a data processing agreement with Google under the Google Cloud terms (Cloud Data Processing Addendum), which forms part of those terms. To keep costs bounded there is a daily limit on lookups at Google. If it is reached or the lookup fails, the result may show this check as “not checked” and give a qualified verdict.",
           "Quad9 (Quad9 Foundation, Zurich, Switzerland): DNS lookups and blocklists",
-          "VeriSign, Inc. (USA), registry for .com and .net, via RDAP: age and status of the domain. We do not query other domain endings, .de included. We keep the result per domain (registration date, expiry, status, registrar) at Upstash Inc. for up to 30 days; it contains no data about you.",
+          "VeriSign, Inc. (USA), registry for .com and .net, via RDAP: age and status of the domain. We do not query other domain endings, .de included. We keep the result per domain (registration date, expiry, status, registrar) at Upstash Inc. for up to 30 days; it contains no data about you. If our allowance of queries is used up, we do not query; the age then reads “not checked”.",
           "crt.sh (Sectigo Limited, United Kingdom): public logs of issued certificates",
           "ipwho.is: country and network of the destination server. We keep the result per destination server IP address (country, network operator, AS number) at Upstash Inc. for up to 7 days; it contains no data about you.",
         ],
@@ -302,7 +302,7 @@ export function privacyPolicy(locale: "de" | "en"): { title: string; lead: strin
           "The legal basis is Art. 6(1)(f) GDPR (legitimate interest in warning others about current scam sites).",
         ],
       },
-      { h: "7. Abuse protection", p: ["To keep the service from being overloaded automatically, we limit the number of checks per IP address. For this, your IP address is kept in the server’s memory for up to 11 minutes after your last request and is not stored permanently. The legal basis is Art. 6(1)(f) GDPR.", "We also count per day how often a check at Google Web Risk was triggered from your address, so that a single source cannot use up the daily limit for everyone. For this we store a shortened hash of your IP address, salted with a secret value, together with a counter at Upstash Inc., not the IP address itself. The counter is deleted automatically up to two days after your last request. The legal basis is Art. 6(1)(f) GDPR (protection against abuse and limiting costs)."] },
+      { h: "7. Abuse protection", p: ["To keep the service from being overloaded automatically, we limit the number of checks per IP address. For this, your IP address is kept in the server’s memory for up to 11 minutes after your last request and is not stored permanently. The legal basis is Art. 6(1)(f) GDPR.", "We also count per day how often a query to Google Web Risk or to the domain registry VeriSign (RDAP) was triggered from your IP address, so that a single source cannot use up the daily limits for everyone. For this we store a shortened hash of your IP address, salted with a secret value, together with a separate counter for each of the two services at Upstash Inc., not the IP address itself and not the checked domain. If you use the interface for AI agents with an access key, the hash is formed from the identifier of the key instead of the IP address. The counters are deleted automatically up to two days after your last request. The legal basis is Art. 6(1)(f) GDPR (protection against abuse and limiting costs and protecting quotas)."] },
       {
         h: "8. Interface for AI agents (MCP)",
         p: [
