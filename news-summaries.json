@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-31T06:55:50.137Z",
+ "updated": "2026-12-31T17:45:41.301Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14558,6 +14558,196 @@
    "headline_en": "AI-Assisted Attacks on HaloPSA Ticket API",
    "summary_en": "An AI-assisted operation abused the ticket-creation functionality of HaloPSA. A Russian-speaking operator used this vulnerability to break into various websites.",
    "at": "2026-12-31T06:55:50.127Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2026/12/31/tschoe-mit-oe-fuer-2026-ein-danke-und-ein-blick-auf-2027/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Keine relevanten Informationen",
+   "summary_de": "Dieser Beitrag enthält keine Informationen zu Phishing, Betrug oder Sicherheitsrisiken für Privatpersonen.",
+   "headline_en": "No relevant information",
+   "summary_en": "This article does not contain information regarding phishing, scams, or security risks for private individuals.",
+   "at": "2026-12-31T17:24:00.700Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Cyberangriffe auf Anthropic und Google",
+   "summary_de": "Anthropic bestätigte erfolglose Cyberangriffe zeitgleich mit einem Datenleck bei Google. Da es sich um Unternehmen handelt, sind private Nutzer hier nicht direkt betroffen.",
+   "headline_en": "Cyberattacks on Anthropic and Google",
+   "summary_en": "Anthropic confirmed unsuccessful cyberattacks occurring at the same time as a Google breach. These incidents primarily affect corporate infrastructure rather than private individuals.",
+   "at": "2026-12-31T17:25:02.140Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Vail Resorts: Informationen von 8,9 Millionen Gästen gestohlen",
+   "summary_de": "Die Daten von rund 8,9 Millionen Gästen von Vail Resorts wurden gestohlen und veröffentlicht. Achten Sie auf Phishing-Versuche, die versuchen, über diese E-Mail-Adressen an Informationen zu gelangen.",
+   "headline_en": "Vail Resorts Data Breach: Personal Info of 8.9 Million Guests Exposed",
+   "summary_en": "Nearly 8.9 million guest records from Vail Resorts were leaked and published by a hacker group. Be cautious of potential phishing attempts targeting these email addresses.",
+   "at": "2026-12-31T17:26:18.123Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei ZeroTier führt zu Datenabfluss",
+   "summary_de": "Der Anbieter ZeroTier meldet einen Einbruch in seine internen Systeme durch eine Sicherheitslücke. Betroffene Nutzer werden dazu aufgerufen, ihre Netzwerke neu zu erstellen.",
+   "headline_en": "ZeroTier discloses breach linked to suspected zero-day vulnerability",
+   "summary_en": "ZeroTier reported a breach of its internal systems and databases due to a suspected zero-day vulnerability. Users are urged to recreate their networks to ensure security.",
+   "at": "2026-12-31T17:27:33.635Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Zoho nach Kompromittierung von Mitarbeiterkonten",
+   "summary_de": "Hacker haben durch Social-Engineering Zugriff auf die Konten von zwei Mitarbeitern bei Zoho erlangt. Dies könnte zur Offenlegung von Kundendaten geführt haben.",
+   "headline_en": "Zoho confirms data breach after employee accounts were compromised",
+   "summary_en": "Hackers gained access to two employee accounts at Zoho via social engineering. This breach may have exposed sensitive customer data.",
+   "at": "2026-12-31T17:28:40.362Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/kuenstliche-intelligenz/google-gemini-hack-ki-jailbreak-338343.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Hacker stehlen internen KI-Code von Google Gemini",
+   "summary_de": "Hacker haben internen Code von Googles KI-Modell Gemini gestohlen. Es besteht die Sorge, dass dieser Code genutzt werden könnte, um Sicherheitsmechanismen der KI zu umgehen.",
+   "headline_en": "Hackers steal internal AI code from Google Gemini",
+   "summary_en": "Hackers have stolen internal code from Google's Gemini AI model. There are concerns that this code could be used to bypass the AI's security mechanisms.",
+   "at": "2026-12-31T17:29:53.698Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Luxusmarke Brunello Cucinelli",
+   "summary_de": "Die Luxusmarke Brunello Cucinelli bestätigt einen Datendiebstahl und eine Lösegeldforderung. Ein Hackerangriff könnte dazu geführt haben, dass private Kundendaten gestohlen wurden.",
+   "headline_en": "Data breach at luxury brand Brunello Cucinelli",
+   "summary_en": "The luxury brand Brunello Cucinelli confirmed a data theft and a ransom demand. A cyberattack may have resulted in the theft of private customer data.",
+   "at": "2026-12-31T17:31:04.973Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/france-cyberattacks-website-offline": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Frankreich schaltet Behörden-Websites wegen Cyberangriffen ab",
+   "summary_de": "Die französische Regierung hat Webseiten für Steuern und Führerscheine vorübergehend abgeschaltet. Dies geschah aufgrund einer Welle von Cyberangriffen auf öffentliche Dienste.",
+   "headline_en": "France shuts down government websites due to cyberattacks",
+   "summary_en": "The French government has temporarily taken tax and driver's license websites offline. This action follows a wave of cyberattacks targeting public services.",
+   "at": "2026-12-31T17:32:17.266Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/spain-football-rfef-cyberattack": {
+   "relevant": false,
+   "topic": "account",
+   "headline_de": "Cyberangriff auf spanischen Fußballverband",
+   "summary_de": "Der spanische Fußballverband gab einen Cyberangriff auf seine Plattform zur Spielerregistrierung bekannt. Da dies primär einen Verband betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Cyberattack on Spanish Football Federation",
+   "summary_en": "The Spanish football federation reported a cyberattack on its platform for player registration and licensing. This primarily affects the organization and has little impact on private individuals.",
+   "at": "2026-12-31T17:33:30.012Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Post-Quanten-Migration-US-Behoerden-legen-Reihenfolge-und-Fristen-fest-11573969.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "NIST verkürzt Fristen für kryptographische Standards",
+   "summary_de": "Die US-Behörde NIST hat die Fristen für den Ausstieg aus bestimmten Verschlüsselungsverfahren wie P-256 auf Ende 2027 vorgezogen. Diese Änderung betrifft primär technische Standards für die IT-Sicherheit.",
+   "headline_en": "NIST shortens deadlines for cryptographic standards",
+   "summary_en": "The US agency NIST has moved forward the deadline for phasing out certain encryption methods like P-256 to the end of 2027. This change primarily affects technical IT security standards.",
+   "at": "2026-12-31T17:34:49.906Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/suedkorea-nordkorea-soll-kryptowerte-fuer-sieben-milliarden-us-dollar-erbeutet-haben-2612-216857.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Nordkorea soll Milliarden an Kryptowährungen gestohlen haben",
+   "summary_de": "Der südkoreanische Geheimdienst schätzt den Wert der von Nordkorea gestohlenen Kryptowährungen auf fast sieben Milliarden US-Dollar. Diese Informationen betreffen primär staatliche Akteure und keine privaten Nutzer.",
+   "headline_en": "North Korea allegedly stole billions in cryptocurrencies",
+   "summary_en": "South Korean intelligence estimates that North Korea stole nearly seven billion dollars worth of cryptocurrencies. This news primarily concerns state actors and does not affect private individuals.",
+   "at": "2026-12-31T17:36:09.706Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke bei GitHub Actions wird behoben",
+   "summary_de": "GitHub hat eine Sicherheitslücke in den Actions-Workflows geschlossen. Die Schwachstelle hätte es Angreifern ermöglicht, CI/CD-Prozesse zu kompromittieren.",
+   "headline_en": "GitHub Fixes Security Flaw in Actions Workflows",
+   "summary_en": "GitHub addressed a security issue that could have allowed attackers to compromise Actions workflows. The fix was implemented to secure CI/CD processes.",
+   "at": "2026-12-31T17:37:19.860Z",
+   "model": "gemma4:12b"
+  },
+  "https://therecord.media/european-banks-shut-online-services-amid-ai-fears": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Europäische Banken schränken Online-Dienste wegen Cyberangriffen ein",
+   "summary_de": "Mindestens 18 Banken in Europa haben ihre Online-Dienste eingeschränkt, um sich gegen verstärkte Cyberangriffe zu schützen. Nutzer sollten bei Einschränkungen auf offizielle Kanäle achten.",
+   "headline_en": "European banks restrict online services due to surge in cyberattacks",
+   "summary_en": "At least 18 European banks have limited their online services to protect against increasing cyberattacks. Customers should stay alert for official updates regarding service disruptions.",
+   "at": "2026-12-31T17:38:32.561Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/encryption-in-2027-how-safe-is-your-data": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Zukünftige Verschlüsselungstechnologien bis 2027",
+   "summary_de": "Der Artikel beschreibt die Entwicklung von Verschlüsselungstechnologien bis zum Jahr 2027 im Kontext von KI und Quantencomputing. Diese Informationen sind primär für IT-Experten und Entwickler relevant.",
+   "headline_en": "Future Encryption Technologies by 2027",
+   "summary_en": "The article discusses the evolution of encryption technologies by 2027 in the context of AI and quantum computing. This information is primarily relevant for IT experts and developers.",
+   "at": "2026-12-31T17:39:41.525Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Cyberangriff auf KI-Unternehmen Anthropic abgewehrt",
+   "summary_de": "Der KI-Anbieter Anthropic hat einen Cyberangriff erfolgreich blockiert. Es gibt keine Hinweise darauf, dass Kundendaten oder Quellcodes gestohlen wurden.",
+   "headline_en": "Cyberattack on AI Company Anthropic Successfully Blocked",
+   "summary_en": "AI company Anthropic successfully blocked a cyberattack. There is no evidence that customer data or source code was compromised during the incident.",
+   "at": "2026-12-31T17:40:50.131Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücken in Trellix, VMware und PaperCut werden aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA hat acht Sicherheitslücken in Unternehmenssoftware gemeldet, die bereits aktiv ausgenutzt werden. Diese Meldung richtet sich primär an IT-Administratoren und Unternehmen.",
+   "headline_en": "Active Exploitation of Vulnerabilities in Trellix, VMware, and PaperCut",
+   "summary_en": "The US agency CISA has identified eight security flaws in enterprise software that are being actively exploited. This information is primarily relevant for IT professionals and companies.",
+   "at": "2026-12-31T17:42:08.505Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Google führt quantenresistente Verschlüsselung für Android ein",
+   "summary_de": "Google aktualisiert den Netzwerkstack von Android auf eine quantenresistente Verschlüsselung. Diese technische Maßnahme schützt die Datenübertragung vor zukünftigen Bedrohungen durch Quantencomputer.",
+   "headline_en": "Google rolls out quantum-resistant encryption for Android",
+   "summary_en": "Google is updating the Android network stack to use quantum-resistant encryption. This technical measure protects data transmission against future threats from quantum computers.",
+   "at": "2026-12-31T17:43:22.764Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitslücke im Vim-Editor ermöglicht Befehlsausführung",
+   "summary_de": "Eine Schwachstelle im Vim-Texteditor erlaubt es Angreifern, Systembefehle auszuführen, wenn Benutzer manipulierte Dateien öffnen. Dies betrifft hauptsächlich Linux- und macOS-Systeme.",
+   "headline_en": "Vim Editor Flaw Allows Command Execution on Linux and macOS",
+   "summary_en": "A vulnerability in the Vim text editor allows attackers to execute system commands when users open specially crafted files. This affects Linux and other Unix-like systems.",
+   "at": "2026-12-31T17:44:33.086Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163634.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in Linux-Bibliothek entdeckt",
+   "summary_de": "Ein alter Fehler in einer zentralen Linux-Bibliothek ermöglicht lokalen Angreifern den Zugriff auf Administratorrechte. Da dies primär IT-Systeme betrifft, ist das Risiko für Privatpersonen gering.",
+   "headline_en": "Security flaw in Linux library discovered",
+   "summary_en": "An old bug in a core Linux library allows local attackers to gain root privileges. This primarily affects IT systems and poses a low risk to private individuals.",
+   "at": "2026-12-31T17:45:41.294Z",
    "model": "gemma4:12b"
   }
  }
