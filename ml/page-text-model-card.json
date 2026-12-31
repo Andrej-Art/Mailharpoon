@@ -1,4 +1,8 @@
 {
+ "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Covers only the rights the author holds in the model files; grants no rights in the training data. See LICENSE.md.",
+ "attribution": [
+  "PhreshPhish by Dalton, T., Gowda, H., Rao, G., Pargi, S., Hadj Khodabakhshi, A., Rombs, J., Jou, S. & Marwah, M. (2025), https://huggingface.co/datasets/phreshphish/phreshphish, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model. The dataset card adds: \"should only be used for anti-phishing research.\""
+ ],
  "version": 1,
  "train_rows": 169053,
  "train_sources": {

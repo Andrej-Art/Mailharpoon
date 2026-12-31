@@ -282,7 +282,7 @@ export const de: Dict = {
   footer: {
     tagline: "Link-Checker mit nachvollziehbaren Ergebnissen. Kostenlos während der Beta.",
     disclaimer: "Mailharpoon liefert eine Risikoeinschätzung und keine Garantie. Wenden Sie sich im Zweifel über einen Ihnen bekannten Kontaktweg an den Absender.",
-    rights: "Open Source unter MIT-Lizenz",
+    rights: "Code: Open Source (MIT). Modelle: frei für nichtkommerzielle Nutzung (CC BY-NC 4.0)",
     made: "Entwickelt von Andrej Artuschenko",
     imprint: "Impressum",
     contact: "Kontakt",

@@ -187,7 +187,7 @@ Referenzdateien, die die Python-Seite erzeugt (`src/lib/__tests__/parity.test.ts
 | Plattform-Modell | `platform-model.json` | 519 KB | `ml/train_platform.py`, 22.624 Zeilen | ja (`lexical`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/platform-model-card.json`) |
 | Seitenmodell | `page-model.json` | 238 KB | `ml/train_page.py`, 15.001 Zeilen | ja (`pagemodel`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/page-model-card.json`) |
 | Seitentext-Modell | `page-text-model.json` | 1,22 MB | `ml/train_page_text.py`, 169.053 Zeilen | nein: Anteil 0 (`PAGE_TEXT_MIX = 0` in `analyzers/page-text-model.ts`) | vorübergehend ausgeblendet, neue Messung folgt (`ml/page-text-model-card.json`) |
-| Wortlautmodell (Deutsch) | `message-model.json` | 1,06 MB | im Daten-Repository, 14.115 Zeilen | nein, seit 22.12.2026 abgeschaltet (`wording`), Lizenz CC BY-NC 4.0 | keine Aussage über den heutigen Dienst (`ml/message-model-card.json`) |
+| Wortlautmodell (Deutsch) | `message-model.json` | 1,06 MB | im Daten-Repository, 14.115 Zeilen | nein, seit 22.12.2026 abgeschaltet (`wording`) | keine Aussage über den heutigen Dienst (`ml/message-model-card.json`) |
 
 Die bisherigen Kennzahlen sind vorübergehend ausgeblendet (Entscheidung vom 20.12.2026 nach dem
 Votum des Rechtsprüfers); eine neue Messung folgt. Auch dann gilt: Kennzahlen eines Klassifikators
@@ -299,7 +299,8 @@ den MCP-Server.
   `docs/ai-providers.md`).
 - **Modelle trainieren** geht mit den Skripten unter `ml/` und öffentlichen Datensätzen. Die
   täglich gesammelten Daten und die Kandidaten des Teams liegen nicht offen.
-- **Lizenz:** Das Wortlautmodell steht unter CC BY-NC 4.0, nicht unter MIT (`LICENSE.md`).
+- **Lizenz** (seit 30.12.2026): Der Code ist Open Source (MIT). Alle Modelle sind frei für nichtkommerzielle
+  Nutzung (CC BY-NC 4.0); `LICENSE.md` nennt die Dateien.
 - **Ein vollständiger Klon ist groß** wegen der Git-Geschichte; `git clone --depth 1` reicht für den Betrieb. Siehe Schwäche 5.
 
 ## 5. Schwächen des Aufbaus

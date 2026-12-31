@@ -97,7 +97,7 @@ export function legalNotice(locale: "de" | "en"): { title: string; lead: string;
         },
         {
           h: "Quellcode",
-          p: ["Der Quellcode von Mailharpoon steht unter der MIT-Lizenz und ist auf GitHub öffentlich einsehbar: https://github.com/Andrej-Art/Mailharpoon"],
+          p: ["Der Quellcode steht unter der MIT-Lizenz. Die trainierten Modelle stehen unter CC BY-NC 4.0 und dürfen nur nichtkommerziell genutzt werden. Der Quellcode ist auf GitHub öffentlich einsehbar: https://github.com/Andrej-Art/Mailharpoon"],
         },
         {
           h: "Bildnachweis",
@@ -129,7 +129,7 @@ export function legalNotice(locale: "de" | "en"): { title: string; lead: string;
           "The summaries under “News” summarise reports from the named sources in our own words and link to the original.",
         ],
       },
-      { h: "Source code", p: ["Mailharpoon's source code is published under the MIT licence on GitHub: https://github.com/Andrej-Art/Mailharpoon"] },
+      { h: "Source code", p: ["The source code is under the MIT license. The trained models are licensed CC BY-NC 4.0 and may only be used non-commercially. The source code is published on GitHub: https://github.com/Andrej-Art/Mailharpoon"] },
       {
         h: "Image credits",
         p: [

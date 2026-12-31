@@ -120,7 +120,7 @@ const de: McpPage = {
   setupOther: "Cursor und andere Clients mit HTTP-Unterstützung",
   setupLocal: "Lokal aus dem Quellcode, über stdio",
   optionsTitle: "Cloud-Dienst oder selbst hosten",
-  optionsLead: "Mailharpoon gibt es auf zwei Wegen: als Dienst, den wir betreiben, mit einem freien Kontingent zum Ausprobieren, oder als Open-Source-Software auf Ihrem eigenen Server.",
+  optionsLead: "Mailharpoon gibt es auf zwei Wegen: als Dienst, den wir betreiben, mit einem freien Kontingent zum Ausprobieren, oder auf Ihrem eigenen Server. Der Code ist Open Source, die Modelle sind frei für nichtkommerzielle Nutzung.",
   options: [
     {
       name: "Cloud-Dienst",
@@ -138,13 +138,13 @@ const de: McpPage = {
     },
     {
       name: "Selbst hosten",
-      tag: "Open Source",
-      items: ["Der gesamte Quellcode unter MIT-Lizenz", "Eigener Server, eigene Schlüssel für die Warnlisten", "Eigenes KI-Modell für die zweite Einschätzung, auch lokal", "Keine Grenze außer der eigenen Hardware"],
+      tag: "Code Open Source",
+      items: ["Der Code unter MIT-Lizenz, die Modelle unter CC BY-NC 4.0", "Eigener Server, eigene Schlüssel für die Warnlisten", "Eigenes KI-Modell für die zweite Einschätzung, auch lokal", "Keine Grenze außer der eigenen Hardware"],
       cta: "Anleitung auf GitHub",
       link: "docs",
     },
   ],
-  optionsNote: "Das abgeschaltete Wortlautmodell für deutsche Nachrichten steht unter CC BY-NC 4.0 und darf nur nichtkommerziell genutzt werden. Alles andere im Repository steht unter der MIT-Lizenz.",
+  optionsNote: "Der Code steht unter der MIT-Lizenz. Alle Modelle stehen unter CC BY-NC 4.0 und dürfen nur nichtkommerziell genutzt werden. Für mitgelieferte Daten Dritter gelten deren Bedingungen, siehe NOTICE.md im Repository.",
   accessTitle: "Zugang und Limits",
   access: [
     "Für den Dauerbetrieb vergeben wir persönliche Schlüssel mit einem Monatskontingent. Das freie Kontingent steht oben.",
@@ -233,7 +233,7 @@ const en: McpPage = {
   setupOther: "Cursor and other clients with HTTP support",
   setupLocal: "Locally from the source code, over stdio",
   optionsTitle: "Cloud service or self-hosted",
-  optionsLead: "Mailharpoon comes in two ways: as a service we run, with a free quota to try it, or as open-source software on your own server.",
+  optionsLead: "Mailharpoon comes in two ways: as a service we run, with a free quota to try it, or on your own server. The code is open source, the models are free for non-commercial use.",
   options: [
     {
       name: "Cloud service",
@@ -251,13 +251,13 @@ const en: McpPage = {
     },
     {
       name: "Self-hosted",
-      tag: "open source",
-      items: ["The entire source code under the MIT license", "Your own server, your own keys for the threat lists", "Your own AI model for the second opinion, local if you like", "No limit but your own hardware"],
+      tag: "code open source",
+      items: ["The code under the MIT license, the models under CC BY-NC 4.0", "Your own server, your own keys for the threat lists", "Your own AI model for the second opinion, local if you like", "No limit but your own hardware"],
       cta: "Guide on GitHub",
       link: "docs",
     },
   ],
-  optionsNote: "The wording model for German messages, which is switched off, is licensed CC BY-NC 4.0 and may only be used non-commercially. Everything else in the repository is under the MIT license.",
+  optionsNote: "The code is under the MIT license. All models are licensed CC BY-NC 4.0 and may only be used non-commercially. Third-party data shipped with the code keeps its own terms, see NOTICE.md in the repository.",
   accessTitle: "Access and limits",
   access: [
     "For continuous use we issue personal keys with a monthly quota. The free quota is listed above.",

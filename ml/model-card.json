@@ -1,4 +1,12 @@
 {
+  "license": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Covers only the rights the author holds in the model files; grants no rights in the training data. See LICENSE.md. Trained partly on third-party feeds under their own terms, which may restrict use; their licence status is not cleared.",
+  "attribution": [
+    "PhiUSIIL Phishing URL (Website) by Prasad, A. & Chandra, S. (2024), https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model",
+    "Chrome UX Report (CrUX) by Google, https://developer.chrome.com/docs/crux, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changes: used to train a model",
+    "Tranco list, https://tranco-list.eu/, combines several lists, among them the Chrome UX Report, Majestic Million, Cloudflare Radar and Cisco Umbrella (under its own terms)",
+    "Majestic Million by Majestic (part of Tranco), https://majestic.com/reports/majestic-million, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changes: used to train a model",
+    "Cloudflare Radar by Cloudflare (part of Tranco), https://radar.cloudflare.com/, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), changes: used to train a model"
+  ],
   "created": "2026-11-30",
   "features": [
     "sld_len",

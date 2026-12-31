@@ -1,6 +1,8 @@
 # Notices and attribution
 
-Mailharpoon's code is licensed under the MIT license ([LICENSE.md](LICENSE.md)). This file lists
+Mailharpoon's code is open source under the MIT license. The trained models are free for
+non-commercial use under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/);
+[LICENSE.md](LICENSE.md) lists their files. This file lists
 third-party data and software that Mailharpoon uses or ships, where their licenses ask for
 attribution, and a few sources we name voluntarily.
 
@@ -47,21 +49,48 @@ stored in this repository.
 
 ## Data in the shipped models
 
-### Domain model and platform model
+All shipped models are licensed **CC BY-NC 4.0** (see [LICENSE.md](LICENSE.md)). The terms of the
+sources below stay as they are.
+
+The phishing feeds each model learned from are named in its model card (`ml/*-card.json`).
+
+### Domain model
 
 - **PhiUSIIL Phishing URL (Website)**: Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL
   (Website) [Dataset]. UCI Machine Learning Repository.
   https://doi.org/10.1016/j.cose.2023.103545. Dataset page:
   https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset. License: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/).
-- **Chrome UX Report** (Google): top origins visited from Germany, used as legitimate examples.
-  License: Creative Commons attribution licence as published by the provider.
+  (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model.
+- **Chrome UX Report (CrUX)** by Google: top origins visited from Germany, used as legitimate
+  examples (https://developer.chrome.com/docs/crux). License: CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model.
+- **Tranco** list (https://tranco-list.eu/), used as legitimate examples. It combines several lists,
+  among them:
+  - the Chrome UX Report by Google, see above;
+  - **Majestic Million** by Majestic (https://majestic.com/reports/majestic-million). License: CC BY
+    3.0 (https://creativecommons.org/licenses/by/3.0/). Changes: used to train a model.
+  - **Cloudflare Radar** by Cloudflare (https://radar.cloudflare.com/). License: CC BY-NC 4.0
+    (https://creativecommons.org/licenses/by-nc/4.0/). Changes: used to train a model.
+  - **Cisco Umbrella** popularity list, under its own terms.
+
+### Platform model
+
+- **PhiUSIIL Phishing URL (Website)**, see the domain model. License: CC BY 4.0. Changes: used to
+  train a model.
 
 ### Page model
 
-- **Phishing Website Dataset**, Zenodo record 8041387 (2023): https://zenodo.org/records/8041387.
-  Creators as listed on the record. License: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/).
+- **Phishing Website Dataset**: Putra, I Kadek Agus Ariesta (2023). Phishing Website Dataset.
+  Zenodo. https://doi.org/10.5281/zenodo.8041387. License: CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model.
+- **Tranco** list (https://tranco-list.eu/), used to select legitimate pages to open, with its parts:
+  - **Chrome UX Report (CrUX)** by Google (https://developer.chrome.com/docs/crux). License: CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changes: used to select pages.
+  - **Majestic Million** by Majestic (https://majestic.com/reports/majestic-million). License: CC BY
+    3.0 (https://creativecommons.org/licenses/by/3.0/). Changes: used to select pages.
+  - **Cloudflare Radar** by Cloudflare (https://radar.cloudflare.com/). License: CC BY-NC 4.0
+    (https://creativecommons.org/licenses/by-nc/4.0/). Changes: used to select pages.
+  - **Cisco Umbrella** popularity list, under its own terms.
 
 ### Page text model (shipped, switched off by default)
 
@@ -69,28 +98,35 @@ stored in this repository.
   Khodabakhshi, Joseph Rombs, Stephan Jou and Manish Marwah. PhreshPhish: A Real-World,
   High-Quality, Large-Scale Phishing Website Dataset and Benchmark (2025).
   https://huggingface.co/datasets/phreshphish/phreshphish. License: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). The dataset card adds: "should only be used for
-  anti-phishing research." Also used by the benchmark scripts in `scripts/bench-mcps/`.
+  (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model. The dataset card
+  adds: "should only be used for anti-phishing research." Also used by the benchmark scripts in
+  `scripts/bench-mcps/`.
 
-### German wording model
+The small test model `src/lib/__tests__/fixtures/page-text-mini-model.json` was probably trained on
+PhreshPhish as well; this is not documented. License of PhreshPhish: CC BY 4.0, see above. Changes:
+used to train a model.
 
-This model (`src/lib/model/message-model.json`, `message-parity.json`) is licensed
-**CC BY-NC 4.0** and may only be used non-commercially, because part of its training data is
-non-commercial (see [LICENSE.md](LICENSE.md) and `ml/message-model-card.json`).
+### German wording model (shipped, switched off)
+
+Part of the training data of this model is itself non-commercial.
 
 - **Phishing Pot** by rf-peixoto: https://github.com/rf-peixoto/phishing_pot. License: CC BY-NC 4.0
-  (https://creativecommons.org/licenses/by-nc/4.0/).
+  (https://creativecommons.org/licenses/by-nc/4.0/). Changes: used to train a model.
 - **Customer Support Tickets** by Tobias Bueck:
   https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets. License: CC BY-NC 4.0
-  (https://creativecommons.org/licenses/by-nc/4.0/).
+  (https://creativecommons.org/licenses/by-nc/4.0/). Changes: used to train a model.
 - **Smishing Dataset IMC 2025**: Sharad Agarwal, Antonis Papasavva, Guillermo Suarez-Tangil and
   Marie Vasek. Fishing for Smishing: Understanding SMS Phishing Infrastructure and Strategies by
   Mining Public User Reports. Proceedings of the 2025 ACM Internet Measurement Conference (IMC '25).
   https://doi.org/10.1145/3730567.3764431. Data:
   https://github.com/reportsmishing/Smishing-Dataset-IMC25. License: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/).
+  (https://creativecommons.org/licenses/by/4.0/). Changes: used to train a model.
 - **Tatoeba**: sentences by the Tatoeba contributors, https://tatoeba.org. License: CC BY 2.0 FR
-  (https://creativecommons.org/licenses/by/2.0/fr/).
+  (https://creativecommons.org/licenses/by/2.0/fr/). Changes: used to train a model.
+- **Common Voice Sentence Collector**, Mozilla: CC0.
+- **FragDenStaat**, Open Knowledge Foundation Deutschland, https://fragdenstaat.de: answers of
+  public authorities. Requester texts CC0; according to the portal, authority answers are
+  generally official works (section 5 UrhG).
 - **Phishing-Radar der Verbraucherzentrale NRW**: https://www.verbraucherzentrale.nrw/phishing-radar.
   Source: Verbraucherzentrale Nordrhein-Westfalen e. V. There is no cooperation with or
   endorsement by the Verbraucherzentrale.
@@ -141,12 +177,7 @@ packages `@ibm/plex-sans` 2.0.0 and `@ibm/plex-mono` 2.5.0 (both taken on 22 Dec
 
 ## Named voluntarily
 
-These sources do not require attribution. We name them because the wording model and the brand
-check rely on them.
+This source does not require attribution. We name it because the brand check relies on it.
 
-- **FragDenStaat**, Open Knowledge Foundation Deutschland, https://fragdenstaat.de: answers of
-  public authorities. Requester texts CC0; according to the portal, authority answers are
-  generally official works (section 5 UrhG).
-- **Common Voice Sentence Collector**, Mozilla.
 - **Wikidata**, https://www.wikidata.org: official websites of organisations for the brand
   knowledge base (`src/lib/data/brand-kb.json`).

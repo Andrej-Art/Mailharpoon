@@ -57,7 +57,8 @@ ist erst fertig, wenn alle vier lokal durchlaufen.
   aus dem Netz; neue Kandidaten gehen über Werkzeug-Scout, Security-Architekt und
   Werkzeug-Tester.
 - **Lizenzen.** Neue Daten, Modelle, Feeds und Abhängigkeiten brauchen einen Eintrag in der
-  Lizenzliste des Teams. `LICENSE.md` nennt die Ausnahme für das Wortlautmodell.
+  Lizenzliste des Teams. Der Code steht unter MIT, alle Modelle unter
+  CC BY-NC 4.0; `LICENSE.md` nennt die Dateien.
 
 ## Sprache
 

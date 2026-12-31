@@ -282,7 +282,7 @@ export const en = {
   footer: {
     tagline: "A link checker with transparent results. Free during the beta.",
     disclaimer: "Mailharpoon provides a risk assessment, not a guarantee. If in doubt, contact the sender through a channel you already know.",
-    rights: "Open source under the MIT license",
+    rights: "Code: open source (MIT). Models: free for non-commercial use (CC BY-NC 4.0)",
     made: "Developed by Andrej Artuschenko",
     imprint: "Legal notice",
     contact: "Contact",
