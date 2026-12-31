@@ -40,6 +40,12 @@ class ModelCard(unittest.TestCase):
             self.assertIn(f'licence = licence_of("{name}")', code)
             self.assertIn("{**licence, **card}", code)
 
+    def test_the_two_page_scripts_find_it_with_python_i(self):
+        """python -I leaves the script folder out; these two are started that way."""
+        for script in ("train_page.py", "train_page_text.py"):
+            code = (CARDS / script).read_text(encoding="utf-8")
+            self.assertLess(code.index("sys.path.insert(0, str(Path(__file__).resolve().parent))"), code.index("from model_card import"))
+
 
 if __name__ == "__main__":
     unittest.main()

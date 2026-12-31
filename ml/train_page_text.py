@@ -22,6 +22,7 @@ Outputs (into --out):
 
 import argparse
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -30,7 +31,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from model_card import licence_of
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the script folder out
+from model_card import licence_of  # noqa: E402
 
 VERSION = 1
 
