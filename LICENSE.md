@@ -41,9 +41,9 @@ training data. The domain, platform and page models were trained partly on third
 their own terms, which may restrict use; their licence status is not cleared. No warranty is given
 that using these models is free of third-party rights. See the model cards.
 
-Versions of the domain, platform, page and page text model files and of the test model
-published before [DATE OF MERGE] were released under the MIT licence; this change does not withdraw
-that.
+Versions of the domain, platform, page and page text model files and of the test model,
+including their parity files, published before 31 December 2026 were released under the MIT licence;
+this change does not withdraw that.
 
 The code that trains and runs the models stays under the MIT license. Data and fonts from third
 parties in this repository keep their own licenses, see `NOTICE.md`.
