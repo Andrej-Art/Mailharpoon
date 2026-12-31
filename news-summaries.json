@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-30T23:55:05.903Z",
+ "updated": "2026-12-31T06:55:50.137Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14518,6 +14518,46 @@
    "headline_en": "Security update released for mailcow",
    "summary_en": "The developers of mailcow have released an update to fix a critical security vulnerability in the SOGo component. This primarily affects IT administrators managing mail server stacks.",
    "at": "2026-12-30T23:55:05.895Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anzeige-microsoft-365-nach-dem-zero-trust-prinzip-absichern-2612-216808.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Workshop zum Zero-Trust-Prinzip in Microsoft 365",
+   "summary_de": "Ein Online-Workshop erklärt die Umsetzung von Zero-Trust-Sicherheitsmaßnahmen in Microsoft 365. Der Inhalt richtet sich primär an IT-Profis und Unternehmen.",
+   "headline_en": "Workshop on Zero-Trust Principle in Microsoft 365",
+   "summary_en": "An online workshop explains how to implement Zero-Trust security measures in Microsoft 365. The content is primarily aimed at IT professionals and companies.",
+   "at": "2026-12-31T06:49:35.595Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "USA schränkt Nutzung gängiger Verschlüsselungsalgorithmen ein",
+   "summary_de": "Die US-Behörden empfehlen den Verzicht auf die Algorithmen P-256 und Ed25519 für neue digitale Signaturen. Diese Entscheidung basiert auf neuen Erkenntnissen durch KI-Analysen.",
+   "headline_en": "US authorities restrict use of common cryptographic algorithms",
+   "summary_en": "US authorities recommend moving away from the P-256 and Ed25519 algorithms for new digital signatures. This decision follows new discoveries made through AI analysis.",
+   "at": "2026-12-31T06:51:42.186Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Zoho nach Hackerangriff auf Mitarbeiterkonten",
+   "summary_de": "Hacker haben durch Social Engineering Zugriff auf zwei Mitarbeiterkonten von Zoho erhalten und Kundendaten gestohlen. Passwörter, Zahlungsdaten und geschäftliche Inhalte der Kunden blieben jedoch unberührt.",
+   "headline_en": "Zoho confirms data breach after hacker takeover of employee accounts",
+   "summary_en": "Hackers gained access to two Zoho employee accounts via social engineering and stole customer records. Passwords, payment details, and business data stored in applications were not affected.",
+   "at": "2026-12-31T06:53:44.637Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte Angriffe auf HaloPSA Ticket-API",
+   "summary_de": "Ein KI-gestützter Angriff missbrauchte die Ticket-Erstellungsfunktion von HaloPSA. Diese Sicherheitslücke wurde von einem russischsprachigen Akteur ausgenutzt, um Webseiten zu infiltrieren.",
+   "headline_en": "AI-Assisted Attacks on HaloPSA Ticket API",
+   "summary_en": "An AI-assisted operation abused the ticket-creation functionality of HaloPSA. A Russian-speaking operator used this vulnerability to break into various websites.",
+   "at": "2026-12-31T06:55:50.127Z",
    "model": "gemma4:12b"
   }
  }
