@@ -154,7 +154,14 @@ Security problems: please do not open a public issue; see [SECURITY.md](SECURITY
 
 ## For site operators
 
-To test and train its detection, Mailharpoon opens public web addresses: links from third-party phishing feeds and, for comparison, ordinary websites. Our daily data collection job opens only links from phishing feeds; its visits name themselves in the user agent with `mailharpoon-collector/1.0`, a link to this repository and our contact page, and it opens each address at most once a day. No visit logs into a page or fills in a form. The weekly test, the other measurement runs and checks that people start on the website look like an ordinary browser visit, because many phishing pages hide from visitors that identify as scanners. If a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) with the topic "Something else" and name the address and the time.
+To test and train its detection, Mailharpoon opens public web addresses: links that third-party phishing feeds report and home pages of genuine websites. The genuine ones come from Google's Chrome UX Report and from [our list of pages on hosting platforms](scripts/data/legit-platform-pages.txt).
+
+- **How to recognise the visits:** they name themselves in the user agent with `mailharpoon-collector/1.0`, a link to this repository and our contact page. No visit logs into a page, fills in a form or follows a link on it.
+- **Genuine websites:** only the home page, at most once in 30 days. Before that we read `robots.txt` (for `mailharpoon`, `mailharpoon-collector`, all programs, `CCBot`, `GPTBot` and `Google-Extended`) and reservations against text and data mining (TDMRep, `ai.txt`, `noai`). A captcha, a paywall or a refusal ends the visit.
+- **Reported links** are opened even if `robots.txt` disallows it, because fraudsters could otherwise lock us out. Well-known websites that have apparently been abused are treated like genuine ones.
+- **Checks that people start** on the website, and the scripts in this repository when somebody runs them, look like an ordinary browser visit, because many phishing pages hide from visitors that identify as scanners.
+
+What we store and how to object is described in section 10 of the [privacy policy](https://mailharpoon.vercel.app/en/datenschutz). If a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) with the topic "Something else" and name the address and the time.
 
 ## License and attribution
 
