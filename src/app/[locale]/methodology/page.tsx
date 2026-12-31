@@ -11,6 +11,7 @@ import { SiteFooter, SiteNav } from "@/components/Site";
 import { Band } from "@/components/Plate";
 import { LayerSlider } from "@/components/LayerSlider";
 import { DomainReader, GrowBar } from "@/components/DomainReader";
+import { modelOn } from "@/lib/analyzers/model-switch";
 import { readDomain } from "@/lib/domain-reading";
 import { fill, getDict, isLocale } from "@/i18n";
 
@@ -37,7 +38,8 @@ const SOURCES = [
 ] as const;
 
 // Example names for the animated model reader: a brand clone, a random string, a well-known site and a small local business.
-const READINGS = ["paypal-konto-verifizierung.top", "xk7q2vbn9.top", "wikipedia.org", "baeckerei-mueller.de"].map(readDomain);
+// Not shown while that model is switched off.
+const READINGS = !modelOn("domain") ? [] : ["paypal-konto-verifizierung.top", "xk7q2vbn9.top", "wikipedia.org", "baeckerei-mueller.de"].map(readDomain);
 
 // The fusion worked example: a 12-day-old domain asking for a password over valid TLS.
 const EXAMPLE = [
@@ -246,7 +248,7 @@ verdict = dangerous  if p ≥ .70
               </div>
             </div>
             <div>
-              <DomainReader readings={READINGS} t={m.reader} />
+              {READINGS.length > 0 && <DomainReader readings={READINGS} t={m.reader} />}
               <div className="panel mt-[18px]">
                 <div className="body">
                   {!measured && <p className="small">{t.beta.measurementPending}</p>}

@@ -1,6 +1,7 @@
 // The catalogue behind the full check report: every check a link scan runs, grouped by
 // layer, with the signals that report a finding. A check without a signal in a layer that
 // ran counts as passed, so readers see what was checked, not only what was found.
+import type { LexicalData } from "@/lib/analyzers/lexical";
 import type { NetworkData } from "@/lib/analyzers/network";
 import type { ReputationData } from "@/lib/analyzers/reputation";
 import type { Layer, LayerResult, Signal } from "@/lib/analyzers/types";
@@ -103,7 +104,8 @@ export interface CheckGroup {
 
 // A layer can run and still lack the data for one of its checks: an unreachable domain
 // has no certificate to inspect. Such checks are not passed, they are not checked.
-const UNKNOWN: Record<string, (data: { rep?: ReputationData; net?: NetworkData }) => boolean> = {
+const UNKNOWN: Record<string, (data: { lex?: LexicalData; rep?: ReputationData; net?: NetworkData }) => boolean> = {
+  model: ({ lex }) => lex?.modelOff === true,
   age: ({ rep }) => !rep || rep.ageDays == null,
   cert: ({ rep }) => !rep || !rep.firstCertAt,
   tls: ({ net }) => !net?.resolves || !net.tls,
@@ -112,7 +114,7 @@ const UNKNOWN: Record<string, (data: { rep?: ReputationData; net?: NetworkData }
 
 export function evaluateChecks(layers: LayerResult[]): CheckGroup[] {
   const byLayer = new Map(layers.map((l) => [l.layer, l]));
-  const data = { rep: byLayer.get("reputation")?.data as ReputationData | undefined, net: byLayer.get("network")?.data as NetworkData | undefined };
+  const data = { lex: byLayer.get("lexical")?.data as LexicalData | undefined, rep: byLayer.get("reputation")?.data as ReputationData | undefined, net: byLayer.get("network")?.data as NetworkData | undefined };
   const all = layers.flatMap((l) => l.signals);
   const covered = new Set(CHECK_GROUPS.flatMap((g) => g.checks.flatMap((c) => c.signals)));
   return CHECK_GROUPS.map(({ layer, checks }) => {
