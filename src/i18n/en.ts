@@ -297,7 +297,7 @@ export const en = {
       wrong_rating: "A link was rated wrongly",
       listed_domain: "My domain is wrongly on the warning list",
       mcp_access: "Access to the interface for AI agents (MCP)",
-      more_quota: "A larger quota for the interface for AI agents",
+      more_quota: "A larger quota for the interface for AI agents (currently free of charge)",
       privacy: "Privacy",
       other: "Something else",
     },

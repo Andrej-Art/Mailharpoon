@@ -131,7 +131,7 @@ const de: McpPage = {
     },
     {
       name: "Mehr Kontingent",
-      tag: "in Vorbereitung",
+      tag: "in Vorbereitung, derzeit kostenlos",
       items: ["Für Produkte und Teams mit höherem Bedarf", "Höhere Grenzen je Monat und je 10 Minuten", "Sagen Sie uns, wie viele Prüfungen Sie brauchen"],
       cta: "Bedarf melden",
       link: "more",
@@ -244,7 +244,7 @@ const en: McpPage = {
     },
     {
       name: "Larger quota",
-      tag: "in preparation",
+      tag: "in preparation, currently free of charge",
       items: ["For products and teams that need more", "Higher limits per month and per 10 minutes", "Tell us how many checks you need"],
       cta: "Tell us what you need",
       link: "more",
