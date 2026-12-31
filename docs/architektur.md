@@ -299,7 +299,7 @@ den MCP-Server.
   `docs/ai-providers.md`).
 - **Modelle trainieren** geht mit den Skripten unter `ml/` und öffentlichen Datensätzen. Die
   täglich gesammelten Daten und die Kandidaten des Teams liegen nicht offen.
-- **Lizenz** (seit 30.12.2026): Der Code ist Open Source (MIT). Alle Modelle sind frei für nichtkommerzielle
+- **Lizenz** (seit 31.12.2026): Der Code ist Open Source (MIT). Alle Modelle sind frei für nichtkommerzielle
   Nutzung (CC BY-NC 4.0); `LICENSE.md` nennt die Dateien.
 - **Ein vollständiger Klon ist groß** wegen der Git-Geschichte; `git clone --depth 1` reicht für den Betrieb. Siehe Schwäche 5.
 

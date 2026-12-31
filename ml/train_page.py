@@ -29,6 +29,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the script folder out
+from model_card import licence_of  # noqa: E402
 from page_features import FEATURE_NAMES, page_features  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,6 +83,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--ts-parity")
     args = ap.parse_args()
+    licence = licence_of("page-model-card.json")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -180,7 +182,7 @@ def main():
         card["parity_real_pages"] = {"pages": total, "identical_vectors": same, "probability_within_0.01": close, "features_differing": worst}
         print("parity on real pages:", json.dumps(card["parity_real_pages"]))
 
-    (out / "page-model-card.json").write_text(json.dumps(card, indent=2) + "\n")
+    (out / "page-model-card.json").write_text(json.dumps({**licence, **card}, indent=2) + "\n")
     (out / "test-split.json").write_text(json.dumps({"rule": "int(sha256(registrable)[:8], 16) % 5 == 0 is test", "crawled_domains": sorted(crawled)}))
 
 
