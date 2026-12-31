@@ -297,7 +297,7 @@ export const de: Dict = {
       wrong_rating: "Ein Link wurde falsch eingestuft",
       listed_domain: "Meine Domain steht zu Unrecht in der Warnliste",
       mcp_access: "Zugang zur Schnittstelle für KI-Agenten (MCP)",
-      more_quota: "Mehr Kontingent für die Schnittstelle für KI-Agenten",
+      more_quota: "Mehr Kontingent für die Schnittstelle für KI-Agenten (derzeit kostenlos)",
       privacy: "Datenschutz",
       other: "Sonstiges",
     },
