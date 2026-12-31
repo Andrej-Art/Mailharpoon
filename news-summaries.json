@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-31T17:45:41.301Z",
+ "updated": "2026-12-31T23:50:53.474Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14748,6 +14748,46 @@
    "headline_en": "Security flaw in Linux library discovered",
    "summary_en": "An old bug in a core Linux library allows local attackers to gain root privileges. This primarily affects IT systems and poses a low risk to private individuals.",
    "at": "2026-12-31T17:45:41.294Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2027/01/01/elster-phishing-mit-steuererklaerung-wieder-im-anflug-dez-2026/": {
+   "relevant": true,
+   "topic": "phishing",
+   "headline_de": "Phishing-Welle im Zusammenhang mit der Steuererklärung",
+   "summary_de": "Betrüger versenden aktuell gefälschte E-Mails, die angeblich vom Finanzamt stammen. Seien Sie vorsichtig bei Nachrichten zum Thema Steuerbescheid und geben Sie keine Daten preis.",
+   "headline_en": "Phishing wave related to tax returns",
+   "summary_en": "Scammers are currently sending fake emails pretending to be from the tax office. Be cautious with messages regarding tax notices and do not provide any personal information.",
+   "at": "2026-12-31T23:47:27.576Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2027/01/01/ein-gutes-neues-jahr-2027/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Keine relevanten Informationen",
+   "summary_de": "Der vorliegende Text enthält keine Informationen zu Phishing, Betrug oder Sicherheitsrisiken für Privatpersonen.",
+   "headline_en": "No relevant information",
+   "summary_en": "The provided text does not contain any information regarding phishing, scams, or security risks for private individuals.",
+   "at": "2026-12-31T23:48:30.397Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Notstand in Virginia wegen KI-gestützter Cyberangriffe auf Behörden",
+   "summary_de": "Der Gouverneur von Virginia hat den Notstand ausgerufen, da staatliche Behörden verstärkt von KI-gestützten Cyberangriffen betroffen sind. Dies betrifft primär die IT-Sicherheit öffentlicher Institutionen.",
+   "headline_en": "Virginia declares state of emergency over AI-powered cyberattacks",
+   "summary_en": "Virginia's governor declared a state of emergency due to escalating AI-driven cyberattacks on state agencies. This primarily affects the IT security of public institutions.",
+   "at": "2026-12-31T23:49:45.729Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/heise-wuenscht-einen-guten-Rutsch-und-ein-gesundes-neues-Jahr-2027-11557781.html": {
+   "relevant": false,
+   "topic": "other",
+   "headline_de": "Heise wünscht ein frohes neues Jahr",
+   "summary_de": "Die Redaktion von heise wünscht den Lesern ein friedliches neues Jahr 2027. Es handelt sich um einen rein redaktionellen Gruß ohne Sicherheitsrelevanz.",
+   "headline_en": "Heise wishes a Happy New Year",
+   "summary_en": "The heise editorial team wishes its readers a peaceful New Year 2027. This is a purely editorial greeting with no security relevance.",
+   "at": "2026-12-31T23:50:53.467Z",
    "model": "gemma4:12b"
   }
  }
