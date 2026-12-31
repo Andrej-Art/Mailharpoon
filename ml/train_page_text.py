@@ -30,6 +30,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from model_card import licence_of
+
 VERSION = 1
 
 
@@ -102,6 +104,7 @@ def main():
     ap.add_argument("--C", type=float, default=4.0)
     ap.add_argument("--fixtures")
     args = ap.parse_args()
+    licence = licence_of("page-text-model-card.json")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -152,7 +155,7 @@ def main():
              "idf": [round(float(v), 5) for v in vec.idf_],
              "coef": [round(float(v), 5) for v in clf.coef_[0]]}
     (out / "page-text-model.json").write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")))
-    (out / "page-text-model-card.json").write_text(json.dumps(card, indent=1))
+    (out / "page-text-model-card.json").write_text(json.dumps({**licence, **card}, indent=1))
 
     if args.fixtures:
         fx = [json.loads(l) for l in open(args.fixtures, encoding="utf-8")]

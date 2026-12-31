@@ -29,6 +29,7 @@ from sklearn.metrics import (average_precision_score, brier_score_loss, f1_score
 from sklearn.model_selection import train_test_split
 
 from features import FEATURE_NAMES, domain_features, ngrams, split_host
+from model_card import licence_of
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_DIR = ROOT / "src" / "lib" / "model"
@@ -191,6 +192,7 @@ def main():
     args = ap.parse_args()
     if not (args.openphish or (args.archive and args.test_from)):
         ap.error("--openphish, or --archive with --test-from")
+    licence = licence_of("model-card.json")
 
     df = load_rows(args)
     print(df.groupby(["source", "y"]).size())
@@ -262,7 +264,7 @@ def main():
     if card_path.exists():
         old = json.loads(card_path.read_text())
         card.update({k: old[k] for k in ("live_eval", "audit") if k in old})
-    card_path.write_text(json.dumps(card, indent=2) + "\n")
+    card_path.write_text(json.dumps({**licence, **card}, indent=2) + "\n")
 
 
 if __name__ == "__main__":

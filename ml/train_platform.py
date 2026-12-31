@@ -38,6 +38,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
 from features import FEATURE_NAMES, domain_features, site_of
+from model_card import licence_of
 from train import export_trees, host_of, make_ctx
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,6 +132,7 @@ def main():
     ap.add_argument("--extra-legit", help="real platform page URLs, one per line")
     ap.add_argument("--exclude", help="platform hosts kept out of training (holdout), one per line")
     args = ap.parse_args()
+    licence = licence_of("platform-model-card.json")
 
     train, test = load(args)
     print(train.groupby(["source", "y"]).size(), test.groupby(["source", "y"]).size(), sep="\n")
@@ -153,6 +155,9 @@ def main():
     p = model.predict_proba(Xt)[:, 1]
     phish, legit = p[test.y.values == 1], p[test.y.values == 0]
     card = {
+        "sources": {"phiusiil": "UCI PhiUSIIL (Prasad & Chandra, 2024), phishing links on hosting platforms, CC BY 4.0",
+                    "phishing_feeds": "OpenPhish, domains on hosting platforms, collected before the test window",
+                    "github": "names of GitHub users, organisations and repositories, and homepages named in public GitHub projects (legitimate)"},
         "test_from": args.test_from,
         "train_n": int(len(train)),
         "test_phishing_n": int(len(phish)),
@@ -178,7 +183,7 @@ def main():
     # Parity fixtures from invented names only, never from training or test data.
     import synthetic_parity
     synthetic_parity.main()
-    (ROOT / "ml" / "platform-model-card.json").write_text(json.dumps(card, indent=2) + "\n")
+    (ROOT / "ml" / "platform-model-card.json").write_text(json.dumps({**licence, **card}, indent=2) + "\n")
 
 
 if __name__ == "__main__":
