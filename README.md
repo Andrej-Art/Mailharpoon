@@ -161,7 +161,7 @@ To test and train its detection, Mailharpoon opens public web addresses: links t
 - **Reported links** are opened even if `robots.txt` disallows it, because fraudsters could otherwise lock us out. Well-known websites that have apparently been abused are treated like genuine ones.
 - **Checks that people start** on the website, and the scripts in this repository when somebody runs them, look like an ordinary browser visit, because many phishing pages hide from visitors that identify as scanners.
 
-What we store and how to object is described in section 10 of the [privacy policy](https://mailharpoon.vercel.app/en/datenschutz). If a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) with the topic "Something else" and name the address and the time.
+What we store and how to object is described in sections 9 and 10 of the [privacy policy](https://mailharpoon.vercel.app/en/datenschutz). If a visit reached your site in error, or you have a question about it, please write to us through the [contact form](https://mailharpoon.vercel.app/en/kontakt) with the topic "Something else" and name the address and the time.
 
 ## License and attribution
 
