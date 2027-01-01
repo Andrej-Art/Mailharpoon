@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2027-01-01T17:51:37.633Z",
+ "updated": "2027-01-01T23:56:32.259Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14938,6 +14938,26 @@
    "headline_en": "WhatsApp analyzes user behavior",
    "summary_en": "The WhatsApp messenger collects data on user behavior, such as how often profiles are viewed or how many disappearing messages are read.",
    "at": "2027-01-01T17:51:37.626Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2027/01/02/mustafa-suleyman-15-ki-vorhersagen-fuer-2027/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "KI-Vorhersagen für 2027 von Mustafa Suleyman",
+   "summary_de": "Mustafa Suleyman, der CEO von Microsoft AI, hat seine Prognosen zur künstlichen Intelligenz für das Jahr 2027 veröffentlicht. Der Beitrag konzentriert sich auf die technologische Entwicklung und hat keinen direkten Bezug zu aktuellen Betrugsmaschen.",
+   "headline_en": "AI Predictions for 2027 by Mustafa Suleyman",
+   "summary_en": "Mustafa Suleyman, CEO of Microsoft AI, shared his predictions for the development of artificial intelligence in 2027. The post focuses on technological trends and is not related to scams.",
+   "at": "2027-01-01T23:55:20.960Z",
+   "model": "gemma4:12b"
+  },
+  "https://borncity.com/blog/2027/01/01/foxit-luecke-secrets-erlauben-zugriff-auf-microsoft-konten/": {
+   "relevant": true,
+   "topic": "account",
+   "headline_de": "Sicherheitslücke in Foxit-Software gefährdet Microsoft-Konten",
+   "summary_de": "Eine Schwachstelle in der PDF-Software Foxit ermöglicht es Angreifern, Zugangsschlüssel für Microsoft-Konten zu stehlen. Nutzer sollten die Software auf den neuesten Stand bringen, um unbefugte Zugriffe zu verhindern.",
+   "headline_en": "Security Flaw in Foxit Software Risks Microsoft Accounts",
+   "summary_en": "A vulnerability in Foxit PDF software allows attackers to steal access keys for Microsoft accounts. Users should update the software to the latest version to prevent unauthorized access.",
+   "at": "2027-01-01T23:56:32.251Z",
    "model": "gemma4:12b"
   }
  }
