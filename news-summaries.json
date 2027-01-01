@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2026-12-31T23:50:53.474Z",
+ "updated": "2027-01-01T07:20:37.475Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14788,6 +14788,46 @@
    "headline_en": "Heise wishes a Happy New Year",
    "summary_en": "The heise editorial team wishes its readers a peaceful New Year 2027. This is a purely editorial greeting with no security relevance.",
    "at": "2026-12-31T23:50:53.467Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei Foxit gefährdet Kundenanmeldungen",
+   "summary_de": "Ein Angriff auf die Foxit Admin Console ermöglichte den Zugriff auf Kundendaten. Nutzer sollten ihre App-Geheimnisse in Microsoft Entra prüfen und gegebenenfalls widerrufen.",
+   "headline_en": "Security Breach at Foxit Compromises Customer Credentials",
+   "summary_en": "A cyberattack on the Foxit Admin Console allowed unauthorized access to customer integration settings. Users are urged to check and revoke app secrets in Microsoft Entra.",
+   "at": "2027-01-01T07:16:44.336Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Zapier gefährdet Kundendaten und API-Schlüssel",
+   "summary_de": "Ein Sicherheitsvorfall bei Zapier führte zum Abfluss von Kundendaten und Konfigurationsdaten. Betroffene Nutzer sollten ihre API-Schlüssel und Zugriffstoken überprüfen und gegebenenfalls erneuern.",
+   "headline_en": "Zapier Data Breach Exposes Customer Records and API Keys",
+   "summary_en": "A security incident at Zapier led to the exposure of customer records and configuration data. Users should check their API keys and access tokens and renew them if necessary.",
+   "at": "2027-01-01T07:18:00.093Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Sicherheitslücke in HaloPSA wird aktiv ausgenutzt",
+   "summary_de": "Die US-Behörde CISA warnt vor der Ausnutzung einer Sicherheitslücke in der HaloPSA-Plattform. Da dies primär IT-Infrastrukturen betrifft, sind Privatpersonen kaum direkt betroffen.",
+   "headline_en": "Security Flaw in HaloPSA Actively Exploited",
+   "summary_en": "The US agency CISA warned about the active exploitation of a security flaw in the HaloPSA platform. This primarily affects IT infrastructure and has little impact on private individuals.",
+   "at": "2027-01-01T07:19:19.385Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "KI-gesteuerte Ransomware und Sicherheitslücken bei digitalen Wallets",
+   "summary_de": "Kriminelle nutzen KI zur Entwicklung von Ransomware und nutzen legitime Fernwartungstools für Hackerangriffe. Auch Sicherheitslücken bei digitalen Wallets haben bereits zu hohen Verlusten geführt.",
+   "headline_en": "AI-driven ransomware and security flaws in digital wallets",
+   "summary_en": "Criminals are using AI to develop ransomware and leveraging legitimate remote support tools for attacks. Security flaws in digital wallets have also resulted in significant financial losses.",
+   "at": "2027-01-01T07:20:37.467Z",
    "model": "gemma4:12b"
   }
  }
