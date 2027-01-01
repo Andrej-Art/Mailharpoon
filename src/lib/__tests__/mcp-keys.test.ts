@@ -31,6 +31,11 @@ vi.mock("node:crypto", async (importOriginal) => {
   };
   return { ...actual, default: { ...actual, randomBytes }, randomBytes };
 });
+// after() works only inside a request that Next.js serves. The route's callback is kept, so a test can run it.
+const afterResponse = vi.hoisted(() => [] as (() => Promise<void>)[]);
+vi.mock("next/server", async (importOriginal) => ({ ...(await importOriginal<object>()), after: (f: () => Promise<void>) => void afterResponse.push(f) }));
+const browser = vi.hoisted(() => ({ closed: () => Promise.resolve() }));
+vi.mock("@/lib/analyzers/render", () => ({ browserChecksClosed: () => browser.closed() }));
 vi.mock("@/lib/scan-message", () => ({ EmptyMessageError: class EmptyMessageError extends Error {} }));
 
 /** Enough of Redis for keys and limits; expiries are accepted and ignored. */
@@ -258,6 +263,23 @@ describe("MCP route access", () => {
     expect(asked).not.toHaveBeenCalled();
     expect((await send(null)).status).toBe(200);
     expect(asked).toHaveBeenCalled();
+  });
+
+  it("keeps the function alive until the browser checks have closed", async () => {
+    const { serve } = await route({});
+    afterResponse.length = 0;
+    let close = () => {};
+    browser.closed = () => new Promise<void>((resolve) => (close = resolve));
+    const client = await connect(serve);
+    await client.close();
+    expect(afterResponse.length).toBeGreaterThan(0);
+    let over = false;
+    const waiting = afterResponse[0]().then(() => (over = true));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(over).toBe(false);
+    close();
+    await waiting;
+    browser.closed = () => Promise.resolve();
   });
 
   it("answers 401 without a key when one is required, and for unknown or disabled keys", async () => {

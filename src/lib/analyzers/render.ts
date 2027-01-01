@@ -159,9 +159,23 @@ export async function analyzeRender(t: ParsedTarget, fetched?: LayerResult<PageD
   return told(await Promise.race([look(t, opts, way), late]).finally(() => clearTimeout(timer)));
 }
 
-async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
+/** Browser checks of this process that have not closed their browser session and proxy yet. */
+const running = new Set<Promise<unknown>>();
+/** Resolves once every browser check running now has closed its session and proxy, however it ended. */
+export const browserChecksClosed = async (): Promise<void> => void (await Promise.allSettled([...running]));
+
+function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
+  const check = lookNow(t, opts, way);
+  running.add(check);
+  const done = () => void running.delete(check);
+  check.then(done, done);
+  return check;
+}
+
+async function lookNow(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<LayerResult<RenderData>> {
   const start = Date.now();
   if (!renderEnabled()) return { layer: "render", status: "skipped", ms: 0, signals: [], note: "unavailable" };
+  if (opts.signal?.aborted) return { layer: "render", status: "error", ms: 0, signals: [], note: "aborted" };
 
   // With the navigation question, the proxy reaches only hosts that the request checks below released, so new windows,
   // frames and prefetches cannot pass by the question.
@@ -182,16 +196,18 @@ async function look(t: ParsedTarget, opts: RenderOptions, way: Way): Promise<Lay
   let lease: Lease | null = null;
   let stage = "launch";
   let onScreen = false;
-  // Released once: by an abort, or at the end.
-  const release = async () => {
+  // Released once, by an abort or at the end; whoever asks again waits for that same release.
+  let closing: Promise<void> | undefined;
+  const release = (): Promise<void> => {
     const held = lease;
     lease = null;
-    await held?.release();
+    if (held) closing = held.release();
+    return closing ?? Promise.resolve();
   };
   const onAbort = () => void release();
   opts.signal?.addEventListener("abort", onAbort, { once: true });
   try {
-    opts.signal?.throwIfAborted();
+    opts.signal?.throwIfAborted(); // aborted while the proxy was starting
     lease = await acquireBrowser(proxy.url);
     opts.signal?.throwIfAborted(); // aborted while the browser was starting
     stage = "context";

@@ -148,8 +148,9 @@ deutsche Betrugsnachrichten auffallen. Wie viel weniger, haben wir am heutigen S
   Endpunkt nicht auf.
 - Bricht der Aufrufer ab, schließt die Prüfung ihren Browser sofort und beginnt keine weitere
   Schicht (`signal` in `scan.ts`, `scan-message.ts` und `render.ts`). Einzelne Anfragen, die schon
-  laufen, enden erst mit ihrer eigenen Zeitgrenze. Über HTTP setzt das voraus, dass der Betreiber
-  der Funktion das Ende der Verbindung meldet.
+  laufen, enden erst mit ihrer eigenen Zeitgrenze. Über HTTP meldet Vercel das Ende der
+  Verbindung nur für diesen Endpunkt (`supportsCancellation` in `vercel.json`); `after` hält die
+  Funktion am Leben, bis Browser und Proxy geschlossen sind.
 - Selbsttest: `npm run mcp:smoke` (auch in der CI, ohne Netz und Schlüssel). Fragen für einen Test mit
   einem Sprachmodell: `evals/mcp/`.
 
