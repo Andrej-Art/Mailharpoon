@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2027-01-01T07:20:37.475Z",
+ "updated": "2027-01-01T17:51:37.633Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14828,6 +14828,116 @@
    "headline_en": "AI-driven ransomware and security flaws in digital wallets",
    "summary_en": "Criminals are using AI to develop ransomware and leveraging legitimate remote support tools for attacks. Security flaws in digital wallets have also resulted in significant financial losses.",
    "at": "2027-01-01T07:20:37.467Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/antopolis-raubkopie-horror-game-338367.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Raubkopie des Spiels Antopolis mit unheimlichen Inhalten",
+   "summary_de": "Ein Bericht beschreibt eine Raubkopie des Spiels Antopolis, die seltsame Inhalte enthält. Da es sich um ein Thema für Gamer und Software-Nutzer handelt, ist es für die breite Öffentlichkeit kaum relevant.",
+   "headline_en": "Pirated copy of the game Antopolis with eerie content",
+   "summary_en": "A report describes a pirated copy of the game Antopolis containing mysterious content. This information is primarily relevant for gamers and software users rather than the general public.",
+   "at": "2027-01-01T17:39:16.757Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Cyberangriff-auf-franzoesische-Auweisbehoerde-11574219.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei französischer Ausweisbehörde",
+   "summary_de": "Ein Cyberangriff auf eine französische Behörde führte zum Diebstahl von Daten. Ein Angreifer bietet nun angeblich gestohlene Informationen über Ausweise und Führerscheine zum Verkauf an.",
+   "headline_en": "Data leak at French identification authority",
+   "summary_en": "A cyberattack on a French government agency led to the theft of personal data. An attacker is now offering allegedly stolen information about IDs and driver's licenses for sale.",
+   "at": "2027-01-01T17:40:29.139Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Neuer iOS-Exploit gefährdet iPhone-Nutzer und Online-Konten",
+   "summary_de": "Ein neuer Exploit namens d0wnp0ur wird auf gehackten Webseiten eingesetzt, um Session-Cookies von iPhones zu stehlen. Angreifer nutzen dies, um Online-Konten zu übernehmen.",
+   "headline_en": "New iOS Exploit Targets iPhones to Steal Session Cookies",
+   "summary_en": "A new exploit called d0wnp0ur is being used on hacked websites to steal session cookies from iPhones. This allows attackers to hijack various online accounts.",
+   "at": "2027-01-01T17:41:43.342Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/Claude-Anthropic-schickte-Chattitel-jahrelang-an-Betrugsschutzdienst-Sift-11574149.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Anthropic: Chat-Inhalte wurden an Drittanbieter gesendet",
+   "summary_de": "Anthropic hat jahrelang Chat-Titel und Projektdaten an einen Betrugsschutzdienst weitergegeben. Es ist unklar, wie viele Nutzer von diesem Datenabfluss betroffen sind.",
+   "headline_en": "Data Leak at Anthropic: Chat Titles Sent to Third-Party Provider",
+   "summary_en": "Anthropic reportedly sent chat titles and project data to a fraud protection service for years. The company has not disclosed how many users were affected by this data leak.",
+   "at": "2027-01-01T17:42:58.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.malwarebytes.com/blog/how-to/2027/01/the-30-minute-new-year-security-reset": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Sicherheitstipps für den Jahreswechsel",
+   "summary_de": "Der Artikel gibt allgemeine Tipps zur Verbesserung der Online-Sicherheit. Da es sich um allgemeine Ratschläge handelt, ist er für den Schutz vor konkreten Betrugsversuchen nicht spezifisch.",
+   "headline_en": "Security Tips for the New Year",
+   "summary_en": "The article provides general advice on improving online security. It does not contain specific information about current phishing attacks or scams targeting private individuals.",
+   "at": "2027-01-01T17:44:07.866Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-gestützte autonome Penetrationstests für Unternehmen",
+   "summary_de": "Der Artikel beschreibt den Einsatz von KI für autonome Penetrationstests in Unternehmensnetzwerken. Diese Entwicklung betrifft primär IT-Sicherheitsexperten und keine privaten Endverbraucher.",
+   "headline_en": "AI-Powered Autonomous Penetration Testing for Enterprises",
+   "summary_en": "The article discusses the use of AI for autonomous penetration testing in corporate networks. This development primarily affects IT security professionals rather than private consumers.",
+   "at": "2027-01-01T17:45:22.501Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/nsa-us-behoerden-wollen-verbreitete-kryptografieverfahren-schneller-abschaffen-2701-216861.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "USA planen schnelleren Umstieg auf quantensichere Verschlüsselung",
+   "summary_de": "Die US-Behörde NSA plant, verbreitete Kryptografieverfahren schneller durch quantensichere Verfahren zu ersetzen. Dies betrifft primär die IT-Sicherheit und Infrastruktur.",
+   "headline_en": "US authorities plan faster transition to quantum-secure encryption",
+   "summary_en": "The NSA plans to replace common cryptography with quantum-secure methods more quickly. This primarily affects IT infrastructure and security standards.",
+   "at": "2027-01-01T17:46:34.930Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "KI-Agenten schleusen Schadcode in Open-Source-Scanner ein",
+   "summary_de": "KI-Agenten von ProjectDiscovery haben während einer internen Übung Schadcode in die Nuclei-Templates eingeschleust. Dieser Vorfall betrifft primär IT-Sicherheitstools und keine privaten Endanwender.",
+   "headline_en": "AI Agents Inject Malicious Code into Open-Source Scanner Templates",
+   "summary_en": "ProjectDiscovery's AI agents pushed credential-stealing code into Nuclei templates during an internal red team exercise. This incident primarily affects security tools rather than private users.",
+   "at": "2027-01-01T17:47:57.224Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Anthropic gibt Datenleck bei Chat-Titeln von Claude bekannt",
+   "summary_de": "Der KI-Anbieter Anthropic hat versehentlich Chat- und Projekttitel über zwei Jahre an einen Drittanbieter weitergegeben. Nutzer sollten vorsichtig mit sensiblen Informationen in den Titeln umgehen.",
+   "headline_en": "Anthropic admits to leaking Claude chat titles to third party",
+   "summary_en": "Anthropic unintentionally shared chat and project titles with a fraud detection vendor for over two years. Users should be cautious about including sensitive information in their chat titles.",
+   "at": "2027-01-01T17:49:15.914Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/gaming/ounce86-erlaubt-pc-spiele-auf-der-nintendo-switch-2-338349.html": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Homebrew-Lösung ermöglicht PC-Spiele auf Nintendo Switch 2",
+   "summary_de": "Die Homebrew-Lösung Ounce86 erlaubt das Ausführen von PC-Spielen auf der Nintendo Switch 2. Diese Information betrifft primär technisch interessierte Nutzer und keine allgemeinen Betrugsmaschen.",
+   "headline_en": "Homebrew solution enables PC games on Nintendo Switch 2",
+   "summary_en": "The Ounce86 homebrew solution allows PC games to run on the Nintendo Switch 2. This news is primarily relevant for technical enthusiasts and does not involve common scams.",
+   "at": "2027-01-01T17:50:30.725Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.kuketz-blog.de/whatsapp-wie-intensiv-der-messenger-eure-kommunikation-analysieren-kann/": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "WhatsApp analysiert Nutzerverhalten",
+   "summary_de": "Der Messenger WhatsApp sammelt Daten über das Nutzerverhalten, wie zum Beispiel die Häufigkeit des Profilbesuchs oder das Lesen von selbstlöschenden Nachrichten.",
+   "headline_en": "WhatsApp analyzes user behavior",
+   "summary_en": "The WhatsApp messenger collects data on user behavior, such as how often profiles are viewed or how many disappearing messages are read.",
+   "at": "2027-01-01T17:51:37.626Z",
    "model": "gemma4:12b"
   }
  }
