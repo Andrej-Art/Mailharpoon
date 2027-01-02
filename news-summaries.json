@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2027-01-02T06:49:37.900Z",
+ "updated": "2027-01-02T16:48:35.224Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14968,6 +14968,176 @@
    "headline_en": "New Security Flaw Targets iOS Users via Web Browsing",
    "summary_en": "A new exploit called d0wnp0ur can infect iOS devices through the Safari browser. Users can be targeted without any direct interaction, such as clicking a link.",
    "at": "2027-01-02T06:49:37.891Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Warnung vor bösartigen Roblox-Spielen mit Schadsoftware",
+   "summary_de": "Angreifer nutzen Sicherheitslücken in bösartigen Roblox-Spielen aus, um Schadsoftware auf Windows-PCs zu installieren. Nutzer sollten vorsichtig sein und keine verdächtigen Spiele starten.",
+   "headline_en": "Warning: Malicious Roblox games can hack Windows PCs",
+   "summary_en": "Attackers are exploiting vulnerabilities in malicious Roblox games to install malware and steal credentials on Windows computers. Users should avoid playing suspicious games.",
+   "at": "2027-01-02T16:28:59.198Z",
+   "model": "gemma4:12b"
+  },
+  "https://tarnkappe.info/artikel/it-sicherheit/datenschutz/vonovia-rauchmelder-ueberwachung-338632.html": {
+   "relevant": true,
+   "topic": "malware",
+   "headline_de": "Vonovia-Rauchmelder könnten private Daten sammeln",
+   "summary_de": "Eine Studie zeigt, dass Rauchmelder von Vonovia neben Rauch auch Temperatur und Feuchtigkeit messen. Diese Daten könnten Rückschlüsse auf den Alltag der Bewohner zulassen.",
+   "headline_en": "Vonovia smoke detectors could collect private data",
+   "summary_en": "A study reveals that Vonovia smoke detectors measure temperature and humidity in addition to smoke. This data could provide insights into the daily lives of residents.",
+   "at": "2027-01-02T16:30:06.672Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenleck bei Foxit gefährdet Zugangsdaten von Organisationen",
+   "summary_de": "Ein Sicherheitsvorfall bei Foxit könnte Zugangsdaten für bis zu 5.000 Organisationen offengelegt haben. Nutzer sollten ihre Foxit-Passwörter umgehend ändern, um unbefugten Zugriff zu verhindern.",
+   "headline_en": "Foxit Breach May Have Exposed Credentials for Thousands of Organizations",
+   "summary_en": "A security breach at Foxit may have exposed login credentials for up to 5,000 organizations. Users are advised to change their Foxit account passwords immediately to prevent unauthorized access.",
+   "at": "2027-01-02T16:31:23.103Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Rückblick auf die wichtigsten Cyberangriffe des Jahres 2026",
+   "summary_de": "Der Bericht fasst bedeutende Cyberangriffe und Sicherheitslücken des Jahres 2026 zusammen. Die Themen konzentrieren sich primär auf IT-Infrastrukturen und Software-Lieferketten.",
+   "headline_en": "Review of the most significant cyberattacks of 2026",
+   "summary_en": "The report summarizes major cyberattacks and security vulnerabilities from 2026. The topics focus primarily on IT infrastructure and software supply chains.",
+   "at": "2027-01-02T16:32:36.871Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/sicherheitsbeschraenkungen-fuer-ki-modelle-google-begrenzt-kryptoanalyse-mit-gemini-2701-216872.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Google schränkt Kryptoanalyse durch Gemini-KI ein",
+   "summary_de": "Google führt Sicherheitsfilter für Gemini ein, um Angriffe auf Verschlüsselungsverfahren zu verhindern. Dies könnte jedoch auch legitime Forschungsarbeiten einschränken.",
+   "headline_en": "Google limits cryptoanalysis via Gemini AI",
+   "summary_en": "Google is introducing security filters for Gemini to block attacks on cryptographic procedures. These measures might also restrict legitimate research activities.",
+   "at": "2027-01-02T16:33:50.530Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html": {
+   "relevant": true,
+   "topic": "fake_shop",
+   "headline_de": "Bitcoin-Diebstahl bei Alby Cloud Wallets gemeldet",
+   "summary_de": "Angreifer haben Bitcoin aus Alby Cloud Wallets gestohlen. Nutzer sollten ihre selbst gehosteten Alby Hub Wallets vorsorglich abschalten, um weiteren Schaden zu vermeiden.",
+   "headline_en": "Bitcoin theft reported from Alby Cloud Wallets",
+   "summary_en": "Attackers drained Bitcoin from Alby Cloud wallets. Users are advised to shut down self-hosted Alby Hub wallets as a precaution to prevent further losses.",
+   "at": "2027-01-02T16:35:10.079Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "WhatsApp-Business-Token-Diebstahl gefährdet Kunden",
+   "summary_de": "Hacker gestohlenen Zugangsschlüssel nutzen, um Nachrichten als echte Banken oder Behörden zu versenden. Achten Sie auf verdächtige Anfragen in bestehenden WhatsApp-Chats mit Unternehmen.",
+   "headline_en": "Stolen WhatsApp Business Tokens allow hackers to impersonate companies",
+   "summary_en": "Hackers are using stolen credentials to send messages as real banks or government agencies. Be cautious of suspicious requests within existing WhatsApp chats from official organizations.",
+   "at": "2027-01-02T16:36:29.975Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Sicherheitslücke bei AlmaLinux Bug Tracker führt zu Passwort-Resets",
+   "summary_de": "Hacker nutzten eine Schwachstelle in der MantisBT-Software, um Zugriff auf den AlmaLinux Bug Tracker zu erhalten. Betroffene Nutzer müssen ihre Passwörter zurücksetzen, um sich wieder anmelden zu können.",
+   "headline_en": "Security Breach at AlmaLinux Bug Tracker Leads to Password Resets",
+   "summary_en": "Hackers exploited a vulnerability in the MantisBT software to compromise the AlmaLinux bug tracker. Affected users are required to reset their passwords to regain account access.",
+   "at": "2027-01-02T16:37:50.457Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/anthropic-claude-gibt-infos-jahrelang-an-sift-weiter-2701-216865.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Datenschutz-Bedenken bei Anthropic: Chat-Titel wurden an Drittanbieter weitergegeben",
+   "summary_de": "Anthropic bestätigt, dass Chat-Titel über einen Zeitraum von zweieinhalb Jahren an den Betrugspräventionsanbieter Sift übermittelt wurden. Das Unternehmen prüft derzeit die Auswirkungen dieser Datenweitergabe.",
+   "headline_en": "Privacy Concerns at Anthropic: Chat Titles Shared with Third-Party Provider",
+   "summary_en": "Anthropic confirmed that chat titles were shared with the fraud prevention provider Sift for over two years. The company is currently investigating the extent of this data transfer.",
+   "at": "2027-01-02T16:39:08.490Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.heise.de/news/D-You-Wallet-der-Bundesregierung-offiziell-gestartet-11574342.html": {
+   "relevant": false,
+   "topic": "data_leak",
+   "headline_de": "Offizielle digitale Brieftasche der Bundesregierung verfügbar",
+   "summary_de": "Die Bundesregierung hat die digitale Brieftasche D-You-Wallet offiziell in den App Stores für iOS und Android veröffentlicht.",
+   "headline_en": "Official government digital wallet launched",
+   "summary_en": "The German government has officially released the D-You-Wallet digital wallet in the iOS and Android app stores.",
+   "at": "2027-01-02T16:40:09.913Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.golem.de/news/kernel-patch-fuer-amd-zen-1-bis-zen-4-linux-beschleunigt-speicherfreigabe-auf-amd-cpus-2701-216867.html": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Linux-Kernel-Patch verbessert Speicherfreigabe auf AMD-CPUs",
+   "summary_de": "Ein neuer Kernel-Patch optimiert die Speicherfreigabe auf AMD Zen-Prozessoren unter Linux. Die Änderung verbessert die Leistung in bestimmten Szenarien durch die Entfernung von Codezeilen.",
+   "headline_en": "Linux Kernel Patch Improves Memory Release on AMD CPUs",
+   "summary_en": "A new kernel patch optimizes memory release on AMD Zen processors running Linux. The update improves performance in certain scenarios by removing specific lines of code.",
+   "at": "2027-01-02T16:41:22.556Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-iran-fentanyl-bombe-wenige-tage/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Donald Trump und Behauptungen über iranische Fentanyl-Waffe",
+   "summary_de": "Der Beitrag befasst sich mit politischen Behauptungen über eine angebliche iranische Fentanyl-Waffe. Da es sich um politische Nachrichten handelt, ist dies für den Schutz vor Betrug nicht relevant.",
+   "headline_en": "Donald Trump and claims about Iranian fentanyl weapon",
+   "summary_en": "The article discusses political claims regarding a supposed Iranian fentanyl weapon. As this is political news, it is not relevant for protection against scams.",
+   "at": "2027-01-02T16:42:36.728Z",
+   "model": "gemma4:12b"
+  },
+  "https://winfuture.de/news,163653.html": {
+   "relevant": false,
+   "topic": "phishing",
+   "headline_de": "BKA ermittelt gegen prorussische Hackergruppe",
+   "summary_de": "Das Bundeskriminalamt sucht nach Mitgliedern einer Hackergruppe, die Sabotageakte in Europa verübt hat. Die Taten führten unter anderem zu Störungen in Supermärkten.",
+   "headline_en": "German authorities investigate pro-Russian hacker group",
+   "summary_en": "German authorities are searching for members of a pro-Russian hacker group involved in sabotage across Europe. Their actions included causing disruptions in supermarkets.",
+   "at": "2027-01-02T16:43:55.610Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/trump-iran-angriff-geheimdienstberichte-faktencheck/": {
+   "relevant": false,
+   "topic": "fake_shop",
+   "headline_de": "Faktencheck zu Trumps Begründungen für Iran-Angriff",
+   "summary_de": "Der Artikel prüft die Belege für die von Donald Trump genannten Gründe für einen Angriff auf den Iran. Es handelt sich um eine politische Analyse ohne direkten Bezug zu Betrugsmaschen.",
+   "headline_en": "Fact Check: Trump's reasons for Iran attack",
+   "summary_en": "The article examines the evidence for Donald Trump's reasons for an attack on Iran. This is a political analysis and does not involve phishing or scams.",
+   "at": "2027-01-02T16:45:09.754Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/betrugswarnungen-facebook-feed/": {
+   "relevant": true,
+   "topic": "scam",
+   "headline_de": "Facebook-Feeds sind keine zuverlässigen Warnsysteme vor Betrug",
+   "summary_de": "Warnungen vor Betrug im Facebook-Feed werden oft nicht angezeigt. Nutzer sollten sich nicht allein auf soziale Medien verlassen und stattdessen auf spezialisierte Warnportale vertrauen.",
+   "headline_en": "Facebook feeds are not reliable warning systems for scams",
+   "summary_en": "Scam warnings in Facebook feeds are often not displayed to followers. Users should not rely solely on social media and should instead use specialized warning platforms.",
+   "at": "2027-01-02T16:46:17.176Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/harvard-brand-ki-forschungsbetrug-dataverse-vertuschung/": {
+   "relevant": false,
+   "topic": "scam",
+   "headline_de": "Harvard-Brand und KI-Untersuchungen",
+   "summary_de": "Ein Video von Anonymous behauptet, dass Beweise für Wissenschaftsbetrug bei Harvard vernichtet wurden. Da dies primär akademische Forschung betrifft, ist es für Privatpersonen nicht relevant.",
+   "headline_en": "Harvard Fire and AI Investigations",
+   "summary_en": "An Anonymous video claims that evidence of scientific fraud was destroyed during a fire at Harvard. This matter is not relevant for private individuals as it concerns academic research.",
+   "at": "2027-01-02T16:47:24.686Z",
+   "model": "gemma4:12b"
+  },
+  "https://www.mimikama.org/iran-krieg-usa-israel-lage-2-jaenner-2027/": {
+   "relevant": false,
+   "topic": "malware",
+   "headline_de": "Eskalation im Iran-Konflikt",
+   "summary_de": "Der Bericht befasst sich mit den aktuellen militärischen Entwicklungen und Geheimdienstvorwürfen im Iran-Konflikt. Diese Informationen sind für Privatpersonen ohne direkten Bezug zu Betrug oder Phishing nicht relevant.",
+   "headline_en": "Escalation in Iran Conflict",
+   "summary_en": "The report covers recent military developments and intelligence allegations regarding the Iran conflict. This information is not relevant for private individuals regarding scams or phishing.",
+   "at": "2027-01-02T16:48:35.215Z",
    "model": "gemma4:12b"
   }
  }
