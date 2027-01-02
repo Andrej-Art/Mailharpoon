@@ -1,6 +1,6 @@
 {
  "model": "gemma4:12b",
- "updated": "2027-01-01T23:56:32.259Z",
+ "updated": "2027-01-02T06:49:37.900Z",
  "items": {
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/": {
    "relevant": false,
@@ -14958,6 +14958,16 @@
    "headline_en": "Security Flaw in Foxit Software Risks Microsoft Accounts",
    "summary_en": "A vulnerability in Foxit PDF software allows attackers to steal access keys for Microsoft accounts. Users should update the software to the latest version to prevent unauthorized access.",
    "at": "2027-01-01T23:56:32.251Z",
+   "model": "gemma4:12b"
+  },
+  "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html": {
+   "relevant": true,
+   "topic": "data_leak",
+   "headline_de": "Neue Sicherheitslücke gefährdet iOS-Nutzer über Webseiten",
+   "summary_de": "Ein neuer Exploit namens d0wnp0ur kann iOS-Geräte über den Safari-Browser infizieren. Betroffene Nutzer können angegriffen werden, ohne dass sie aktiv auf einen Link klicken müssen.",
+   "headline_en": "New Security Flaw Targets iOS Users via Web Browsing",
+   "summary_en": "A new exploit called d0wnp0ur can infect iOS devices through the Safari browser. Users can be targeted without any direct interaction, such as clicking a link.",
+   "at": "2027-01-02T06:49:37.891Z",
    "model": "gemma4:12b"
   }
  }
